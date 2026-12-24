@@ -391,7 +391,7 @@ body.phone-ui-open .ph-nav-desktop-menu{
 }
 .ph-global-links>a,
 .ph-global-live>summary,.ph-global-trip>summary,
-.ph-global-play>summary,.ph-global-trip>summary{
+.ph-global-play>summary{
   min-height:39px;
   display:flex;align-items:center;justify-content:center;gap:5px;
   padding:7px 10px;border:1px solid transparent;border-radius:11px;
@@ -400,10 +400,10 @@ body.phone-ui-open .ph-nav-desktop-menu{
   list-style:none;
   transition:background .16s ease,border-color .16s ease,color .16s ease;
 }
-.ph-global-live>summary,.ph-global-trip>summary::-webkit-details-marker,.ph-global-play>summary,.ph-global-trip>summary::-webkit-details-marker{display:none}
+.ph-global-live>summary,.ph-global-trip>summary::-webkit-details-marker,.ph-global-play>summary::-webkit-details-marker{display:none}
 .ph-global-links>a:hover,
 .ph-global-live>summary,.ph-global-trip>summary:hover,
-.ph-global-play>summary,.ph-global-trip>summary:hover{
+.ph-global-play>summary:hover{
   background:#fff;border-color:rgba(28,42,82,.10);
 }
 .ph-global-links>a[data-active="true"]{
@@ -412,7 +412,7 @@ body.phone-ui-open .ph-nav-desktop-menu{
   color:#b94d0c;
 }
 .ph-global-live,.ph-global-play,.ph-global-trip{position:relative}
-.ph-global-live>summary,.ph-global-trip>summary span,.ph-global-play>summary,.ph-global-trip>summary span{
+.ph-global-live>summary,.ph-global-trip>summary span,.ph-global-play>summary span{
   color:var(--ph-nav-muted);font-size:9px;margin-left:1px;
 }
 .ph-global-live[open]>summary,.ph-global-trip[open]>summary,.ph-global-play[open]>summary{
@@ -530,7 +530,7 @@ body.phone-ui-open .ph-nav-desktop-menu{
   .ph-global-brand-copy small{display:none}
   .ph-global-links>a,
   .ph-global-live>summary,.ph-global-trip>summary,
-  .ph-global-play>summary,.ph-global-trip>summary{
+  .ph-global-play>summary{
     padding-inline:7px;font-size:10px;
   }
   .ph-global-ask b{display:none}
@@ -690,8 +690,8 @@ html{
   background:linear-gradient(145deg,#2a2147,var(--ph-nav-navy));
   color:var(--ph-nav-gold);border:1px solid rgba(212,175,55,.46);
 }
-.ph-global-play>summary,.ph-global-trip>summary{border-color:rgba(212,175,55,.32)!important;background:linear-gradient(135deg,#fff9eb,#fff)!important}
-.ph-global-play>summary,.ph-global-trip>summary:hover,.ph-global-play[open]>summary{border-color:rgba(212,175,55,.58)!important;box-shadow:0 6px 18px rgba(28,42,82,.07)}
+.ph-global-play>summary{border-color:rgba(212,175,55,.32)!important;background:linear-gradient(135deg,#fff9eb,#fff)!important}
+.ph-global-play>summary:hover,.ph-global-play[open]>summary{border-color:rgba(212,175,55,.58)!important;box-shadow:0 6px 18px rgba(28,42,82,.07)}
 
 /* ===== v15.8 / IDOL + CAST ENTRY CUT ===== */
 .ph-produce-transition{
@@ -732,3 +732,8 @@ body.ph-produce-transitioning .ph-produce-transition-core{animation:phProduceCor
   .ph-produce-transition::before,.ph-produce-transition::after,.ph-produce-transition-beam,.ph-produce-transition-core{animation:none!important}
   body.ph-produce-transitioning .ph-produce-transition-core{opacity:1;transform:none}
 }
+
+/* Travel dropdown shares the existing desktop menu styling. */
+.ph-global-trip>summary::-webkit-details-marker{display:none}
+.ph-global-trip>summary span{font-size:10px}
+.ph-global-trip .ph-global-live-menu{left:0}
