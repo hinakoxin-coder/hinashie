@@ -147,7 +147,8 @@ window.ARCHIVE_SONG_META = {
       "image": "https://rts-pctr.c.yimg.jp/BgIFgYJGVIVv8u0nVJvw8B2FauAYMF4jOP5zFJAV4i6hjVpND1OjWZ7RVcmujne-P3Bwz4iwl59FVQ9_BFhaKxNNMJpHuY91A0jRsIOrLSrPwYHB_nUM7an7ab4q1dvHdKBbi49uGSVSURwmuivY_G03q4JDnLzqqy2DqFTtaeSRnORIg7QaKohmUznA4i5M1RkfLExH2EngmiK_Iv3p4w==",
       "streamUrl": "https://nex-tone.link/aTjf2Tu9j",
       "videoUrl": "https://youtu.be/_1hoZi7x1rQ?si=qBa0zT6D1BG8dBUb",
-      "videoType": "YouTube"
+      "videoType": "YouTube",
+      "category": "ソロ"
     },
     {
       "title": "春と光",
@@ -158,7 +159,8 @@ window.ARCHIVE_SONG_META = {
       "image": "https://pbs.twimg.com/media/HQKkqmnb0AA9kVy.jpg",
       "streamUrl": "https://nex-tone.link/dLjepbgya",
       "videoUrl": "https://youtu.be/iI8wUFuO5rg?si=HnVChBPh77y9Eu5r",
-      "videoType": "YouTube"
+      "videoType": "YouTube",
+      "category": "ソロ"
     },
     {
       "title": "修楽旅行",
