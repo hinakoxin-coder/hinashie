@@ -25,7 +25,7 @@ jobs:
           if ! git diff --quiet -- fukuoka-trip-deploy/archive-song-meta.js; then
             stamp=$(date -u +%Y%m%d%H%M)
             for file in fukuoka-trip-deploy/live-archive.html fukuoka-trip-deploy/tier-maker.html; do
-              sed -i -E "s@archive-song-meta.js\\?v=[^\"]+@archive-song-meta.js?v=auto-\${stamp}@g" "$file"
+              sed -i -E "s@archive-song-meta[.]js[?]v=[^\"]+@archive-song-meta.js?v=auto-${stamp}@g" "$file"
             done
           fi
       - name: Commit verified artwork
