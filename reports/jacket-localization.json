@@ -1,0 +1,732 @@
+{
+  "results": [
+    {
+      "song": "Fluorite",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/cfae3138ffdc758166b7.webp"
+    },
+    {
+      "song": "白線",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/1bb81ec0eb28613c21a5.webp"
+    },
+    {
+      "song": "Wonder Scale",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/0fe8860c11bd4d1669fc.webp"
+    },
+    {
+      "song": "Tame-Lie-One-Step",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/acb87fd86b12ae8cf503.webp"
+    },
+    {
+      "song": "clumsy trick",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/caf1174143b750349838.webp"
+    },
+    {
+      "song": "The Rolling Riceball",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/8967cf47dde1c8008f1b.webp"
+    },
+    {
+      "song": "L'Espoir",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/045c9c65c2f0d89d19e4.webp"
+    },
+    {
+      "song": "春と光",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/c7426426b212df7f46f7.webp"
+    },
+    {
+      "song": "小さな野望",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/5a2dabf851c210616321.webp"
+    },
+    {
+      "song": "ツキノカメ",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/4aa06920d107783f6f39.webp"
+    },
+    {
+      "song": "日々、発見的ステップ！",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/3aa7e174562668351ec9.webp"
+    },
+    {
+      "song": "L.U.V",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/9376573b16477aa0f694.webp"
+    },
+    {
+      "song": "極光",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/c7ca556c19cf24199727.webp"
+    },
+    {
+      "song": "Feel Jewel Dream",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/b1214d3caf0fe984968d.webp"
+    },
+    {
+      "song": "カクシタワタシ",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/54df6d9a040d762cae36.webp"
+    },
+    {
+      "song": "Our Chant",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/3f4d5132c79bc94ef85d.webp"
+    },
+    {
+      "song": "Superlative",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/fa3d5e4ae1c3769c0902.webp"
+    },
+    {
+      "song": "グースーピー",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/54f952da1f271b05660a.webp"
+    },
+    {
+      "song": "ときめきのソルフェージュ",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/6d6a3e150e1c8237f1b9.webp"
+    },
+    {
+      "song": "Kira Kira",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/0af9fe45033c6718ee45.webp"
+    },
+    {
+      "song": "歌声は君いろ",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/2018bc1f9627bf84b18c.webp"
+    },
+    {
+      "song": "Top Secret",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/932f34aaf4fa6ef51761.webp"
+    },
+    {
+      "song": "Fragile Heart",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/04bf646c49554b60ada0.webp"
+    },
+    {
+      "song": "Choo Choo Choo",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/d63b33218f9d08969974.webp"
+    },
+    {
+      "song": "ヨルニテ",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/418827bc78887fd073ea.webp"
+    },
+    {
+      "song": "金の斧、銀の斧、エメラルドの斧",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/27289e01bda552b600c8.webp"
+    },
+    {
+      "song": "Love & Joy",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/b83896cc5b85af65e5a4.webp"
+    },
+    {
+      "song": "36℃ U･B･U",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/88db837241274691f235.webp"
+    },
+    {
+      "song": "空と約束",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/3937bb9a9aebcf863d4c.webp"
+    },
+    {
+      "song": "見て",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/c22f2d2aac8d1ee5b949.webp"
+    },
+    {
+      "song": "Atmosphere",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/1232ea135b03935d2914.webp"
+    },
+    {
+      "song": "赤裸々",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/2e1a694ffd3416d219a5.webp"
+    },
+    {
+      "song": "真っ白いページと水彩の主人公",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/400527619755278d5915.webp"
+    },
+    {
+      "song": "Wake up!!",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/d37fb3ea40f20cda42bb.webp"
+    },
+    {
+      "song": "憧れをいっぱい",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/ac484dc1d88794de4c7f.webp"
+    },
+    {
+      "song": "Ride on Beat",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/5b61a131e90757eb54ac.webp"
+    },
+    {
+      "song": "Cosmetic",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/abda737dad1581b89a85.webp"
+    },
+    {
+      "song": "Sweet Magic",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/17cceb4ef7f2b8ad68fe.webp"
+    },
+    {
+      "song": "たいせつなもの",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/eed0c91c9f13568f81b8.webp"
+    },
+    {
+      "song": "marble heart",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/08a6e79b80862d62df35.webp"
+    },
+    {
+      "song": "つよつよ最強エクササイズ",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/10901a37b0111784a9b8.webp"
+    },
+    {
+      "song": "Star-mine",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/06b981d508291699e697.webp"
+    },
+    {
+      "song": "SUGAR FLAVOR",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/6a037b59b8c7aca652e7.webp"
+    },
+    {
+      "song": "ときめきエモーション",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/610188cbe226ae97365a.webp"
+    },
+    {
+      "song": "Let's GO!! ICHI-NO-NI!!",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/47086a7643862ee0d9fa.webp"
+    },
+    {
+      "song": "ナイワ",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/1059ea5920a8245f34ba.webp"
+    },
+    {
+      "song": "わかし・さわがし・スカパンク",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/d6b2a0c41336089a72e9.webp"
+    },
+    {
+      "song": "初星体操第一",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/cdd3c32b8c3ae84681cd.webp"
+    },
+    {
+      "song": "エージェント夜を往く",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/9ef8aedbfed42a6d47ac.webp"
+    },
+    {
+      "song": "いつかのわたし",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/58249318b765c04cb7cb.webp"
+    },
+    {
+      "song": "重なる夜空の痕跡に",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/3db2675e546f1d1fb9ff.webp"
+    },
+    {
+      "song": "海奏ララバイ",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/db979dc4b2a94a311cf8.webp"
+    },
+    {
+      "song": "神かわいい",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/5746bb44fc87294c7935.webp"
+    },
+    {
+      "song": "nazonazo",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/8cc8a3d0695b6327f708.webp"
+    },
+    {
+      "song": "「ねえ、言っちゃうよ。」",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/a02aace19b2c153be62b.webp"
+    },
+    {
+      "song": "ORDER FAKE",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/d66d39cb5879ce4822c7.webp"
+    },
+    {
+      "song": "め",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/720168b54a61cde5c151.webp"
+    },
+    {
+      "song": "ワタシカワイイアヒルノコ",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/645e3b9f100a71b685ce.webp"
+    },
+    {
+      "song": "Agitato",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/87bd07172c4702b1fa65.webp"
+    },
+    {
+      "song": "Roar",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/1244572a74ec779d42aa.webp"
+    },
+    {
+      "song": "Private Glitter",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/cf4baea481e1488ade05.webp"
+    },
+    {
+      "song": "慟哭のコンチェルト",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/15956945f82e3879178c.webp"
+    },
+    {
+      "song": "アンバランス",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/aeda2fdfb7c5265b26f3.webp"
+    },
+    {
+      "song": "濡羽色の薄明",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/44dc3b29ba5b3bd28e38.webp"
+    },
+    {
+      "song": "FANTASTIC GATHERING!",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/9a97b8254bdce0d14539.webp"
+    },
+    {
+      "song": "クロスファイア",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/5bd813c1eee5db2f6891.webp"
+    },
+    {
+      "song": "メタモルフォーゼ",
+      "source": "fukuoka-trip-deploy/archive-song-meta.js",
+      "status": "localized",
+      "path": "song-jackets/1566eb8f4d2871ab70a0.webp"
+    },
+    {
+      "song": "初",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/82dac5d4fa557c61340c.webp"
+    },
+    {
+      "song": "標",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/9fea715ecb6250c7c2c8.webp"
+    },
+    {
+      "song": "Fighting My Way",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/61357a377776797ef117.webp"
+    },
+    {
+      "song": "Luna say maybe",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/f15f381b652219618d95.webp"
+    },
+    {
+      "song": "世界一可愛い私",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/5cd7f9265dc2496d9498.webp"
+    },
+    {
+      "song": "光景",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/aa97fb90417bd3f0dff9.webp"
+    },
+    {
+      "song": "理論武装して",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/a12bc487efa426423424.webp"
+    },
+    {
+      "song": "Boom Boom Pow",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/1bc9b1e63ef522ab2754.webp"
+    },
+    {
+      "song": "アイヴイ",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/1475cfbe50339b0c5c9c.webp"
+    },
+    {
+      "song": "Yellow Big Bang！",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/a7494c9302a42ec5fd6b.webp"
+    },
+    {
+      "song": "コントラスト",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/0faca0ccd518ba630607.webp"
+    },
+    {
+      "song": "三分半の創世",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/0d365cb375f57361614c.webp"
+    },
+    {
+      "song": "EGO",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/9c22cdb51f9faa91ff08.webp"
+    },
+    {
+      "song": "Unhappy Light",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/f5d6400a154e951ea99b.webp"
+    },
+    {
+      "song": "ふわふわ",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/7d2cd5abc3aedf5b2075.webp"
+    },
+    {
+      "song": "コンテンポラリのダンス",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/7fa8080422887b8c20c5.webp"
+    },
+    {
+      "song": "Be proud",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/86bc7a101de5f1aab3a4.webp"
+    },
+    {
+      "song": "サンフェーデッド",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/6f52c51ba8ec2050686e.webp"
+    },
+    {
+      "song": "自己肯定感爆上げ↑↑しゅきしゅきソング",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/c00309860c947f7d9a6e.webp"
+    },
+    {
+      "song": "一体いつから",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/f8b17ec4a1c6698fb8e2.webp"
+    },
+    {
+      "song": "Wildest Flower",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/173ad4c7fe7739381ccf.webp"
+    },
+    {
+      "song": "クライアイ",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/becfa86f99f1fd9ef6c6.webp"
+    },
+    {
+      "song": "叶えたい、ことばかり",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/8663a37e861d51717355.webp"
+    },
+    {
+      "song": "メクルメ",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/3d916f340d09448b4cf3.webp"
+    },
+    {
+      "song": "Try it now",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/91599f0b078fdfc641c3.webp"
+    },
+    {
+      "song": "The Cute!!!",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/9e3eec68580e5e752a22.webp"
+    },
+    {
+      "song": "MY STAGE",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/f552c5d5495d921e3145.webp"
+    },
+    {
+      "song": "Campus mode!!",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/04b2cb81973b1c13bcc4.webp"
+    },
+    {
+      "song": "ガラクタロード",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/3e366212e4532f08aa85.webp"
+    },
+    {
+      "song": "がむしゃらに行こう！",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/525380a7b0b5d011f249.webp"
+    },
+    {
+      "song": "Howling over the World",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/d28d862842803d576c58.webp"
+    },
+    {
+      "song": "ミラクルナナウ(゜∀゜)！",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/469cced9683129a5bae3.webp"
+    },
+    {
+      "song": "ENDLESS DANCE",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/e8b8a4c597a574945ec4.webp"
+    },
+    {
+      "song": "キミとセミブルー",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/526e575b14ae194a6a6b.webp"
+    },
+    {
+      "song": "冠菊",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/b526abf0a53c167ec8de.webp"
+    },
+    {
+      "song": "仮装狂騒曲",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/f3e8124e5aed0d35ecdb.webp"
+    },
+    {
+      "song": "White Night! White Wish!",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/f2235dff5fbae93695d0.webp"
+    },
+    {
+      "song": "ハッピーミルフィーユ",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/72052c0a5d1d4c3cd4b6.webp"
+    },
+    {
+      "song": "雪解けに",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/56feb927c696ff518368.webp"
+    },
+    {
+      "song": "桜フォトグラフ",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/c9d0e0e306a875ec676c.webp"
+    },
+    {
+      "song": "古今東西ちょちょいのちょい",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/15bc96500ffadb4dce40.webp"
+    },
+    {
+      "song": "SEARCH RIGHT",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/9198b52bc59cc2d96545.webp"
+    },
+    {
+      "song": "雨上がりのアイリス",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/2024d00c69531cd337fd.webp"
+    },
+    {
+      "song": "みちなるひろがる",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/ad3d7d13e73c833d9a36.webp"
+    },
+    {
+      "song": "SUPREMACY",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/c20d6770811c318220d8.webp"
+    },
+    {
+      "song": "Let's GO!! ICHI-NO-NI!!",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/47086a7643862ee0d9fa.webp"
+    },
+    {
+      "song": "ナイワ",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/1059ea5920a8245f34ba.webp"
+    },
+    {
+      "song": "かちドキ",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/396bbcb4a69bc9f33e8a.webp"
+    },
+    {
+      "song": "→→→SP",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/7af1403931b49a80bcd1.webp"
+    },
+    {
+      "song": "アイ NEED YOU（FOR WONDERFUL STORY）",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/6127f59dd4dfc517e3f1.webp"
+    },
+    {
+      "song": "GO MY WAY!!",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/713f5ce2e1cf5e8898b9.webp"
+    },
+    {
+      "song": "READY!!",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/c728b1d9fb57993e5d18.webp"
+    },
+    {
+      "song": "カタマリ オンザ ドゥン",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/83eec5221d9fb6c6baf8.webp"
+    },
+    {
+      "song": "「ねぇ、言っちゃうよ。」",
+      "source": "fukuoka-trip-deploy/setlist-data.js",
+      "status": "localized",
+      "path": "song-jackets/8f2e54bf6b6cab26a2da.webp"
+    }
+  ],
+  "localized": 121,
+  "failed": 0
+}

@@ -57,7 +57,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "Fluorite",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/ec804688514b40b592bd8dcc59b7fd3d/g_story_Mao_Arimura.png",
+      "image": "song-jackets/cfae3138ffdc758166b7.webp",
       "category": "ソロ1",
       "lyrics": "やぎぬまかな",
       "compose": "MoeShop",
@@ -69,7 +69,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "白線",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/8536bfaf3e5c4d269f044dcc8c33c8fe/g_story_Lilja_Katsuragi.png?fm=webp&w=500",
+      "image": "song-jackets/1bb81ec0eb28613c21a5.webp",
       "category": "ソロ1",
       "lyrics": "ナユタン星人",
       "compose": "ナユタン星人",
@@ -81,7 +81,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "Wonder Scale",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/da06f27d34d34a8e9cf40a572cacdde6/g_story_China_Kuramoto.png",
+      "image": "song-jackets/0fe8860c11bd4d1669fc.webp",
       "category": "ソロ1",
       "lyrics": "大森祥子",
       "compose": "兼松衆",
@@ -93,7 +93,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "Tame-Lie-One-Step",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/8c8d9b8d80754fd3a764fa34d26b264d/g_story_Sumika_Shiun.png",
+      "image": "song-jackets/acb87fd86b12ae8cf503.webp",
       "category": "ソロ1",
       "lyrics": "東優太",
       "compose": "東優太",
@@ -116,7 +116,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "clumsy trick",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/c9c223b2b1204f4b843a1b5c27bc8f1d/g_story_Rinami_Himesaki.png",
+      "image": "song-jackets/caf1174143b750349838.webp",
       "category": "ソロ1",
       "lyrics": "渡辺翔",
       "compose": "渡辺翔",
@@ -128,7 +128,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "The Rolling Riceball",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/fdc07d87ba01450aa5d58a934d53072a/g_story_Ume_Hanami.png",
+      "image": "song-jackets/8967cf47dde1c8008f1b.webp",
       "category": "ソロ1",
       "lyrics": "佐藤貴文(Bandai Namco Studios Inc.)",
       "compose": "佐藤貴文(Bandai Namco Studios Inc.)",
@@ -144,7 +144,7 @@ window.ARCHIVE_SONG_META = {
       "compose": "SHiNTA, 松藤量平(sixth floor)",
       "arrange": "SHiNTA, 松藤量平(sixth floor)",
       "singer": "有村麻央",
-      "image": "https://rts-pctr.c.yimg.jp/BgIFgYJGVIVv8u0nVJvw8B2FauAYMF4jOP5zFJAV4i6hjVpND1OjWZ7RVcmujne-P3Bwz4iwl59FVQ9_BFhaKxNNMJpHuY91A0jRsIOrLSrPwYHB_nUM7an7ab4q1dvHdKBbi49uGSVSURwmuivY_G03q4JDnLzqqy2DqFTtaeSRnORIg7QaKohmUznA4i5M1RkfLExH2EngmiK_Iv3p4w==",
+      "image": "song-jackets/045c9c65c2f0d89d19e4.webp",
       "streamUrl": "https://nex-tone.link/aTjf2Tu9j",
       "videoUrl": "https://youtu.be/_1hoZi7x1rQ?si=qBa0zT6D1BG8dBUb",
       "videoType": "YouTube",
@@ -156,7 +156,7 @@ window.ARCHIVE_SONG_META = {
       "compose": "サツキ",
       "arrange": "サツキ",
       "singer": "花海佑芽",
-      "image": "https://pbs.twimg.com/media/HQKkqmnb0AA9kVy.jpg",
+      "image": "song-jackets/c7426426b212df7f46f7.webp",
       "streamUrl": "https://nex-tone.link/dLjepbgya",
       "videoUrl": "https://youtu.be/iI8wUFuO5rg?si=HnVChBPh77y9Eu5r",
       "videoType": "YouTube",
@@ -175,7 +175,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "小さな野望",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/b6a4a1f5c07c4a4d9437afcf018ed450/imas_story_juo.jpg",
+      "image": "song-jackets/5a2dabf851c210616321.webp",
       "category": "ソロ1",
       "lyrics": "小室みつ子",
       "compose": "椎名豪",
@@ -187,7 +187,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "ツキノカメ",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/5e1724aea95f426bb1a18f4a55436807/imas_story_misuzu.jpg?fm=webp&w=500",
+      "image": "song-jackets/4aa06920d107783f6f39.webp",
       "category": "ソロ1",
       "lyrics": "ミフメイ",
       "compose": "ミフメイ",
@@ -243,7 +243,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "日々、発見的ステップ！",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/31624897c1cb4a009306be817c4ef62b/240802_imas_card_jkt_chinakuramoto.png",
+      "image": "song-jackets/3aa7e174562668351ec9.webp",
       "category": "ソロ2",
       "lyrics": "椿山日南子(Dream Monster)",
       "compose": "椿山日南子(Dream Monster)",
@@ -266,7 +266,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "L.U.V",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/ab7559e7e23b40ac92b0e7c2e1ecc666/2410_imas_jkt_rinamihimesaki.png?fm=webp&w=500",
+      "image": "song-jackets/9376573b16477aa0f694.webp",
       "category": "ソロ2",
       "lyrics": "諭吉佳作/men",
       "compose": "諭吉佳作/men",
@@ -278,7 +278,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "極光",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/9c6de9c4e5964a9abd86b822d7678d9d/_250311_imas_card_jkt.jpg",
+      "image": "song-jackets/c7ca556c19cf24199727.webp",
       "category": "ソロ2",
       "lyrics": "重永亮介",
       "compose": "重永亮介",
@@ -290,7 +290,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "Feel Jewel Dream",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/f438846bea7248aaa658d45f5b0da0fa/imas_card_jkt_maoarimura.png",
+      "image": "song-jackets/b1214d3caf0fe984968d.webp",
       "category": "ソロ2",
       "lyrics": "DÉDÉMOUSE",
       "compose": "DÉDÉMOUSE",
@@ -302,7 +302,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "カクシタワタシ",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/ad7d4e1e0934494ebd96211938a0c54d/241202_imas_card_jkt_sumikashiun.png?fm=webp&w=500",
+      "image": "song-jackets/54df6d9a040d762cae36.webp",
       "category": "ソロ2",
       "lyrics": "東優太",
       "compose": "東優太",
@@ -314,7 +314,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "Our Chant",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/c6710cf7d26647e689eea00d6571502d/250403_imas_card_juo_jkt.jpg",
+      "image": "song-jackets/3f4d5132c79bc94ef85d.webp",
       "category": "ソロ2",
       "lyrics": "Fra",
       "compose": "中鶴潤一(Bandai Namco Studios Inc.)\nFra",
@@ -326,7 +326,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "Superlative",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/4663dcfb2bc74dc49616ff77bd7ce767/imas_card_misuzu_jkt_3000px%20(1).jpg",
+      "image": "song-jackets/fa3d5e4ae1c3769c0902.webp",
       "category": "ソロ2",
       "lyrics": "siqlo",
       "compose": "siqlo",
@@ -338,7 +338,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "グースーピー",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/3d25f4bd1128404aa1fcf43f3f568186/251008_imas_card_ume_jkt_3000px.jpg",
+      "image": "song-jackets/54f952da1f271b05660a.webp",
       "category": "ソロ2",
       "lyrics": "佐藤貴文(Bandai Namco Studios Inc.)",
       "compose": "佐藤貴文(Bandai Namco Studios Inc.)",
@@ -394,7 +394,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "ときめきのソルフェージュ",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/dc3fee85a6f64982889cbabe5b46ec80/09_shina-FantasySolfege_0.jpg",
+      "image": "song-jackets/6d6a3e150e1c8237f1b9.webp",
       "category": "ソロ3",
       "lyrics": "Cocoro.(dream monster)",
       "compose": "田熊知存(dream monster)",
@@ -406,7 +406,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "Kira Kira",
-      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScG3q1sehcc9k_9CqgK4dw_Vlk3moHwO4dox5xmB_wy2f-B0ayNrsNKjI&s=10",
+      "image": "song-jackets/0af9fe45033c6718ee45.webp",
       "category": "ソロ3",
       "lyrics": "Chica",
       "compose": "Dirty Orange(digz, inc. group)\nMOMONADY\nChica",
@@ -418,7 +418,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "歌声は君いろ",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/fd85a0a93a6e4b88ac4a590ef2cedd2c/07_rinami-The_singing_voice_is_your_color_0.jpg",
+      "image": "song-jackets/2018bc1f9627bf84b18c.webp",
       "category": "ソロ3",
       "lyrics": "栗山健太\n渡辺ほのか",
       "compose": "田中ひなの(IKW)",
@@ -430,7 +430,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "Top Secret",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/02ada2d37ee8470db9fbc46c6f611a6b/08_mao-TopSecret_0.jpg?fm=webp&w=500",
+      "image": "song-jackets/932f34aaf4fa6ef51761.webp",
       "category": "ソロ3",
       "lyrics": "SHOW(digz, inc. group)",
       "compose": "SHOW(digz, inc. group)",
@@ -453,7 +453,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "Fragile Heart",
-      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMSxxvEqlRHYIWAdv4_SrojMdQ0VcCwjmtW2yDvpXpsjiXQ1e4reIdwdw&s=10",
+      "image": "song-jackets/04bf646c49554b60ada0.webp",
       "category": "ソロ3",
       "lyrics": "アッシュ井上(dream monster)",
       "compose": "アッシュ井上(dream monster)",
@@ -465,7 +465,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "Choo Choo Choo",
-      "image": "https://cdn-ak.f.st-hatena.com/images/fotolife/u/uta5com/20260225/20260225160247.jpg",
+      "image": "song-jackets/d63b33218f9d08969974.webp",
       "category": "ソロ3",
       "lyrics": "BOYHOOD(Digz,Inc.Group)",
       "compose": "BOYHOOD(Digz,Inc.Group)",
@@ -477,7 +477,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "ヨルニテ",
-      "image": "https://cdn-ak.f.st-hatena.com/images/fotolife/u/uta5com/20260225/20260225170806.jpg",
+      "image": "song-jackets/418827bc78887fd073ea.webp",
       "category": "ソロ3",
       "lyrics": "Shogo Nomura(Bandai Namco Studios Inc.)",
       "compose": "Shogo Nomura(Bandai Namco Studios Inc.)",
@@ -489,7 +489,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "金の斧、銀の斧、エメラルドの斧",
-      "image": "https://m.media-amazon.com/images/I/51VWbI6AuqL._UXNaN_FMjpg_QL85_.jpg",
+      "image": "song-jackets/27289e01bda552b600c8.webp",
       "category": "ソロ3",
       "lyrics": "大澤めい(Bandai Namco Studios Inc.)",
       "compose": "大澤めい(Bandai Namco Studios Inc.)",
@@ -512,7 +512,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "Love & Joy",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/c47332292f0042a6a42b359efaae88e5/_250611_imas_story_jkt_sumika.png?fm=webp&w=500",
+      "image": "song-jackets/b83896cc5b85af65e5a4.webp",
       "category": "ソロ4",
       "lyrics": "東優太",
       "compose": "原一博",
@@ -546,7 +546,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "36℃ U･B･U",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/5d8b7799ca6849ad950c506bcc9155e2/story_jkt_rinami_3000.jpg?fm=webp&w=500",
+      "image": "song-jackets/88db837241274691f235.webp",
       "category": "ソロ4",
       "lyrics": "Soflan Daichi",
       "compose": "伊藤翼",
@@ -558,7 +558,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "空と約束",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/7e172598a6df44d4b349df10b5d87f97/251006_imas_story_jkt_china_3000px.jpg?fm=webp&w=500",
+      "image": "song-jackets/3937bb9a9aebcf863d4c.webp",
       "category": "ソロ4",
       "lyrics": "大森祥子",
       "compose": "Evan Call",
@@ -570,7 +570,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "見て",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/3d4af698df7d438097a84a2fb6d02d2f/251008_imas_story_jkt_mao_3000px.jpg?fm=webp&w=500",
+      "image": "song-jackets/c22f2d2aac8d1ee5b949.webp",
       "category": "ソロ4",
       "lyrics": "kamome sano",
       "compose": "kamome sano",
@@ -582,7 +582,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "Atmosphere",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/a66d884b1ded4ba5ac38591d3749b8a1/251118_imas_story_jkt_lilja_3000px.jpg",
+      "image": "song-jackets/1232ea135b03935d2914.webp",
       "category": "ソロ4",
       "lyrics": "Heart's Cry",
       "compose": "Heart's Cry",
@@ -605,7 +605,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "赤裸々",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/d85f04430f3e4af692159e764d5bc57a/imas_story_jkt_sena_3000px.png",
+      "image": "song-jackets/2e1a694ffd3416d219a5.webp",
       "category": "ソロ4",
       "lyrics": "岩里祐穂",
       "compose": "岡部啓一(MONACA)",
@@ -628,7 +628,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "真っ白いページと水彩の主人公",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/6693cda80fe041d9b489fd811730fa82/imas_story_jkt_ume.jpg?fm=webp&w=500",
+      "image": "song-jackets/400527619755278d5915.webp",
       "category": "ソロ4",
       "lyrics": "佐藤貴文",
       "compose": "佐藤貴文",
@@ -662,7 +662,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "Wake up!!",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/f5ea8351ec054477ba02eb463e9c4781/WAKE%20UP!!_JKT.png",
+      "image": "song-jackets/d37fb3ea40f20cda42bb.webp",
       "category": "誕・ソロ",
       "lyrics": "田中透真(Dream Monster)",
       "compose": "田中透真(Dream Monster)",
@@ -674,7 +674,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "憧れをいっぱい",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/e7a58fcc7d8f4744a1344817f18b4fab/china_akogare2.jpg?fm=webp&w=500",
+      "image": "song-jackets/ac484dc1d88794de4c7f.webp",
       "category": "誕・ソロ",
       "lyrics": "高木龍一(Dream Monster)",
       "compose": "高木龍一(Dream Monster)",
@@ -686,7 +686,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "Ride on Beat",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/7e0160423c2c43cc8f67ecbbe63fe1b3/%E6%B8%85%E5%A4%8F_JKT.jpg",
+      "image": "song-jackets/5b61a131e90757eb54ac.webp",
       "category": "誕・ソロ",
       "lyrics": "田中龍志(Rebrast)",
       "compose": "田中龍志(Rebrast)\n柿迫ヒカル(Rebrast)\n早川博隆(Rebrast)",
@@ -698,7 +698,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "Cosmetic",
-      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBfxqYNg3LpiPTWTohNHXNDn1FCi-vE3-NyfB9KUGIRTYA8JlmLxeiiek&s=10",
+      "image": "song-jackets/abda737dad1581b89a85.webp",
       "category": "誕・ソロ",
       "lyrics": "Stephanie Topalian\nMOMONADY",
       "compose": "MOMONADY\nYUKI FUNAKOSHI(Digz, Inc. Group)",
@@ -721,7 +721,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "Sweet Magic",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/d3cf83a8e8944a879e99207a82581d8d/SweetMagic_jk.jpg",
+      "image": "song-jackets/17cceb4ef7f2b8ad68fe.webp",
       "category": "誕・ソロ",
       "lyrics": "SHOW(digz, inc. group)",
       "compose": "SHOW(digz, inc. group)",
@@ -733,7 +733,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "たいせつなもの",
-      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2TLNltwr8xmSDjlYxvI5N0VeYQi1HLhLJmURtpo91YnChzah7UoHBEYla&s=10",
+      "image": "song-jackets/eed0c91c9f13568f81b8.webp",
       "category": "誕・ソロ",
       "lyrics": "フワリ(Dream Monster)",
       "compose": "フワリ(Dream Monster)",
@@ -745,7 +745,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "marble heart",
-      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFV_4bysRvOQTjDF59tA4GQ1sQ9dzzEiLny47B5dPhjTQg_AKzUt5auFN6&s=10",
+      "image": "song-jackets/08a6e79b80862d62df35.webp",
       "category": "誕・ソロ",
       "lyrics": "品川樹",
       "compose": "須藤幽玄",
@@ -757,7 +757,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "つよつよ最強エクササイズ",
-      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8jWjHD8Pi5uhM1rkQDDHEQ97f34y1P2UsC8tWW9omB9D9DO2XM3G0buBm&s=10",
+      "image": "song-jackets/10901a37b0111784a9b8.webp",
       "category": "誕・ソロ",
       "lyrics": "坪井リヒト(Bandai Namco Studios Inc.)",
       "compose": "坪井リヒト(Bandai Namco Studios Inc.)\n佐藤貴文(Bandai Namco Studios Inc.)",
@@ -967,7 +967,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "Star-mine",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/ad5785e42aae406fa002943abe7bff1d/%E9%80%9A%E5%B8%B8%E7%9B%A4_Begrazia.jpg",
+      "image": "song-jackets/06b981d508291699e697.webp",
       "category": "ユニット",
       "lyrics": "じん",
       "compose": "じん",
@@ -1001,7 +1001,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "SUGAR FLAVOR",
-      "image": "https://img.game8.jp/12844514/99b40103853240d38ae83fea48c056b8.webp/show",
+      "image": "song-jackets/6a037b59b8c7aca652e7.webp",
       "category": "ユニット",
       "lyrics": "Kai Takahashi",
       "compose": "Kai Takahashi",
@@ -1013,7 +1013,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "ときめきエモーション",
-      "image": "https://img.game8.jp/12844522/4affff2ecea349f0d770c07118499ccf.webp/show",
+      "image": "song-jackets/610188cbe226ae97365a.webp",
       "category": "ユニット",
       "lyrics": "神山羊",
       "compose": "神山羊",
@@ -1036,7 +1036,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "Let's GO!! ICHI-NO-NI!!",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/3a2cd212a96a48abbd6e22b216ac80d6/JKT_.jpg",
+      "image": "song-jackets/47086a7643862ee0d9fa.webp",
       "category": "クラス",
       "lyrics": "midori nao (Digz, Inc. Group)",
       "compose": "midori nao (Digz, Inc. Group)",
@@ -1048,7 +1048,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "ナイワ",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/26aab07609054965b5f346ace0fe48db/NAIWA_jkt01-01-01.jpg",
+      "image": "song-jackets/1059ea5920a8245f34ba.webp",
       "category": "クラス",
       "lyrics": "佐伯youthK",
       "compose": "佐伯youthK",
@@ -1060,7 +1060,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "わかし・さわがし・スカパンク",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/c877729fc2344db4899f0ef09205f54f/%E3%82%8F%E3%81%8B%E3%81%97%E3%83%BB%E3%81%95%E3%82%8F%E3%81%8C%E3%81%97%E3%83%BB%E3%82%B9%E3%82%AB%E3%83%91%E3%83%B3%E3%82%AF%20%E3%82%A2%E3%83%BC%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF.jpg?fm=webp&w=500",
+      "image": "song-jackets/d6b2a0c41336089a72e9.webp",
       "category": "音楽祭",
       "lyrics": "大澤めい(Bandai Namco Studios Inc.)",
       "compose": "AYATOMO(MAYSON's PARTY)\n木村孝明",
@@ -1072,7 +1072,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "初星体操第一",
-      "image": "https://shop.asobistore.jp/simages/product_image_large/GiM_undokai_JK.jpg?1",
+      "image": "song-jackets/cdd3c32b8c3ae84681cd.webp",
       "category": "その他",
       "lyrics": "大澤めい(Bandai Namco Studios Inc.)",
       "compose": "大澤めい(Bandai Namco Studios Inc.)",
@@ -1128,7 +1128,7 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "エージェント夜を往く",
-      "image": "https://pbs.twimg.com/media/G-nhugkb0AAR1T4.jpg",
+      "image": "song-jackets/9ef8aedbfed42a6d47ac.webp",
       "category": "カバー・特典",
       "lyrics": "NBGI(LindaAI-CUE)",
       "compose": "NBGI(LindaAI-CUE)",
@@ -1179,7 +1179,7 @@ window.ARCHIVE_SONG_META = {
       "compose": "金山秀士(Dream Monster)",
       "arrange": "金山秀士(Dream Monster)",
       "singer": "葛城リーリヤ",
-      "image": "https://storage.nex-tone.link/variants/jle4jcp8wqk4ca0t80ortx58ihaj/58ced8645b3590cbce39715a69f533062ca8cc552015349942d6fcfa04a99400",
+      "image": "song-jackets/58249318b765c04cb7cb.webp",
       "streamUrl": "https://nex-tone.link/jVdj6jVy5",
       "videoUrl": "https://youtu.be/N0j_TMC-Qng?si=19jFXPQ0DRhg5C3I",
       "videoType": "YouTube"
@@ -1191,7 +1191,7 @@ window.ARCHIVE_SONG_META = {
       "compose": "広川恵一(MONACA)",
       "arrange": "広川恵一(MONACA)",
       "singer": "姫崎莉波",
-      "image": "https://storage.nex-tone.link/variants/r6qolupr5jxwd0q2alzvl1g4qtpr/58ced8645b3590cbce39715a69f533062ca8cc552015349942d6fcfa04a99400",
+      "image": "song-jackets/3db2675e546f1d1fb9ff.webp",
       "streamUrl": "https://nex-tone.link/yDeeBLX2b",
       "videoUrl": "https://youtu.be/v4ccewrVBNI?si=P7ElduW77_lf5JkM",
       "videoType": "YouTube"
@@ -1203,7 +1203,7 @@ window.ARCHIVE_SONG_META = {
       "compose": "PIKASONIC",
       "arrange": "PIKASONIC",
       "singer": "秦谷美鈴",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/c3ff701027ff46bb8342cb0823612916/11_BNE_gakumasu-misuzu-hataya_JKT_fix1.png?fm=webp&w=500",
+      "image": "song-jackets/db979dc4b2a94a311cf8.webp",
       "streamUrl": "https://nex-tone.link/VmAguTaMK",
       "videoUrl": "https://www.youtube.com/watch?v=MRIGyEg6qps",
       "videoType": "公式MV"
@@ -1216,7 +1216,7 @@ window.ARCHIVE_SONG_META = {
       "compose": "早川博隆、広島拓弥",
       "arrange": "広島拓弥",
       "streamUrl": "https://nex-tone.link/pQRHupBzS",
-      "image": "https://rebrast.com/wp-content/uploads/2026/09/22349-scaled.jpg"
+      "image": "song-jackets/5746bb44fc87294c7935.webp"
     },
     {
       "title": "nazonazo",
@@ -1226,7 +1226,7 @@ window.ARCHIVE_SONG_META = {
       "compose": "ladyhood (Digz, Inc. Group)、Connexio (Digz, Inc. Group)",
       "arrange": "Connexio (Digz, Inc. Group)",
       "streamUrl": "https://nex-tone.link/BfJV4ukAw",
-      "image": "https://coverartarchive.org/release/321391b4-23a1-41d0-b570-3deb85c913b7/front-500"
+      "image": "song-jackets/8cc8a3d0695b6327f708.webp"
     },
     {
       "title": "「ねえ、言っちゃうよ。」",
@@ -1237,7 +1237,7 @@ window.ARCHIVE_SONG_META = {
       "arrange": "アオワイファイ",
       "videoUrl": "https://www.youtube.com/watch?v=ebTsJRw7e0c",
       "videoType": "公式MV",
-      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlXfi0dNU2NmL37XaX2J-xakOyZMbc5TluIgpy5uBDo8lSziN5zL0xijg&s=10"
+      "image": "song-jackets/a02aace19b2c153be62b.webp"
     },
     {
       "title": "ORDER FAKE",
@@ -1246,7 +1246,7 @@ window.ARCHIVE_SONG_META = {
       "lyrics": "にほしか",
       "compose": "にほしか",
       "arrange": "にほしか",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/3451901bcecd4838a7a7014640819e82/BNE_gakumasu-Temari-Tsukimura_JKT_fix1.jpg"
+      "image": "song-jackets/d66d39cb5879ce4822c7.webp"
     },
     {
       "title": "め",
@@ -1257,7 +1257,7 @@ window.ARCHIVE_SONG_META = {
       "arrange": "虻瀬犬",
       "videoUrl": "https://www.youtube.com/watch?v=lYafXo-rjU8",
       "videoType": "公式MV",
-      "image": "https://pimg.awa.io/v2/jacket/35677f0855d90c76e238.w630.h630.v1788864878.jpg"
+      "image": "song-jackets/720168b54a61cde5c151.webp"
     },
     {
       "title": "ワタシカワイイアヒルノコ",
@@ -1267,7 +1267,7 @@ window.ARCHIVE_SONG_META = {
       "compose": "椿山日南子 (Dream Monster)",
       "arrange": "椿山日南子 (Dream Monster)",
       "streamUrl": "https://nex-tone.link/biHdFdDxD",
-      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSq_5d7SXkblLB3HG59gbUk4WE2209ldBUFe5TmDwyzT-cIJDNYEwBxNMmY&s=10"
+      "image": "song-jackets/645e3b9f100a71b685ce.webp"
     },
     {
       "title": "Agitato",
@@ -1278,7 +1278,7 @@ window.ARCHIVE_SONG_META = {
       "arrange": "Ryo'LEFTY'Miyata",
       "videoUrl": "https://www.youtube.com/watch?v=hSg9Yb28vZA",
       "videoType": "公式MV",
-      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuNk2j7dEItBK0wOaociXa09L7i9NpbvK_XpSoA5CMTm820jeDITffbCU&s=10"
+      "image": "song-jackets/87bd07172c4702b1fa65.webp"
     },
     {
       "title": "Roar",
@@ -1289,7 +1289,7 @@ window.ARCHIVE_SONG_META = {
       "arrange": "BOYHOOD (Digz, Inc. Group)",
       "videoUrl": "https://www.youtube.com/watch?v=Mdyk3h5-TQE",
       "videoType": "公式MV",
-      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvJbTZf2Mu99421Wf9VRIxumUp8u1rtRGesv9EIzBjqZpVhnDFZ3kDKUo&s=10"
+      "image": "song-jackets/1244572a74ec779d42aa.webp"
     },
     {
       "title": "Private Glitter",
@@ -1299,12 +1299,12 @@ window.ARCHIVE_SONG_META = {
       "compose": "ユウフジシマ",
       "arrange": "ユウフジシマ",
       "streamUrl": "https://nex-tone.link/Q2HeF4f7u",
-      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJOWpOOR3AJMdbQoCc2INzulN1lUpM4861iMQo2OY_D6OO2e5eyeI-CP8&s=10"
+      "image": "song-jackets/cf4baea481e1488ade05.webp"
     },
     {
       "title": "慟哭のコンチェルト",
       "category": "ユニット",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/a898f55563624d1e8bf15d988e48fc6d/imas_duo_jkt_misuzu_temari%20(1).jpg?fm=webp&w=500",
+      "image": "song-jackets/15956945f82e3879178c.webp",
       "singer": "月村手毬・秦谷美鈴",
       "lyrics": "Neuron (Empty old City)",
       "compose": "Neuron (Empty old City)",
@@ -1320,7 +1320,7 @@ window.ARCHIVE_SONG_META = {
       "arrange": "MONJOE、HOHMIE",
       "videoUrl": "https://www.youtube.com/watch?v=kMGWOyHvOi0",
       "videoType": "公式MV",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/58aa6323faf541969174ecadb5a9270e/Unbalance_subscribe_jk%20(1).jpg"
+      "image": "song-jackets/aeda2fdfb7c5265b26f3.webp"
     },
     {
       "title": "濡羽色の薄明",
@@ -1330,7 +1330,7 @@ window.ARCHIVE_SONG_META = {
       "compose": "加藤冴人",
       "arrange": "加藤冴人",
       "streamUrl": "https://nex-tone.link/6tbEDNsuL",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/02c2872bb06e4e1ca673fe9470a869e9/261020_BNE_gakumasu-amaya-tsubame_JKT_fix2.jpg"
+      "image": "song-jackets/44dc3b29ba5b3bd28e38.webp"
     },
     {
       "title": "FANTASTIC GATHERING!",
@@ -1340,7 +1340,7 @@ window.ARCHIVE_SONG_META = {
       "compose": "Funk Uchino、SILLY TEMBA、BLOCKYYY",
       "arrange": "SILLY TEMBA、Funk Uchino",
       "streamUrl": "https://nex-tone.link/pPju4A8WE",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/7501729eb33a446ab04ba0f94dca02ea/imas_duo_jkt_sena_kotone%20(1).jpg"
+      "image": "song-jackets/9a97b8254bdce0d14539.webp"
     },
     {
       "title": "クロスファイア",
@@ -1350,12 +1350,12 @@ window.ARCHIVE_SONG_META = {
       "compose": "STEAKA",
       "arrange": "STEAKA",
       "streamUrl": "https://nex-tone.link/H4eWe4VmK",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/8b209176ecf240a095ba4a302962baa9/imas_duo_jkt_ume_saki%20(1).jpg"
+      "image": "song-jackets/5bd813c1eee5db2f6891.webp"
     },
     {
       "title": "メタモルフォーゼ",
       "category": "ソロ",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/df1d7b0b3ff74b8db2974caca68474a9/261019_imas_story_jkt_kanae%20%281%29.jpg",
+      "image": "song-jackets/1566eb8f4d2871ab70a0.webp",
       "lyrics": "竹内アンナ",
       "compose": "竹内アンナ",
       "arrange": "名村武",
