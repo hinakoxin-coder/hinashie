@@ -28,8 +28,8 @@ jobs:
           if ! git diff --quiet -- fukuoka-trip-deploy/archive-song-meta.js fukuoka-trip-deploy/setlist-data.js; then
             stamp=$(date -u +%Y%m%d%H%M)
             for file in fukuoka-trip-deploy/live-archive.html fukuoka-trip-deploy/tier-maker.html; do
-              sed -i -E "s@archive-song-meta[.]js[?]v=[^\"]+@archive-song-meta.js?v=local-\${stamp}@g" "$file"
-              sed -i -E "s@setlist-data[.]js[?]v=[^\"]+@setlist-data.js?v=local-\${stamp}@g" "$file"
+              sed -i -E "s@archive-song-meta[.]js[?]v=[^\"]+@archive-song-meta.js?v=local-${stamp}@g" "$file"
+              sed -i -E "s@setlist-data[.]js[?]v=[^\"]+@setlist-data.js?v=local-${stamp}@g" "$file"
             done
           fi
       - name: Commit successfully localized images
