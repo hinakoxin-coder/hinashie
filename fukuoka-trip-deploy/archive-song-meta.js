@@ -1336,6 +1336,17 @@ window.ARCHIVE_SONG_META = {
       "compose": "STEAKA",
       "arrange": "STEAKA",
       "streamUrl": "https://nex-tone.link/H4eWe4VmK"
+    },
+    {
+      "title": "メタモルフォーゼ",
+      "category": "ソロ",
+      "lyrics": "竹内アンナ",
+      "compose": "竹内アンナ",
+      "arrange": "名村武",
+      "singer": "氷渡香名江",
+      "streamUrl": "https://gakuen-label.idolmaster-official.jp/discography/wzcdpwcz14",
+      "videoUrl": "https://www.youtube.com/watch?v=Y_I_NOHVwzI",
+      "videoType": "公式MV"
     }
   ]
 };
