@@ -37,7 +37,7 @@ try{if(!image && normalize(title)===normalize('修楽旅行') && !versionApplied
 let derivedSinger='';try{if(typeof appliedIndex!=='undefined' && (!a.singer || String(a.singer).trim()==='')){const fixed=FIXED_LINEUPS.get(normalize(title));if(Array.isArray(fixed) && fixed[appliedIndex]){derivedSinger = fixed[appliedIndex].join('・')}}}catch(e){}let videoType='';if(versionApplied){videoUrl = a.videoUrl||m.videoUrl||a.videoUrl||'';videoType = a.videoType || (m.videoUrl?'公式動画':'');}else{const archiveMv = Boolean(a.videoUrl&&a.videoType==='公式MV');videoUrl = archiveMv ? a.videoUrl : (m.videoUrl||a.videoUrl||'');videoType = archiveMv ? '公式MV' : (a.videoType||(m.videoUrl?'公式動画':''));}
 const finalSinger = derivedSinger || a.singer || (m.suggested?m.suggested.join('・'): '');
 return {title:m.title||a.title||title,category:m.category||a.category||'',image:image,lyrics:m.lyrics||a.lyrics||'',compose:m.compose||a.compose||'',arrange:m.arrange||a.arrange||'',singer:finalSinger,streamUrl:streamUrl,videoUrl:videoUrl,videoType:videoType}}
-let mode='events',scope='fukuoka',memberFilters=new Set(),sort='count-desc',catalog='all',memberSort='total-desc',memberSongSort='count-desc';
+let mode='events',scope='all',memberFilters=new Set(),sort='count-desc',catalog='all',memberSort='total-desc',memberSongSort='count-desc';
 const memberByCast=new Map(H.members.map(m=>[m.cast,m]));
 const memberById=new Map(H.members.map(m=>[m.id,m]));
 const FUKUOKA_IDS=new Set(H.fukuokaMemberIds||['saki','temari','kotone','hiro','tsubame']);
@@ -79,10 +79,7 @@ const GAKUMAS_KEYS=new Set([...MASTER,...ARCHIVE_META].map(x=>normalize(x.title)
 const OTHER_BRAND_KEYS=new Set(['VOY@GER','CRYST@LOUD','GO MY WAY!!','READY!!','エージェント夜を往く'].map(normalize));
 const isGakumasKey=key=>GAKUMAS_KEYS.has(normalize(key))&&!OTHER_BRAND_KEYS.has(normalize(key));
 function relevantRows(ev){return ev.setlist.filter(row=>isRelevant(row,ev))}
-function eventMatchesScope(ev){
-  if(scope!=='fukuoka')return true;
-  return eventMembers(ev).some(m=>FUKUOKA_IDS.has(m.id))||relevantRows(ev).length>0;
-}
+function eventMatchesScope(ev){return true;}
 function updateScopeLabels(){
  const f=$('[data-scope="fukuoka"]'),a=$('[data-scope="all"]');
  if(!f||!a)return;
@@ -203,7 +200,7 @@ function renderEventCards(){
 	 group.events.sort(groupComparator);
 	 group.events.forEach(ev=>{const sub=eventSubgroup(ev);if(!subgroups.has(sub))subgroups.set(sub,[]);subgroups.get(sub).push(ev)});
 	 for(const events of subgroups.values())events.sort((a,b)=>compareEventsChronologically(a,b));
-	 const subMarkup=[...subgroups.entries()].map(([sub,events])=>`<div class="la-event-subgroup"><div class="la-event-subhead"><b>${esc(sub)}</b><span>${events.length}公演</span></div><div class="la-event-list">${events.map(ev=>{const rel=relevantRows(ev);return `<button class="la-event-row ${ev.external?'external':''}" data-event="${ev.id}"><span class="la-event-date"><b>${ev.date.slice(5).replace('-','.')}</b><small>${ev.date.slice(0,4)}</small></span><span class="la-event-row-main"><b>${esc(eventRowLabel(ev))}</b><small>${ev.venue?esc(ev.venue):'会場情報なし'}</small></span>${eventFaces(ev)}<span class="la-event-row-meta"><b>${ev.partial?`${ev.setlist.length}曲収録`:`${ev.setlist.length}曲`}</b><small>${ev.external?'外部公演':`福岡メンバー歌唱 ${rel.length}曲`}</small></span><span class="la-event-arrow">›</span></button>`}).join('')}</div></div>`).join('');
+	 const subMarkup=[...subgroups.entries()].map(([sub,events])=>`<div class="la-event-subgroup"><div class="la-event-subhead"><b>${esc(sub)}</b><span>${events.length}公演</span></div><div class="la-event-list">${events.map(ev=>{return `<button class="la-event-row ${ev.external?'external':''}" data-event="${ev.id}"><span class="la-event-date"><b>${ev.date.slice(5).replace('-','.')}</b><small>${ev.date.slice(0,4)}</small></span><span class="la-event-row-main"><b>${esc(eventRowLabel(ev))}</b><small>${ev.venue?esc(ev.venue):'会場情報なし'}</small></span>${eventFaces(ev)}<span class="la-event-row-meta"><b>${ev.partial?`${ev.setlist.length}曲収録`:`${ev.setlist.length}曲`}</b><small>${ev.external?'外部公演':`${ev.setlist.length}曲収録`}</small></span><span class="la-event-arrow">›</span></button>`}).join('')}</div></div>`).join('');
 	 return `<section class="la-event-family tone-${group.tone}"><header class="la-event-family-head"><div><small>${esc(group.kicker)}</small><h3>${esc(group.title)}</h3><p>${esc(eventDateRange(group.events))}</p></div><span>${group.events.length} LIVE</span></header><div class="la-event-family-body">${subMarkup}</div></section>`;
 	}).join('');
 	$$('[data-event]').forEach(b=>b.addEventListener('click',()=>openEvent(b.dataset.event)));
@@ -221,7 +218,7 @@ function resetSongFilters(){
 }
 function renderMemberFilter(){
  const w=$('#laMemberFilter');
- const members=scope==='fukuoka'?H.members.filter(m=>FUKUOKA_IDS.has(m.id)):H.members;
+ const members=H.members;
  const allowed=new Set(members.map(m=>m.id));
  memberFilters=new Set([...memberFilters].filter(id=>allowed.has(id)));
  const selected=[...memberFilters];
@@ -231,7 +228,7 @@ function renderMemberFilter(){
 }
 function songRows(){
  const q=($('#laSearch')?.value||'').trim().toLowerCase();let list=[...HISTORY.values()];
- if(scope==='fukuoka')list=list.filter(r=>[...r.members].some(id=>FUKUOKA_IDS.has(id)));
+
  if(catalog==='gakumas')list=list.filter(r=>isGakumasKey(r.title));
  if(memberFilters.size){const selected=[...memberFilters];list=list.filter(r=>r.items.some(item=>selected.every(id=>item.members.some(m=>m.id===id))))}
  if(q)list=list.filter(r=>r.title.toLowerCase().includes(q));
@@ -269,7 +266,7 @@ function openEvent(id){
  const ev=H.events.find(e=>e.id===id);if(!ev)return;let encore=false;
  const rows=ev.setlist.map((row,idx)=>{let divider='';if(row.encore&&!encore){encore=true;divider='<tr class="la-set-section"><td colspan="3"><span>ENCORE</span></td></tr>'}const ms=rowMembers(row,ev),memberFaces=performanceFaces(ms),display=songMeta(row.title)?.title||row.title,alt=altVocalBadge(row,ev);const jacket=imageTag(row.title,'la-jacket-img',row,ev);return `${divider}<tr class="la-set-table-row" data-event-song="${esc(normalize(row.title))}" data-row-index="${idx}" tabindex="0" role="button" aria-label="${esc(display)}の披露履歴を見る"><td class="la-table-no"><span>${esc(performancePosition(row))}</span></td><td class="la-table-song"><div class="la-song-row"><span class="la-jacket">${jacket}</span><div class="la-song-meta"><b>${esc(display)}</b>${alt}</div></div></td><td class="la-table-performer"><span class="la-performer-text">${esc(performerDisplay(row,ev))}</span>${memberFaces}</td></tr>`}).join('');
  const people=eventMembers(ev),peopleHtml=people.length?`<div class="la-detail-participants"><span>出演</span>${people.map(m=>`<div><img src="${esc(m.image)}" alt="${esc(m.idol)}"><b>${esc(m.idol)}</b></div>`).join('')}</div>`:ev.external?`<div class="la-detail-external">${esc(ev.externalLabel||'ゲスト・外部公演')}</div>`:'';
- $('#laEventDetail').innerHTML=`<div class="la-detail-hero"><small>${esc(ev.dateLabel)}${ev.venue?` / ${esc(ev.venue)}`:''}</small><h2>${esc(ev.series)} ${esc(ev.day)}</h2><div class="la-detail-stats"><span>${ev.partial?`${ev.setlist.length} SONG RECORDED`:`${ev.setlist.length} SONGS`}</span>${!ev.external?`<span>福岡メンバー歌唱 ${relevantRows(ev).length}曲</span>`:''}</div>${peopleHtml}</div><div class="la-set-table-wrap"><table class="la-set-table"><thead><tr><th>曲順</th><th>楽曲</th><th>歌唱</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+ $('#laEventDetail').innerHTML=`<div class="la-detail-hero"><small>${esc(ev.dateLabel)}${ev.venue?` / ${esc(ev.venue)}`:''}</small><h2>${esc(ev.series)} ${esc(ev.day)}</h2><div class="la-detail-stats"><span>${ev.partial?`${ev.setlist.length} SONG RECORDED`:`${ev.setlist.length} SONGS`}</span></div>${peopleHtml}</div><div class="la-set-table-wrap"><table class="la-set-table"><thead><tr><th>曲順</th><th>楽曲</th><th>歌唱</th></tr></thead><tbody>${rows}</tbody></table></div>`;
  $('#laEventDetail').querySelectorAll('[data-event-song]').forEach(row=>{const open=()=>openSong(row.dataset.eventSong,{returnEventId:ev.id,rowIndex:row.dataset.rowIndex});row.addEventListener('click',open);row.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});openModal('laEventModal')
 }
 function openSong(key,nav={}){
@@ -301,7 +298,7 @@ function openSong(key,nav={}){
  $('#laSongDetail [data-return-event]')?.addEventListener('click',e=>{const id=e.currentTarget.dataset.returnEvent;closeModal('laSongModal');openEvent(id)});
  openModal('laSongModal');
 }
-function currentScopeMembers(){return scope==='fukuoka'?H.members.filter(m=>FUKUOKA_IDS.has(m.id)):H.members}
+function currentScopeMembers(){return H.members}
 function memberStats(memberId){
  const songs=new Map(),events=new Set();let total=0;
  for(const ev of H.events){for(const row of ev.setlist){const key=normalize(row.title);if(catalog==='gakumas'&&!isGakumasKey(key))continue;const ms=rowMembers(row,ev);if(!ms.some(m=>m.id===memberId))continue;total++;events.add(ev.id);if(!songs.has(key))songs.set(key,{key,title:HISTORY.get(key)?.title||key,count:0,latest:'',items:[]});const rec=songs.get(key);rec.count++;rec.items.push({event:ev,row});if(!rec.latest||Date.parse(ev.date)>Date.parse(rec.latest))rec.latest=ev.date}}
