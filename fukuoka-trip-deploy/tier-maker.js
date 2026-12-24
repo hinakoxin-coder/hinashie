@@ -185,7 +185,7 @@
       });
     };
     setlist.forEach(song => add(song,2));
-    archive.forEach(song => add(song,1));
+    archive.forEach(song => add(song,3));
     return [...merged.values()].sort((a,b)=>a.order-b.order).map(song => ({
       id:`song-${hashText(song.key)}`,
       mode:'songs',
