@@ -17,8 +17,6 @@
     'setlist-predict.html': ['セトリ予想','setlist'],
     'live-archive.html': ['ライブ履歴','archive'],
     'tier-maker.html': ['ティア表スタジオ','play'],
-    'music-lab.html': ['楽曲研究室','music'],
-    'story-lab.html': ['ストーリー研究室','story'],
     'feature-ainoshima.html': ['聖地巡礼','feature']
   };
 
@@ -50,13 +48,13 @@
   root.innerHTML = `
     <div class="ph-nav-backdrop" data-ph-close aria-hidden="true"></div>
 
-    <aside class="ph-nav-drawer" id="phNavDrawer" aria-hidden="true" aria-label="初星学園プロデューサー手帳 共通メニュー">
+    <aside class="ph-nav-drawer" id="phNavDrawer" aria-hidden="true" aria-label="福岡遠征 共通メニュー">
       <div class="ph-nav-head">
         <div class="ph-nav-head-main">
           <span class="ph-nav-mark">P</span>
           <div>
             <small>PRODUCER HANDBOOK</small>
-            <b>初星学園プロデューサー手帳 メニュー</b>
+            <b>福岡遠征メニュー</b>
             <span class="ph-nav-page-label">現在：${pageLabel}</span>
           </div>
         </div>
@@ -65,16 +63,12 @@
 
       <div class="ph-nav-body">
         <section class="ph-nav-group">
-          <div class="ph-nav-group-label">SITE</div>
+          <div class="ph-nav-group-label">MAIN</div>
           <a class="ph-nav-item" data-active="${active('home')}" href="${internal('main.html')}">
             <span class="ph-nav-icon">⌂</span>
-            <span class="ph-nav-copy"><b>ホーム</b><em>サイトのトップへ</em></span>
+            <span class="ph-nav-copy"><b>ホーム</b><em>遠征ポータルへ戻る</em></span>
             <span class="ph-nav-arrow">›</span>
           </a>
-        </section>
-
-        <section class="ph-nav-group">
-          <div class="ph-nav-group-label">遠征 / 福岡遠征</div>
           <a class="ph-nav-item ph-nav-item-primary" data-active="${active('schedule')}" id="scheduleNavLink" href="${internal('schedule.html')}">
             <span class="ph-nav-icon">📅</span>
             <span class="ph-nav-copy"><small>SCHEDULE</small><b>遠征スケジュール</b><em>最優先・旅程を確認</em></span>
@@ -85,10 +79,6 @@
             <span class="ph-nav-copy"><small>PACKING</small><b>持ち物チェック</b><em>時期に応じて準備</em></span>
             <span class="ph-nav-arrow">›</span>
           </a>
-        </section>
-
-          <a class="ph-nav-item" data-active="${active('map')}" id="mapNavLink" href="${internal('map.html')}"><span class="ph-nav-icon">🗺️</span><span class="ph-nav-copy"><b>マップ・飲食スポット</b><em>福岡の現地情報</em></span><span class="ph-nav-arrow">›</span></a>
-          <a class="ph-nav-item" data-active="${active('risk')}" id="riskNavLink" href="${internal('risk.html')}"><span class="ph-nav-icon">🛡️</span><span class="ph-nav-copy"><b>遠征リスク対策</b><em>天候・交通・宿泊</em></span><span class="ph-nav-arrow">›</span></a>
         </section>
 
         <section class="ph-nav-group ph-nav-performer-group">
@@ -134,18 +124,26 @@
         </section>
 
         <section class="ph-nav-group">
-          <div class="ph-nav-group-label">福岡遠征 / 予約</div>
+          <div class="ph-nav-group-label">福岡で使う</div>
+          <a class="ph-nav-item" data-active="${active('map')}" id="mapNavLink" href="${internal('map.html')}">
+            <span class="ph-nav-icon">🗺️</span>
+            <span class="ph-nav-copy"><b>マップ・飲食スポット</b><em>現地で必要な時に開く</em></span>
+            <span class="ph-nav-arrow">›</span>
+          </a>
+        </section>
+
+        <section class="ph-nav-group">
+          <div class="ph-nav-group-label">遠征管理</div>
+          <a class="ph-nav-item" data-active="${active('risk')}" id="riskNavLink" href="${internal('risk.html')}">
+            <span class="ph-nav-icon">🛡️</span>
+            <span class="ph-nav-copy"><b>遠征リスク対策</b><em>天候・交通・宿泊に問題がある時</em></span>
+            <span class="ph-nav-arrow">›</span>
+          </a>
           <a class="ph-nav-item" id="rakuten-travel-btn" href="https://package.travel.rakuten.co.jp/anarsv/app/p/gfp110/init?cdDpYoyakuKanri=RA12461177767333177" target="_blank" rel="noopener">
             <span class="ph-nav-icon">🏨</span>
             <span class="ph-nav-copy"><b>楽天トラベル</b><em>予約内容の確認</em></span>
             <span class="ph-nav-arrow">↗</span>
           </a>
-        </section>
-
-        <section class="ph-nav-group">
-          <div class="ph-nav-group-label">研究室 / 開発中</div>
-          <a class="ph-nav-item" data-active="${active('music')}" href="${internal('music-lab.html')}"><span class="ph-nav-icon">♫</span><span class="ph-nav-copy"><b>楽曲研究室</b><em>作詞・作曲・編曲を調べる</em></span><span class="ph-nav-arrow">›</span></a>
-          <a class="ph-nav-item" data-active="${active('story')}" href="${internal('story-lab.html')}"><span class="ph-nav-icon">◇</span><span class="ph-nav-copy"><b>ストーリー研究室</b><em>コミュ・関係性の研究</em></span><span class="ph-nav-arrow">›</span></a>
         </section>
 
         <section class="ph-nav-group">
@@ -181,22 +179,15 @@
           <span class="ph-global-brand-mark">P</span>
           <span class="ph-global-brand-copy">
             <small>PRODUCER HANDBOOK</small>
-            <b>初星学園プロデューサー手帳</b>
+            <b>福岡遠征プラン</b>
           </span>
         </a>
 
         <nav class="ph-global-links" aria-label="主要ページ">
-          <a data-active="${active('home')}" href="${internal('main.html')}">⌂ <b>ホーム</b></a>
-          <details class="ph-global-trip" data-active="${['schedule','checklist','map','risk'].includes(pageKey)?'true':'false'}">
-            <summary>✈ <b>遠征</b><span>⌄</span></summary>
-            <div class="ph-global-live-menu">
-              <a href="${internal('main.html')}"><span>✈</span><div><b>福岡遠征</b><small>遠征手帳</small></div><i>›</i></a>
-              <a href="${internal('schedule.html')}"><span>📅</span><div><b>スケジュール</b></div><i>›</i></a>
-              <a href="${internal('checklist.html')}"><span>🧳</span><div><b>持ち物</b></div><i>›</i></a>
-              <a href="${internal('risk.html')}"><span>🛡️</span><div><b>リスク</b></div><i>›</i></a>
-              <a href="${internal('map.html')}"><span>🗺️</span><div><b>マップ</b></div><i>›</i></a>
-            </div>
-          </details>
+          <a data-active="${active('schedule')}" href="${internal('schedule.html')}">📅 <b>スケジュール</b></a>
+          <a data-active="${active('checklist')}" href="${internal('checklist.html')}">🧳 <b>持ち物</b></a>
+          <a data-active="${active('map')}" href="${internal('map.html')}">🗺️ <b>マップ</b></a>
+          <a data-active="${active('risk')}" href="${internal('risk.html')}">🛡️ <b>リスク</b></a>
           <a class="ph-global-performer" data-active="${active('produce')}" href="${internal('producer-select.html')}">✦ <b>IDOL / CAST</b></a>
           <details class="ph-global-live" data-active="${liveActive}">
             <summary>🎤 <b>LIVE</b><span>⌄</span></summary>
@@ -301,7 +292,7 @@
   // Desktop: keep dropdowns open while the pointer is on the trigger OR menu.
   // Mobile/touch keeps native <details> tap behavior.
   const desktopHover = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 901px)');
-  root.querySelectorAll('.ph-global-live,.ph-global-play,.ph-global-trip').forEach(details => {
+  root.querySelectorAll('.ph-global-live,.ph-global-play').forEach(details => {
     let closeTimer = 0;
     const cancelClose = () => { clearTimeout(closeTimer); closeTimer = 0; };
     const openOnHover = () => { if (!desktopHover.matches) return; cancelClose(); details.open = true; };
