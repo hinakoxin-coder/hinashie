@@ -1213,7 +1213,8 @@ window.ARCHIVE_SONG_META = {
       "lyrics": "早川博隆",
       "compose": "早川博隆、広島拓弥",
       "arrange": "広島拓弥",
-      "streamUrl": "https://nex-tone.link/pQRHupBzS"
+      "streamUrl": "https://nex-tone.link/pQRHupBzS",
+      "image": "https://rebrast.com/wp-content/uploads/2026/09/22349-scaled.jpg"
     },
     {
       "title": "nazonazo",
@@ -1233,7 +1234,8 @@ window.ARCHIVE_SONG_META = {
       "compose": "アオワイファイ",
       "arrange": "アオワイファイ",
       "videoUrl": "https://www.youtube.com/watch?v=ebTsJRw7e0c",
-      "videoType": "公式MV"
+      "videoType": "公式MV",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlXfi0dNU2NmL37XaX2J-xakOyZMbc5TluIgpy5uBDo8lSziN5zL0xijg&s=10"
     },
     {
       "title": "ORDER FAKE",
@@ -1262,7 +1264,8 @@ window.ARCHIVE_SONG_META = {
       "lyrics": "八城雄太",
       "compose": "椿山日南子 (Dream Monster)",
       "arrange": "椿山日南子 (Dream Monster)",
-      "streamUrl": "https://nex-tone.link/biHdFdDxD"
+      "streamUrl": "https://nex-tone.link/biHdFdDxD",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSq_5d7SXkblLB3HG59gbUk4WE2209ldBUFe5TmDwyzT-cIJDNYEwBxNMmY&s=10"
     },
     {
       "title": "Agitato",
@@ -1272,7 +1275,8 @@ window.ARCHIVE_SONG_META = {
       "compose": "Ryo'LEFTY'Miyata",
       "arrange": "Ryo'LEFTY'Miyata",
       "videoUrl": "https://www.youtube.com/watch?v=hSg9Yb28vZA",
-      "videoType": "公式MV"
+      "videoType": "公式MV",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuNk2j7dEItBK0wOaociXa09L7i9NpbvK_XpSoA5CMTm820jeDITffbCU&s=10"
     },
     {
       "title": "Roar",
@@ -1282,7 +1286,8 @@ window.ARCHIVE_SONG_META = {
       "compose": "BOYHOOD (Digz, Inc. Group)",
       "arrange": "BOYHOOD (Digz, Inc. Group)",
       "videoUrl": "https://www.youtube.com/watch?v=Mdyk3h5-TQE",
-      "videoType": "公式MV"
+      "videoType": "公式MV",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvJbTZf2Mu99421Wf9VRIxumUp8u1rtRGesv9EIzBjqZpVhnDFZ3kDKUo&s=10"
     },
     {
       "title": "Private Glitter",
@@ -1291,7 +1296,8 @@ window.ARCHIVE_SONG_META = {
       "lyrics": "みさつん",
       "compose": "ユウフジシマ",
       "arrange": "ユウフジシマ",
-      "streamUrl": "https://nex-tone.link/Q2HeF4f7u"
+      "streamUrl": "https://nex-tone.link/Q2HeF4f7u",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJOWpOOR3AJMdbQoCc2INzulN1lUpM4861iMQo2OY_D6OO2e5eyeI-CP8&s=10"
     },
     {
       "title": "慟哭のコンチェルト",
@@ -1311,7 +1317,8 @@ window.ARCHIVE_SONG_META = {
       "compose": "MONJOE",
       "arrange": "MONJOE、HOHMIE",
       "videoUrl": "https://www.youtube.com/watch?v=kMGWOyHvOi0",
-      "videoType": "公式MV"
+      "videoType": "公式MV",
+      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/58aa6323faf541969174ecadb5a9270e/Unbalance_subscribe_jk%20(1).jpg"
     },
     {
       "title": "濡羽色の薄明",
@@ -1320,7 +1327,8 @@ window.ARCHIVE_SONG_META = {
       "lyrics": "モリタコータ",
       "compose": "加藤冴人",
       "arrange": "加藤冴人",
-      "streamUrl": "https://nex-tone.link/6tbEDNsuL"
+      "streamUrl": "https://nex-tone.link/6tbEDNsuL",
+      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/02c2872bb06e4e1ca673fe9470a869e9/261020_BNE_gakumasu-amaya-tsubame_JKT_fix2.jpg"
     },
     {
       "title": "FANTASTIC GATHERING!",
@@ -1329,7 +1337,8 @@ window.ARCHIVE_SONG_META = {
       "lyrics": "Funk Uchino",
       "compose": "Funk Uchino、SILLY TEMBA、BLOCKYYY",
       "arrange": "SILLY TEMBA、Funk Uchino",
-      "streamUrl": "https://nex-tone.link/pPju4A8WE"
+      "streamUrl": "https://nex-tone.link/pPju4A8WE",
+      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/7501729eb33a446ab04ba0f94dca02ea/imas_duo_jkt_sena_kotone%20(1).jpg"
     },
     {
       "title": "クロスファイア",
@@ -1338,7 +1347,8 @@ window.ARCHIVE_SONG_META = {
       "lyrics": "STEAKA",
       "compose": "STEAKA",
       "arrange": "STEAKA",
-      "streamUrl": "https://nex-tone.link/H4eWe4VmK"
+      "streamUrl": "https://nex-tone.link/H4eWe4VmK",
+      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/8b209176ecf240a095ba4a302962baa9/imas_duo_jkt_ume_saki%20(1).jpg"
     },
     {
       "title": "メタモルフォーゼ",
