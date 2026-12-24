@@ -5,6 +5,22 @@ const raw=fs.readFileSync(file,'utf8'),start=raw.indexOf('{'),end=raw.lastIndexO
 const data=JSON.parse(raw.slice(start,end));
 const norm=s=>String(s||'').normalize('NFKC').replace(/\s+/g,'').toLowerCase();
 const missing=new Map(data.songs.filter(x=>!x.image).map(x=>[norm(x.title),x]));
+// Search the Apple Music catalog directly by song title rather than relying on artist-page links.
+// Only accept an exact track title and a Gakuen Idolmaster artist association.
+for(const song of missing.values()){
+ try{
+  const url='https://itunes.apple.com/search?'+new URLSearchParams({term:song.title+' 学園アイドルマスター',country:'jp',media:'music',entity:'song',limit:'100'});
+  const response=await fetch(url,{headers:{'User-Agent':'HinaShieArtworkSync/1.0'}});
+  if(!response.ok())continue;
+  const body=await response.json();
+  const hits=(body.results||[]).filter(x=>norm(x.trackName)===norm(song.title)&&/初星学園|学園アイドルマスター|藤田ことね|月村手毬|花海|紫雲|倉本|十王|秦谷|雨夜|篠澤|葛城|有村|氷渡/.test([x.artistName,x.collectionArtistName].join(' ')));
+  const covers=[...new Set(hits.map(x=>x.artworkUrl100).filter(Boolean))];
+  if(covers.length!==1){results.push({song:song.title,source:'Apple Music',status:'ambiguous_or_missing',count:covers.length});continue}
+  const image=covers[0].replace(/\\/100x100bb\\./,'/600x600bb.');
+  const test=await fetch(image,{method:'HEAD'});
+  if(test.ok&&(test.headers.get('content-type')||'').startsWith('image/'))matched.set(norm(song.title),{image,source:'Apple Music',page:hits[0].trackViewUrl});
+ }catch(e){results.push({song:song.title,source:'Apple Music',status:'error',message:String(e).slice(0,150)})}
+}
 const browser=await chromium.launch({headless:true});
 const page=await browser.newPage();
 const results=[],matched=new Map();
