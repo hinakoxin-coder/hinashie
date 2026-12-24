@@ -1,4 +1,3 @@
-// BUILD: v5.52-fukui-day2-song-meta-20260821
 window.ARCHIVE_SONG_META = {
   "songs": [
     {
@@ -1243,7 +1242,7 @@ window.ARCHIVE_SONG_META = {
       "lyrics": "にほしか",
       "compose": "にほしか",
       "arrange": "にほしか",
-      "image": "https://coverartarchive.org/release/2996c4a3-12f2-4655-b8c2-7337d4895cc7/front-500"
+      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/3451901bcecd4838a7a7014640819e82/BNE_gakumasu-Temari-Tsukimura_JKT_fix1.jpg"
     },
     {
       "title": "め",
