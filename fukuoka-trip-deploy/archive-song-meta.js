@@ -1194,6 +1194,18 @@ window.ARCHIVE_SONG_META = {
       "streamUrl": "https://nex-tone.link/yDeeBLX2b",
       "videoUrl": "https://youtu.be/v4ccewrVBNI?si=P7ElduW77_lf5JkM",
       "videoType": "YouTube"
+    },
+    {
+      "title": "海奏ララバイ",
+      "category": "ソロ",
+      "lyrics": "nakotanmaru",
+      "compose": "PIKASONIC",
+      "arrange": "PIKASONIC",
+      "singer": "秦谷美鈴",
+      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/c3ff701027ff46bb8342cb0823612916/11_BNE_gakumasu-misuzu-hataya_JKT_fix1.png?fm=webp&w=500",
+      "streamUrl": "https://nex-tone.link/VmAguTaMK",
+      "videoUrl": "https://www.youtube.com/watch?v=MRIGyEg6qps",
+      "videoType": "公式MV"
     }
   ]
 };
