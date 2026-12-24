@@ -182,7 +182,7 @@ h1 .title-line+ .title-line{margin-left:.08em}
     </div>
   </section>
 
-  
+  <div class="countdown"><b id="daysLeft">--</b><span id="daysLabel">DAYS TO GO</span></div>
 
   <div class="selector-wrap">
     <section class="selector" aria-labelledby="selectTitle">
@@ -238,7 +238,7 @@ function openHandbook(button,userKey){
   document.body.style.overflow='hidden';
   setTimeout(()=>{location.href=`main.html?user=${encodeURIComponent(userKey)}`},1250);
 }
-markLast();
+updateCountdown();markLast();
 </script>
 </body>
 </html>
