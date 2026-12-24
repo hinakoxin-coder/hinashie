@@ -192,8 +192,7 @@
       name:song.title,
       sub:song.singer || song.category,
       category:song.category,
-      group:songGroup(song.category || (song.singer && /^(有村麻央|花海佑芽)$/.test(song.singer) ? 'ソロ' : '')),
-      // Always resolve these canonical solo tracks from their authoritative metadata.
+      group: /^(L'Espoir|春と光)$/.test(song.title) ? 'solo' : songGroup(song.category),
       image:song.image || '',
       focus:'50% 50%',
       zoom:1
