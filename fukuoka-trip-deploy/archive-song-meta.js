@@ -1223,7 +1223,8 @@ window.ARCHIVE_SONG_META = {
       "lyrics": "ladyhood (Digz, Inc. Group)",
       "compose": "ladyhood (Digz, Inc. Group)、Connexio (Digz, Inc. Group)",
       "arrange": "Connexio (Digz, Inc. Group)",
-      "streamUrl": "https://nex-tone.link/BfJV4ukAw"
+      "streamUrl": "https://nex-tone.link/BfJV4ukAw",
+      "image": "https://coverartarchive.org/release/321391b4-23a1-41d0-b570-3deb85c913b7/front-500"
     },
     {
       "title": "「ねえ、言っちゃうよ。」",
@@ -1241,7 +1242,8 @@ window.ARCHIVE_SONG_META = {
       "singer": "月村手毬",
       "lyrics": "にほしか",
       "compose": "にほしか",
-      "arrange": "にほしか"
+      "arrange": "にほしか",
+      "image": "https://coverartarchive.org/release/2996c4a3-12f2-4655-b8c2-7337d4895cc7/front-500"
     },
     {
       "title": "め",
@@ -1251,7 +1253,8 @@ window.ARCHIVE_SONG_META = {
       "compose": "虻瀬犬",
       "arrange": "虻瀬犬",
       "videoUrl": "https://www.youtube.com/watch?v=lYafXo-rjU8",
-      "videoType": "公式MV"
+      "videoType": "公式MV",
+      "image": "https://pimg.awa.io/v2/jacket/35677f0855d90c76e238.w630.h630.v1788864878.jpg"
     },
     {
       "title": "ワタシカワイイアヒルノコ",
