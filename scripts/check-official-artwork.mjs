@@ -16,7 +16,7 @@ for(const song of missing.values()){
   const hits=(body.results||[]).filter(x=>norm(x.trackName)===norm(song.title)&&/初星学園|学園アイドルマスター|藤田ことね|月村手毬|花海|紫雲|倉本|十王|秦谷|雨夜|篠澤|葛城|有村|氷渡/.test([x.artistName,x.collectionArtistName].join(' ')));
   const covers=[...new Set(hits.map(x=>x.artworkUrl100).filter(Boolean))];
   if(covers.length!==1){results.push({song:song.title,source:'Apple Music',status:'ambiguous_or_missing',count:covers.length});continue}
-  const image=covers[0].replace(/\\/100x100bb\\./,'/600x600bb.');
+  const image=covers[0].replace('100x100bb.','600x600bb.');
   const test=await fetch(image,{method:'HEAD'});
   if(test.ok&&(test.headers.get('content-type')||'').startsWith('image/'))matched.set(norm(song.title),{image,source:'Apple Music',page:hits[0].trackViewUrl});
  }catch(e){results.push({song:song.title,source:'Apple Music',status:'error',message:String(e).slice(0,150)})}
