@@ -179,7 +179,7 @@
         title: priority >= current.priority ? title : current.title,
         category: source.category || current.category || 'その他',
         singer: singer || current.singer || '',
-        image: source.image || current.image || '',
+        image: (priority >= current.priority ? (source.image || current.image) : (current.image || source.image)) || '',
         note: source.note || current.note || '',
         priority:Math.max(priority,current.priority)
       });
