@@ -1340,7 +1340,7 @@ window.ARCHIVE_SONG_META = {
     {
       "title": "メタモルフォーゼ",
       "category": "ソロ",
-      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/df1d7b0b3ff74b8db2974caca68474a9/261019_imas_story_jkt_kanae%20%281%29.jpg?fm=webp&w=500",
+      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/df1d7b0b3ff74b8db2974caca68474a9/261019_imas_story_jkt_kanae%20%281%29.jpg",
       "lyrics": "竹内アンナ",
       "compose": "竹内アンナ",
       "arrange": "名村武",
