@@ -331,7 +331,7 @@
     if (!item.image) return fallback;
     const immediate=variant==='tier'||variant==='picker';
     const loading=immediate?'eager':'lazy',decoding=variant==='tier'?'sync':'async';
-    return `${fallback}<img src="${esc(item.image)}" alt="" loading="${loading}" decoding="${decoding}" style="${style}">`;
+    return `${fallback}<img src="${esc(item.image)}" alt="" loading="${loading}" decoding="${decoding}" referrerpolicy="no-referrer" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='https://wsrv.nl/?url='+encodeURIComponent(this.src)+'&amp;w=500&amp;h=500&amp;fit=cover';}else{this.remove();}" style="${style}">`;
   }
 
   function tierItemMarkup(item) {
