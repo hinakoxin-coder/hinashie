@@ -49,7 +49,7 @@
     { id:'nadeshiko', name:'藍井撫子', cast:'若井 友希', group:'kyokugetsu', image:'tier-assets/idol-nadeshiko.png', focus:'50% 28%', zoom:1.08 },
     { id:'gekka', name:'白草月花', cast:'芹澤 優', group:'kyokugetsu', image:'tier-assets/idol-gekka.png', focus:'50% 28%', zoom:1.08 },
     { id:'yu', name:'真城優', cast:'村田 綾香', group:'hatsuboshi-general', image:'tier-assets/idol-yu.png', focus:'50% 26%', zoom:1.08 },
-    { id:'kanae', name:'氷渡香名江', cast:'安倍 彩野夏', group:'hatsuboshi-general', image:'tier-assets/idol-kanae.png', focus:'50% 26%', zoom:1.08 },
+    { id:'kanae', name:'氷渡香名江', cast:'安倍 彩野夏', group:'hatsuboshi-idol', image:'tier-assets/idol-kanae.png', focus:'50% 26%', zoom:1.08 },
     { id:'asari', name:'根緒 亜紗里', cast:'古賀 葵', group:'hatsuboshi-teacher', image:'tier-assets/idol-asari.png', focus:'50% 30%', zoom:1.04 }
   ];
   const CAST_ITEMS = [
@@ -71,7 +71,7 @@
     { id:'yuki', name:'若井 友希', role:'藍井撫子 役', group:'kyokugetsu', image:'https://pbs.twimg.com/media/HKx-zgqbcAA7MUO?format=jpg&name=large', focus:'50% 25%', zoom:1.1 },
     { id:'serizawa', name:'芹澤 優', role:'白草月花 役', group:'kyokugetsu', image:'https://pbs.twimg.com/media/HNmJ_YzbwAA1Pns?format=jpg&name=large', focus:'50% 24%', zoom:1.1 },
     { id:'ayaka', name:'村田 綾香', role:'真城優 役', group:'hatsuboshi-general', image:'https://pbs.twimg.com/media/G1Ss81AbQAYoVyK?format=jpg&name=large', focus:'50% 27%', zoom:1.08 },
-    { id:'ayanoka', name:'安倍 彩野夏', role:'氷渡香名江 役', group:'hatsuboshi-general', image:'https://pbs.twimg.com/media/HKiS2mDbIAISvP_?format=jpg&name=large', focus:'50% 26%', zoom:1.08 },
+    { id:'ayanoka', name:'安倍 彩野夏', role:'氷渡香名江 役', group:'hatsuboshi-idol', image:'https://pbs.twimg.com/media/HKiS2mDbIAISvP_?format=jpg&name=large', focus:'50% 26%', zoom:1.08 },
     { id:'aoi-koga', name:'古賀 葵', role:'根緒 亜紗里 役', group:'hatsuboshi-teacher', image:'tier-assets/cast-aoi-koga.jpg', focus:'50% 25%', zoom:1.08 }
   ];
   CAST_ITEMS.forEach(item => { if (!item.group) item.group='hatsuboshi-idol'; });
