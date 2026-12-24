@@ -30,7 +30,7 @@ function songMeta(title,row,ev){const key=normalize(title);let a=Object.assign({
       }
     }
   }catch(e){}
-let image = versionApplied ? (a.image||m.image||'') : (m.image||a.image||'');const streamUrl = versionApplied ? (a.streamUrl||m.streamUrl||'') : (m.streamUrl||a.streamUrl||'');let videoUrl='';
+let image = a.image||m.image||''; // Central artwork metadata takes precedence; setlist is legacy fallback.const streamUrl = versionApplied ? (a.streamUrl||m.streamUrl||'') : (m.streamUrl||a.streamUrl||'');let videoUrl='';
 // fallback for 修楽旅行 default jacket when master lacks image (syugaku_ryokou_jacket.png)
 try{if(!image && normalize(title)===normalize('修楽旅行') && !versionApplied){image = 'syugaku_ryokou_jacket.png'}}catch(e){}
 // If a version was applied but it didn't specify singer, try to derive singer from FIXED_LINEUPS for that title
