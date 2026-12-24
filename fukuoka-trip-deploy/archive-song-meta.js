@@ -1206,6 +1206,136 @@ window.ARCHIVE_SONG_META = {
       "streamUrl": "https://nex-tone.link/VmAguTaMK",
       "videoUrl": "https://www.youtube.com/watch?v=MRIGyEg6qps",
       "videoType": "公式MV"
+    },
+    {
+      "title": "神かわいい",
+      "category": "ソロ",
+      "singer": "藤田ことね",
+      "lyrics": "早川博隆",
+      "compose": "早川博隆、広島拓弥",
+      "arrange": "広島拓弥",
+      "streamUrl": "https://nex-tone.link/pQRHupBzS"
+    },
+    {
+      "title": "nazonazo",
+      "category": "ソロ",
+      "singer": "花海咲季",
+      "lyrics": "ladyhood (Digz, Inc. Group)",
+      "compose": "ladyhood (Digz, Inc. Group)、Connexio (Digz, Inc. Group)",
+      "arrange": "Connexio (Digz, Inc. Group)",
+      "streamUrl": "https://nex-tone.link/BfJV4ukAw"
+    },
+    {
+      "title": "「ねえ、言っちゃうよ。」",
+      "category": "ユニット",
+      "singer": "初星学園（月村手毬・十王星南・秦谷美鈴）",
+      "lyrics": "アオワイファイ",
+      "compose": "アオワイファイ",
+      "arrange": "アオワイファイ",
+      "videoUrl": "https://www.youtube.com/watch?v=ebTsJRw7e0c",
+      "videoType": "公式MV"
+    },
+    {
+      "title": "ORDER FAKE",
+      "category": "ソロ",
+      "singer": "月村手毬",
+      "lyrics": "にほしか",
+      "compose": "にほしか",
+      "arrange": "にほしか"
+    },
+    {
+      "title": "め",
+      "category": "ソロ",
+      "singer": "篠澤広",
+      "lyrics": "虻瀬犬",
+      "compose": "虻瀬犬",
+      "arrange": "虻瀬犬",
+      "videoUrl": "https://www.youtube.com/watch?v=lYafXo-rjU8",
+      "videoType": "公式MV"
+    },
+    {
+      "title": "ワタシカワイイアヒルノコ",
+      "category": "ソロ",
+      "singer": "倉本千奈",
+      "lyrics": "八城雄太",
+      "compose": "椿山日南子 (Dream Monster)",
+      "arrange": "椿山日南子 (Dream Monster)",
+      "streamUrl": "https://nex-tone.link/biHdFdDxD"
+    },
+    {
+      "title": "Agitato",
+      "category": "ユニット",
+      "singer": "初星学園（花海咲季・葛城リーリヤ・花海佑芽）",
+      "lyrics": "Ryo'LEFTY'Miyata",
+      "compose": "Ryo'LEFTY'Miyata",
+      "arrange": "Ryo'LEFTY'Miyata",
+      "videoUrl": "https://www.youtube.com/watch?v=hSg9Yb28vZA",
+      "videoType": "公式MV"
+    },
+    {
+      "title": "Roar",
+      "category": "ソロ",
+      "singer": "十王星南",
+      "lyrics": "BOYHOOD (Digz, Inc. Group)",
+      "compose": "BOYHOOD (Digz, Inc. Group)",
+      "arrange": "BOYHOOD (Digz, Inc. Group)",
+      "videoUrl": "https://www.youtube.com/watch?v=Mdyk3h5-TQE",
+      "videoType": "公式MV"
+    },
+    {
+      "title": "Private Glitter",
+      "category": "ソロ",
+      "singer": "紫雲清夏",
+      "lyrics": "みさつん",
+      "compose": "ユウフジシマ",
+      "arrange": "ユウフジシマ",
+      "streamUrl": "https://nex-tone.link/Q2HeF4f7u"
+    },
+    {
+      "title": "慟哭のコンチェルト",
+      "category": "ユニット",
+      "singer": "月村手毬・秦谷美鈴",
+      "lyrics": "Neuron (Empty old City)",
+      "compose": "Neuron (Empty old City)",
+      "arrange": "Neuron (Empty old City)",
+      "streamUrl": "https://nex-tone.link/HpEQwWiuZ"
+    },
+    {
+      "title": "アンバランス",
+      "category": "ユニット",
+      "singer": "有村麻央・雨夜燕",
+      "lyrics": "MONJOE",
+      "compose": "MONJOE",
+      "arrange": "MONJOE、HOHMIE",
+      "videoUrl": "https://www.youtube.com/watch?v=kMGWOyHvOi0",
+      "videoType": "公式MV"
+    },
+    {
+      "title": "濡羽色の薄明",
+      "category": "ソロ",
+      "singer": "雨夜燕",
+      "lyrics": "モリタコータ",
+      "compose": "加藤冴人",
+      "arrange": "加藤冴人",
+      "streamUrl": "https://nex-tone.link/6tbEDNsuL"
+    },
+    {
+      "title": "FANTASTIC GATHERING!",
+      "category": "ユニット",
+      "singer": "藤田ことね・十王星南",
+      "lyrics": "Funk Uchino",
+      "compose": "Funk Uchino、SILLY TEMBA、BLOCKYYY",
+      "arrange": "SILLY TEMBA、Funk Uchino",
+      "streamUrl": "https://nex-tone.link/pPju4A8WE"
+    },
+    {
+      "title": "クロスファイア",
+      "category": "ユニット",
+      "singer": "花海咲季・花海佑芽",
+      "lyrics": "STEAKA",
+      "compose": "STEAKA",
+      "arrange": "STEAKA",
+      "streamUrl": "https://nex-tone.link/H4eWe4VmK"
     }
   ]
 };
