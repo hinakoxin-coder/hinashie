@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1328">
+  <title>PRODUCE SELECT｜学マス福岡遠征</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Kaisei+Decol:wght@500;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site-nav.css?v=15.4">
+  <link rel="stylesheet" href="producer-select.css?v=2-14">
+  <script src="site-nav.js?v=15.4" defer></script>
+</head>
+<body class="mode-idol">
+  <div class="selector-app" id="selectorApp">
+    <div class="ambient ambient-a" aria-hidden="true"></div>
+    <div class="ambient ambient-b" aria-hidden="true"></div>
+    <div class="stage-lines" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="selector-header">
+      <button class="back-button" id="backButton" type="button" aria-label="前の画面に戻る">
+        <span class="back-icon">←</span>
+        <span class="back-copy"><small>BACK</small><b>戻る</b></span>
+      </button>
+
+      <div class="brand-lockup" aria-label="Producer Selection">
+        <span class="brand-mark">P</span>
+        <span class="brand-copy"><small>FUKUOKA LIVE TOUR</small><b>PRODUCE SELECT</b></span>
+      </div>
+
+      <div class="selection-counter" aria-live="polite">
+        <span id="modeSmall">IDOL</span>
+        <b id="selectionNumber">01</b>
+        <i>/</i>
+        <span>05</span>
+      </div>
+    </header>
+
+    <main class="selector-main">
+      <section class="selector-heading">
+        <div class="heading-copy">
+          <span class="heading-kicker" id="headingKicker">PRODUCE MEMBER</span>
+          <h1 id="headingTitle">どのアイドルを<br><em>プロデュースしますか？</em></h1>
+          <p id="headingText">福岡のステージで追いかける、あなたのアイドルを選択してください。</p>
+        </div>
+
+        <div class="mode-switch" id="modeSwitch" role="tablist" aria-label="アイドル・キャスト切り替え">
+          <span class="switch-track" aria-hidden="true"></span>
+          <button type="button" class="mode-btn active" data-mode="idol" role="tab" aria-selected="true">
+            <small>01</small><b>IDOL</b><span>アイドル</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="cast" role="tab" aria-selected="false">
+            <small>02</small><b>CAST</b><span>キャスト</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="member-stage" id="memberStage" aria-label="メンバー選択">
+        <!-- JavaScriptで5人を描画 -->
+      </section>
+
+      <section class="selection-dock" id="selectionDock" aria-live="polite">
+        <div class="dock-accent" aria-hidden="true"></div>
+        <div class="dock-index">
+          <small>SELECTED</small>
+          <b id="dockIndex">01</b>
+        </div>
+
+        <div class="dock-person">
+          <span class="dock-type" id="dockType">IDOL</span>
+          <h2 id="dockName">花海 咲季</h2>
+          <p id="dockSub">SAKI HANAMI</p>
+        </div>
+
+        <div class="dock-pair">
+          <small id="pairLabel">CV / CAST</small>
+          <span class="pair-avatar"><img id="pairImage" src="" alt=""></span>
+          <div><b id="pairName">長月あおい</b><span id="pairRole">花海咲季 役</span></div>
+        </div>
+
+        <button class="enter-button" id="enterButton" type="button">
+          <span class="enter-copy"><small id="enterSub">START PRODUCE</small><b id="enterText">このアイドルをプロデュース</b></span>
+          <span class="enter-arrow">→</span>
+        </button>
+      </section>
+    </main>
+
+    <div class="mode-transition" id="modeTransition" aria-hidden="true">
+      <div class="transition-word" id="transitionWord">IDOL</div>
+      <div class="transition-line"></div>
+    </div>
+
+    <div class="launch-transition" id="launchTransition" aria-hidden="true">
+      <div class="launch-backdrop">
+        <img class="launch-backdrop-image" id="launchBackdropImage" src="" alt="">
+        <div class="launch-backdrop-veil"></div>
+      </div>
+      <div class="launch-bloom"></div>
+      <div class="launch-sparkles" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="launch-frame launch-frame-a"></div>
+      <div class="launch-frame launch-frame-b"></div>
+      <div class="launch-stage">
+        <div class="launch-portrait-wrap">
+          <img class="launch-portrait" id="launchPortrait" src="" alt="">
+          <span class="launch-card-badge" id="launchCardBadge">IDOL SELECTED</span>
+          <div class="launch-portrait-sheen"></div>
+        </div>
+        <div class="launch-copy">
+          <small id="launchEyebrow">PRODUCE START</small>
+          <b id="launchName">花海 咲季</b>
+          <span id="launchRoman">SAKI HANAMI</span>
+          <div class="launch-confirm"><i></i><strong id="launchConfirm">PRODUCE MEMBER SELECTED</strong></div>
+        </div>
+      </div>
+      <div class="launch-fadeout"></div>
+    </div>
+
+    <div class="keyboard-hint" aria-hidden="true">
+      <span>CLICK / ← → SELECT</span><i></i><span>ENTER OPEN</span><i></i><span>T SWITCH</span>
+    </div>
+  </div>
+
+  <script src="producer-select.js?v=2-14"></script>
+</body>
+</html>

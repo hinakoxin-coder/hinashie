@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<!-- BUILD: v2.5-entry-export-readiness-mobile-save-20260816 / tier-maker.html -->
+<html lang="ja">
+<head>
+  <style id="common-entry-cover-style">
+    html.common-entry-pending::after{content:"";position:fixed;inset:0;z-index:2147483646;background:#081020;opacity:1;pointer-events:none;transition:opacity .14s ease}
+    html.common-entry-pending.common-entry-ready::after{opacity:0}
+    @media(prefers-reduced-motion:reduce){html.common-entry-pending::after{transition-duration:.01ms!important}}
+  </style>
+  <script>(()=>{try{const t=Number(sessionStorage.getItem('fukuokaCommonEntry')||0);if(t&&Date.now()-t<5000){sessionStorage.removeItem('fukuokaCommonEntry');document.documentElement.classList.add('common-entry-pending');document.addEventListener('DOMContentLoaded',()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>{document.documentElement.classList.add('common-entry-ready');setTimeout(()=>document.documentElement.classList.remove('common-entry-pending','common-entry-ready'),180)}))},{once:true})}}catch(_){}})();</script>
+  <style id="ux-prepaint">
+    html{background:#e8f9fc}html.ux-loading body{opacity:0!important;pointer-events:none!important}
+    html.ux-loading::before{content:"";position:fixed;z-index:2147483646;top:0;left:0;width:38%;height:2px;border-radius:0 999px 999px 0;background:linear-gradient(90deg,#d9a83e,#ef7928);box-shadow:0 1px 5px rgba(238,119,38,.18);transform:translateX(-110%);animation:uxLoadLine .72s ease-in-out infinite;pointer-events:none}
+    html.ux-ready body{opacity:1!important;transition:opacity .12s ease}html.ux-ready::before{opacity:0}@keyframes uxLoadLine{0%{transform:translateX(-110%)}100%{transform:translateX(300%)}}
+    @media(prefers-reduced-motion:reduce){html.ux-loading::before{animation:none;transform:none;width:100%}html.ux-ready body{transition:none}}
+  </style>
+  <script id="ux-prepaint-controller">(()=>{const root=document.documentElement;root.classList.add('ux-loading');let domReady=false,appReady=false,done=false;const reveal=()=>{if(done||!domReady||!appReady)return;done=true;const fontWait=document.fonts?.ready?Promise.race([document.fonts.ready.catch(()=>{}),new Promise(r=>setTimeout(r,260))]):Promise.resolve();fontWait.finally(()=>requestAnimationFrame(()=>{root.classList.remove('ux-loading');root.classList.add('ux-ready')}))};window.__uxReady=()=>{appReady=true;reveal()};document.addEventListener('DOMContentLoaded',()=>{domReady=true;reveal()},{once:true});setTimeout(()=>{domReady=true;appReady=true;reveal()},1600)})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#eef8fb">
+  <title>ティア表スタジオ｜学マス Producer Handbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Kaisei+Decol:wght@500;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site-nav.css?v=15.8">
+  <link rel="stylesheet" href="site-ux.css?v=5.16">
+  <link rel="stylesheet" href="chatbot.css?v=18.5">
+  <link rel="stylesheet" href="tier-maker.css?v=2.5">
+  <script src="site-config.js?v=5.16" defer></script>
+  <script src="site-nav.js?v=15.8" defer></script>
+  <script src="setlist-data.js?v=5.49" defer></script>
+  <script src="archive-song-meta.js?v=5.50" defer></script>
+  <script src="idol-icon-data.js?v=1.0" defer></script>
+  <script src="tier-maker.js?v=2.5" defer></script>
+</head>
+<body>
+  <main class="tm-page" id="tierMakerApp">
+    <header class="tm-hero">
+      <div class="tm-hero-copy">
+        <p class="tm-eyebrow">PLAY / TIER TABLE STUDIO</p>
+        <h1>学マスを、<br><span>あなたの基準で。</span></h1>
+        <p class="tm-lead">楽曲、アイドル、声優。選んで、並べて、保存・共有まで。</p>
+      </div>
+      <div class="tm-hero-mark" aria-hidden="true">
+        <span>SS</span><span>S</span><span>A</span>
+      </div>
+    </header>
+
+    <nav class="tm-mode-switch" aria-label="ティア表の種類">
+      <button type="button" data-mode="songs" aria-pressed="true"><span>♫</span><b>楽曲</b><small>SONG TIER</small></button>
+      <button type="button" data-mode="idols" aria-pressed="false"><span>✦</span><b>アイドル</b><small>IDOL TIER</small></button>
+      <button type="button" data-mode="cast" aria-pressed="false"><span>◉</span><b>声優</b><small>CAST TIER</small></button>
+    </nav>
+
+    <section class="tm-studio" aria-labelledby="studioTitle">
+      <div class="tm-studio-head">
+        <div class="tm-title-field">
+          <label for="tierTitle">ティア表のタイトル</label>
+          <input id="tierTitle" maxlength="60" value="私の学マス楽曲ティア表" autocomplete="off">
+        </div>
+        <div class="tm-save-state" id="saveState" role="status"><i></i><span>この端末に自動保存</span></div>
+      </div>
+
+      <div class="tm-commandbar" aria-label="編集操作">
+        <button type="button" class="tm-command tm-command-primary" id="addLaneBtn"><span>＋</span><b>レーン追加</b></button>
+        <button type="button" class="tm-command" id="snapshotBtn"><span>▣</span><b>名前を付けて保存</b></button>
+        <button type="button" class="tm-command" id="savedBtn"><span>⌂</span><b>保存済み</b><em id="savedCount">0</em></button>
+        <button type="button" class="tm-command" id="resetBtn"><span>↺</span><b>リセット</b></button>
+        <button type="button" class="tm-command tm-command-export" id="exportBtn"><span>↗</span><b>画像として仕上げる</b></button>
+      </div>
+
+      <div class="tm-board-shell" id="boardShell">
+        <div class="tm-board-head">
+          <div>
+            <p>EDITING BOARD</p>
+            <h2 id="studioTitle">ティア表</h2>
+          </div>
+        </div>
+        <div class="tm-board" id="tierBoard" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="tm-library" id="itemLibrary" aria-labelledby="libraryTitle">
+      <header class="tm-library-head">
+        <div>
+          <p>ITEM LIBRARY</p>
+          <h2 id="libraryTitle">配置する楽曲</h2>
+          <span id="librarySummary">—</span>
+        </div>
+        <label class="tm-search">
+          <span>⌕</span>
+          <input id="itemSearch" type="search" placeholder="曲名・歌唱者で検索" autocomplete="off">
+          <button type="button" id="clearSearch" aria-label="検索を消去">×</button>
+        </label>
+      </header>
+      <div class="tm-category-row" id="categoryRow" aria-label="カテゴリ"></div>
+      <div class="tm-item-grid" id="itemGrid"></div>
+      <div class="tm-empty" id="emptyState" hidden>
+        <b>該当する項目がありません</b>
+        <span>検索条件かカテゴリを変更してください。</span>
+      </div>
+    </section>
+
+    <footer class="tm-footer">
+      <span>HATSUBOSHI ACADEMY / PRODUCER PLAYGROUND</span>
+      <span>Tier Table Studio v2.0</span>
+    </footer>
+  </main>
+
+  <div class="tm-toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <div class="tm-modal" id="laneModal" aria-hidden="true">
+    <button class="tm-modal-backdrop" type="button" data-close-modal aria-label="閉じる"></button>
+    <section class="tm-modal-card tm-lane-modal-card" role="dialog" aria-modal="true" aria-labelledby="laneModalTitle">
+      <header><div><small>ADD NEW TIER</small><h2 id="laneModalTitle">追加するティアを選ぶ</h2></div><button type="button" data-close-modal aria-label="閉じる">×</button></header>
+      <div class="tm-lane-picker-body">
+        <p>上位ティアほど明るく、S5・S4・SSSは虹色で表示します。</p>
+        <div class="tm-preset-grid" id="lanePresetGrid"></div>
+        <div class="tm-custom-lane-box">
+          <div><small>CUSTOM TIER</small><b>自由な名前と色で追加</b></div>
+          <label>名前<input id="customLaneName" maxlength="12" value="推し"></label>
+          <label>色<input id="customLaneColor" type="color" value="#8f7ee7"></label>
+          <button type="button" id="addCustomLaneBtn">カスタムレーンを追加</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="tm-modal" id="itemPickerModal" aria-hidden="true">
+    <button class="tm-modal-backdrop" type="button" data-close-modal aria-label="閉じる"></button>
+    <section class="tm-modal-card tm-item-picker-card" role="dialog" aria-modal="true" aria-labelledby="itemPickerTitle">
+      <header><div><small>SELECT MULTIPLE ITEMS</small><h2 id="itemPickerTitle"><span id="itemPickerLaneName">SS</span>へ画像を追加</h2></div><button type="button" data-close-modal aria-label="閉じる">×</button></header>
+      <div class="tm-item-picker-body">
+        <label class="tm-search tm-picker-search">
+          <span>⌕</span>
+          <input id="itemPickerSearch" type="search" placeholder="未配置の画像を検索" autocomplete="off">
+          <button type="button" id="clearItemPickerSearch" aria-label="検索を消去">×</button>
+        </label>
+        <div class="tm-category-row tm-picker-categories" id="itemPickerCategories" aria-label="カテゴリ"></div>
+        <div class="tm-picker-grid" id="itemPickerGrid"></div>
+        <div class="tm-picker-empty" id="itemPickerEmpty" hidden>追加できる画像がありません。</div>
+      </div>
+      <footer class="tm-picker-footer">
+        <p><b id="itemPickerCount">0</b>件選択</p>
+        <div><button type="button" data-close-modal>キャンセル</button><button type="button" id="confirmItemPicker" disabled>選択した画像を追加</button></div>
+      </footer>
+    </section>
+  </div>
+
+  <div class="tm-modal" id="savedModal" aria-hidden="true">
+    <button class="tm-modal-backdrop" type="button" data-close-modal aria-label="閉じる"></button>
+    <section class="tm-modal-card" role="dialog" aria-modal="true" aria-labelledby="savedModalTitle">
+      <header><div><small>SAVED TABLES</small><h2 id="savedModalTitle">保存したティア表</h2></div><button type="button" data-close-modal aria-label="閉じる">×</button></header>
+      <div class="tm-saved-list" id="savedList"></div>
+    </section>
+  </div>
+
+  <div class="tm-modal" id="exportModal" aria-hidden="true">
+    <button class="tm-modal-backdrop" type="button" data-close-modal aria-label="閉じる"></button>
+    <section class="tm-modal-card tm-export-card" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+      <header><div><small>EXPORT FOR X</small><h2 id="exportModalTitle">画像として仕上げる</h2></div><button type="button" data-close-modal aria-label="閉じる">×</button></header>
+      <div class="tm-export-preview" id="exportPreview">
+        <div class="tm-export-placeholder"><span>AUTO</span><b>内容に合わせて余白を自動カット</b><small>最も画像が多いレーンを基準に、横幅と高さを最適化します。</small></div>
+        <img id="exportPreviewImage" alt="書き出しプレビュー" hidden>
+      </div>
+      <p class="tm-export-note">配置した画像をすべて読み込んでから保存できます。読み込み中は保存ボタンを操作できません。</p>
+      <div class="tm-export-actions">
+        <button type="button" data-export="png"><span>PNG</span><b>高画質で保存</b><small>文字・ジャケット向け</small></button>
+        <button type="button" data-export="jpg"><span>JPG</span><b>軽量で保存</b><small>Xへの投稿向け</small></button>
+        <button type="button" class="tm-share-action" data-export="device"><span>保存</span><b>端末に保存</b><small>スマホの保存画面を開く</small></button>
+      </div>
+      <div class="tm-export-progress" id="exportProgress" hidden><i></i><span>画像を作成しています…</span></div>
+    </section>
+  </div>
+
+  <div id="ai-chatbot-root"></div>
+  <script src="site-knowledge.js" defer></script>
+  <script src="chatbot.js?v=18.5" defer></script>
+  <script src="site-ux.js?v=5.16" defer></script>
+  <script src="site-sync.js?v=1.1" defer></script>
+</body>
+</html>

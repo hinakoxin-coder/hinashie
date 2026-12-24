@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!-- BUILD: v5.52-consistent-entry-reveal-20260816 / live-archive.html -->
+<html lang="ja">
+<head>
+<style id="common-entry-cover-style">
+  html.common-entry-pending::after{content:"";position:fixed;inset:0;z-index:2147483646;background:#081020;opacity:1;pointer-events:none;transition:opacity .14s ease}
+  html.common-entry-pending.common-entry-ready::after{opacity:0}
+  @media(prefers-reduced-motion:reduce){html.common-entry-pending::after{transition-duration:.01ms!important}}
+</style>
+<script>(()=>{try{const t=Number(sessionStorage.getItem('fukuokaCommonEntry')||0);if(t&&Date.now()-t<5000){sessionStorage.removeItem('fukuokaCommonEntry');document.documentElement.classList.add('common-entry-pending');document.addEventListener('DOMContentLoaded',()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>{document.documentElement.classList.add('common-entry-ready');setTimeout(()=>document.documentElement.classList.remove('common-entry-pending','common-entry-ready'),180)}))},{once:true})}}catch(_){}})();</script>
+<style id="ux-prepaint">
+  html{background:#14243e}html.ux-loading body{opacity:0!important;pointer-events:none!important}
+  html.ux-loading::before{content:"";position:fixed;z-index:2147483646;top:0;left:0;width:38%;height:2px;border-radius:0 999px 999px 0;background:linear-gradient(90deg,#d9a83e,#ef7928);box-shadow:0 1px 5px rgba(238,119,38,.18);transform:translateX(-110%);animation:uxLoadLine .72s ease-in-out infinite;pointer-events:none}
+  html.ux-ready body{opacity:1!important;transition:opacity .12s ease}html.ux-ready::before{opacity:0}@keyframes uxLoadLine{0%{transform:translateX(-110%)}100%{transform:translateX(300%)}}
+  @media(prefers-reduced-motion:reduce){html.ux-loading::before{animation:none;transform:none;width:100%}html.ux-ready body{transition:none}}
+</style>
+<script id="ux-prepaint-controller">(()=>{const root=document.documentElement;root.classList.add('ux-loading');let domReady=false,appReady=false,done=false;const reveal=()=>{if(done||!domReady||!appReady)return;done=true;const fontWait=document.fonts?.ready?Promise.race([document.fonts.ready.catch(()=>{}),new Promise(r=>setTimeout(r,260))]):Promise.resolve();fontWait.finally(()=>requestAnimationFrame(()=>{root.classList.remove('ux-loading');root.classList.add('ux-ready')}))};window.__uxReady=()=>{appReady=true;reveal()};document.addEventListener('DOMContentLoaded',()=>{domReady=true;reveal()},{once:true});setTimeout(()=>{domReady=true;appReady=true;reveal()},1600)})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172743">
+<title>LIVE ARCHIVE｜学マス福岡遠征</title>
+<link rel="stylesheet" href="site-nav.css?v=15-8">
+<link rel="stylesheet" href="live-archive.css?v=5-52">
+<link rel="stylesheet" href="chatbot.css?v=18-5">
+<link rel="stylesheet" href="site-ux.css?v=5-16">
+<script src="site-config.js?v=5-16" defer></script>
+<script src="site-nav.js?v=15-8" defer></script>
+</head>
+<body>
+<main class="la-app">
+  <div class="la-glow la-glow-a"></div><div class="la-glow la-glow-b"></div>
+  <div class="la-shell">
+    <header class="la-hero">
+      <div class="la-hero-main">
+        <span class="la-kicker">LIVE ARCHIVE / PAST PERFORMANCES</span>
+        <h1>過去公演アーカイブ</h1>
+        <p>過去公演のセットリストと、楽曲ごとの披露履歴を確認できます。</p>
+      </div>
+      <div class="la-hero-stats" id="laHeroStats"></div>
+    </header>
+
+    <section class="la-workspace">
+      <div class="la-toolbar">
+        <div class="la-mode" role="tablist" aria-label="表示切り替え">
+          <button class="active" data-mode="events" role="tab">公演から見る</button>
+          <button data-mode="songs" role="tab">楽曲から見る</button>
+          <button data-mode="members" role="tab">メンバーから見る</button>
+        </div>
+        <div class="la-scope" role="group" aria-label="表示範囲">
+          <button class="active" data-scope="fukuoka">福岡5人の出演公演</button>
+          <button data-scope="all">全公演</button>
+        </div>
+      </div>
+
+      <div class="la-panel active" data-panel="events">
+        <div class="la-section-head"><div><small>PAST LIVE</small><h2>公演を振り返る</h2></div><span id="laEventCount"></span></div>
+        <div class="la-event-grid" id="laEventGrid"></div>
+      </div>
+
+      <div class="la-panel" data-panel="songs">
+        <div class="la-song-tools">
+          <div class="la-section-head"><div><small>SONG HISTORY</small><h2>楽曲ごとの披露履歴</h2></div><span id="laSongCount"></span></div>
+          <div class="la-search"><span>⌕</span><input id="laSearch" type="search" placeholder="曲名で検索" autocomplete="off"></div>
+          <button class="la-catalog-toggle" type="button" data-catalog-toggle><span>✓</span><b>学マスの曲のみ</b><small>MOIWなどの他ブランド曲を除外</small></button>
+          <div class="la-member-filter" id="laMemberFilter"></div>
+          <button class="la-filter-reset" id="laFilterReset" type="button" disabled><span>↺</span>絞り込みをリセット</button>
+          <div class="la-sort" id="laSort" aria-label="並び順">
+            <span>並び順</span>
+            <button class="active" data-sort="count-desc">披露回数 多い</button>
+            <button data-sort="count-asc">披露回数 少ない</button>
+            <button data-sort="latest-desc">最終披露 新しい</button>
+            <button data-sort="latest-asc">最終披露 古い</button>
+          </div>
+        </div>
+        <div class="la-song-grid" id="laSongGrid"></div>
+      </div>
+
+      <div class="la-panel" data-panel="members">
+        <div class="la-member-stats-tools">
+          <div class="la-section-head"><div><small>MEMBER STATS</small><h2>メンバー別の歌唱データ</h2></div><span id="laMemberCount"></span></div>
+          <button class="la-catalog-toggle" type="button" data-catalog-toggle><span>✓</span><b>学マスの曲のみ</b><small>他ブランド曲を除外</small></button>
+          <div class="la-member-sort" id="laMemberSort" aria-label="メンバーの並び順">
+            <span>並び順</span>
+            <button class="active" data-member-sort="total-desc">歌唱 多い</button>
+            <button data-member-sort="total-asc">歌唱 少ない</button>
+            <button data-member-sort="songs-desc">楽曲数 多い</button>
+            <button data-member-sort="events-desc">公演数 多い</button>
+          </div>
+        </div>
+        <div class="la-member-stats-grid" id="laMemberStatsGrid"></div>
+      </div>
+    </section>
+
+    <div class="la-source-note">
+      <div><b>収録データ</b><span id="laCoverage"></span></div>
+      <p>披露回数は、このアーカイブに登録されている公演内での集計です。公演データを追加すると自動で更新されます。</p>
+    </div>
+  </div>
+</main>
+
+<div class="la-modal" id="laEventModal" aria-hidden="true">
+  <div class="la-dialog la-event-dialog">
+    <button class="la-close" data-close="laEventModal" aria-label="閉じる">×</button>
+    <div id="laEventDetail"></div>
+  </div>
+</div>
+
+<div class="la-modal" id="laSongModal" aria-hidden="true">
+  <div class="la-dialog la-song-dialog">
+    <button class="la-close" data-close="laSongModal" aria-label="閉じる">×</button>
+    <div id="laSongDetail"></div>
+  </div>
+</div>
+
+<div class="la-modal" id="laMemberModal" aria-hidden="true">
+  <div class="la-dialog la-member-dialog">
+    <button class="la-close" data-close="laMemberModal" aria-label="閉じる">×</button>
+    <div id="laMemberDetail"></div>
+  </div>
+</div>
+
+<script src="setlist-data.js?v=5-46"></script>
+<script src="idol-icon-data.js?v=5-35"></script>
+<script src="live-history-data.js?v=5-44"></script>
+<script src="archive-song-meta.js?v=5-52"></script>
+<script src="live-archive.js?v=5-54"></script>
+<script src="chatbot.js?v=18-5" defer></script>
+<script src="site-ux.js?v=5-16" defer></script>
+</body>
+</html>

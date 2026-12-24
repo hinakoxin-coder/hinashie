@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!-- BUILD: v18.7-shieba-travel-role-20260829 -->
+<html lang="ja">
+<head>
+<style id="common-entry-cover-style">
+  html.common-entry-pending::after{content:"";position:fixed;inset:0;z-index:2147483646;background:#081020;opacity:1;pointer-events:none;transition:opacity .14s ease}
+  html.common-entry-pending.common-entry-ready::after{opacity:0}
+  @media(prefers-reduced-motion:reduce){html.common-entry-pending::after{transition-duration:.01ms!important}}
+</style>
+<script>
+(()=>{try{const t=Number(sessionStorage.getItem('fukuokaCommonEntry')||0);if(t&&Date.now()-t<5000){sessionStorage.removeItem('fukuokaCommonEntry');document.documentElement.classList.add('common-entry-pending');document.addEventListener('DOMContentLoaded',()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>{document.documentElement.classList.add('common-entry-ready');setTimeout(()=>document.documentElement.classList.remove('common-entry-pending','common-entry-ready'),180)}))},{once:true})}}catch(_){}})();
+</script>
+
+<style id="ux-prepaint">
+  html{background:#e8f5f8}
+  html.ux-loading body{opacity:0!important;pointer-events:none!important}
+  html.ux-loading::before{content:"";position:fixed;z-index:2147483646;top:0;left:0;width:38%;height:2px;border-radius:0 999px 999px 0;background:linear-gradient(90deg,#d9a83e,#ef7928);box-shadow:0 1px 5px rgba(238,119,38,.18);transform:translateX(-110%);animation:uxLoadLine .72s ease-in-out infinite;pointer-events:none}
+  html.ux-ready body{opacity:1!important;transition:opacity .12s ease}
+  html.ux-ready::before{opacity:0}
+  @keyframes uxLoadLine{0%{transform:translateX(-110%)}100%{transform:translateX(300%)}}
+  @media(prefers-reduced-motion:reduce){html.ux-loading::before{animation:none;transform:none;width:100%}html.ux-ready body{transition:none}}
+</style>
+<script id="ux-prepaint-controller">
+(()=>{const root=document.documentElement;root.classList.add('ux-loading');let domReady=false,appReady=false,done=false;const reveal=()=>{if(done||!domReady||!appReady)return;done=true;const fontWait=document.fonts?.ready?Promise.race([document.fonts.ready.catch(()=>{}),new Promise(r=>setTimeout(r,260))]):Promise.resolve();fontWait.finally(()=>requestAnimationFrame(()=>{root.classList.remove('ux-loading');root.classList.add('ux-ready')}))};window.__uxReady=()=>{appReady=true;reveal()};document.addEventListener('DOMContentLoaded',()=>{domReady=true;reveal()},{once:true});setTimeout(()=>{domReady=true;appReady=true;reveal()},1600)})();
+</script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f2f4f8">
+  <title>持ち物チェック｜学マス福岡遠征</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Kaisei+Decol:wght@500;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site-nav.css?v=15.8">
+  <link rel="stylesheet" href="chatbot.css?v=18.5">
+  <link rel="stylesheet" href="checklist-style.css?v=18.6">
+  <script src="site-nav.js?v=15.8" defer></script>
+<link rel="stylesheet" href="site-ux.css?v=5.12">
+</head>
+<body>
+  <main class="packing-app">
+    <section class="packing-hero" aria-labelledby="pageTitle">
+      <div class="hero-copy">
+        <div class="hero-kicker">PACKING / FUKUOKA</div>
+        <h1 id="pageTitle">持ち物<br><span>チェック</span></h1>
+        <div class="producer-line">
+          <span class="producer-status" aria-hidden="true"></span>
+          <span>Producer</span>
+          <b id="producerName">ひなこ</b>
+          <i></i>
+          <span id="tripCountdown">出発まで計算中</span>
+        </div>
+      </div>
+
+      <article class="action-board" id="actionBoard" data-phase="wait" aria-live="polite">
+        <div class="action-board-head">
+          <div>
+            <small>現在の準備</small>
+            <span class="phase-badge" id="phaseBadge">今は準備不要</span>
+          </div>
+          <span class="action-icon" id="phaseIcon" aria-hidden="true">✓</span>
+        </div>
+
+        <div class="action-main">
+          <h2 id="phaseTitle">今は準備不要</h2>
+          <p id="phaseText">8/28までは持ち物チェックも荷詰めも必要ありません。</p>
+        </div>
+
+        <div class="next-action-card" id="nextActionCard">
+          <div class="next-action-date">
+            <small>次にやる日</small>
+            <b id="phaseNextDate">8/29</b>
+          </div>
+          <div class="next-action-copy">
+            <small>次にやること</small>
+            <strong id="phaseNextText">不足品があるか確認する</strong>
+            <span id="phaseNextDetail">買い足しが必要かを見るだけ。荷詰めはまだしません。</span>
+          </div>
+          <span class="next-countdown" id="nextCountdown">あと15日</span>
+        </div>
+      </article>
+    </section>
+<section class="all-panel" aria-labelledby="allTitle">
+      <div class="section-title-row">
+        <div>
+          <span class="section-kicker">全項目</span>
+          <h2 id="allTitle">準備内容</h2>
+        </div>
+        <button id="resetPackingBtn" class="reset-btn" type="button" aria-label="チェックをリセット">↺ リセット</button>
+      </div>
+      <p class="section-lead" id="packingScope">表示中のユーザーに合わせた持ち物だけを表示しています。先の項目は確認できますが、チェック操作はその日までロックされます。</p>
+      <div class="stage-accordion" id="packingSections"></div>
+    </section>
+  </main>
+
+  <footer class="packing-footer">
+    <span>Producer Handbook / Fukuoka Packing</span>
+    <span>チェック状態は端末内にユーザー別保存</span>
+  </footer>
+
+  <div id="ai-chatbot-root"></div>
+  <script src="checklist-script.js?v=18.7" defer></script>
+  <script src="chatbot.js?v=18.5" defer></script>
+<script src="site-config.js?v=5.1" defer></script>
+<script src="site-ux.js?v=5.12" defer></script>
+<script src="site-sync.js?v=1.1" defer></script>
+</body>
+</html>

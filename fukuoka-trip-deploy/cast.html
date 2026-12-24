@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<!-- BUILD: v15.6-image-scroll-restore-repack-20260815 / cast.html -->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAST ARCHIVE｜学マス福岡遠征</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Kaisei+Decol:wght@400;500;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cast-style.css?v=15.7.3-2">
+<link rel="stylesheet" href="cast-extra.css?v=15.4-mobile">
+<link rel="stylesheet" href="chatbot.css?v=18.5">
+<link rel="stylesheet" href="site-nav.css?v=15.4">
+<script src="site-nav.js?v=15.4" defer></script>
+<link rel="stylesheet" href="site-ux.css?v=5.12">
+</head>
+<body>
+
+<!-- 起動時「今日の推し写真」カードドロー -->
+<div class="oshi-popup-overlay oshi-hidden" id="oshiPopup">
+  <div class="oshi-popup-stage">
+    <div class="oshi-popup-glow"></div>
+    <div class="oshi-popup-inner">
+      <span class="oshi-popup-kicker mono">DAILY PHOTO DRAW</span>
+      <div class="oshi-popup-title" id="oshiPopupTitle">今日のあなたの「推し写真」を引いてみよう</div>
+      <div class="oshi-popup-sub">3枚の中から、今日の一枚を選んでください</div>
+      <div class="oshi-cards" id="oshiCards"></div>
+      <div class="oshi-reveal" id="oshiReveal" style="display:none;">
+        <div class="oshi-reveal-label mono">TODAY'S FAVORITE SHOT</div>
+        <div class="oshi-reveal-frame"><img class="oshi-reveal-img" id="oshiRevealImg" src="" alt="推し写真"></div>
+        <div class="oshi-reveal-caption" id="oshiRevealCaption">今日のあなたの推しは、この一枚。</div>
+        <button class="oshi-continue-btn" id="oshiContinueBtn">CAST FILE を開く <span>→</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cast-app-shell">
+  <header class="cast-page-intro">
+    <div>
+      <span class="page-kicker mono">HATSUBOSHI ACADEMY / VOICE ACTRESS ARCHIVE</span>
+      <h1>CAST <em>ARCHIVE</em></h1>
+      <p>福岡公演出演キャスト5人のプロフィール・経歴・写真・映像アーカイブ。</p>
+    </div>
+    <a href="cast-relations.html" id="relationsLink" class="relations-link">
+      <span class="relations-icon">✦</span>
+      <span><small class="mono">RELATION FILE</small><b>5人の関係年表を見る</b></span>
+      <i>↗</i>
+    </a>
+  </header>
+
+  <section class="cast-lineup-panel" aria-label="出演キャストを選択">
+    <div class="lineup-heading">
+      <div><span class="section-kicker mono">CAST LINEUP</span><h2>出演キャスト</h2></div>
+      <p>選択したキャストのプロフィール・経歴・写真へ切り替えます。</p>
+    </div>
+    <div class="cast-buttons" id="castButtons">
+      <button class="cast-select-btn" id="btn-aoi" data-key="aoi" onclick="switchCast('aoi')"><span class="select-index mono">01</span><span class="select-photo"><img id="select-img-aoi" alt="長月あおい"></span><span class="select-copy"><b>長月 あおい</b><small class="mono">AOI NAGATSUKI</small></span></button>
+      <button class="cast-select-btn" id="btn-nao" data-key="nao" onclick="switchCast('nao')"><span class="select-index mono">02</span><span class="select-photo"><img id="select-img-nao" alt="小鹿なお"></span><span class="select-copy"><b>小鹿 なお</b><small class="mono">NAO OJIKA</small></span></button>
+      <button class="cast-select-btn" id="btn-hikaru" data-key="hikaru" onclick="switchCast('hikaru')"><span class="select-index mono">03</span><span class="select-photo"><img id="select-img-hikaru" alt="飯田ヒカル"></span><span class="select-copy"><b>飯田 ヒカル</b><small class="mono">HIKARU IIDA</small></span></button>
+      <button class="cast-select-btn" id="btn-reina" data-key="reina" onclick="switchCast('reina')"><span class="select-index mono">04</span><span class="select-photo"><img id="select-img-reina" alt="川村玲奈"></span><span class="select-copy"><b>川村 玲奈</b><small class="mono">REINA KAWAMURA</small></span></button>
+      <button class="cast-select-btn" id="btn-yukari" data-key="yukari" onclick="switchCast('yukari')"><span class="select-index mono">05</span><span class="select-photo"><img id="select-img-yukari" alt="天音ゆかり"></span><span class="select-copy"><b>天音 ゆかり</b><small class="mono">YUKARI AMANE</small></span></button>
+    </div>
+  </section>
+
+  <section class="cast-hero" id="castHero">
+    <div class="hero-orbit orbit-a"></div>
+    <div class="hero-orbit orbit-b"></div>
+    <div class="cast-hero-copy">
+      <div class="hero-file-row"><span class="mono" id="cast-file-number">CAST FILE 01</span><span class="hero-live-dot"></span><small class="mono">FUKUOKA LIVE MEMBER</small></div>
+      <div class="hero-name-en mono" id="cast-name-en">AOI NAGATSUKI</div>
+      <h2 id="cast-name">長月 あおい</h2>
+      <div class="hero-role" id="cast-role">花海咲季 役</div>
+      <p class="hero-tagline" id="cast-tagline">―</p>
+      <div class="hero-specs" id="hero-specs"></div>
+      <div class="hero-actions">
+        <button type="button" class="hero-action primary" data-scroll-target="profile-section">プロフィール <span>↓</span></button>
+        <button type="button" class="hero-action ghost" data-scroll-target="gallery-section">フォト <span>↘</span></button>
+      </div>
+    </div>
+    <div class="cast-hero-visual">
+      <div class="hero-backdrop"><img id="cast-hero-backdrop" src="" alt="" aria-hidden="true"></div>
+      <div class="hero-photo-frame">
+        <span class="photo-corner corner-1"></span><span class="photo-corner corner-2"></span><span class="photo-corner corner-3"></span><span class="photo-corner corner-4"></span>
+        <img id="cast-hero-photo" src="" alt="" class="cast-hero-photo">
+        <div class="hero-photo-overlay"><span class="mono">OFFICIAL / SOCIAL PHOTO ARCHIVE</span></div>
+      </div>
+      <img id="cast-icon" src="" alt="" class="cast-hero-icon">
+      <div class="hero-photo-count"><small class="mono">PHOTO ARCHIVE</small><b id="hero-photo-count">00</b></div>
+    </div>
+  </section>
+
+  <nav class="cast-section-nav" id="castSectionNav" aria-label="キャストページ内ナビゲーション">
+    <button class="active" data-scroll-target="profile-section"><span class="mono">01</span><b>PROFILE</b><small>プロフィール</small></button>
+    <button data-scroll-target="timeline-section"><span class="mono">02</span><b>HISTORY</b><small>これまでの歩み</small></button>
+    <button data-scroll-target="video-section" id="videoNavButton"><span class="mono">03</span><b>MOVIES</b><small>関連映像</small></button>
+    <button data-scroll-target="gallery-section"><span class="mono">04</span><b>PHOTO</b><small>写真アーカイブ</small></button>
+    <button data-scroll-target="links-section"><span class="mono">05</span><b>LINKS</b><small>公式リンク</small></button>
+  </nav>
+
+  <main class="cast-content-stack">
+    <section class="content-section profile-section" id="profile-section">
+      <div class="section-heading">
+        <div><span class="section-kicker mono">PROFILE / PERSONAL FILE</span><h2>プロフィール &amp; エピソード</h2></div>
+        <p>基本情報・人物エピソード・主な出演作品。</p>
+      </div>
+      <div class="profile-dashboard">
+        <div class="profile-bio-box" id="cast-bio"></div>
+      </div>
+    </section>
+
+    <section class="content-section timeline-section" id="timeline-section">
+      <div class="section-heading">
+        <div><span class="section-kicker mono">CAREER / STORY LOG</span><h2>キャリア年表</h2></div>
+        <p>転機を拾いながら、今につながる流れを時系列で振り返る。</p>
+      </div>
+      <div class="timeline-stage">
+        <div class="timeline-stage-head"><span class="mono">CAREER LOG</span><b id="timeline-member-name">―</b></div>
+        <div class="cast-timeline" id="cast-timeline"></div>
+      </div>
+    </section>
+
+    <section class="content-section video-section" id="video-section">
+      <div class="section-heading">
+        <div><span class="section-kicker mono">MOVIE / PERFORMANCE ARCHIVE</span><h2>関連映像</h2></div>
+        <p>出演作品・キャラクター関連映像。</p>
+      </div>
+      <div class="movie-archive-card" id="cast-video-card" style="display:none;">
+        <div id="cast-videos"></div>
+      </div>
+      <div class="movie-empty" id="cast-video-empty"><span>▶</span><b>このキャストの追加映像は準備中です</b><small class="mono">MOVIE ARCHIVE / COMING SOON</small></div>
+    </section>
+
+    <section class="content-section gallery-section" id="gallery-section">
+      <div class="section-heading gallery-heading">
+        <div><span class="section-kicker mono">PHOTO / FAVORITE SHOTS</span><h2 id="gallery-heading-title">フォトアーカイブ</h2></div>
+        <div class="gallery-meta"><small class="mono">ARCHIVE</small><b id="gallery-count">00</b><span>PHOTOS</span></div>
+      </div>
+      <div class="gallery-intro-strip" id="galleryIntroStrip"></div>
+      <div class="pinterest-gallery" id="cast-gallery"></div>
+    </section>
+
+    <section class="content-section links-section" id="links-section">
+      <div class="section-heading">
+        <div><span class="section-kicker mono">OFFICIAL / FOLLOW & WATCH</span><h2>公式リンク</h2></div>
+        <p>公式SNS・番組・配信先。</p>
+      </div>
+      <div class="link-list" id="cast-links"></div>
+      <a href="cast-relations.html" id="relationsLinkBottom" class="relation-feature-card">
+        <span class="relation-feature-icon">✦</span>
+        <span><small class="mono">SPECIAL ARCHIVE</small><b>5人の関係年表へ</b><p>共演・交流・出来事を、5人のつながりから振り返る。</p></span>
+        <i>↗</i>
+      </a>
+    </section>
+  </main>
+</div>
+
+<div class="cast-modal" id="imageModal" aria-hidden="true" onclick="closeModal()">
+  <button class="cast-modal-close" type="button" aria-label="閉じる">×</button>
+  <div class="cast-modal-frame" onclick="event.stopPropagation()">
+    <img class="cast-modal-content" id="modalImg" alt="拡大画像">
+    <div class="cast-modal-caption"><span class="mono">PHOTO ARCHIVE</span><b id="modalCastName">CAST</b></div>
+  </div>
+</div>
+
+<script src="cast-data.js"></script>
+<script src="cast-timeline.js?v=15.4-mobile"></script>
+<script src="cast-popup.js?v=15.3"></script>
+<script src="cast-app.js?v=15.11-scrollfix"></script>
+
+<div id="ai-chatbot-root"></div>
+<script src="site-knowledge.js" defer></script>
+<script src="chatbot.js?v=18.5" defer></script>
+<script src="site-config.js?v=5.1" defer></script>
+<script src="site-ux.js?v=5.12" defer></script>
+<script src="site-sync.js?v=1.1" defer></script>
+</body>
+</html>

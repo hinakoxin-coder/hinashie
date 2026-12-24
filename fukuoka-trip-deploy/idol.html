@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!-- BUILD: v16-premium-idol-archive-20260814 / idol.html -->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>プロデューサーの担当アイドル調査・分析メモ｜学マス福岡遠征</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Kaisei+Decol:wght@400;500;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="chatbot.css?v=18.5">
+<link rel="stylesheet" href="idol-style.css?v=16-1">
+  <link rel="stylesheet" href="site-nav.css?v=15.4">
+  <script src="site-nav.js?v=15.4" defer></script>
+<link rel="stylesheet" href="site-ux.css?v=5.12">
+</head>
+<body>
+<div class="wrap">
+  <section class="page-intro">
+    <div>
+      <span class="page-eyebrow">LIVE TOUR / IDOL ARCHIVE</span>
+      <h1>福岡公演<br><span>出演アイドル</span></h1>
+      <p>福岡公演に出演する5人のプロフィール、H.I.F映像、ソロ楽曲、ユニット・共演情報をまとめています。</p>
+    </div>
+    <div class="intro-stamp" aria-hidden="true">
+      <small>MEMBERS</small><b>05</b><span>FUKUOKA</span>
+    </div>
+  </section>
+
+  <section class="cast-showcase" aria-label="出演アイドルを選択">
+    <div class="cast-showcase-head">
+      <div><span class="section-kicker">MEMBER SELECT</span><h2>出演アイドル</h2></div>
+      <p>アイドルを選択すると、各データに切り替わります。</p>
+    </div>
+    <div class="idol-cast-row">
+      <button class="idol-select-btn" id="btn-saki" onclick="switchIdol('saki')" style="--cast:#ff3b5c">
+        <div class="idol-img-frame"><img src="https://shop.asobistore.jp/simages/feature/gkmas_livetourshirube_fukuoka/img/idol/btn_saki.jpg" alt="花海咲季"></div>
+        <div class="cast-copy"><small>01</small><b>花海 咲季</b><span>SAKI HANAMI</span></div>
+      </button>
+      <button class="idol-select-btn" id="btn-temari" onclick="switchIdol('temari')" style="--cast:#2f6fed">
+        <div class="idol-img-frame"><img src="https://shop.asobistore.jp/simages/feature/gkmas_livetourshirube_fukuoka/img/idol/btn_temari.jpg" alt="月村手毬"></div>
+        <div class="cast-copy"><small>02</small><b>月村 手毬</b><span>TEMARI TSUKIMURA</span></div>
+      </button>
+      <button class="idol-select-btn" id="btn-kotone" onclick="switchIdol('kotone')" style="--cast:#ffc700">
+        <div class="idol-img-frame"><img src="https://shop.asobistore.jp/simages/feature/gkmas_livetourshirube_fukuoka/img/idol/btn_kotone.jpg" alt="藤田ことね"></div>
+        <div class="cast-copy"><small>03</small><b>藤田 ことね</b><span>KOTONE FUJITA</span></div>
+      </button>
+      <button class="idol-select-btn" id="btn-hiro" onclick="switchIdol('hiro')" style="--cast:#22c3f5">
+        <div class="idol-img-frame"><img src="https://shop.asobistore.jp/simages/feature/gkmas_livetourshirube_fukuoka/img/idol/btn_hiro.jpg" alt="篠澤広"></div>
+        <div class="cast-copy"><small>04</small><b>篠澤 広</b><span>HIRO SHINOSAWA</span></div>
+      </button>
+      <button class="idol-select-btn" id="btn-tsubame" onclick="switchIdol('tsubame')" style="--cast:#a855f7">
+        <div class="idol-img-frame"><img src="https://shop.asobistore.jp/simages/feature/gkmas_livetourshirube_fukuoka/img/idol/btn_tsubame.jpg" alt="雨夜燕"></div>
+        <div class="cast-copy"><small>05</small><b>雨夜 燕</b><span>TSUBAME AMAYA</span></div>
+      </button>
+    </div>
+  </section>
+
+  <section class="idol-hero-card" id="idol-hero-card">
+    <div class="hero-number" id="idol-hero-index">01</div>
+    <div class="idol-hero-main">
+      <div class="idol-info-left">
+        <div class="eyebrow">PRODUCER'S LIVE ARCHIVE</div>
+        <div class="idol-name-ja" id="idol-name-ja">花海 咲季</div>
+        <div class="hero-cv" id="idol-hero-cv">CV. 長月あおい</div>
+        <p class="hero-desc" id="idol-hero-desc"></p>
+        <div class="hero-status"><span></span><b>SELECTED IDOL</b><small>FUKUOKA LIVE TOUR</small></div>
+        <div class="hero-archive-meta">
+          <div><small>PROFILE</small><b>10</b><span>DATA</span></div>
+          <div><small>SOLO TRACKS</small><b id="hero-song-count">05</b><span>SONGS</span></div>
+          <div><small>UNIT FILES</small><b id="hero-unit-count">00</b><span>ARCHIVE</span></div>
+        </div>
+      </div>
+      <div class="idol-artwork-right">
+        <img src="" alt="アイドル立ち絵" class="idol-large-img" id="idol-large-img">
+      </div>
+    </div>
+  </section>
+
+  <!-- 5つのタブナビゲーション -->
+  <div class="nav-tabs-container">
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('profile')">
+        <span id="tab-label-profile">人物ファイル</span>
+        <span class="tab-sub">PROFILE</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('hif')">
+        <span>H.I.F映像記録</span>
+        <span class="tab-sub">STORY / MV</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('music')">
+        <span>ソロ楽曲</span>
+        <span class="tab-sub">DISCOGRAPHY</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('collab')">
+        <span>ユニット共演</span>
+        <span class="tab-sub">UNIT / LIVE</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('quiz')">
+        <span id="tab-label-quiz">ストーリー検定</span>
+        <span class="tab-sub">RESEARCH</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="tab-profile" class="tab-content active">
+    <div class="card profile-card">
+      <div class="content-heading">
+        <span class="content-kicker">01</span>
+        <h2>プロフィール</h2>
+        <p>基本情報とプロフィール。</p>
+      </div>
+      <div class="profile-grid" id="profile-data"></div>
+      <div class="profile-desc" id="profile-desc"></div>
+    </div>
+  </div>
+
+  <div id="tab-hif" class="tab-content">
+    <div class="card" id="hif-content-area"></div>
+  </div>
+
+  <div id="tab-music" class="tab-content">
+    <div class="card">
+      <div class="content-heading">
+        <span class="content-kicker">03</span>
+        <h2>ソロ楽曲</h2>
+        <p>ソロ楽曲と関連映像。</p>
+      </div>
+      <div id="song-list-area"></div>
+    </div>
+  </div>
+
+  <div id="tab-collab" class="tab-content">
+    <div class="card">
+      <div class="content-heading">
+        <span class="content-kicker">04</span>
+        <h2>ユニット・共演</h2>
+        <p>ユニット曲・共演曲と福岡公演の組み合わせ候補。</p>
+      </div>
+      <div id="collab-list-area"></div>
+    </div>
+  </div>
+
+  <div id="tab-quiz" class="tab-content">
+    <div class="card">
+      <div class="content-heading">
+        <span class="content-kicker">05</span>
+        <h2 id="quiz-title">担当アイドル ストーリー検定</h2>
+        <p>ストーリー内容を確認するクイズ。</p>
+      </div>
+      <div id="quiz-container"></div>
+      <div id="quiz-result" class="quiz-result-box">
+        <div class="quiz-result-title">ANALYSIS RESULT</div>
+        <div id="quiz-rank-text" style="font-size:26px; font-weight:900; margin-bottom:10px;"></div>
+        <p id="quiz-comment" style="font-size:13.5px; color:var(--text-mid);"></p>
+        <button class="retry-btn" onclick="resetQuiz()">再挑戦</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div id="imageModal" class="modal-overlay" onclick="closeModal()">
+  <span class="modal-close">&times;</span>
+  <img id="modalImg" class="modal-content" src="" alt="拡大画像" onclick="event.stopPropagation();">
+</div>
+
+<div id="ai-chatbot-root"></div>
+
+<script src="site-knowledge.js" defer></script>
+<script src="chatbot.js?v=18.5" defer></script>
+<script src="idol-app.js?v=16.3"></script>
+<script src="site-config.js?v=5.1" defer></script>
+<script src="site-ux.js?v=5.12" defer></script>
+<script src="site-sync.js?v=1.1" defer></script>
+</body>
+</html>

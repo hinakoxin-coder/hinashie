@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<!-- BUILD: v19.2-category-coded-store-cards-20260816 / map.html -->
+<html lang="ja">
+<head>
+<style id="common-entry-cover-style">
+  html.common-entry-pending::after{content:"";position:fixed;inset:0;z-index:2147483646;background:#081020;opacity:1;pointer-events:none;transition:opacity .14s ease}
+  html.common-entry-pending.common-entry-ready::after{opacity:0}
+  @media(prefers-reduced-motion:reduce){html.common-entry-pending::after{transition-duration:.01ms!important}}
+</style>
+<script>
+(()=>{try{const t=Number(sessionStorage.getItem('fukuokaCommonEntry')||0);if(t&&Date.now()-t<5000){sessionStorage.removeItem('fukuokaCommonEntry');document.documentElement.classList.add('common-entry-pending');document.addEventListener('DOMContentLoaded',()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>{document.documentElement.classList.add('common-entry-ready');setTimeout(()=>document.documentElement.classList.remove('common-entry-pending','common-entry-ready'),180)}))},{once:true})}}catch(_){}})();
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#eef2f7">
+<title>福岡で使う｜スポットマップ</title>
+
+<style id="ux-prepaint">
+  html{background:#eef2f7}
+  html.ux-loading body{opacity:0!important;pointer-events:none!important}
+  html.ux-loading::before{
+    content:"";position:fixed;z-index:2147483646;top:0;left:0;
+    width:38%;height:2px;border-radius:0 999px 999px 0;
+    background:linear-gradient(90deg,#d9a83e,#ef7928);
+    box-shadow:0 1px 5px rgba(238,119,38,.18);
+    transform:translateX(-110%);
+    animation:uxLoadLine .72s ease-in-out infinite;
+    pointer-events:none;
+  }
+  html.ux-ready body{opacity:1!important;transition:opacity .12s ease}
+  html.ux-ready::before{opacity:0}
+  @keyframes uxLoadLine{0%{transform:translateX(-110%)}100%{transform:translateX(300%)}}
+  @media(prefers-reduced-motion:reduce){
+    html.ux-loading::before{animation:none;transform:none;width:100%}
+    html.ux-ready body{transition:none}
+  }
+</style>
+<script id="ux-prepaint-controller">
+  (()=>{
+    const root=document.documentElement;
+    root.classList.add('ux-loading');
+    let domReady=false,appReady=false,done=false;
+    const reveal=()=>{
+      if(done||!domReady||!appReady)return;
+      done=true;
+      const fontWait=document.fonts?.ready
+        ? Promise.race([document.fonts.ready.catch(()=>{}),new Promise(r=>setTimeout(r,260))])
+        : Promise.resolve();
+      fontWait.finally(()=>requestAnimationFrame(()=>{
+        root.classList.remove('ux-loading');
+        root.classList.add('ux-ready');
+      }));
+    };
+    window.__uxReady=()=>{appReady=true;reveal();};
+    document.addEventListener('DOMContentLoaded',()=>{domReady=true;reveal();},{once:true});
+    setTimeout(()=>{domReady=true;appReady=true;reveal();},1600);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Kaisei+Decol:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="hatsuboshi-archive.css?v=v19-2-category-colors">
+<link rel="stylesheet" href="chatbot.css?v=18.5">
+<link rel="stylesheet" href="site-nav.css?v=15.8">
+<script src="site-nav.js?v=15.8" defer></script>
+<link rel="stylesheet" href="site-ux.css?v=5.12">
+</head>
+<body>
+<main class="map-app">
+  <section class="map-intro">
+    <div><span class="map-eyebrow mono">FUKUOKA / SPOT MAP</span><h1>福岡スポット<br><span>マップ</span></h1></div>
+    <button class="smart-pick" id="diagnosisTrigger" type="button">
+      <span class="smart-pick-icon">✦</span>
+      <span class="smart-pick-copy"><b>気分・予算からお店を探す</b><small>3つの質問でおすすめを絞ります</small></span>
+    </button>
+  </section>
+
+  <section class="map-bottom-section map-primary-section" aria-labelledby="mapBottomTitle">
+    <div class="map-bottom-head">
+      <div><span class="map-eyebrow mono">MAP / LOCATION</span><h2 id="mapBottomTitle">地図で位置関係を見る</h2></div>
+      <p>スマホはページスクロールを優先します。地図を動かしたい時だけ「地図を操作」を押してください。</p>
+    </div>
+    <div class="map-canvas map-canvas-bottom" id="mapCanvas" data-interactive="true">
+      <div id="map" aria-label="福岡スポットマップ"></div>
+      <button class="map-interaction-toggle" id="mapInteractionToggle" type="button" aria-pressed="false">地図を操作</button>
+      <div class="map-legend-compact" aria-label="地図凡例">
+        <span><i class="sake"></i>酒</span><span><i class="bar"></i>BAR</span><span><i class="food"></i>肴</span><span><i class="meat"></i>肉</span><span><i class="hotel"></i>宿</span>
+      </div>
+    </div>
+  </section>
+
+  <button class="map-controls-toggle" id="mapControlsToggle" type="button" aria-expanded="false" aria-controls="mapControlsPanel"><span>⌕</span><b>検索・絞り込み</b><small id="mapControlsSummary">すべて</small></button>
+
+  <section class="map-controls" id="mapControlsPanel" aria-label="スポット検索">
+    <label class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="searchInput" placeholder="店名・エリア">
+    </label>
+    <div class="filter-chips" role="group" aria-label="カテゴリ">
+      <button class="chip active" type="button" data-cat="all">すべて</button>
+      <button class="chip" type="button" data-cat="top">おすすめ上位</button>
+      <button class="chip" type="button" data-cat="sake"><span>🍶</span>日本酒</button>
+      <button class="chip" type="button" data-cat="bar"><span>🥃</span>BAR</button>
+      <button class="chip" type="button" data-cat="food"><span>🐟</span>海鮮</button>
+      <button class="chip" type="button" data-cat="meat"><span>🥩</span>肉</button>
+      <button class="chip" type="button" data-cat="other"><span>✨</span>その他</button>
+    </div>
+  </section>
+
+  <div class="metric-guide" aria-label="予算と距離の色分け">
+    <span data-tone="good"><i></i><b>緑</b> 安め / 近い</span>
+    <span data-tone="mid"><i></i><b>黄</b> 標準</span>
+    <span data-tone="high"><i></i><b>赤</b> 高め / 遠い</span>
+  </div>
+
+  <div class="map-detail-backdrop" id="mapDetailBackdrop" aria-hidden="true"></div>
+
+  <section class="map-workspace">
+    <aside class="spot-panel">
+      <article class="spot-detail" id="spotDetail" data-open="false">
+        <button class="spot-detail-close" id="spotDetailClose" type="button" aria-label="詳細を閉じる">×</button>
+        <div class="spot-detail-content" id="spotDetailContent" hidden>
+          <div class="spot-detail-top"><span class="spot-rank" id="detailRank"></span><span class="spot-tag" id="detailTag"></span></div>
+          <h2 id="detailName">—</h2>
+          <div class="spot-detail-metrics"><span id="detailDistMetric"><i>↔</i><span><small>拠点から <em id="detailDistTier">—</em></small><b id="detailDist">—</b></span></span><span id="detailCostMetric"><i>¥</i><span><small>予算 <em id="detailCostTier">—</em></small><b id="detailCost">—</b></span></span></div>
+          <p id="detailDesc"></p>
+          <div class="spot-detail-actions">
+            <a id="detailMaps" href="#" target="_blank" rel="noopener"><span>⌖</span><b>地図</b></a>
+            <a id="detailTabelog" href="#" target="_blank" rel="noopener"><span>↗</span><b>食べログ</b></a>
+          </div>
+        </div>
+      </article>
+      <div class="spot-list-head"><b>店舗一覧</b><span id="resultCount">—</span></div>
+      <div class="spot-list" id="spotList"></div>
+      <div class="spot-empty" id="noResults">該当なし</div>
+    </aside>
+  </section>
+
+  <details class="route-suggestions" id="routeSection">
+    <summary><span>↗</span><b>巡回ルート</b><em>3</em></summary>
+    <div class="route-options">
+      <button type="button" data-route="hakata"><span>01</span><b>博多駅</b><small>住吉酒販 → ポン介 → 蕨 → たいな</small></button>
+      <button type="button" data-route="brewery"><span>02</span><b>酒蔵</b><small>百年蔵 → 住吉酒販 → 博多駅</small></button>
+      <button type="button" data-route="tenjin"><span>03</span><b>天神・警固</b><small>うわのそら → Nomokka → 魚男 → 酒幸</small></button>
+    </div>
+  </details>
+
+</main>
+
+<footer class="map-footer"><span>Map © OpenStreetMap / CARTO</span><span>店舗選択 → 地図 / 食べログ</span></footer>
+
+<div class="diag-overlay" id="diagOverlay" aria-hidden="true">
+  <section class="diag-sheet" role="dialog" aria-modal="true" aria-label="条件から探す">
+    <header><div class="diag-progress" id="diagProgress"></div><button class="diag-close" id="diagClose" type="button" aria-label="閉じる">×</button></header>
+    <div id="diagContent"></div>
+  </section>
+</div>
+
+<div id="ai-chatbot-root"></div>
+<script src="site-knowledge.js" defer></script>
+<script src="chatbot.js?v=18.5" defer></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="hatsuboshi-archive.js?v=v18-7-mobile-sheet-fix"></script>
+<script src="site-config.js?v=5.1" defer></script>
+<script src="site-ux.js?v=5.12" defer></script>
+<script src="site-sync.js?v=1.1" defer></script>
+</body>
+</html>

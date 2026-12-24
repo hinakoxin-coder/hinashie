@@ -1,0 +1,39 @@
+{
+  "name": "福岡遠征 プロデューサー手帳",
+  "short_name": "P手帳 福岡",
+  "description": "福岡遠征の予定・持ち物・リスク・記録をまとめたプロデューサー手帳",
+  "start_url": "./main.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f1e8",
+  "theme_color": "#17213a",
+  "orientation": "any",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "./app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "予定",
+      "url": "./schedule.html"
+    },
+    {
+      "name": "持ち物",
+      "url": "./checklist.html"
+    },
+    {
+      "name": "リスク",
+      "url": "./risk.html"
+    },
+    {
+      "name": "マップ",
+      "url": "./map.html"
+    }
+  ],
+  "id": "./"
+}

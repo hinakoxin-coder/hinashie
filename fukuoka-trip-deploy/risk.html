@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<style id="common-entry-cover-style">
+  html.common-entry-pending::after{content:"";position:fixed;inset:0;z-index:2147483646;background:#081020;opacity:1;pointer-events:none;transition:opacity .14s ease}
+  html.common-entry-pending.common-entry-ready::after{opacity:0}
+  @media(prefers-reduced-motion:reduce){html.common-entry-pending::after{transition-duration:.01ms!important}}
+</style>
+<script>
+(()=>{try{const t=Number(sessionStorage.getItem('fukuokaCommonEntry')||0);if(t&&Date.now()-t<5000){sessionStorage.removeItem('fukuokaCommonEntry');document.documentElement.classList.add('common-entry-pending');document.addEventListener('DOMContentLoaded',()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>{document.documentElement.classList.add('common-entry-ready');setTimeout(()=>document.documentElement.classList.remove('common-entry-pending','common-entry-ready'),180)}))},{once:true})}}catch(_){}})();
+</script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#121d3a">
+  <!-- BUILD: v17.8-vivid-blue-safety-gradient-20260815 / risk.html -->
+  <title>福岡遠征 リスク対策｜プロデューサー手帳</title>
+  
+  <style id="critical-app-boot">
+    html{background:#111b35}
+    html.app-booting body{background:#111b35!important}
+    html.app-booting body>:not(#appBoot){visibility:hidden!important}
+    #appBoot{
+      position:fixed;inset:0;z-index:2147483000;
+      display:grid;place-items:center;
+      background:
+        radial-gradient(circle at 50% 34%,rgba(238,119,38,.18),transparent 260px),
+        linear-gradient(145deg,#111a33,#1d3158);
+      color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+      opacity:1;visibility:visible;
+      transition:opacity .22s ease,visibility .22s ease;
+    }
+    .app-boot-inner{display:grid;place-items:center;gap:12px}
+    .app-boot-mark{
+      display:grid;place-items:center;width:50px;aspect-ratio:1;border-radius:16px;
+      border:1px solid rgba(215,173,61,.62);
+      background:rgba(255,255,255,.055);
+      color:#e7bd55;font:800 18px Georgia,serif;
+      box-shadow:0 14px 36px rgba(0,0,0,.18);
+    }
+    .app-boot-copy{display:grid;place-items:center;gap:4px}
+    .app-boot-copy b{font-size:11px;letter-spacing:.08em}
+    .app-boot-copy small{color:#93a2bc;font:700 8px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em}
+    .app-boot-line{
+      width:116px;height:3px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.09)
+    }
+    .app-boot-line::before{
+      content:"";display:block;width:42%;height:100%;border-radius:inherit;
+      background:linear-gradient(90deg,#dfab3e,#f47c2c);
+      animation:appBootMove .9s ease-in-out infinite alternate;
+    }
+    @keyframes appBootMove{from{transform:translateX(-10%)}to{transform:translateX(150%)}}
+    html.app-ready #appBoot{opacity:0;visibility:hidden;pointer-events:none}
+    html.app-ready body>:not(#appBoot):not(#phSiteNav){visibility:visible!important;animation:appReveal .22s ease both}
+    @keyframes appReveal{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+    html.app-ready #phSiteNav{visibility:visible!important;animation:none!important;transform:none!important}
+    #phSiteNav .ph-global-header{position:fixed!important;top:0!important;left:0!important;right:0!important}
+
+    @media(prefers-reduced-motion:reduce){
+      .app-boot-line::before{animation:none}
+      html.app-ready body>:not(#appBoot){animation:none}
+      #appBoot{transition:none}
+    }
+  </style>
+  <script id="app-boot-controller">
+    (()=>{
+      const root=document.documentElement;
+      root.classList.add('app-booting');
+      let appReady=false,windowLoaded=false,finished=false;
+
+      const waitFonts=()=>{
+        if(!document.fonts?.ready)return Promise.resolve();
+        return Promise.race([
+          document.fonts.ready.catch(()=>{}),
+          new Promise(resolve=>setTimeout(resolve,700))
+        ]);
+      };
+
+      const finish=()=>{
+        if(finished||!appReady||!windowLoaded)return;
+        finished=true;
+        waitFonts().finally(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+          root.classList.remove('app-booting');
+          root.classList.add('app-ready');
+          setTimeout(()=>document.getElementById('appBoot')?.remove(),320);
+        })));
+      };
+
+      window.__appBootReady=()=>{appReady=true;finish();};
+      window.addEventListener('load',()=>{windowLoaded=true;finish();},{once:true});
+      setTimeout(()=>{appReady=true;windowLoaded=true;finish();},3500);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Kaisei+Decol:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="risk-style.css?v=17-8">
+  <link rel="stylesheet" href="chatbot.css?v=18.5">
+  <link rel="stylesheet" href="site-nav.css?v=15.8">
+  <script src="site-nav.js?v=15.8" defer></script>
+<link rel="stylesheet" href="site-ux.css?v=5.12">
+</head>
+<body>
+  <div id="appBoot" role="status" aria-live="polite" aria-label="読み込み中">
+    <div class="app-boot-inner">
+      <div class="app-boot-mark">P</div>
+      <div class="app-boot-copy"><b>RISK DECISION</b><small>LOADING</small></div>
+      <div class="app-boot-line" aria-hidden="true"></div>
+    </div>
+  </div>
+  <main class="shell">
+    <section class="risk-hero" aria-labelledby="riskPageTitle">
+      <div class="risk-hero-copy">
+        <span class="eyebrow mono">LIVE FIRST / DECISION BOARD</span>
+        <h1 id="riskPageTitle">福岡遠征<br><span>リスク対策</span></h1>
+        <div class="producer-chip">
+          <span class="producer-dot"></span><span>Producer</span><b id="producerName">ひなこ</b>
+          <i></i><span id="countdownText">出発まで計算中…</span>
+        </div>
+      </div>
+
+      <section class="decision-board" id="summary" data-level="low">
+        <div class="decision-main">
+        <div class="decision-top">
+          <div>
+            <small class="mono">CURRENT DECISION</small>
+            <span class="overall-badge" id="overallBadge">低</span>
+          </div>
+          <div class="risk-meter" id="riskMeter" data-level="low"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <h2 id="controlTitle">今は対応不要</h2>
+        <p id="controlText">現時点で予定変更や追加対応はありません。</p>
+
+        <div class="next-action">
+          <span class="next-action-icon">→</span>
+          <div>
+            <small class="mono">NEXT ACTION</small>
+            <b id="nextActionTitle">8/29 持ち物の不足を確認</b>
+            <p id="nextActionText">それまでは持ち物の準備は不要です。</p>
+          </div>
+          <a id="primaryActionLink" href="#status-input">状況を更新</a>
+        </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="preflight-gate" id="preflightGate" aria-labelledby="preflightGateTitle">
+      <div class="preflight-gate-head">
+        <div>
+          <span class="section-kicker mono">PRE-FLIGHT GATE</span>
+          <h2 id="preflightGateTitle">直前チェック</h2>
+          <p>自動で確認できる項目はサイトが判定します。公式確認が必要な項目は、期限後に未確認のまま「問題なし」にはしません。</p>
+        </div>
+        <span class="preflight-gate-badge" id="preflightGateBadge">時期前</span>
+      </div>
+      <div class="preflight-gate-list" id="preflightGateList"></div>
+      <div class="preflight-gate-foot" id="preflightGateFoot">直前になると必要な項目だけ自動で有効になります。</div>
+    </section>
+
+    <section class="risk-section" id="risks">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker mono">RISK QUEUE</span>
+          <h2>現在のリスク</h2>
+        </div>
+        <span class="risk-count" id="riskCount">7項目</span>
+      </div>
+
+      <div class="risk-list" id="riskList">
+        <article class="risk-card" id="riskWeather" data-level="pending" data-priority="7">
+          <header><span class="risk-icon">☁️</span><div><small>WEATHER</small><h3>福岡の天候</h3></div><span class="level-pill" id="riskWeatherLevel">未判定</span></header>
+          <div class="risk-verdict"><small>現在</small><b id="riskWeatherStatus">まだ判断時期前</b></div>
+          <div class="risk-resolution">
+            <div><small>今やること</small><b id="riskWeatherAction">今は対応不要</b></div>
+            <div><small>問題が出たら</small><b id="riskWeatherFallback">荒天なら屋外観光を削る</b></div>
+            <div class="risk-check"><small>次に確認すること</small><b id="riskWeatherCheck">9/4夜から予報を確認（以降、各朝）</b></div>
+          </div>
+        </article>
+
+        <article class="risk-card" id="riskOutbound" data-level="low" data-priority="6">
+          <header><span class="risk-icon">✈️</span><div><small>OUTBOUND</small><h3>福岡へ到達できるか</h3></div><span class="level-pill" id="riskOutboundLevel">低</span></header>
+          <div class="risk-verdict"><small>現在</small><b id="riskOutboundStatus">問題なし</b></div>
+          <div class="risk-resolution">
+            <div><small>今やること</small><b id="riskOutboundAction">なし</b></div>
+            <div><small>問題が出たら</small><b id="riskOutboundFallback">振替対象なら前倒しを検討</b></div>
+            <div class="risk-check"><small>次に確認すること</small><b id="riskOutboundCheck">9/3にANAの運航影響を確認</b></div>
+          </div>
+        </article>
+
+        <article class="risk-card" id="riskHotel" data-level="pending" data-priority="5">
+          <header><span class="risk-icon">🏨</span><div><small>STAY</small><h3>ホテルを利用できるか</h3></div><span class="level-pill" id="riskHotelLevel">未判定</span></header>
+          <div class="risk-verdict"><small>現在</small><b id="riskHotelStatus">開業確認待ち</b></div>
+          <div class="risk-resolution">
+            <div><small>今やること</small><b id="riskHotelAction">9/1に営業開始を確認</b></div>
+            <div><small>問題が出たら</small><b id="riskHotelFallback">利用不可なら博多〜天神で代替宿</b></div>
+            <div class="risk-check"><small>次に確認すること</small><b id="riskHotelCheck">9/1にホテル営業開始を確認</b></div>
+          </div>
+        </article>
+
+        <article class="risk-card" id="riskEvent" data-level="low" data-priority="4">
+          <header><span class="risk-icon">🎤</span><div><small>EVENT</small><h3>公演が開催されるか</h3></div><span class="level-pill" id="riskEventLevel">低</span></header>
+          <div class="risk-verdict"><small>現在</small><b id="riskEventStatus">開催予定</b></div>
+          <div class="risk-resolution">
+            <div><small>今やること</small><b id="riskEventAction">なし</b></div>
+            <div><small>問題が出たら</small><b id="riskEventFallback">公式案内に従う</b></div>
+            <div class="risk-check"><small>次に確認すること</small><b id="riskEventCheck">9/6朝に公演公式を確認</b></div>
+          </div>
+        </article>
+
+        <article class="risk-card" id="riskTransit" data-level="low" data-priority="3">
+          <header><span class="risk-icon">🚃</span><div><small>LIVE DAY</small><h3>会場へ間に合うか</h3></div><span class="level-pill" id="riskTransitLevel">低</span></header>
+          <div class="risk-verdict"><small>現在</small><b id="riskTransitStatus">問題なし</b></div>
+          <div class="risk-resolution">
+            <div><small>今やること</small><b id="riskTransitAction">15:30会場到着を維持</b></div>
+            <div><small>問題が出たら</small><b id="riskTransitFallback">遅延時は観光中止 → 会場直行</b></div>
+            <div class="risk-check"><small>次に確認すること</small><b id="riskTransitCheck">9/6朝・移動前に交通状況を確認</b></div>
+          </div>
+        </article>
+
+        <article class="risk-card" id="riskReturn" data-level="low" data-priority="2">
+          <header><span class="risk-icon">🛫</span><div><small>RETURN</small><h3>予定通り帰れるか</h3></div><span class="level-pill" id="riskReturnLevel">低</span></header>
+          <div class="risk-verdict"><small>現在</small><b id="riskReturnStatus">問題なし</b></div>
+          <div class="risk-resolution">
+            <div><small>今やること</small><b id="riskReturnAction">なし</b></div>
+            <div><small>問題が出たら</small><b id="riskReturnFallback">振替＋必要なら追加宿泊</b></div>
+            <div class="risk-check"><small>次に確認すること</small><b id="riskReturnCheck">9/7朝にANA復路便を確認</b></div>
+          </div>
+        </article>
+
+        <article class="risk-card" id="riskPacking" data-level="low" data-priority="8">
+          <header><span class="risk-icon">🧳</span><div><small>PACKING / SYNC</small><h3>持ち物の準備</h3></div><span class="level-pill" id="riskPackingLevel">低</span></header>
+          <div class="risk-verdict"><small>現在</small><b id="riskPackingStatus">今は準備不要</b></div>
+          <div class="risk-resolution">
+            <div><small>今やること</small><b id="riskPackingAction">何もしなくてOK</b></div>
+            <div><small>問題が出たら</small><b id="riskPackingFallback">不足があれば買い足す</b></div>
+            <div class="risk-check"><small>次に確認すること</small><b id="riskPackingCheck">8/29から不足品だけ確認</b></div>
+          </div>
+          <a class="packing-link" id="packingLink" href="checklist.html">持ち物チェックを開く →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="status-section" id="status-input">
+      <div class="status-head">
+        <div>
+          <span class="section-kicker mono">ONE TAP INPUT</span>
+          <h2>現在の状況を入力</h2>
+        </div>
+        <button id="resetBtn" type="button">↺ 初期状態</button>
+      </div>
+
+      <div class="choice-grid">
+        <div class="choice-card" data-question="phase">
+          <div class="choice-label"><i>01</i><div><b>現在フェーズ</b><small>今どこまで進んでいるか</small></div></div>
+          <div class="choice-segments" role="radiogroup" aria-label="現在フェーズ">
+            <button type="button" data-value="before">出発前</button>
+            <button type="button" data-value="outbound">往路</button>
+            <button type="button" data-value="fukuoka">福岡着</button>
+            <button type="button" data-value="live">LIVE</button>
+            <button type="button" data-value="return">帰路</button>
+          </div>
+        </div>
+
+        <div class="choice-card" data-question="outbound">
+          <div class="choice-label"><i>02</i><div><b>往路便</b><small>ANA 255</small></div></div>
+          <div class="choice-segments" role="radiogroup" aria-label="往路便">
+            <button type="button" data-value="normal">通常</button>
+            <button type="button" data-value="watch">警戒</button>
+            <button type="button" data-value="eligible">振替対象</button>
+            <button type="button" data-value="disrupted">欠航・大幅遅延</button>
+            <button type="button" data-value="arrived">到着済み</button>
+          </div>
+        </div>
+
+        <div class="choice-card" data-question="hotel">
+          <div class="choice-label"><i>03</i><div><b>ホテル</b><small>営業・利用可否</small></div></div>
+          <div class="choice-segments" role="radiogroup" aria-label="ホテル">
+            <button type="button" data-value="planned">未確認</button>
+            <button type="button" data-value="opened">利用OK</button>
+            <button type="button" data-value="issue">問題あり</button>
+          </div>
+        </div>
+
+        <div class="choice-card" data-question="event">
+          <div class="choice-label"><i>04</i><div><b>公演</b><small>公式の開催案内</small></div></div>
+          <div class="choice-segments" role="radiogroup" aria-label="公演">
+            <button type="button" data-value="normal">開催予定</button>
+            <button type="button" data-value="unchecked">未確認</button>
+            <button type="button" data-value="suspended">見合わせ・中止</button>
+          </div>
+        </div>
+
+        <div class="choice-card" data-question="live">
+          <div class="choice-label"><i>05</i><div><b>ライブ当日交通</b><small>会場までの移動</small></div></div>
+          <div class="choice-segments" role="radiogroup" aria-label="ライブ当日交通">
+            <button type="button" data-value="normal">通常</button>
+            <button type="button" data-value="rain">雨</button>
+            <button type="button" data-value="transit">遅延</button>
+            <button type="button" data-value="severe">大規模障害</button>
+            <button type="button" data-value="completed">参加済み</button>
+          </div>
+        </div>
+
+        <div class="choice-card" data-question="return">
+          <div class="choice-label"><i>06</i><div><b>復路便</b><small>ANA 256</small></div></div>
+          <div class="choice-segments" role="radiogroup" aria-label="復路便">
+            <button type="button" data-value="normal">通常</button>
+            <button type="button" data-value="watch">警戒</button>
+            <button type="button" data-value="eligible">振替対象</button>
+            <button type="button" data-value="cancelled">欠航</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <details class="monitor-section" id="auto-monitor">
+      <summary>
+        <span>📡</span>
+        <div><small class="mono">AUTO MONITOR</small><b>自動監視データ</b><em id="monitorSummary">必要な時だけ確認</em></div>
+        <i>＋</i>
+      </summary>
+      <div class="monitor-body">
+        <div class="monitor-head"><p>自動データは補助情報です。判断時期前は通信しません。</p><button id="refreshIntelBtn" type="button">↻ 再取得</button></div>
+        <div class="monitor-grid">
+          <article class="monitor-card" id="weatherIntel" data-state="deferred">
+            <header><span>☁️</span><div><small>WEATHER</small><b>福岡の天気</b></div><em id="weatherState">まだ見なくてOK</em></header>
+            <h3 id="weatherResult">予報圏外</h3><p id="weatherNote">直前の判断に使います。</p>
+            <div id="weatherDays" class="weather-days"></div>
+            <footer><span id="weatherUpdated">時期前</span><button id="weatherRetryBtn" type="button">今すぐ試す</button></footer>
+          </article>
+          <article class="monitor-card" id="jmaIntel" data-state="deferred">
+            <header><span>⚠️</span><div><small>JMA</small><b>警報・注意報</b></div><em id="jmaState">まだ見なくてOK</em></header>
+            <h3 id="jmaResult">今は確認不要</h3><p id="jmaNote">旅行前日から確認します。</p>
+            <footer><span id="jmaUpdated">9/4から</span><button id="jmaRetryBtn" type="button">今すぐ試す</button></footer>
+          </article>
+          <article class="monitor-card" id="marineIntel" data-state="deferred">
+            <header><span>🌊</span><div><small>MARINE</small><b>海況</b></div><em id="marineState">まだ見なくてOK</em></header>
+            <h3 id="marineResult">今は確認不要</h3><p id="marineNote">島プランを使う時だけ確認します。</p>
+            <footer><span id="marineUpdated">直前確認</span><button id="marineRetryBtn" type="button">今すぐ試す</button></footer>
+          </article>
+        </div>
+      </div>
+    </details>
+  </main>
+
+  <footer class="site-footer">
+    <span>初星学園 プロデューサー手帳 / Risk Decision Board</span>
+    <span>持ち物チェックと自動連動</span>
+  </footer>
+
+  <script src="risk-script.js?v=5.15"></script>
+  <div id="ai-chatbot-root"></div>
+  <script src="site-knowledge.js" defer></script>
+  <script src="chatbot.js?v=18.5" defer></script>
+<script src="site-config.js?v=5.1" defer></script>
+<script src="site-ux.js?v=5.12" defer></script>
+<script src="site-sync.js?v=1.1" defer></script>
+</body>
+</html>

@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<!-- BUILD: v18.8-rakuten-final-itinerary-20260829 -->
+<html lang="ja">
+<head>
+<style id="common-entry-cover-style">
+  html.common-entry-pending::after{content:"";position:fixed;inset:0;z-index:2147483646;background:#081020;opacity:1;pointer-events:none;transition:opacity .14s ease}
+  html.common-entry-pending.common-entry-ready::after{opacity:0}
+  @media(prefers-reduced-motion:reduce){html.common-entry-pending::after{transition-duration:.01ms!important}}
+</style>
+<script>
+(()=>{try{const t=Number(sessionStorage.getItem('fukuokaCommonEntry')||0);if(t&&Date.now()-t<5000){sessionStorage.removeItem('fukuokaCommonEntry');document.documentElement.classList.add('common-entry-pending');document.addEventListener('DOMContentLoaded',()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>{document.documentElement.classList.add('common-entry-ready');setTimeout(()=>document.documentElement.classList.remove('common-entry-pending','common-entry-ready'),180)}))},{once:true})}}catch(_){}})();
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>福岡遠征スケジュール（Day 1 - Day 3）｜プロデューサー手帳</title>
+
+<style id="ux-prepaint">
+  html{background:#f3efe6}
+  html.ux-loading body{opacity:0!important;pointer-events:none!important}
+  html.ux-loading::before{
+    content:"";position:fixed;z-index:2147483646;top:0;left:0;
+    width:38%;height:2px;border-radius:0 999px 999px 0;
+    background:linear-gradient(90deg,#d9a83e,#ef7928);
+    box-shadow:0 1px 5px rgba(238,119,38,.18);
+    transform:translateX(-110%);
+    animation:uxLoadLine .72s ease-in-out infinite;
+    pointer-events:none;
+  }
+  html.ux-ready body{opacity:1!important;transition:opacity .12s ease}
+  html.ux-ready::before{opacity:0}
+  @keyframes uxLoadLine{0%{transform:translateX(-110%)}100%{transform:translateX(300%)}}
+  @media(prefers-reduced-motion:reduce){
+    html.ux-loading::before{animation:none;transform:none;width:100%}
+    html.ux-ready body{transition:none}
+  }
+</style>
+<script id="ux-prepaint-controller">
+  (()=>{
+    const root=document.documentElement;
+    root.classList.add('ux-loading');
+    let domReady=false,appReady=false,done=false;
+    const reveal=()=>{
+      if(done||!domReady||!appReady)return;
+      done=true;
+      const fontWait=document.fonts?.ready
+        ? Promise.race([document.fonts.ready.catch(()=>{}),new Promise(r=>setTimeout(r,260))])
+        : Promise.resolve();
+      fontWait.finally(()=>requestAnimationFrame(()=>{
+        root.classList.remove('ux-loading');
+        root.classList.add('ux-ready');
+      }));
+    };
+    window.__uxReady=()=>{appReady=true;reveal();};
+    document.addEventListener('DOMContentLoaded',()=>{domReady=true;reveal();},{once:true});
+    setTimeout(()=>{domReady=true;appReady=true;reveal();},1600);
+  })();
+</script>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Kaisei+Decol:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="schedule-style.css?v=v18-8-rakuten-itinerary">
+<link rel="stylesheet" href="chatbot.css?v=18.5">
+  <link rel="stylesheet" href="site-nav.css?v=15.8">
+  <script src="site-nav.js?v=15.8" defer></script>
+<link rel="stylesheet" href="site-ux.css?v=5.12">
+</head>
+<body>
+  <!-- ―― 往路フライト・座席情報ダイアログ（モーダル） ―― -->
+  <div id="flightModal" class="flight-modal" onclick="closeFlightModal()">
+    <div class="flight-modal-container" onclick="event.stopPropagation()">
+      <span class="flight-modal-close" onclick="closeFlightModal()">&times;</span>
+      <h1>✈️ 往路フライト・座席情報</h1>
+      <!-- 往路 -->
+      <div class="flight-card">
+        <div class="flight-header">
+          <span class="flight-title">往路：ANA 255便（機種: <a href="https://www.ana.co.jp/other/int/meta/0854.html?CONNECTION_KIND=jp&LANG=j&BOOKING_TYPE=r&TIER_LEVEL=none" target="_blank" style="color: var(--orange-deep); text-decoration: underline;">772</a>）</span>
+          <span class="flight-date mono">2026.09.05 (Sat)</span>
+        </div>
+        <div class="stop-body" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;">
+          <span style="font-size: 12.5px; background: #f4efe6; padding: 3px 10px; border-radius: 20px; color: var(--navy-soft); border: 1px solid #e7dcc4;">💺 エコノミークラス</span>
+          <a href="https://www.ana.co.jp/other/int/meta/0811.html?CONNECTION_KIND=jp&LANG=j&BOOKING_TYPE=r&TIER_LEVEL=none" target="_blank" class="rakuten-btn" style="padding:4px 10px; font-size:11px;">
+            <span>🔍 座席・機内情報を見る</span>
+            <span style="font-size:9px; font-family:'JetBrains Mono', monospace;">↗</span>
+          </a>
+        </div>
+        <div class="flight-route">
+          <div class="route-point">
+            <div class="code">羽田 (HND)</div>
+            <div class="terminal">第2ターミナル</div>
+            <div class="time mono">13:30 発</div>
+          </div>
+          <div class="route-arrow">✈︎</div>
+          <div class="route-point">
+            <div class="code">福岡 (FUK)</div>
+            <div class="terminal">ターミナルD</div>
+            <div class="time mono">15:15 着</div>
+          </div>
+        </div>
+        
+        <div class="seat-grid">
+          <div class="seat-box">
+            <span class="name">ひなこ</span>
+            <span class="num">41A</span>
+          </div>
+          <div class="seat-box">
+            <span class="name">しえば</span>
+            <span class="num">41C</span>
+          </div>
+        </div>
+      </div>
+      <div class="checkin-box" data-hinako-only hidden>
+        <b>往路チェックイン：9/4（金）13:30から</b><br>
+        英字氏名（名→姓）と航空券予約番号6桁または航空券番号13桁、メールアドレスを用意。搭乗券（二次元コード）の発行まで完了してください。
+        <button type="button" class="checkin-detail-btn" data-hinako-only hidden onclick="event.stopPropagation(); closeFlightModal(); openTravelDocsModal();">旅行手続きをまとめて確認</button>
+      </div>
+    </div>
+  </div>
+  <!-- ―― 復路フライト・座席情報ダイアログ（モーダル） ―― -->
+  <div id="flightModalReturn" class="flight-modal" onclick="closeReturnFlightModal()">
+    <div class="flight-modal-container" onclick="event.stopPropagation()">
+      <span class="flight-modal-close" onclick="closeReturnFlightModal()">&times;</span>
+      <h1>✈️ 復路フライト・座席情報</h1>
+      <!-- 復路 -->
+      <div class="flight-card">
+        <div class="flight-header">
+          <span class="flight-title">復路：ANA 256便（機種: <a href="https://www.ana.co.jp/other/int/meta/0938.html?CONNECTION_KIND=jp&LANG=j&BOOKING_TYPE=r&TIER_LEVEL=none" target="_blank" style="color: var(--orange-deep); text-decoration: underline;">781</a>）</span>
+          <span class="flight-date mono">2026.09.07 (Mon)</span>
+        </div>
+        <div class="stop-body" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;">
+          <span style="font-size: 12.5px; background: #f4efe6; padding: 3px 10px; border-radius: 20px; color: var(--navy-soft); border: 1px solid #e7dcc4;">💺 エコノミークラス</span>
+          <a href="https://www.ana.co.jp/other/int/meta/0811.html?CONNECTION_KIND=jp&LANG=j&BOOKING_TYPE=r&TIER_LEVEL=none" target="_blank" class="rakuten-btn" style="padding:4px 10px; font-size:11px;">
+            <span>🔍 座席・機内情報を見る</span>
+            <span style="font-size:9px; font-family:'JetBrains Mono', monospace;">↗</span>
+          </a>
+        </div>
+        <div class="flight-route">
+          <div class="route-point">
+            <div class="code">福岡 (FUK)</div>
+            <div class="terminal">ターミナルD</div>
+            <div class="time mono">14:10 発</div>
+          </div>
+          <div class="route-arrow">✈︎</div>
+          <div class="route-point">
+            <div class="code">羽田 (HND)</div>
+            <div class="terminal">第2ターミナル</div>
+            <div class="time mono">16:05 着</div>
+          </div>
+        </div>
+        <div class="seat-grid">
+          <div class="seat-box">
+            <span class="name">ひなこ</span>
+            <span class="num">20A</span>
+          </div>
+          <div class="seat-box">
+            <span class="name">しえば</span>
+            <span class="num">20B</span>
+          </div>
+        </div>
+      </div>
+      <div class="checkin-box" data-hinako-only hidden>
+        <b>復路チェックイン：9/6（日）14:10から</b><br>
+        往路とは別にオンラインチェックインが必要です。搭乗券（二次元コード）の発行まで完了してください。
+        <button type="button" class="checkin-detail-btn" data-hinako-only hidden onclick="event.stopPropagation(); closeReturnFlightModal(); openTravelDocsModal();">旅行手続きをまとめて確認</button>
+      </div>
+    </div>
+  </div>
+  <!-- ―― ANA楽パック・旅行手続きダイアログ ―― -->
+  <div id="travelDocsModal" class="travel-docs-modal" onclick="closeTravelDocsModal()" role="dialog" aria-modal="true" aria-labelledby="travelDocsTitle">
+    <div class="travel-docs-modal-container" onclick="event.stopPropagation()">
+      <div class="travel-docs-modal-header">
+        <div>
+          <div class="travel-docs-eyebrow mono">ANA RAKU PACK / FINAL ITINERARY</div>
+          <h2 id="travelDocsTitle">旅行手続き・予約情報</h2>
+          <p>搭乗前に必要な手続きを、往路・復路ごとに確認</p>
+        </div>
+        <button type="button" class="travel-docs-modal-close" onclick="closeTravelDocsModal()" aria-label="旅行手続き画面を閉じる">&times;</button>
+      </div>
+      <div class="travel-docs-modal-body">
+        <section class="travel-booking-card" aria-label="予約基本情報">
+          <div class="travel-booking-mark">旅程表</div>
+          <div class="travel-booking-grid">
+            <div><span>予約番号</span><strong class="mono">RA12461177767333177</strong></div>
+            <div><span>出発日</span><strong>2026年9月5日（土）</strong></div>
+            <div><span>代表者</span><strong>きたの ひろゆき</strong></div>
+          </div>
+          <div class="travel-booking-actions">
+            <a href="https://mypage.travel.rakuten.co.jp/" target="_blank" rel="noopener" class="travel-primary-link">最終確定書面を確認 <span>↗</span></a>
+            <a href="https://travel.rakuten.co.jp/package/ana/online-checkin/" target="_blank" rel="noopener" class="travel-secondary-link">オンラインチェックイン案内 <span>↗</span></a>
+          </div>
+        </section>
+
+        <section class="travel-procedure-section">
+          <div class="travel-section-heading">
+            <div>
+              <span class="mono">BOARDING PROCEDURE</span>
+              <h3>往復それぞれオンラインチェックイン</h3>
+            </div>
+            <span class="travel-required-badge">必須</span>
+          </div>
+          <div class="travel-flight-procedure-grid">
+            <article class="travel-flight-procedure">
+              <div class="travel-flight-procedure-top">
+                <span class="travel-leg-badge">往路</span>
+                <span id="outboundCheckinStatus" class="travel-status-chip" data-state="waiting">受付前</span>
+              </div>
+              <strong>ANA 255便｜9/5 13:30 羽田発</strong>
+              <div class="travel-open-time"><span>手続き開始</span><b class="mono">9/4（金）13:30〜</b></div>
+              <p id="outboundCheckinCountdown">出発24時間前から操作できます。</p>
+            </article>
+            <article class="travel-flight-procedure">
+              <div class="travel-flight-procedure-top">
+                <span class="travel-leg-badge return">復路</span>
+                <span id="returnCheckinStatus" class="travel-status-chip" data-state="waiting">受付前</span>
+              </div>
+              <strong>ANA 256便｜9/7 14:10 福岡発</strong>
+              <div class="travel-open-time"><span>手続き開始</span><b class="mono">9/6（日）14:10〜</b></div>
+              <p id="returnCheckinCountdown">復路も別途手続きが必要です。</p>
+            </article>
+          </div>
+          <div class="travel-input-note">
+            <b>入力するもの</b>
+            <span>個人ページ記載の英字氏名（名→姓）</span>
+            <span>航空券予約番号6桁 または 航空券番号13桁</span>
+            <span>メールアドレス</span>
+          </div>
+          <div class="travel-critical-note">
+            <span class="travel-critical-icon">QR</span>
+            <div><b>搭乗券（二次元コード）の発行まで完了する</b><p>未完了だと搭乗できません。オンラインで手続きできない場合は、空港の有人カウンターまたは自動チェックイン機へ。</p></div>
+          </div>
+        </section>
+
+        <section class="travel-deadline-section">
+          <div class="travel-section-heading compact">
+            <div><span class="mono">AIRPORT DEADLINES</span><h3>当日の時間目安</h3></div>
+          </div>
+          <div class="travel-deadline-grid">
+            <div class="travel-deadline-card warning">
+              <span>往路・羽田</span><strong class="mono">12:30</strong><b>空港到着の楽天推奨</b><p>現行の集合予定12:50は出発40分前。手荷物預けや混雑を考えると、12:30以前が安心です。</p>
+            </div>
+            <div class="travel-deadline-card warning">
+              <span>復路・福岡</span><strong class="mono">13:10</strong><b>空港到着の楽天推奨</b><p>現行の必達13:40は出発30分前。観光プランを決める際は13:10到着を安全側の目安にします。</p>
+            </div>
+            <div class="travel-deadline-card">
+              <span>搭乗口</span><strong class="mono">出発10分前</strong><b>までに到着</b><p>往路13:20、復路14:00が最終目安です。保安検査はさらに前に通過してください。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="travel-hotel-procedure">
+          <div class="travel-hotel-icon">🏨</div>
+          <div><span class="mono">HOTEL CHECK-IN</span><h3>代表者名「きたの ひろゆき」を伝える</h3><p>予約時に設定した16:00ごろに宿泊施設へ。空港からホテルまでは各自で移動します。</p></div>
+        </section>
+
+        <details class="travel-cancel-details">
+          <summary>キャンセル時の手順も確認</summary>
+          <div><b>オンラインチェックイン済みの場合</b><p>先にANA側でオンラインチェックインを取り消し、その後にANA楽パックを個人ページからキャンセルします。</p><a href="https://travel.faq.rakuten.net/detail/000003667" target="_blank" rel="noopener">キャンセル方法・料金を見る ↗</a></div>
+        </details>
+      </div>
+    </div>
+  </div>
+<!-- ―― ホテル詳細情報ダイアログ（モダンCSS活用版） ―― -->
+<div id="hotelModal" class="hotel-modal-backdrop" onclick="closeHotelModal()">
+  <div class="hotel-modal-container" onclick="event.stopPropagation()">
+    <div class="hotel-modal-header">
+      <h3 class="hotel-modal-title"><span>🏨</span> ホテル詳細情報</h3>
+      <button class="hotel-modal-close" onclick="closeHotelModal()">&times;</button>
+    </div>
+    <!-- ボディ -->
+    <div class="hotel-modal-body">
+      
+      <!-- ホテル概要 (ダークヒーローカード) -->
+      <div class="hotel-hero-card">
+        <div class="hotel-hero-top">
+          <div>
+            <div class="hotel-name">バウンシー・バイ・リーガ福岡博多</div>
+            <span class="hotel-badge-open">✨ 2026年9月OPEN</span>
+          </div>
+          <div class="hotel-checkin-tag">Check-in 16:00〜</div>
+        </div>
+        
+        <!-- 住所・Googleマップ検索ボタン追加 -->
+        <div class="hotel-plan-tag" style="margin-top: 8px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;">
+          <div>
+            <span>📍</span>
+            <span><b>住所：</b> 福岡県福岡市博多区祇園町5-1</span>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%8D%9A%E5%A4%9A%E5%8C%BA%E7%A5%87%E5%9C%92%E7%94%BA5-1" target="_blank" class="rakuten-btn" style="padding:4px 10px; font-size:11px; background:#fff; color:var(--navy) !important;">
+            <span>🗺️ Googleマップで検索</span>
+            <span style="font-size:9px; font-family:'JetBrains Mono', monospace;">↗</span>
+          </a>
+        </div>
+        <div class="hotel-plan-tag" style="margin-top: 6px;">
+          <span>🏷️</span>
+          <span><b>プラン：</b> シンプルステイ《朝食付》プラン</span>
+        </div>
+        <div class="hotel-plan-tag hotel-checkin-procedure" data-hinako-only hidden style="margin-top: 6px;">
+          <span>🪪</span>
+          <span><b>チェックイン方法：</b> フロントで代表者名「きたの ひろゆき」を伝える</span>
+        </div>
+      </div>
+      <!-- 朝食 & 客室情報 -->
+      <div class="hotel-grid-2">
+        <div class="hotel-card">
+          <div class="hotel-card-title"><span>🍳</span> 朝食について</div>
+          <div class="hotel-data-row">
+            <div><b>場所：</b> 2F レストラン</div>
+            <div><b>内容：</b> 厳選された食材を使用した上質な朝食</div>
+          </div>
+        </div>
+        <div class="hotel-card">
+          <div class="hotel-card-title"><span>🛏️</span> 客室情報</div>
+          <div class="hotel-data-row">
+            <div><b>タイプ：</b> ツイン（18.0平米）</div>
+            <div><b>特徴：</b> 禁煙 ｜ シャワー・トイレ付（バスタブなし・シャワーブース仕様）</div>
+          </div>
+        </div>
+      </div>
+      <!-- 客室設備 & 館内施設 -->
+      <div class="hotel-card">
+        <div class="hotel-card-title"><span>✨</span> 客室設備・館内施設</div>
+        <div class="amenity-block-label">客室備品</div>
+        <div class="amenity-chip-grid">
+          <div class="amenity-chip">
+            <span class="amenity-chip-icon">🛏️</span>
+            <span class="amenity-chip-text">サータ製ポケットコイルマットレス</span>
+          </div>
+          <div class="amenity-chip">
+            <span class="amenity-chip-icon">💇</span>
+            <span class="amenity-chip-text">リファビューテックドライヤー全室完備</span>
+          </div>
+          <div class="amenity-chip">
+            <span class="amenity-chip-icon">📺</span>
+            <span class="amenity-chip-text">50型壁掛けTV｜USBコンセント</span>
+          </div>
+          <div class="amenity-chip">
+            <span class="amenity-chip-icon">💧</span>
+            <span class="amenity-chip-text">ミネラルウォーター無料｜Wi-Fi無料</span>
+          </div>
+        </div>
+        <div class="amenity-block-label facility-label">館内施設フロアガイド</div>
+        <div class="floor-guide">
+          <div class="floor-step">
+            <div class="floor-badge">7F</div>
+            <div class="floor-facilities">
+              <div class="floor-facility-name"><span>🧺</span><span class="floor-facility-label">セルフコインランドリー</span><span class="floor-tag">有料</span></div>
+            </div>
+          </div>
+          <div class="floor-step">
+            <div class="floor-badge">2F</div>
+            <div class="floor-facilities">
+              <div class="floor-facility-name"><span>♨️</span> 大浴場・サウナ</div>
+              <div class="floor-facility-time">15:00〜25:00 ／ 6:00〜10:00</div>
+              <div class="floor-facility-name" style="margin-top:9px;"><span>🍽️</span> レストラン・バー</div>
+              <div class="floor-facility-time">朝食会場（当ホテル 2F）</div>
+            </div>
+          </div>
+          <div class="floor-step">
+            <div class="floor-badge">1F</div>
+            <div class="floor-facilities">
+              <div class="floor-facility-name"><span>🧴</span> アメニティバー</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- アクセス & 周辺スポット -->
+      <div class="hotel-grid-2">
+        <div class="hotel-card">
+          <div class="hotel-card-title"><span>🚉</span> アクセス</div>
+          <div class="transit-list">
+            <div class="transit-item">
+              <span class="transit-icon">🚇</span>
+              <span class="transit-label">地下鉄七隈線「櫛田神社前」駅 5番出口</span>
+              <span class="transit-time">徒歩1分</span>
+            </div>
+            <div class="transit-item">
+              <span class="transit-icon">🚇</span>
+              <span class="transit-label">地下鉄空港線「祇園」駅 5番出口</span>
+              <span class="transit-time">徒歩5分</span>
+            </div>
+            <div class="transit-item">
+              <span class="transit-icon">🚉</span>
+              <span class="transit-label">JR「博多」駅 博多口</span>
+              <span class="transit-time">徒歩10分</span>
+            </div>
+          </div>
+        </div>
+        <div class="hotel-card">
+          <div class="hotel-card-title"><span>📍</span> 周辺スポット</div>
+          <div class="transit-list">
+            <a class="transit-item" href="https://www.google.com/maps/search/?api=1&query=%E3%82%AD%E3%83%A3%E3%83%8A%E3%83%AB%E3%82%B7%E3%83%86%E3%82%A3%E5%8D%9A%E5%A4%9A" target="_blank" rel="noopener">
+              <span class="transit-icon">🏙️</span>
+              <span class="transit-label">キャナルシティ博多</span>
+              <span class="transit-time">徒歩3分</span>
+              <span class="transit-link-arrow">↗</span>
+            </a>
+            <a class="transit-item" href="https://www.google.com/maps/search/?api=1&query=%E6%AB%9B%E7%94%B0%E7%A5%9E%E7%A4%BE%20%E7%A6%8F%E5%B2%A1" target="_blank" rel="noopener">
+              <span class="transit-icon">⛩️</span>
+              <span class="transit-label">櫛田神社</span>
+              <span class="transit-time">徒歩5分</span>
+              <span class="transit-link-arrow">↗</span>
+            </a>
+            <a class="transit-item" href="https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E6%B4%B2%E5%B1%8B%E5%8F%B0%E8%A1%97%20%E7%A6%8F%E5%B2%A1" target="_blank" rel="noopener">
+              <span class="transit-icon">🏮</span>
+              <span class="transit-label">中洲屋台街</span>
+              <span class="transit-time">徒歩10分</span>
+              <span class="transit-link-arrow">↗</span>
+            </a>
+            <a class="transit-item" href="https://www.google.com/maps/search/?api=1&query=JR%E5%8D%9A%E5%A4%9A%E3%82%B7%E3%83%86%E3%82%A3" target="_blank" rel="noopener">
+              <span class="transit-icon">🏬</span>
+              <span class="transit-label">JR博多シティ</span>
+              <span class="transit-time">徒歩10分</span>
+              <span class="transit-link-arrow">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <!-- 公式サイトリンク -->
+      <div class="hotel-footer-action">
+        <a href="https://www.rihga.co.jp/bouncee-fukuoka-hakata/" target="_blank" class="hotel-btn-primary">
+          <span>ホテル公式サイトを見る</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px;">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ―― ゲーム演出風シネマティックモーダル ―― -->
+  <div id="imageModal" class="image-modal" onclick="closeModal()">
+    <div id="modalContentWrapper" class="modal-content-wrapper image-only" onclick="event.stopPropagation()">
+      <span class="modal-close" onclick="closeModal()">&times;</span>
+      <div id="modalImageContainer" class="modal-image-container show">
+        <img id="modalImg" src="" alt="拡大画像">
+      </div>
+    </div>
+  </div>
+  <!-- ―― 開演アイドルセレクトモーダル ―― -->
+  <div id="showtimeModal" class="showtime-modal" onclick="closeShowtimeModal()">
+    <div class="showtime-modal-container" onclick="event.stopPropagation()">
+      <span class="showtime-modal-close" onclick="closeShowtimeModal()">&times;</span>
+      <div class="showtime-modal-decor decor-a"></div>
+      <div class="showtime-modal-decor decor-b"></div>
+      <div class="showtime-modal-title-area">
+        <span class="showtime-kicker mono">FUKUOKA PERFORMANCE</span>
+        <div class="showtime-modal-title">出演アイドル</div>
+        <div class="showtime-modal-subtitle">画像を選択すると拡大表示できます。</div>
+      </div>
+      <div class="showtime-selector-shell" id="showtimeSelectorShell">
+        <section class="showtime-feature" id="showtimeFeature" aria-live="polite">
+          <div class="showtime-feature-copy">
+            <div class="showtime-feature-topline mono" id="showtimeFeatureTopline">LIVE MEMBER 01</div>
+            <h3 class="showtime-feature-name" id="showtimeFeatureName">花海 咲季</h3>
+            <div class="showtime-feature-divider"></div>
+            <div class="showtime-feature-actions">
+              <button type="button" class="showtime-primary-btn" id="showtimePrimaryBtn">画像を拡大</button>
+              <button type="button" class="showtime-secondary-btn" id="showtimeSecondaryBtn">一覧を閉じる</button>
+            </div>
+          </div>
+          <div class="showtime-feature-visual">
+            <div class="showtime-feature-ring ring-1"></div>
+            <div class="showtime-feature-ring ring-2"></div>
+            <div class="showtime-feature-glow"></div>
+            <img id="showtimeFeatureImg" src="" alt="">
+          </div>
+        </section>
+        <div class="showtime-gallery-grid" id="showtimeGalleryGrid"></div>
+      </div>
+    </div>
+  </div>
+  <!-- ―― 観光プラン意思決定モーダル ―― -->
+  <div id="tourPlanModal" class="tour-plan-modal" onclick="closeTourPlanModal()">
+    <div class="tour-plan-modal-container" onclick="event.stopPropagation()">
+      <button class="tour-plan-modal-close" type="button" onclick="closeTourPlanModal()" aria-label="観光プラン画面を閉じる"><span aria-hidden="true">&times;</span></button>
+      <div class="tour-plan-modal-header">
+        <div>
+          <div class="tour-plan-modal-eyebrow mono">TRIP PLANNER</div>
+          <div class="tour-plan-modal-title" id="tourPlanModalTitle">観光プラン</div>
+        </div>
+        <div class="tour-plan-modal-subtitle" id="tourPlanModalSubtitle">今どこへ行くべきかを一目で判断</div>
+      </div>
+      <div class="tour-plan-modal-body" id="tourPlanModalBody"></div>
+      <div id="tourPlanLoadingOverlay" class="tour-plan-loading-overlay" aria-live="polite" role="status" aria-hidden="true">
+        <div class="tour-plan-loading-panel">
+          <div class="tour-plan-loading-mark" aria-hidden="true"><div class="tour-plan-loading-spinner"></div></div>
+          <div class="tour-plan-loading-kicker">FUKUOKA ROUTE PLANNING</div>
+          <div class="tour-plan-loading-label">おすすめプランを作成中…</div>
+          <div class="tour-plan-loading-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="tour-plan-loading-progress-bar"></div>
+            <span class="tour-plan-loading-progress-label">0%</span>
+          </div>
+          <div class="tour-plan-loading-copy">ルートと時間を確認しています</div>
+          <div class="tour-plan-loading-steps" aria-hidden="true"><span>条件を照合</span><span>移動を確認</span><span>余裕を計算</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- ―― キービジュアル・ピックアップ演出エリア ―― -->
+  <div class="hero-pickup-container">
+    <div class="hero-pickup-card" id="heroCard" onclick="openHeroModal()">
+      <img id="heroImg" src="" alt="Idol Journey">
+      <div class="hero-pickup-overlay">
+        <span class="hero-pickup-badge mono">PICKUP MEMORY</span>
+
+      </div>
+      <div class="hero-pickup-shine"></div>
+    </div>
+  </div>
+  <!-- ―― ナビゲーションおよびDay切り替えエリア ―― -->
+  <div class="nav-header">
+<div class="day-jump-nav">
+      <button type="button" class="jump-btn active" data-target="day1" onclick="switchDay('day1')"><span class="jump-no">01</span><span class="jump-label"><b>福岡入り</b><small>9/5 SAT</small></span></button>
+      <button type="button" class="jump-btn" data-target="day2" onclick="switchDay('day2')"><span class="jump-no">02</span><span class="jump-label"><b>LIVE</b><small>9/6 SUN</small></span></button>
+      <button type="button" class="jump-btn" data-target="day3" onclick="switchDay('day3')"><span class="jump-no">03</span><span class="jump-label"><b>帰宅</b><small>9/7 MON</small></span></button>
+    </div>
+  </div>
+  <section class="travel-action-panel" data-hinako-only hidden aria-label="出発前の旅行手続き">
+    <button type="button" class="travel-action-main" onclick="openTravelDocsModal()">
+      <span class="travel-action-icon">✓</span>
+      <span class="travel-action-copy"><small class="mono">FINAL ITINERARY READY</small><b>ANA楽パック・旅行手続きを確認</b><em>往復のオンラインチェックインと当日の締切</em></span>
+      <span class="travel-action-arrow">開く ↗</span>
+    </button>
+    <div class="travel-action-facts">
+      <div><span>往路チェックイン</span><b class="mono">9/4 13:30〜</b></div>
+      <div><span>復路チェックイン</span><b class="mono">9/6 14:10〜</b></div>
+      <div class="is-warning"><span>空港到着・楽天推奨</span><b class="mono">往12:30 / 復13:10</b></div>
+    </div>
+  </section>
+  <div class="content-wrap">
+    
+    <!-- ================= DAY 1 ================= -->
+    <div class="day-section active" id="day1" data-day="1">
+      <div class="day-head">
+        <span class="day-num">DAY 01</span>
+        <span class="day-title">出発・観光</span>
+        <div class="day-head-actions">
+          <span class="day-date mono">9/5 (Sat)</span>
+        </div>
+      </div>
+      <div class="stop meetup">
+        <div class="stop-time">12:50</div>
+        <div class="stop-main">
+          <span class="stop-tag">集合</span>
+          <div class="stop-body" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;">
+            <span>羽田空港 国内線第2ターミナル 2階</span>
+            <a href="https://platinumaps.jp/d/haneda?culture=ja&floor=2F&area=8" target="_blank" class="rakuten-btn" style="padding:4px 10px; font-size:11px;">
+              <span>🗺️ 羽田空港マップ・案内</span>
+              <span style="font-size:9px; font-family:'JetBrains Mono', monospace;">↗</span>
+            </a>
+          </div>
+          <div class="stop-note">お互い電車で到着後、2階出発ロビーで合流</div>
+          <div style="margin-top:10px; background:#fffdf9; border:1.5px solid #e7dcc4; border-radius:12px; padding:12px;">
+            <div style="font-weight:700; color:var(--navy); margin-bottom:8px; font-size:12px;">最寄り駅からの出発目安（12:50羽田着のため）</div>
+            <div style="font-size:12px; color:var(--navy-soft); display:flex; flex-direction:column; gap:8px;">
+              <div id="dep-hinako" class="user-dep-item" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+                <div><b>梅島駅：</b> 11:25 頃に出発</div>
+                <a href="https://transit.yahoo.co.jp/search/result?from=%E6%A2%85%E5%B3%B6&to=%E7%BE%BD%E7%94%B0%E7%A9%BA%E6%B8%AF%20%E5%9B%BD%E5%86%85%E7%B7%9A%E7%AC%AC2%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB&fromgid=&togid=&flatlon=&tlatlon=&via=&viacode=&y=2026&m=09&d=05&hh=12&m1=5&m2=0&type=4&ticket=ic&expkind=1&userpass=1&ws=3&s=0&al=1&shin=1&ex=1&hb=1&lb=1&sr=1" target="_blank" class="rakuten-btn" style="padding:4px 10px; font-size:11px;">
+                  <span>🔍 梅島から路線検索</span>
+                  <span style="font-size:9px; font-family:'JetBrains Mono', monospace;">↗</span>
+                </a>
+              </div>
+              <div id="dep-shieba" class="user-dep-item" style="display:none; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+                <div><b>板橋区役所前駅：</b> 11:25 頃に出発</div>
+                <a href="https://transit.yahoo.co.jp/search/result?from=%E6%9D%BF%E6%A9%8B%E5%8C%BA%E5%BD%B9%E6%89%80%E5%89%8D&to=%E7%BE%BD%E7%94%B0%E7%A9%BA%E6%B8%AF%20%E5%9B%BD%E5%86%85%E7%B7%9A%E7%AC%AC2%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB&fromgid=&togid=&flatlon=&tlatlon=&via=&viacode=&y=2026&m=09&d=05&hh=12&m1=5&m2=0&type=4&ticket=ic&expkind=1&userpass=1&ws=3&s=0&al=1&shin=1&ex=1&hb=1&lb=1&sr=1" target="_blank" class="rakuten-btn" style="padding:4px 10px; font-size:11px;">
+                  <span>🔍 板橋区役所前から路線検索</span>
+                  <span style="font-size:9px; font-family:'JetBrains Mono', monospace;">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- クリックできるように修正されたANA255便のブロック -->
+      <div class="stop highlight clickable" onclick="openFlightModal()">
+        <div class="stop-time">13:30</div>
+        <div class="stop-main">
+          <div class="stop-body" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;">
+            <span>羽田空港 発</span>
+            <span style="font-size: 11.5px; background: var(--orange); color: #fff; padding: 2px 10px; border-radius: 12px; font-weight: normal; font-family: 'JetBrains Mono', monospace;">詳細を見る ↗</span>
+          </div>
+        </div>
+      </div>
+      <div class="stop highlight">
+        <div class="stop-time">15:15</div>
+        <div class="stop-main">
+          <div class="stop-body" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;">
+            <span>福岡空港 着</span>
+            <a href="https://www.fukuoka-airport.jp/map/index.html?floor_id=dom_1f#box_dom" target="_blank" class="rakuten-btn" style="padding:4px 10px; font-size:11px;">
+              <span>🗺️ 福岡空港マップ</span>
+              <span style="font-size:9px; font-family:'JetBrains Mono', monospace;">↗</span>
+            </a>
+          </div>
+          <div class="stop-note">降機・荷物受取（15:15〜15:25）</div>
+        </div>
+      </div>
+      <div class="stop">
+        <div class="stop-time">15:25–16:00</div>
+        <div class="stop-main">
+          <span class="stop-tag">Airport to Hotel</span>
+          <div class="stop-body">福岡空港からホテルへの移動（選べるルート）</div>
+          <div class="route-accordion" style="margin-top:10px;">
+            <div class="route-accordion-item recommended">
+              <button type="button" class="route-accordion-toggle" onclick="toggleRoute(this)">
+                <span class="route-accordion-toggle-main">
+                  <span class="route-title-wrapper">
+                    <span class="route-recommended-badge">🏅 おすすめ</span>
+                    <span class="route-accordion-toggle-title">櫛田神社前駅 直行ルート</span>
+                    <span class="route-mode-preview">
+                      <span class="route-mode-chip train">🚇</span><span class="route-mode-arrow">→</span>
+                      <span class="route-mode-chip train">🚇</span><span class="route-mode-arrow">→</span>
+                      <span class="route-mode-chip walk">🚶</span>
+                    </span>
+                  </span>
+                  <span class="route-info-pills">
+                    <span class="route-pill time"><span class="route-metric-icon" aria-hidden="true">⏱</span><span class="route-metric-value">約15〜20分</span></span>
+                    <span class="route-pill cost"><span class="route-metric-icon" aria-hidden="true">¥</span><span class="route-metric-value">260円</span></span>
+                  </span>
+                </span>
+                <span class="route-accordion-action">詳細を見る ▾</span>
+              </button>
+              <div class="route-accordion-body">
+                <div class="route-accordion-body-inner">
+                  <div class="route-flow">
+                    <div class="route-flow-node endpoint">
+                      <div class="route-flow-node-time">15:25</div>
+                      <div class="route-flow-icon">🛫</div>
+                      <div class="route-flow-node-label">福岡空港駅</div>
+                    </div>
+                    <div class="route-flow-connector">
+                      <div class="route-flow-connector-spacer"></div>
+                      <div class="route-flow-connector-line"></div>
+                      <div class="route-flow-connector-content">
+                        <span class="route-flow-mode-tag train">🚇 地下鉄空港線</span>
+                        <span class="route-flow-sub">約5分</span>
+                        <a href="https://transit.yahoo.co.jp/search/result?from=%E7%A6%8F%E5%B2%A1%E7%A9%BA%E6%B8%AF&to=%E6%AB%9B%E7%94%B0%E7%A5%9E%E7%A4%BE%E5%89%8D&y=2026&m=09&d=05&hh=15&m1=3&m2=0&type=1&ticket=ic&expkind=1&userpass=1&ws=3&s=0&al=1&shin=1&ex=1&hb=1&lb=1&sr=1" target="_blank" class="route-flow-search-link">🔍 福岡空港→櫛田神社前を検索<span class="arrow">↗</span></a>
+                      </div>
+                    </div>
+                    <div class="route-flow-node">
+                      <div class="route-flow-node-time">15:30</div>
+                      <div class="route-flow-icon">🚉</div>
+                      <div class="route-flow-node-label">博多駅（乗換）</div>
+                    </div>
+                    <div class="route-flow-connector">
+                      <div class="route-flow-connector-spacer"></div>
+                      <div class="route-flow-connector-line"></div>
+                      <div class="route-flow-connector-content">
+                        <span class="route-flow-mode-tag train">🚇 地下鉄七隈線</span>
+                        <span class="route-flow-sub">約2分</span>
+                      </div>
+                    </div>
+                    <div class="route-flow-node">
+                      <div class="route-flow-node-time">15:34</div>
+                      <div class="route-flow-icon">🚇</div>
+                      <div class="route-flow-node-label">櫛田神社前駅 5番出口</div>
+                    </div>
+                    <div class="route-flow-connector">
+                      <div class="route-flow-connector-spacer"></div>
+                      <div class="route-flow-connector-line"></div>
+                      <div class="route-flow-connector-content">
+                        <span class="route-flow-mode-tag walk">🚶 徒歩</span>
+                        <span class="route-flow-sub">約1分</span>
+                        <a href="https://www.google.com/maps/dir/?api=1&origin=%E6%AB%9B%E7%94%B0%E7%A5%9E%E7%A4%BE%E5%89%8D%E9%A7%85&destination=%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%8D%9A%E5%A4%9A%E5%8C%BA%E7%A5%87%E5%9C%92%E7%94%BA5-1&travelmode=walking" target="_blank" class="route-flow-search-link map">🗺️ 徒歩ルートを地図で見る<span class="arrow">↗</span></a>
+                      </div>
+                    </div>
+                    <div class="route-flow-node endpoint">
+                      <div class="route-flow-node-time">15:36</div>
+                      <div class="route-flow-icon">🏨</div>
+                      <div class="route-flow-node-label">ホテル</div>
+                    </div>
+                  </div>
+                  <div class="route-meta-row">
+                    <div class="route-meta-box">
+                      <div class="route-meta-label">トータル時間</div>
+                      <div class="route-meta-val">約15〜20分</div>
+                    </div>
+                    <div class="route-meta-box">
+                      <div class="route-meta-label">コスト</div>
+                      <div class="route-meta-val">260円</div>
+                    </div>
+                  </div>
+                  <div class="route-procon">
+                    <div class="route-pro">✔ <b>メリット:</b> ホテルの最寄り駅（櫛田神社前駅 5番出口徒歩1分）に直結。歩きが最小限。</div>
+                    <div class="route-con">✖ <b>デメリット:</b> 博多駅での乗り換えが発生。</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="route-accordion-item">
+              <button type="button" class="route-accordion-toggle" onclick="toggleRoute(this)">
+                <span class="route-accordion-toggle-main">
+                  <span class="route-title-wrapper">
+                    <span class="route-accordion-toggle-title">博多駅から徒歩移動ルート</span>
+                    <span class="route-mode-preview">
+                      <span class="route-mode-chip train">🚇</span><span class="route-mode-arrow">→</span>
+                      <span class="route-mode-chip walk">🚶</span>
+                    </span>
+                  </span>
+                  <span class="route-info-pills">
+                    <span class="route-pill time"><span class="route-metric-icon" aria-hidden="true">⏱</span><span class="route-metric-value">約25〜30分</span></span>
+                    <span class="route-pill cost"><span class="route-metric-icon" aria-hidden="true">¥</span><span class="route-metric-value">260円</span></span>
+                  </span>
+                </span>
+                <span class="route-accordion-action">詳細を見る ▾</span>
+              </button>
+              <div class="route-accordion-body">
+                <div class="route-accordion-body-inner">
+                  <div class="route-flow">
+                    <div class="route-flow-node endpoint">
+                      <div class="route-flow-node-time">15:25</div>
+                      <div class="route-flow-icon">🛫</div>
+                      <div class="route-flow-node-label">福岡空港駅</div>
+                    </div>
+                    <div class="route-flow-connector">
+                      <div class="route-flow-connector-spacer"></div>
+                      <div class="route-flow-connector-line"></div>
+                      <div class="route-flow-connector-content">
+                        <span class="route-flow-mode-tag train">🚇 地下鉄空港線</span>
+                        <span class="route-flow-sub">約5分</span>
+                        <a href="https://transit.yahoo.co.jp/search/result?from=%E7%A6%8F%E5%B2%A1%E7%A9%BA%E6%B8%AF&to=%E5%8D%9A%E5%A4%9A&y=2026&m=09&d=05&hh=15&m1=3&m2=0&type=4&ticket=ic&expkind=1&userpass=1&ws=3&s=0&al=1&shin=1&ex=1&hb=1&lb=1&sr=1" target="_blank" class="route-flow-search-link">🔍 福岡空港→博多を検索<span class="arrow">↗</span></a>
+                      </div>
+                    </div>
+                    <div class="route-flow-node">
+                      <div class="route-flow-node-time">15:30</div>
+                      <div class="route-flow-icon">🚉</div>
+                      <div class="route-flow-node-label">博多駅</div>
+                    </div>
+                    <div class="route-flow-connector">
+                      <div class="route-flow-connector-spacer"></div>
+                      <div class="route-flow-connector-line"></div>
+                      <div class="route-flow-connector-content">
+                        <span class="route-flow-mode-tag walk">🚶 徒歩</span>
+                        <span class="route-flow-sub">約15〜20分・1.2km</span>
+                        <a href="https://www.google.co.jp/maps/dir/%E5%8D%9A%E5%A4%9A%E9%A7%85/%E3%83%90%E3%82%A6%E3%83%B3%E3%82%B7%E3%83%BC%E3%83%BB%E3%83%90%E3%82%A4%E3%83%BB%E3%83%AA%E3%83%AC%E3%82%AC+%E7%A6%8F%E5%B2%A1%E5%8D%9A%E5%A4%9A%EF%BC%88BOUNCEE+by+RIHGA+Fukuoka+Hakata%EF%BC%89%EF%BC%88%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%8D%9A%E5%A4%9A%E5%8C%BA%E7%A5%87%E5%9C%92%E7%94%BA%EF%BC%95%E2%88%92%EF%BC%91%EF%BC%89/3e2" target="_blank" class="route-flow-search-link map">🗺️ 徒歩ルートを地図で見る<span class="arrow">↗</span></a>
+                      </div>
+                    </div>
+                    <div class="route-flow-node endpoint">
+                      <div class="route-flow-node-time">15:50</div>
+                      <div class="route-flow-icon">🏨</div>
+                      <div class="route-flow-node-label">ホテル</div>
+                    </div>
+                  </div>
+                  <div class="route-meta-row">
+                    <div class="route-meta-box">
+                      <div class="route-meta-label">トータル時間</div>
+                      <div class="route-meta-val">約25〜30分</div>
+                    </div>
+                    <div class="route-meta-box">
+                      <div class="route-meta-label">コスト</div>
+                      <div class="route-meta-val">260円</div>
+                    </div>
+                  </div>
+                  <div class="route-procon">
+                    <div class="route-pro">✔ <b>メリット:</b> 乗り換えなしで博多駅へ出られ、道中の散策や買い物が楽しめる。</div>
+                    <div class="route-con">✖ <b>デメリット:</b> 博多駅からホテルまで約1.2km（徒歩15〜20分）の歩きが必要。</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- ホテル到着・チェックインの枠（ブロック全体をクリックして詳細ダイアログが起動） -->
+      <div class="stop highlight clickable" onclick="openHotelModal()">
+        <div class="stop-time">16:00</div>
+        <div class="stop-main">
+          <div class="stop-body" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;">
+            <span>ホテル到着・チェックイン</span>
+            <span style="font-size: 11.5px; background: var(--orange); color: #fff; padding: 2px 10px; border-radius: 12px; font-weight: normal; font-family: 'JetBrains Mono', monospace;">詳細を見る ↗</span>
+          </div>
+          <div class="stop-note">バウンシー・バイ・リーガ福岡博多（櫛田神社前駅 5番出口より徒歩約1分）</div>
+        </div>
+      </div>
+      <div class="stop">
+        <div class="stop-time">夜</div>
+        <div class="stop-main">
+          <span class="stop-tag">Night Out</span>
+          <div class="stop-body">観光</div>
+          <div class="stop-note">中洲周辺の散策や夕食など</div>
+        </div>
+      </div>
+    </div>
+    <!-- ================= DAY 2 ================= -->
+    <div class="day-section" id="day2" data-day="2">
+      <div class="day-head">
+        <span class="day-num">DAY 02</span>
+        <span class="day-title">学マス標ツアー福岡公演</span>
+        <div class="day-head-actions">
+          <span class="day-date mono">9/6 (Sun)</span>
+        </div>
+      </div>
+      <div class="stop">
+        <div class="stop-time">6:30–10:00</div>
+        <div class="stop-main">
+          <span class="stop-tag">Breakfast</span>
+          <div class="stop-body">ホテルの朝食（2Fレストラン / L.O. 10:00）</div>
+          <div class="stop-note"><a href="https://www.rihga.co.jp/bouncee-fukuoka-hakata/" target="_blank" class="inline-link">バウンシー・バイ・リーガ福岡博多</a>にて朝食</div>
+        </div>
+      </div>
+      <div class="stop">
+        <div class="stop-time">15:00–15:30</div>
+        <div class="stop-main">
+          <span class="stop-tag">Route Comparison</span>
+          <div class="stop-body">ホテルからライブ会場への移動（選べるルート）</div>
+          <div class="route-accordion" style="margin-top:10px;">
+            <div class="route-accordion-item">
+              <button type="button" class="route-accordion-toggle" onclick="toggleRoute(this)">
+                <span class="route-accordion-toggle-main">
+                  <span class="route-title-wrapper">
+                    <span class="route-accordion-toggle-title">電車で近くまで行く</span>
+                    <span class="route-mode-preview">
+                      <span class="route-mode-chip walk">🚶</span><span class="route-mode-arrow">→</span>
+                      <span class="route-mode-chip train">🚇</span><span class="route-mode-arrow">→</span>
+                      <span class="route-mode-chip walk">🚶</span>
+                    </span>
+                  </span>
+                  <span class="route-info-pills">
+                    <span class="route-pill time"><span class="route-metric-icon" aria-hidden="true">⏱</span><span class="route-metric-value">約15〜20分</span></span>
+                    <span class="route-pill cost"><span class="route-metric-icon" aria-hidden="true">¥</span><span class="route-metric-value">210円</span></span>
+                  </span>
+                </span>
+                <span class="route-accordion-action">詳細を見る ▾</span>
+              </button>
+              <div class="route-accordion-body">
+                <div class="route-accordion-body-inner">
+                  <div class="route-flow">
+                    <div class="route-flow-node endpoint">
+                      <div class="route-flow-node-time">15:00</div>
+                      <div class="route-flow-icon">🏨</div>
+                      <div class="route-flow-node-label">ホテル</div>
+                    </div>
+                    <div class="route-flow-connector">
+                      <div class="route-flow-connector-spacer"></div>
+                      <div class="route-flow-connector-line"></div>
+                      <div class="route-flow-connector-content">
+                        <span class="route-flow-mode-tag walk">🚶 徒歩</span>
+                        <span class="route-flow-sub">約2分</span>
+                      </div>
+                    </div>
+                    <div class="route-flow-node">
+                      <div class="route-flow-node-time">15:03</div>
+                      <div class="route-flow-icon">🚇</div>
+                      <div class="route-flow-node-label">櫛田神社前駅</div>
+                    </div>
+                    <div class="route-flow-connector">
+                      <div class="route-flow-connector-spacer"></div>
+                      <div class="route-flow-connector-line"></div>
+                      <div class="route-flow-connector-content">
+                        <span class="route-flow-mode-tag train">🚇 地下鉄</span>
+                        <span class="route-flow-sub">約3分</span>
+                        <a href="https://transit.yahoo.co.jp/search/result?from=%E6%AB%9B%E7%94%B0%E7%A5%9E%E7%A4%BE%E5%89%8D&to=%E5%91%89%E6%9C%8D%E7%94%BA&fromgid=&togid=&flatlon=&tlatlon=&via=&viacode=&y=2026&m=09&d=06&hh=15&m1=4&m2=0&type=4&ticket=ic&expkind=1&userpass=1&ws=3&s=0&al=0&shin=0&ex=0&hb=0&lb=1&sr=0" target="_blank" class="route-flow-search-link">🔍 櫛田神社前→呉服町を検索<span class="arrow">↗</span></a>
+                      </div>
+                    </div>
+                    <div class="route-flow-node">
+                      <div class="route-flow-node-time">15:07</div>
+                      <div class="route-flow-icon">🚇</div>
+                      <div class="route-flow-node-label">呉服町駅</div>
+                    </div>
+                    <div class="route-flow-connector">
+                      <div class="route-flow-connector-spacer"></div>
+                      <div class="route-flow-connector-line"></div>
+                      <div class="route-flow-connector-content">
+                        <span class="route-flow-mode-tag walk">🚶 徒歩</span>
+                        <span class="route-flow-sub">会場エリアまで</span>
+                      </div>
+                    </div>
+                    <div class="route-flow-node endpoint">
+                      <div class="route-flow-node-time">15:17</div>
+                      <div class="route-flow-icon">📍</div>
+                      <div class="route-flow-node-label">会場エリア</div>
+                    </div>
+                  </div>
+                  <div class="route-meta-row">
+                    <div class="route-meta-box">
+                      <div class="route-meta-label">トータル時間</div>
+                      <div class="route-meta-val">約15〜20分</div>
+                    </div>
+                    <div class="route-meta-box">
+                      <div class="route-meta-label">コスト</div>
+                      <div class="route-meta-val">210円</div>
+                    </div>
+                  </div>
+                  <div class="route-procon">
+                    <div class="route-pro">✔ <b>メリット:</b> 呉服町方面へのダイレクトな移動。</div>
+                    <div class="route-con">✖ <b>デメリット:</b> 目的地の方向に応じたルート選択が必要。</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="route-accordion-item">
+              <button type="button" class="route-accordion-toggle" onclick="toggleRoute(this)">
+                <span class="route-accordion-toggle-main">
+                  <span class="route-title-wrapper">
+                    <span class="route-accordion-toggle-title">最寄り駅からバス利用</span>
+                    <span class="route-mode-preview">
+                      <span class="route-mode-chip walk">🚶</span><span class="route-mode-arrow">→</span>
+                      <span class="route-mode-chip bus">🚌</span>
+                    </span>
+                  </span>
+                  <span class="route-info-pills">
+                    <span class="route-pill time"><span class="route-metric-icon" aria-hidden="true">⏱</span><span class="route-metric-value">約30分前後</span></span>
+                    <span class="route-pill cost"><span class="route-metric-icon" aria-hidden="true">¥</span><span class="route-metric-value">実費</span></span>
+                  </span>
+                </span>
+                <span class="route-accordion-action">詳細を見る ▾</span>
+              </button>
+              <div class="route-accordion-body">
+                <div class="route-accordion-body-inner">
+                  <div class="route-flow">
+                    <div class="route-flow-node endpoint">
+                      <div class="route-flow-node-time">15:00</div>
+                      <div class="route-flow-icon">🏨</div>
+                      <div class="route-flow-node-label">ホテル</div>
+                    </div>
+                    <div class="route-flow-connector">
+                      <div class="route-flow-connector-spacer"></div>
+                      <div class="route-flow-connector-line"></div>
+                      <div class="route-flow-connector-content">
+                        <span class="route-flow-mode-tag walk">🚶 徒歩</span>
+                        <span class="route-flow-sub">約2分</span>
+                      </div>
+                    </div>
+                    <div class="route-flow-node">
+                      <div class="route-flow-node-time">15:02</div>
+                      <div class="route-flow-icon">🚌</div>
+                      <div class="route-flow-node-label">櫛田神社前駅 付近バス停</div>
+                    </div>
+                    <div class="route-flow-connector">
+                      <div class="route-flow-connector-spacer"></div>
+                      <div class="route-flow-connector-line"></div>
+                      <div class="route-flow-connector-content">
+                        <span class="route-flow-mode-tag bus">🚌 バス</span>
+                        <span class="route-flow-sub">乗り継ぎで移動</span>
+                        <a href="https://transit.yahoo.co.jp/search/result?from=%E6%AB%9B%E7%94%B0%E7%A5%9E%E7%A4%BE%E5%89%8D&to=%E5%9B%BD%E9%9A%9B%E4%BC%9A%E8%AD%B0%E5%A0%B4%E3%82%B5%E3%83%B3%E3%83%91%E3%82%EC%E3%82%B9%E5%89%8D%2F%E8%A5%FB%E9%89%84%E3%83%90%E3%82%B9&fromgid=&togid=&flatlon=&tlatlon=%2C%2C676861&via=&viacode=&y=2026&m=09&d=06&hh=15&m1=0&m2=2&type=1&ticket=ic&expkind=1&userpass=1&ws=3&s=0&al=0&shin=0&ex=0&hb=0&lb=1&sr=0&dispCount=1&dispType=4&dispDate=202609061540" target="_blank" class="route-flow-search-link">🔍 櫛田神社前→国際会議場を検索<span class="arrow">↗</span></a>
+                      </div>
+                    </div>
+                    <div class="route-flow-node endpoint">
+                      <div class="route-flow-node-time">約30分後</div>
+                      <div class="route-flow-icon">📍</div>
+                      <div class="route-flow-node-label">国際会議場サンパレス前</div>
+                    </div>
+                  </div>
+                  <div class="route-meta-row">
+                    <div class="route-meta-box">
+                      <div class="route-meta-label">トータル時間</div>
+                      <div class="route-meta-val">約30分前後</div>
+                    </div>
+                    <div class="route-meta-box">
+                      <div class="route-meta-label">コスト</div>
+                      <div class="route-meta-val">実費</div>
+                    </div>
+                  </div>
+                  <div class="route-procon">
+                    <div class="route-pro">✔ <b>メリット:</b> 最寄りから交通手段を乗り継いで会場へ向かう。</div>
+                    <div class="route-con">✖ <b>デメリット:</b> 乗り継ぎのタイミングに注意が必要。</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="route-accordion-item recommended">
+              <button type="button" class="route-accordion-toggle" onclick="toggleRoute(this)">
+                <span class="route-accordion-toggle-main">
+                  <span class="route-title-wrapper">
+                    <span class="route-recommended-badge">🏅 おすすめ</span>
+                    <span class="route-accordion-toggle-title">博多駅まで歩いてバス</span>
+                    <span class="route-mode-preview">
+                      <span class="route-mode-chip walk">🚶</span><span class="route-mode-arrow">→</span>
+                      <span class="route-mode-chip bus">🚌</span>
+                    </span>
+                  </span>
+                  <span class="route-info-pills">
+                    <span class="route-pill time"><span class="route-metric-icon" aria-hidden="true">⏱</span><span class="route-metric-value">約35分</span></span>
+                    <span class="route-pill cost"><span class="route-metric-icon" aria-hidden="true">¥</span><span class="route-metric-value">210円</span></span>
+                  </span>
+                </span>
+                <span class="route-accordion-action">詳細を見る ▾</span>
+              </button>
+              <div class="route-accordion-body">
+                <div class="route-accordion-body-inner">
+                  <div class="route-flow">
+                    <div class="route-flow-node endpoint">
+                      <div class="route-flow-node-time">15:05発</div>
+                      <div class="route-flow-icon">🏨</div>
+                      <div class="route-flow-node-label">ホテル</div>
+                    </div>
+                    <div class="route-flow-connector">
+                      <div class="route-flow-connector-spacer"></div>
+                      <div class="route-flow-connector-line"></div>
+                      <div class="route-flow-connector-content">
+                        <span class="route-flow-mode-tag walk">🚶 徒歩</span>
+                        <span class="route-flow-sub">約12分・800m</span>
+                      </div>
+                    </div>
+                    <div class="route-flow-node">
+                      <div class="route-flow-node-time">15:17着</div>
+                      <div class="route-flow-icon">🚉</div>
+                      <div class="route-flow-node-label">博多駅</div>
+                    </div>
+                    <div class="route-flow-connector">
+                      <div class="route-flow-connector-spacer"></div>
+                      <div class="route-flow-connector-line"></div>
+                      <div class="route-flow-connector-content">
+                        <span class="route-flow-mode-tag bus">🚌 バス</span>
+                        <span class="route-flow-sub">約15分（15:25発）</span>
+                        <a href="https://transit.yahoo.co.jp/search/result?from=%E5%8D%9A%E5%A4%9A&to=%E5%9B%BD%E9%9A%9B%E4%BC%9A%E8%AD%B0%E5%A0%B4%E3%82%B5%E3%83%B3%E3%83%91%E3%82%EC%E3%82%B9%E5%89%8D%2F%E8%A5%FB%E9%89%84%E3%83%90%E3%82%B9&fromgid=&togid=&flatlon=&tlatlon=%2C%2C676861&via=&viacode=&y=2026&m=09&d=06&hh=15&m1=1&m2=2&type=1&ticket=ic&expkind=1&userpass=1&ws=3&s=0&al=0&shin=0&ex=0&hb=0&lb=1&sr=0&dispCount=1&dispType=4&dispDate=202609061540" target="_blank" class="route-flow-search-link">🔍 博多→国際会議場を検索<span class="arrow">↗</span></a>
+                      </div>
+                    </div>
+                    <div class="route-flow-node endpoint">
+                      <div class="route-flow-node-time">15:41着</div>
+                      <div class="route-flow-icon">📍</div>
+                      <div class="route-flow-node-label">国際会議場サンパレス前</div>
+                    </div>
+                  </div>
+                  <div class="stop-note" style="margin-top:8px;">開演（16:30）に余裕を持って到着できます。</div>
+                  <div class="route-meta-row">
+                    <div class="route-meta-box">
+                      <div class="route-meta-label">トータル時間</div>
+                      <div class="route-meta-val">約35分（余裕あり）</div>
+                    </div>
+                    <div class="route-meta-box">
+                      <div class="route-meta-label">コスト</div>
+                      <div class="route-meta-val">210円</div>
+                    </div>
+                  </div>
+                  <div class="route-procon">
+                    <div class="route-pro">✔ <b>メリット:</b> ホテルから博多駅まで歩いて移動でき、本数も多くダイヤ調整が確実。</div>
+                    <div class="route-con">✖ <b>デメリット:</b> 博多駅まで約12分ほど歩く必要があります。</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="route-accordion-item">
+              <button type="button" class="route-accordion-toggle" onclick="toggleRoute(this)">
+                <span class="route-accordion-toggle-main">
+                  <span class="route-title-wrapper">
+                    <span class="route-accordion-toggle-title">徒歩で現地まで行く</span>
+                    <span class="route-mode-preview">
+                      <span class="route-mode-chip walk">🚶</span>
+                    </span>
+                  </span>
+                  <span class="route-info-pills">
+                    <span class="route-pill time"><span class="route-metric-icon" aria-hidden="true">⏱</span><span class="route-metric-value">約25〜30分</span></span>
+                    <span class="route-pill cost"><span class="route-metric-icon" aria-hidden="true">¥</span><span class="route-metric-value">0円</span></span>
+                  </span>
+                </span>
+                <span class="route-accordion-action">詳細を見る ▾</span>
+              </button>
+              <div class="route-accordion-body">
+                <div class="route-accordion-body-inner">
+                  <div class="route-flow">
+                    <div class="route-flow-node endpoint">
+                      <div class="route-flow-node-time">15:00</div>
+                      <div class="route-flow-icon">🏨</div>
+                      <div class="route-flow-node-label">ホテル</div>
+                    </div>
+                    <div class="route-flow-connector">
+                      <div class="route-flow-connector-spacer"></div>
+                      <div class="route-flow-connector-line"></div>
+                      <div class="route-flow-connector-content">
+                        <span class="route-flow-mode-tag walk">🚶 徒歩</span>
+                        <span class="route-flow-sub">約25〜30分・2.0km</span>
+                        <a href="https://www.google.co.jp/maps/dir/%E3%83%90%E3%82%A6%E3%83%B3%E3%82%B7%E3%83%BC%E3%83%BB%E3%83%90%E3%82%A4%E3%83%BB%E3%83%AA%E3%83%AC%E3%82%AC+%E7%A6%8F%E5%B2%A1%E5%8D%9A%E5%A4%9A%EF%BC%88BOUNCEE+by+RIHGA+Fukuoka+Hakata%EF%BC%89%EF%BC%8826%E5%B9%B49%E6%9C%88%E9%96%8B%E6%A5%AD%EF%BC%89%E3%80%81%E3%80%92812-0038+%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%8D%9A%E5%A4%9A%E5%8C%BA%E7%A5%87%E5%9C%92%E7%94%BA%EF%BC%95%E2%88%92%EF%BC%91/%E7%A6%8F%E5%B2%A1%E3%82%B5%E3%83%B3%E3%83%91%E3%83%AC%E3%82%B9+%E3%83%9B%E3%83%86%E3%83%AB%EF%BC%86%E3%83%9B%E3%83%BC%E3%83%AB%E3%80%81%E3%80%92812-0021+%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E5%8D%9A%E5%A4%9A%E5%8C%BA%E7%AF%89%E6%B8%AF%E6%9C%AC%E7%94%BA%EF%BC%92%E2%88%92%EF%BC%91+%E7%A6%8F%E5%B2%A1%E3%82%B5%E3%83%B3%E3%83%91%E3%83%AC%E3%82%B9+%E3%83%9B%E3%83%86%E3%83%AB%EF%BC%86%E3%83%9B%E3%83%BC%E3%83%AB+%EF%BC%91%E9%9A%8E/@33.5971574,130.4034796,16z/data=!3m1!4b1!4m14!4m13!1m5!1m1!1s0x35419100512c1c23:0xdd2ec41304ad38be!2m2!1d130.4130999!2d33.5905698!1m5!1m1!1s0x354191efb727a34b:0xb5e6546729777294!2m2!1d130.4020344!2d33.6037889!3e2?entry=ttu&g_ep=EgoyMDI2MDcyOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="route-flow-search-link map">🗺️ 徒歩ルートを地図で見る<span class="arrow">↗</span></a>
+                      </div>
+                    </div>
+                    <div class="route-flow-node endpoint">
+                      <div class="route-flow-node-time">15:30</div>
+                      <div class="route-flow-icon">📍</div>
+                      <div class="route-flow-node-label">福岡サンパレス</div>
+                    </div>
+                  </div>
+                  <div class="route-meta-row">
+                    <div class="route-meta-box">
+                      <div class="route-meta-label">トータル時間</div>
+                      <div class="route-meta-val">約25〜30分</div>
+                    </div>
+                    <div class="route-meta-box">
+                      <div class="route-meta-label">コスト</div>
+                      <div class="route-meta-val">0円</div>
+                    </div>
+                  </div>
+                  <div class="route-procon">
+                    <div class="route-pro">✔ <b>メリット:</b> 交通費がかからず、自分のペースで移動できる。</div>
+                    <div class="route-con">✖ <b>デメリット:</b> 徒歩での移動距離が約2.0kmと長め。</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="showtime-card" onclick="openShowtimeModal()" data-start-time="16:30" data-start-minutes="990">
+        <div class="showtime-beam left"></div>
+        <div class="showtime-beam right"></div>
+        <span class="showtime-spark s1">✦</span>
+        <span class="showtime-spark s2">✧</span>
+        <span class="showtime-spark s3">✦</span>
+        <span class="showtime-spark s4">✧</span>
+        <div class="showtime-content">
+          <div class="showtime-label">✨ SHOWTIME ✨</div>
+          <div class="showtime-main">
+            <span class="showtime-time mono">16:30</span>
+            <span class="showtime-title">開演</span>
+          </div>
+          <div class="showtime-sub">学マス標ツアー福岡公演 ― 熱気と光に満ちた、特別な瞬間へ。</div>
+          <div class="showtime-action-hint">
+            <span>🎤 VIEW CAST</span>
+            <span class="mono">↗</span>
+          </div>
+        </div>
+      </div>
+      <div class="stop">
+        <div class="stop-time">19:30頃〜</div>
+        <div class="stop-main">
+          <span class="stop-tag">After Party</span>
+          <div class="stop-body">終演後打ち上げ</div>
+          <div style="margin-top:6px; padding:10px; background:#fff; border:1.5px solid #e7dcc4; border-radius:8px; font-size:13px;">
+            プロデューサー同士での打ち上げ・夕食
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ================= DAY 3 ================= -->
+    <div class="day-section" id="day3" data-day="3">
+      <div class="day-head">
+        <span class="day-num">DAY 03</span>
+        <span class="day-title">帰宅</span>
+        <div class="day-head-actions">
+          <span class="day-date mono">9/7 (Mon)</span>
+        </div>
+      </div>
+      <div class="stop">
+        <div class="stop-time">6:30–10:30</div>
+        <div class="stop-main">
+          <span class="stop-tag">Breakfast</span>
+          <div class="stop-body">ホテルの朝食（2Fレストラン / L.O. 10:00）</div>
+          <div class="stop-note"><a href="https://www.rihga.co.jp/bouncee-fukuoka-hakata/" target="_blank" class="inline-link">バウンシー・バイ・リーガ福岡博多</a>にて朝食</div>
+        </div>
+      </div>
+      <div class="stop">
+        <div class="stop-time">11:00</div>
+        <div class="stop-main"><div class="stop-body">チェックアウト</div></div>
+      </div>
+      <div class="stop">
+        <div class="stop-time">13:00–13:30</div>
+        <div class="stop-main">
+          <span class="stop-tag">Hotel to Airport</span>
+          <div class="stop-body">ホテルから福岡空港への移動（選べるルート）</div>
+          <div class="route-accordion" style="margin-top:10px;">
+            <div class="route-accordion-item recommended">
+              <button type="button" class="route-accordion-toggle" onclick="toggleRoute(this)">
+                <span class="route-accordion-toggle-main">
+                  <span class="route-title-wrapper">
+                    <span class="route-recommended-badge">🏅 おすすめ</span>
+                    <span class="route-accordion-toggle-title">櫛田神社前駅 直行ルート</span>
+                    <span class="route-mode-preview">
+                      <span class="route-mode-chip walk">🚶</span><span class="route-mode-arrow">→</span>
+                      <span class="route-mode-chip train">🚇</span><span class="route-mode-arrow">→</span>
+                      <span class="route-mode-chip train">🚇</span>
+                    </span>
+                  </span>
+                  <span class="route-info-pills">
+                    <span class="route-pill time"><span class="route-metric-icon" aria-hidden="true">⏱</span><span class="route-metric-value">約15〜20分</span></span>
+                    <span class="route-pill cost"><span class="route-metric-icon" aria-hidden="true">¥</span><span class="route-metric-value">260円</span></span>
+                  </span>
+                </span>
+                <span class="route-accordion-action">詳細を見る ▾</span>
+              </button>
+              <div class="route-accordion-body">
+                <div class="route-accordion-body-inner">
+                  <div class="route-flow">
+                    <div class="route-flow-node endpoint">
+                      <div class="route-flow-node-time">13:00</div>
+                      <div class="route-flow-icon">🏨</div>
+                      <div class="route-flow-node-label">ホテル</div>
+                    </div>
+                    <div class="route-flow-connector">
+                      <div class="route-flow-connector-spacer"></div>
+                      <div class="route-flow-connector-line"></div>
+                      <div class="route-flow-connector-content">
+                        <span class="route-flow-mode-tag walk">🚶 徒歩</span>
+                        <span class="route-flow-sub">約1分</span>
+                      </div>
+                    </div>
+                    <div class="route-flow-node">
+                      <div class="route-flow-node-time">13:01</div>
+                      <div class="route-flow-icon">🚇</div>
+                      <div class="route-flow-node-label">櫛田神社前駅 5番出口</div>
+                    </div>
+                    <div class="route-flow-connector">
+                      <div class="route-flow-connector-spacer"></div>
+                      <div class="route-flow-connector-line"></div>
+                      <div class="route-flow-connector-content">
+                        <span class="route-flow-mode-tag train">🚇 地下鉄</span>
+                        <span class="route-flow-sub">約2分</span>
+                        <a href="https://transit.yahoo.co.jp/search/result?from=%E6%AB%9B%E7%94%B0%E7%A5%9E%E7%A4%BE%E5%89%8D&to=%E7%A6%8F%E5%B2%A1%E7%A9%BA%E6%B8%AF&y=2026&m=09&d=07&hh=13&m1=0&m2=0&type=4&ticket=ic&expkind=1&userpass=1&ws=3&s=0&al=1&shin=1&ex=1&hb=1&lb=1&sr=1" target="_blank" class="route-flow-search-link">🔍 櫛田神社前→福岡空港を検索<span class="arrow">↗</span></a>
+                      </div>
+                    </div>
+                    <div class="route-flow-node">
+                      <div class="route-flow-node-time">13:05</div>
+                      <div class="route-flow-icon">🚉</div>
+                      <div class="route-flow-node-label">博多駅（乗換）</div>
+                    </div>
+                    <div class="route-flow-connector">
+                      <div class="route-flow-connector-spacer"></div>
+                      <div class="route-flow-connector-line"></div>
+                      <div class="route-flow-connector-content">
+                        <span class="route-flow-mode-tag train">🚇 地下鉄空港線</span>
+                        <span class="route-flow-sub">約5分</span>
+                      </div>
+                    </div>
+                    <div class="route-flow-node endpoint">
+                      <div class="route-flow-node-time">13:12</div>
+                      <div class="route-flow-icon">🛫</div>
+                      <div class="route-flow-node-label">福岡空港駅</div>
+                    </div>
+                  </div>
+                  <div class="route-meta-row">
+                    <div class="route-meta-box">
+                      <div class="route-meta-label">トータル時間</div>
+                      <div class="route-meta-val">約15〜20分</div>
+                    </div>
+                    <div class="route-meta-box">
+                      <div class="route-meta-label">コスト</div>
+                      <div class="route-meta-val">260円</div>
+                    </div>
+                  </div>
+                  <div class="route-procon">
+                    <div class="route-pro">✔ <b>メリット:</b> ホテル最寄り駅から乗れるため、荷物が多くても移動が最小限。</div>
+                    <div class="route-con">✖ <b>デメリット:</b> 博多駅での乗り換えが発生。</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="route-accordion-item">
+              <button type="button" class="route-accordion-toggle" onclick="toggleRoute(this)">
+                <span class="route-accordion-toggle-main">
+                  <span class="route-title-wrapper">
+                    <span class="route-accordion-toggle-title">博多駅から移動するルート</span>
+                    <span class="route-mode-preview">
+                      <span class="route-mode-chip walk">🚶</span><span class="route-mode-arrow">→</span>
+                      <span class="route-mode-chip train">🚇</span>
+                    </span>
+                  </span>
+                  <span class="route-info-pills">
+                    <span class="route-pill time"><span class="route-metric-icon" aria-hidden="true">⏱</span><span class="route-metric-value">約25〜30分</span></span>
+                    <span class="route-pill cost"><span class="route-metric-icon" aria-hidden="true">¥</span><span class="route-metric-value">260円</span></span>
+                  </span>
+                </span>
+                <span class="route-accordion-action">詳細を見る ▾</span>
+              </button>
+              <div class="route-accordion-body">
+                <div class="route-accordion-body-inner">
+                  <div class="route-flow">
+                    <div class="route-flow-node endpoint">
+                      <div class="route-flow-node-time">13:00</div>
+                      <div class="route-flow-icon">🏨</div>
+                      <div class="route-flow-node-label">ホテル</div>
+                    </div>
+                    <div class="route-flow-connector">
+                      <div class="route-flow-connector-spacer"></div>
+                      <div class="route-flow-connector-line"></div>
+                      <div class="route-flow-connector-content">
+                        <span class="route-flow-mode-tag walk">🚶 徒歩</span>
+                        <span class="route-flow-sub">約15分・1.2km</span>
+                      </div>
+                    </div>
+                    <div class="route-flow-node">
+                      <div class="route-flow-node-time">13:15</div>
+                      <div class="route-flow-icon">🚉</div>
+                      <div class="route-flow-node-label">博多駅</div>
+                    </div>
+                    <div class="route-flow-connector">
+                      <div class="route-flow-connector-spacer"></div>
+                      <div class="route-flow-connector-line"></div>
+                      <div class="route-flow-connector-content">
+                        <span class="route-flow-mode-tag train">🚇 地下鉄空港線</span>
+                        <span class="route-flow-sub">約5分</span>
+                        <a href="https://transit.yahoo.co.jp/search/result?from=%E5%8D%9A%E5%A4%9A&to=%E7%A6%8F%E5%B2%A1%E7%A9%BA%E6%B8%AF&y=2026&m=09&d=07&hh=13&m1=1&m2=5&type=4&ticket=ic&expkind=1&userpass=1&ws=3&s=0&al=1&shin=1&ex=1&hb=1&lb=1&sr=1" target="_blank" class="route-flow-search-link">🔍 博多→福岡空港を検索<span class="arrow">↗</span></a>
+                      </div>
+                    </div>
+                    <div class="route-flow-node endpoint">
+                      <div class="route-flow-node-time">13:25</div>
+                      <div class="route-flow-icon">🛫</div>
+                      <div class="route-flow-node-label">福岡空港駅</div>
+                    </div>
+                  </div>
+                  <div class="route-meta-row">
+                    <div class="route-meta-box">
+                      <div class="route-meta-label">トータル時間</div>
+                      <div class="route-meta-val">約25〜30分</div>
+                    </div>
+                    <div class="route-meta-box">
+                      <div class="route-meta-label">コスト</div>
+                      <div class="route-meta-val">260円</div>
+                    </div>
+                  </div>
+                  <div class="route-procon">
+                    <div class="route-pro">✔ <b>メリット:</b> 乗り換えなしでスムーズに移動できる。</div>
+                    <div class="route-con">✖ <b>デメリット:</b> ホテルから博多駅まで約1.2km（徒歩15分）の歩きが必要。</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="stop meetup">
+        <div class="stop-time">13:40</div>
+        <div class="stop-main">
+          <span class="stop-tag">集合</span>
+          <div class="stop-body" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;">
+            <span>福岡空港 国内線ターミナル</span>
+            <a href="https://www.fukuoka-airport.jp/map/index.html?floor_id=dom_1f#box_dom" target="_blank" class="rakuten-btn" style="padding:4px 10px; font-size:11px;">
+              <span>🗺️ 福岡空港マップ</span>
+              <span style="font-size:9px; font-family:'JetBrains Mono', monospace;">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <!-- クリックできるように修正されたANA256便のブロック -->
+      <div class="stop highlight clickable" onclick="openReturnFlightModal()">
+        <div class="stop-time">14:10</div>
+        <div class="stop-main">
+          <div class="stop-body" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;">
+            <span>福岡空港 発</span>
+            <span style="font-size: 11.5px; background: var(--orange); color: #fff; padding: 2px 10px; border-radius: 12px; font-weight: normal; font-family: 'JetBrains Mono', monospace;">詳細を見る ↗</span>
+          </div>
+        </div>
+      </div>
+      <div class="stop highlight">
+        <div class="stop-time">16:05</div>
+        <div class="stop-main"><div class="stop-body">羽田空港 着</div></div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <span>初星学園 プロデューサー手帳 / Schedule (Day 1 - 3)</span>
+    <span>作成日 2026.07.14</span>
+  </footer>
+<script src="schedule-script.js?v=v18-8-rakuten-itinerary"></script>
+<script>
+  // 「トップに戻る」ボタンにuserパラメータを引き継ぐ
+  document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const user = params.get('user');
+    const backBtn = document.getElementById('backBtn');
+    if (backBtn) {
+      backBtn.href = `main.html?user=${encodeURIComponent(user || 'hinako')}`;
+    }
+    const riskCenterBtn = document.getElementById('riskCenterBtn');
+    if (riskCenterBtn) {
+      riskCenterBtn.href = `risk.html?user=${encodeURIComponent(user || 'hinako')}`;
+    }
+  });
+</script>
+<div id="ai-chatbot-root"></div>
+<script src="site-knowledge.js" defer></script>
+<script src="chatbot.js?v=18.5" defer></script>
+<script src="site-config.js?v=5.1" defer></script>
+<script src="site-ux.js?v=5.12" defer></script>
+<script src="site-sync.js?v=1.1" defer></script>
+</body>
+</html>

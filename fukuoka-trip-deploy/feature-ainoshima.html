@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<!-- BUILD: v21.0-maruyama-dining-20260904 / feature-ainoshima.html -->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#087ca3">
+<title>『湊みやの一枚いいですか？』福岡編｜湊みや × 川村玲奈 旅の記録</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Kaisei+Decol:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="feature-ainoshima-style.css?v=21.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<link rel="stylesheet" href="chatbot.css?v=18.5">
+<link rel="stylesheet" href="site-nav.css?v=15.8">
+<script src="site-nav.js?v=15.8" defer></script>
+<link rel="stylesheet" href="site-ux.css?v=5.12">
+</head>
+<body>
+
+<div id="picModal" class="pic-modal" onclick="closePicModal()">
+  <button class="pic-modal-close" type="button" aria-label="閉じる" onclick="closePicModal()">&times;</button>
+  <img id="picModalImg" src="" alt="拡大画像" onclick="event.stopPropagation()">
+</div>
+
+<main class="feature-shell">
+
+  <section class="story-hero" aria-labelledby="featureTitle">
+    <div class="story-hero-media">
+      <img
+        id="episodeHeroImage"
+        src="https://i.ytimg.com/vi/6mnIo7t14wE/maxresdefault.jpg"
+        onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/6mnIo7t14wE/hqdefault.jpg'"
+        alt="『湊みやの一枚いいですか？』福岡編"
+      >
+    </div>
+    <div class="story-hero-shade"></div>
+    <div class="story-hero-content">
+      <div class="story-kicker mono" id="episodeKicker">FUKUOKA / #1</div>
+      <h1 id="featureTitle">『湊みやの一枚いいですか？』<span>福岡編</span></h1>
+      <div class="story-cast" aria-label="出演">
+        <span>湊みや</span><i>×</i><span>川村玲奈</span>
+      </div>
+      <div class="story-meta" id="episodeMeta">
+        <span>新宮町・湊</span>
+        <b>→</b>
+        <span>新宮漁港</span>
+        <b>→</b>
+        <span>相島へ出航</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="feature-intro" id="episodeIntro">
+    <p>福岡編 #1で映っている移動と立ち寄り地点を、動画の時間と合わせて確認できます。</p>
+  </div>
+
+
+  <section class="episode-series" aria-label="福岡編エピソード">
+    <div class="episode-series-head">
+      <span class="mono">FUKUOKA SERIES</span>
+      <b>福岡編</b>
+      <small>全5話（#4は会員限定）</small>
+    </div>
+    <div class="episode-series-list">
+      <button class="episode-series-item active" type="button" data-episode="1" aria-pressed="true">
+        <span class="mono">#1</span>
+        <b>新宮町 → 相島へ</b>
+        <small>公開中</small>
+      </button>
+      <button class="episode-series-item" type="button" data-episode="2" aria-pressed="false">
+        <span class="mono">#2</span>
+        <b>相島・猫めぐり</b>
+        <small>公開中</small>
+      </button>
+      <button class="episode-series-item" type="button" data-episode="3" aria-pressed="false">
+        <span class="mono">#3</span>
+        <b>相島・猫さんぽ</b>
+        <small>公開中</small>
+      </button>
+      <button class="episode-series-item upcoming" type="button" data-episode="4" aria-pressed="false">
+        <span class="mono">#4</span>
+        <b>ニコニコ会員限定</b>
+        <small>限定配信</small>
+      </button>
+      <button class="episode-series-item dining-episode" type="button" data-episode="5" aria-pressed="false">
+        <span class="mono">#5</span>
+        <b>丸山食堂・島のごはん</b>
+        <small>公開中</small>
+      </button>
+    </div>
+  </section>
+
+  <div class="quick-nav-sticky-wrap">
+    <nav class="quick-nav" aria-label="ページ内ナビゲーション">
+      <a href="#videoSection" class="quick-nav-chip active" data-target="videoSection">動画</a>
+      <a href="#diningSection" class="quick-nav-chip" id="diningNavChip" data-target="diningSection" hidden>丸山食堂</a>
+      <a href="#routeSection" class="quick-nav-chip" id="routeNavChip" data-target="routeSection">移動ルート</a>
+      <a href="#spotsSection" class="quick-nav-chip" id="spotsNavChip" data-target="spotsSection">訪問地点</a>
+      <a href="#gallerySection" class="quick-nav-chip" data-target="gallerySection">写真</a>
+    </nav>
+  </div>
+
+  <section class="feature-section" id="videoSection">
+    <header class="section-head">
+      <span class="section-index mono">01</span>
+      <div>
+        <div class="section-label mono">EPISODE</div>
+        <h2>動画</h2>
+      </div>
+    </header>
+
+    <div class="video-card">
+      <div class="video-embed-wrap">
+        <iframe
+          id="mainVideoFrame"
+          src="https://www.youtube.com/embed/6mnIo7t14wE?enablejsapi=1&playsinline=1"
+          title="湊みやの一枚いいですか？＜福岡編＞【ゲスト：川村玲奈】"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div class="video-info">
+        <div>
+          <h3 id="episodeVideoTitle">湊みやの一枚いいですか？＜福岡編＞【ゲスト：川村玲奈】</h3>
+          <span class="mono" id="episodeVideoSource">YouTube / 湊みや・みやカメ</span>
+          <div id="videoPlatformNotice" class="video-platform-notice" hidden>
+            会員限定動画です。視聴にはニコニコ会員ログインが必要です。
+          </div>
+        </div>
+        <a href="https://youtu.be/6mnIo7t14wE" id="episodeYoutubeLink" target="_blank" rel="noopener" class="action-link">YouTubeで開く ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature-section dining-section" id="diningSection" hidden aria-labelledby="diningTitle">
+    <header class="section-head dining-section-head">
+      <span class="section-index mono">02</span>
+      <div>
+        <div class="section-label mono">ISLAND TABLE</div>
+        <h2 id="diningTitle">丸山食堂で、相島を味わう。</h2>
+      </div>
+    </header>
+
+    <article class="restaurant-story">
+      <div class="restaurant-photo-stage">
+        <button class="restaurant-photo restaurant-photo-main" type="button" onclick="openPicModal(this.querySelector('img').src)" aria-label="丸山食堂の外観写真を拡大">
+          <img src="https://jizakanavi-fukuoka.jp/ouen/images/139fe7708e0cbb77f574cdaa24bace25b73f9512.jpg" alt="相島地域産物展示販売所 丸山食堂の外観" loading="lazy">
+        </button>
+        <button class="restaurant-photo restaurant-photo-sub" type="button" onclick="openPicModal(this.querySelector('img').src)" aria-label="丸山食堂の店内写真を拡大">
+          <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/16/a6/c1/eb/caption.jpg?w=1200&amp;h=-1&amp;s=1" alt="丸山食堂の店内" loading="lazy" referrerpolicy="no-referrer">
+        </button>
+        <div class="restaurant-stamp" aria-hidden="true"><span>AISHIMA</span><b>島ごはん</b></div>
+        <a class="restaurant-photo-credit mono" href="https://jizakanavi-fukuoka.jp/ouen/shop/ouen-102.html" target="_blank" rel="noopener">PHOTO / じざかなび福岡 ↗</a>
+      </div>
+
+      <div class="restaurant-copy">
+        <div class="restaurant-eyebrow mono">LOCAL SEAFOOD / MARUYAMA SHOKUDO</div>
+        <h3>海のすぐそばで出会う、<br>飾らない島の食堂。</h3>
+        <p>相島で水揚げされた新鮮な魚介を使った料理を味わえる、港近くの食堂。猫との散策を終えた二人が腰を落ち着け、島の時間とごはんを楽しむ第5章の舞台です。</p>
+        <div class="restaurant-tags" aria-label="丸山食堂の特徴">
+          <span>相島の魚介</span><span>海鮮・定食</span><span>港のそば</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="restaurant-details">
+      <article class="meal-watch-card">
+        <div class="meal-watch-top">
+          <span class="mono">SCENE GUIDE</span>
+          <b>映像で味わう、ふたつの時間</b>
+        </div>
+        <button type="button" class="meal-chapter is-main" onclick="jumpToScene(0, this)">
+          <span class="meal-time mono">0:00–9:06</span>
+          <span><b>丸山食堂で食事</b><small>相島の食堂で、ゆっくりごはんを楽しむパート。</small></span>
+          <i>▶</i>
+        </button>
+        <button type="button" class="meal-chapter" onclick="jumpToScene(546, this)">
+          <span class="meal-time mono">9:06–</span>
+          <span><b>海の中道へ</b><small>食事を終え、車で次の目的地へ向かう移動パート。</small></span>
+          <i>▶</i>
+        </button>
+      </article>
+
+      <aside class="restaurant-info-card">
+        <div class="restaurant-info-kicker mono">SHOP INFORMATION</div>
+        <h3>相島地域産物展示販売所<br>丸山食堂</h3>
+        <dl>
+          <div><dt>住所</dt><dd>〒811-0118<br>福岡県糟屋郡新宮町相島1382</dd></div>
+          <div><dt>料理</dt><dd>魚介・海鮮料理／定食／食堂</dd></div>
+          <div><dt>訪問前に</dt><dd>営業時間・定休日・売り切れ状況は最新情報をご確認ください。</dd></div>
+        </dl>
+        <div class="restaurant-info-actions">
+          <a href="https://tabelog.com/fukuoka/A4003/A400303/40005073/" target="_blank" rel="noopener">食べログを見る ↗</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%B8%E5%B1%B1%E9%A3%9F%E5%A0%82%20%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%B3%9F%E5%B1%8B%E9%83%A1%E6%96%B0%E5%AE%AE%E7%94%BA%E7%9B%B8%E5%B3%B61382" target="_blank" rel="noopener">場所を確認 ↗</a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="dining-note">
+      <span class="dining-note-mark">05</span>
+      <p><b>ROUTE NOTE</b> 第5章は食事が主役のため、動画連動の地図表示はありません。9:06以降は海の中道へ向かう車内映像へ続きます。</p>
+    </div>
+  </section>
+
+  <section class="feature-section" id="routeSection">
+    <header class="section-head">
+      <span class="section-index mono">02</span>
+      <div>
+        <div class="section-label mono">TRIP TRACE</div>
+        <h2>移動ルート</h2>
+      </div>
+    </header>
+
+    <div class="route-layout">
+      <div class="route-map-card">
+        <div class="map-toolbar">
+          <div class="map-live-badge mono" id="mapLiveBadge"><span class="map-live-dot"></span>VIDEO SYNC</div>
+          <button type="button" class="map-overview-btn" id="mapOverviewBtn" onclick="showRouteOverview()">全体を見る</button>
+        </div>
+        <div class="map-frame-wrap">
+          <div id="pilgrimageMapDiv" class="pilgrimage-map-live"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="route-rail-wrap">
+      <div class="route-progress-rail" id="routeProgressRail">
+        <button class="rail-node" type="button" data-rail="START" data-jump-time="120">
+          <span class="rail-node-num mono">01</span>
+          <b>新宮町・湊</b>
+          <small class="mono">2:00</small>
+        </button>
+        <div class="rail-connector"><div class="rail-connector-fill"></div></div>
+        <button class="rail-node" type="button" data-rail="UDON" data-jump-time="162">
+          <span class="rail-node-num mono">02</span>
+          <b>湊うどん</b>
+          <small class="mono">2:42</small>
+        </button>
+        <div class="rail-connector"><div class="rail-connector-fill"></div></div>
+        <button class="rail-node" type="button" data-rail="PORT" data-jump-time="513">
+          <span class="rail-node-num mono">03</span>
+          <b>新宮漁港</b>
+          <small class="mono">8:33</small>
+        </button>
+        <div class="rail-connector"><div class="rail-connector-fill"></div></div>
+        <button class="rail-node" type="button" data-rail="CAT" data-jump-time="596">
+          <span class="rail-node-num mono">04</span>
+          <b>猫と遭遇</b>
+          <small class="mono">9:56</small>
+        </button>
+        <div class="rail-connector"><div class="rail-connector-fill"></div></div>
+        <button class="rail-node" type="button" data-rail="DEPART" data-jump-time="650">
+          <span class="rail-node-num mono">05</span>
+          <b>相島へ出航</b>
+          <small class="mono">10:50</small>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature-section" id="spotsSection">
+    <header class="section-head">
+      <span class="section-index mono">03</span>
+      <div>
+        <div class="section-label mono">STOP LOG</div>
+        <h2>訪問地点</h2>
+      </div>
+    </header>
+
+    <div class="stop-list" id="stopList">
+      <article class="stop-card" data-stop="START">
+        <div class="stop-time mono">2:00</div>
+        <div class="stop-main">
+          <div class="stop-no mono">01</div>
+          <h3>新宮町・湊</h3>
+          <p>福岡編の散策スタート地点。ここから新宮漁港方面へ歩き始めます。</p>
+          <div class="stop-meta mono">福岡県糟屋郡新宮町湊211-17 付近</div>
+          <div class="stop-actions">
+            <button type="button" class="scene-btn" onclick="jumpToScene(120, this)">2:00から再生</button>
+            <a href="https://www.google.com/maps/search/?api=1&query=33.712346,130.430114" target="_blank" rel="noopener">Google Maps ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="stop-card featured" data-stop="UDON">
+        <div class="stop-time mono">2:42</div>
+        <div class="stop-main">
+          <div class="stop-no mono">02</div>
+          <h3>湊うどん</h3>
+          <p>「湊下府線」沿いを歩く途中で前を通ったうどん店。店内には入らず、そのまま新宮漁港方面へ進みます。</p>
+          <div class="stop-meta mono">福岡県糟屋郡新宮町湊211-2</div>
+          <div class="stop-actions">
+            <button type="button" class="scene-btn" onclick="jumpToScene(162, this)">2:42から再生</button>
+            <a href="https://www.google.com/maps/search/?api=1&query=33.712535,130.429582" target="_blank" rel="noopener">Google Maps ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="stop-card" data-stop="PORT">
+        <div class="stop-time mono">8:33</div>
+        <div class="stop-main">
+          <div class="stop-no mono">03</div>
+          <h3>新宮漁港・相島渡船待合所</h3>
+          <p>湊うどんから歩いて到着。相島へ渡る前に、待合所周辺で過ごします。</p>
+          <div class="stop-meta mono">福岡県糟屋郡新宮町湊437 付近</div>
+          <div class="stop-actions">
+            <button type="button" class="scene-btn" onclick="jumpToScene(513, this)">8:33から再生</button>
+            <a href="https://www.google.com/maps/search/?api=1&query=33.717711,130.423752" target="_blank" rel="noopener">Google Maps ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="stop-card cat-stop" data-stop="CAT">
+        <div class="stop-time mono">9:56</div>
+        <div class="stop-main">
+          <div class="stop-no mono">04</div>
+          <h3>猫と遭遇</h3>
+          <p>新宮漁港・相島渡船待合所の付近で猫を見かける場面。島へ渡る前のロケ中の出来事として動画に残っています。</p>
+          <div class="stop-meta mono">新宮漁港・相島渡船待合所 付近</div>
+          <div class="stop-actions">
+            <button type="button" class="scene-btn" onclick="jumpToScene(596, this)">9:56から再生</button>
+            <a href="https://www.google.com/maps/search/?api=1&query=33.717805,130.424266" target="_blank" rel="noopener">Google Maps ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="stop-card" data-stop="DEPART">
+        <div class="stop-time mono">10:50</div>
+        <div class="stop-main">
+          <div class="stop-no mono">05</div>
+          <h3>新宮漁港から出航</h3>
+          <p>相島行きの渡船に乗り込み、新宮漁港から出航します。</p>
+          <div class="stop-meta mono">新宮漁港・相島渡船場</div>
+          <div class="stop-actions">
+            <button type="button" class="scene-btn" onclick="jumpToScene(650, this)">10:50から再生</button>
+            <a href="https://www.google.com/maps/search/?api=1&query=33.717898,130.424761" target="_blank" rel="noopener">Google Maps ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="feature-section" id="gallerySection">
+    <header class="section-head">
+      <span class="section-index mono">04</span>
+      <div>
+        <div class="section-label mono">PHOTO</div>
+        <h2>公開写真</h2>
+      </div>
+    </header>
+
+    <div class="gallery-grid" id="galleryGrid">
+      <button class="gallery-card" type="button">
+        <span class="gallery-img-wrap"><img data-ux-gallery="feature-public" src="https://pbs.twimg.com/media/HPMuBQAagAIPGDg?format=jpg&name=large" alt="湊みやさん"></span>
+        <span class="gallery-caption"><b>湊みや</b><small>via 川村玲奈 個人X</small></span>
+      </button>
+
+      <button class="gallery-card" type="button">
+        <span class="gallery-img-wrap"><img data-ux-gallery="feature-public" src="https://pbs.twimg.com/media/HPMhMZiboAE_OZM?format=jpg&name=small" alt="川村玲奈さん"></span>
+        <span class="gallery-caption"><b>川村玲奈</b><small>via 湊みや 個人X</small></span>
+      </button>
+
+      <button class="gallery-card" type="button">
+        <span class="gallery-img-wrap"><img data-ux-gallery="feature-public" src="https://pbs.twimg.com/media/HPMuBQFbYAAVsec?format=jpg&name=large" alt="湊みやさんと川村玲奈さん"></span>
+        <span class="gallery-caption"><b>湊みや × 川村玲奈</b><small>via 川村玲奈 個人X</small></span>
+      </button>
+    </div>
+
+    <div class="gallery-source">
+      <span id="gallerySourceText">福岡編の写真は公式Xでも公開されています。</span>
+      <a href="https://x.com/3710miyacame" target="_blank" rel="noopener">公式Xを見る ↗</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="feature-footer">
+  <span id="episodeFooterLabel">『湊みやの一枚いいですか？』福岡編 / #1</span>
+  <span>湊みや × 川村玲奈</span>
+</footer>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="feature-ainoshima-script.js?v=21.0"></script>
+<div id="ai-chatbot-root"></div>
+<script src="site-knowledge.js" defer></script>
+<script src="chatbot.js?v=18.5" defer></script>
+<script src="site-config.js?v=5.1" defer></script>
+<script src="site-ux.js?v=5.12" defer></script>
+<script src="site-sync.js?v=1.1" defer></script>
+</body>
+</html>

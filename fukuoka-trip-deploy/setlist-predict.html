@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<!-- BUILD: v5.50-fukuoka-member-filter-20260829 -->
+<html lang="ja">
+<head>
+<style id="common-entry-cover-style">
+  html.common-entry-pending::after{content:"";position:fixed;inset:0;z-index:2147483646;background:#081020;opacity:1;pointer-events:none;transition:opacity .14s ease}
+  html.common-entry-pending.common-entry-ready::after{opacity:0}
+  @media(prefers-reduced-motion:reduce){html.common-entry-pending::after{transition-duration:.01ms!important}}
+</style>
+<script>(()=>{try{const t=Number(sessionStorage.getItem('fukuokaCommonEntry')||0);if(t&&Date.now()-t<5000){sessionStorage.removeItem('fukuokaCommonEntry');document.documentElement.classList.add('common-entry-pending');document.addEventListener('DOMContentLoaded',()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>{document.documentElement.classList.add('common-entry-ready');setTimeout(()=>document.documentElement.classList.remove('common-entry-pending','common-entry-ready'),180)}))},{once:true})}}catch(_){}})();</script>
+<style id="ux-prepaint">
+  html{background:#152740}html.ux-loading body{opacity:0!important;pointer-events:none!important}
+  html.ux-loading::before{content:"";position:fixed;z-index:2147483646;top:0;left:0;width:38%;height:2px;border-radius:0 999px 999px 0;background:linear-gradient(90deg,#d9a83e,#ef7928);box-shadow:0 1px 5px rgba(238,119,38,.18);transform:translateX(-110%);animation:uxLoadLine .72s ease-in-out infinite;pointer-events:none}
+  html.ux-ready body{opacity:1!important;transition:opacity .12s ease}html.ux-ready::before{opacity:0}@keyframes uxLoadLine{0%{transform:translateX(-110%)}100%{transform:translateX(300%)}}
+  @media(prefers-reduced-motion:reduce){html.ux-loading::before{animation:none;transform:none;width:100%}html.ux-ready body{transition:none}}
+</style>
+<script id="ux-prepaint-controller">(()=>{const root=document.documentElement;root.classList.add('ux-loading');let domReady=false,appReady=false,done=false;const reveal=()=>{if(done||!domReady||!appReady)return;done=true;const fontWait=document.fonts?.ready?Promise.race([document.fonts.ready.catch(()=>{}),new Promise(r=>setTimeout(r,260))]):Promise.resolve();fontWait.finally(()=>requestAnimationFrame(()=>{root.classList.remove('ux-loading');root.classList.add('ux-ready')}))};window.__uxReady=()=>{appReady=true;reveal()};document.addEventListener('DOMContentLoaded',()=>{domReady=true;reveal()},{once:true});setTimeout(()=>{domReady=true;appReady=true;reveal()},1600)})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14233b">
+<title>SETLIST PREDICTION｜学マス福岡遠征</title>
+<link rel="stylesheet" href="site-nav.css?v=15.8">
+<link rel="stylesheet" href="setlist-style.css?v=5-49-8">
+<link rel="stylesheet" href="chatbot.css?v=18-5">
+<link rel="stylesheet" href="site-ux.css?v=5-16">
+<script src="site-config.js?v=5-16" defer></script>
+<script src="site-nav.js?v=15.8" defer></script>
+</head>
+<body>
+<main class="sl-app">
+  <div class="sl-ambient sl-ambient-a"></div><div class="sl-ambient sl-ambient-b"></div>
+  <div class="sl-shell">
+    <header class="sl-hero">
+      <div class="sl-hero-copy">
+        <span class="sl-kicker">SETLIST PREDICTION / FUKUOKA</span>
+        <h1>福岡公演 SETLIST PREDICTION</h1>
+        <p>福岡公演のセットリストを、自由に予想してみましょう。</p>
+        <div class="sl-event-facts"><span>2026.09.06</span><b>福岡サンパレスホール</b></div>
+      </div>
+      <div class="sl-hero-actions">
+        <button class="sl-btn subtle" id="slOpenSettings">予想メモ</button>
+        <button class="sl-btn subtle" id="slOpenSaved">保存した予想</button>
+        <button class="sl-btn subtle" id="slReset">リセット</button>
+        <button class="sl-btn export" id="slOpenExport">画像を書き出す</button>
+      </div>
+    </header>
+
+    <section class="sl-stage">
+      <div class="sl-stage-head">
+        <div>
+          <small>MY PREDICTION</small>
+          <h2 id="slStageTitle"><span class="sl-title-lock">学園アイドルマスター</span> LIVE TOUR -標- 福岡公演</h2>
+        </div>
+        <span class="sl-song-count" id="slSetCount">0 SONGS</span>
+      </div>
+      <div class="sl-set" id="slSet"></div>
+      <div class="sl-add-zone">
+        <button class="sl-add-song" id="slAddSong"><span>＋</span><b>曲を追加</b><small>候補曲から1曲ずつ選ぶ</small></button>
+        <button class="sl-add-part" id="slAddPart">MC・アンコールなどを追加</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- song library -->
+<div class="sl-modal" id="slSongModal" aria-hidden="true">
+  <div class="sl-sheet sl-song-sheet">
+    <header class="sl-sheet-head">
+      <div><small>TRACK LIBRARY</small><h2>次の1曲を選ぶ</h2></div>
+      <button class="sl-close" data-close="slSongModal" aria-label="閉じる">×</button>
+    </header>
+    <div class="sl-song-tools">
+      <div class="sl-searchbox"><span>⌕</span><input id="slSearch" class="sl-input" placeholder="曲名で検索"></div>
+      <div class="sl-filter-groups" id="slFilters"></div>
+     <button class="sl-btn subtle sl-add-custom-song" id="slAddCustomSong" type="button">未公開曲を手入力で追加</button>
+   </div>
+   <div class="sl-song-grid" id="slSongGrid"></div>
+  </div>
+</div>
+
+<div class="sl-modal sl-center" id="slCustomSongModal" aria-hidden="true">
+  <div class="sl-dialog sl-settings-dialog">
+   <header class="sl-dialog-head"><div><small>ADD CUSTOM SONG</small><h2>未登録曲を追加</h2></div><button class="sl-close" data-close="slCustomSongModal" aria-label="閉じる">×</button></header>
+   <div class="sl-custom-editor-shell">
+     <div id="slCustomSongEditor"></div>
+   </div>
+   <footer class="sl-dialog-foot"><button class="sl-btn subtle" data-close="slCustomSongModal">キャンセル</button><button id="slCustomSongConfirm" class="sl-btn primary">セットリストに追加</button></footer>
+  </div>
+</div>
+
+<!-- song detail before add -->
+<div class="sl-modal sl-center" id="slSongDetailModal" aria-hidden="true">
+  <div class="sl-dialog sl-track-dialog">
+    <header class="sl-mobile-track-head">
+      <button type="button" class="sl-mobile-track-back" data-close="slSongDetailModal" aria-label="楽曲一覧に戻る">←</button>
+      <div><small>TRACK DETAIL</small><b id="slMobileTrackTitle">楽曲詳細</b></div>
+    </header>
+    <button type="button" class="sl-close floating" data-close="slSongDetailModal" aria-label="閉じる">×</button>
+    <div id="slSongDetail"></div>
+    <footer class="sl-mobile-track-foot">
+      <button type="button" class="sl-mobile-track-add" id="slMobileConfirmAdd">この曲をセットリストに追加</button>
+    </footer>
+  </div>
+</div>
+
+<!-- item editor -->
+<div class="sl-modal sl-center" id="slEditModal" aria-hidden="true">
+  <div class="sl-dialog sl-edit-dialog">
+    <header class="sl-dialog-head"><div><small>EDIT ENTRY</small><h2 id="slEditHeading">曲を編集</h2></div><button class="sl-close" data-close="slEditModal">×</button></header>
+    <div id="slEditBody"></div>
+    <footer class="sl-dialog-foot"><button class="sl-btn danger" id="slDeleteItem">この項目を削除</button><button class="sl-btn primary" data-close="slEditModal">完了</button></footer>
+  </div>
+</div>
+
+<!-- part picker -->
+<div class="sl-modal sl-center" id="slPartModal" aria-hidden="true">
+  <div class="sl-dialog sl-small-dialog">
+    <header class="sl-dialog-head"><div><small>INSERT PART</small><h2>何を挟む？</h2></div><button class="sl-close" data-close="slPartModal">×</button></header>
+    <div class="sl-part-list">
+      <button data-part="mc"><span>MC</span><small>トーク・告知・転換</small></button>
+      <button data-part="encore"><span>ENCORE</span><small>アンコール開始位置</small></button>
+      <button data-part="note"><span>MEMO</span><small>SE・映像・幕間など</small></button>
+    </div>
+  </div>
+</div>
+
+<!-- settings -->
+<div class="sl-modal sl-center" id="slSettingsModal" aria-hidden="true">
+  <div class="sl-dialog sl-settings-dialog">
+    <header class="sl-dialog-head"><div><small>PREDICTION NOTE</small><h2>予想メモ</h2></div><button class="sl-close" data-close="slSettingsModal">×</button></header>
+    <div class="sl-fixed-event">
+      <small>FUKUOKA / 2026.09.06</small>
+      <b>学園アイドルマスター LIVE TOUR -標- 福岡公演</b>
+      <span>福岡サンパレスホール</span>
+    </div>
+    <div class="sl-form-grid compact">
+      <div class="sl-fixed-author"><small>作成者</small><b id="slFixedAuthor">—</b></div>
+      <label class="wide">予想全体のメモ<textarea class="sl-textarea" data-meta="memo" placeholder="全体の方針や残しておきたいことだけ"></textarea></label>
+    </div>
+    <footer class="sl-dialog-foot"><button class="sl-btn primary" data-close="slSettingsModal">保存して閉じる</button></footer>
+  </div>
+</div>
+
+<!-- saved -->
+<div class="sl-modal sl-center" id="slSavedModal" aria-hidden="true">
+  <div class="sl-dialog sl-saved-dialog">
+    <header class="sl-dialog-head"><div><small>SAVED PREDICTIONS</small><h2>保存した予想</h2></div><button class="sl-close" data-close="slSavedModal">×</button></header>
+    <div class="sl-save-actions"><button class="sl-btn primary" id="slSave">今の予想を別案として保存</button></div>
+    <div id="slSaved" class="sl-saved-list"></div>
+  </div>
+</div>
+
+<!-- export editor -->
+<div class="sl-modal" id="slExportModal" aria-hidden="true">
+  <div class="sl-sheet sl-export-sheet">
+    <header class="sl-sheet-head">
+      <div><small>SHARE IMAGE</small><h2>画像として仕上げる</h2><p>普段の編集画面とは別に、投稿する時だけ見た目を整えます。</p></div>
+      <button class="sl-close" data-close="slExportModal">×</button>
+    </header>
+    <div class="sl-export-workspace">
+      <aside class="sl-export-controls">
+        <div class="sl-export-field"><span>サイズ</span><div class="sl-segment" id="slExportFormat"><button type="button" class="active" data-format="phone">スマホ縦</button><button type="button" data-format="a4">A4縦</button></div></div>
+        <div class="sl-export-field"><span>画像の高さ</span><div class="sl-segment" id="slExportHeight"><button type="button" class="active" data-height-mode="fixed">標準</button><button type="button" data-height-mode="trim">下余白を詰める</button></div><small class="sl-export-help">曲数が少ない場合、最後の曲の下まで自動で短くします。</small></div>
+        <div class="sl-export-fixed"><small>公演情報</small><b>学園アイドルマスター LIVE TOUR -標- 福岡公演</b><span>2026.09.06 / 福岡サンパレスホール</span></div>
+        <label>ひとこと<textarea class="sl-textarea" id="slExportNote"></textarea></label>
+        <label class="sl-check"><input type="checkbox" id="slExportVocals" checked><span>歌唱担当を表示</span></label>
+        <label class="sl-check"><input type="checkbox" id="slExportNotes"><span>曲メモも表示</span></label>
+        <button class="sl-btn primary" id="slRefreshPreview">プレビューを更新</button>
+        <div class="sl-export-status" id="slExportStatus" role="status" hidden><i></i><span>画像を読み込んでいます…</span></div>
+        <div class="sl-download-row"><button class="sl-btn export" id="slDlPng">PNG保存</button><button class="sl-btn subtle" id="slDlJpg">JPG保存</button><button class="sl-btn export sl-device-save" id="slDeviceSave">端末に保存</button></div>
+      </aside>
+      <div class="sl-export-preview-wrap"><div class="sl-export-preview-card"><img id="slPosterImg" alt="セットリスト予想画像プレビュー"></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="sl-export-canvas" id="slExport"></div>
+<div class="sl-toast" id="slToast"></div>
+<script src="setlist-data.js?v=5-53"></script>
+<script src="idol-icon-data.js?v=5-35"></script>
+<script src="live-history-data.js?v=5-39"></script>
+<script src="setlist-app.js?v=5-50-1"></script>
+<script src="chatbot.js?v=18-5" defer></script>
+<script src="site-ux.js?v=5-16" defer></script>
+</body></html>

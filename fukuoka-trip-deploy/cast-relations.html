@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<!-- BUILD: v14.9-image-scroll-restore-repack-20260815 / cast-relations.html -->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5人の関係ログ｜学マス福岡遠征</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Kaisei+Decol:wght@400;500;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="chatbot.css?v=18.5">
+<link rel="stylesheet" href="relations-extra.css?v=14.5">
+<link rel="stylesheet" href="site-nav.css?v=15.4">
+<script src="site-nav.js?v=15.4" defer></script>
+<link rel="stylesheet" href="site-ux.css?v=5.12">
+</head>
+<body>
+<div class="relation-app-shell">
+  <a href="cast.html" id="backBtn" class="relation-back">← <span>CAST ARCHIVE</span></a>
+
+  <section class="relations-hero" aria-labelledby="relationTitle">
+    <div class="relations-hero-copy">
+      <div class="hero-kicker mono"><span></span> CAST / RELATION ARCHIVE</div>
+      <h1 id="relationTitle">5人の<br><em>関係ログ</em></h1>
+      <p>共演、ライブ、レッスン、オフの記録を、写真と一緒に時系列で振り返るアーカイブ。</p>
+      <div class="hero-stats" aria-label="アーカイブ概要">
+        <div class="hero-stat"><small>ARCHIVE</small><b id="relationTotalCount">—</b><span>records</span></div>
+        <div class="hero-stat"><small>YEARS</small><b id="relationYearCount">—</b><span>timeline</span></div>
+        <div class="hero-stat"><small>PAIR</small><b id="relationPairCount">10</b><span>patterns</span></div>
+      </div>
+    </div>
+    <div class="hero-cast-deck" id="heroCastDeck" aria-label="出演キャスト5人"></div>
+    <div class="hero-orbit orbit-a" aria-hidden="true"></div>
+    <div class="hero-orbit orbit-b" aria-hidden="true"></div>
+  </section>
+
+  <section class="pair-board panel-glass" aria-labelledby="pairBoardTitle">
+    <div class="section-heading">
+      <div><span class="section-kicker mono">PAIR ARCHIVE</span><h2 id="pairBoardTitle">一緒に残っている記録</h2></div>
+      <p>このページに登録されている共演・交流記録数。ペアを選ぶと、その2人のログだけに絞り込めます。</p>
+    </div>
+    <button class="pair-picker-trigger" id="pairPickerTrigger" type="button" onclick="openPairPicker()" aria-haspopup="dialog" aria-controls="pairPickerOverlay">
+      <span class="pair-picker-trigger-icon" aria-hidden="true">⇄</span>
+      <span class="pair-picker-trigger-copy">
+        <small class="mono">COUPLING FILTER</small>
+        <b id="pairPickerTriggerLabel">カップリングを選ぶ</b>
+      </span>
+      <span class="pair-picker-trigger-arrow" aria-hidden="true"></span>
+    </button>
+    <div class="pair-strip" id="pairBoard"></div>
+  </section>
+
+  <section class="control-deck panel-glass" aria-label="関係ログの絞り込み">
+    <div class="control-row member-control">
+      <div class="control-label"><small class="mono">MEMBERS</small><b>人物で絞り込む</b></div>
+      <div class="member-filter-rail" id="legendPeople"></div>
+    </div>
+    <div class="control-divider"></div>
+    <div class="control-row category-control">
+      <div class="control-label"><small class="mono">CATEGORY</small><b>記録の種類</b></div>
+      <div class="category-filter-rail" id="legendTypes"></div>
+    </div>
+    <div class="filter-footer">
+      <div class="filter-status" id="filterStatus">すべての記録を表示中</div>
+      <button type="button" class="filter-clear" id="filterClearBtn" onclick="clearRelationsFilters()">条件をクリア</button>
+    </div>
+  </section>
+
+  <nav class="year-nav panel-glass" aria-label="年を選択">
+    <div class="year-nav-label"><small class="mono">YEAR</small><b>年を選ぶ</b></div>
+    <div class="year-tabs" id="yearTabs"></div>
+  </nav>
+
+  <section class="timeline-shell" aria-labelledby="timelineTitle">
+    <header class="timeline-header">
+      <div>
+        <span class="section-kicker mono">MOMENT TIMELINE</span>
+        <h2 id="timelineTitle"><b id="timelineYearLabel">2026</b>年の記録</h2>
+      </div>
+      <div class="timeline-count"><b id="visibleCount">0</b><small>moments</small></div>
+    </header>
+    <div class="relation-timeline" id="relationTimeline"></div>
+  </section>
+</div>
+
+<!-- スマホ用：カップリング絞り込み -->
+<div class="pair-picker-overlay" id="pairPickerOverlay" aria-hidden="true" onclick="closePairPicker()">
+  <section class="pair-picker-sheet" role="dialog" aria-modal="true" aria-labelledby="pairPickerTitle" onclick="event.stopPropagation()">
+    <div class="pair-picker-handle" aria-hidden="true"></div>
+    <header class="pair-picker-head">
+      <div>
+        <span class="section-kicker mono">COUPLING FILTER</span>
+        <h2 id="pairPickerTitle">カップリングを選ぶ</h2>
+      </div>
+      <button class="pair-picker-close" type="button" onclick="closePairPicker()" aria-label="閉じる">×</button>
+    </header>
+    <p class="pair-picker-lead">2人を選ぶと、その組み合わせが一緒に写っている記録だけ表示します。</p>
+    <button class="pair-picker-all" type="button" onclick="clearPairPickerSelection()">
+      <span>すべての記録</span><small>カップリング指定なし</small>
+    </button>
+    <div class="pair-picker-grid" id="pairPickerGrid"></div>
+  </section>
+</div>
+
+<!-- 写真ギャラリーの全画面表示 -->
+<div class="image-lightbox" id="relationImageLightbox" aria-hidden="true" onclick="closeRelationImage()">
+  <button class="image-lightbox-close" type="button" onclick="event.stopPropagation();closeRelationImage()" aria-label="閉じる">×</button>
+  <button class="image-lightbox-nav image-lightbox-prev" id="relationLightboxPrev" type="button" onclick="event.stopPropagation();stepRelationGallery(-1)" aria-label="前の画像" hidden></button>
+  <div class="image-lightbox-stage" onclick="handleRelationStageClick(event)" ontouchstart="handleRelationTouchStart(event)" ontouchmove="handleRelationTouchMove(event)" ontouchend="handleRelationTouchEnd(event)" ontouchcancel="handleRelationTouchCancel(event)">
+    <img id="relationLightboxImg" alt="拡大写真" draggable="false">
+    <div class="image-lightbox-counter mono" id="relationLightboxCounter" hidden></div>
+  </div>
+  <button class="image-lightbox-nav image-lightbox-next" id="relationLightboxNext" type="button" onclick="event.stopPropagation();stepRelationGallery(1)" aria-label="次の画像" hidden></button>
+</div>
+
+<div id="ai-chatbot-root"></div>
+<script src="cast-data.js"></script>
+<script src="relations-data.js"></script>
+<script src="relations.js?v=14.11-scrollfix"></script>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+<script src="site-knowledge.js" defer></script>
+<script src="chatbot.js?v=18.5" defer></script>
+<script src="site-config.js?v=5.1" defer></script>
+<script src="site-ux.js?v=5.12" defer></script>
+<script src="site-sync.js?v=1.1" defer></script>
+</body>
+</html>
