@@ -1,14 +1,17 @@
-name: Check official Gakumas artwork
+name: Sync Gakumas artwork from AWA and official label
 on:
   workflow_dispatch:
   schedule:
     - cron: '15 0 * * *'
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: gakumas-artwork-sync
+  cancel-in-progress: false
 jobs:
-  scan:
+  sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,8 +20,25 @@ jobs:
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
       - run: node scripts/check-official-artwork.mjs
+      - name: Refresh metadata caches
+        run: |
+          if ! git diff --quiet -- fukuoka-trip-deploy/archive-song-meta.js; then
+            stamp=$(date -u +%Y%m%d%H%M)
+            for file in fukuoka-trip-deploy/live-archive.html fukuoka-trip-deploy/tier-maker.html; do
+              sed -i -E "s@archive-song-meta.js\\?v=[^\"]+@archive-song-meta.js?v=auto-\${stamp}@g" "$file"
+            done
+          fi
+      - name: Commit verified artwork
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fukuoka-trip-deploy/archive-song-meta.js fukuoka-trip-deploy/live-archive.html fukuoka-trip-deploy/tier-maker.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Sync verified Gakumas jacket artwork"
+            git push
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: official-artwork-candidates
-          path: reports/official-artwork-candidates.json
+          name: artwork-sync-report
+          path: reports/artwork-sync.json
