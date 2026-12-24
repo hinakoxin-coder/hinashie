@@ -390,7 +390,7 @@ body.phone-ui-open .ph-nav-desktop-menu{
   display:flex;align-items:center;justify-content:center;gap:3px;
 }
 .ph-global-links>a,
-.ph-global-live>summary,.ph-global-trip>summary,
+.ph-global-live>summary,
 .ph-global-play>summary{
   min-height:39px;
   display:flex;align-items:center;justify-content:center;gap:5px;
@@ -400,9 +400,9 @@ body.phone-ui-open .ph-nav-desktop-menu{
   list-style:none;
   transition:background .16s ease,border-color .16s ease,color .16s ease;
 }
-.ph-global-live>summary,.ph-global-trip>summary::-webkit-details-marker,.ph-global-play>summary::-webkit-details-marker{display:none}
+.ph-global-live>summary::-webkit-details-marker,.ph-global-play>summary::-webkit-details-marker{display:none}
 .ph-global-links>a:hover,
-.ph-global-live>summary,.ph-global-trip>summary:hover,
+.ph-global-live>summary:hover,
 .ph-global-play>summary:hover{
   background:#fff;border-color:rgba(28,42,82,.10);
 }
@@ -411,11 +411,11 @@ body.phone-ui-open .ph-nav-desktop-menu{
   border-color:rgba(240,121,31,.27);
   color:#b94d0c;
 }
-.ph-global-live,.ph-global-play,.ph-global-trip{position:relative}
-.ph-global-live>summary,.ph-global-trip>summary span,.ph-global-play>summary span{
+.ph-global-live,.ph-global-play{position:relative}
+.ph-global-live>summary span,.ph-global-play>summary span{
   color:var(--ph-nav-muted);font-size:9px;margin-left:1px;
 }
-.ph-global-live[open]>summary,.ph-global-trip[open]>summary,.ph-global-play[open]>summary{
+.ph-global-live[open]>summary,.ph-global-play[open]>summary{
   background:#fff;border-color:rgba(212,175,55,.30);
 }
 .ph-global-live-menu{
@@ -529,7 +529,7 @@ body.phone-ui-open .ph-nav-desktop-menu{
   }
   .ph-global-brand-copy small{display:none}
   .ph-global-links>a,
-  .ph-global-live>summary,.ph-global-trip>summary,
+  .ph-global-live>summary,
   .ph-global-play>summary{
     padding-inline:7px;font-size:10px;
   }
@@ -675,7 +675,7 @@ html{
 
 /* v15.4 LIVE dropdown stability / setlist nested under LIVE */
 .ph-global-live-menu::before{content:"";position:absolute;left:0;right:0;top:-12px;height:14px;background:transparent}
-.ph-global-live[data-active="true"]>summary,.ph-global-trip[data-active="true"]>summary{background:#fff5e9;border-color:rgba(240,121,31,.27);color:#b94d0c}
+.ph-global-live[data-active="true"]>summary{background:#fff5e9;border-color:rgba(240,121,31,.27);color:#b94d0c}
 .ph-global-play[data-active="true"]>summary{background:#fff5e9;border-color:rgba(240,121,31,.27);color:#b94d0c}
 
 /* v15.5 PLAY / tier table entry */
@@ -732,8 +732,3 @@ body.ph-produce-transitioning .ph-produce-transition-core{animation:phProduceCor
   .ph-produce-transition::before,.ph-produce-transition::after,.ph-produce-transition-beam,.ph-produce-transition-core{animation:none!important}
   body.ph-produce-transitioning .ph-produce-transition-core{opacity:1;transform:none}
 }
-
-/* Travel dropdown shares the existing desktop menu styling. */
-.ph-global-trip>summary::-webkit-details-marker{display:none}
-.ph-global-trip>summary span{font-size:10px}
-.ph-global-trip .ph-global-live-menu{left:0}
