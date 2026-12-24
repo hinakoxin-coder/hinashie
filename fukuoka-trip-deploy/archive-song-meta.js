@@ -1294,6 +1294,7 @@ window.ARCHIVE_SONG_META = {
     {
       "title": "慟哭のコンチェルト",
       "category": "ユニット",
+      "image": "https://images.microcms-assets.io/assets/f3a533ba03a742d9885f9f2229235680/a898f55563624d1e8bf15d988e48fc6d/imas_duo_jkt_misuzu_temari%20(1).jpg?fm=webp&w=500",
       "singer": "月村手毬・秦谷美鈴",
       "lyrics": "Neuron (Empty old City)",
       "compose": "Neuron (Empty old City)",
