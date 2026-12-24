@@ -1,6 +1,6 @@
 window.LIVE_HISTORY = {
-  "version": "2026-08-21-v5.44",
-  "coverageLabel": "2024.08–2026.08 過去公演アーカイブ",
+  "version": "2026-12-24-v5.45",
+  "coverageLabel": "2024.08–2026.11 過去公演アーカイブ",
   "fukuokaMemberIds": [
     "saki",
     "temari",
@@ -95,6 +95,926 @@ window.LIVE_HISTORY = {
   ],
   "events": [
     {
+      "id": "shirube_fukuoka_day1_2026_09_05",
+      "series": "学園アイドルマスター LIVE TOUR -標-",
+      "day": "DAY1",
+      "date": "2026-09-05",
+      "dateLabel": "2026.09.05 SAT",
+      "venue": "福岡サンパレス ホテル＆ホール",
+      "sourceUrl": "https://www.gamer.ne.jp/news/202609080029",
+      "participants": [
+        "長月あおい",
+        "小鹿なお",
+        "飯田ヒカル",
+        "川村玲奈",
+        "天音ゆかり"
+      ],
+      "setlist": [
+        {
+          "order": 1,
+          "title": "The Cute!!!",
+          "performers": "飯田ヒカル",
+          "encore": false
+        },
+        {
+          "order": 2,
+          "title": "MY STAGE",
+          "performers": "天音ゆかり",
+          "encore": false
+        },
+        {
+          "order": 3,
+          "title": "サンフェーデッド",
+          "performers": "川村玲奈",
+          "encore": false
+        },
+        {
+          "order": 4,
+          "title": "EGO",
+          "performers": "長月あおい",
+          "encore": false
+        },
+        {
+          "order": 5,
+          "title": "叶えたい、ことばかり",
+          "performers": "小鹿なお",
+          "encore": false
+        },
+        {
+          "order": 6,
+          "title": "修楽旅行",
+          "performers": "長月あおい, 小鹿なお, 飯田ヒカル, 川村玲奈, 天音ゆかり",
+          "encore": false
+        },
+        {
+          "order": 7,
+          "title": "神かわいい",
+          "performers": "飯田ヒカル",
+          "encore": false
+        },
+        {
+          "order": 8,
+          "title": "nazonazo",
+          "performers": "長月あおい",
+          "encore": false
+        },
+        {
+          "order": 9,
+          "title": "アイヴイ",
+          "performers": "小鹿なお",
+          "encore": false
+        },
+        {
+          "order": 10,
+          "title": "コントラスト",
+          "performers": "川村玲奈",
+          "encore": false
+        },
+        {
+          "order": 11,
+          "title": "「ねえ、言っちゃうよ。」",
+          "performers": "長月あおい, 小鹿なお, 飯田ヒカル, 川村玲奈, 天音ゆかり",
+          "encore": false
+        },
+        {
+          "order": 12,
+          "title": "Be proud",
+          "performers": "天音ゆかり",
+          "encore": false
+        },
+        {
+          "order": 13,
+          "title": "メクルメ",
+          "performers": "川村玲奈",
+          "encore": false
+        },
+        {
+          "order": 14,
+          "title": "一体いつから",
+          "performers": "小鹿なお",
+          "encore": false
+        },
+        {
+          "order": 15,
+          "title": "Try it now",
+          "performers": "長月あおい",
+          "encore": false
+        },
+        {
+          "order": 16,
+          "title": "クライアイ",
+          "performers": "天音ゆかり",
+          "encore": false
+        },
+        {
+          "order": 17,
+          "title": "Yellow Big Bang!",
+          "performers": "飯田ヒカル",
+          "encore": false
+        },
+        {
+          "order": 18,
+          "title": "標",
+          "performers": "長月あおい, 小鹿なお, 飯田ヒカル, 川村玲奈, 天音ゆかり",
+          "encore": false
+        },
+        {
+          "order": 19,
+          "title": "古今東西ちょちょいのちょい",
+          "performers": "長月あおい, 小鹿なお, 飯田ヒカル, 川村玲奈, 天音ゆかり",
+          "encore": true
+        },
+        {
+          "order": 20,
+          "title": "ガラクタロード",
+          "performers": "長月あおい, 小鹿なお, 飯田ヒカル, 川村玲奈, 天音ゆかり",
+          "encore": true
+        }
+      ]
+    },
+    {
+      "id": "shirube_fukuoka_day2_2026_09_06",
+      "series": "学園アイドルマスター LIVE TOUR -標-",
+      "day": "DAY2",
+      "date": "2026-09-06",
+      "dateLabel": "2026.09.06 SUN",
+      "venue": "福岡サンパレス ホテル＆ホール",
+      "sourceUrl": "https://imas-db.jp/song/event/gakuen_shirube_fukuoka.html",
+      "participants": [
+        "長月あおい",
+        "小鹿なお",
+        "飯田ヒカル",
+        "川村玲奈",
+        "天音ゆかり"
+      ],
+      "setlist": [
+        {
+          "order": 1,
+          "title": "Fighting My Way",
+          "performers": "長月あおい",
+          "encore": false
+        },
+        {
+          "order": 2,
+          "title": "Luna say maybe",
+          "performers": "小鹿なお",
+          "encore": false
+        },
+        {
+          "order": 3,
+          "title": "世界一可愛い私",
+          "performers": "飯田ヒカル",
+          "encore": false
+        },
+        {
+          "order": 4,
+          "title": "光景",
+          "performers": "川村玲奈",
+          "encore": false
+        },
+        {
+          "order": 5,
+          "title": "理論武装して",
+          "performers": "天音ゆかり",
+          "encore": false
+        },
+        {
+          "order": 6,
+          "title": "修楽旅行",
+          "performers": "長月あおい, 小鹿なお, 飯田ヒカル, 川村玲奈, 天音ゆかり",
+          "encore": false
+        },
+        {
+          "order": 7,
+          "title": "ORDER FAKE",
+          "performers": "小鹿なお",
+          "encore": false
+        },
+        {
+          "order": 8,
+          "title": "め",
+          "performers": "川村玲奈",
+          "encore": false
+        },
+        {
+          "order": 9,
+          "title": "Boom Boom Pow",
+          "performers": "長月あおい",
+          "encore": false
+        },
+        {
+          "order": 10,
+          "title": "自己肯定感爆上げ↑↑しゅきしゅきソング",
+          "performers": "飯田ヒカル",
+          "encore": false
+        },
+        {
+          "order": 11,
+          "title": "「ねえ、言っちゃうよ。」",
+          "performers": "長月あおい, 小鹿なお, 飯田ヒカル, 川村玲奈, 天音ゆかり",
+          "encore": false
+        },
+        {
+          "order": 12,
+          "title": "三分半の創世",
+          "performers": "天音ゆかり",
+          "encore": false
+        },
+        {
+          "order": 13,
+          "title": "ふわふわ",
+          "performers": "飯田ヒカル",
+          "encore": false
+        },
+        {
+          "order": 14,
+          "title": "コンテンポラリのダンス",
+          "performers": "川村玲奈",
+          "encore": false
+        },
+        {
+          "order": 15,
+          "title": "Unhappy Light",
+          "performers": "小鹿なお",
+          "encore": false
+        },
+        {
+          "order": 16,
+          "title": "Wildest Flower",
+          "performers": "長月あおい",
+          "encore": false
+        },
+        {
+          "order": 17,
+          "title": "クライアイ",
+          "performers": "天音ゆかり",
+          "encore": false
+        },
+        {
+          "order": 18,
+          "title": "標",
+          "performers": "長月あおい, 小鹿なお, 飯田ヒカル, 川村玲奈, 天音ゆかり",
+          "encore": false
+        },
+        {
+          "order": 19,
+          "title": "古今東西ちょちょいのちょい",
+          "performers": "長月あおい, 小鹿なお, 飯田ヒカル, 川村玲奈, 天音ゆかり",
+          "encore": true
+        },
+        {
+          "order": 20,
+          "title": "初",
+          "performers": "長月あおい, 小鹿なお, 飯田ヒカル, 川村玲奈, 天音ゆかり",
+          "encore": true
+        }
+      ]
+    },
+    {
+      "id": "shirube_iwate_day1_2026_09_22",
+      "series": "学園アイドルマスター LIVE TOUR -標-",
+      "day": "DAY1",
+      "date": "2026-09-22",
+      "dateLabel": "2026.09.22 TUE",
+      "venue": "トーサイクラシックホール岩手（岩手県民会館） 大ホール",
+      "sourceUrl": "https://imasnews765.com/?p=32492",
+      "participants": [
+        "伊藤舞音",
+        "湊みや",
+        "春咲暖",
+        "陽高真白"
+      ],
+      "setlist": [
+        {
+          "order": 1,
+          "title": "Superlative",
+          "performers": "春咲暖",
+          "encore": false
+        },
+        {
+          "order": 2,
+          "title": "Love & Joy",
+          "performers": "湊みや",
+          "encore": false
+        },
+        {
+          "order": 3,
+          "title": "憧れをいっぱい",
+          "performers": "伊藤舞音",
+          "encore": false
+        },
+        {
+          "order": 4,
+          "title": "小さな野望",
+          "performers": "陽高真白",
+          "encore": false
+        },
+        {
+          "order": 5,
+          "title": "修楽旅行",
+          "performers": "伊藤舞音, 湊みや, 春咲暖, 陽高真白",
+          "encore": false
+        },
+        {
+          "order": 6,
+          "title": "Ride on Beat",
+          "performers": "湊みや",
+          "encore": false
+        },
+        {
+          "order": 7,
+          "title": "Choo Choo Choo",
+          "performers": "陽高真白",
+          "encore": false
+        },
+        {
+          "order": 8,
+          "title": "海奏ララバイ",
+          "performers": "春咲暖",
+          "encore": false
+        },
+        {
+          "order": 9,
+          "title": "ワタシカワイイアヒルノコ",
+          "performers": "伊藤舞音",
+          "encore": false
+        },
+        {
+          "order": 10,
+          "title": "Cosmetic",
+          "performers": "陽高真白",
+          "encore": false
+        },
+        {
+          "order": 11,
+          "title": "たいせつなもの",
+          "performers": "春咲暖",
+          "encore": false
+        },
+        {
+          "order": 12,
+          "title": "カクシタワタシ",
+          "performers": "湊みや",
+          "encore": false
+        },
+        {
+          "order": 13,
+          "title": "Wonder Scale",
+          "performers": "伊藤舞音",
+          "encore": false
+        },
+        {
+          "order": 14,
+          "title": "古今東西ちょちょいのちょい",
+          "performers": "伊藤舞音, 湊みや, 春咲暖, 陽高真白",
+          "encore": false
+        },
+        {
+          "order": 15,
+          "title": "標",
+          "performers": "伊藤舞音, 湊みや, 春咲暖, 陽高真白",
+          "encore": false
+        },
+        {
+          "order": 16,
+          "title": "Agitato",
+          "performers": "伊藤舞音, 湊みや, 春咲暖, 陽高真白",
+          "encore": true
+        },
+        {
+          "order": 17,
+          "title": "初",
+          "performers": "伊藤舞音, 湊みや, 春咲暖, 陽高真白",
+          "encore": true
+        }
+      ]
+    },
+    {
+      "id": "shirube_iwate_day2_2026_09_23",
+      "series": "学園アイドルマスター LIVE TOUR -標-",
+      "day": "DAY2",
+      "date": "2026-09-23",
+      "dateLabel": "2026.09.23 WED",
+      "venue": "トーサイクラシックホール岩手（岩手県民会館） 大ホール",
+      "sourceUrl": "https://www.famitsu.com/article/202609/88961",
+      "participants": [
+        "伊藤舞音",
+        "湊みや",
+        "春咲暖",
+        "陽高真白"
+      ],
+      "setlist": [
+        {
+          "order": 1,
+          "title": "日々、発見的ステップ！",
+          "performers": "伊藤舞音",
+          "encore": false
+        },
+        {
+          "order": 2,
+          "title": "Tame-Lie-One-Step",
+          "performers": "湊みや",
+          "encore": false
+        },
+        {
+          "order": 3,
+          "title": "ヨルニテ",
+          "performers": "春咲暖",
+          "encore": false
+        },
+        {
+          "order": 4,
+          "title": "Our Chant",
+          "performers": "陽高真白",
+          "encore": false
+        },
+        {
+          "order": 5,
+          "title": "修楽旅行",
+          "performers": "伊藤舞音, 湊みや, 春咲暖, 陽高真白",
+          "encore": false
+        },
+        {
+          "order": 6,
+          "title": "ツキノカメ",
+          "performers": "春咲暖",
+          "encore": false
+        },
+        {
+          "order": 7,
+          "title": "空と約束",
+          "performers": "伊藤舞音",
+          "encore": false
+        },
+        {
+          "order": 8,
+          "title": "Roar",
+          "performers": "陽高真白",
+          "encore": false
+        },
+        {
+          "order": 9,
+          "title": "Private Glitter",
+          "performers": "湊みや",
+          "encore": false
+        },
+        {
+          "order": 10,
+          "title": "Kira Kira",
+          "performers": "湊みや",
+          "encore": false
+        },
+        {
+          "order": 11,
+          "title": "ときめきのソルフェージュ",
+          "performers": "伊藤舞音",
+          "encore": false
+        },
+        {
+          "order": 12,
+          "title": "赤裸々",
+          "performers": "陽高真白",
+          "encore": false
+        },
+        {
+          "order": 13,
+          "title": "VEIL",
+          "performers": "春咲暖",
+          "encore": false
+        },
+        {
+          "order": 14,
+          "title": "古今東西ちょちょいのちょい",
+          "performers": "伊藤舞音, 湊みや, 春咲暖, 陽高真白",
+          "encore": false
+        },
+        {
+          "order": 15,
+          "title": "標",
+          "performers": "伊藤舞音, 湊みや, 春咲暖, 陽高真白",
+          "encore": false
+        },
+        {
+          "order": 16,
+          "title": "Agitato",
+          "performers": "伊藤舞音, 湊みや, 春咲暖, 陽高真白",
+          "encore": true
+        },
+        {
+          "order": 17,
+          "title": "Campus mode!!",
+          "performers": "伊藤舞音, 湊みや, 春咲暖, 陽高真白",
+          "encore": true
+        }
+      ]
+    },
+    {
+      "id": "shirube_final_day1_2026_11_07",
+      "series": "学園アイドルマスター LIVE TOUR -標-",
+      "day": "DAY1",
+      "date": "2026-11-07",
+      "dateLabel": "2026.11.07 SAT",
+      "venue": "Kアリーナ横浜",
+      "sourceUrl": "https://imas-db.jp/song/event/gakuen_shirube_final_day1.html",
+      "participants": [
+        "長月あおい",
+        "小鹿なお",
+        "飯田ヒカル",
+        "七瀬つむぎ",
+        "花岩香奈",
+        "伊藤舞音",
+        "湊みや",
+        "川村玲奈",
+        "薄井友里",
+        "松田彩音",
+        "春咲暖",
+        "陽高真白",
+        "天音ゆかり"
+      ],
+      "setlist": [
+        {
+          "order": 1,
+          "title": "標 (Piano ver.)",
+          "performers": "長月あおい, 小鹿なお, 飯田ヒカル, 七瀬つむぎ, 花岩香奈, 伊藤舞音, 湊みや, 川村玲奈, 薄井友里, 松田彩音, 春咲暖, 陽高真白, 天音ゆかり",
+          "encore": false
+        },
+        {
+          "order": 2,
+          "title": "みちなるひろがる",
+          "performers": "伊藤舞音, 川村玲奈",
+          "encore": false
+        },
+        {
+          "order": 3,
+          "title": "神かわいい",
+          "performers": "飯田ヒカル",
+          "encore": false
+        },
+        {
+          "order": 4,
+          "title": "クライアイ",
+          "performers": "天音ゆかり",
+          "encore": false
+        },
+        {
+          "order": 5,
+          "title": "ENDLESS DANCE",
+          "performers": "長月あおい, 小鹿なお, 飯田ヒカル, 七瀬つむぎ, 花岩香奈, 伊藤舞音, 湊みや, 川村玲奈, 薄井友里, 松田彩音, 春咲暖, 陽高真白, 天音ゆかり",
+          "encore": false
+        },
+        {
+          "order": 6,
+          "title": "nazonazo",
+          "performers": "長月あおい",
+          "encore": false
+        },
+        {
+          "order": 7,
+          "title": "春と光",
+          "performers": "松田彩音",
+          "encore": false
+        },
+        {
+          "order": 8,
+          "title": "サンフェーデッド",
+          "performers": "川村玲奈",
+          "encore": false
+        },
+        {
+          "order": 9,
+          "title": "ツキノカメ",
+          "performers": "春咲暖",
+          "encore": false
+        },
+        {
+          "order": 10,
+          "title": "Luna say maybe",
+          "performers": "小鹿なお",
+          "encore": false
+        },
+        {
+          "order": 11,
+          "title": "キミとセミブルー",
+          "performers": "飯田ヒカル, 伊藤舞音, 湊みや",
+          "encore": false
+        },
+        {
+          "order": 12,
+          "title": "Feel Jewel Dream",
+          "performers": "七瀬つむぎ",
+          "encore": false
+        },
+        {
+          "order": 13,
+          "title": "「ねえ、言っちゃうよ。」",
+          "performers": "花岩香奈, 湊みや, 川村玲奈",
+          "encore": false
+        },
+        {
+          "order": 14,
+          "title": "重なる夜空の痕跡に",
+          "performers": "薄井友里",
+          "encore": false
+        },
+        {
+          "order": 15,
+          "title": "空と約束",
+          "performers": "伊藤舞音",
+          "encore": false
+        },
+        {
+          "order": 16,
+          "title": "Star-mine",
+          "performers": "松田彩音, 陽高真白, 春咲暖",
+          "encore": false
+        },
+        {
+          "order": 17,
+          "title": "Private Glitter",
+          "performers": "湊みや",
+          "encore": false
+        },
+        {
+          "order": 18,
+          "title": "いつかのわたし",
+          "performers": "花岩香奈",
+          "encore": false
+        },
+        {
+          "order": 19,
+          "title": "SUGAR FLAVOR",
+          "performers": "七瀬つむぎ, 薄井友里",
+          "encore": false
+        },
+        {
+          "order": 20,
+          "title": "Cosmetic",
+          "performers": "陽高真白",
+          "encore": false
+        },
+        {
+          "order": 21,
+          "title": "Agitato",
+          "performers": "長月あおい, 花岩香奈, 松田彩音",
+          "encore": false
+        },
+        {
+          "order": 22,
+          "title": "慟哭のコンチェルト",
+          "performers": "小鹿なお, 春咲暖",
+          "encore": false
+        },
+        {
+          "order": 23,
+          "title": "ミラクルナナウ(ﾟ∀ﾟ)！",
+          "performers": "七瀬つむぎ, 花岩香奈, 薄井友里, 松田彩音",
+          "encore": false
+        },
+        {
+          "order": 24,
+          "title": "ハッピーミルフィーユ",
+          "performers": "長月あおい, 小鹿なお, 飯田ヒカル, 川村玲奈, 天音ゆかり",
+          "encore": false
+        },
+        {
+          "order": 25,
+          "title": "仮装狂騒曲",
+          "performers": "伊藤舞音, 湊みや, 春咲暖, 陽高真白",
+          "encore": false
+        },
+        {
+          "order": 26,
+          "title": "修楽旅行",
+          "performers": "長月あおい, 小鹿なお, 飯田ヒカル, 七瀬つむぎ, 花岩香奈, 伊藤舞音, 湊みや, 川村玲奈, 薄井友里, 松田彩音, 春咲暖, 陽高真白, 天音ゆかり",
+          "encore": false
+        },
+        {
+          "order": 27,
+          "title": "ガラクタロード",
+          "performers": "長月あおい, 小鹿なお, 飯田ヒカル, 七瀬つむぎ, 花岩香奈, 伊藤舞音, 湊みや, 川村玲奈, 薄井友里, 松田彩音, 春咲暖, 陽高真白, 天音ゆかり",
+          "encore": false
+        },
+        {
+          "order": 28,
+          "title": "アンバランス",
+          "performers": "天音ゆかり, 七瀬つむぎ",
+          "encore": true
+        },
+        {
+          "order": 29,
+          "title": "Campus mode!!",
+          "performers": "長月あおい, 小鹿なお, 飯田ヒカル, 七瀬つむぎ, 花岩香奈, 伊藤舞音, 湊みや, 川村玲奈, 薄井友里, 松田彩音, 春咲暖, 陽高真白, 天音ゆかり",
+          "encore": true
+        },
+        {
+          "order": 30,
+          "title": "初 (Orchestra ver.)",
+          "performers": "長月あおい, 小鹿なお, 飯田ヒカル, 七瀬つむぎ, 花岩香奈, 伊藤舞音, 湊みや, 川村玲奈, 薄井友里, 松田彩音, 春咲暖, 陽高真白, 天音ゆかり",
+          "encore": true
+        }
+      ]
+    },
+    {
+      "id": "shirube_final_day2_2026_11_08",
+      "series": "学園アイドルマスター LIVE TOUR -標-",
+      "day": "DAY2",
+      "date": "2026-11-08",
+      "dateLabel": "2026.11.08 SUN",
+      "venue": "Kアリーナ横浜",
+      "sourceUrl": "https://imas-db.jp/song/event/gakuen_shirube_final_day2.html",
+      "participants": [
+        "長月あおい",
+        "小鹿なお",
+        "飯田ヒカル",
+        "七瀬つむぎ",
+        "花岩香奈",
+        "伊藤舞音",
+        "湊みや",
+        "川村玲奈",
+        "薄井友里",
+        "松田彩音",
+        "春咲暖",
+        "陽高真白",
+        "天音ゆかり"
+      ],
+      "setlist": [
+        {
+          "order": 1,
+          "title": "め",
+          "performers": "川村玲奈",
+          "encore": false
+        },
+        {
+          "order": 2,
+          "title": "ミラクルナナウ(ﾟ∀ﾟ)！",
+          "performers": "七瀬つむぎ, 花岩香奈, 薄井友里, 松田彩音",
+          "encore": false
+        },
+        {
+          "order": 3,
+          "title": "ORDER FAKE",
+          "performers": "小鹿なお",
+          "encore": false
+        },
+        {
+          "order": 4,
+          "title": "Roar",
+          "performers": "陽高真白",
+          "encore": false
+        },
+        {
+          "order": 5,
+          "title": "Howling over the World",
+          "performers": "長月あおい, 小鹿なお, 七瀬つむぎ, 花岩香奈, 伊藤舞音, 湊みや, 川村玲奈, 薄井友里, 松田彩音, 春咲暖, 陽高真白, 天音ゆかり",
+          "encore": false
+        },
+        {
+          "order": 6,
+          "title": "ハッピーミルフィーユ",
+          "performers": "長月あおい, 小鹿なお, 川村玲奈, 天音ゆかり",
+          "encore": false
+        },
+        {
+          "order": 7,
+          "title": "36℃ U・B・U",
+          "performers": "薄井友里",
+          "encore": false
+        },
+        {
+          "order": 8,
+          "title": "ワタシカワイイアヒルノコ",
+          "performers": "伊藤舞音",
+          "encore": false
+        },
+        {
+          "order": 9,
+          "title": "Agitato",
+          "performers": "七瀬つむぎ, 薄井友里, 春咲暖",
+          "encore": false
+        },
+        {
+          "order": 10,
+          "title": "雨上がりのアイリス",
+          "performers": "長月あおい, 小鹿なお, 飯田ヒカル",
+          "encore": false
+        },
+        {
+          "order": 11,
+          "title": "L'Espoir",
+          "performers": "七瀬つむぎ",
+          "encore": false
+        },
+        {
+          "order": 12,
+          "title": "Ride on Beat",
+          "performers": "湊みや",
+          "encore": false
+        },
+        {
+          "order": 13,
+          "title": "濡羽色の薄明",
+          "performers": "天音ゆかり",
+          "encore": false
+        },
+        {
+          "order": 14,
+          "title": "「ねえ、言っちゃうよ。」",
+          "performers": "小鹿なお, 春咲暖, 陽高真白",
+          "encore": false
+        },
+        {
+          "order": 15,
+          "title": "ときめきエモーション",
+          "performers": "花岩香奈, 湊みや",
+          "encore": false
+        },
+        {
+          "order": 16,
+          "title": "FANTASTIC GATHERING!",
+          "performers": "飯田ヒカル, 陽高真白",
+          "encore": false
+        },
+        {
+          "order": 17,
+          "title": "クライアイ",
+          "performers": "天音ゆかり",
+          "encore": false
+        },
+        {
+          "order": 18,
+          "title": "海奏ララバイ",
+          "performers": "春咲暖",
+          "encore": false
+        },
+        {
+          "order": 19,
+          "title": "Fighting My Way",
+          "performers": "長月あおい",
+          "encore": false
+        },
+        {
+          "order": 20,
+          "title": "グースーピー",
+          "performers": "松田彩音",
+          "encore": false
+        },
+        {
+          "order": 21,
+          "title": "仮装狂騒曲",
+          "performers": "伊藤舞音, 湊みや, 春咲暖, 陽高真白",
+          "encore": false
+        },
+        {
+          "order": 22,
+          "title": "アンバランス",
+          "performers": "天音ゆかり, 七瀬つむぎ",
+          "encore": false
+        },
+        {
+          "order": 23,
+          "title": "クロスファイア",
+          "performers": "長月あおい, 松田彩音",
+          "encore": false
+        },
+        {
+          "order": 24,
+          "title": "白線",
+          "performers": "花岩香奈",
+          "encore": false
+        },
+        {
+          "order": 25,
+          "title": "古今東西ちょちょいのちょい",
+          "performers": "伊藤舞音, 川村玲奈, 薄井友里",
+          "encore": false
+        },
+        {
+          "order": 26,
+          "title": "修楽旅行",
+          "performers": "長月あおい, 小鹿なお, 七瀬つむぎ, 花岩香奈, 伊藤舞音, 湊みや, 川村玲奈, 薄井友里, 松田彩音, 春咲暖, 陽高真白, 天音ゆかり",
+          "encore": false
+        },
+        {
+          "order": 27,
+          "title": "初 (Orchestra ver.)",
+          "performers": "長月あおい, 小鹿なお, 七瀬つむぎ, 花岩香奈, 伊藤舞音, 湊みや, 川村玲奈, 薄井友里, 松田彩音, 春咲暖, 陽高真白, 天音ゆかり",
+          "encore": true
+        },
+        {
+          "order": 28,
+          "title": "ガラクタロード",
+          "performers": "長月あおい, 小鹿なお, 七瀬つむぎ, 花岩香奈, 伊藤舞音, 湊みや, 川村玲奈, 薄井友里, 松田彩音, 春咲暖, 陽高真白, 天音ゆかり",
+          "encore": true
+        },
+        {
+          "order": 29,
+          "title": "標",
+          "performers": "長月あおい, 小鹿なお, 飯田ヒカル, 七瀬つむぎ, 花岩香奈, 伊藤舞音, 湊みや, 川村玲奈, 薄井友里, 松田彩音, 春咲暖, 陽高真白, 天音ゆかり",
+          "encore": true
+        }
+      ]
+    },
+    {
       "id": "shirube_fukui_day1_2026_08_20",
       "series": "学園アイドルマスター LIVE TOUR -標-",
       "day": "DAY1",
@@ -109,23 +1029,108 @@ window.LIVE_HISTORY = {
         "松田彩音"
       ],
       "setlist": [
-        { "order": 1, "title": "つよつよ最強エクササイズ", "performers": "松田彩音", "encore": false },
-        { "order": 2, "title": "Wake up!!", "performers": "花岩香奈", "encore": false },
-        { "order": 3, "title": "36℃ U･B･U", "performers": "薄井友里", "encore": false },
-        { "order": 4, "title": "Feel Jewel Dream", "performers": "七瀬つむぎ", "encore": false },
-        { "order": 5, "title": "修楽旅行", "performers": "七瀬つむぎ, 花岩香奈, 薄井友里, 松田彩音", "encore": false },
-        { "order": 6, "title": "Atmosphere", "performers": "花岩香奈", "encore": false },
-        { "order": 7, "title": "marble heart", "performers": "薄井友里", "encore": false },
-        { "order": 8, "title": "The Rolling Riceball", "performers": "松田彩音", "encore": false },
-        { "order": 9, "title": "L'Espoir", "performers": "七瀬つむぎ", "encore": false },
-        { "order": 10, "title": "「ねぇ、言っちゃうよ。」", "performers": "七瀬つむぎ, 花岩香奈, 薄井友里, 松田彩音", "encore": false },
-        { "order": 11, "title": "clumsy trick", "performers": "薄井友里", "encore": false },
-        { "order": 12, "title": "Sweet Magic", "performers": "七瀬つむぎ", "encore": false },
-        { "order": 13, "title": "Fragile Heart", "performers": "花岩香奈", "encore": false },
-        { "order": 14, "title": "春と光", "performers": "松田彩音", "encore": false },
-        { "order": 15, "title": "標", "performers": "七瀬つむぎ, 花岩香奈, 薄井友里, 松田彩音", "encore": false },
-        { "order": 16, "title": "古今東西ちょちょいのちょい", "performers": "七瀬つむぎ, 花岩香奈, 薄井友里, 松田彩音", "encore": false },
-        { "order": 17, "title": "Campus mode!!", "performers": "七瀬つむぎ, 花岩香奈, 薄井友里, 松田彩音", "encore": false }
+        {
+          "order": 1,
+          "title": "つよつよ最強エクササイズ",
+          "performers": "松田彩音",
+          "encore": false
+        },
+        {
+          "order": 2,
+          "title": "Wake up!!",
+          "performers": "花岩香奈",
+          "encore": false
+        },
+        {
+          "order": 3,
+          "title": "36℃ U･B･U",
+          "performers": "薄井友里",
+          "encore": false
+        },
+        {
+          "order": 4,
+          "title": "Feel Jewel Dream",
+          "performers": "七瀬つむぎ",
+          "encore": false
+        },
+        {
+          "order": 5,
+          "title": "修楽旅行",
+          "performers": "七瀬つむぎ, 花岩香奈, 薄井友里, 松田彩音",
+          "encore": false
+        },
+        {
+          "order": 6,
+          "title": "Atmosphere",
+          "performers": "花岩香奈",
+          "encore": false
+        },
+        {
+          "order": 7,
+          "title": "marble heart",
+          "performers": "薄井友里",
+          "encore": false
+        },
+        {
+          "order": 8,
+          "title": "The Rolling Riceball",
+          "performers": "松田彩音",
+          "encore": false
+        },
+        {
+          "order": 9,
+          "title": "L'Espoir",
+          "performers": "七瀬つむぎ",
+          "encore": false
+        },
+        {
+          "order": 10,
+          "title": "「ねぇ、言っちゃうよ。」",
+          "performers": "七瀬つむぎ, 花岩香奈, 薄井友里, 松田彩音",
+          "encore": false
+        },
+        {
+          "order": 11,
+          "title": "clumsy trick",
+          "performers": "薄井友里",
+          "encore": false
+        },
+        {
+          "order": 12,
+          "title": "Sweet Magic",
+          "performers": "七瀬つむぎ",
+          "encore": false
+        },
+        {
+          "order": 13,
+          "title": "Fragile Heart",
+          "performers": "花岩香奈",
+          "encore": false
+        },
+        {
+          "order": 14,
+          "title": "春と光",
+          "performers": "松田彩音",
+          "encore": false
+        },
+        {
+          "order": 15,
+          "title": "標",
+          "performers": "七瀬つむぎ, 花岩香奈, 薄井友里, 松田彩音",
+          "encore": false
+        },
+        {
+          "order": 16,
+          "title": "古今東西ちょちょいのちょい",
+          "performers": "七瀬つむぎ, 花岩香奈, 薄井友里, 松田彩音",
+          "encore": false
+        },
+        {
+          "order": 17,
+          "title": "Campus mode!!",
+          "performers": "七瀬つむぎ, 花岩香奈, 薄井友里, 松田彩音",
+          "encore": false
+        }
       ]
     },
     {
@@ -143,23 +1148,108 @@ window.LIVE_HISTORY = {
         "松田彩音"
       ],
       "setlist": [
-        { "order": 1, "title": "極光", "performers": "花岩香奈", "encore": false },
-        { "order": 2, "title": "L.U.V", "performers": "薄井友里", "encore": false },
-        { "order": 3, "title": "Fluorite", "performers": "七瀬つむぎ", "encore": false },
-        { "order": 4, "title": "グースーピー", "performers": "松田彩音", "encore": false },
-        { "order": 5, "title": "修楽旅行", "performers": "七瀬つむぎ, 花岩香奈, 薄井友里, 松田彩音", "encore": false },
-        { "order": 6, "title": "Top Secret", "performers": "七瀬つむぎ", "encore": false },
-        { "order": 7, "title": "真っ白いページと水彩の主人公", "performers": "松田彩音", "encore": false },
-        { "order": 8, "title": "歌声は君いろ", "performers": "薄井友里", "encore": false },
-        { "order": 9, "title": "いつかのわたし", "performers": "葛城リーリヤ", "encore": false },
-        { "order": 10, "title": "「ねぇ、言っちゃうよ。」", "performers": "七瀬つむぎ, 花岩香奈, 薄井友里, 松田彩音", "encore": false },
-        { "order": 11, "title": "金の斧、銀の斧、エメラルドの斧", "performers": "松田彩音", "encore": false },
-        { "order": 12, "title": "重なる夜空の痕跡に", "performers": "姫崎莉波", "encore": false },
-        { "order": 13, "title": "見て", "performers": "七瀬つむぎ", "encore": false },
-        { "order": 14, "title": "白線", "performers": "花岩香奈", "encore": false },
-        { "order": 15, "title": "標", "performers": "七瀬つむぎ, 花岩香奈, 薄井友里, 松田彩音", "encore": false },
-        { "order": 16, "title": "古今東西ちょちょいのちょい", "performers": "七瀬つむぎ, 花岩香奈, 薄井友里, 松田彩音", "encore": false },
-        { "order": 17, "title": "ガラクタロード", "performers": "七瀬つむぎ, 花岩香奈, 薄井友里, 松田彩音", "encore": false }
+        {
+          "order": 1,
+          "title": "極光",
+          "performers": "花岩香奈",
+          "encore": false
+        },
+        {
+          "order": 2,
+          "title": "L.U.V",
+          "performers": "薄井友里",
+          "encore": false
+        },
+        {
+          "order": 3,
+          "title": "Fluorite",
+          "performers": "七瀬つむぎ",
+          "encore": false
+        },
+        {
+          "order": 4,
+          "title": "グースーピー",
+          "performers": "松田彩音",
+          "encore": false
+        },
+        {
+          "order": 5,
+          "title": "修楽旅行",
+          "performers": "七瀬つむぎ, 花岩香奈, 薄井友里, 松田彩音",
+          "encore": false
+        },
+        {
+          "order": 6,
+          "title": "Top Secret",
+          "performers": "七瀬つむぎ",
+          "encore": false
+        },
+        {
+          "order": 7,
+          "title": "真っ白いページと水彩の主人公",
+          "performers": "松田彩音",
+          "encore": false
+        },
+        {
+          "order": 8,
+          "title": "歌声は君いろ",
+          "performers": "薄井友里",
+          "encore": false
+        },
+        {
+          "order": 9,
+          "title": "いつかのわたし",
+          "performers": "葛城リーリヤ",
+          "encore": false
+        },
+        {
+          "order": 10,
+          "title": "「ねぇ、言っちゃうよ。」",
+          "performers": "七瀬つむぎ, 花岩香奈, 薄井友里, 松田彩音",
+          "encore": false
+        },
+        {
+          "order": 11,
+          "title": "金の斧、銀の斧、エメラルドの斧",
+          "performers": "松田彩音",
+          "encore": false
+        },
+        {
+          "order": 12,
+          "title": "重なる夜空の痕跡に",
+          "performers": "姫崎莉波",
+          "encore": false
+        },
+        {
+          "order": 13,
+          "title": "見て",
+          "performers": "七瀬つむぎ",
+          "encore": false
+        },
+        {
+          "order": 14,
+          "title": "白線",
+          "performers": "花岩香奈",
+          "encore": false
+        },
+        {
+          "order": 15,
+          "title": "標",
+          "performers": "七瀬つむぎ, 花岩香奈, 薄井友里, 松田彩音",
+          "encore": false
+        },
+        {
+          "order": 16,
+          "title": "古今東西ちょちょいのちょい",
+          "performers": "七瀬つむぎ, 花岩香奈, 薄井友里, 松田彩音",
+          "encore": false
+        },
+        {
+          "order": 17,
+          "title": "ガラクタロード",
+          "performers": "七瀬つむぎ, 花岩香奈, 薄井友里, 松田彩音",
+          "encore": false
+        }
       ]
     },
     {
