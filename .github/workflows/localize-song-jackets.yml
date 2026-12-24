@@ -39,7 +39,9 @@ jobs:
           git add fukuoka-trip-deploy/song-jackets/ fukuoka-trip-deploy/archive-song-meta.js fukuoka-trip-deploy/setlist-data.js fukuoka-trip-deploy/live-archive.html fukuoka-trip-deploy/tier-maker.html reports/jacket-localization.json
           if ! git diff --cached --quiet; then
             git commit -m "Mirror verified song jackets as optimized local WebP assets"
-            git push
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
           fi
       - uses: actions/upload-artifact@v4
         if: always()
