@@ -30,14 +30,16 @@ function songMeta(title,row,ev){const key=normalize(title);let a=Object.assign({
       }
     }
   }catch(e){}
-let image = a.image||m.image||''; // Central artwork metadata takes precedence; setlist is legacy fallback.const streamUrl = versionApplied ? (a.streamUrl||m.streamUrl||'') : (m.streamUrl||a.streamUrl||'');let videoUrl='';
+let image = a.image||m.image||''; // Central artwork metadata takes precedence; setlist is legacy fallback.
+const streamUrl = versionApplied ? (a.streamUrl||m.streamUrl||'') : (m.streamUrl||a.streamUrl||'');
+let videoUrl='';
 // fallback for 修楽旅行 default jacket when master lacks image (syugaku_ryokou_jacket.png)
 try{if(!image && normalize(title)===normalize('修楽旅行') && !versionApplied){image = 'syugaku_ryokou_jacket.png'}}catch(e){}
 // If a version was applied but it didn't specify singer, try to derive singer from FIXED_LINEUPS for that title
 let derivedSinger='';try{if(typeof appliedIndex!=='undefined' && (!a.singer || String(a.singer).trim()==='')){const fixed=FIXED_LINEUPS.get(normalize(title));if(Array.isArray(fixed) && fixed[appliedIndex]){derivedSinger = fixed[appliedIndex].join('・')}}}catch(e){}let videoType='';if(versionApplied){videoUrl = a.videoUrl||m.videoUrl||a.videoUrl||'';videoType = a.videoType || (m.videoUrl?'公式動画':'');}else{const archiveMv = Boolean(a.videoUrl&&a.videoType==='公式MV');videoUrl = archiveMv ? a.videoUrl : (m.videoUrl||a.videoUrl||'');videoType = archiveMv ? '公式MV' : (a.videoType||(m.videoUrl?'公式動画':''));}
 const finalSinger = derivedSinger || a.singer || (m.suggested?m.suggested.join('・'): '');
 return {title:m.title||a.title||title,category:m.category||a.category||'',image:image,lyrics:m.lyrics||a.lyrics||'',compose:m.compose||a.compose||'',arrange:m.arrange||a.arrange||'',singer:finalSinger,streamUrl:streamUrl,videoUrl:videoUrl,videoType:videoType}}
-let mode='events',scope='all',memberFilters=new Set(),sort='count-desc',catalog='all',memberSort='total-desc',memberSongSort='count-desc';
+let mode='events',memberFilters=new Set(),sort='count-desc',catalog='all',memberSort='total-desc',memberSongSort='count-desc';
 const memberByCast=new Map(H.members.map(m=>[m.cast,m]));
 const memberById=new Map(H.members.map(m=>[m.id,m]));
 const FUKUOKA_IDS=new Set(H.fukuokaMemberIds||['saki','temari','kotone','hiro','tsubame']);
@@ -81,15 +83,6 @@ const GAKUMAS_KEYS=new Set([...MASTER,...ARCHIVE_META].map(x=>normalize(x.title)
 const OTHER_BRAND_KEYS=new Set(['VOY@GER','CRYST@LOUD','GO MY WAY!!','READY!!','エージェント夜を往く'].map(normalize));
 const isGakumasKey=key=>GAKUMAS_KEYS.has(normalize(key))&&!OTHER_BRAND_KEYS.has(normalize(key));
 function relevantRows(ev){return ev.setlist.filter(row=>isRelevant(row,ev))}
-function eventMatchesScope(ev){return true;}
-function updateScopeLabels(){
- const f=$('[data-scope="fukuoka"]'),a=$('[data-scope="all"]');
- if(!f||!a)return;
- if(mode==='events'){f.textContent='福岡5人の出演公演';a.textContent='全公演'}
- else if(mode==='members'){f.textContent='福岡5人';a.textContent='全メンバー'}
- else {f.textContent='福岡5人';a.textContent='全楽曲'}
-}
-
 function shortSeriesName(series=''){
  return String(series)
   .replace(/^学園アイドルマスター\s*/, '')
@@ -179,26 +172,20 @@ function youtubeEmbed(url=''){try{const u=new URL(url,location.href);let id='';i
 function renderStats(){const unique=HISTORY.size,total=H.events.reduce((n,e)=>n+e.setlist.length,0);$('#laHeroStats').innerHTML=`<div class="la-stat"><small>REGISTERED LIVE</small><b>${H.events.length}</b><span>収録公演</span></div><div class="la-stat"><small>PERFORMANCES</small><b>${total}</b><span>セットリスト枠</span></div><div class="la-stat"><small>UNIQUE SONGS</small><b>${unique}</b><span>登録楽曲</span></div>`;$('#laCoverage').textContent=`${H.coverageLabel} / ${H.events.length}公演`}
 function renderEventCards(){
 	const grid=$('#laEventGrid');
-	const sourceEvents=H.events.filter(eventMatchesScope);
+	const sourceEvents=H.events;
 	const families=new Map();
 	for(const ev of sourceEvents){const f=eventFamily(ev);if(!families.has(f.key))families.set(f.key,{...f,events:[]});families.get(f.key).events.push(ev)}
 	let groups=[...families.values()];
-	// scope によってグループのソートを切り替える: 福岡スコープは family.order 順、全公演は各グループの最新日付順（降順）
-	if(scope==='fukuoka'){
-		groups.sort((a,b)=>a.order-b.order);
-	}else{
-		groups.sort((a,b)=>{
-			const maxDate=a.events.reduce((m,e)=>Math.max(m,Date.parse(e.date)),0);
-			const maxDateB=b.events.reduce((m,e)=>Math.max(m,Date.parse(e.date)),0);
-			return maxDateB - maxDate || a.order - b.order;
-		});
-	}
+	groups.sort((a,b)=>{
+		const maxDate=a.events.reduce((m,e)=>Math.max(m,Date.parse(e.date)),0);
+		const maxDateB=b.events.reduce((m,e)=>Math.max(m,Date.parse(e.date)),0);
+		return maxDateB - maxDate || a.order - b.order;
+	});
 	$('#laEventCount').textContent=`${sourceEvents.length}公演 / ${groups.length} SERIES`;
 	if(!sourceEvents.length){grid.innerHTML='<div class="la-empty"><b>該当する公演がありません</b></div>';return}
 	grid.innerHTML=groups.map(group=>{
 	 const subgroups=new Map();
-	 // グループ内は scope によりソート方向を変える（all なら新しい順）
-	 const groupComparator = scope==='fukuoka'?compareEventsChronologically:(a,b)=>compareEventsChronologically(b,a);
+	 const groupComparator = (a,b)=>compareEventsChronologically(b,a);
 	 group.events.sort(groupComparator);
 	 group.events.forEach(ev=>{const sub=eventSubgroup(ev);if(!subgroups.has(sub))subgroups.set(sub,[]);subgroups.get(sub).push(ev)});
 	 for(const events of subgroups.values())events.sort((a,b)=>compareEventsChronologically(a,b));
@@ -325,8 +312,7 @@ function openMember(id){
  $('#laMemberDetail').innerHTML=`<div class="la-member-detail-head" style="--member-color:${esc(m.color||'#7289ad')}"><img src="${esc(m.image)}" alt="${esc(m.idol)}"><div><small>${esc(m.cast)} / MEMBER PERFORMANCE</small><h2>${esc(m.idol)}</h2><div class="la-member-detail-stats"><span><b>${st.total}</b>歌唱</span><span><b>${st.songs.size}</b>楽曲</span><span><b>${st.events.size}</b>公演</span></div></div></div><div class="la-member-song-head"><div><small>SONG BREAKDOWN</small><b>曲別の歌唱回数</b></div><span>${catalog==='gakumas'?'学マスの曲のみ・ON':'学マスの曲のみ・OFF'}</span></div><div class="la-member-song-sort"><button class="active" data-member-song-sort="count-desc">回数 多い</button><button data-member-song-sort="count-asc">回数 少ない</button><button data-member-song-sort="latest-desc">最終 新しい</button><button data-member-song-sort="latest-asc">最終 古い</button></div><div class="la-member-song-list">${memberSongRowsHtml(id)}</div>`;
  bindMemberSongRows(id);openModal('laMemberModal');
 }
-function setMode(v){repairArchiveModalLock();mode=v;$$('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===v));$$('[data-panel]').forEach(p=>p.classList.toggle('active',p.dataset.panel===v));updateScopeLabels();if(v==='events')renderEventCards();if(v==='members')renderMemberStats();repairArchiveModalLock()}
-function setScope(v){repairArchiveModalLock();scope=v;memberFilters.clear();catalog='all';const search=$('#laSearch');if(search)search.value='';$$('[data-scope]').forEach(b=>b.classList.toggle('active',b.dataset.scope===v));updateScopeLabels();renderCatalogButtons();renderEventCards();renderMemberFilter();renderSongs();renderMemberStats();updateSongFilterReset();repairArchiveModalLock()}
-function init(){repairArchiveModalLock();renderStats();updateScopeLabels();renderEventCards();renderCatalogButtons();renderMemberFilter();renderSongs();renderMemberStats();updateSongFilterReset();$$('[data-member-sort]').forEach(b=>b.addEventListener('click',()=>{memberSort=b.dataset.memberSort;renderMemberStats()}));$$('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));$$('[data-scope]').forEach(b=>b.addEventListener('click',()=>setScope(b.dataset.scope)));$$('[data-catalog-toggle]').forEach(b=>b.addEventListener('click',()=>setCatalog(catalog==='gakumas'?'all':'gakumas')));$$('[data-sort]').forEach(b=>b.addEventListener('click',()=>{sort=b.dataset.sort;$$('[data-sort]').forEach(x=>x.classList.toggle('active',x===b));renderSongs()}));$('#laSearch').addEventListener('input',()=>{renderSongs();updateSongFilterReset()});$('#laFilterReset')?.addEventListener('click',resetSongFilters);$$('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.dataset.close)));$$('.la-modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=$('.la-modal.open');if(m)closeModal(m.id)}});document.addEventListener('touchmove',e=>{if(!$('.la-modal.open'))return;if(!e.target.closest('.la-dialog'))e.preventDefault()},{passive:false});window.addEventListener('pageshow',repairArchiveModalLock);document.addEventListener('visibilitychange',()=>{if(!document.hidden)repairArchiveModalLock()});window.__uxReady?.()}
+function setMode(v){repairArchiveModalLock();mode=v;$('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===v));$('[data-panel]').forEach(p=>p.classList.toggle('active',p.dataset.panel===v));if(v==='events')renderEventCards();if(v==='members')renderMemberStats();repairArchiveModalLock()}
+function init(){repairArchiveModalLock();renderStats();renderEventCards();renderCatalogButtons();renderMemberFilter();renderSongs();renderMemberStats();updateSongFilterReset();$$('[data-member-sort]').forEach(b=>b.addEventListener('click',()=>{memberSort=b.dataset.memberSort;renderMemberStats()}));$$('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));$$('[data-catalog-toggle]').forEach(b=>b.addEventListener('click',()=>setCatalog(catalog==='gakumas'?'all':'gakumas')));$$('[data-sort]').forEach(b=>b.addEventListener('click',()=>{sort=b.dataset.sort;$$('[data-sort]').forEach(x=>x.classList.toggle('active',x===b));renderSongs()}));$('#laSearch').addEventListener('input',()=>{renderSongs();updateSongFilterReset()});$('#laFilterReset')?.addEventListener('click',resetSongFilters);$$('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.dataset.close)));$$('.la-modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=$('.la-modal.open');if(m)closeModal(m.id)}});document.addEventListener('touchmove',e=>{if(!$('.la-modal.open'))return;if(!e.target.closest('.la-dialog'))e.preventDefault()},{passive:false});window.addEventListener('pageshow',repairArchiveModalLock);document.addEventListener('visibilitychange',()=>{if(!document.hidden)repairArchiveModalLock()});window.__uxReady?.()}
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
 })();
