@@ -50,13 +50,13 @@
   root.innerHTML = `
     <div class="ph-nav-backdrop" data-ph-close aria-hidden="true"></div>
 
-    <aside class="ph-nav-drawer" id="phNavDrawer" aria-hidden="true" aria-label="HinaShie 共通メニュー">
+    <aside class="ph-nav-drawer" id="phNavDrawer" aria-hidden="true" aria-label="初星学園プロデューサー手帳 共通メニュー">
       <div class="ph-nav-head">
         <div class="ph-nav-head-main">
           <span class="ph-nav-mark">P</span>
           <div>
             <small>PRODUCER HANDBOOK</small>
-            <b>HinaShie メニュー</b>
+            <b>初星学園プロデューサー手帳 メニュー</b>
             <span class="ph-nav-page-label">現在：${pageLabel}</span>
           </div>
         </div>
@@ -181,7 +181,7 @@
           <span class="ph-global-brand-mark">P</span>
           <span class="ph-global-brand-copy">
             <small>PRODUCER HANDBOOK</small>
-            <b>HinaShie</b>
+            <b>初星学園プロデューサー手帳</b>
           </span>
         </a>
 
