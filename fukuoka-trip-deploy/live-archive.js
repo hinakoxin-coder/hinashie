@@ -39,7 +39,7 @@ try{if(!image && normalize(title)===normalize('修楽旅行') && !versionApplied
 let derivedSinger='';try{if(typeof appliedIndex!=='undefined' && (!a.singer || String(a.singer).trim()==='')){const fixed=FIXED_LINEUPS.get(normalize(title));if(Array.isArray(fixed) && fixed[appliedIndex]){derivedSinger = fixed[appliedIndex].join('・')}}}catch(e){}let videoType='';if(versionApplied){videoUrl = a.videoUrl||m.videoUrl||a.videoUrl||'';videoType = a.videoType || (m.videoUrl?'公式動画':'');}else{const archiveMv = Boolean(a.videoUrl&&a.videoType==='公式MV');videoUrl = archiveMv ? a.videoUrl : (m.videoUrl||a.videoUrl||'');videoType = archiveMv ? '公式MV' : (a.videoType||(m.videoUrl?'公式動画':''));}
 const finalSinger = derivedSinger || a.singer || (m.suggested?m.suggested.join('・'): '');
 return {title:m.title||a.title||title,category:m.category||a.category||'',image:image,lyrics:m.lyrics||a.lyrics||'',compose:m.compose||a.compose||'',arrange:m.arrange||a.arrange||'',singer:finalSinger,streamUrl:streamUrl,videoUrl:videoUrl,videoType:videoType}}
-let mode='events',memberFilters=new Set(),sort='count-desc',catalog='all',memberSort='total-desc',memberSongSort='count-desc';
+let mode='events',memberFilters=new Set(),sort='count-desc',catalog='gakumas',memberSort='total-desc',memberSongSort='count-desc';
 const memberByCast=new Map(H.members.map(m=>[m.cast,m]));
 const memberById=new Map(H.members.map(m=>[m.id,m]));
 const FUKUOKA_IDS=new Set(H.fukuokaMemberIds||['saki','temari','kotone','hiro','tsubame']);
@@ -198,11 +198,11 @@ function renderEventCards(){
 function updateSongFilterReset(){
  const b=$('#laFilterReset');if(!b)return;
  const q=($('#laSearch')?.value||'').trim();
- const active=Boolean(q)||memberFilters.size>0||catalog!=='all';
+ const active=Boolean(q)||memberFilters.size>0||catalog!=='gakumas';
  b.disabled=!active;b.classList.toggle('active',active);
 }
 function resetSongFilters(){
- memberFilters.clear();catalog='all';const search=$('#laSearch');if(search)search.value='';
+ memberFilters.clear();catalog='gakumas';const search=$('#laSearch');if(search)search.value='';
  renderCatalogButtons();renderMemberFilter();renderSongs();renderMemberStats();updateSongFilterReset();
 }
 function renderMemberFilter(){
