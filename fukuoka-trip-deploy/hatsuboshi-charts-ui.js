@@ -13,10 +13,10 @@ const formatDate=s=>s.replaceAll('-','.');
 const shortDate=s=>s.slice(5).replace('-','/');
 const range=s=>shortDate(s)+' – '+shortDate(C.shift(s,6));
 const params=new URLSearchParams(location.search);
-let selectedSource=['overall',...C.IDS].includes(params.get('source'))?params.get('source'):'joysound', selectedWeek=params.get('week')||'', catalogLimit=12;
+let selectedSource=['overall',...C.IDS].includes(params.get('source'))?params.get('source'):'overall', selectedWeek=params.get('week')||'', catalogLimit=12;
 const realWeeks=Array.isArray(D?.weeks)?D.weeks.filter(w=>C.isMonday(w.week)):[];
 // Officially listed songs not in the shared catalogue still remain visible.
-for(const w of realWeeks)for(const record of Object.values(w.sources||{}))if(record.kind==='reference')for(const row of C.normalized(record))if(!songs.has(row.id)){
+for(const w of realWeeks)for(const record of C.IDS.map(id=>w.sources?.[id]).filter(Boolean))if(record.kind==='reference')for(const row of C.normalized(record))if(!songs.has(row.id)){
  const item={id:row.id,title:row.title,artist:'初星学園（楽曲マスター未登録）',compose:''};
  songs.set(item.id,item);catalog.push(item);
 }
@@ -34,18 +34,18 @@ function movement(s){if(s.newEntry)return '<span class="movement new">NEW</span>
 function value(row,id,record){if(id==='overall')return row.value.toFixed(2);return '<span>'+row.rank+'<small>'+(record?.display==='order'?'番目':'位')+'</small></span>';}
 function filtered(rows,q){const x=C.key(q);return rows.filter(r=>{const s=byTitle(r);return C.key(s.title+' '+s.artist+' '+(r.sourceTitle||'')).includes(x);});}
 function renderRows(){
- const w=current(), rows=C.rowsFor(w,selectedSource), source=w.sources?.[selectedSource], isReference=source?.kind==='reference', visible=filtered(rows,$('songSearch').value);
+ const w=current(), rows=C.rowsFor(w,selectedSource), source=w.sources?.[selectedSource], isReference=source?.kind==='reference'||(selectedSource==='overall'&&C.overallMode(w)==='reference'), visible=filtered(rows,$('songSearch').value);
  $('tableWrap').classList.toggle('rank-only',['apple','joysound','dam'].includes(selectedSource));$('tableWrap').classList.toggle('reference-only',isReference);$('rankHeader').textContent=source?.display==='order'?'掲載順':'順位';
- $('tableCount').textContent=visible.length+' / '+rows.length+' 曲'+(source?.listingComplete?' · 元'+source.listedCount+'件'+(source.duplicateCount?'（重複'+source.duplicateCount+'件除外）':''):'')+(isReference?(source.display==='order'?' · 参考掲載順':' · 参考順位'):'');$('metricHeader').textContent=selectedSource==='overall'?'スコア':source?.display==='order'?'掲載順':C.SOURCES[selectedSource].metric;
+ $('tableCount').textContent=visible.length+' / '+rows.length+' 曲'+(source?.listingComplete?' · 元'+source.listedCount+'件'+(source.duplicateCount?'（重複'+source.duplicateCount+'件除外）':''):'')+(isReference?(source?.display==='order'?' · 参考掲載順':selectedSource==='overall'?' · 参考総合':' · 参考順位'):'');$('metricHeader').textContent=selectedSource==='overall'?'スコア':source?.display==='order'?'掲載順':C.SOURCES[selectedSource].metric;
  $('chartRows').innerHTML=visible.map(r=>{const s=byTitle(r), st=C.stats(weeks(),selectedWeek,selectedSource,r);return '<tr><td class="rank '+(r.rank===1?'first':'')+'">'+String(r.rank).padStart(2,'0')+'</td><td class="change-cell">'+movement(st)+'</td><td>'+track(s)+'</td><td class="metric">'+value(r,selectedSource,source)+'</td><td class="peak">'+(st.best??'—')+'</td><td class="weeks">'+(st.weeks??'—')+'</td><td class="arrow"><button type="button" data-song="'+esc(s.id)+'" aria-label="'+esc(s.title)+'の詳細">›</button></td></tr>';}).join('');
  $('emptySearch').hidden=visible.length>0;
 }
 function statusChip(label,cl=''){return '<span class="status-tag '+cl+'">'+esc(label)+'</span>';}
 function renderChart(){
- const w=current(), source=w.sources?.[selectedSource], rows=C.rowsFor(w,selectedSource), ready=C.IDS.filter(id=>C.eligible(w.sources?.[id])).length;
+ const w=current(), source=w.sources?.[selectedSource], rows=C.rowsFor(w,selectedSource), mode=C.overallMode(w), ready=C.IDS.filter(id=>C.eligible(w.sources?.[id])).length;
  $('chartTitle').textContent=sourceName(selectedSource)+(selectedSource==='overall'?'チャート':' ランキング');
- $('chartCaption').textContent=selectedSource==='overall'?'3つの指標を組み合わせた独自の人気ランキング':C.SOURCES[selectedSource].desc;
- $('sourceStatus').innerHTML=selectedSource==='overall'?statusChip('週間データ '+ready+' / '+C.IDS.length,ready===C.IDS.length&&rows.length?'ok':'')+statusChip(ready===C.IDS.length&&rows.length?'集計済み':'集計準備中'):source?statusChip(source.kind==='reference'?(source.display==='order'?'参考掲載順':'参考順位'):source.kind==='baseline'?'初回計測':'取得済み',source.kind==='weekly'?'ok':'reference-tag')+'<span>'+esc(source.observedDate)+' 確認</span>':statusChip('未取得');
+ $('chartCaption').textContent=selectedSource==='overall'?mode==='reference'?'各サービスの掲載順を組み合わせた参考ランキング（週間再生数ではありません）':'2つの指標を組み合わせた独自の人気ランキング':C.SOURCES[selectedSource].desc;
+ $('sourceStatus').innerHTML=selectedSource==='overall'?(mode==='reference'&&rows.length?statusChip('参考総合・暫定','reference-tag')+'<span>'+esc(w.sources.apple.observedDate)+' 確認</span>':statusChip('週間データ '+ready+' / '+C.IDS.length,ready===C.IDS.length&&rows.length?'ok':'')+statusChip(ready===C.IDS.length&&rows.length?'集計済み':'集計準備中')):source?statusChip(source.kind==='reference'?(source.display==='order'?'参考掲載順':'参考順位'):source.kind==='baseline'?'初回計測':'取得済み',source.kind==='weekly'?'ok':'reference-tag')+'<span>'+esc(source.observedDate)+' 確認</span>':statusChip('未取得');
  if(source?.listingComplete)$('sourceStatus').innerHTML+=statusChip('全掲載確認','ok');
  const link=$('officialLink');link.hidden=!safeUrl(source?.url);if(!link.hidden)link.href=source.url;
  if(source?.kind==='reference')$('chartCaption').textContent=source.coverage;
@@ -53,13 +53,13 @@ function renderChart(){
  $('pending').hidden=showTable;$('tableToolbar').hidden=!showTable;$('tableWrap').hidden=!showTable;$('tableFootnote').hidden=!showTable;
  if(showTable){
    renderRows();
-   $('tableFootnote').innerHTML=selectedSource==='overall'?'全3指標に掲載された楽曲のみ対象。未取得・未掲載の楽曲は加算しません。':esc(source.listingComplete?'公式掲載順を保持しているため、重複の除外箇所では番号が飛びます。確認時点の参考情報です。':source.coverage)+(safeUrl(source.url)?' · <a class="source-link" href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer">出典 ↗</a>':'');
+   $('tableFootnote').innerHTML=selectedSource==='overall'?mode==='reference'?'両サービスに掲載された曲のみ対象。各サービスの元順位・掲載順を0〜100点に換算し、均等平均。未掲載曲は対象外。週間再生数や公式総合順位ではありません。':'全2指標に掲載された楽曲のみ対象。未取得・未掲載の楽曲は加算しません。':esc(source.listingComplete?'公式掲載順を保持しているため、重複の除外箇所では番号が飛びます。確認時点の参考情報です。':source.coverage)+(safeUrl(source.url)?' · <a class="source-link" href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer">出典 ↗</a>':'');
  }else{
    const title=selectedSource==='overall'?'総合チャートは集計準備中':source?.kind==='baseline'?'初回の計測を保存済み':'この週のデータはまだありません';
-   const desc=selectedSource==='overall'?'全3指標の比較可能かつ集計利用が許可されたデータがそろった時点で総合順位を公開します。取得済みの個別指標は各タブで確認できます。':source?.kind==='baseline'?'次回の同一音源の観測値との差分から週間再生増分を算出します。':C.SOURCES[selectedSource].desc;
+   const desc=selectedSource==='overall'?'同じ確認日の2サービスの一覧がそろうと参考総合を表示します。取得済みの個別指標は各タブで確認できます。':source?.kind==='baseline'?'次回の同一音源の観測値との差分から週間再生増分を算出します。':C.SOURCES[selectedSource].desc;
    $('pending').innerHTML='<div><h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p></div>';
  }
- const refs=['joysound','dam','apple'].map(id=>({id,record:w.sources?.[id],row:C.normalized(w.sources?.[id])[0]})).filter(x=>x.record?.kind==='reference'&&x.row);
+ const refs=['joysound','apple'].map(id=>({id,record:w.sources?.[id],row:C.normalized(w.sources?.[id])[0]})).filter(x=>x.record?.kind==='reference'&&x.row);
  $('reference').hidden=selectedSource!=='overall'||showTable||!refs.length;
  if(!$('reference').hidden)$('reference').innerHTML='<div class="reference-head"><h3>取得済みの参考データ</h3></div><div class="reference-grid">'+refs.map(x=>'<div class="reference-block"><button class="reference-source" type="button" data-source="'+x.id+'"><span class="source-dot" style="--dot:'+C.SOURCES[x.id].color+'"></span>'+esc(sourceName(x.id))+'<span class="go">全'+x.record.rows.length+'曲 ›</span></button><div class="reference-item"><b>'+String(x.row.rank).padStart(2,'0')+'</b>'+track(byTitle(x.row))+'</div></div>').join('')+'</div><p class="footnote">公式ページでの取得時点の表示。更新時刻・集計期間は未確認。総合集計には使用していません。</p>';
 }
@@ -67,10 +67,10 @@ function renderCatalog(){const query=C.key($('catalogSearch').value);const match
  $('catalogCaption').textContent='登録 '+catalog.length+' 曲 · '+matches.length+' 曲表示対象';const display=matches.slice(0,catalogLimit);
  $('catalogList').innerHTML=display.length?display.map(s=>'<div class="catalog-item">'+track(s)+'</div>').join(''):'<div class="catalog-none">一致する楽曲はありません。</div>';$('catalogMore').hidden=matches.length<=catalogLimit;}
 function openDetail(id){const s=songs.get(id)||byTitle({id,title:id}),w=current();
- const cells=['overall',...C.IDS].map(src=>{const row=C.rowsFor(w,src).find(r=>r.id===id), record=w.sources?.[src];const label=record?.kind==='reference'?(record.display==='order'?'参考掲載順':'参考順位'):!record&&src!=='overall'?'未取得':row?'集計対象':'未掲載・未集計';
+ const cells=['overall',...C.IDS].map(src=>{const row=C.rowsFor(w,src).find(r=>r.id===id), record=w.sources?.[src];const label=src==='overall'&&C.overallMode(w)==='reference'?'参考総合・暫定':record?.kind==='reference'?(record.display==='order'?'参考掲載順':'参考順位'):!record&&src!=='overall'?'未取得':row?'集計対象':'未掲載・未集計';
  return '<div class="detail-cell"><span>'+esc(sourceName(src))+'</span><strong>'+(!row?'—':src==='overall'?row.rank+'位 · '+row.value.toFixed(2):row.rank+(record?.display==='order'?'番目':'位'))+'</strong><small>'+esc(label)+'</small>'+(row?.sourceTitle&&C.key(row.sourceTitle)!==C.key(row.title)?'<small>掲載名：'+esc(row.sourceTitle)+'</small>':'')+'</div>';}).join('');
  const h=C.history(weeks(),selectedWeek,selectedSource,id);
- $('detailBody').innerHTML='<div class="dialog-content"><div class="detail-hero">'+jacket(s)+'<div><h2 id="detailTitle">'+esc(s.title)+'</h2><p>'+esc(s.artist)+'</p>'+(s.compose?'<p>作曲：'+esc(s.compose)+'</p>':'')+(safeUrl(s.streamUrl)?'<a href="'+esc(s.streamUrl)+'" target="_blank" rel="noopener noreferrer">配信情報 ↗</a>':'')+'</div></div><section class="detail-section"><h3>'+range(selectedWeek)+' の指標別結果'+'</h3><div class="detail-grid">'+cells+'</div></section><section class="detail-section"><h3>'+esc(sourceName(selectedSource))+'の週間推移</h3>'+(h.length?'<ul class="history-list">'+h.slice(-12).reverse().map(x=>'<li><span>'+esc(x.week)+' の週</span><b>'+(x.rank===null?'未掲載':x.rank+'位')+'</b></li>').join('')+'</ul>':'<p>比較可能な週間履歴はまだありません。</p>')+'</section></div>';
+ $('detailBody').innerHTML='<div class="dialog-content"><div class="detail-hero">'+jacket(s)+'<div><span class="detail-kicker">SONG CHART DETAILS</span><h2 id="detailTitle">'+esc(s.title)+'</h2><p>'+esc(s.artist)+'</p>'+(s.compose?'<p>作曲：'+esc(s.compose)+'</p>':'')+(safeUrl(s.streamUrl)?'<a href="'+esc(s.streamUrl)+'" target="_blank" rel="noopener noreferrer">配信情報 ↗</a>':'')+'</div></div><section class="detail-section"><h3>'+range(selectedWeek)+' の指標別結果'+'</h3><div class="detail-grid">'+cells+'</div></section><section class="detail-section"><h3>'+esc(sourceName(selectedSource))+'の週間推移</h3>'+(h.length?'<ul class="history-list">'+h.slice(-12).reverse().map(x=>'<li><span>'+esc(x.week)+' の週</span><b>'+(x.rank===null?'未掲載':x.rank+'位')+'</b></li>').join('')+'</ul>':'<p>比較可能な週間履歴はまだありません。</p>')+'</section></div>';
  $('detailDialog').showModal();
 }
 function renderMethod(){ $('methodSources').innerHTML=C.IDS.map(id=>{const s=C.SOURCES[id];return '<div class="method-source"><div><strong><span class="source-dot" style="display:inline-block;--dot:'+s.color+'"></span> '+esc(s.name)+'</strong><p>'+esc(s.desc)+'</p><a class="source-link" href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">公式情報 ↗</a></div><span class="weight">均等</span></div>';}).join('');}

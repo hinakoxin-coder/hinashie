@@ -18,7 +18,7 @@ test('reference is shown separately, no movements or best ranks',()=>{
  assert.equal(C.rowsFor(w,'joysound').length,3);assert.equal(C.stats([w],w.week,'joysound',C.rowsFor(w,'joysound')[0]).best,null);assert.deepEqual(C.overall(w),[]);
 });
 test('only songs common to every comparable source get overall score',()=>{
- const sources=Object.fromEntries(C.IDS.map(id=>[id,sample(rows)]));sources.dam=sample(rows.slice(1));
+ const sources=Object.fromEntries(C.IDS.map(id=>[id,sample(rows)]));sources.joysound=sample(rows.slice(1));
  assert.deepEqual(C.overall(week(sources)).map(x=>x.title),['B','C']);
 });
 test('rank changes require immediately prior comparable week',()=>{
@@ -59,9 +59,19 @@ test('published reference snapshots have full-list counts and original last rank
  }
 });
 
-test('overall uses the three remaining sources with equal weights',()=>{
- assert.deepEqual(C.IDS,['apple','joysound','dam']);
- const src={apple:sample([{title:'A',rank:1},{title:'B',rank:2}]),joysound:sample([{title:'A',rank:1},{title:'B',rank:2}]),dam:sample([{title:'A',rank:2},{title:'B',rank:1}])};
- const result=C.overall(week(src));assert.equal(result[0].title,'A');assert.equal(result[0].value,66.67);assert.equal(result[1].value,33.33);
- delete src.dam;assert.deepEqual(C.overall(week(src)),[]);
+test('overall uses the two remaining sources with equal weights',()=>{
+ assert.deepEqual(C.IDS,['apple','joysound']);
+ const src={apple:sample([{title:'A',rank:1},{title:'B',rank:2}]),joysound:sample([{title:'A',rank:2},{title:'B',rank:1}])};
+ const result=C.overall(week(src));assert.equal(result[0].title,'A');assert.equal(result[0].value,50);assert.equal(result[1].value,50);
+ delete src.joysound;assert.deepEqual(C.overall(week(src)),[]);
+});
+
+test('complete same-day two-source reference snapshots produce a provisional composite without weekly history',()=>{
+ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+ const box={window:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../../fukuoka-trip-deploy/hatsuboshi-charts-data.js'),'utf8'),box);
+ const w=box.window.HATSUBOSHI_CHART_DATA.weeks[0],result=C.overall(w);
+ assert.equal(C.overallMode(w),'reference');assert.ok(result.length>0);
+ assert.equal(result[0].title,'メタモルフォーゼ');assert.equal(C.stats([w],w.week,'overall',result[0]).change,null);assert.deepEqual(C.history([w],w.week,'overall',result[0].id),[]);
+ const broken=structuredClone(w);broken.sources.joysound.listingComplete=false;assert.deepEqual(C.overall(broken),[]);
+ broken.sources.joysound.listingComplete=true;broken.sources.joysound.observedDate='2026-12-25';assert.deepEqual(C.overall(broken),[]);
 });

@@ -6,7 +6,8 @@ const SOURCES={
   joysound:{name:'JOYSOUND',color:'#c07920',weight:1,metric:'人気曲順位',desc:'初星学園の公式人気曲ランキング。公開順位のスナップショット。',url:'https://www.joysound.com/web/search/artist/429252/ranking'},
   dam:{name:'DAM',color:'#7156b2',weight:1,metric:'人気曲順位',desc:'初星学園の公式人気順一覧。取得時点の掲載順。曲別歌唱回数は未確認。',url:'https://www.clubdam.com/karaokesearch/artistleaf.html?artistCode=177279&contentsCode=&serviceCode=&serialNo=BA000001&sort=2'}
 };
-const IDS=Object.keys(SOURCES);
+// DAM remains recognized for old snapshots but is no longer an active chart.
+const IDS=['apple','joysound'];
 const EXCLUDED=new Set(['ブランド越境','カバー・特典','カバー','ソロ曲(外部)','その他']);
 function key(s){const k=String(s||'').normalize('NFKC').replace(/[‘’]/g,"'").toLowerCase().trim().replace(/\s+/g,'');return k==='「ねぇ、言っちゃうよ。」'?'「ねえ、言っちゃうよ。」':k;}
 // Keep only the best original position of each song. Strip explicit version
@@ -58,16 +59,22 @@ function normalized(source){if(!source||!Array.isArray(source.rows))return [];
 }
 function eligible(source){return source?.kind==='weekly'&&source.complete===true&&normalized(source).length>0;}
 function score(rank,max){return max===1?100:(max-rank)*100/(max-1);}
-function overall(week){const sources=week?.sources||{};if(!IDS.every(id=>eligible(sources[id])&&sources[id].combineAllowed===true))return [];
+function overallMode(week){
+ const sources=week?.sources||{};
+ if(IDS.every(id=>eligible(sources[id])&&sources[id].combineAllowed===true))return 'weekly';
+ if(IDS.every(id=>sources[id]?.kind==='reference'&&sources[id].listingComplete===true&&normalized(sources[id]).length>0&&validDate(sources[id].observedDate))&&new Set(IDS.map(id=>sources[id].observedDate)).size===1)return 'reference';
+ return null;
+}
+function overall(week){const sources=week?.sources||{},mode=overallMode(week);if(!mode)return [];
  const ranks=IDS.map(id=>normalized(sources[id]));const maps=ranks.map(rows=>new Map(rows.map(r=>[r.id,r])));
- const max=ranks.map(rows=>Math.max(...rows.map(r=>r.rank)));
+ const max=ranks.map((rows,i)=>mode==='reference'?sources[IDS[i]].listedCount:Math.max(...rows.map(r=>r.rank)));
  const common=ranks[0].filter(r=>maps.every(m=>m.has(r.id)));
  const rows=common.map(r=>({id:r.id,title:r.title,value:Math.round(100*IDS.reduce((sum,id,i)=>sum+score(maps[i].get(r.id).rank,max[i])*SOURCES[id].weight/IDS.reduce((total,sourceId)=>total+SOURCES[sourceId].weight,0),0))/100}));
  rows.sort((a,b)=>b.value-a.value||a.id.localeCompare(b.id,'ja'));
  return rows.map((r,i)=>({...r,rank:i>0&&r.value===rows[i-1].value?rows.findIndex(x=>x.value===r.value)+1:i+1}));
 }
 function rowsFor(week,id){return id==='overall'?overall(week):normalized(week?.sources?.[id]);}
-function comparable(week,id){if(id==='overall')return overall(week).length>0;return eligible(week?.sources?.[id]);}
+function comparable(week,id){if(id==='overall')return overallMode(week)==='weekly'&&overall(week).length>0;return eligible(week?.sources?.[id]);}
 function scope(week,id){if(id==='overall')return IDS.map(s=>week?.sources?.[s]?.scopeKey||'').join('|');return week?.sources?.[id]?.scopeKey||'';}
 function history(weeks,selected,id,song){const expected=scope(weeks.find(w=>w.week===selected),id);return weeks.filter(w=>w.week<=selected&&comparable(w,id)&&scope(w,id)===expected).sort((a,b)=>a.week.localeCompare(b.week)).map(w=>({week:w.week,rank:rowsFor(w,id).find(r=>r.id===song)?.rank??null}));}
 function stats(weeks,selected,id,row){const week=weeks.find(w=>w.week===selected);if(!comparable(week,id))return {change:null,best:null,weeks:null};
@@ -75,7 +82,7 @@ function stats(weeks,selected,id,row){const week=weeks.find(w=>w.week===selected
  return {change:prev?.rank!=null?prev.rank-row.rank:null,newEntry:prev!=null&&prev.rank===null&&!appear.some(x=>x.week<selected),best:appear.length?Math.min(...appear.map(x=>x.rank)):null,weeks:appear.length};
 }
 function validateRecord(record,sourceId,known){
- if(!IDS.includes(sourceId))throw Error('Unknown source: '+sourceId);
+ if(!Object.hasOwn(SOURCES,sourceId))throw Error('Unknown source: '+sourceId);
  if(!['weekly','reference','baseline'].includes(record?.kind))throw Error('Invalid record kind');
  if(!validDate(record.observedDate))throw Error('observedDate must be YYYY-MM-DD');
  if(!record.url||!/^https:\/\//.test(record.url)||!record.coverage)throw Error('Missing source provenance');
@@ -88,5 +95,5 @@ function validateRecord(record,sourceId,known){
  if(record.kind==='weekly'&&record.complete===true&&!record.rows.length)throw Error('Complete record must have rows');
  return true;
 }
-return {SOURCES,IDS,key,baseTitle,prepareReferenceRecord,catalog,shift,monday,weekFor,weekNumber,isMonday,normalized,eligible,overall,rowsFor,comparable,history,stats,validateRecord};
+return {SOURCES,IDS,key,baseTitle,prepareReferenceRecord,catalog,shift,monday,weekFor,weekNumber,isMonday,normalized,eligible,overallMode,overall,rowsFor,comparable,history,stats,validateRecord};
 });
