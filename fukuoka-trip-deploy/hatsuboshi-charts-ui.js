@@ -67,7 +67,7 @@ function renderChart(){
  $('pending').hidden=showTable;$('tableToolbar').hidden=!showTable;$('tableWrap').hidden=!showTable;$('tableFootnote').hidden=!showTable;
  if(showTable){
    renderRows();
-   $('tableFootnote').innerHTML=selectedSource==='overall'?mode==='reference'?'取得できた両サービスの一覧に掲載された曲のみ対象。Apple Musicはトップソング画面の100曲で、101曲目以降は未確認。各サービスの元順位・掲載順を0〜100点に換算し、均等平均。未掲載曲は対象外。週間再生数や公式総合順位ではありません。':'全2指標に掲載された楽曲のみ対象。未取得・未掲載の楽曲は加算しません。':esc(source.listingComplete?'公式掲載順を保持しているため、重複の除外箇所では番号が飛びます。確認時点の参考情報です。':source.coverage)+(safeUrl(source.url)?' · <a class="source-link" href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer">出典 ↗</a>':'');
+   $('tableFootnote').innerHTML=selectedSource==='overall'?mode==='reference'?'いずれかの一覧に掲載された曲が対象。Apple Musicの表示100曲外は順位不明として一律0点、JOYSOUND一覧にない曲も0点として暫定計算します。0点は実際の順位を示しません。各サービスの点数を均等平均した参考値です。':'全2指標に掲載された楽曲のみ対象。未取得・未掲載の楽曲は加算しません。':esc(source.listingComplete?'公式掲載順を保持しているため、重複の除外箇所では番号が飛びます。確認時点の参考情報です。':source.coverage)+(safeUrl(source.url)?' · <a class="source-link" href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer">出典 ↗</a>':'');
  }else{
    const title=selectedSource==='overall'?'総合チャートは集計準備中':source?.kind==='baseline'?'初回の計測を保存済み':'この週のデータはまだありません';
    const desc=selectedSource==='overall'?'同じ確認日の2サービスの一覧がそろうと参考総合を表示します。取得済みの個別指標は各タブで確認できます。':source?.kind==='baseline'?'次回の同一音源の観測値との差分から週間再生増分を算出します。':C.SOURCES[selectedSource].desc;
