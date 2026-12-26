@@ -78,3 +78,7 @@ dialog::backdrop{background:rgba(12,20,36,.52);backdrop-filter:blur(8px)}
 
 .idol-eval-link{display:flex;justify-content:space-between;align-items:center;margin:18px 0 -4px;padding:16px 22px;border:1px solid #dce5f0;border-radius:18px;background:linear-gradient(110deg,#fffdf9,#edf5fc);color:#263f63;font-weight:800;box-shadow:0 12px 30px #12284014}
 .idol-eval-link span{font-size:20px;color:#7893ba}
+
+.chart-view-switch{display:flex;gap:5px;width:max-content;max-width:100%;padding:5px;margin:18px 0 -4px;border-radius:16px;background:#e2eaf3}
+.chart-view-switch button{border:0;border-radius:12px;padding:11px 20px;background:transparent;color:#647b98;font-size:13px;font-weight:800}
+.chart-view-switch button[aria-pressed="true"]{background:#fff;color:#233e60;box-shadow:0 4px 13px #1d2d471c}

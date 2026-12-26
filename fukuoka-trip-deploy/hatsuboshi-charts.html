@@ -6,7 +6,7 @@
 <link rel="icon" href="app-icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Kaisei+Decol:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="hatsuboshi-charts.css?v=5"><link rel="stylesheet" href="site-nav.css?v=15.8"><link rel="stylesheet" href="chatbot.css?v=19.3">
+<link rel="stylesheet" href="hatsuboshi-charts.css?v=6"><link rel="stylesheet" href="idol-chart-analysis.css?v=2"><link rel="stylesheet" href="site-nav.css?v=15.8"><link rel="stylesheet" href="chatbot.css?v=19.3">
 <script src="site-nav.js?v=15.9" defer></script>
 </head>
 <body>
@@ -15,8 +15,8 @@
     <div class="mast-copy"><p class="kicker"><span class="signal"></span> HATSUBOSHI WEEKLY CHARTS</p><h1 id="page-title">人気楽曲ランキング</h1><p class="mast-sub">初星学園のApple Music・JOYSOUNDの人気指標</p></div>
     <div class="edition"><div class="edition-overline">CHART WEEK <span id="editionYear"></span></div><div class="edition-num" id="editionNum">—</div><div id="editionDate" class="edition-date">—</div><div class="edition-rule"><span></span><span></span><span></span><span></span><span></span></div></div>
   </section>
-  <a class="idol-eval-link" href="idol-chart-analysis.html">アイドル別の人気を見る <span>→</span></a>
-  <div class="chart-workspace">
+  <nav class="chart-view-switch" aria-label="ランキングの表示切り替え"><button type="button" data-view="songs" aria-pressed="true">楽曲から見る</button><button type="button" data-view="idols" aria-pressed="false">アイドルから見る</button></nav>
+  <div class="chart-workspace" id="songView">
   <div class="source-controls">
     <div class="tabs" role="tablist" aria-label="ランキング基準" id="tabs"></div>
     <button class="method-link" id="methodBtn" type="button">集計方法 <span aria-hidden="true">↗</span></button>
@@ -41,14 +41,15 @@
     </div>
   </section>
   </div>
-  <section class="catalog" aria-labelledby="catalogTitle">
+  <section class="catalog" id="catalogView" aria-labelledby="catalogTitle">
     <div class="section-top"><div><h2 id="catalogTitle">楽曲を探す</h2><p class="chart-caption" id="catalogCaption">既存の楽曲データから、歌唱者・配信先・チャート履歴を確認できます。</p></div></div>
     <div class="catalog-list" id="catalogList"></div><button class="more" type="button" id="catalogMore">さらに表示</button>
   </section>
+<section class="idol-panel" id="idolView" hidden><div class="idol-section"><div><h2>アイドル別ランキング</h2><p>Apple MusicとJOYSOUNDの両方に掲載されたソロ曲の参考総合スコアの平均順です。</p></div><span id="date"></span></div><div id="cards" class="idol-cards"></div><p class="idol-note">曲数やリリース時期が異なるため、平均スコアはアイドル本人の人気や実力を示すものではありません。Apple Musicは確認できたトップソング100曲のみ。週間自動更新は未対応です。</p></section>
 </main>
 <footer class="chart-footer"><div>HATSUBOSHI CHARTS <span>非公式ファンサイト · 初星学園プロデューサー手帳</span></div><a id="homeLink" href="main.html">手帳に戻る ↗</a></footer>
 <dialog id="detailDialog" aria-labelledby="detailTitle"><div class="dialog-top"><span>TRACK INSIGHT</span><button type="button" class="close" aria-label="閉じる">×</button></div><div id="detailBody"></div></dialog>
 <dialog id="methodDialog" aria-labelledby="methodTitle"><div class="dialog-top"><span>CHART METHODOLOGY</span><button type="button" class="close" aria-label="閉じる">×</button></div><div class="dialog-content"><h2 id="methodTitle">集計方法</h2><p>各サービスの指標は別々に集計します。総合は2サービスの同じ確認日の公開一覧から算出した、独自の参考ランキングです。公式の総合順位ではありません。</p><div id="methodSources"></div><h3>総合スコア</h3><p>両サービスに掲載された曲を対象に、重複除外前の元の掲載順位を、各サービスの元の掲載件数を基準として0〜100点に変換します（1位=100点、元の最下位=0点。1件のみは100点）。2つの指標を同じ重みで平均します（暫定）。未掲載・取得失敗を0点とみなさず、総合の対象外にします。異なる集計範囲は比較しません。</p><h3>集計期間・楽曲の扱い</h3><p>日本時間の月曜〜日曜。カラオケとApple Musicは取得時点の公式順位または掲載順で、週間再生数ではありません。JOYSOUNDは確認した全ページを対象とし、Apple Musicはトップソング画面に表示された100曲を対象にしています。101曲目以降の掲載有無は未確認です。表記違い・サビカラ・歌唱者別など同一曲の別バージョンは最上位の掲載だけ採用します。番号は元の順位・掲載順を維持し、詰め直しません。</p><h3>現在の状態</h3><p>参考総合には各サービスの集計期間や母集団の違いがあり、週間再生数を表すものではありません。取得・更新に失敗した場合は欠測とし、過去の順位で補間しません。</p></div></dialog>
-<div id="ai-chatbot-root"></div><script src="site-config.js?v=6.1" defer></script><script src="chatbot.js?v=19.3" defer></script><script src="setlist-data.js"></script><script src="archive-song-meta.js"></script><script src="idol-icon-data.js?v=1.0"></script><script src="hatsuboshi-charts-core.js?v=7"></script><script src="hatsuboshi-charts-data.js?v=4"></script><script src="hatsuboshi-charts-ui.js?v=8"></script>
+<div id="ai-chatbot-root"></div><script src="site-config.js?v=6.1" defer></script><script src="chatbot.js?v=19.3" defer></script><script src="setlist-data.js"></script><script src="archive-song-meta.js"></script><script src="idol-icon-data.js?v=1.0"></script><script src="hatsuboshi-charts-core.js?v=7"></script><script src="hatsuboshi-charts-data.js?v=4"></script><script src="hatsuboshi-charts-ui.js?v=9"></script><script src="idol-chart-analysis.js?v=2"></script>
 </body>
 </html>
