@@ -17,6 +17,7 @@
     'setlist-predict.html': ['セトリ予想','setlist'],
     'live-archive.html': ['ライブ履歴','archive'],
     'hatsuboshi-charts.html': ['人気楽曲ランキング','charts'],
+    'music-directory.html': ['楽曲一覧','charts'],
     'tier-maker.html': ['ティア表スタジオ','play'],
     'feature-ainoshima.html': ['聖地巡礼','feature']
   };
@@ -103,9 +104,9 @@
             <span class="ph-nav-copy"><b>過去公演アーカイブ</b><em>セトリ・楽曲ごとの披露履歴</em></span>
             <span class="ph-nav-arrow">›</span>
           </a>
-          <a class="ph-nav-item" data-active="${active('charts')}" href="${internal('hatsuboshi-charts.html')}">
+          <a class="ph-nav-item" data-active="${active('charts')}" href="${internal('music-directory.html')}">
             <span class="ph-nav-icon">↗</span>
-            <span class="ph-nav-copy"><b>人気楽曲ランキング</b><em>配信・カラオケの人気指標</em></span>
+            <span class="ph-nav-copy"><b>楽曲一覧</b><em>楽曲・作曲者・人気ランキング</em></span>
             <span class="ph-nav-arrow">›</span>
           </a>
           <a class="ph-nav-item" href="https://asobiticket2.asobistore.jp/mypage/tickets" target="_blank" rel="noopener">
@@ -204,8 +205,8 @@
               <a data-active="${active('archive')}" href="${internal('live-archive.html')}">
                 <span>◫</span><div><b>過去公演アーカイブ</b><small>セトリ・披露履歴を見る</small></div><i>›</i>
               </a>
-              <a data-active="${active('charts')}" href="${internal('hatsuboshi-charts.html')}">
-                <span>↗</span><div><b>人気楽曲ランキング</b><small>配信・カラオケ人気指標</small></div><i>›</i>
+              <a data-active="${active('charts')}" href="${internal('music-directory.html')}">
+                <span>↗</span><div><b>楽曲一覧</b><small>楽曲・作曲者・人気ランキング</small></div><i>›</i>
               </a>
               <a href="https://asobiticket2.asobistore.jp/mypage/tickets" target="_blank" rel="noopener">
                 <span>🎫</span><div><b>チケット</b><small>ASOBI TICKET</small></div><i>↗</i>
