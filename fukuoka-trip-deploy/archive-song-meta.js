@@ -1363,6 +1363,18 @@ window.ARCHIVE_SONG_META = {
       "streamUrl": "https://gakuen-label.idolmaster-official.jp/discography/wzcdpwcz14",
       "videoUrl": "https://www.youtube.com/watch?v=Y_I_NOHVwzI",
       "videoType": "公式MV"
+    },
+    {
+      "title": "どんどこ🥁どんどこ🥁どんどこ🥁どんどこ🥁どんタスティック!!!",
+      "category": "ソロ曲(外部)",
+      "singer": "花海佑芽",
+      "lyrics": "かめりあ",
+      "compose": "かめりあ",
+      "arrange": "かめりあ",
+      "image": "https://imgs.ototoy.jp/imgs/jacket/4273/00050800.4273415.1790671065.1136_640.jpg",
+      "streamUrl": "https://gamemusic.bn-ent.net/release/1399/",
+      "videoUrl": "https://www.youtube.com/watch?v=s8OtRQkGYrA",
+      "videoType": "公式MV"
     }
   ]
 };

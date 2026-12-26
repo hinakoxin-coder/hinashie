@@ -34,9 +34,9 @@ function prepareReferenceRecord(record,knownCatalogue){
  const {rawRows, ...rest}=record;
  return {...rest,complete:false,duplicateCount:count-unique.size,rows:[...unique.values()]};
 }
-function catalog(archive=[],setlist=[]){
+function catalog(archive=[],setlist=[],options={}){
  const map=new Map(), all=[...archive,...setlist];
- for(const row of all){if(!row.title||EXCLUDED.has(row.category))continue;
+ for(const row of all){if(!row.title||(!options.includeExcluded&&EXCLUDED.has(row.category)))continue;
   const id=key(row.title);let item=map.get(id);if(!item){item={id,title:row.title,artist:'',category:'',image:'',streamUrl:'',compose:'',versions:[],filterSingers:[],groupSingers:false};map.set(id,item);}
   for(const field of ['category','image','streamUrl','compose'])if(!item[field]&&row[field])item[field]=row[field];
   if(row.singer){item.filterSingers.push(String(row.singer));if(String(row.singer).trim()==='全員')item.groupSingers=true;}
