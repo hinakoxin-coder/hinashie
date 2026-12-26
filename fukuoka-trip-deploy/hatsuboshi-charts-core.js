@@ -1,0 +1,70 @@
+/* Shared chart calculations; works in browser and Node. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.HATSUBOSHI_CHART_CORE=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
+'use strict';
+const SOURCES={
+  spotify:{name:'Spotify',color:'#258b55',weight:35,metric:'週間再生増分',desc:'公開再生回数の公式API提供なし。利用許諾を確認できる週間再生データのみ使用。',url:'https://developer.spotify.com/documentation/web-api/reference/get-track'},
+  youtube:{name:'YouTube',color:'#d64e56',weight:35,metric:'週間再生増分',desc:'公式リリース音源（Art Track）のみ。MV・ライブ・カバー・インストは対象外。再利用・履歴保存の許諾確認が必要。',url:'https://developers.google.com/youtube/v3/docs/videos'},
+  apple:{name:'Apple Music',color:'#b64b82',weight:10,metric:'人気曲順位',desc:'日本の公式アーティスト Top Songs。取得時点の掲載順であり、週間再生数ではない。',url:'https://developer.apple.com/documentation/applemusicapi/fetch-a-view-on-this-resource-by-name-4kow5'},
+  joysound:{name:'JOYSOUND',color:'#c07920',weight:10,metric:'人気曲順位',desc:'初星学園の公式人気曲ランキング。公開順位のスナップショット。',url:'https://www.joysound.com/web/search/artist/429252/ranking'},
+  dam:{name:'DAM',color:'#7156b2',weight:10,metric:'人気曲順位',desc:'初星学園の公式人気順一覧。取得時点の掲載順。曲別歌唱回数は未確認。',url:'https://www.clubdam.com/karaokesearch/artistleaf.html?artistCode=177279&contentsCode=&serviceCode=&serialNo=BA000001&sort=2'}
+};
+const IDS=Object.keys(SOURCES);
+const EXCLUDED=new Set(['ブランド越境','カバー・特典','カバー','ソロ曲(外部)','その他']);
+function key(s){const k=String(s||'').normalize('NFKC').toLowerCase().trim().replace(/\s+/g,'');return k==='「ねぇ、言っちゃうよ。」'?'「ねえ、言っちゃうよ。」':k;}
+function catalog(archive=[],setlist=[]){
+ const map=new Map(), all=[...archive,...setlist];
+ for(const row of all){if(!row.title||EXCLUDED.has(row.category))continue;
+  const id=key(row.title);let item=map.get(id);if(!item){item={id,title:row.title,artist:'',category:'',image:'',streamUrl:'',compose:'',versions:[]};map.set(id,item);}
+  for(const field of ['category','image','streamUrl','compose'])if(!item[field]&&row[field])item[field]=row[field];
+  if(!item.artist){if(row.singer)item.artist=row.singer.replace(/\n/g,'・');else if(row.allMembers)item.artist='初星学園';else if(row.slotCount===1&&row.suggested?.length===1)item.artist=row.suggested[0];}
+  if(Array.isArray(row.versions)){for(const v of row.versions){item.versions.push(v);if(!item.image&&v.image)item.image=v.image;if(!item.streamUrl&&v.streamUrl&&!/youtu(\.be|be\.com)/i.test(v.streamUrl))item.streamUrl=v.streamUrl;}}
+ }
+ return [...map.values()].map(x=>({...x,artist:(!x.artist||x.artist==='全員')?'初星学園':x.artist}));
+}
+const iso=d=>d.toISOString().slice(0,10);
+const date=s=>new Date(s+'T00:00:00Z');
+function shift(s,n){const d=date(s);d.setUTCDate(d.getUTCDate()+n);return iso(d);}
+function monday(s){const d=date(s);return shift(s,-((d.getUTCDay()+6)%7));}
+function weekFor(now=new Date()){return monday(iso(new Date(now.getTime()+9*3600000)));}
+function weekNumber(s){const th=date(shift(s,3));const y=th.getUTCFullYear();const jan4=monday(y+'-01-04');return {year:y,num:1+Math.round((date(s)-date(jan4))/(7*86400000))};}
+function isMonday(s){return typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&Number.isFinite(date(s).getTime())&&iso(date(s))===s&&monday(s)===s;}
+function validDate(s){return typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&Number.isFinite(date(s).getTime())&&iso(date(s))===s;}
+function normalized(source){if(!source||!Array.isArray(source.rows))return [];
+ const byKey=new Map();for(const row of source.rows){const id=key(row.title);if(!id||!Number.isInteger(row.rank)||row.rank<1)continue;
+  if(!byKey.has(id)||row.rank<byKey.get(id).rank)byKey.set(id,{...row,id});}
+ return [...byKey.values()].sort((a,b)=>a.rank-b.rank||a.id.localeCompare(b.id,'ja'));
+}
+function eligible(source){return source?.kind==='weekly'&&source.complete===true&&normalized(source).length>0;}
+function score(rank,max){return max===1?100:(max-rank)*100/(max-1);}
+function overall(week){const sources=week?.sources||{};if(!IDS.every(id=>eligible(sources[id])&&sources[id].combineAllowed===true))return [];
+ const ranks=IDS.map(id=>normalized(sources[id]));const maps=ranks.map(rows=>new Map(rows.map(r=>[r.id,r])));
+ const max=ranks.map(rows=>Math.max(...rows.map(r=>r.rank)));
+ const common=ranks[0].filter(r=>maps.every(m=>m.has(r.id)));
+ const rows=common.map(r=>({id:r.id,title:r.title,value:Math.round(100*IDS.reduce((sum,id,i)=>sum+score(maps[i].get(r.id).rank,max[i])*SOURCES[id].weight/100,0))/100}));
+ rows.sort((a,b)=>b.value-a.value||a.id.localeCompare(b.id,'ja'));
+ return rows.map((r,i)=>({...r,rank:i>0&&r.value===rows[i-1].value?rows.findIndex(x=>x.value===r.value)+1:i+1}));
+}
+function rowsFor(week,id){return id==='overall'?overall(week):normalized(week?.sources?.[id]);}
+function comparable(week,id){if(id==='overall')return overall(week).length>0;return eligible(week?.sources?.[id]);}
+function scope(week,id){if(id==='overall')return IDS.map(s=>week?.sources?.[s]?.scopeKey||'').join('|');return week?.sources?.[id]?.scopeKey||'';}
+function history(weeks,selected,id,song){const expected=scope(weeks.find(w=>w.week===selected),id);return weeks.filter(w=>w.week<=selected&&comparable(w,id)&&scope(w,id)===expected).sort((a,b)=>a.week.localeCompare(b.week)).map(w=>({week:w.week,rank:rowsFor(w,id).find(r=>r.id===song)?.rank??null}));}
+function stats(weeks,selected,id,row){const week=weeks.find(w=>w.week===selected);if(!comparable(week,id))return {change:null,best:null,weeks:null};
+ const h=history(weeks,selected,id,row.id), appear=h.filter(x=>x.rank!==null);const prev=h.find(x=>x.week===shift(selected,-7));
+ return {change:prev?.rank!=null?prev.rank-row.rank:null,newEntry:prev!=null&&prev.rank===null&&!appear.some(x=>x.week<selected),best:appear.length?Math.min(...appear.map(x=>x.rank)):null,weeks:appear.length};
+}
+function validateRecord(record,sourceId,known){
+ if(!IDS.includes(sourceId))throw Error('Unknown source: '+sourceId);
+ if(!['weekly','reference','baseline'].includes(record?.kind))throw Error('Invalid record kind');
+ if(!validDate(record.observedDate))throw Error('observedDate must be YYYY-MM-DD');
+ if(!record.url||!/^https:\/\//.test(record.url)||!record.coverage)throw Error('Missing source provenance');
+ if(record.kind!=='weekly'&&(record.complete===true||record.combineAllowed===true))throw Error('Only weekly records may be complete or combined');
+ if(record.kind==='weekly'&&(!record.scopeKey||record.historyAllowed!==true||!record.rightsNote))throw Error('Weekly record must have a stable scope and confirmed storage permission and rights provenance');
+ if(record.kind==='weekly'&&record.combineAllowed===true&&!record.combineRightsNote)throw Error('Combination requires documented permission');
+ if(!Array.isArray(record.rows))throw Error('rows must be an array');
+ const seen=new Set();for(const r of record.rows){const id=key(r.title);if(!id||!Number.isInteger(r.rank)||r.rank<1||seen.has(id))throw Error('Invalid or duplicate ranked song: '+r.title);if(known&&!known.has(id))throw Error('Unknown catalogue song: '+r.title);if(r.value!==undefined&&(!Number.isFinite(r.value)||r.value<0))throw Error('Invalid value: '+r.title);seen.add(id);}
+ if(record.kind==='weekly'&&record.complete===true&&!record.rows.length)throw Error('Complete record must have rows');
+ if(['youtube','spotify'].includes(sourceId)&&record.kind==='weekly'&&record.rows.some(r=>!Number.isSafeInteger(r.value)||r.value<0))throw Error('Replay deltas must be nonnegative integer values');
+ return true;
+}
+return {SOURCES,IDS,key,catalog,shift,monday,weekFor,weekNumber,isMonday,normalized,eligible,overall,rowsFor,comparable,history,stats,validateRecord};
+});

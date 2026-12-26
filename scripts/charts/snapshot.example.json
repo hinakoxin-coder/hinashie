@@ -1,0 +1,17 @@
+{
+  "week": "2026-12-21",
+  "sources": {
+    "joysound": {
+      "kind": "reference",
+      "complete": false,
+      "observedDate": "2026-12-26",
+      "url": "https://www.joysound.com/web/search/artist/429252",
+      "coverage": "公式アーティストページ掲載 上位3曲、集計期間は未確認",
+      "rows": [
+        {"title": "メタモルフォーゼ", "rank": 1},
+        {"title": "Agitato", "rank": 2},
+        {"title": "仮装狂騒曲", "rank": 3}
+      ]
+    }
+  }
+}

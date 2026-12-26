@@ -1,4 +1,4 @@
-/* BUILD: v15.8-produce-entry-transition-20260816 */
+/* BUILD: v15.9-weekly-charts-20261226 */
 (() => {
   'use strict';
 
@@ -16,6 +16,7 @@
     'producer-select.html': ['出演者選択','produce'],
     'setlist-predict.html': ['セトリ予想','setlist'],
     'live-archive.html': ['ライブ履歴','archive'],
+    'hatsuboshi-charts.html': ['人気楽曲ランキング','charts'],
     'tier-maker.html': ['ティア表スタジオ','play'],
     'feature-ainoshima.html': ['聖地巡礼','feature']
   };
@@ -41,7 +42,7 @@
   };
 
   const active = key => pageKey===key ? 'true' : 'false';
-  const liveActive = ['setlist','archive'].includes(pageKey) ? 'true' : 'false';
+  const liveActive = ['setlist','archive','charts'].includes(pageKey) ? 'true' : 'false';
 
   const root = document.createElement('div');
   root.id = 'phSiteNav';
@@ -100,6 +101,11 @@
           <a class="ph-nav-item" data-active="${active('archive')}" href="${internal('live-archive.html')}">
             <span class="ph-nav-icon">◫</span>
             <span class="ph-nav-copy"><b>過去公演アーカイブ</b><em>セトリ・楽曲ごとの披露履歴</em></span>
+            <span class="ph-nav-arrow">›</span>
+          </a>
+          <a class="ph-nav-item" data-active="${active('charts')}" href="${internal('hatsuboshi-charts.html')}">
+            <span class="ph-nav-icon">↗</span>
+            <span class="ph-nav-copy"><b>人気楽曲ランキング</b><em>配信・カラオケの人気指標</em></span>
             <span class="ph-nav-arrow">›</span>
           </a>
           <a class="ph-nav-item" href="https://asobiticket2.asobistore.jp/mypage/tickets" target="_blank" rel="noopener">
@@ -197,6 +203,9 @@
               </a>
               <a data-active="${active('archive')}" href="${internal('live-archive.html')}">
                 <span>◫</span><div><b>過去公演アーカイブ</b><small>セトリ・披露履歴を見る</small></div><i>›</i>
+              </a>
+              <a data-active="${active('charts')}" href="${internal('hatsuboshi-charts.html')}">
+                <span>↗</span><div><b>人気楽曲ランキング</b><small>配信・カラオケ人気指標</small></div><i>›</i>
               </a>
               <a href="https://asobiticket2.asobistore.jp/mypage/tickets" target="_blank" rel="noopener">
                 <span>🎫</span><div><b>チケット</b><small>ASOBI TICKET</small></div><i>↗</i>
