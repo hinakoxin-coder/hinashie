@@ -1,0 +1,10 @@
+window.LIVE_VIEWING_VIDEOS=Object.freeze({
+ shirube_fukui_day1_2026_08_20:'lZQXMtiLzss',
+ shirube_fukui_day2_2026_08_21:'tfcXuEK8vr4',
+ shirube_fukuoka_day1_2026_09_05:'4ZDtB9u9NHE',
+ shirube_fukuoka_day2_2026_09_06:'ZDA-C0e9SnY',
+ shirube_final_day1_2026_11_07:'u4E5HKIj8Ns',
+ shirube_final_day2_2026_11_08:'hgj4NfsBGfY',
+ gakuen_2nd_selection_day1:'B2x_8w7VevA',
+ gakuen_2nd_selection_day2:'Efi7AhMG9DM'
+});
