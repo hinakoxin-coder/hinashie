@@ -10,7 +10,31 @@ const SOURCES={
 };
 const IDS=Object.keys(SOURCES);
 const EXCLUDED=new Set(['ブランド越境','カバー・特典','カバー','ソロ曲(外部)','その他']);
-function key(s){const k=String(s||'').normalize('NFKC').toLowerCase().trim().replace(/\s+/g,'');return k==='「ねぇ、言っちゃうよ。」'?'「ねえ、言っちゃうよ。」':k;}
+function key(s){const k=String(s||'').normalize('NFKC').replace(/[‘’]/g,"'").toLowerCase().trim().replace(/\s+/g,'');return k==='「ねぇ、言っちゃうよ。」'?'「ねえ、言っちゃうよ。」':k;}
+// Keep only the best original position of each song. Strip explicit version
+// markers, not arbitrary parentheses (e.g. ミラクルナナウ(゜∀゜)！).
+function baseTitle(title){return String(title||'').normalize('NFKC').trim()
+ .replace(/^\[(?:サビカラ|生音)\]\s*/i,'')
+ .replace(/\s*《(?:本人映像|生演奏|アニメ映像|ライブ映像)》$/i,'')
+ .replace(/\s*\((?:Lyric Video|[^()]*\bver\.?|(?:Instrumental|Off Vocal|カラオケ))\)\s*$/i,'').trim();}
+function prepareReferenceRecord(record,knownCatalogue){
+ if(record?.kind!=='reference'||record.listingComplete!==true||!Array.isArray(record.rawRows))throw Error('Full reference listing and rawRows required');
+ const raw=record.rawRows, count=record.listedCount;
+ if(!Number.isSafeInteger(count)||count<1||raw.length!==count||!Number.isSafeInteger(record.pagesChecked)||record.pagesChecked<1)throw Error('Incomplete source listing: count or pages mismatch');
+ const ordered=[...raw].sort((a,b)=>a.rank-b.rank);
+ const known=new Map((knownCatalogue||[]).map(s=>[s.id,s.title]));
+ const unique=new Map();
+ ordered.forEach((r,i)=>{
+  if(typeof r.title!=='string'||!r.title.trim()||r.rank!==i+1)throw Error('Missing/invalid source position: '+(i+1));
+  const base=baseTitle(r.title),id=key(base);
+  if(!id)throw Error('Empty song identity');
+  if(unique.has(id))return;
+  const title=known.get(id)||base;
+  unique.set(id,{title,rank:r.rank,...(r.title!==title?{sourceTitle:r.title}:{}),...(!known.has(id)?{catalogueUnmatched:true}:{})});
+ });
+ const {rawRows, ...rest}=record;
+ return {...rest,complete:false,duplicateCount:count-unique.size,rows:[...unique.values()]};
+}
 function catalog(archive=[],setlist=[]){
  const map=new Map(), all=[...archive,...setlist];
  for(const row of all){if(!row.title||EXCLUDED.has(row.category))continue;
@@ -61,10 +85,11 @@ function validateRecord(record,sourceId,known){
  if(record.kind==='weekly'&&(!record.scopeKey||record.historyAllowed!==true||!record.rightsNote))throw Error('Weekly record must have a stable scope and confirmed storage permission and rights provenance');
  if(record.kind==='weekly'&&record.combineAllowed===true&&!record.combineRightsNote)throw Error('Combination requires documented permission');
  if(!Array.isArray(record.rows))throw Error('rows must be an array');
- const seen=new Set();for(const r of record.rows){const id=key(r.title);if(!id||!Number.isInteger(r.rank)||r.rank<1||seen.has(id))throw Error('Invalid or duplicate ranked song: '+r.title);if(known&&!known.has(id))throw Error('Unknown catalogue song: '+r.title);if(r.value!==undefined&&(!Number.isFinite(r.value)||r.value<0))throw Error('Invalid value: '+r.title);seen.add(id);}
+ const seen=new Set();for(const r of record.rows){const id=key(r.title);if(!id||!Number.isInteger(r.rank)||r.rank<1||seen.has(id))throw Error('Invalid or duplicate ranked song: '+r.title);if(known&&!known.has(id)&&!(record.kind==='reference'&&record.listingComplete===true&&r.catalogueUnmatched===true))throw Error('Unknown catalogue song: '+r.title);if(r.value!==undefined&&(!Number.isFinite(r.value)||r.value<0))throw Error('Invalid value: '+r.title);seen.add(id);}
+ if(record.kind==='reference'&&record.listingComplete===true){if(!Number.isSafeInteger(record.listedCount)||record.listedCount<1||!Number.isSafeInteger(record.pagesChecked)||record.pagesChecked<1||!Number.isSafeInteger(record.duplicateCount)||record.duplicateCount<0||record.rows.length+record.duplicateCount!==record.listedCount||record.rows.some(r=>r.rank>record.listedCount)||new Set(record.rows.map(r=>r.rank)).size!==record.rows.length||!record.rows.some(r=>r.rank===1))throw Error('Invalid full-list coverage metadata');}
  if(record.kind==='weekly'&&record.complete===true&&!record.rows.length)throw Error('Complete record must have rows');
  if(['youtube','spotify'].includes(sourceId)&&record.kind==='weekly'&&record.rows.some(r=>!Number.isSafeInteger(r.value)||r.value<0))throw Error('Replay deltas must be nonnegative integer values');
  return true;
 }
-return {SOURCES,IDS,key,catalog,shift,monday,weekFor,weekNumber,isMonday,normalized,eligible,overall,rowsFor,comparable,history,stats,validateRecord};
+return {SOURCES,IDS,key,baseTitle,prepareReferenceRecord,catalog,shift,monday,weekFor,weekNumber,isMonday,normalized,eligible,overall,rowsFor,comparable,history,stats,validateRecord};
 });

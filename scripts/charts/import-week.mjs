@@ -13,7 +13,8 @@ const dataPath=path.join(site,'hatsuboshi-charts-data.js');
 const sandbox={window:{}};
 for(const file of ['setlist-data.js','archive-song-meta.js','hatsuboshi-charts-data.js'])
   vm.runInNewContext(fs.readFileSync(path.join(site,file),'utf8'),sandbox,{filename:file,timeout:1000});
-const known=new Set(C.catalog(sandbox.window.ARCHIVE_SONG_META.songs,sandbox.window.SETLIST_SOURCE.songs).map(x=>x.id));
+const catalogue=C.catalog(sandbox.window.ARCHIVE_SONG_META.songs,sandbox.window.SETLIST_SOURCE.songs);
+const known=new Set(catalogue.map(x=>x.id));
 const data=sandbox.window.HATSUBOSHI_CHART_DATA;
 if(data.schema!==1||!Array.isArray(data.weeks))throw Error('Unsupported data schema');
 const args=process.argv.slice(2), check=args.includes('--check'), replace=args.includes('--replace');
@@ -29,7 +30,11 @@ function validateWeek(w){
 for(const w of data.weeks)validateWeek(w);
 if(new Set(data.weeks.map(w=>w.week)).size!==data.weeks.length)throw Error('Duplicate week in stored data');
 for(const f of files){
- const incoming=JSON.parse(fs.readFileSync(f,'utf8'));validateWeek(incoming);
+ const incoming=JSON.parse(fs.readFileSync(f,'utf8'));
+ for(const [id,r] of Object.entries(incoming.sources||{}))if(r?.kind==='reference'&&['joysound','dam','apple'].includes(id)){
+  incoming.sources[id]=C.prepareReferenceRecord(r,catalogue);
+ }
+ validateWeek(incoming);
  if(incoming.week>C.weekFor())throw Error('Future week: '+incoming.week);
  let w=data.weeks.find(x=>x.week===incoming.week);
  if(!w){w={week:incoming.week,sources:{}};data.weeks.push(w);}

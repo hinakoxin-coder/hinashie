@@ -36,3 +36,25 @@ test('invalid ranks, unknown titles, duplicates, and unconfirmed rights are reje
  assert.throws(()=>C.validateRecord({...sample(rows),historyAllowed:false},'dam'));
  assert.throws(()=>C.validateRecord({...sample(rows),combineRightsNote:''},'dam'));
 });
+
+test('full source listing keeps only best original position and normalizes version suffixes',()=>{
+ const titles=['曲A(Lyric Video)','ミラクルナナウ(゜∀゜)！','曲A','[サビカラ]曲A','修楽旅行 (花海咲季・月村手毬 ver.)','修楽旅行 (有村麻央 ver.)','初星体操第一'];
+ const cats=['曲A','ミラクルナナウ(゜∀゜)！','修楽旅行'].map(title=>({title,id:C.key(title)}));
+ const r=C.prepareReferenceRecord({kind:'reference',complete:false,listingComplete:true,listedCount:titles.length,pagesChecked:2,observedDate:'2026-12-26',url:'https://example.test/',coverage:'all',rawRows:titles.map((title,i)=>({title,rank:i+1}))},cats);
+ assert.deepEqual(r.rows.map(x=>[x.title,x.rank]),[['曲A',1],['ミラクルナナウ(゜∀゜)！',2],['修楽旅行',5],['初星体操第一',7]]);
+ assert.equal(r.duplicateCount,3);assert.equal(r.rows[0].sourceTitle,titles[0]);assert.equal(r.rows.at(-1).catalogueUnmatched,true);
+ assert.equal(C.validateRecord(r,'joysound',new Set(cats.map(x=>x.id))),true);assert.equal(C.eligible(r),false);
+ assert.equal(C.key("L’Espoir"),C.key("L'Espoir"));
+ assert.throws(()=>C.prepareReferenceRecord({...r,rawRows:[{title:'曲A',rank:1}]},cats),/Incomplete/);
+ assert.throws(()=>C.prepareReferenceRecord({...r,listedCount:2,rawRows:[{title:'曲A',rank:1},{title:'曲B',rank:3}]},cats),/Missing\/invalid/);
+ assert.throws(()=>C.validateRecord({...r,duplicateCount:0},'joysound',new Set(cats.map(x=>x.id))),/coverage/);
+});
+test('published reference snapshots have full-list counts and original last rank',()=>{
+ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+ const sandbox={window:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../../fukuoka-trip-deploy/hatsuboshi-charts-data.js'),'utf8'),sandbox);
+ const w=sandbox.window.HATSUBOSHI_CHART_DATA.weeks.find(x=>x.week==='2026-12-21');
+ for(const [id,total,unique,last] of [['joysound',128,114,128],['dam',115,113,115],['apple',100,100,100]]){
+  const s=w.sources[id];assert.equal(s.listedCount,total);assert.equal(C.rowsFor(w,id).length,unique);assert.equal(C.rowsFor(w,id).at(-1).rank,last);assert.equal(C.eligible(s),false);
+  assert.equal(C.validateRecord(s,id),true);
+ }
+});

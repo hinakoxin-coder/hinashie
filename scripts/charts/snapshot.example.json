@@ -4,13 +4,18 @@
     "joysound": {
       "kind": "reference",
       "complete": false,
+      "listingComplete": true,
+      "listedCount": 4,
+      "pagesChecked": 1,
       "observedDate": "2026-12-26",
-      "url": "https://www.joysound.com/web/search/artist/429252",
-      "coverage": "公式アーティストページ掲載 上位3曲、集計期間は未確認",
-      "rows": [
+      "url": "https://www.joysound.com/web/search/artist/429252/ranking",
+      "coverage": "入力形式のサンプル（実測ではない）",
+      "display": "rank",
+      "rawRows": [
         {"title": "メタモルフォーゼ", "rank": 1},
         {"title": "Agitato", "rank": 2},
-        {"title": "仮装狂騒曲", "rank": 3}
+        {"title": "仮装狂騒曲", "rank": 3},
+        {"title": "[サビカラ]仮装狂騒曲", "rank": 4}
       ]
     }
   }
