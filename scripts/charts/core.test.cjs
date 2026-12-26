@@ -95,3 +95,11 @@ test('idol and song type filters use shared metadata and combine without changin
  const matches=r.filter(x=>C.matchesFilters(index.get(x.id),['月村手毬'],'solo',group));
  assert.ok(matches.length>0);for(const row of matches)assert.equal(r.find(x=>x.id===row.id).rank,row.rank);
 });
+test('reference includes songs present in either source and assigns a missing listing zero',()=>{
+ const source=rows=>({kind:'reference',listingComplete:true,listedCount:2,observedDate:'2026-12-26',rows});
+ const w=week({apple:source([{title:'A',rank:1},{title:'B',rank:2}]),joysound:source([{title:'A',rank:1},{title:'C',rank:2}])});
+ const result=C.overall(w);assert.deepEqual(result.map(x=>[x.title,x.value]),[['A',100],['B',0],['C',0]]);
+ w.sources.apple.rows[1].rank=1;w.sources.joysound.rows[1].rank=1;
+ assert.equal(C.overall(w).find(x=>x.title==='C').value,50);
+ delete w.sources.apple;assert.deepEqual(C.overall(w),[]);
+});
