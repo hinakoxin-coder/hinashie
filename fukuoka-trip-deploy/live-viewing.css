@@ -5,3 +5,5 @@
 
 /* Keep the embedded player flush with the card; float it on small screens after scrolling past it. */
 .lv-video-slot{width:100%;aspect-ratio:16/9;position:relative;background:#121c2a}.lv-video{position:relative;width:100%;height:100%;aspect-ratio:auto;overflow:hidden}.lv-video iframe,.lv-video>div{display:block;width:100%;height:100%;border:0}.lv-float-close{display:none}@media(max-width:800px){.lv-video.lv-floating{position:fixed;z-index:9000;right:max(12px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:min(55vw,240px);height:auto;aspect-ratio:16/9;border-radius:10px;overflow:visible;box-shadow:0 8px 30px #101e35a0}.lv-video.lv-floating iframe{border-radius:10px}.lv-video.lv-floating .lv-float-close{display:grid;place-items:center;position:absolute;z-index:2;right:-6px;top:-12px;width:28px;height:28px;border:2px solid #fff;border-radius:50%;background:#243854;color:#fff;font:700 19px/1 sans-serif;box-shadow:0 2px 8px #0005;cursor:pointer}.lv-video.lv-float-dismissed{visibility:hidden;pointer-events:none}}
+
+.lv-time-pending{font-size:10px;color:#a8b2bf;white-space:nowrap}
