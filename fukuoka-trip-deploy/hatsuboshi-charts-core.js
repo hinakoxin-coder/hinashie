@@ -85,8 +85,8 @@ function overallMode(week){
 function overall(week){const sources=week?.sources||{},mode=overallMode(week);if(!mode)return [];
  const ranks=IDS.map(id=>normalized(sources[id]));const maps=ranks.map(rows=>new Map(rows.map(r=>[r.id,r])));
  const max=ranks.map((rows,i)=>mode==='reference'?sources[IDS[i]].listedCount:Math.max(...rows.map(r=>r.rank)));
- const common=ranks[0].filter(r=>maps.every(m=>m.has(r.id)));
- const rows=common.map(r=>({id:r.id,title:r.title,value:Math.round(100*IDS.reduce((sum,id,i)=>sum+score(maps[i].get(r.id).rank,max[i])*SOURCES[id].weight/IDS.reduce((total,sourceId)=>total+SOURCES[sourceId].weight,0),0))/100}));
+ const candidates=mode==='reference'?[...new Map(ranks.flat().map(r=>[r.id,r])).values()]:ranks[0].filter(r=>maps.every(m=>m.has(r.id)));
+ const rows=candidates.map(r=>({id:r.id,title:r.title,value:Math.round(100*IDS.reduce((sum,id,i)=>{const match=maps[i].get(r.id);return sum+(match?score(match.rank,max[i]):0)*SOURCES[id].weight/IDS.reduce((total,sourceId)=>total+SOURCES[sourceId].weight,0)},0))/100}));
  rows.sort((a,b)=>b.value-a.value||a.id.localeCompare(b.id,'ja'));
  return rows.map((r,i)=>({...r,rank:i>0&&r.value===rows[i-1].value?rows.findIndex(x=>x.value===r.value)+1:i+1}));
 }
