@@ -17,7 +17,7 @@ const results=members.map((m,index)=>{
 let last=null,rank=0;
 document.getElementById('cards').innerHTML=results.map(({m,rows,score,top,j,a},index)=>{
  const shown=score===null?null:Number(score.toFixed(1));if(shown!==null&&shown!==last){rank=index+1;last=shown;}
- return '<article class="idol-card"><header><span class="idol-rank">'+(shown===null?'—':String(rank).padStart(2,'0'))+'</span><img src="'+esc(m.image)+'" alt="" loading="lazy"><div><small>SOLO SONG ANALYSIS</small><h3>'+esc(m.name)+'</h3></div><div class="idol-score">'+(score===null?'—':score.toFixed(1))+'<small>平均スコア</small></div></header><div class="idol-reason">'+(top?'<b>評価の根拠</b><p>対象ソロ曲 '+rows.length+'曲の平均。最も高い曲は <strong>'+esc(top.title)+'</strong>（総合 '+top.rank+'位）。</p><div class="idol-metrics"><span>Apple Music <b>'+a.rank+'番目</b></span><span>JOYSOUND <b>'+j.rank+'位</b></span></div>':'<b>データが足りません</b><p>両サービスで確認できるソロ曲がありません。</p>')+'</div></article>';
+ return '<article class="idol-card" data-rank="'+(shown===null?'':rank)+'"><header><span class="idol-rank">'+(shown===null?'—':String(rank).padStart(2,'0'))+'</span><img src="'+esc(m.image)+'" alt="" loading="lazy"><div><small>SOLO SONG ANALYSIS</small><h3>'+esc(m.name)+'</h3></div><div class="idol-score">'+(score===null?'—':score.toFixed(1))+'<small>平均スコア</small></div></header><div class="idol-reason">'+(top?'<b>評価の根拠</b><p>対象ソロ曲 '+rows.length+'曲の平均。最も高い曲は <strong>'+esc(top.title)+'</strong>（総合 '+top.rank+'位）。</p><div class="idol-metrics"><span>Apple Music <b>'+a.rank+'番目</b></span><span>JOYSOUND <b>'+j.rank+'位</b></span></div>':'<b>データが足りません</b><p>両サービスで確認できるソロ曲がありません。</p>')+'</div></article>';
 }).join('');
 }
 window.renderIdolRanking=renderIdolRanking;
