@@ -15,13 +15,7 @@ const range=s=>shortDate(s)+' – '+shortDate(C.shift(s,6));
 const params=new URLSearchParams(location.search);
 const archiveMembers=Object.entries(window.IDOL_ICON_DATA||{}).map(([name,m])=>({id:m.id,name,image:m.url}));
 const extraMembers=[
- {id:'rinwa',name:'賀陽燐羽',image:'tier-assets/idol-rinwa.png'},
- {id:'shion',name:'白草四音',image:'tier-assets/idol-shion.jpg'},
- {id:'nadeshiko',name:'藍井撫子',image:'tier-assets/idol-nadeshiko.png'},
- {id:'gekka',name:'白草月花',image:'tier-assets/idol-gekka.png'},
- {id:'yu',name:'真城優',image:'tier-assets/idol-yu.png'},
- {id:'kanae',name:'氷渡香名江',image:'tier-assets/idol-kanae.png'},
- {id:'asari',name:'根緒亜紗里',image:'tier-assets/idol-asari.png'}
+ {id:'kanae',name:'氷渡香名江',image:'tier-assets/idol-kanae.png'}
 ];
 const members=[...archiveMembers,...extraMembers.filter(m=>!archiveMembers.some(a=>a.id===m.id))];
 const groupNames=archiveMembers.map(m=>m.name);

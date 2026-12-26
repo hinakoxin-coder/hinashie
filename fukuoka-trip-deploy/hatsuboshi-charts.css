@@ -75,3 +75,6 @@ dialog::backdrop{background:rgba(12,20,36,.52);backdrop-filter:blur(8px)}
 .filter-reset{justify-self:start;border:1px solid #d8e0ea;border-radius:12px;background:white;color:#53647b;padding:8px 12px;font-size:11px;font-weight:800}
 .filter-reset:disabled{opacity:.38}.filter-buttons button:focus-visible,.filter-types button:focus-visible,.filter-reset:focus-visible{outline:2px solid #4d78bb;outline-offset:2px}
 @media(max-width:570px){.chart-filters{gap:12px}.filter-buttons{gap:5px}.filter-buttons button{font-size:10px}.filter-types button{padding:8px 11px}.filter-heading small{font-size:9px}}
+
+.idol-eval-link{display:flex;justify-content:space-between;align-items:center;margin:18px 0 -4px;padding:16px 22px;border:1px solid #dce5f0;border-radius:18px;background:linear-gradient(110deg,#fffdf9,#edf5fc);color:#263f63;font-weight:800;box-shadow:0 12px 30px #12284014}
+.idol-eval-link span{font-size:20px;color:#7893ba}
