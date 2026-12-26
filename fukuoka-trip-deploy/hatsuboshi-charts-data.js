@@ -955,7 +955,7 @@ window.HATSUBOSHI_CHART_DATA = {
           "complete": false,
           "observedDate": "2026-12-26",
           "url": "https://music.apple.com/jp/artist/%E5%88%9D%E6%98%9F%E5%AD%A6%E5%9C%92/1744080617",
-          "coverage": "日本の公式トップソング詳細一覧の末尾まで100件確認。掲載順であり、再生数・集計期間は未公開。",
+          "coverage": "日本の公式トップソング画面に表示された100曲。101曲目以降の掲載有無は未確認。",
           "display": "order",
           "rows": [
             {
@@ -1371,7 +1371,8 @@ window.HATSUBOSHI_CHART_DATA = {
           ],
           "listedCount": 100,
           "pagesChecked": 1,
-          "listingComplete": true,
+          "listingComplete": false,
+          "observedViewOnly": true,
           "duplicateCount": 0
         }
       }

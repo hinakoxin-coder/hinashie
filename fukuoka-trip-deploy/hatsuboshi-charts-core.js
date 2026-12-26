@@ -37,12 +37,29 @@ function prepareReferenceRecord(record,knownCatalogue){
 function catalog(archive=[],setlist=[]){
  const map=new Map(), all=[...archive,...setlist];
  for(const row of all){if(!row.title||EXCLUDED.has(row.category))continue;
-  const id=key(row.title);let item=map.get(id);if(!item){item={id,title:row.title,artist:'',category:'',image:'',streamUrl:'',compose:'',versions:[]};map.set(id,item);}
+  const id=key(row.title);let item=map.get(id);if(!item){item={id,title:row.title,artist:'',category:'',image:'',streamUrl:'',compose:'',versions:[],filterSingers:[],groupSingers:false};map.set(id,item);}
   for(const field of ['category','image','streamUrl','compose'])if(!item[field]&&row[field])item[field]=row[field];
+  if(row.singer){item.filterSingers.push(String(row.singer));if(String(row.singer).trim()==='全員')item.groupSingers=true;}
+  if(row.allMembers===true)item.groupSingers=true;
+  if(Array.isArray(row.suggested)&&row.slotCount===row.suggested.length)item.filterSingers.push(...row.suggested);
   if(!item.artist){if(row.singer)item.artist=row.singer.replace(/\n/g,'・');else if(row.allMembers)item.artist='初星学園';else if(row.slotCount===1&&row.suggested?.length===1)item.artist=row.suggested[0];}
-  if(Array.isArray(row.versions)){for(const v of row.versions){item.versions.push(v);if(!item.image&&v.image)item.image=v.image;if(!item.streamUrl&&v.streamUrl&&!/youtu(\.be|be\.com)/i.test(v.streamUrl))item.streamUrl=v.streamUrl;}}
+  if(Array.isArray(row.versions)){for(const v of row.versions){item.versions.push(v);if(v.singer)item.filterSingers.push(String(v.singer));if(!item.image&&v.image)item.image=v.image;if(!item.streamUrl&&v.streamUrl&&!/youtu(\.be|be\.com)/i.test(v.streamUrl))item.streamUrl=v.streamUrl;}}
  }
  return [...map.values()].map(x=>({...x,artist:(!x.artist||x.artist==='全員')?'初星学園':x.artist}));
+}
+// Song types follow the shared archive categories, not live performance counts.
+function songType(song){
+ const c=String(song?.category||'');
+ if(/ソロ/.test(c))return 'solo';
+ if(c==='全体'||c==='校歌')return 'all';
+ if(/ユニット|シーズン|クラス|ツアー|音楽祭|コラボ/.test(c))return 'unit';
+ return 'other';
+}
+function matchesFilters(song,selected,kind,groupNames){
+ if(kind!=='all'&&songType(song)!==(kind==='all-song'?'all':kind))return false;
+ if(!selected?.length)return true;
+ const names=(song?.filterSingers||[]).map(key);
+ return selected.every(name=>names.some(s=>s.includes(key(name)))||(song?.groupSingers===true&&groupNames.includes(name)));
 }
 const iso=d=>d.toISOString().slice(0,10);
 const date=s=>new Date(s+'T00:00:00Z');
@@ -62,7 +79,7 @@ function score(rank,max){return max===1?100:(max-rank)*100/(max-1);}
 function overallMode(week){
  const sources=week?.sources||{};
  if(IDS.every(id=>eligible(sources[id])&&sources[id].combineAllowed===true))return 'weekly';
- if(IDS.every(id=>sources[id]?.kind==='reference'&&sources[id].listingComplete===true&&normalized(sources[id]).length>0&&validDate(sources[id].observedDate))&&new Set(IDS.map(id=>sources[id].observedDate)).size===1)return 'reference';
+ if(IDS.every(id=>sources[id]?.kind==='reference'&&(sources[id].listingComplete===true||(id==='apple'&&sources[id].observedViewOnly===true))&&Number.isSafeInteger(sources[id].listedCount)&&sources[id].listedCount>0&&normalized(sources[id]).length>0&&normalized(sources[id]).every(r=>r.rank<=sources[id].listedCount)&&validDate(sources[id].observedDate))&&new Set(IDS.map(id=>sources[id].observedDate)).size===1)return 'reference';
  return null;
 }
 function overall(week){const sources=week?.sources||{},mode=overallMode(week);if(!mode)return [];
@@ -95,5 +112,5 @@ function validateRecord(record,sourceId,known){
  if(record.kind==='weekly'&&record.complete===true&&!record.rows.length)throw Error('Complete record must have rows');
  return true;
 }
-return {SOURCES,IDS,key,baseTitle,prepareReferenceRecord,catalog,shift,monday,weekFor,weekNumber,isMonday,normalized,eligible,overallMode,overall,rowsFor,comparable,history,stats,validateRecord};
+return {SOURCES,IDS,key,baseTitle,prepareReferenceRecord,catalog,songType,matchesFilters,shift,monday,weekFor,weekNumber,isMonday,normalized,eligible,overallMode,overall,rowsFor,comparable,history,stats,validateRecord};
 });

@@ -6,7 +6,7 @@
 <link rel="icon" href="app-icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Kaisei+Decol:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="hatsuboshi-charts.css?v=3"><link rel="stylesheet" href="site-nav.css?v=15.8"><link rel="stylesheet" href="chatbot.css?v=19.3">
+<link rel="stylesheet" href="hatsuboshi-charts.css?v=4"><link rel="stylesheet" href="site-nav.css?v=15.8"><link rel="stylesheet" href="chatbot.css?v=19.3">
 <script src="site-nav.js?v=15.9" defer></script>
 </head>
 <body>
@@ -25,24 +25,29 @@
       <div><h2 id="chartTitle">総合チャート</h2><p id="chartCaption" class="chart-caption"></p></div>
       <div class="week-control"><button id="prevWeek" type="button" aria-label="前の週">‹</button><label class="week-label"><span>対象週</span><select id="weekSelect" aria-label="対象週"></select></label><button id="nextWeek" type="button" aria-label="次の週">›</button></div>
     </div>
+    <div class="chart-filters" aria-label="絞り込み">
+      <div class="filter-group"><div class="filter-heading"><b>アイドル</b><small>複数選択可・選んだ全員を含む楽曲</small></div><div id="memberFilters" class="filter-buttons"></div></div>
+      <div class="filter-group"><div class="filter-heading"><b>楽曲の種類</b></div><div id="typeFilters" class="filter-types"></div></div>
+      <button type="button" id="filterReset" class="filter-reset" disabled>↺ 絞り込みをリセット</button>
+    </div>
     <div class="status-row"><div id="sourceStatus" class="source-status"></div><a id="officialLink" class="source-link" target="_blank" rel="noopener noreferrer" hidden>公式ページ ↗</a></div>
     <div id="chartPanel" role="tabpanel" aria-live="polite">
       <div id="pending" class="pending" hidden></div>
-      <div id="tableToolbar" class="table-toolbar" hidden><div id="tableCount" class="table-count"></div><label class="search"><span aria-hidden="true">⌕</span><input id="songSearch" type="search" placeholder="曲名・アイドル名" aria-label="ランキング内を検索"></label></div>
-      <div id="tableWrap" class="table-wrap" hidden><table><thead><tr><th scope="col" class="rank-col" id="rankHeader">順位</th><th scope="col" class="change-col">前週比</th><th scope="col">楽曲</th><th scope="col" class="metric-col" id="metricHeader">スコア</th><th scope="col" class="peak-col">最高位</th><th scope="col" class="weeks-col">登場週</th><th scope="col" class="arrow-col"><span class="sr-only">詳細</span></th></tr></thead><tbody id="chartRows"></tbody></table><div id="emptySearch" class="empty-search" hidden>検索条件に一致する楽曲はありません。</div></div>
+      <div id="tableToolbar" class="table-toolbar" hidden><div id="tableCount" class="table-count"></div></div>
+      <div id="tableWrap" class="table-wrap" hidden><table><thead><tr><th scope="col" class="rank-col" id="rankHeader">順位</th><th scope="col" class="change-col">前週比</th><th scope="col">楽曲</th><th scope="col" class="metric-col" id="metricHeader">スコア</th><th scope="col" class="peak-col">最高位</th><th scope="col" class="weeks-col">登場週</th><th scope="col" class="arrow-col"><span class="sr-only">詳細</span></th></tr></thead><tbody id="chartRows"></tbody></table><div id="emptySearch" class="empty-search" hidden>絞り込み条件に一致する楽曲はありません。</div></div>
       <p id="tableFootnote" class="footnote" hidden></p>
       <div id="reference" class="reference" hidden></div>
     </div>
   </section>
   </div>
   <section class="catalog" aria-labelledby="catalogTitle">
-    <div class="section-top"><div><h2 id="catalogTitle">楽曲を探す</h2><p class="chart-caption" id="catalogCaption">既存の楽曲データから、歌唱者・配信先・チャート履歴を確認できます。</p></div><label class="search"><span aria-hidden="true">⌕</span><input id="catalogSearch" type="search" placeholder="全楽曲から検索" aria-label="全楽曲から検索"></label></div>
+    <div class="section-top"><div><h2 id="catalogTitle">楽曲を探す</h2><p class="chart-caption" id="catalogCaption">既存の楽曲データから、歌唱者・配信先・チャート履歴を確認できます。</p></div></div>
     <div class="catalog-list" id="catalogList"></div><button class="more" type="button" id="catalogMore">さらに表示</button>
   </section>
 </main>
 <footer class="chart-footer"><div>HATSUBOSHI CHARTS <span>非公式ファンサイト · 初星学園プロデューサー手帳</span></div><a id="homeLink" href="main.html">手帳に戻る ↗</a></footer>
 <dialog id="detailDialog" aria-labelledby="detailTitle"><div class="dialog-top"><span>TRACK INSIGHT</span><button type="button" class="close" aria-label="閉じる">×</button></div><div id="detailBody"></div></dialog>
-<dialog id="methodDialog" aria-labelledby="methodTitle"><div class="dialog-top"><span>CHART METHODOLOGY</span><button type="button" class="close" aria-label="閉じる">×</button></div><div class="dialog-content"><h2 id="methodTitle">集計方法</h2><p>各サービスの指標は別々に集計します。総合は2サービスの同じ確認日の公開一覧から算出した、独自の参考ランキングです。公式の総合順位ではありません。</p><div id="methodSources"></div><h3>総合スコア</h3><p>両サービスに掲載された曲を対象に、重複除外前の元の掲載順位を、各サービスの元の掲載件数を基準として0〜100点に変換します（1位=100点、元の最下位=0点。1件のみは100点）。2つの指標を同じ重みで平均します（暫定）。未掲載・取得失敗を0点とみなさず、総合の対象外にします。異なる集計範囲は比較しません。</p><h3>集計期間・楽曲の扱い</h3><p>日本時間の月曜〜日曜。カラオケとApple Musicは取得時点の公式順位または掲載順で、週間再生数ではありません。公式一覧は末尾まで確認し、表記違い・サビカラ・歌唱者別など同一曲の別バージョンは最上位の掲載だけ採用します。番号は元の順位・掲載順を維持し、詰め直しません。</p><h3>現在の状態</h3><p>参考総合には各サービスの集計期間や母集団の違いがあり、週間再生数を表すものではありません。取得・更新に失敗した場合は欠測とし、過去の順位で補間しません。</p></div></dialog>
-<div id="ai-chatbot-root"></div><script src="site-config.js?v=6.1" defer></script><script src="chatbot.js?v=19.3" defer></script><script src="setlist-data.js"></script><script src="archive-song-meta.js"></script><script src="hatsuboshi-charts-core.js?v=6"></script><script src="hatsuboshi-charts-data.js?v=3"></script><script src="hatsuboshi-charts-ui.js?v=6"></script>
+<dialog id="methodDialog" aria-labelledby="methodTitle"><div class="dialog-top"><span>CHART METHODOLOGY</span><button type="button" class="close" aria-label="閉じる">×</button></div><div class="dialog-content"><h2 id="methodTitle">集計方法</h2><p>各サービスの指標は別々に集計します。総合は2サービスの同じ確認日の公開一覧から算出した、独自の参考ランキングです。公式の総合順位ではありません。</p><div id="methodSources"></div><h3>総合スコア</h3><p>両サービスに掲載された曲を対象に、重複除外前の元の掲載順位を、各サービスの元の掲載件数を基準として0〜100点に変換します（1位=100点、元の最下位=0点。1件のみは100点）。2つの指標を同じ重みで平均します（暫定）。未掲載・取得失敗を0点とみなさず、総合の対象外にします。異なる集計範囲は比較しません。</p><h3>集計期間・楽曲の扱い</h3><p>日本時間の月曜〜日曜。カラオケとApple Musicは取得時点の公式順位または掲載順で、週間再生数ではありません。JOYSOUNDは確認した全ページを対象とし、Apple Musicはトップソング画面に表示された100曲を対象にしています。101曲目以降の掲載有無は未確認です。表記違い・サビカラ・歌唱者別など同一曲の別バージョンは最上位の掲載だけ採用します。番号は元の順位・掲載順を維持し、詰め直しません。</p><h3>現在の状態</h3><p>参考総合には各サービスの集計期間や母集団の違いがあり、週間再生数を表すものではありません。取得・更新に失敗した場合は欠測とし、過去の順位で補間しません。</p></div></dialog>
+<div id="ai-chatbot-root"></div><script src="site-config.js?v=6.1" defer></script><script src="chatbot.js?v=19.3" defer></script><script src="setlist-data.js"></script><script src="archive-song-meta.js"></script><script src="idol-icon-data.js?v=1.0"></script><script src="hatsuboshi-charts-core.js?v=7"></script><script src="hatsuboshi-charts-data.js?v=4"></script><script src="hatsuboshi-charts-ui.js?v=7"></script>
 </body>
 </html>

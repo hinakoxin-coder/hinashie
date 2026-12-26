@@ -75,3 +75,23 @@ test('complete same-day two-source reference snapshots produce a provisional com
  const broken=structuredClone(w);broken.sources.joysound.listingComplete=false;assert.deepEqual(C.overall(broken),[]);
  broken.sources.joysound.listingComplete=true;broken.sources.joysound.observedDate='2026-12-25';assert.deepEqual(C.overall(broken),[]);
 });
+test('idol and song type filters use shared metadata and combine without changing rank',()=>{
+ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+ const box={window:{}};const dir=path.join(__dirname,'../../fukuoka-trip-deploy');
+ for(const f of ['setlist-data.js','archive-song-meta.js','idol-icon-data.js','hatsuboshi-charts-data.js'])vm.runInNewContext(fs.readFileSync(path.join(dir,f),'utf8'),box);
+ const all=C.catalog(box.window.ARCHIVE_SONG_META.songs,box.window.SETLIST_SOURCE.songs);
+ const group=Object.keys(box.window.IDOL_ICON_DATA),byName=n=>all.find(s=>s.title===n);
+ assert.equal(C.songType(byName('メタモルフォーゼ')),'solo');
+ assert.equal(C.songType(byName('仮装狂騒曲')),'unit');
+ assert.equal(C.songType(byName('初')),'all');
+ assert.equal(C.matchesFilters(byName('メタモルフォーゼ'),['氷渡香名江'],'solo',group),true);
+ assert.equal(C.matchesFilters(byName('仮装狂騒曲'),['月村手毬','倉本千奈'],'unit',group),true);
+ assert.equal(C.matchesFilters(byName('仮装狂騒曲'),['月村手毬','花海佑芽'],'unit',group),false);
+ assert.equal(C.matchesFilters(byName('仮装狂騒曲'),['月村手毬'],'solo',group),false);
+ assert.equal(C.matchesFilters(byName('初'),['月村手毬'],'all-song',group),true);
+ assert.equal(C.matchesFilters(byName('メタモルフォーゼ'),['月村手毬'],'all',group),false);
+ assert.equal(C.matchesFilters({title:'unknown',category:''},[],'other',group),true);
+ const w=box.window.HATSUBOSHI_CHART_DATA.weeks[0],r=C.rowsFor(w,'overall'),index=new Map(all.map(x=>[x.id,x]));
+ const matches=r.filter(x=>C.matchesFilters(index.get(x.id),['月村手毬'],'solo',group));
+ assert.ok(matches.length>0);for(const row of matches)assert.equal(r.find(x=>x.id===row.id).rank,row.rank);
+});
