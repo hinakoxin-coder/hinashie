@@ -94,3 +94,61 @@ window.HATSUBOSHI_RELEASE_DATES = {
   "アンバランス": "2026-11-28"
 };
 
+
+// Official label entries and, where their displayed dates conflict, corroborating release sources.
+Object.assign(window.HATSUBOSHI_RELEASE_DATES, {
+  "FANTASTIC GATHERING!": "2026-11-09",
+  "濡羽色の薄明": "2026-11-09",
+  "Private Glitter": "2026-09-24",
+  "Roar": "2026-09-24",
+  "海奏ララバイ": "2026-09-23",
+  "め": "2026-09-07",
+  "ORDER FAKE": "2026-09-07",
+  "神かわいい": "2026-09-06",
+  "Be proud": "2026-09-06",
+  "重なる夜空の痕跡に": "2026-08-22",
+  "いつかのわたし": "2026-08-22",
+  "春と光": "2026-08-21",
+  "金の斧、銀の斧、エメラルドの斧": "2026-02-25",
+  "ヨルニテ": "2026-02-25",
+  "Choo Choo Choo": "2026-02-25",
+  "ナイワ": "2025-09-10",
+  "Let's GO!! ICHI-NO-NI!!": "2025-09-05",
+  "Fragile Heart": "2025-03-26",
+  "Kira Kira": "2025-03-26",
+  "歌声は君いろ": "2025-03-26",
+  "コンテンポラリのダンス": "2025-03-19",
+  "ときめきのソルフェージュ": "2025-03-19",
+  "Top Secret": "2025-03-19",
+  "EGO": "2025-03-12",
+  "Unhappy Light": "2025-03-12",
+  "ふわふわ": "2025-03-12"
+});
+window.HATSUBOSHI_RELEASE_DATE_SOURCES = {
+  "FANTASTIC GATHERING!": "https://www.qobuz.com/jp-ja/album/fantastic-gathering/gl5wpu0jwey5y",
+  "濡羽色の薄明": "https://www.famitsu.com/article/202611/93444",
+  "Private Glitter": "https://www.qobuz.com/jp-ja/album/private-glitter/kzal06v9hn2sa",
+  "Roar": "https://www.qobuz.com/jp-ja/album/roar/l9oq0fl0y59rc",
+  "海奏ララバイ": "https://www.qobuz.com/jp-ja/album/-/kcu0cvxjznf0w",
+  "め": "https://zawatto.com/news/gakumas-shinosawa-hiro-me-abuseinu-2026/",
+  "ORDER FAKE": "https://ototoy.jp/_/default/p/4154033",
+  "神かわいい": "https://www.youtube.com/watch?v=WWGBUMclMhI",
+  "Be proud": "https://www.qobuz.com/jp-ja/album/be-proud/nk0334gxt3gjv",
+  "重なる夜空の痕跡に": "https://gakuen-label.idolmaster-official.jp/discography/0k8z9dej3n5",
+  "いつかのわたし": "https://gakuen-label.idolmaster-official.jp/discography/pi92ul08koa",
+  "春と光": "https://gakuen-label.idolmaster-official.jp/discography/fer_y1e1hzsl",
+  "金の斧、銀の斧、エメラルドの斧": "https://gakuen-label.idolmaster-official.jp/discography/4t2pbxql9n",
+  "ヨルニテ": "https://gakuen-label.idolmaster-official.jp/discography/u0c9fdlnl",
+  "Choo Choo Choo": "https://gakuen-label.idolmaster-official.jp/discography/rul_20uq-8",
+  "ナイワ": "https://gakuen-label.idolmaster-official.jp/discography/qdwovberdaoj",
+  "Let's GO!! ICHI-NO-NI!!": "https://gakuen-label.idolmaster-official.jp/discography/rv15_49b-8qv",
+  "Fragile Heart": "https://gakuen-label.idolmaster-official.jp/discography/o1yyzge-f",
+  "Kira Kira": "https://gakuen-label.idolmaster-official.jp/discography/jglt2n4e6yhs",
+  "歌声は君いろ": "https://gakuen-label.idolmaster-official.jp/discography/781u1r8bi",
+  "コンテンポラリのダンス": "https://gakuen-label.idolmaster-official.jp/discography/tph2h53lhe",
+  "ときめきのソルフェージュ": "https://gakuen-label.idolmaster-official.jp/discography/dyrwv7wvoi",
+  "Top Secret": "https://gakuen-label.idolmaster-official.jp/discography/yv-hr0-h9rfo",
+  "EGO": "https://gakuen-label.idolmaster-official.jp/discography/0545cyi87",
+  "Unhappy Light": "https://gakuen-label.idolmaster-official.jp/discography/qkcejj496x",
+  "ふわふわ": "https://gakuen-label.idolmaster-official.jp/discography/1p96jr8yo5q"
+};
