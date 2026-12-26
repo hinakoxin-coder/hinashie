@@ -4,7 +4,7 @@
 ## 内容
 - `fukuoka-trip-deploy/hatsuboshi-charts.html` を追加。ホームの「キャラ・公演資料」と共通LIVEメニューからアクセスできる。既存楽曲データファイルは変更しない。
 - 既存楽曲メタデータとセトリデータから重複・外部カバー等を除外し、113曲の楽曲マスターを参照。既存ジャケットを利用する。
-- 総合、Spotify、YouTube公式リリース音源、Apple Music、JOYSOUND、DAM 各タブ。週切替、検索、前週差・最高位・登場週、曲詳細と週別履歴。
+- 総合、Apple Music、JOYSOUND、DAM 各タブ。週切替、検索、前週差・最高位・登場週、曲詳細と週別履歴。
 - 本番UIからサンプルモードを削除。初期表示はJOYSOUND。
 
 ## 初回の参考データ
@@ -23,19 +23,12 @@ node --test scripts/charts/core.test.cjs
 入力形式は `scripts/charts/snapshot.example.json`。すでに記録した同一週・同一ソースを更新する場合は明示的な `--replace` が必要。未知曲名、重複、無効な順位、日時を拒否する。週間データは `kind: "weekly"`、同一の集計範囲を識別する `scopeKey`、履歴利用の許諾を確認した `historyAllowed: true, rightsNote` が必要。さらに総合利用には `complete: true, combineAllowed: true, combineRightsNote` が必要。許諾フラグを単に設定すれば利用が許可されるという意味ではない。入力元の契約・利用条件・権利者の許可を確認してから使用。実データの再取得はこの試作には含まない。自動更新をうたうのは取得経路・再利用条件の確認後とする。
 
 ## ソース取得の課題
-- Spotify: Web API Trackには正確な全体再生回数がない。公開チャートで対象曲が掲載されることはあるが全曲をカバーしない。Spotify Developer Policyの分析・スクレイピング制約も確認が必要。
-  - https://developer.spotify.com/documentation/web-api/reference/get-track
-  - https://developer.spotify.com/policy
-- YouTube: Data API の動画統計 viewCount は存在する。既存サイトの videoUrl は主にMVなので流用しない。公式Art TrackのみのIDとバージョンを検証し、利用許諾と保存・派生指標の条件を確認する。非承認のAPIデータの30日超保存や他ソースとの結合は禁止とされているため、本試作では自動収集・合成を有効化しない。
-  - https://developers.google.com/youtube/v3/docs/videos
-  - https://developers.google.com/youtube/terms/developer-policies/
-  - https://developers.google.com/youtube/terms/developer-policies-guide
 - Apple Music: カタログのアーティスト top-songs view は存在（アーティストID 1744080617、日本）。開発者トークンが必要。公開画面の掲載順は週間ストリーム数ではない。
   - https://developer.apple.com/documentation/applemusicapi/fetch-a-view-on-this-resource-by-name-4kow5
 - JOYSOUND/DAM: 公式Web画面の人気順を確認できた。安定した公式API・集計期間・長期利用可能なデータ取得条件は未確認。無断の自動スクレイピングには依存しない。
 
 ## 集計案
-暫定ウェイト: Spotify35%、YouTube35%、Apple Music10%、JOYSOUND10%、DAM10%。順位百分位を重み付き平均し、全指標に掲載された曲だけを採用。欠測を0としない。全指標が利用・結合可能でない場合、総合は非表示。順位は各ソースの母集団や掲載範囲が比較可能な状態を維持する。最終的なウェイト、集計範囲、権利者のデータ利用条件は本番前に確定する。
+暫定ウェイト: Apple Music、JOYSOUND、DAMを各3分の1の均等配分。順位百分位を重み付き平均し、全指標に掲載された曲だけを採用。欠測を0としない。全指標が利用・結合可能でない場合、総合は非表示。順位は各ソースの母集団や掲載範囲が比較可能な状態を維持する。最終的なウェイト、集計範囲、権利者のデータ利用条件は本番前に確定する。
 
 ## 公開手順
 mainへの取り込み対象。自動収集・定期コミットはまだ有効化していない。各ソースの全掲載を対象にする。元の順位・掲載順は保持し、バージョン違いは最上位だけを採用。既存マスター未登録の曲も参考順位に残す。

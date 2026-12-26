@@ -2,11 +2,9 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.HATSUBOSHI_CHART_CORE=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
 'use strict';
 const SOURCES={
-  spotify:{name:'Spotify',color:'#258b55',weight:35,metric:'週間再生増分',desc:'公開再生回数の公式API提供なし。利用許諾を確認できる週間再生データのみ使用。',url:'https://developer.spotify.com/documentation/web-api/reference/get-track'},
-  youtube:{name:'YouTube',color:'#d64e56',weight:35,metric:'週間再生増分',desc:'公式リリース音源（Art Track）のみ。MV・ライブ・カバー・インストは対象外。再利用・履歴保存の許諾確認が必要。',url:'https://developers.google.com/youtube/v3/docs/videos'},
-  apple:{name:'Apple Music',color:'#b64b82',weight:10,metric:'人気曲順位',desc:'日本の公式アーティスト Top Songs。取得時点の掲載順であり、週間再生数ではない。',url:'https://developer.apple.com/documentation/applemusicapi/fetch-a-view-on-this-resource-by-name-4kow5'},
-  joysound:{name:'JOYSOUND',color:'#c07920',weight:10,metric:'人気曲順位',desc:'初星学園の公式人気曲ランキング。公開順位のスナップショット。',url:'https://www.joysound.com/web/search/artist/429252/ranking'},
-  dam:{name:'DAM',color:'#7156b2',weight:10,metric:'人気曲順位',desc:'初星学園の公式人気順一覧。取得時点の掲載順。曲別歌唱回数は未確認。',url:'https://www.clubdam.com/karaokesearch/artistleaf.html?artistCode=177279&contentsCode=&serviceCode=&serialNo=BA000001&sort=2'}
+  apple:{name:'Apple Music',color:'#b64b82',weight:1,metric:'人気曲順位',desc:'日本の公式アーティスト Top Songs。取得時点の掲載順であり、週間再生数ではない。',url:'https://developer.apple.com/documentation/applemusicapi/fetch-a-view-on-this-resource-by-name-4kow5'},
+  joysound:{name:'JOYSOUND',color:'#c07920',weight:1,metric:'人気曲順位',desc:'初星学園の公式人気曲ランキング。公開順位のスナップショット。',url:'https://www.joysound.com/web/search/artist/429252/ranking'},
+  dam:{name:'DAM',color:'#7156b2',weight:1,metric:'人気曲順位',desc:'初星学園の公式人気順一覧。取得時点の掲載順。曲別歌唱回数は未確認。',url:'https://www.clubdam.com/karaokesearch/artistleaf.html?artistCode=177279&contentsCode=&serviceCode=&serialNo=BA000001&sort=2'}
 };
 const IDS=Object.keys(SOURCES);
 const EXCLUDED=new Set(['ブランド越境','カバー・特典','カバー','ソロ曲(外部)','その他']);
@@ -64,7 +62,7 @@ function overall(week){const sources=week?.sources||{};if(!IDS.every(id=>eligibl
  const ranks=IDS.map(id=>normalized(sources[id]));const maps=ranks.map(rows=>new Map(rows.map(r=>[r.id,r])));
  const max=ranks.map(rows=>Math.max(...rows.map(r=>r.rank)));
  const common=ranks[0].filter(r=>maps.every(m=>m.has(r.id)));
- const rows=common.map(r=>({id:r.id,title:r.title,value:Math.round(100*IDS.reduce((sum,id,i)=>sum+score(maps[i].get(r.id).rank,max[i])*SOURCES[id].weight/100,0))/100}));
+ const rows=common.map(r=>({id:r.id,title:r.title,value:Math.round(100*IDS.reduce((sum,id,i)=>sum+score(maps[i].get(r.id).rank,max[i])*SOURCES[id].weight/IDS.reduce((total,sourceId)=>total+SOURCES[sourceId].weight,0),0))/100}));
  rows.sort((a,b)=>b.value-a.value||a.id.localeCompare(b.id,'ja'));
  return rows.map((r,i)=>({...r,rank:i>0&&r.value===rows[i-1].value?rows.findIndex(x=>x.value===r.value)+1:i+1}));
 }
@@ -88,7 +86,6 @@ function validateRecord(record,sourceId,known){
  const seen=new Set();for(const r of record.rows){const id=key(r.title);if(!id||!Number.isInteger(r.rank)||r.rank<1||seen.has(id))throw Error('Invalid or duplicate ranked song: '+r.title);if(known&&!known.has(id)&&!(record.kind==='reference'&&record.listingComplete===true&&r.catalogueUnmatched===true))throw Error('Unknown catalogue song: '+r.title);if(r.value!==undefined&&(!Number.isFinite(r.value)||r.value<0))throw Error('Invalid value: '+r.title);seen.add(id);}
  if(record.kind==='reference'&&record.listingComplete===true){if(!Number.isSafeInteger(record.listedCount)||record.listedCount<1||!Number.isSafeInteger(record.pagesChecked)||record.pagesChecked<1||!Number.isSafeInteger(record.duplicateCount)||record.duplicateCount<0||record.rows.length+record.duplicateCount!==record.listedCount||record.rows.some(r=>r.rank>record.listedCount)||new Set(record.rows.map(r=>r.rank)).size!==record.rows.length||!record.rows.some(r=>r.rank===1))throw Error('Invalid full-list coverage metadata');}
  if(record.kind==='weekly'&&record.complete===true&&!record.rows.length)throw Error('Complete record must have rows');
- if(['youtube','spotify'].includes(sourceId)&&record.kind==='weekly'&&record.rows.some(r=>!Number.isSafeInteger(r.value)||r.value<0))throw Error('Replay deltas must be nonnegative integer values');
  return true;
 }
 return {SOURCES,IDS,key,baseTitle,prepareReferenceRecord,catalog,shift,monday,weekFor,weekNumber,isMonday,normalized,eligible,overall,rowsFor,comparable,history,stats,validateRecord};

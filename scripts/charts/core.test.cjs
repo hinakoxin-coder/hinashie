@@ -10,8 +10,8 @@ test('canonical aliases and archive-first merge do not use arbitrary group sugge
 test('missing source or unsupported permission never contributes a zero or composite score',()=>{
  const sources=Object.fromEntries(C.IDS.map(id=>[id,sample(rows)]));
  assert.equal(C.overall(week(sources))[0].value,100);
- sources.spotify.combineAllowed=false;assert.deepEqual(C.overall(week(sources)),[]);
- delete sources.spotify;assert.deepEqual(C.overall(week(sources)),[]);
+ sources.apple.combineAllowed=false;assert.deepEqual(C.overall(week(sources)),[]);
+ delete sources.apple;assert.deepEqual(C.overall(week(sources)),[]);
 });
 test('reference is shown separately, no movements or best ranks',()=>{
  const s={kind:'reference',rows};const w=week({joysound:s});
@@ -57,4 +57,11 @@ test('published reference snapshots have full-list counts and original last rank
   const s=w.sources[id];assert.equal(s.listedCount,total);assert.equal(C.rowsFor(w,id).length,unique);assert.equal(C.rowsFor(w,id).at(-1).rank,last);assert.equal(C.eligible(s),false);
   assert.equal(C.validateRecord(s,id),true);
  }
+});
+
+test('overall uses the three remaining sources with equal weights',()=>{
+ assert.deepEqual(C.IDS,['apple','joysound','dam']);
+ const src={apple:sample([{title:'A',rank:1},{title:'B',rank:2}]),joysound:sample([{title:'A',rank:1},{title:'B',rank:2}]),dam:sample([{title:'A',rank:2},{title:'B',rank:1}])};
+ const result=C.overall(week(src));assert.equal(result[0].title,'A');assert.equal(result[0].value,66.67);assert.equal(result[1].value,33.33);
+ delete src.dam;assert.deepEqual(C.overall(week(src)),[]);
 });
