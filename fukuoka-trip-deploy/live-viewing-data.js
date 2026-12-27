@@ -1,4 +1,9 @@
 window.LIVE_VIEWING_VIDEOS=Object.freeze({
+ gakuen_2ndperiod_day2:'fbwIAPoj2cs',
+ gakuen_1stperiod_ss_day2:'SxqlGHeAhdA',
+ gakuen_1stperiod_ss_day1:'jDoZ0ZJEdnw',
+ gakuen_gkmas_undokai_day1:'3McqYkhUZhY',
+ gakuen_gkmas_undokai_day2:'nikAEXlzo3E',
  shirube_fukui_day1_2026_08_20:'lZQXMtiLzss',
  shirube_fukui_day2_2026_08_21:'tfcXuEK8vr4',
  shirube_fukuoka_day1_2026_09_05:'4ZDtB9u9NHE',
