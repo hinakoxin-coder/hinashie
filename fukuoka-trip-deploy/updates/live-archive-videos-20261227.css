@@ -17,15 +17,3 @@
 .archive-update-group-name{display:block;color:#203550;font-size:16px;font-weight:900;line-height:1.6}
 .archive-update-group p{margin:8px 0 0;color:#5c7189;font-size:13px;line-height:1.85}
 @media(max-width:680px){.archive-update-groups{grid-template-columns:1fr}.archive-update-group{padding:16px 17px}.archive-update-primary{font-size:14px}}
-
-/* Reusable editorial feature highlight: strong information hierarchy and a visual example. */
-.archive-update-highlight{padding:clamp(18px,3vw,26px);border:1px solid #cbdfe9;border-left:4px solid #3296ad;border-radius:14px;background:#f4f9fc}
-.archive-update-highlight-eyebrow{display:block;margin-bottom:8px;color:#387b91;font-size:11px;font-weight:900;letter-spacing:.09em}
-.archive-update-highlight-title{display:block;color:#203550;font-size:clamp(16px,2.2vw,21px);font-weight:900;line-height:1.55}
-.archive-update-highlight-demo{display:flex;align-items:center;gap:12px;min-height:58px;margin:17px 0;padding:10px 14px 10px 0;border:1px solid #d9e5ed;border-radius:9px;background:#fff}
-.archive-update-demo-stripe{align-self:stretch;flex:0 0 4px;background:#3296ad;border-radius:0 3px 3px 0}
-.archive-update-demo-badge{flex-shrink:0;padding:6px 10px;border:1px solid #b4dce6;border-radius:6px;background:#e9f6fa;color:#236e84;font-size:12px;font-weight:900}
-.archive-update-demo-text{color:#60748a;font-size:12px;font-weight:700}
-.archive-update-highlight p{margin:0;color:#4c6179;font-size:14px;line-height:1.95}
-.archive-update-highlight p strong{font-weight:900;color:#1b6078;text-decoration:underline;text-decoration-color:#91cbd8;text-decoration-thickness:2px;text-underline-offset:3px}
-@media(max-width:480px){.archive-update-highlight-demo{gap:9px}.archive-update-demo-text{font-size:11px}}
