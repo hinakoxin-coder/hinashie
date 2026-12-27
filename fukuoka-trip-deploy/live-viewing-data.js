@@ -37,3 +37,27 @@ window.LIVE_VIEWING_CHAPTERS=timed;
 window.LIVE_VIEWING_VALID=(eventId)=>{const e=window.LIVE_HISTORY?.events.find(x=>x.id===eventId),expected=expectedTitles[eventId];return Boolean(e&&expected&&e.setlist.length===expected.length&&e.setlist.every((row,i)=>row.title===expected[i]))};
 window.LIVE_VIEWING_SONG_TIME=(eventId,rowIndex)=>{const chapters=timed[eventId];if(!chapters||!window.LIVE_VIEWING_VALID(eventId)||!Number.isInteger(rowIndex)||rowIndex<0)return null;const event=window.LIVE_HISTORY?.events.find(e=>e.id===eventId);const songs=chapters.filter(x=>!x[1]);if(!event||songs.length!==event.setlist.length)return null;const value=songs[rowIndex]?.[0];return value==null?null:value.split(':').reduce((n,v)=>n*60+Number(v),0)};
 })();
+
+/* Verified non-song program segments; keyed by number of songs already performed.
+   Times are intentionally omitted until video chapters are available. */
+window.LIVE_VIEWING_PROGRAM=Object.freeze({
+ gakuen_gkmas_undokai_day1:{
+  0:['開演前アナウンス'],
+  1:['MC・挨拶／朗読劇','初星体操第一','運動会：綱引き','運動会：パン食い競争','運動会：玉入れ','朗読劇・MC','告知情報／ライブパートへ'],
+  14:['優勝クラス発表'],
+  15:['MC'],
+  16:['最後の挨拶・退場','終演アナウンス']
+ },
+ gakuen_gkmas_undokai_day2:{
+  0:['開演前アナウンス'],
+  1:['MC・挨拶／朗読劇','初星体操第一','運動会：デカパンレース','運動会：○×クイズ','運動会：玉入れ','朗読劇・MC','告知情報／ライブパートへ'],
+  13:['アンコール・優勝クラス発表'],
+  14:['MC'],
+  15:['最後の挨拶・退場','告知映像：雨夜燕実装'],
+  16:['告知映像：初星音楽祭','終演アナウンス']
+ },
+ gakuen_debut_uijin_nagoya_day:{0:['開演アナウンス'],2:['MC'],4:['MC'],6:['MC'],8:['MC'],9:['アンコール']},
+ gakuen_debut_uijin_nagoya_night:{0:['開演アナウンス'],2:['MC'],4:['MC'],6:['MC'],8:['MC'],9:['アンコール']},
+ gakuen_debut_uijin_umeda_day:{0:['開演アナウンス'],2:['MC'],5:['MC'],8:['MC'],10:['MC'],11:['アンコール']},
+ gakuen_debut_uijin_umeda_night:{0:['開演アナウンス'],2:['MC'],5:['MC'],8:['MC'],10:['MC'],11:['アンコール']}
+});
