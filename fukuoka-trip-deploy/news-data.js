@@ -1,6 +1,6 @@
 /* Source-linked items. scheduleOnly excludes routine/pair-day/deadline entries from news; status='通常予定' means individually unannounced. newsCastIds may cover all announced tour dates. */
 window.HATSUBOSHI_INFO = [
-  {"date":"2026-12-27","category":"サイト更新","title":"LIVE ARCHIVEに3公演のライブ映像を追加しました","source":"初星学園プロデューサー手帳","url":"updates/live-archive-videos-20261227.html","eventDetail":"Harmony Star DAY1・LIVE TOUR -標- 岩手公演 DAY1／DAY2の映像をセットリストに追加"},
+  {"date":"2026-12-27","category":"サイト更新","title":"LIVE ARCHIVEの映像対応を拡充しました","source":"初星学園プロデューサー手帳","url":"updates/live-archive-videos-20261227.html","eventDetail":"全20公演の映像に対応。Harmony Star DAY1・岩手公演 DAY1／DAY2の追加と一覧表示を改善"},
   {"date":"2026-12-27","category":"サイト更新","title":"INFORMATION・SCHEDULEを大幅アップデートしました","source":"初星学園プロデューサー手帳","url":"updates/information-schedule-renewal-20261227.html","eventDetail":"全16名の出演キャストのイベント・ラジオ・配信・チケットなどの予定を追加・拡充"},
   {"date":"2026-08-28","category":"配信","title":"陽高真白のにこにこあふたーぱーてぃー","source":"Sony Music Artists公式","url":"https://www.sma.co.jp/s/sma/news/detail/114935?ima=0000","eventDate":"2027-02-05","eventTime":"21:00","eventLabel":"陽高真白のにこにこあふたーぱーてぃー","eventDetail":"誕生日イベント後の生配信","castIds":["mashiro"]},
   {"date":"2026-08-28","category":"チケット","title":"陽高真白 にこにこあふたーぱーてぃー 配信チケット販売期間","source":"Sony Music Artists公式","url":"https://eplus.jp/sf/detail/4481750002-P0030005","eventDate":"2026-08-30","eventTime":"20:00","eventEndDate":"2027-02-11","eventEndTime":"21:00","eventLabel":"にこにこあふたーぱーてぃー 配信チケット販売","castIds":["mashiro"],"scheduleOnly":true},
