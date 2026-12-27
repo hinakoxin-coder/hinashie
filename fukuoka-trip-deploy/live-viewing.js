@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const params=new URLSearchParams(location.search),eventId=params.get('watch'),requestedVideo=params.get('video'),debutVideoIds=new Set(['7Dp9hFoH3Do','QaIWKvKF1iA','K1JZ92jRNZw','KC6fe4nsPDg']),videoId=(eventId?.startsWith('gakuen_debut_')&&debutVideoIds.has(requestedVideo))?requestedVideo:window.LIVE_VIEWING_VIDEOS?.[eventId];if(!videoId)return;
+const params=new URLSearchParams(location.search),eventId=params.get('watch'),videoId=window.LIVE_VIEWING_VIDEOS?.[eventId];if(!videoId)return;
 const ev=window.LIVE_HISTORY?.events.find(e=>e.id===eventId),root=document.getElementById('liveViewing');if(!ev||!root)return;
 document.querySelector('.la-app').hidden=true;root.hidden=false;document.title='ライブ視聴｜'+ev.series+' '+ev.day;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
