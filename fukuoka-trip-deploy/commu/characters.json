@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "characters": [
+    {"id":"misuzu","name":"秦谷美鈴","aliases":["美鈴"],"legacyId":"misuzu","legacyProfileVerified":false},
+    {"id":"saki","name":"花海咲季","aliases":["咲季"],"legacyId":"saki","legacyProfileVerified":true},
+    {"id":"shika","name":"詩花","aliases":["詩花先輩"],"legacyId":null,"legacyProfileVerified":false},
+    {"id":"producer","name":"プロデューサー","aliases":["P"],"legacyId":null,"legacyProfileVerified":false}
+  ]
+}
