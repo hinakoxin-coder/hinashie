@@ -562,3 +562,10 @@ body.sl-drag-active *{-webkit-user-select:none!important;user-select:none!import
 .sl-event-card-action{font-size:12px;font-weight:700;color:#526fa4;white-space:nowrap}
 .sl-event-empty{padding:36px 10px;text-align:center;color:#66778c}
 @media(max-width:680px){.sl-event-cards{grid-template-columns:1fr}.sl-event-list{padding:12px}.sl-event-tools{padding:12px}.sl-event-trigger{align-items:flex-start}.sl-event-trigger>span:last-child{padding-top:4px}}
+
+/* Venue blocks make multi-stop tours readable; dates run DAY1 to DAY2. */
+.sl-event-venue+.sl-event-venue{border-top:1px solid #e4e9f1}
+.sl-event-venue-label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 17px 0}
+.sl-event-venue-label strong{font-size:13px;color:#304f73;line-height:1.5}
+.sl-event-venue-label small{white-space:nowrap;font-size:11px;color:#76859a}
+.sl-event-venue .sl-event-cards{padding-top:9px}
