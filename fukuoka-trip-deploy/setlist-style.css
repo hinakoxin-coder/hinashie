@@ -569,3 +569,9 @@ body.sl-drag-active *{-webkit-user-select:none!important;user-select:none!import
 .sl-event-venue-label strong{font-size:13px;color:#304f73;line-height:1.5}
 .sl-event-venue-label small{white-space:nowrap;font-size:11px;color:#76859a}
 .sl-event-venue .sl-event-cards{padding-top:9px}
+
+/* Member avatar: always reserve a circular slot, even if remote CDN images fail. */
+.sl-filter-btn.member .sl-member-avatar{position:relative;display:inline-flex;flex:0 0 28px;width:28px;height:28px;border-radius:50%;overflow:hidden;align-items:center;justify-content:center}
+.sl-filter-btn.member .sl-member-avatar-fallback,.sl-filter-btn.member>.sl-member-avatar-fallback{display:inline-flex;align-items:center;justify-content:center;flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:var(--avatar-color,#58769a);color:#fff;font-size:13px;font-weight:800;line-height:1}
+.sl-filter-btn.member .sl-member-avatar img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.sl-filter-btn.member>span:last-child{white-space:nowrap}
