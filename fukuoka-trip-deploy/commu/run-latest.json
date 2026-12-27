@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-27T17:57:03+00:00",
+  "parserVersion": "2026-12-28-v1",
+  "model": "gemini-helium",
+  "inventoryStatus": "complete",
+  "analysisStatus": "stopped_on_error",
+  "attempted": 1,
+  "saved": 0,
+  "errors": [
+    {
+      "videoId": "-RXnJy-lTLQ",
+      "startSec": 0,
+      "reason": "api_error (503)"
+    }
+  ],
+  "videoCount": 743,
+  "queuedWindows": 11,
+  "deferred": [],
+  "finishedAt": "2026-12-27T17:57:54+00:00",
+  "quota": {
+    "quotaDate": "2026-12-27",
+    "requests": 1,
+    "reservedVideoSeconds": 645,
+    "requestedClipSeconds": 63
+  },
+  "drafts": [
+    {
+      "videoId": "-RXnJy-lTLQ",
+      "title": "【海奏ララバイ】秦谷美鈴  楽曲コミュまとめ【学マス】",
+      "category": "music",
+      "durationSeconds": 645,
+      "processedSeconds": 0,
+      "status": "partial",
+      "gapCount": 12
+    }
+  ]
+}

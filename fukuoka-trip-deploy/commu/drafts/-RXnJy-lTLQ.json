@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "videoId": "-RXnJy-lTLQ",
+  "title": "【海奏ララバイ】秦谷美鈴  楽曲コミュまとめ【学マス】",
+  "durationSeconds": 645,
+  "category": "music",
+  "url": "https://www.youtube.com/watch?v=-RXnJy-lTLQ",
+  "model": "gemini-helium",
+  "parserVersion": "2026-12-28-v1",
+  "windows": {
+    "0": {
+      "startSec": 0,
+      "endSec": 60,
+      "clipStartSec": 0,
+      "clipEndSec": 63,
+      "status": "failed",
+      "gaps": [
+        {
+          "startSec": 0,
+          "endSec": 60,
+          "reasons": [
+            "api_error"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "at": "2026-12-27T17:57:09+00:00",
+          "quotaDate": "2026-12-27",
+          "model": "gemini-helium",
+          "fps": 2,
+          "status": "failed",
+          "reason": "api_error (503)"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    }
+  },
+  "status": "partial",
+  "gaps": [
+    {
+      "startSec": 0,
+      "endSec": 60,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 0,
+      "endSec": 60,
+      "reasons": [
+        "api_error"
+      ]
+    },
+    {
+      "startSec": 60,
+      "endSec": 120,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 120,
+      "endSec": 180,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 180,
+      "endSec": 240,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 240,
+      "endSec": 300,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 300,
+      "endSec": 360,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 360,
+      "endSec": 420,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 420,
+      "endSec": 480,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 480,
+      "endSec": 540,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 540,
+      "endSec": 600,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 600,
+      "endSec": 645,
+      "reasons": [
+        "not_processed"
+      ]
+    }
+  ],
+  "processedSeconds": 0
+}
