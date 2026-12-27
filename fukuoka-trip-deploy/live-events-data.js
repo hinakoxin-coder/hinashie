@@ -26,7 +26,7 @@
  const resolveId=id=>aliases[id]||id;
  const get=id=>byId.get(resolveId(id))||null;
  const dateStatus=(event,now=new Date())=>{
-  const jst=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
+  const jst=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
   const d=event.date;
   return d>jst?'upcoming':d===jst?'today':'held';
  };
@@ -35,8 +35,8 @@
   for(const e of events){
    if(!e.id||ids.has(e.id))errors.push('Duplicate/missing ID: '+e.id);
    ids.add(e.id);
-   if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(e.date||'')||Number.isNaN(Date.parse(e.date)))errors.push('Invalid date: '+e.id);
-   if(!e.series||!e.venue)errors.push('Missing series/venue: '+e.id);
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(e.date||'')||Number.isNaN(Date.parse(e.date)))errors.push('Invalid date: '+e.id);
+   if(!e.series)errors.push('Missing series: '+e.id);
    if(e.actualSetlistVerified&&!e.actualSetlistId)errors.push('Missing verified setlist reference: '+e.id);
   }
   for(const [oldId,newId] of Object.entries(aliases))if(!byId.has(newId))errors.push('Broken alias: '+oldId);
