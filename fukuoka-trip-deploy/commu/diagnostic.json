@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-27T19:12:27+00:00",
+  "model": "gemini-3.8-flash",
+  "transport": "generateContent",
+  "textStatus": "passed",
+  "videoStatus": "failed",
+  "videoError": "temporary_unavailable (503)",
+  "finishedAt": "2026-12-27T19:15:25+00:00"
+}

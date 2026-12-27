@@ -47,6 +47,15 @@
           "fps": 2,
           "status": "failed",
           "reason": "temporary_unavailable (503)"
+        },
+        {
+          "at": "2026-12-27T19:15:21+00:00",
+          "quotaDate": "2026-12-27",
+          "model": "gemini-3.8-flash",
+          "transport": "generateContent",
+          "fps": 2,
+          "status": "failed",
+          "reason": "temporary_unavailable (503)"
         }
       ],
       "lastAttemptDay": "2026-12-27"
