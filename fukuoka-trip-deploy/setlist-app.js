@@ -400,11 +400,29 @@ function initEventPicker(){
  const wrap=document.createElement('div');wrap.className='sl-event-picker';
  const label=document.createElement('label');label.textContent='予想する公演を選択';label.htmlFor='slEventSelect';
  const select=document.createElement('select');select.id='slEventSelect';select.className='sl-input';
- ACTIVE_EVENTS.forEach(e=>{const o=document.createElement('option');o.value=e.id;o.textContent=e.title+' / '+e.date;select.appendChild(o)});
- if(![...select.options].some(o=>o.value===activeEvent.id)){const old=document.createElement('option');old.value=activeEvent.id;old.textContent=activeEvent.title+' / '+activeEvent.date+'（過去公演）';select.prepend(old)}
- select.value=activeEvent.id;select.addEventListener('change',()=>{
-  localStorage.setItem('setlist:selectedEvent',select.value);
-  const next=new URL(location.href);next.searchParams.set('event',select.value);location.assign(next.toString());
+ const now=new Date();
+ const upcoming=ACTIVE_EVENTS.filter(e=>REGISTRY.dateStatus(e,now)!=='held').sort((a,b)=>a.date.localeCompare(b.date));
+ const past=ACTIVE_EVENTS.filter(e=>REGISTRY.dateStatus(e,now)==='held').sort((a,b)=>b.date.localeCompare(a.date));
+ const appendGroup=(title,items)=>{
+  if(!items.length)return;
+  const group=document.createElement('optgroup');group.label=title+'（'+items.length+'公演）';
+  for(const e of items){
+   const option=document.createElement('option');
+   option.value=e.id;
+   option.textContent=e.date+'｜'+e.title+(e.venue&&e.venue!=='会場未登録'?'｜'+e.venue:'');
+   group.appendChild(option);
+  }
+  select.appendChild(group);
+ };
+ appendGroup('開催予定',upcoming);
+ appendGroup('過去公演',past);
+ select.value=activeEvent.id;
+ select.addEventListener('change',()=>{
+  const nextId=select.value;
+  if(!REGISTRY.get(nextId)){console.error('Unknown concert',nextId);return}
+  localStorage.setItem('setlist:selectedEvent',nextId);
+  const next=new URL(location.href);next.searchParams.set('event',nextId);
+  location.assign(next.toString());
  });
  wrap.append(label,select);hero.insertBefore(wrap,hero.querySelector('.sl-event-facts'));
  const kicker=hero.querySelector('.sl-kicker');if(kicker)kicker.textContent='SETLIST PREDICTION';
