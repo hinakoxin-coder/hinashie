@@ -136,6 +136,19 @@ class TestPipeline(unittest.TestCase):
             self.assertEqual(draft["processedSeconds"],60)
             self.assertEqual([a["model"] for a in draft["windows"]["0"]["attempts"]],[m.MODEL,m.MODEL,m.FALLBACK_MODEL])
             self.assertEqual(m.run(root,FakeYT(),Fallback(),smoke=True,max_requests=3)["attempted"],0)
+    def test_provider_outages_do_not_exhaust_window_review_budget(self):
+        class Unavailable(FakeGemini):
+            def analyze(self,v,w,recheck=False): raise m.ApiFailure(503,"temporary_unavailable")
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            for day in ("2026-12-24","2026-12-25","2026-12-26","2026-12-27"):
+                with patch.object(m,"day",return_value=day):
+                    self.assertEqual(m.run(root,FakeYT(),Unavailable(),max_requests=1)["attempted"],1)
+            with patch.object(m,"day",return_value="2026-12-28"):
+                self.assertEqual(m.run(root,FakeYT(),FakeGemini(),max_requests=1)["saved"],1)
+            draft=m.read(root/"drafts"/(V+".json"),{})
+            self.assertEqual(draft["processedSeconds"],60)
+            self.assertEqual(len(draft["windows"]["0"]["attempts"]),5)
     def test_model_fallback_not_for_quota(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)

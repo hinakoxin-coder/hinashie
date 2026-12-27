@@ -343,6 +343,9 @@ def reserve(path,video_seconds,clip_seconds,max_requests,max_seconds):
     ledger["requests"]+=1; ledger["reservedVideoSeconds"]+=video_seconds; ledger["requestedClipSeconds"]+=clip_seconds
     write(path,ledger); return True
 
+def is_temporary_attempt(attempt):
+    return attempt.get("status")=="failed" and any(attempt.get("reason", "").endswith(f"({code})") for code in (429,502,503,504,"network"))
+
 def run(root, youtube, gemini, *, max_requests=8, max_seconds=28800, smoke=False):
     inv_path=root/"inventory.json"; latest_path=root/"run-latest.json"; ledger_path=root/"quota.json"
     old=read(inv_path,{"schemaVersion":1,"videos":[]})
@@ -381,14 +384,20 @@ def run(root, youtube, gemini, *, max_requests=8, max_seconds=28800, smoke=False
                 fallback_smoke=(smoke and gemini.model==FALLBACK_MODEL and len(attempts)==2 and
                                 all(x.get("status")=="failed" and x.get("reason","").endswith("(503)") and x.get("model")==MODEL for x in attempts))
                 retry_smoke=(smoke and transient and len(attempts)==1) or fallback_smoke
-                if prior.get("status")=="model_reviewed" or len(attempts)>=MAX_ATTEMPTS or (prior.get("lastAttemptDay")==day() and not retry_smoke): continue
-                tasks.append((bool(prior.get("coverage")) and not retry_smoke,v,p,w))
-        tasks.sort(key=lambda t:t[0]) # first pass before retries; no silent deletion of gaps
+                if prior.get("status")=="model_reviewed": continue
+                # Provider outages/rate limits are not failures of the source material.
+                # Keep these windows eligible on another quota day, even after many 5xxs.
+                if sum(not is_temporary_attempt(a) for a in attempts)>=MAX_ATTEMPTS:
+                    deferred.append({"videoId":v["videoId"],"startSec":w["startSec"],"reason":"recheck_limit_needs_review"}); continue
+                if prior.get("lastAttemptDay")==day() and not retry_smoke: continue
+                tasks.append((bool(attempts) and not retry_smoke,v,p,w))
+        if not smoke: tasks.sort(key=lambda t:t[0]) # first pass before retries; no silent deletion of gaps
         report["queuedWindows"]=len(tasks); report["deferred"]=deferred
         if smoke: tasks=tasks[:1]
         else:
             # Reserve one opportunity for recheck per run even with large new backlog.
-            retry=next((t for t in tasks if t[0]),None)
+            pending_retries=[t for t in tasks if t[0]]
+            retry=min(pending_retries, key=lambda t:read(t[2],{}).get("windows",{}).get(str(t[3]["startSec"]),{}).get("lastAttemptDay", ""), default=None)
             if retry: tasks.remove(retry); tasks.insert(0,retry)
         report["analysisStatus"]="no_pending_windows" if not tasks else "running"
         for retry,v,p,w in tasks:
