@@ -1,11 +1,11 @@
-/* BUILD: v15.9-weekly-charts-20261226 */
+/* BUILD: v16-home-and-trip-20261227 */
 (() => {
   'use strict';
 
   if (document.getElementById('phSiteNav')) return;
 
   const PAGE_META = {
-    'main.html': ['ホーム','home'],
+    'main.html': ['福岡遠征','home'],
     'schedule.html': ['スケジュール','schedule'],
     'checklist.html': ['持ち物チェック','checklist'],
     'risk.html': ['リスク対策','risk'],
@@ -25,6 +25,7 @@
   const pathname = location.pathname.split('/').pop() || 'main.html';
   const [pageLabel,pageKey] = PAGE_META[pathname] || ['プロデューサー手帳','other'];
 
+  const tripPage = ['home','schedule','checklist','risk','map','feature'].includes(pageKey);
   const params = new URLSearchParams(location.search);
   const requested = params.get('user');
   const stored = localStorage.getItem('fukuokaActiveUser');
@@ -259,6 +260,43 @@
     <div class="ph-global-header-spacer" aria-hidden="true"></div>
   `;
 
+  // Keep the travel workspace separate from the general fan-site navigation.
+  const brand = root.querySelector('.ph-global-brand');
+  brand.href = internal('index.html');
+  brand.querySelector('.ph-global-brand-copy b').textContent = tripPage ? '福岡遠征プラン' : '初星学園プロデューサー手帳';
+  const drawerTitle = root.querySelector('.ph-nav-head-main b');
+  drawerTitle.textContent = tripPage ? '福岡遠征メニュー' : '初星学園プロデューサー手帳';
+  root.querySelector('.ph-global-header').setAttribute('aria-label',tripPage?'福岡遠征 共通ヘッダー':'サイト共通ヘッダー');
+  root.querySelector('.ph-nav-drawer').setAttribute('aria-label',tripPage?'福岡遠征 共通メニュー':'サイト共通メニュー');
+  const drawerMain = root.querySelector('.ph-nav-group');
+  const homeItem = drawerMain.querySelector('a');
+  homeItem.href = internal('index.html');
+  homeItem.dataset.active = 'false';
+  homeItem.querySelector('b').textContent = 'サイトトップ';
+  homeItem.querySelector('em').textContent = '初星学園プロデューサー手帳';
+  const tripItem = homeItem.cloneNode(true);
+  tripItem.href = internal(tripPage?'main.html':'fukuoka.html');
+  tripItem.dataset.active = active('home');
+  tripItem.querySelector('.ph-nav-icon').textContent = '✈';
+  tripItem.querySelector('b').textContent = tripPage?'遠征メニュー':'福岡遠征';
+  tripItem.querySelector('em').textContent = tripPage?'福岡遠征の手帳へ戻る':'遠征手帳を開く';
+  homeItem.after(tripItem);
+  const links = root.querySelector('.ph-global-links');
+  const tripLink = document.createElement('a');
+  tripLink.href = internal(tripPage?'main.html':'fukuoka.html');
+  tripLink.dataset.active = active('home');
+  tripLink.innerHTML = '✈ <b>遠征</b>';
+  links.prepend(tripLink);
+  if (!tripPage) {
+    links.querySelectorAll('a[href]').forEach(a => {
+      if (['schedule.html','checklist.html','map.html','risk.html'].includes(new URL(a.href).pathname.split('/').pop())) a.remove();
+    });
+    ['scheduleNavLink','checklistNavLink'].forEach(id=>root.querySelector('#'+id)?.remove());
+    ['mapNavLink','riskNavLink'].forEach(id=>root.querySelector('#'+id)?.closest('.ph-nav-group')?.remove());
+    root.querySelectorAll('a[href*="asobiticket"],a[href*="fukuoka.php"]').forEach(a=>a.remove());
+    root.querySelector('.ph-nav-help')?.remove();
+    root.querySelector('.ph-nav-foot').innerHTML = '<span>HATSUBOSHI PRODUCER HANDBOOK</span><small>初星学園プロデューサー手帳</small>';
+  }
   document.body.insertBefore(root, document.body.firstChild);
 
   // The selection screen deliberately has its own visual language. A short,
