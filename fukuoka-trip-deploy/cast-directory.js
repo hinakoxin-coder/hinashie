@@ -1,20 +1,20 @@
 /* Shared cast account registry. Keep X account IDs here for site features and scheduled updates. */
 window.HATSUBOSHI_CAST = Object.freeze([
-  {id:'aoi',name:'長月あおい',xHandle:'aoi___nagatsuki'},
-  {id:'nao',name:'小鹿なお',xHandle:'ojikanao0809'},
-  {id:'hikaru',name:'飯田ヒカル',xHandle:'Iida_Hikaru_828'},
-  {id:'reina',name:'川村玲奈',xHandle:'reina_kawamura6'},
-  {id:'yuri',name:'薄井友里',xHandle:'yuri_usui0515'},
-  {id:'kana',name:'花岩香奈',xHandle:'kana_hanaiwa'},
-  {id:'miya',name:'湊みや',xHandle:'miya_minato1216'},
-  {id:'mao',name:'伊藤舞音',xHandle:'mao_ito05'},
-  {id:'ayane',name:'松田彩音',xHandle:'Matsuda_Ayane7'},
-  {id:'tsumugi',name:'七瀬つむぎ',xHandle:'tsumugi_nanase'},
-  {id:'mashiro',name:'陽高真白',xHandle:'hitaka_mashiro'},
-  {id:'non',name:'春咲暖',xHandle:'Harusaki_non'},
-  {id:'yukari',name:'天音ゆかり',xHandle:'yukari_amane_'},
-  {id:'sayaka',name:'安倍彩野夏',xHandle:'abe_sayaka88'},
-  {id:'kazuki',name:'浅見香月',xHandle:'kzk_asami_0105'},
-  {id:'ayaka',name:'村田綾香',xHandle:'ayaka_M37'}
+  {"id":"aoi","name":"長月あおい","xHandle":"aoi___nagatsuki","role":"花海咲季 役","icon":"https://cimg.kgl-systems.io/camion/files/famitsu/7152/a2305db1d8d6da00d9e27caeca9155dce.jpg?x=767","characterIcon":"tier-assets/idol-saki.jpg","url":"cast.html?cast=aoi","sources":[{"name":"長月あおいのOne and Only","url":"https://www.onsen.ag/program/aoi"},{"name":"長月あおいのいたごち","url":"https://nicochannel.jp/nagatsuki/"},{"name":"いたごち公式X","url":"https://x.com/ngtk_itagochi"},{"name":"音泉祭り","url":"https://www.onsen.ag/sp/onsenfes2026/"}]},
+  {"id":"nao","name":"小鹿なお","xHandle":"ojikanao0809","role":"月村手毬 役","icon":"https://pbs.twimg.com/media/HKIaMJWbwAA7Uo0.jpg","characterIcon":"tier-assets/idol-temari.jpg","url":"cast.html?cast=nao"},
+  {"id":"hikaru","name":"飯田ヒカル","xHandle":"Iida_Hikaru_828","role":"藤田ことね 役","icon":"https://pbs.twimg.com/media/HKNtloVbcAAuM5p.jpg","characterIcon":"tier-assets/idol-kotone.jpg","url":"cast.html?cast=hikaru"},
+  {"id":"reina","name":"川村玲奈","xHandle":"reina_kawamura6","role":"篠澤広 役","icon":"https://pbs.twimg.com/media/HKIebpqagAAz-w0.jpg","characterIcon":"tier-assets/idol-hiro.jpg","url":"cast.html?cast=reina"},
+  {"id":"yuri","name":"薄井友里","xHandle":"yuri_usui0515","role":"姫崎莉波 役","icon":"https://pbs.twimg.com/media/HKIYJ3YawAAzDq6?format=jpg&name=large","characterIcon":"tier-assets/idol-rinami.jpg","url":"cast.html?cast=yuri"},
+  {"id":"kana","name":"花岩香奈","xHandle":"kana_hanaiwa","role":"葛城リーリヤ 役","icon":"https://pbs.twimg.com/media/HKIcUoIbMAAKnXI?format=jpg&name=large","characterIcon":"tier-assets/idol-lilja.jpg","url":"cast.html?cast=kana"},
+  {"id":"miya","name":"湊みや","xHandle":"miya_minato1216","role":"紫雲清夏 役","icon":"https://pbs.twimg.com/media/HKNtTfgagAAwG0x?format=jpg&name=large","characterIcon":"tier-assets/idol-sumika.png","url":"cast.html?cast=miya"},
+  {"id":"mao","name":"伊藤舞音","xHandle":"mao_ito05","role":"倉本千奈 役","icon":"https://pbs.twimg.com/media/HKIr3j_awAAUDjW?format=jpg&name=large","characterIcon":"tier-assets/idol-china.png","url":"cast.html?cast=maito"},
+  {"id":"ayane","name":"松田彩音","xHandle":"Matsuda_Ayane7","role":"花海佑芽 役","icon":"https://pbs.twimg.com/media/HKNsInTbAAAE340?format=jpg&name=large","characterIcon":"tier-assets/idol-ume.jpg","url":"cast.html?cast=ayane"},
+  {"id":"tsumugi","name":"七瀬つむぎ","xHandle":"tsumugi_nanase","role":"有村麻央 役","icon":"https://pbs.twimg.com/media/HKNiWgabwAANMUw?format=jpg&name=large","characterIcon":"tier-assets/idol-mao.jpg","url":"cast.html?cast=tsumugi"},
+  {"id":"mashiro","name":"陽高真白","xHandle":"hitaka_mashiro","role":"十王星南 役","icon":"https://pbs.twimg.com/media/HKiF8n5bsAAHid4?format=jpg&name=large","characterIcon":"tier-assets/idol-sena.png","url":"cast.html?cast=mashiro"},
+  {"id":"non","name":"春咲暖","xHandle":"Harusaki_non","role":"秦谷美鈴 役","icon":"https://pbs.twimg.com/media/HKIZ-GKbcAAG16O?format=jpg&name=large","characterIcon":"tier-assets/idol-misuzu.png","url":"cast.html?cast=non"},
+  {"id":"yukari","name":"天音ゆかり","xHandle":"yukari_amane_","role":"雨夜燕 役","icon":"https://pbs.twimg.com/media/HKNkwrQacAE1OYv.jpg:large","characterIcon":"tier-assets/idol-tsubame.jpg","url":"cast.html?cast=yukari"},
+  {"id":"sayaka","name":"安倍彩野夏","xHandle":"abe_sayaka88","role":"氷渡香名江 役","icon":"https://www.aoni.co.jp/search/items/abe-sayaka.jpg","characterIcon":"tier-assets/idol-kanae.png","url":"https://www.aoni.co.jp/search/abe-sayaka.html"},
+  {"id":"kazuki","name":"浅見香月","xHandle":"kzk_asami_0105","role":"賀陽燐羽 役","icon":"https://pbs.twimg.com/media/Gzu1LHkbcAACw67.jpg","characterIcon":"tier-assets/idol-rinwa.png","url":"cast.html?cast=katsuki"},
+  {"id":"ayaka","name":"村田綾香","xHandle":"ayaka_M37","role":"真城優 役","icon":"https://pbs.twimg.com/media/G1Ss81AbQAYoVyK?format=jpg&name=large","characterIcon":"tier-assets/idol-yu.png","url":"cast.html?cast=ayaka"}
 ].map(person=>Object.freeze({...person,xUrl:`https://x.com/${person.xHandle}`})));
 window.HATSUBOSHI_OFFICIAL = Object.freeze({name:'学園アイドルマスター公式',xHandle:'gkmas_official',xUrl:'https://x.com/gkmas_official'});
