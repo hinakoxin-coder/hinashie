@@ -7,3 +7,73 @@
 .calendar-title span,.schedule-list-head span{font:800 9px Manrope,system-ui;letter-spacing:.15em;color:#a9dce8}.calendar-title h3{font:800 clamp(30px,4vw,44px)/1 Manrope,system-ui;letter-spacing:-.04em;margin:8px 0}.calendar-title h3 em{color:#e4c47e;font-style:normal}.calendar-title p{font-size:11px;color:#d7e3f1;margin:0}.calendar-controls{display:flex;align-items:center;gap:7px}.calendar-controls button{width:38px;height:38px;border:1px solid #ffffff45;border-radius:11px;color:#fff;background:#ffffff12;font:700 22px Manrope,system-ui;cursor:pointer}.calendar-controls .calendar-today{width:auto;padding:0 12px;font:700 11px 'Zen Kaku Gothic New',system-ui}.calendar-controls button:hover{background:#ffffff2b}.calendar-controls button:focus-visible,.calendar-day:focus-visible{outline:3px solid #e4ae52;outline-offset:2px}
 .calendar-week,.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;padding-left:clamp(12px,2vw,26px);padding-right:clamp(12px,2vw,26px)}.calendar-week{padding-top:18px;padding-bottom:8px;color:#9aa8b9;text-align:center;font:800 10px Manrope,system-ui;letter-spacing:.08em}.calendar-week span:first-child{color:#e49cb1}.calendar-week span:last-child{color:#82abd3}.calendar-day,.calendar-blank{min-width:0;min-height:72px}.calendar-day{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid transparent;border-radius:13px;background:transparent;color:#344a68;font:800 14px Manrope,system-ui;cursor:pointer}.calendar-day:hover{background:#edf5fa}.calendar-day.is-today{border-color:#e5c88a}.calendar-day.is-selected{background:linear-gradient(145deg,#25476b,#314c78);color:#fff;box-shadow:0 7px 17px #273e6126}.calendar-day i{width:5px;height:5px;border-radius:50%;background:#e99983}.calendar-day small{font:700 9px 'Zen Kaku Gothic New',system-ui;color:#a7734f}.calendar-day.is-selected small{color:#f4dc9f}.calendar-selected{margin:20px clamp(12px,2vw,26px) 24px;border-top:1px solid #e1e8ef;padding-top:18px}.calendar-selected-head,.schedule-list-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.calendar-selected-head h4,.schedule-list-head h3{margin:0;font:800 16px Manrope,'Zen Kaku Gothic New',system-ui;color:#263b59}.calendar-selected-head span{font:800 9px Manrope,system-ui;color:#a3afbd;letter-spacing:.1em}.calendar-empty{font-size:12px;color:#8998aa;margin:15px 0}.calendar-selected .event-row{padding:14px 6px}.schedule-list{margin-top:40px}.schedule-list-head{padding-bottom:12px;border-bottom:1px solid #d8e1ec}.schedule-list-head span{color:#98a7b8}
 @media(max-width:600px){.calendar-card{border-radius:19px}.calendar-day,.calendar-blank{min-height:48px}.calendar-day{gap:2px;border-radius:9px;font-size:12px}.calendar-day small{font-size:8px}.calendar-week{gap:2px;font-size:9px}.calendar-grid{gap:2px}.calendar-controls button{width:34px;height:34px}.calendar-selected .event-row{grid-template-columns:66px minmax(0,1fr)}}
+
+/* Editorial style for full page information and schedule views. */
+.portal-page{background:linear-gradient(145deg,#fff 0%,#f3f9fc 58%,#fff7fa 100%);color:#1b2638}
+.portal-page .portal-section{position:relative;max-width:1240px;margin:0 auto;min-height:72vh;padding:clamp(72px,9vw,132px) clamp(20px,5.2vw,84px) 90px;background:transparent}
+.portal-page .portal-head{align-items:end;padding-bottom:24px;margin-bottom:0;border-bottom:1px solid #dce7ee}
+.portal-page .portal-head h2{color:#202b3b;font-size:clamp(38px,6vw,72px);letter-spacing:-.055em}
+.page-kicker{display:inline-block;margin-bottom:15px;color:#5d9eae;font:800 10px/1 Manrope,system-ui,sans-serif;letter-spacing:.2em}
+.portal-page .portal-head p{margin-top:10px;color:#7d8b9b;font-size:12px;letter-spacing:.1em}
+.portal-page .portal-link{color:#527e90;border:1px solid #d7e6ec;border-radius:999px;padding:11px 17px;background:#ffffffb8;transition:background .18s ease,transform .18s ease}
+.portal-page .portal-link:hover{background:#fff;transform:translateY(-2px)}
+.portal-page .portal-link span{margin-left:6px}
+.page-intro{margin:20px 0 30px;color:#708091;font-size:13px;line-height:1.8}
+.information-page .news-list{border-top:1px solid #dce7ee}
+.information-page .news-row{grid-template-columns:124px 112px minmax(0,1fr) 28px;gap:16px;padding:25px 14px;border-bottom:1px solid #dce7ee;transition:background .18s ease,padding .18s ease}
+.information-page .news-row:hover{padding-left:20px;background:#fff;border-radius:12px}
+.information-page .news-date{color:#627286;font-size:12px;letter-spacing:.03em}
+.information-page .news-tag{border:0;border-radius:999px;padding:6px 12px;color:#477d8e;background:#e6f4f8;font-size:10px;font-weight:800}
+.information-page .news-title{color:#27374a;font-size:15px}
+.information-page .news-arrow{color:#69a4b3}
+.info-filter{display:flex;flex-wrap:wrap;gap:9px;margin:28px 0 14px}
+.info-filter-button{appearance:none;border:1px solid #dce7ee;border-radius:999px;padding:9px 16px;background:#ffffffb8;color:#718091;font:700 11px 'Zen Kaku Gothic New',system-ui,sans-serif;cursor:pointer;transition:all .18s ease}
+.info-filter-button:hover{border-color:#9bc9d2;color:#397d91}
+.info-filter-button.is-active{border-color:#243e55;background:linear-gradient(110deg,#233d54,#42677b);color:#fff;box-shadow:0 5px 14px #19344a1c}
+.schedule-view-switch{display:inline-flex;gap:4px;margin:10px 0 28px;padding:5px;border:1px solid #d9e6ec;border-radius:999px;background:#fff;box-shadow:0 7px 20px #21455b0c}
+.schedule-view-switch button{appearance:none;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:10px 17px;background:transparent;color:#728091;font:700 12px 'Zen Kaku Gothic New',system-ui,sans-serif;cursor:pointer;transition:background .18s ease,color .18s ease}
+.schedule-view-switch button span{font-size:15px;line-height:1}
+.schedule-view-switch button.is-active{background:linear-gradient(110deg,#203b53,#467386);color:white;box-shadow:0 4px 12px #23415a24}
+.schedule-view-switch button:focus-visible,.info-filter-button:focus-visible{outline:3px solid #93d3df;outline-offset:3px}
+.schedule-view-panel[hidden]{display:none!important}
+.schedule-page .schedule-list{margin-top:0}
+.schedule-page .schedule-list-head{padding:0 2px 15px;border-bottom:1px solid #dce7ee}
+.schedule-page .schedule-list-head h3{font-size:17px;color:#29384a}
+.schedule-page .schedule-list-head span{color:#6e9faf}
+.schedule-page .event-row{grid-template-columns:94px minmax(0,1fr) 26px;gap:18px;padding:20px 12px;border-bottom:1px solid #dce7ee;transition:background .18s ease,padding .18s ease}
+.schedule-page .event-row:hover{padding-left:18px;background:#fff;border-radius:12px}
+.schedule-page .event-date{grid-template-columns:auto 1fr;align-items:baseline;gap:4px 8px;color:#30465d}
+.schedule-page .event-date small{grid-column:1/-1;color:#8997a7;font-size:10px;letter-spacing:.08em}
+.schedule-page .event-date b{font-size:25px;line-height:1.1;letter-spacing:-.04em}
+.schedule-page .event-copy{min-width:0}
+.schedule-page .event-copy .news-tag{margin-bottom:3px;border:0;background:#edf5f7;color:#4d8292}
+.schedule-page .event-copy strong{margin-top:5px;color:#26374a;font-size:14px;line-height:1.7}
+.schedule-page .event-copy small{margin-top:4px;color:#778697;font-size:11px;line-height:1.65}
+.schedule-page .event-row .news-arrow{color:#70a3b2}
+.schedule-page .calendar-card{border-color:#e1ebf0;border-radius:20px;background:#ffffffd9;box-shadow:0 18px 50px #294e610f}
+.schedule-page .calendar-bar{background:radial-gradient(circle at 88% 0,#a8dce72e,transparent 45%),linear-gradient(120deg,#263f56,#4f7787);border-radius:19px 19px 0 0}
+.schedule-page .calendar-title span{color:#c3e6ec}
+.schedule-page .calendar-title h3 em{color:#f0c7d2}
+.schedule-page .calendar-day.is-selected{background:linear-gradient(145deg,#31566d,#6e91a0);box-shadow:0 7px 17px #27465924}
+.schedule-page .calendar-day.is-today{border-color:#e9b9c3}
+@media(max-width:700px){
+ .portal-page .portal-section{padding:64px 20px 72px}
+ .portal-page .portal-head{gap:12px;padding-bottom:19px}
+ .portal-page .portal-head h2{font-size:38px}
+ .portal-page .portal-link{padding:9px 12px;font-size:10px}
+ .page-intro{font-size:12px}
+ .information-page .news-row{grid-template-columns:1fr auto;gap:8px 10px;padding:17px 8px}
+ .information-page .news-row:hover{padding-left:12px}
+ .information-page .news-date{grid-column:1;font-size:11px}
+ .information-page .news-tag{grid-column:2;grid-row:1}
+ .information-page .news-title{grid-column:1 / -1;font-size:14px}
+ .information-page .news-arrow{display:none}
+ .schedule-view-switch{margin-bottom:22px}
+ .schedule-view-switch button{padding:9px 14px;font-size:11px}
+ .schedule-page .event-row{grid-template-columns:70px minmax(0,1fr) 18px;gap:11px;padding:17px 5px}
+ .schedule-page .event-row:hover{padding-left:9px}
+ .schedule-page .event-date{display:block}
+ .schedule-page .event-date b{font-size:22px}
+ .schedule-page .event-copy strong{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.portal-page .portal-link,.information-page .news-row,.schedule-page .event-row,.schedule-view-switch button,.info-filter-button{transition:none}}
