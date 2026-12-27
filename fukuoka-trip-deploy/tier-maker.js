@@ -56,7 +56,7 @@
     { id:'murasame-shuka', name:'村雨 愁佳', cast:'', group:'100pro', image:'idol-icons/shuka.webp' },
     { id:'oboro', name:'おぼろ', cast:'', group:'100pro', image:'idol-icons/oboro.webp' },
     { id:'mizushima-serina', name:'水嶋 芹菜', cast:'', group:'100pro', image:'idol-icons/serina.webp' },
-    { id:'mystery-girl-100pro', name:'謎の少女', cast:'', group:'unknown', image:'' }
+    { id:'mystery-girl-100pro', name:'謎の少女', cast:'', group:'unknown', image:'idol-icons/mystery-girl.webp' }
   ];
   const CAST_ITEMS = [
     { id:'aoi', name:'長月あおい', role:'花海咲季 役', group:'hatsuboshi-idol', image:'https://pbs.twimg.com/media/HKNlOafbwAE9luy?format=jpg&name=large', focus:'50% 42%', zoom:1.55 },
