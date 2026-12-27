@@ -303,7 +303,9 @@ def run(root, youtube, gemini, *, max_requests=8, max_seconds=28800, smoke=False
                 last=attempts[-1] if attempts else {}
                 transient=last.get("status")=="failed" and any(last.get("reason","").endswith(f"({code})") for code in (502,503,504))
                 # Only one explicitly requested smoke retry on a provider 5xx on the same day.
-                retry_smoke=smoke and transient and len(attempts)==1
+                fallback_smoke=(smoke and gemini.model==FALLBACK_MODEL and len(attempts)==2 and
+                                all(x.get("status")=="failed" and x.get("reason","").endswith("(503)") and x.get("model")==MODEL for x in attempts))
+                retry_smoke=(smoke and transient and len(attempts)==1) or fallback_smoke
                 if prior.get("status")=="model_reviewed" or len(attempts)>=MAX_ATTEMPTS or (prior.get("lastAttemptDay")==day() and not retry_smoke): continue
                 tasks.append((bool(prior.get("coverage")) and not retry_smoke,v,p,w))
         tasks.sort(key=lambda t:t[0]) # first pass before retries; no silent deletion of gaps
@@ -368,7 +370,7 @@ def main():
     # This is an operator attestation, not an API-side billing check.
     free=os.environ.get("COMMU_FREE_TIER_CONFIRMED","").lower()=="true"
     report=run(args.root,YouTube(yt) if yt else None,Gemini(key,choose_model(args.root)) if key and free else None,
-               max_requests=2 if args.smoke else args.max_requests,max_seconds=args.max_seconds,smoke=args.smoke)
+               max_requests=3 if args.smoke else args.max_requests,max_seconds=args.max_seconds,smoke=args.smoke)
     print(json.dumps({k:report[k] for k in ("inventoryStatus","analysisStatus","attempted","saved","errors")},ensure_ascii=False))
     return 0 if report["inventoryStatus"]=="complete" and not report["errors"] else 1
 
