@@ -14,7 +14,7 @@ META_SONGS.forEach((x,n)=>{const key=String(x.title||'').normalize('NFKC').trim(
 const EVENTS=window.SETLIST_EVENT_REGISTRY?.events||[];
 const LEGACY_EVENT={id:'legacy:fukuoka-2026',title:'学園アイドルマスター LIVE TOUR -標- 福岡公演',date:'2026-09-06',venue:'福岡サンパレスホール'};
 const ACTIVE_EVENTS=[...EVENTS,LEGACY_EVENT];
-const selectedEventId=()=>new URLSearchParams(location.search).get('event')||localStorage.getItem('setlist:selectedEvent')||EVENTS[0]?.id||LEGACY_EVENT.id;
+const selectedEventId=()=>new URLSearchParams(location.search).get('event')||localStorage.getItem('setlist:selectedEvent')||EVENTS.find(e=>e.date>=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'}))?.id||EVENTS[0]?.id||LEGACY_EVENT.id;
 let activeEvent=ACTIVE_EVENTS.find(e=>e.id===selectedEventId())||EVENTS[0]||LEGACY_EVENT;
 let FIXED_META={title:activeEvent.title,date:activeEvent.date.replaceAll('-','.'),venue:activeEvent.venue};
 const ICON_DATA=window.IDOL_ICON_DATA||{};
