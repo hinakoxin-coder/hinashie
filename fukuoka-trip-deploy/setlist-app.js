@@ -20,13 +20,7 @@ const selectedEventId=()=>REGISTRY.resolveId(new URLSearchParams(location.search
 let activeEvent=ACTIVE_EVENTS.find(e=>e.id===selectedEventId())||ACTIVE_EVENTS.find(e=>REGISTRY.dateStatus(e)!=='held')||ACTIVE_EVENTS.at(-1);
 let FIXED_META={title:activeEvent.title,date:activeEvent.date.replaceAll('-','.'),venue:activeEvent.venue};
 const ICON_DATA=window.IDOL_ICON_DATA||{};
-const MEMBER_IMAGES={
- '花海咲季':ICON_DATA['花海咲季']?.url||'https://shop.asobistore.jp/simages/feature/gkmas_livetourshirube_fukuoka/img/idol/btn_saki.jpg',
- '月村手毬':ICON_DATA['月村手毬']?.url||'https://shop.asobistore.jp/simages/feature/gkmas_livetourshirube_fukuoka/img/idol/btn_temari.jpg',
- '藤田ことね':ICON_DATA['藤田ことね']?.url||'https://shop.asobistore.jp/simages/feature/gkmas_livetourshirube_fukuoka/img/idol/btn_kotone.jpg',
- '篠澤広':ICON_DATA['篠澤広']?.url||'https://shop.asobistore.jp/simages/feature/gkmas_livetourshirube_fukuoka/img/idol/btn_hiro.jpg',
- '雨夜燕':ICON_DATA['雨夜燕']?.url||'https://shop.asobistore.jp/simages/feature/gkmas_livetourshirube_fukuoka/img/idol/btn_tsubame.jpg'
-};
+const MEMBER_IMAGES=Object.fromEntries(Object.entries(ICON_DATA).map(([name,data])=>[name,data?.url||'']));
 const MEMBER_EXPORT_IMAGES={
  '花海咲季':'https://gakuen.idolmaster-official.jp/assets/img/footer/chara/saki/chara.png',
  '月村手毬':'https://gakuen.idolmaster-official.jp/assets/img/footer/chara/temari/chara.png',
