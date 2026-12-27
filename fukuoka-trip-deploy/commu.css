@@ -144,3 +144,5 @@
 @media(prefers-reduced-motion:reduce){.commu-tab{transition:none}}
 .commu-detail-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 4px}
 @media(max-width:760px){.commu-detail-overview{gap:6px}.commu-detail-overview .commu-stat{padding:10px 8px}.commu-detail-overview .commu-stat-label{font-size:10px}.commu-detail-overview .commu-stat-num{font-size:25px}.commu-detail-overview .commu-stat small{font-size:9px}}
+
+.commu-badge.ambiguity-low{background:#e3f1ec;color:#316c56}.commu-badge.ambiguity-medium{background:#fff1d9;color:#7d5a24}.commu-badge.ambiguity-high{background:#fae5e8;color:#9b4653}.commu-coverage-summary{margin:12px 0;display:grid;gap:8px}

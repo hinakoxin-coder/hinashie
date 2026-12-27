@@ -50,7 +50,7 @@ test("detail renders evidence, claim separation, source timestamp and unknown st
   assert.equal(cls(app,"inference").length,1);
   const ev=app.walk().find(e=>e.id==="evidence-e02");
   assert.equal(cls(ev,"commu-timestamp")[0].href,"https://www.youtube.com/watch?v=-RXnJy-lTLQ&t=90s");
-  assert.ok(app.textContent.includes("作中の場所: 未確認"));
+  assert.ok(!app.textContent.includes("作中の場所: 未確認"));
   const search=app.walk().find(e=>e.type==="search");search.value="寝具";search.listeners.input();
   assert.equal(cls(app,"commu-evidence").length,1);
 });
@@ -66,8 +66,8 @@ test("character route displays derived claims and rejects unknown ids",async()=>
 
 test("pilot explicitly displays modality gaps and source recheck link",async()=>{
   const {app}=await render("?commu=music-misuzu-kaisou-lullaby");
-  assert.ok(app.textContent.includes("字幕のみ"));
-  assert.ok(app.textContent.includes("再照合未実施"));
+  assert.ok(app.textContent.includes("曖昧度 中"));
+  assert.ok(!app.textContent.includes("再照合未実施"));
   assert.ok(app.textContent.includes("再確認が必要な区間"));
   assert.ok(app.walk().some(e=>e.href==="story-lab.html?draft=-RXnJy-lTLQ"));
 });
@@ -79,14 +79,14 @@ test("inventory and draft route remain clearly unverified",async()=>{
     ["commu/drafts/"+id+".json"]:{title:"テスト動画",durationSeconds:645,processedSeconds:60,gaps:[{startSec:60,endSec:645,reasons:["not_processed"]}],windows:{"0":{startSec:0,evidence:[{startSec:0,endSec:10,speaker:"テスト",paraphrase:"テスト用の要旨",wordingBasis:"audio_only",speakerBasis:"audio_only",visualCue:"",tone:"",uncertainty:"話者未確認"}]}}}
   };
   const list=await render("?view=episodes",fixtures);
-  assert.ok(list.app.textContent.includes("動画候補 1本"));
+  assert.ok(list.app.textContent.includes("コミュ候補 1本"));
   assert.ok(list.app.walk().some(e=>e.href==="story-lab.html?commu=music-misuzu-kaisou-lullaby"));
   const view=await render("?draft="+id,fixtures);
-  assert.ok(view.app.textContent.includes("AIによる観察候補"));
-  assert.ok(view.app.textContent.includes("未解析"));
-  assert.ok(view.app.textContent.includes("音声のみ"));
-  assert.ok(view.app.textContent.includes("話者未確認"));
-  assert.ok(view.app.walk().some(e=>e.href==="https://www.youtube.com/watch?v=-RXnJy-lTLQ&t=60s"));
+  assert.ok(view.app.textContent.includes("AI候補"));
+  assert.ok(view.app.textContent.includes("要再確認 1区間"));
+  assert.ok(view.app.textContent.includes("曖昧度 高"));
+  assert.ok(!view.app.textContent.includes("話者未確認"));
+  assert.ok(view.app.walk().some(e=>e.href==="https://www.youtube.com/watch?v=-RXnJy-lTLQ&t=0s"));
 });
 
 test("inventory category and state checkboxes filter actual candidate rows",async()=>{
@@ -137,4 +137,14 @@ test("knowledge search uses source and person filters without fabricating absenc
   assert.ok(cls(app,"commu-evidence").length>0);
   const empty=await render("?view=knowledge&person=saki&q=全くない検索語");
   assert.ok(empty.app.textContent.includes("存在しないという意味ではありません"));
+});
+
+test("commu queue excludes clips and unclassified videos",async()=>{
+ const {app}=await render("?view=episodes",{"commu/inventory.json":{scan:{status:"complete"},videos:[
+ {videoId:"abcdefghijk",title:"イベントコミュ 全話",category:"event",availability:"public",durationSeconds:1100},
+ {videoId:"12345678901",title:"イベントコミュ 切り抜き",category:"event",availability:"public",durationSeconds:200},
+ {videoId:"12345678902",title:"面白い場面",category:"unknown",availability:"public",durationSeconds:300}
+ ]}});
+ assert.equal(cls(app,"commu-queue-item").length,1);
+ assert.ok(!app.textContent.includes("面白い場面"));
 });

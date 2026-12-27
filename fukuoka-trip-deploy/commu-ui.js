@@ -6,8 +6,17 @@
   const labels={partial:"部分解析",needs_review:"確認待ち",verified:"確認済み",candidate:"AI候補",caption_supported:"字幕照合・要再確認",source_verified:"原資料確認済み",disputed:"照合保留"};
   const badge=(label,status="")=>$("span","commu-badge "+status,label);
   const statusBadge=s=>badge(labels[s]??"状態不明",s==="partial"?"partial":"verification-"+s);
+  // Ordinal ambiguity, not a numerical accuracy estimate. AI candidates never imply human verification.
+  const ambiguity=(level)=>badge("曖昧度 "+({low:"低",medium:"中",high:"高"}[level]??"中"),"ambiguity-"+level);
+  const curatedAmbiguity=e=>e.verification==="source_verified"?"low":e.verification==="disputed"?"high":"medium";
+  function draftAmbiguity(e,w){
+    if(e.uncertainty||["unclear","conflict"].includes(e.wordingBasis)||e.speakerBasis==="unclear")return "high";
+    if((w.gaps??[]).some(g=>g.startSec<e.endSec&&g.endSec>e.startSec))return "high";
+    return e.wordingBasis==="screen_audio_agree"&&e.speakerBasis==="screen_label"?"low":"medium";
+  }
+  const eligible=v=>v.commuEligible===true||(v.commuEligible==null&&catalog?.categories.some(c=>c.id===v.category)&&!v.possibleClip&&!/切り抜き|shorts|ショート|パロディ|名場面|反応集|ホーム会話/i.test(v.title??"")&&(v.durationSeconds==null||v.durationSeconds>=90)&&v.availability==="public");
   const link=(label,url,css="commu-link",external=false)=>{const a=$("a",css,label);a.href=url;if(external){a.target="_blank";a.rel="noopener noreferrer";}return a;};
-  const fetchJSON=async path=>{const r=await fetch(path+"?v=9",{cache:"no-cache"});if(!r.ok)throw Error("HTTP "+r.status+" – "+path);return r.json();};
+  const fetchJSON=async path=>{const r=await fetch(path+"?v=10",{cache:"no-cache"});if(!r.ok)throw Error("HTTP "+r.status+" – "+path);return r.json();};
   const para=(text,cls="")=>$("p",cls,text);
   const tags=items=>add($("div","commu-tags"),...items.map(t=>$("span","commu-tag",t)));
   const note=text=>para(text,"commu-note");
@@ -31,12 +40,10 @@
     const el=$("article","commu-evidence");el.id="evidence-"+e.id;
     const time=add($("div","commu-timecol"),link(M.time(e.startSec),M.videoUrl(ep.source.videoId,e.startSec),"commu-timestamp",true),$("small","", "〜 "+M.time(e.endSec)),$("small","","原動画 ↗"));
     const body=$("div");
-    add(body,meta(statusBadge(e.verification),$("span","",e.kind==="recollection"?"回想・会話":e.kind==="action"?"行動":"発言要旨")),$("h3","",e.scene),
+    add(body,meta(statusBadge(e.verification),ambiguity(curatedAmbiguity(e)),$("span","",e.kind==="recollection"?"回想・会話":e.kind==="action"?"行動":"発言要旨")),$("h3","",e.scene),
       add($("div","commu-tags"),personLink(e.speakerId??"unknown"),...e.targetIds.map(id=>personLink(id))),
-      para("発言者（判定）: "+name(e.speakerId)+" ／ 相手: "+(e.targetIds.map(name).join("、")||"不明"),"commu-note"),
       para(e.paraphrase),
-      add($("div","commu-source-signals"),note("文言の根拠: "+(sourceLabels[e.sourceSignals.wording]??"不明")+" ／ 映像: "+(visualLabels[e.sourceSignals.visualStatus]??"不明")),note("話者の根拠: "+e.sourceSignals.speakerBasis),note("表情・動き: "+(e.sourceSignals.visualNote??"未確認")+" ／ 口調: "+(e.sourceSignals.tone??"未確認")),e.sourceSignals.gapReason?warning(e.sourceSignals.gapReason):null),
-      note("作中の場所: "+(e.location??"未確認")+" ／ 作中の時点: "+(e.storyTime??"未確認")),
+      e.location||e.storyTime?note([e.location,e.storyTime].filter(Boolean).join(" ／ ")):null,
       e.mentionedIds.length?note("言及: "+e.mentionedIds.map(name).join("、")):null,tags(e.tags));
     add(el,time,body);return el;
   }
@@ -56,10 +63,10 @@
     const header=add($("header","commu-detail-head"),link("← コミュ一覧","story-lab.html?view=episodes"),meta(badge(categoryName(item.category)),statusBadge(item.reviewStatus)), $("h1","",item.title),para(item.summary,"commu-subtitle"));
     const source=add($("div","commu-panel"),$("h2","","出典"),para(ep.source.title),meta($("span","",ep.source.channelName),$("span","","公開 "+ep.source.publishedDate),$("span","",M.time(ep.source.durationSeconds))),
       link("元動画を見る ↗",M.videoUrl(ep.source.videoId),"commu-source-link",true),
-      note(ep.analysis.note),note(ep.coverage.note));
+      badge("原映像の再確認待ち","partial"));
     const persons=add($("div","commu-panel"),$("h2","","登場・言及人物"),add($("div","commu-tags"),...item.characterIds.map(personChip)),item.mentionedIds.length?add($("div","commu-tags"),$("span","commu-note","言及のみ"),...item.mentionedIds.map(personLink)):null,note("話者・場所・作中時点は根拠が不十分な場合、未確認として扱います。"));
     const facts=ep.claims.filter(c=>c.kind!=="inference"),interpretations=ep.claims.filter(c=>c.kind==="inference");
-    const right=add($("aside"),source,section("再確認が必要な区間",add($("div","commu-panel"),...ep.coverage.gaps.map(g=>gapCard(ep.source.videoId,g)),link("自動解析の記録を開く","story-lab.html?draft="+encodeURIComponent(ep.source.videoId)))),section("登場人物・関係",persons),section("発言から整理した情報",...facts.map(c=>claimCard(ep,c))),section("AI考察",...interpretations.map(c=>claimCard(ep,c))),section("確認・訂正履歴",add($("div","commu-panel"),...ep.corrections.map(c=>add($("div"),note(c.date),para(c.note))))));
+    const right=add($("aside"),source,section("再確認が必要な区間",add($("div","commu-panel"),badge("要再確認 "+ep.coverage.gaps.length+"区間","partial"),link("自動解析の記録を開く","story-lab.html?draft="+encodeURIComponent(ep.source.videoId)))),section("登場人物・関係",persons),section("発言から整理した情報",...facts.map(c=>claimCard(ep,c))),section("AI考察",...interpretations.map(c=>claimCard(ep,c))),section("確認・訂正履歴",add($("div","commu-panel"),...ep.corrections.map(c=>add($("div"),note(c.date),para(c.note))))));
     const sorted=[...ep.evidence].sort((a,b)=>a.startSec-b.startSec);
     const search=$("input","commu-search");search.type="search";search.placeholder="このコミュの発言・人物・タグを検索";search.setAttribute("aria-label","コミュ内検索");
     const list=$("div","commu-list"),count=$("div","commu-result-bar");
@@ -74,7 +81,7 @@
     if(location.hash){requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());}
   }
   const viewUrl=(v)=>"story-lab.html?view="+v;
-  const inventoryRows=()=>inventory?.videos??[];
+  const inventoryRows=()=>(inventory?.videos??[]).filter(eligible);
   const draftRows=()=>runReport?.drafts??[];
   const jst=value=>{const date=new Date(value);return value&&!Number.isNaN(date.getTime())?new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(date):"未取得";};
   const fmt=n=>Number(n).toLocaleString("ja-JP");
@@ -128,7 +135,7 @@
   function renderHome(){
     dashboard("home","ストーリー研究室","コミュを読み、発言の根拠をたどり、アイドルのことを知る。");
     const analyzed=draftRows().filter(d=>d.processedSeconds>0).length;
-    add(app,add($("div","commu-stats"),stat(catalog.episodes.length,"整理済みコミュ","部分整理を含む"),stat(evidenceCount(),"登録した根拠","出典時刻あり"),stat(inventoryRows().length,"収集動画候補","切り抜き・分類保留を含む"),stat(analyzed,"自動解析した動画","AI候補を含む")),
+    add(app,add($("div","commu-stats"),stat(catalog.episodes.length,"整理済みコミュ","部分整理を含む"),stat(evidenceCount(),"登録した根拠","出典時刻あり"),stat(inventoryRows().length,"収集動画候補","切り抜き・未分類を除外"),stat(analyzed,"自動解析した動画","AI候補を含む")),
       section("コミュを読む",...catalog.episodes.slice(0,3).map(listCard),catalog.episodes.length===0?empty("まだ整理済みのコミュがありません。"):null,link("すべてのコミュを見る →",viewUrl("episodes"),"commu-more-link")),
       section("種類から探す",categoryCards()),
       section("発言・テーマから探す",add($("div","commu-panel"),para("呼称、家族、好み、価値観など、コミュを横断して出典を探せます。"),link("根拠検索を開く →",viewUrl("knowledge"),"commu-primary-action"))),
@@ -222,7 +229,7 @@
       return !query||searchFields.some(f=>M.normalize(f).includes(query));
     }
     function card(r){
-      return add($("article","commu-evidence"),add($("div","commu-timecol"),link(M.time(r.startSec),M.videoUrl(r.videoId,r.startSec),"commu-timestamp",true),$("small","","〜 "+M.time(r.endSec))),add($("div"),meta(statusBadge(r.verification),badge(categoryName(r.category)),$("span","",r.publishedDate?"公開 "+r.publishedDate:"公開日不明")),link(r.title,detail(r),"commu-link"),$("h3","",r.speakerId?name(r.speakerId):r.speakerName||"話者未確認"),para(r.text),note("相手: "+(r.targetIds.map(name).join("、")||r.targetName||"未確認")+" ／ 言及: "+(r.mentionedIds.map(name).join("、")||r.mentionedName||"未確認")),note("作中時点: "+(r.storyTime||"未確認")+" ／ 場所: "+(r.location||"未確認")),tags(r.topics.map(t=>index.topics.find(x=>x.id===t)?.label).filter(Boolean))));
+      return add($("article","commu-evidence"),add($("div","commu-timecol"),link(M.time(r.startSec),M.videoUrl(r.videoId,r.startSec),"commu-timestamp",true),$("small","","〜 "+M.time(r.endSec))),add($("div"),meta(statusBadge(r.verification),ambiguity(r.ambiguity??curatedAmbiguity(r)),badge(categoryName(r.category)),$("span","",r.publishedDate?"公開 "+r.publishedDate:"公開日不明")),link(r.title,detail(r),"commu-link"),$("h3","",r.speakerId?name(r.speakerId):r.speakerName||"話者未確認"),para(r.text),note("相手: "+(r.targetIds.map(name).join("、")||r.targetName||"未確認")+" ／ 言及: "+(r.mentionedIds.map(name).join("、")||r.mentionedName||"未確認")),note("作中時点: "+(r.storyTime||"未確認")+" ／ 場所: "+(r.location||"未確認")),tags(r.topics.map(t=>index.topics.find(x=>x.id===t)?.label).filter(Boolean))));
     }
     function paint(){
       const hits=rows.filter(matches).sort((a,b)=>(b.publishedDate??"").localeCompare(a.publishedDate??"")||a.startSec-b.startSec),ids=new Set(hits.map(r=>r.id));
@@ -241,11 +248,11 @@
     dashboard("collection","収集・解析状況","動画の収集、映像解析、再確認の進捗を管理する。");
     const rows=inventoryRows(),drafts=draftRows(),seconds=drafts.reduce((n,d)=>n+(d.processedSeconds??0),0);
     const diagnosticLabel=v=>({passed:"成功",failed:"失敗",started:"実行中",response_unverified:"応答のみ確認",response_accepted:"入力応答あり"}[v]??"未実行");
-    add(app,add($("div","commu-stats"),stat(rows.length,"動画候補","メタデータ取得数"),stat(drafts.length,"解析試行","失敗を含む"),stat(drafts.filter(d=>d.processedSeconds>0).length,"解析済み動画","部分解析を含む"),stat(seconds,"解析対象秒数","AIによる処理記録")),
+    add(app,add($("div","commu-stats"),stat(rows.length,"コミュ候補","本編のみ"),stat(drafts.length,"解析試行","失敗を含む"),stat(drafts.filter(d=>d.processedSeconds>0).length,"解析済み動画","部分解析を含む"),stat(seconds,"解析対象秒数","AIによる処理記録")),
       section("実行状況",add($("div","commu-panel commu-run-status"),
         meta(badge(inventory?.scan?.status==="complete"?"動画一覧を取得":"取得状態未確認"),badge(runReport?.analysisStatus==="stopped_on_error"?"映像解析：再試行待ち":"映像解析：実行状況",runReport?.analysisStatus==="stopped_on_error"?"partial":"")),
         para("最終収集・解析実行 "+jst(runReport?.finishedAt)+" JST"),
-        note("毎日 04:35 JST ／ 無料枠・リクエスト上限内で動作"),
+        note("毎日 17:20・04:35 JST ／ 1日あたり共通の無料枠上限"),
         diagnostic?note("接続診断: 文字入力 "+diagnosticLabel(diagnostic.textStatus)+" ／ 動画入力 "+diagnosticLabel(diagnostic.videoStatus)+"（"+jst(diagnostic.finishedAt)+" JST）"):null,
         diagnostic?.videoError?note("動画エラー: "+diagnostic.videoError):null,
         mediaDiagnostic?note("軽量モデル診断: テスト映像 "+diagnosticLabel(mediaDiagnostic.inlineStatus)+" ／ YouTube URL "+diagnosticLabel(mediaDiagnostic.urlStatus)+"（"+jst(mediaDiagnostic.finishedAt)+" JST）"):null,
@@ -254,20 +261,20 @@
         runReport?.analysisStatus==="stopped_on_error"?warning("動画入力が失敗しました。取得済みのメタデータと根拠は保存されており、未確認区間は次回再試行します。"):null,
         ...(runReport?.errors??[]).map(e=>add($("div","commu-gap"),link("解析エラーの記録："+M.time(e.startSec),"story-lab.html?draft="+encodeURIComponent(e.videoId)),note(e.reason))))),
       section("種類別の収集状況",categoryCards()),
-      section("収集元",add($("div","commu-panel"),link(catalog.sources[0].name,catalog.sources[0].url,"commu-source-link",true),note("投稿一覧は作品全体の正確なコミュ数とは一致しません。分類保留も保持しています。"))),
+      section("収集元",add($("div","commu-panel"),link(catalog.sources[0].name,catalog.sources[0].url,"commu-source-link",true),note("表示・解析は分類済みコミュ本編のみ。切り抜き・未分類は対象外。"))),
       link("全動画候補を確認 →",viewUrl("episodes")+"#inventory","commu-primary-action"));
   }
   function renderQueue(initialCategory=null){
     const area=$("div","commu-panel commu-queue");
     if(!inventory){add(area,note("動画一覧の取得結果がありません。"));return section("動画候補",area);}
     const rows=inventoryRows(),draftMap=new Map(draftRows().map(d=>[d.videoId,d])),curated=new Map(catalog.episodes.map(e=>[e.sourceVideoId,e]));
-    add(area,note("動画候補 "+fmt(rows.length)+"本。タイトルによる暫定分類で、未解析・切り抜きも含みます。"));
+    add(area,note("コミュ候補 "+fmt(rows.length)+"本（切り抜き・未分類は対象外）"));
     const search=$("input","commu-search");search.type="search";search.placeholder="動画名・タイトルで検索";search.setAttribute("aria-label","収集動画名で検索");
     const list=$("div","commu-list"),count=$("div","commu-result-bar");let limit=20;
     const cats=new Set(initialCategory?[initialCategory]:[]), states=new Set();
     const more=$("button","commu-source-link commu-more","さらに表示");more.type="button";
     const choices=(title,opts,set)=>add($("fieldset"),$("legend","",title),add($("div","commu-filter-row"),...opts.map(([id,label])=>choice(id,label,set,()=>{limit=20;paint();}))));
-    const categoryFilter=choices("動画の分類",[...catalog.categories,{id:"unknown",label:"分類保留"}].map(c=>[c.id,c.label+" "+fmt(rows.filter(v=>v.category===c.id).length)]),cats);
+    const categoryFilter=choices("動画の分類",catalog.categories.map(c=>[c.id,c.label+" "+fmt(rows.filter(v=>v.category===c.id).length)]),cats);
     const statusFilter=choices("解析状態",[["not_started","未試行"],["attempted","解析試行あり"],["processed","一部以上解析済み"],["needs_recheck","要再確認"]],states);
     const paint=()=>{const q=M.normalize(search.value);const matches=rows.filter(v=>{
       if(q&&!M.normalize(v.title).includes(q))return false;
@@ -282,7 +289,7 @@
       const d=draftMap.get(v.videoId),saved=curated.get(v.videoId),status=saved?"部分整理あり":!d?"未試行":d.processedSeconds>0?"AI解析候補":"解析未成功";
       const titleLink=link(v.title,saved?M.detailUrl(saved.id):"story-lab.html?draft="+encodeURIComponent(v.videoId),"commu-queue-title");
       return add($("article","commu-queue-item"),add($("div","commu-queue-body"),meta(badge(categoryName(v.category)),badge(status,d&&d.processedSeconds===0?"partial":""),$("span","",M.time(v.durationSeconds))),add($("h3",""),titleLink),
-        note((v.publishedAt?.slice(0,10)??"公開日不明")+(v.possibleClip?" ／ 切り抜き候補":"")+(d?" ／ 解析 "+M.time(d.processedSeconds??0)+" ／ 要確認 "+d.gapCount+"区間":""))),
+        note((v.publishedAt?.slice(0,10)??"公開日不明")+(d?" ／ 解析 "+M.time(d.processedSeconds??0)+" ／ 要確認 "+d.gapCount+"区間":""))),
         add($("div","commu-queue-actions"),link("原動画 ↗",M.videoUrl(v.videoId),"commu-source-link",true),link(saved?"コミュを読む":"記録を見る",saved?M.detailUrl(saved.id):"story-lab.html?draft="+encodeURIComponent(v.videoId),"commu-source-link")));}):[empty("該当する動画候補がありません。")]));
     more.hidden=matches.length<=limit;};search.addEventListener("input",()=>{limit=20;paint();});more.addEventListener("click",()=>{limit+=20;paint();});paint();
     add(area,search,add($("div","commu-filters"),categoryFilter,statusFilter),count,list,more);const s=section("動画候補",area);s.id="inventory";return s;
@@ -298,14 +305,12 @@
     }
     dashboard("episodes",d.title,"自動解析記録");
     add(app,link("← コミュ一覧",viewUrl("episodes")),add($("div","commu-panel"),meta(badge(categoryName(d.category??v?.category)),badge(d.processedSeconds>0?"AI解析候補":"解析未成功","partial")),para("解析済み "+M.time(d.processedSeconds??0)+" / "+M.time(d.durationSeconds)),link("原動画を見る ↗",M.videoUrl(id),"commu-source-link",true)),
-      warning("AIによる観察候補。原映像の人手確認は未実施です。未処理区間と不明箇所は別に表示します。"),
+      add($("div","commu-panel commu-coverage-summary"),meta(badge("AI候補"),badge("要再確認 "+(d.gaps??[]).length+"区間","partial")),para("解析範囲 "+Math.round(100*(d.processedSeconds??0)/Math.max(1,d.durationSeconds??1))+"%"),note("曖昧度は映像・音声・話者の照合状況を示します。低でも原映像の人手確認前です。")),
       section("発言・映像の観察候補",!Object.values(d.windows??{}).some(w=>w.evidence?.length)?empty("映像解析による観察記録はまだありません。"):null,...Object.values(d.windows??{}).sort((a,b)=>a.startSec-b.startSec).flatMap(w=>(w.evidence??[]).map(e=>
         add($("article","commu-evidence"),add($("div","commu-timecol"),link(M.time(e.startSec),M.videoUrl(id,e.startSec),"commu-timestamp",true),$("small","","〜 "+M.time(e.endSec))),
-          add($("div"),meta(badge("AI候補"),badge(sourceLabels[e.wordingBasis]??"未確認")),$("h3","",e.speaker||"話者不明"),para(e.paraphrase),
-            e.phrase?para("短い文言候補（要原動画確認）: "+e.phrase):null,note("相手: "+(e.target||"未確認")+" ／ 言及: "+(e.mentioned||"なし・未確認")),
-            note("話者根拠: "+(speakerLabels[e.speakerBasis]??"未確認")+" ／ 場面: "+(e.scene||"未確認")),note("表情・動作: "+(e.visualCue||"未確認")+" ／ 口調: "+(e.tone||"未確認")),
-            note("場所: "+(e.location||"未確認")+" ／ 作中時点: "+(e.storyTime||"未確認")),e.uncertainty?warning(e.uncertainty):null))))),
-      section("再確認・未解析区間",...(d.gaps??[]).map(g=>gapCard(id,g))));
+          add($("div"),meta(badge("AI候補"),ambiguity(draftAmbiguity(e,w))),$("h3","",e.speaker||"話者不明"),para(e.paraphrase),
+            e.target||e.mentioned?note([e.target?"相手: "+e.target:null,e.mentioned?"言及: "+e.mentioned:null].filter(Boolean).join(" ／ ")):null,
+            e.scene||e.storyTime||e.location?note([e.scene,e.storyTime,e.location].filter(Boolean).join(" ／ ")):null))))));
   }
   async function main(){
     [catalog,people,inventory,runReport,diagnostic,mediaDiagnostic]=await Promise.all([fetchJSON("commu/catalog.json"),fetchJSON("commu/characters.json"),optionalJSON("commu/inventory.json"),optionalJSON("commu/run-latest.json"),optionalJSON("commu/diagnostic.json"),optionalJSON("commu/media-diagnostic.json")]);

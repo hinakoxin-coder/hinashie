@@ -12,6 +12,7 @@ def video(vid=V,duration=645):
 class FakeYT:
     def __init__(self,fail=False): self.fail=fail
     def get(self,resource,**p):
+        if resource=="playlists": return {"items":[]}
         if resource=="channels": return {"items":[{"contentDetails":{"relatedPlaylists":{"uploads":"UUtest"}}}]}
         if resource=="playlistItems":
             if p.get("pageToken") and self.fail: raise m.ApiFailure(429,"quota")
@@ -47,6 +48,28 @@ class TestPipeline(unittest.TestCase):
         self.assertEqual(m.classify("SSRサポカ『テスト』コミュまとめ"),"support")
         self.assertEqual(m.seconds("PT1H5M30S"),3930)
         self.assertIsNone(m.seconds("no"))
+    def test_only_commu_not_shorts_or_unclassified(self):
+        self.assertTrue(m.commu_candidate(video()))
+        self.assertFalse(m.commu_candidate(video()|{"category":"unknown"}))
+        self.assertFalse(m.commu_candidate(video()|{"title":"楽曲コミュ 切り抜き"}))
+        self.assertFalse(m.commu_candidate(video(duration=34)))
+        self.assertFalse(m.commu_candidate(video()|{"possibleClip":True}))
+    def test_interleave_categories_before_multiple_windows(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"draft.json";w=m.windows(645)
+            tasks=[(False,video()|{"category":c},p,a) for c in m.PRIORITY for a in w[:2]]
+            ordered=m.fair_order(tasks,8)
+            self.assertEqual([t[1]["category"] for t in ordered[:5]],list(m.PRIORITY))
+    def test_playlist_requires_story_title_not_just_membership(self):
+        class Playlist:
+            def get(self,res,**kw):
+                if res=="playlists":return {"items":[{"id":"event-list","snippet":{"title":"イベントコミュ"}}]}
+                return {"items":[{"contentDetails":{"videoId":V}},{"contentDetails":{"videoId":V2}}]}
+        rows={V:video()|{"category":"unknown","title":"学マス 全話まとめ"},V2:video(V2)|{"category":"unknown","title":"かわいいところ"}}
+        self.assertEqual(m.playlist_categories(Playlist(),rows),2)
+        self.assertEqual(rows[V]["category"],"event")
+        self.assertEqual(rows[V2]["category"],"unknown")
+
     def test_partition(self):
         w=m.windows(645)
         self.assertEqual(len(w),11);self.assertEqual(w[-1]["endSec"],645)

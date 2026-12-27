@@ -1,5 +1,6 @@
 /* Shared news and schedules. Linked application rounds use registrationId/registrationIds. Each ticket round stores verified endpoints; never infer missing dates. */
 window.HATSUBOSHI_INFO = [
+  {"date":"2026-12-28","category":"サイト更新","title":"「ストーリー研究室」を追加しました","source":"初星学園プロデューサー手帳","url":"updates/story-lab-20261228.html","eventDetail":"コミュ本編の自動解析・人物事典・出典付き横断検索を公開。切り抜きは対象外。"},
   {"date":"2026-12-27","category":"サイト更新","title":"LIVE ARCHIVEに20公演の映像を追加しました","source":"初星学園プロデューサー手帳","url":"updates/live-archive-videos-20261227.html","eventDetail":"初陣・初星学園大運動会・The 1st／2nd Period・LIVE TOUR -標- など計20公演の映像を新規追加"},
   {"date":"2026-12-27","category":"サイト更新","title":"INFORMATION・SCHEDULEを大幅アップデートしました","source":"初星学園プロデューサー手帳","url":"updates/information-schedule-renewal-20261227.html","eventDetail":"全16名の出演キャストのイベント・ラジオ・配信・チケットなどの予定を追加・拡充"},
   {"date":"2026-08-28","category":"配信","title":"陽高真白のにこにこあふたーぱーてぃー","source":"Sony Music Artists公式","url":"https://www.sma.co.jp/s/sma/news/detail/114935?ima=0000","eventDate":"2027-02-05","eventTime":"21:00","eventLabel":"陽高真白のにこにこあふたーぱーてぃー","eventDetail":"誕生日イベント後の生配信","castIds":["mashiro"],"eventId":"event-2-2027-02-05","registrationIds":["mashiro-stream"],"registrationCoverage":"partial"},

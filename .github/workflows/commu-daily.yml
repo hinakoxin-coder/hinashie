@@ -1,7 +1,8 @@
 name: Commu collection and multimodal evidence
 on:
   schedule:
-    # 04:35 JST, separate from cast/event monitoring.
+    # 17:20 JST (after Pacific midnight); 04:35 JST resume only within same free daily budget.
+    - cron: '20 8 * * *'
     - cron: '35 19 * * *'
   workflow_dispatch:
     inputs:

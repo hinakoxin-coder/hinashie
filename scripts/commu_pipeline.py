@@ -24,7 +24,7 @@ PILOT = "-RXnJy-lTLQ"
 MODEL = "gemini-helium"
 FALLBACK_MODEL = "gemini-3.8-flash"
 LITE_MODEL = "gemini-3.5-flash-lite"
-VERSION = "2026-12-28-v1"
+VERSION = "2026-12-28-v2"
 VIDEO_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
 CATEGORIES = {
     "hatsuboshi": r"初星コミュ|初星編|初星学園コミュ",
@@ -33,6 +33,8 @@ CATEGORIES = {
     "music": r"楽曲コミュ|楽曲ストーリー",
     "support": r"サポートコミュ|サポートカード|サポカ.*コミュ",
 }
+PRIORITY = ("event","affection","music","support","hatsuboshi")
+CLIP_PATTERN = re.compile(r"切り抜き|shorts|ショート(?:動画|切り抜き)?|パロディ|名場面|反応集|ボイスまとめ|ホーム会話|カワイイところ|かわいいところ",re.I)
 MAX_DAY_SECONDS = 28800
 WINDOW = 60
 OVERLAP = 3
@@ -90,6 +92,62 @@ def classify(title):
     matches = [key for key, expr in CATEGORIES.items() if re.search(expr, title, re.I)]
     return matches[0] if len(matches) == 1 else "unknown"
 
+def commu_candidate(v):
+    """Only recognized story videos, never generic uploads, shorts or highlights."""
+    return (v.get("availability")=="public" and (v.get("durationSeconds") or 0)>=90
+            and v.get("category") in PRIORITY and not v.get("possibleClip")
+            and not CLIP_PATTERN.search(v.get("title","")))
+
+def playlist_categories(api,records):
+    # Use the channel's categorized playlists to discover otherwise ambiguous full stories.
+    # Playlist membership alone does not establish that a video is a full commu.
+    refs={}
+    def pages(resource,**params):
+        token=None;seen=set()
+        while True:
+            page=api.get(resource,**params,**({"pageToken":token} if token else {}))
+            yield page.get("items",[])
+            token=page.get("nextPageToken")
+            if not token:return
+            if token in seen:raise ApiFailure("pagination","repeated_playlist_page")
+            seen.add(token)
+    for items in pages("playlists",part="snippet",channelId=CHANNEL,maxResults=50):
+        for item in items:
+            title=item.get("snippet",{}).get("title","");cat=classify(title)
+            if cat not in PRIORITY or CLIP_PATTERN.search(title):continue
+            for videos in pages("playlistItems",part="contentDetails",playlistId=item["id"],maxResults=50):
+                for v in videos:
+                    vid=v.get("contentDetails",{}).get("videoId")
+                    if vid not in records:continue
+                    refs.setdefault(vid,[]).append({"playlistId":item["id"],"title":title,"category":cat})
+    for vid,row in records.items():
+        row["commuPlaylists"]=refs.get(vid,[])
+        if row.get("category")=="unknown":
+            cats={p["category"] for p in refs.get(vid,[])}
+            if len(cats)==1 and re.search(r"コミュ|全話|話まとめ|話\s*まとめ|エピソード|第[０-９0-9]+話",row.get("title","")):
+                row["category"]=next(iter(cats));row["categoryBasis"]="commu_playlist_and_title"
+    return sum(bool(v.get("commuPlaylists")) for v in records.values())
+
+def fair_order(tasks,max_requests):
+    """Interleave prioritized categories; advance existing videos before starting later ones.
+    Give a retry one reserved slot but do not let a retry block all new work at the start."""
+    pending={cat:[] for cat in PRIORITY}
+    retries=[]
+    for task in tasks:
+        if task[0]:retries.append(task)
+        else:pending[task[1]["category"]].append(task)
+    ordered=[]
+    while any(pending.values()):
+        for cat in PRIORITY:
+            if pending[cat]:ordered.append(pending[cat].pop(0))
+    retries.sort(key=lambda t:read(t[2],{}).get("windows",{}).get(str(t[3]["startSec"]),{}).get("lastAttemptDay",""))
+    if retries:
+        # With one request, preserve oldest unresolved interval; with more, reserve a late slot.
+        pos=min(len(ordered),max(0,max_requests-1))
+        ordered[pos:pos]=retries[:1]
+        ordered.extend(retries[1:])
+    return ordered
+
 def inventory_scan(api, previous):
     records = {x["videoId"]: dict(x) for x in previous.get("videos", [])}
     seen = set()
@@ -123,7 +181,7 @@ def inventory_scan(api, previous):
                     records[vid] = {**old,"title":sn["title"],"category":classify(sn["title"]),
                         "publishedAt":sn.get("publishedAt"),"durationSeconds":duration,
                         "availability":availability,"metadataStatus":"youtube_api",
-                        "possibleClip":bool(re.search(r"切り抜き|shorts|ショート",sn["title"],re.I))}
+                        "possibleClip":bool(CLIP_PATTERN.search(sn["title"]))}
                     scan["resolved"] += 1
             token = page.get("nextPageToken")
             if not token: break
@@ -133,6 +191,11 @@ def inventory_scan(api, previous):
             if vid not in seen: row["availability"]="not_in_current_uploads"
             elif row["availability"]=="pending_metadata": row["availability"]="metadata_unavailable"
         scan["status"]="complete"
+        try:
+            scan["playlistMatched"]=playlist_categories(api,records)
+            scan["playlistStatus"]="complete"
+        except (ApiFailure,KeyError,IndexError,TypeError):scan["playlistStatus"]="unavailable"
+        for row in records.values():row["commuEligible"]=bool(commu_candidate(row))
     except (ApiFailure, KeyError, IndexError, TypeError) as exc:
         scan["reason"] = str(exc) if isinstance(exc,ApiFailure) else "unexpected_youtube_response"
     scan["listed"]=len(seen)
@@ -168,7 +231,7 @@ def build_prompt(video, w, recheck=False):
 映像の名前表示・セリフ欄・表情・動作と音声を照合。各発言や描写の要旨を細かく分ける。
 話者名は画面表示を優先、外見だけで確定しない。表示された名前が判読できない場合は話者を不明とし、推測で既知人物に寄せない。詩花と100プロの村雨愁佳は別人物であり、名前欄を確認せずに同一視しない。相手・言及欄は可能なら表示名そのものを記載し、呼称や一人称は発言要旨に残す。相手、言及、場所、作中時点、否定、推量、程度、冗談、口調、誰の認識かを保持。
 visualCueは実際に見える動作/表情のみ、toneは観測された言い方のみ。内心を捏造しない。不明な内容は空文字、根拠の不確かさをuncertaintyへ。
-画面の文言・話者・音声が確認できなければunclear等を明示。発言があるのに要旨が欠けた場合はcoverage.noteに明記。
+画面の文言・話者・音声が確認できなければunclear等を明示。発言があるのに要旨が欠けた場合はcoverage.noteに明記。言い回しの詳細（丁寧語、愛称・皮肉、言い淀み、呼び方の揺れ）はtoneやuncertaintyに記録する。正確な語が聞き取れない・読めない部分はその理由・該当範囲をuncertainty/coverage.noteで明示し、推測で補完しない。
 セリフの逐語書き起こしや歌詞の出力は禁止。要旨は独自の言い換え。phraseは話し方や口癖で重要、かつ文字と音声が一致する時のみ10文字以内の短い語句、通常は空文字。連続するセリフは引用しない。歌・歌詞・特徴的音楽は解析対象から除外。
 全体を要約するのではなく各区間の根拠を調べる。JSONのみ。{"再確認: 話者や文言が前回判定できなかった可能性に特に注目。" if recheck else ""}"""
 
@@ -429,10 +492,12 @@ def run(root, youtube, gemini, *, max_requests=8, max_seconds=28800, smoke=False
             report["analysisStatus"]="not_enabled_or_key_missing"; return report
         if report["inventoryStatus"]!="complete":
             report["analysisStatus"]="inventory_not_complete"; return report
-        rows=[v for v in inv["videos"] if v.get("availability")=="public" and v.get("durationSeconds") and not v.get("possibleClip")]
+        rows=[v for v in inv["videos"] if commu_candidate(v)]
+        report["eligibleVideoCount"]=len(rows)
+        report["excludedVideoCount"]=len(inv["videos"])-len(rows)
         if smoke: rows=[v for v in rows if v["videoId"]==PILOT]
-        # Pilot first; then known commu before unknown candidates, newest first.
-        rows.sort(key=lambda v:(v["videoId"]!=PILOT,v["category"]=="unknown"))
+        # One active title per category is preferred, rather than abandoning started titles.
+        rows.sort(key=lambda v:(PRIORITY.index(v["category"]),not bool(read(root/"drafts"/(v["videoId"]+".json"),{}).get("windows")),v["videoId"]!=PILOT if v["category"]=="music" else False))
         tasks=[]; deferred=[]
         for v in rows:
             if v["durationSeconds"]>max_seconds:
@@ -458,21 +523,20 @@ def run(root, youtube, gemini, *, max_requests=8, max_seconds=28800, smoke=False
                     deferred.append({"videoId":v["videoId"],"startSec":w["startSec"],"reason":"recheck_limit_needs_review"}); continue
                 if prior.get("lastAttemptDay")==day() and not retry_smoke: continue
                 tasks.append((bool(attempts) and not retry_smoke,v,p,w))
-        if not smoke: tasks.sort(key=lambda t:t[0]) # first pass before retries; no silent deletion of gaps
+        if not smoke: tasks=fair_order(tasks,max_requests)
         report["queuedWindows"]=len(tasks); report["deferred"]=deferred
         if smoke: tasks=tasks[:1]
-        else:
-            # Reserve one opportunity for recheck per run even with large new backlog.
-            pending_retries=[t for t in tasks if t[0]]
-            retry=min(pending_retries, key=lambda t:read(t[2],{}).get("windows",{}).get(str(t[3]["startSec"]),{}).get("lastAttemptDay", ""), default=None)
-            if retry: tasks.remove(retry); tasks.insert(0,retry)
         report["analysisStatus"]="no_pending_windows" if not tasks else "running"
         consecutive_timeouts=0
         for retry,v,p,w in tasks:
             d=read(p,empty_draft(v)); key=str(w["startSec"]); prior=d["windows"].get(key,{})
             # Conservative: provider may count full source duration even when clipped.
             if not reserve(ledger_path,v["durationSeconds"],w["clipEndSec"]-w["clipStartSec"],max_requests,max_seconds):
-                report["analysisStatus"]="local_budget_reached"; break
+                ledger=read(ledger_path,{})
+                if ledger.get("requests",0)>=max_requests:
+                    report["analysisStatus"]="local_budget_reached"; break
+                report["analysisStatus"]="local_budget_reached"
+                continue
             report["attempted"]+=1
             attempt={"at":now(),"quotaDate":day(),"model":gemini.model,"transport":getattr(gemini,"transport","interactions"),"fps":3 if retry else 2}
             try:
