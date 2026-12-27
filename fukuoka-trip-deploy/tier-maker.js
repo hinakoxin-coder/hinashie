@@ -34,7 +34,8 @@
     { id:'hatsuboshi-idol', label:'初星学園 アイドル科' },
     { id:'kyokugetsu', label:'極月学園' },
     { id:'hatsuboshi-general', label:'初星学園 普通科' },
-    { id:'hatsuboshi-teacher', label:'初星学園 教師' }
+    { id:'hatsuboshi-teacher', label:'初星学園 教師' },
+    { id:'100pro', label:'100プロ' }
   ];
   const IDOL_ORDER = ['花海咲季','月村手毬','藤田ことね','有村麻央','葛城リーリヤ','倉本千奈','紫雲清夏','篠澤広','姫崎莉波','花海佑芽','秦谷美鈴','十王星南','雨夜燕'];
   const LOCAL_IDOL_IMAGES = {
@@ -50,7 +51,11 @@
     { id:'gekka', name:'白草月花', cast:'芹澤 優', group:'kyokugetsu', image:'tier-assets/idol-gekka.png', focus:'50% 28%', zoom:1.08 },
     { id:'yu', name:'真城優', cast:'村田 綾香', group:'hatsuboshi-general', image:'tier-assets/idol-yu.png', focus:'50% 26%', zoom:1.08 },
     { id:'kanae', name:'氷渡香名江', cast:'安倍 彩野夏', group:'hatsuboshi-idol', image:'tier-assets/idol-kanae.png', focus:'50% 26%', zoom:1.08 },
-    { id:'asari', name:'根緒 亜紗里', cast:'古賀 葵', group:'hatsuboshi-teacher', image:'tier-assets/idol-asari.png', focus:'50% 30%', zoom:1.04 }
+    { id:'asari', name:'根緒 亜紗里', cast:'古賀 葵', group:'hatsuboshi-teacher', image:'tier-assets/idol-asari.png', focus:'50% 30%', zoom:1.04 },
+    { id:'murasame-shuka', name:'村雨 愁佳', cast:'', group:'100pro', image:'' },
+    { id:'oboro', name:'おぼろ', cast:'', group:'100pro', image:'' },
+    { id:'mizushima-serina', name:'水嶋 芹菜', cast:'', group:'100pro', image:'' },
+    { id:'mystery-girl-100pro', name:'謎の少女', cast:'', group:'100pro', image:'' }
   ];
   const CAST_ITEMS = [
     { id:'aoi', name:'長月あおい', role:'花海咲季 役', group:'hatsuboshi-idol', image:'https://pbs.twimg.com/media/HKNlOafbwAE9luy?format=jpg&name=large', focus:'50% 42%', zoom:1.55 },
@@ -214,7 +219,7 @@
       accent:item.color || '#d4af37'
     }));
     const extra=EXTRA_IDOL_ITEMS.map(item=>({
-      id:`idol-${item.id}`, mode:'idols', name:item.name, sub:`${item.cast} 役`,
+      id:`idol-${item.id}`, mode:'idols', name:item.name, sub:item.cast ? `${item.cast} 役` : (item.id==='mystery-girl-100pro' ? '???' : ''),
       category:groupLabel(item.group), group:item.group, image:item.image,
       focus:item.focus||'50% 50%', zoom:item.zoom||1, accent:'#d4af37'
     }));
