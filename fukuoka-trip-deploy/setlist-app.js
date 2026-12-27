@@ -414,6 +414,7 @@ function initEventPicker(){
   updateTabs();
   const q=(search?.value||'').normalize('NFKC').trim().toLocaleLowerCase('ja-JP');
   const rows=ACTIVE_EVENTS.filter(e=>(scope==='all'||(scope==='upcoming'?REGISTRY.dateStatus(e,now)!=='held':REGISTRY.dateStatus(e,now)==='held'))&&(!q||[e.title,e.series,e.day,e.date,e.venue].join(' ').normalize('NFKC').toLocaleLowerCase('ja-JP').includes(q)));
+  // Group by series, then by venue/date block. DAY1 always precedes DAY2.
   const groups=new Map();
   for(const e of rows){
    const key=e.seriesId||e.series;
@@ -421,10 +422,26 @@ function initEventPicker(){
    groups.get(key).events.push(e);
   }
   const sorted=[...groups.values()].sort((x,y)=>{
-   const dx=Math.max(...x.events.map(e=>Date.parse(e.date))),dy=Math.max(...y.events.map(e=>Date.parse(e.date)));
-   return scope==='past'?dy-dx:Math.min(...x.events.map(e=>Date.parse(e.date)))-Math.min(...y.events.map(e=>Date.parse(e.date)));
+   const first=g=>g.events.reduce((d,e)=>e.date<d?e.date:d,'9999-12-31');
+   const last=g=>g.events.reduce((d,e)=>e.date>d?e.date:d,'0000-01-01');
+   return scope==='past'?last(y).localeCompare(last(x)):first(x).localeCompare(first(y));
   });
-  list.innerHTML=sorted.length?sorted.map(g=>'<section class="sl-event-group"><header><strong>'+esc(g.name)+'</strong><span>'+g.events.length+'公演</span></header><div class="sl-event-cards">'+g.events.sort((x,y)=>scope==='past'?y.date.localeCompare(x.date):x.date.localeCompare(y.date)).map(e=>'<button type="button" class="sl-event-card'+(e.id===activeEvent.id?' selected':'')+'" data-pick-event="'+esc(e.id)+'" aria-current="'+(e.id===activeEvent.id?'true':'false')+'"><span class="sl-event-card-day">'+esc(e.day||'公演')+'</span><span class="sl-event-card-body"><strong>'+esc(e.date.replaceAll('-','.'))+'</strong><small>'+esc(e.venue||'会場未登録')+'</small></span><span class="sl-event-card-action">'+(e.id===activeEvent.id?'選択中':'選択')+'</span></button>').join('')+'</div></section>').join(''):'<p class="sl-event-empty">該当する公演はありません。</p>';
+  const dayOrder=e=>{const m=String(e.day||'').match(/DAY\\s*(\\d+)/i);return m?Number(m[1]):99};
+  const cards=items=>items.sort((x,y)=>x.date.localeCompare(y.date)||dayOrder(x)-dayOrder(y)).map(e=>
+   '<button type="button" class="sl-event-card'+(e.id===activeEvent.id?' selected':'')+'" data-pick-event="'+esc(e.id)+'" aria-current="'+(e.id===activeEvent.id?'true':'false')+'"><span class="sl-event-card-day">'+esc(e.day||'公演')+'</span><span class="sl-event-card-body"><strong>'+esc(e.date.replaceAll('-','.'))+'</strong><small>'+esc(e.venue||'会場未登録')+'</small></span><span class="sl-event-card-action">'+(e.id===activeEvent.id?'選択中':'選択')+'</span></button>'
+  ).join('');
+  const sections=sorted.map(g=>{
+   const locations=new Map();
+   for(const e of g.events){
+    const venue=e.venue||'会場未登録';
+    if(!locations.has(venue))locations.set(venue,[]);
+    locations.get(venue).push(e);
+   }
+   const blocks=[...locations.entries()].sort((a,b)=>a[1][0].date.localeCompare(b[1][0].date));
+   const body=blocks.map(([venue,items])=>'<div class="sl-event-venue"><div class="sl-event-venue-label"><strong>'+esc(venue)+'</strong><small>'+items.length+'公演</small></div><div class="sl-event-cards">'+cards(items)+'</div></div>').join('');
+   return '<section class="sl-event-group"><header><strong>'+esc(g.name)+'</strong><span>'+g.events.length+'公演</span></header>'+body+'</section>';
+  });
+  list.innerHTML=sections.length?sections.join(''):'<p class="sl-event-empty">該当する公演はありません。</p>';
   $$('[data-pick-event]').forEach(btn=>btn.addEventListener('click',()=>{
    const id=btn.dataset.pickEvent;
    if(!REGISTRY.get(id))return;
