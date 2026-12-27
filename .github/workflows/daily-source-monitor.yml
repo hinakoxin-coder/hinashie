@@ -1,0 +1,57 @@
+name: Daily official source monitor
+on:
+  schedule:
+    # 06:35 JST; leave time for the 08:00 AI discovery task.
+    - cron: '35 21 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/daily-source-monitor.yml'
+      - 'scripts/monitor-sources.py'
+      - 'tests/test_monitor_sources.py'
+permissions:
+  contents: write
+concurrency:
+  group: daily-source-monitor
+  cancel-in-progress: false
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate source registry and monitor behavior
+        run: |
+          python -m unittest discover -s tests -p test_monitor_sources.py -v
+          python scripts/monitor-sources.py --plan
+      - name: Fetch public sources and detect changes
+        run: python scripts/monitor-sources.py
+      - name: Save machine-readable poll results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/source-monitor-state.json reports/source-monitor-queue.json reports/source-monitor-latest.json reports/source-monitor-index.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Poll public cast and Gakumas sources"
+          # Avoid replacing edits made by the AI or user while crawling.
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - name: Upload run reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-monitor-reports
+          path: |
+            reports/source-monitor-latest.json
+            reports/source-monitor-index.json
+            reports/source-monitor-queue.json
+          if-no-files-found: warn
+          retention-days: 14
