@@ -1,6 +1,21 @@
 // BUILD: v5.54-fukui-day2-cache-bump-20260821
 (()=>{'use strict';
 const H=window.LIVE_HISTORY||{members:[],events:[]},MASTER=(window.SETLIST_SOURCE||{}).songs||[],ARCHIVE_META=(window.ARCHIVE_SONG_META||{}).songs||[];
+// STEP 5: Archive performance details remain in LIVE_HISTORY; identity and
+// public concert metadata come from the shared registry, keyed by stable ID.
+const CONCERT_REGISTRY=window.LIVE_EVENT_REGISTRY;
+if(CONCERT_REGISTRY){
+ for(const event of H.events||[]){
+  const canonical=CONCERT_REGISTRY.get(event.id);
+  if(!canonical||canonical.actualSetlistId!==event.id)continue;
+  event.series=canonical.series;
+  event.seriesId=canonical.seriesId||event.seriesId;
+  event.day=canonical.day;
+  event.date=canonical.date;
+  event.venue=canonical.venue||event.venue;
+  event.sourceUrl=canonical.officialUrl||event.sourceUrl;
+ }
+}
 // Share the same verified local portraits as the tier maker.
 const TIER_PORTRAITS={
  saki:'jpg',temari:'jpg',kotone:'jpg',mao:'jpg',lilja:'jpg',china:'png',sumika:'png',
