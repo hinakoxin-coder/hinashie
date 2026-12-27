@@ -160,6 +160,14 @@ class TestPipeline(unittest.TestCase):
             self.assertEqual(r["wordingSamples"],22)
             self.assertEqual(m.run(root,None,FakeGemini(),refresh=False)["attempted"],0)
 
+    def test_empty_markers_and_real_missing_detail(self):
+        w=m.windows(645)[0];raw=result(w)
+        raw["evidence"][0]["uncertainty"]="特になし。"
+        for c in raw["coverage"]:c["missingDetail"]="なし"
+        self.assertEqual(m.validate_result(raw,w)["evidence"][0]["phrase"],"テスト")
+        raw["coverage"][0]["missingDetail"]="話者名の一部が隠れた"
+        self.assertFalse(m.validate_result(raw,w)["evidence"][0]["phrase"])
+        self.assertNotIn("村雨",m.build_prompt(video(),w))
     def test_short_interval_of_long_video_fits(self):
         with tempfile.TemporaryDirectory() as d:
             r=m.run(Path(d),FakeYT(),FakeGemini(),max_seconds=63)
@@ -183,7 +191,7 @@ class TestPipeline(unittest.TestCase):
             root=Path(d)
             m.run(root,FakeYT(),FakeGemini(),smoke=True)
             p=root/"drafts"/(V+".json");draft=m.read(p,{})
-            w=draft["windows"]["0"];w.pop("wordingVersion");w["evidence"][0]["phrase"]=""
+            w=draft["windows"]["0"];w.pop("wordingVersion");w["attempts"][0].pop("parserVersion");w["evidence"][0]["phrase"]=""
             m.write(p,draft)
             r=m.run(root,FakeYT(),FakeGemini(),max_requests=4)
             self.assertEqual(m.read(p,{})["windows"]["0"]["evidence"][0]["phrase"],"テスト")

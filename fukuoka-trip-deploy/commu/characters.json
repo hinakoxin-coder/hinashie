@@ -13,70 +13,90 @@
     {
       "id": "temari",
       "name": "月村手毬",
-      "aliases": [],
+      "aliases": [
+        "手毬"
+      ],
       "legacyId": "temari",
       "legacyProfileVerified": false
     },
     {
       "id": "kotone",
       "name": "藤田ことね",
-      "aliases": [],
+      "aliases": [
+        "ことね"
+      ],
       "legacyId": "kotone",
       "legacyProfileVerified": false
     },
     {
       "id": "hiro",
       "name": "篠澤広",
-      "aliases": [],
+      "aliases": [
+        "広"
+      ],
       "legacyId": "hiro",
       "legacyProfileVerified": false
     },
     {
       "id": "rinami",
       "name": "姫崎莉波",
-      "aliases": [],
+      "aliases": [
+        "莉波"
+      ],
       "legacyId": "rinami",
       "legacyProfileVerified": false
     },
     {
       "id": "lilja",
       "name": "葛城リーリヤ",
-      "aliases": [],
+      "aliases": [
+        "リーリヤ"
+      ],
       "legacyId": "lilja",
       "legacyProfileVerified": false
     },
     {
       "id": "sumika",
       "name": "紫雲清夏",
-      "aliases": [],
+      "aliases": [
+        "清夏"
+      ],
       "legacyId": "sumika",
       "legacyProfileVerified": false
     },
     {
       "id": "china",
       "name": "倉本千奈",
-      "aliases": [],
+      "aliases": [
+        "千奈"
+      ],
       "legacyId": "china",
       "legacyProfileVerified": false
     },
     {
       "id": "ume",
       "name": "花海佑芽",
-      "aliases": [],
+      "aliases": [
+        "佑芽"
+      ],
       "legacyId": "ume",
       "legacyProfileVerified": false
     },
     {
       "id": "mao",
       "name": "有村麻央",
-      "aliases": [],
+      "aliases": [
+        "麻央"
+      ],
       "legacyId": "mao",
       "legacyProfileVerified": false
     },
     {
       "id": "sena",
       "name": "十王星南",
-      "aliases": [],
+      "aliases": [
+        "星南"
+      ],
       "legacyId": "sena",
       "legacyProfileVerified": false
     },
@@ -92,28 +112,36 @@
     {
       "id": "tsubame",
       "name": "雨夜燕",
-      "aliases": [],
+      "aliases": [
+        "燕"
+      ],
       "legacyId": "tsubame",
       "legacyProfileVerified": false
     },
     {
       "id": "kanae",
       "name": "氷渡香名江",
-      "aliases": [],
+      "aliases": [
+        "香名江"
+      ],
       "legacyId": "kanae",
       "legacyProfileVerified": false
     },
     {
       "id": "rinwa",
       "name": "賀陽燐羽",
-      "aliases": [],
+      "aliases": [
+        "燐羽"
+      ],
       "legacyId": "rinwa",
       "legacyProfileVerified": false
     },
     {
       "id": "yu",
       "name": "真城優",
-      "aliases": [],
+      "aliases": [
+        "優"
+      ],
       "legacyId": "yu",
       "legacyProfileVerified": false
     },

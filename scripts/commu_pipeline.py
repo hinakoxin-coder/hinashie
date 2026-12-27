@@ -25,7 +25,7 @@ PILOT = "-RXnJy-lTLQ"
 MODEL = "gemini-helium"
 FALLBACK_MODEL = "gemini-3.8-flash"
 LITE_MODEL = "gemini-3.5-flash-lite"
-VERSION = "2026-12-28-v3"
+VERSION = "2026-12-28-v4"
 VIDEO_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
 CATEGORIES = {
     "hatsuboshi": r"初星コミュ|初星編|初星学園コミュ",
@@ -222,7 +222,7 @@ def string_enum(*values): return {"type":"string","enum":list(values)}
 S={"type":"string"}; I={"type":"integer"}
 COVERAGE_SCHEMA = obj({"startSec":I,"endSec":I,"frames":string_enum("readable","unclear","unavailable"),
     "audio":string_enum("clear","unclear","unavailable"),"dialogue":string_enum("present","none","uncertain"),
-    "note":S})
+    "missingDetail":S})
 EVIDENCE_SCHEMA = obj({"startSec":I,"endSec":I,"speaker":S,"speakerBasis":string_enum("screen_label","visual_audio","audio_only","unclear"),
     "target":S,"mentioned":S,"scene":S,"location":S,"storyTime":S,"paraphrase":S,
     "wordingBasis":string_enum("screen_audio_agree","screen_only","audio_only","conflict","unclear","not_applicable"),
@@ -235,14 +235,15 @@ def build_prompt(video, w, recheck=False):
     expected=[(a-off,b-off) for a,b in bins(w)]
     return f"""学園アイドルマスターのコミュの根拠を抽出する。これは {w['clipStartSec']}〜{w['clipEndSec']} 秒の映像と音声。
 対象はクリップ内相対秒 {w['startSec']-off}〜{w['endSec']-off}、周辺3秒は話の文脈だけ。
+自由記述は全て日本語。coverage.missingDetailとuncertaintyは実際の欠落・読めない文字・矛盾だけを記入し、問題がなければ必ず空文字。場面の説明や要約はここに書かない。
 必ず相対秒（クリップ冒頭0秒）で記録。coverageは正確に次の区間を全て返す: {expected}。
 映像の名前表示・セリフ欄・表情・動作と音声を照合。各発言や描写の要旨を細かく分ける。
-話者名は画面表示を優先、外見だけで確定しない。表示された名前が判読できない場合は話者を不明とし、推測で既知人物に寄せない。詩花と100プロの村雨愁佳は別人物であり、名前欄を確認せずに同一視しない。相手・言及欄は可能なら表示名そのものを記載し、呼称や一人称は発言要旨に残す。相手、言及、場所、作中時点、否定、推量、程度、冗談、口調、誰の認識かを保持。
+話者名は画面表示を優先、外見だけで確定しない。表示された名前が判読できない場合は話者を不明とし、推測で既知人物に寄せない。話者名を勝手にフルネームに補わず、毎回、現在のゲーム画面の話者ラベルをそのまま読む。別の発言者や言及先を混同しない。相手・言及欄は可能なら表示名そのものを記載し、呼称や一人称は発言要旨に残す。相手、言及、場所、作中時点、否定、推量、程度、冗談、口調、誰の認識かを保持。
 visualCueは実際に見える動作/表情のみ、toneは観測された言い方のみ。内心を捏造しない。不明な内容は空文字、根拠の不確かさをuncertaintyへ。
-画面の文言・話者・音声が確認できなければunclear等を明示。発言があるのに要旨が欠けた場合はcoverage.noteに明記。言い回しの詳細（丁寧語、愛称・皮肉、言い淀み、呼び方の揺れ）はtoneやuncertaintyに記録する。正確な語が聞き取れない・読めない部分はその理由・該当範囲をuncertainty/coverage.noteで明示し、推測で補完しない。
+画面の文言・話者・音声が確認できなければunclear等を明示。発言があるのに要旨が欠けた場合はcoverage.missingDetailに明記。言い回しの詳細（丁寧語、愛称・皮肉、言い淀み、呼び方の揺れ）はtoneやuncertaintyに記録する。正確な語が聞き取れない・読めない部分はその理由・該当範囲をuncertainty/coverage.missingDetailで明示し、推測で補完しない。
 発言ごとに、画面の台詞欄と名前欄を読み、音声と区別して確認する。toneには実際の自称・呼称（誰が誰をどう呼ぶか）、語尾、敬語の切替、言い直し、間、笑い等の観察を簡潔に残す。複数回の証拠なしに口癖と断定しない。
 この区間で最も人物理解につながる一箇所を選び、phraseに画面から正確に読めた短いセリフまたは連続した原文の一部を24文字以内で抜き出す。句読点・表記・語尾・伸ばし・ためらいもそのまま、引用符を足さない。phraseKindは自称self、呼びかけaddress、語尾ending、特徴語habit、言い淀みhesitation、その他other。画面と音声が一致ならscreen_audio_agree、声のない台詞で表示だけ明瞭ならscreen_only。読めない、音声のみ、食い違い、話者不明ならphraseは空、phraseKindはnone、uncertaintyに理由と時刻。推測や要旨を原文にしない。引用対象に選ばなかった他の発言はphraseを空、phraseKindをnoneとし、要旨・口調を個別に残す。連続した台本は作らない。歌・歌詞・音楽は抽出しない。
-全体を要約するのではなく各区間の根拠を調べる。JSONのみ。{"再確認: 話者や文言が前回判定できなかった可能性に特に注目。" if recheck else ""}"""
+phraseは絶対に創作しない。判読できる場合は特に自分や相手をどう呼んだかがわかる短い原文を選ぶ。再生時刻は指定の範囲内に限定し、境界をまたぐ発言は範囲内だけを記録。JSONのみ。{"再確認: 話者や文言が前回判定できなかった可能性に特に注目。" if recheck else ""}"""
 
 class Gemini:
     def __init__(self, key, model=MODEL):
@@ -391,6 +392,10 @@ def clean_text(v,limit):
     if not isinstance(v,str): return ""
     return v.strip()[:limit]
 
+def optional_note(value,limit):
+    text=clean_text(value,limit)
+    return "" if text.casefold().rstrip("。.") in ("なし","無し","特になし","特に無し","問題なし","該当なし","none","n/a","null","-") else text
+
 def validate_result(raw,w):
     """Strict ranges, bins, gaps and observation distinctions. Never human verified."""
     if not isinstance(raw,dict) or not isinstance(raw.get("coverage"),list) or not isinstance(raw.get("evidence"),list):
@@ -411,6 +416,10 @@ def validate_result(raw,w):
         s,t=e["startSec"]+offset,e["endSec"]+offset
         if not a<=s<t<=b: invalid=True; continue
         out={k:clean_text(e.get(k),limit) for k,limit in {"speaker":50,"target":80,"mentioned":100,"scene":120,"location":60,"storyTime":60,"paraphrase":220,"visualCue":150,"tone":100,"uncertainty":150}.items()}
+        for k in ("uncertainty","mentioned","target","tone"):
+            out[k]=optional_note(out[k],150)
+        if not re.search(r"[ぁ-んァ-ヶ一-龥]",out["paraphrase"]):
+            out["uncertainty"]=out["uncertainty"] or "language_unconfirmed"
         for field,enum in (("speakerBasis",EVIDENCE_SCHEMA["properties"]["speakerBasis"]["enum"]),
              ("wordingBasis",EVIDENCE_SCHEMA["properties"]["wordingBasis"]["enum"]),
              ("speechKind",EVIDENCE_SCHEMA["properties"]["speechKind"]["enum"])):
@@ -443,7 +452,7 @@ def validate_result(raw,w):
         if any(e["speakerBasis"]!="screen_label" and e["speechKind"]!="action" for e in ev): reasons.append("speaker_unconfirmed")
         if any(e["wordingBasis"]!="screen_audio_agree" and e["speechKind"]!="action" for e in ev): reasons.append("wording_unconfirmed")
         if any(e["uncertainty"] for e in ev): reasons.append("model_uncertainty")
-        note=clean_text(c.get("note"),180)
+        note=optional_note(c.get("missingDetail",c.get("note")),180)
         if note: reasons.append("model_note")
         if invalid: reasons.append("invalid_evidence_range_or_shape")
         coverage.append({"startSec":s,"endSec":t,"frames":frames if frames in ("readable","unclear","unavailable") else "unavailable",
@@ -459,7 +468,7 @@ def validate_result(raw,w):
         else: selected=True
     if not selected and any(e["speechKind"]=="speech" for e in evidence) and not gaps:
         gaps.append({"startSec":a,"endSec":b,"reasons":["wording_sample_missing"]})
-    return {"coverage":coverage,"evidence":evidence,"gaps":gaps,"wordingVersion":1,"status":"needs_recheck" if gaps else "model_reviewed"}
+    return {"coverage":coverage,"evidence":evidence,"gaps":gaps,"wordingVersion":2,"status":"needs_recheck" if gaps else "model_reviewed"}
 
 def prefer_retry(prior,new):
     if not prior.get("coverage"):return True
@@ -545,10 +554,13 @@ def run(root, youtube, gemini, *, max_requests=None, max_seconds=MAX_DAY_SECONDS
                 fallback_smoke=(smoke and gemini.model==FALLBACK_MODEL and len(attempts)==2 and
                                 all(x.get("status")=="failed" and x.get("reason","").endswith("(503)") and x.get("model")==MODEL for x in attempts))
                 retry_smoke=(smoke and transient and len(attempts)==1) or fallback_smoke
-                if prior.get("status")=="model_reviewed":
-                    if not smoke and not prior.get("wordingVersion") and any(e.get("speechKind")=="speech" for e in prior.get("evidence",[])):
-                        upgrades.append((True,v,p,w))
+                if (not smoke and prior.get("coverage") and prior.get("wordingVersion",0)<2
+                    and any(e.get("speechKind")=="speech" for e in prior.get("evidence",[]))
+                    and not any(e.get("phrase") for e in prior.get("evidence",[]))
+                    and not any(a.get("parserVersion")==VERSION for a in attempts)):
+                    upgrades.append((True,v,p,w))
                     continue
+                if prior.get("status")=="model_reviewed": continue
                 # Provider outages/rate limits are not failures of the source material.
                 # Keep these windows eligible on another quota day, even after many 5xxs.
                 if sum(not is_temporary_attempt(a) for a in attempts)>=MAX_ATTEMPTS:
@@ -558,6 +570,8 @@ def run(root, youtube, gemini, *, max_requests=None, max_seconds=MAX_DAY_SECONDS
         if not smoke:
             tasks=fair_order(tasks,min(max_requests or 6,6))
             # Backfill existing observations once, without losing earlier evidence.
+            upgrades.sort(key=lambda t:(t[1]["videoId"]!=PILOT,
+                not any("お姉ちゃん" in e.get("paraphrase","") for e in read(t[2],{})["windows"][str(t[3]["startSec"])].get("evidence",[]))))
             tasks[0:0]=upgrades
         report["queuedWindows"]=len(tasks); report["deferred"]=deferred
         if smoke: tasks=tasks[:1]
@@ -581,7 +595,7 @@ def run(root, youtube, gemini, *, max_requests=None, max_seconds=MAX_DAY_SECONDS
                 report["analysisStatus"]="local_budget_reached"
                 continue
             report["attempted"]+=1
-            attempt={"at":now(),"quotaDate":day(),"model":gemini.model,"transport":getattr(gemini,"transport","interactions"),"fps":3 if retry else 2}
+            attempt={"at":now(),"quotaDate":day(),"parserVersion":VERSION,"model":gemini.model,"transport":getattr(gemini,"transport","interactions"),"fps":3 if retry else 2}
             try:
                 extracted=validate_result(gemini.analyze(v,w,retry),w)
                 attempt["status"]=extracted["status"]
@@ -589,7 +603,7 @@ def run(root, youtube, gemini, *, max_requests=None, max_seconds=MAX_DAY_SECONDS
                 if not prefer_retry(prior,extracted):
                     attempt["status"]="retry_not_improved"
                     merged=dict(prior)
-                    merged["wordingVersion"]=1
+                    merged["wordingVersion"]=2
                     if prior.get("status")=="model_reviewed" and not any(e.get("phrase") for e in prior.get("evidence",[])):
                         merged["gaps"]=extracted["gaps"] or [{"startSec":w["startSec"],"endSec":w["endSec"],"reasons":["wording_sample_missing"]}]
                         merged["status"]="needs_recheck"
