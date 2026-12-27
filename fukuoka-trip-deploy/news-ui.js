@@ -12,17 +12,26 @@ const performers=x=>{
  return result.filter((p,i)=>result.findIndex(q=>q.name===p.name)===i);
 };
 // A cast selection combines with the current category (AND), on both views.
-const castMatches=(x,id)=>id==="all"||performers(x).some(p=>p.id===id||p.name===castById.get(id)?.name);
+// Multiple casts are OR-matched; categories are independently AND-matched.
+const castMatches=(x,ids)=>!ids.length||performers(x).some(p=>ids.includes(p.id)||ids.some(id=>p.name===castById.get(id)?.name));
 function mountCastFilter(host,onChange){
  if(!host||!castRegistry.length)return;
- host.innerHTML=`<label class="cast-filter-label" for="cast-filter-select">キャスト</label><div class="cast-filter-control"><span class="cast-filter-picture" aria-hidden="true">♙</span><select id="cast-filter-select" aria-label="キャストで絞り込む"><option value="all">すべてのキャスト</option>${castRegistry.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("")}</select><span class="cast-filter-chevron" aria-hidden="true">⌄</span></div><button type="button" class="cast-filter-reset" hidden>解除</button>`;
- const select=host.querySelector("select"),preview=host.querySelector(".cast-filter-picture"),reset=host.querySelector("button");
- const apply=()=>{const p=castById.get(select.value);preview.innerHTML=p?avatarMarkup(p,true):"♙";reset.hidden=!p;onChange(select.value)};
- select.addEventListener("change",apply);reset.addEventListener("click",()=>{select.value="all";apply();select.focus()});
+ host.innerHTML=`<div class="cast-filter-head"><span class="cast-filter-label">キャスト</span><span class="cast-filter-status" aria-live="polite">すべて表示</span><button type="button" class="cast-filter-reset" hidden>選択解除</button></div><div class="cast-filter-grid" role="group" aria-label="キャストで絞り込む">${castRegistry.map(p=>`<label class="cast-filter-chip"><input type="checkbox" value="${esc(p.id)}">${avatarMarkup(p,true)}<span class="cast-filter-name">${esc(p.name)}</span></label>`).join("")}</div>`;
+ const checks=[...host.querySelectorAll("input[type=checkbox]")],status=host.querySelector(".cast-filter-status"),reset=host.querySelector("button");
+ const apply=()=>{const ids=checks.filter(x=>x.checked).map(x=>x.value);checks.forEach(x=>x.closest("label").classList.toggle("is-checked",x.checked));status.textContent=ids.length?`${ids.length}人選択中`:"すべて表示";reset.hidden=!ids.length;onChange(ids)};
+ checks.forEach(x=>x.addEventListener("change",apply));
+ reset.addEventListener("click",()=>{checks.forEach(x=>x.checked=false);apply();checks[0]?.focus()});
 }
 const datePattern=/^\d{4}-\d{2}-\d{2}$/;
 const events=data.filter(x=>datePattern.test(x.eventDate||'')).filter(x=>!x.eventEndDate||(datePattern.test(x.eventEndDate)&&x.eventEndDate>=x.eventDate));
-const eventEnd=x=>x.eventEndDate||x.eventDate;
+// Keep original range records intact; display only their actual start/end points.
+const schedulePoints=events.flatMap(x=>{
+ if(!x.eventEndDate||x.eventEndDate===x.eventDate)return [x];
+ const deadline=x.category==="チケット"||/締切|締め切り|申込|申し込|受付|応募|募集|入金|予約|期限/.test(x.eventLabel||x.title);
+ const base=(x.eventLabel||x.title).replace(/(?:\s*期限|\s*締切)$/,"").trim();
+ const point=(end)=>({...x,eventDate:end?x.eventEndDate:x.eventDate,eventTime:end?x.eventEndTime:x.eventTime,eventTimeLabel:end?undefined:x.eventTimeLabel,eventEndDate:undefined,eventEndTime:undefined,eventLabel:`${base} · ${end?(deadline?"締切":"終了"):"開始"}`,_range:x});
+ return [point(false),point(true)];
+}).sort((a,b)=>a.eventDate.localeCompare(b.eventDate)||(a.eventTime||"").localeCompare(b.eventTime||""));
 const weekday=x=>new Intl.DateTimeFormat("en",{weekday:"short",timeZone:"UTC"}).format(new Date(x+"T00:00:00Z"));
 const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const formatDate=s=>String(s).replaceAll('-','.');
@@ -31,7 +40,7 @@ const infoFilter=document.querySelector('[data-info-filter]');
 if(info){
  const items=data.filter(x=>!x.scheduleOnly).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
  const isHome=document.body.classList.contains('home-page');
- let activeCategory='all',activeInfoCast='all';
+ let activeCategory='all',activeInfoCast=[];
  const renderInfo=()=>{
   const filtered=items.filter(x=>(activeCategory==='all'||x.category===activeCategory)&&castMatches(x.newsCastIds?{...x,castIds:x.newsCastIds}:x,activeInfoCast));
   const visible=(isHome?filtered.slice(0,4):filtered).map(x=>x.newsCastIds?{...x,castIds:x.newsCastIds}:x);
@@ -50,7 +59,7 @@ if(info){
  mountCastFilter(document.querySelector('[data-info-cast-filter]'),id=>{activeInfoCast=id;renderInfo()});
  renderInfo();
 }
-function rangeLabel(x){const start=`${formatDate(x.eventDate)}${x.eventTime?' '+(x.eventTimeLabel||x.eventTime):''}`;return x.eventEndDate?`${start} 〜 ${formatDate(x.eventEndDate)}${x.eventEndTime?' '+x.eventEndTime:''}`:start}
+function rangeLabel(x){const start=`${formatDate(x.eventDate)}${x.eventTime?' '+(x.eventTimeLabel||x.eventTime):''}`;if(x._range){const r=x._range;return `${start} ｜ 期間：${formatDate(r.eventDate)}〜${formatDate(r.eventEndDate)}`}return x.eventEndDate?`${start} 〜 ${formatDate(x.eventEndDate)}${x.eventEndTime?' '+x.eventEndTime:''}`:start}
 function avatarMarkup(p,useCharacter=false){
  const image=useCharacter?(p.characterIcon||p.icon):p.icon;
  return `<span class="performer-avatar" title="${esc(p.name)}"><span aria-hidden="true">${esc((p.name||"？").slice(0,1))}</span>${image?`<img src="${safeUrl(image)}" alt="${esc(p.name)}" loading="lazy" data-fallback="${!useCharacter&&p.characterIcon?safeUrl(p.characterIcon):''}" onerror="if(this.dataset.fallback&&this.dataset.fallback!==this.src){this.src=this.dataset.fallback;this.dataset.fallback=''}else{this.hidden=true}">`:''}</span>`;
@@ -69,17 +78,16 @@ function eventCard(x,compact=false){
 }
 function calendarEventMarkup(x,key){
  const people=performers(x);
- const time=x.eventDate===key?(x.eventTimeLabel||x.eventTime):(x.eventEndDate===key?x.eventEndTime:"");
- const ongoing=x.eventEndDate&&x.eventEndDate!==x.eventDate&&key!==x.eventDate&&key!==x.eventEndDate;
- const timeText=ongoing?'開催中':time?(x.eventEndDate===key&&x.eventDate!==key?time+' 終了':time):'';
+ const timeText=x.eventTimeLabel||x.eventTime||"";
  return `<span class="calendar-entry" data-category="${esc(x.category||"予定")}" title="${esc(x.eventLabel||x.title)}${people.length?"｜"+esc(people.map(p=>p.name).join("・")):""}"><span class="calendar-entry-meta"><span class="calendar-entry-category">${esc(x.category||"予定")}</span>${timeText?`<span class="calendar-entry-time">${esc(timeText)}</span>`:''}</span><span class="calendar-entry-title">${x.status?`<span class="calendar-status">${esc(x.status)} · </span>`:""}${esc(x.eventLabel||x.title)}</span>${people.length?`<span class="calendar-avatars">${people.map(p=>avatarMarkup(p,true)).join("")}</span>`:''}</span>`;
 }
 const schedule=document.querySelector("[data-event-list]");
 const calendar=document.querySelector("[data-calendar]");
 const eventFilter=document.querySelector("[data-event-filter]");
-const upcomingEvents=events.filter(x=>eventEnd(x)>=today).sort((a,b)=>a.eventDate.localeCompare(b.eventDate)||(a.eventTime||"").localeCompare(b.eventTime||""));
-let activeEventCategory="all",activeEventCast="all";
-const selectedEventsList=()=>upcomingEvents.filter(x=>(activeEventCategory==="all"||x.category===activeEventCategory)&&castMatches(x,activeEventCast));
+const upcomingEvents=schedulePoints.filter(x=>x.eventDate>=today);
+let activeEventCategory="all",activeEventCast=[];
+const eventMatches=x=>(activeEventCategory==="all"||x.category===activeEventCategory)&&castMatches(x,activeEventCast);
+const selectedEventsList=()=>upcomingEvents.filter(eventMatches);
 const renderScheduleList=()=>{
  if(!schedule)return;
  const list=selectedEventsList();
@@ -95,7 +103,7 @@ const renderScheduleList=()=>{
 };
 renderScheduleList();
 if(eventFilter){
- const categories=[...new Set(upcomingEvents.map(x=>x.category).filter(Boolean))];
+ const categories=[...new Set(schedulePoints.map(x=>x.category).filter(Boolean))];
  eventFilter.innerHTML=[["all","すべて"],...categories.map(x=>[x,x])].map(([key,label],i)=>`<button type="button" class="info-filter-button${i===0?" is-active":""}" data-event-category="${esc(key)}" aria-pressed="${i===0}">${esc(label)} <small>${key==="all"?upcomingEvents.length:upcomingEvents.filter(x=>x.category===key).length}</small></button>`).join("");
  eventFilter.addEventListener("click",e=>{
   const button=e.target.closest("[data-event-category]");if(!button)return;
@@ -126,25 +134,20 @@ if(scheduleSwitch){
 if(!calendar)return;
 let year=Number(today.slice(0,4)),month=Number(today.slice(5,7))-1,selected=today;
 const dateKey=(y,m,d)=>`${String(y).padStart(4,'0')}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-const belongs=(x,key)=>x.eventDate<=key&&key<=eventEnd(x);
+const belongs=(x,key)=>x.eventDate===key;
 function render(){
  const first=(new Date(Date.UTC(year,month,1)).getUTCDay()+6)%7, days=new Date(Date.UTC(year,month+1,0)).getUTCDate();
- const monthStart=dateKey(year,month,1),monthEnd=dateKey(year,month,days);
- const visibleEvents=selectedEventsList();
+ const visibleEvents=schedulePoints.filter(eventMatches);
  const scrollLeft=calendar.querySelector(".calendar-table-scroll")?.scrollLeft||0;
- // Long campaigns belong in a month strip; repeating the same campaign every day hides actual appearances.
- const longCampaign=x=>["ガシャ","ポップアップ","チケット","ゲームイベント","キャンペーン"].includes(x.category)&&x.eventEndDate&&((Date.parse(x.eventEndDate)-Date.parse(x.eventDate))/86400000)>6;
- const monthCampaigns=visibleEvents.filter(x=>longCampaign(x)&&x.eventDate<=monthEnd&&eventEnd(x)>=monthStart);
- const campaignStrip=monthCampaigns.length?`<div class="calendar-campaigns" aria-label="今月の開催期間"><span class="calendar-campaign-label">開催期間</span>${monthCampaigns.map(x=>`<a class="calendar-campaign" href="${safeUrl(x.url)}" target="_blank" rel="noopener noreferrer"><span class="news-tag">${esc(x.category)}</span><strong>${esc(x.eventLabel||x.title)}</strong><span>${esc(rangeLabel(x))}</span> ↗</a>`).join("")}</div>`:"";
  let cells=Array.from({length:first},()=>'<span class="calendar-blank" aria-hidden="true"></span>').join('');
  for(let day=1;day<=days;day++){
-  const key=dateKey(year,month,day), matched=visibleEvents.filter(x=>belongs(x,key)&&(!longCampaign(x)||x.eventDate===key||eventEnd(x)===key)),isSelected=key===selected,isToday=key===today;
+  const key=dateKey(year,month,day), matched=visibleEvents.filter(x=>belongs(x,key)),isSelected=key===selected,isToday=key===today;
   cells+=`<button type="button" class="calendar-day${isSelected?' is-selected':''}${isToday?' is-today':''}${matched.length?' has-events':''}" data-date="${key}" aria-pressed="${isSelected}" aria-label="${year}年${month+1}月${day}日${matched.length?'、予定'+matched.length+'件':''}${isToday?'、今日':''}"><span class="calendar-date-number">${day}</span><span class="calendar-entries">${matched.map(x=>calendarEventMarkup(x,key)).join("")}</span></button>`;
  }
  const trailing=(7-(first+days)%7)%7;
  cells+=Array.from({length:trailing},()=>'<span class="calendar-blank" aria-hidden="true"></span>').join('');
  const selectedEvents=visibleEvents.filter(x=>belongs(x,selected)).sort((a,b)=>a.eventDate.localeCompare(b.eventDate));
- calendar.innerHTML=`<div class="calendar-card"><div class="calendar-bar"><div class="calendar-title"><h3>${year}<em>.</em>${String(month+1).padStart(2,'0')}</h3></div><div class="calendar-controls"><button type="button" data-calendar-prev aria-label="前の月">‹</button><button type="button" class="calendar-today" data-calendar-today>今日</button><button type="button" data-calendar-next aria-label="次の月">›</button></div></div>${campaignStrip}<div class="calendar-table-scroll" tabindex="0" aria-label="月間カレンダー"><div class="calendar-week" aria-hidden="true"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div><div class="calendar-grid">${cells}</div></div><div class="calendar-selected" aria-live="polite"><div class="calendar-selected-head"><h4>${esc(formatDate(selected))}</h4><span>${selectedEvents.length} EVENTS</span></div><div>${selectedEvents.length?selectedEvents.map(x=>eventCard(x,true)).join(''):'<p class="calendar-empty">この日の予定はありません</p>'}</div></div></div>`;
+ calendar.innerHTML=`<div class="calendar-card"><div class="calendar-bar"><div class="calendar-title"><h3>${year}<em>.</em>${String(month+1).padStart(2,'0')}</h3></div><div class="calendar-controls"><button type="button" data-calendar-prev aria-label="前の月">‹</button><button type="button" class="calendar-today" data-calendar-today>今日</button><button type="button" data-calendar-next aria-label="次の月">›</button></div></div><div class="calendar-table-scroll" tabindex="0" aria-label="月間カレンダー"><div class="calendar-week" aria-hidden="true"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div><div class="calendar-grid">${cells}</div></div><div class="calendar-selected" aria-live="polite"><div class="calendar-selected-head"><h4>${esc(formatDate(selected))}</h4><span>${selectedEvents.length} EVENTS</span></div><div>${selectedEvents.length?selectedEvents.map(x=>eventCard(x,true)).join(''):'<p class="calendar-empty">この日の予定はありません</p>'}</div></div></div>`;
  const scroll=calendar.querySelector(".calendar-table-scroll");if(scroll)scroll.scrollLeft=scrollLeft;
 }
 calendar.addEventListener('click',e=>{

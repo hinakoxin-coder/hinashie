@@ -1,0 +1,955 @@
+{
+  "schemaVersion": 1,
+  "checkedOn": "2026-12-27",
+  "timezone": "Asia/Tokyo",
+  "coverage": "全16名の出演者別ページまたは代替ページにアクセス。1ページ目の取得テキストのみ。完全な全公演・ラジオ照合は未完了。候補未掲載は公式確認が必要。",
+  "initialAddedRecords": 21,
+  "actors": [
+    {
+      "id": "aoi",
+      "name": "長月あおい",
+      "index": "https://www.eventernote.com/actors/%E9%95%B7%E6%9C%88%E3%81%82%E3%81%8A%E3%81%84/77017/events",
+      "eventDiscoveryStatus": "first_page_partial",
+      "radioStatus": "not_fully_audited",
+      "candidatesSeen": [
+        {
+          "date": "2027-07-25",
+          "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡 夜の部(2027年7月25日)"
+        },
+        {
+          "date": "2027-07-25",
+          "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡 昼の部(2027年7月25日)"
+        },
+        {
+          "date": "2027-06-13",
+          "title": "学園アイドルマスター The 3rd Period BeComing; DAY2"
+        },
+        {
+          "date": "2027-06-12",
+          "title": "学園アイドルマスター The 3rd Period BeComing; DAY1"
+        },
+        {
+          "date": "2027-04-03",
+          "title": "「長月あおいのいたごち 2ndイベント 新学期も変わらず尽くします！ 〜転生したらLOFT9 Shibuyaにいた件〜」〈夜の部〉"
+        },
+        {
+          "date": "2027-04-03",
+          "title": "「長月あおいのいたごち 2ndイベント 新学期も変わらず尽くします！ 〜転生したらLOFT9 Shibuyaにいた件〜」〈昼の部〉"
+        },
+        {
+          "date": "2027-02-13",
+          "title": "音泉祭り2027東京"
+        },
+        {
+          "date": "2027-02-06",
+          "title": "小鹿さん！辞令です！「定例ファンミーティング ～小鹿なおの休日～」１部"
+        },
+        {
+          "date": "2027-01-23",
+          "title": "東洋大学サブカルチャー同窓会 主催 朗読劇トークショー「星の王子さま」"
+        },
+        {
+          "date": "2027-01-10",
+          "title": "アークナイツ：エンドフィールド 1st Anniversary Festival DAY1"
+        }
+      ]
+    },
+    {
+      "id": "nao",
+      "name": "小鹿なお",
+      "index": "https://www.eventernote.com/actors/%E5%B0%8F%E9%B9%BF%E3%81%AA%E3%81%8A/56410/events",
+      "eventDiscoveryStatus": "first_page_partial",
+      "radioStatus": "not_fully_audited",
+      "candidatesSeen": [
+        {
+          "date": "2027-06-13",
+          "title": "学園アイドルマスター The 3rd Period BeComing; DAY2"
+        },
+        {
+          "date": "2027-06-12",
+          "title": "学園アイドルマスター The 3rd Period BeComing; DAY1"
+        },
+        {
+          "date": "2027-05-16",
+          "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡 夜の部(2027年5月16日)"
+        },
+        {
+          "date": "2027-05-16",
+          "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡 昼の部(2027年5月16日)"
+        },
+        {
+          "date": "2027-03-07",
+          "title": "天音ゆかり・小鹿なお・希水しお・七瀬つむぎのTAI GAME²!! 夜の部"
+        },
+        {
+          "date": "2027-03-07",
+          "title": "天音ゆかり・小鹿なお・希水しお・七瀬つむぎのTAI GAME²!! 昼の部"
+        },
+        {
+          "date": "2027-02-21",
+          "title": "小鹿なお・稲垣好トークショー"
+        },
+        {
+          "date": "2027-02-06",
+          "title": "小鹿さん！辞令です！「定例ファンミーティング ～小鹿なおの休日～」２部"
+        },
+        {
+          "date": "2027-02-06",
+          "title": "小鹿さん！辞令です！「定例ファンミーティング ～小鹿なおの休日～」１部"
+        },
+        {
+          "date": "2027-01-31",
+          "title": "ことばとば〖1部〗(2027年1月31日)"
+        },
+        {
+          "date": "2027-01-31",
+          "title": "ことばとば〖2部〗(2027年1月31日)"
+        },
+        {
+          "date": "2027-01-16",
+          "title": "小鹿なお FanMeeting in Taipei 2027"
+        },
+        {
+          "date": "2027-01-10",
+          "title": "アンビエントシアター「君と続きを書く、君の続きを読む」教室篇『君と続きを書く』1.10 13:30"
+        },
+        {
+          "date": "2027-01-10",
+          "title": "アンビエントシアター「君と続きを書く、君の続きを読む」教室篇『君と続きを書く』1.10 18:30"
+        },
+        {
+          "date": "2027-01-10",
+          "title": "アンビエントシアター「君と続きを書く、君の続きを読む」教室篇『君と続きを書く』1.10 16:00"
+        }
+      ]
+    },
+    {
+      "id": "hikaru",
+      "name": "飯田ヒカル",
+      "index": "https://www.eventernote.com/actors/%E9%A3%AF%E7%94%B0%E3%83%92%E3%82%AB%E3%83%AB/51873/events",
+      "eventDiscoveryStatus": "first_page_partial",
+      "radioStatus": "not_fully_audited",
+      "candidatesSeen": [
+        {
+          "date": "2027-06-13",
+          "title": "学園アイドルマスター The 3rd Period BeComing; DAY2"
+        },
+        {
+          "date": "2027-06-12",
+          "title": "学園アイドルマスター The 3rd Period BeComing; DAY1"
+        },
+        {
+          "date": "2027-05-16",
+          "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡 夜の部(2027年5月16日)"
+        },
+        {
+          "date": "2027-05-16",
+          "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡 昼の部(2027年5月16日)"
+        },
+        {
+          "date": "2027-04-18",
+          "title": "ことばとば〖1部〗(2027年4月18日)"
+        },
+        {
+          "date": "2027-04-18",
+          "title": "ことばとば〖2部〗(2027年4月18日)"
+        },
+        {
+          "date": "2027-03-07",
+          "title": "らいおんちゃん！－Ride On Chance！－ FANMEETING 2027 MARCH 第2部"
+        },
+        {
+          "date": "2027-03-07",
+          "title": "らいおんちゃん！－Ride On Chance！－ FANMEETING 2027 MARCH 第1部"
+        },
+        {
+          "date": "2027-02-14",
+          "title": "〖出演者変更〗制服カノジョ スペシャルイベント in バレンタイン　昼の部"
+        },
+        {
+          "date": "2027-02-14",
+          "title": "〖出演者変更〗制服カノジョ スペシャルイベント in バレンタイン　夜の部"
+        },
+        {
+          "date": "2027-02-13",
+          "title": "音泉祭り2027東京"
+        },
+        {
+          "date": "2027-01-30",
+          "title": "飯田ヒカルのヒカROOM Route OKINAWA PHOTOBOOK 1部 PHOTOBOOKへのサイン会 大阪"
+        }
+      ]
+    },
+    {
+      "id": "reina",
+      "name": "川村玲奈",
+      "index": "https://www.eventernote.com/actors/%E5%B7%9D%E6%9D%91%E7%8E%B2%E5%A5%88/77840/events",
+      "eventDiscoveryStatus": "first_page_partial",
+      "radioStatus": "not_fully_audited",
+      "candidatesSeen": [
+        {
+          "date": "2027-07-11",
+          "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡 夜の部(2027年7月11日)"
+        },
+        {
+          "date": "2027-07-11",
+          "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡 昼の部(2027年7月11日)"
+        },
+        {
+          "date": "2027-06-13",
+          "title": "学園アイドルマスター The 3rd Period BeComing; DAY2"
+        },
+        {
+          "date": "2027-06-12",
+          "title": "学園アイドルマスター The 3rd Period BeComing; DAY1"
+        },
+        {
+          "date": "2027-04-11",
+          "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡 昼の部(2027年4月11日)"
+        },
+        {
+          "date": "2027-04-11",
+          "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡 夜の部(2027年4月11日)"
+        },
+        {
+          "date": "2027-03-21",
+          "title": "OKAZU BANQUET ～３食おかづ付き！1食目"
+        },
+        {
+          "date": "2027-03-21",
+          "title": "OKAZU BANQUET ～３食おかづ付き！2食目"
+        },
+        {
+          "date": "2027-03-14",
+          "title": "学園アイドルマスター『氷渡香名江 1st Single』リリース記念イベント [大阪]〖1回目〗"
+        },
+        {
+          "date": "2027-03-14",
+          "title": "学園アイドルマスター『氷渡香名江 1st Single』リリース記念イベント [大阪]〖2回目〗"
+        },
+        {
+          "date": "2027-02-13",
+          "title": "薄井友里と川村玲奈がYATTEKURU〖第2部〗"
+        },
+        {
+          "date": "2027-02-13",
+          "title": "薄井友里と川村玲奈がYATTEKURU〖第1部〗"
+        },
+        {
+          "date": "2027-01-31",
+          "title": "朗読劇『明治法廷異聞 ―残照の狼牙―』1月31日 ソワレ"
+        },
+        {
+          "date": "2027-01-31",
+          "title": "朗読劇『明治法廷異聞 ―残照の狼牙―』1月31日 マチネ"
+        },
+        {
+          "date": "2027-01-30",
+          "title": "朗読劇『明治法廷異聞 ―残照の狼牙―』1月30日 マチネ"
+        }
+      ]
+    },
+    {
+      "id": "yuri",
+      "name": "薄井友里",
+      "index": "https://www.eventernote.com/actors/%E8%96%84%E4%BA%95%E5%8F%8B%E9%87%8C/56962/events",
+      "eventDiscoveryStatus": "first_page_partial",
+      "radioStatus": "not_fully_audited",
+      "candidatesSeen": [
+        {
+          "date": "2027-07-25",
+          "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡 夜の部(2027年7月25日)"
+        },
+        {
+          "date": "2027-07-25",
+          "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡 昼の部(2027年7月25日)"
+        },
+        {
+          "date": "2027-06-13",
+          "title": "学園アイドルマスター The 3rd Period BeComing; DAY2"
+        },
+        {
+          "date": "2027-06-12",
+          "title": "学園アイドルマスター The 3rd Period BeComing; DAY1"
+        },
+        {
+          "date": "2027-04-17",
+          "title": "『薄井友里のツイてる！フロンティア』番組イベント〈夜の部〉"
+        },
+        {
+          "date": "2027-04-17",
+          "title": "『薄井友里のツイてる！フロンティア』番組イベント〈昼の部〉"
+        },
+        {
+          "date": "2027-03-07",
+          "title": "らいおんちゃん！－Ride On Chance！－ FANMEETING 2027 MARCH 第2部"
+        },
+        {
+          "date": "2027-03-07",
+          "title": "らいおんちゃん！－Ride On Chance！－ FANMEETING 2027 MARCH 第1部"
+        },
+        {
+          "date": "2027-03-05",
+          "title": "朗読劇『コープスリバイバー』マチネ"
+        },
+        {
+          "date": "2027-03-05",
+          "title": "朗読劇『コープスリバイバー』ソワレ"
+        },
+        {
+          "date": "2027-02-14",
+          "title": "ワンカラーテーマトークイベント『ひといろ〜Type Pastel Pink〜』昼の部"
+        },
+        {
+          "date": "2027-02-14",
+          "title": "ワンカラーテーマトークイベント『ひといろ〜Type Pastel Pink〜』夜の部"
+        },
+        {
+          "date": "2027-02-13",
+          "title": "薄井友里と川村玲奈がYATTEKURU〖第2部〗"
+        },
+        {
+          "date": "2027-02-13",
+          "title": "薄井友里と川村玲奈がYATTEKURU〖第1部〗"
+        },
+        {
+          "date": "2027-01-31",
+          "title": "ことばとば〖1部〗(2027年1月31日)"
+        }
+      ]
+    },
+    {
+      "id": "kana",
+      "name": "花岩香奈",
+      "index": "https://www.eventernote.com/actors/%E8%8A%B1%E5%B2%A9%E9%A6%99%E5%A5%88/77489/events",
+      "eventDiscoveryStatus": "first_page_partial",
+      "radioStatus": "not_fully_audited",
+      "candidatesSeen": [
+        {
+          "date": "2027-06-13",
+          "title": "学園アイドルマスター The 3rd Period BeComing; DAY2"
+        },
+        {
+          "date": "2027-06-12",
+          "title": "学園アイドルマスター The 3rd Period BeComing; DAY1"
+        },
+        {
+          "date": "2027-02-21",
+          "title": "紫月杏朱彩のお姫様になるんだもん☆ FANMEETING 2027 Happy Valentine’s Day 第2部"
+        },
+        {
+          "date": "2027-02-21",
+          "title": "紫月杏朱彩のお姫様になるんだもん☆ FANMEETING 2027 Happy Valentine’s Day 第1部"
+        },
+        {
+          "date": "2027-02-07",
+          "title": "縁結びのゆかり様2ndイベント『縁と誓いの理想郷』昼公演"
+        },
+        {
+          "date": "2027-02-07",
+          "title": "縁結びのゆかり様2ndイベント『縁と誓いの理想郷』夜公演"
+        },
+        {
+          "date": "2027-01-17",
+          "title": "アンビエントシアター「君と続きを書く、君の続きを読む」教室篇『君と続きを書く』1.17 13:30"
+        },
+        {
+          "date": "2027-01-17",
+          "title": "アンビエントシアター「君と続きを書く、君の続きを読む」教室篇『君と続きを書く』1.17 18:30"
+        },
+        {
+          "date": "2027-01-17",
+          "title": "アンビエントシアター「君と続きを書く、君の続きを読む」教室篇『君と続きを書く』1.17 16:00"
+        },
+        {
+          "date": "2027-01-10",
+          "title": "北海道ベストフレンドパーク 2部(2027年1月10日)"
+        },
+        {
+          "date": "2027-01-10",
+          "title": "北海道ベストフレンドパーク 1部(2027年1月10日)"
+        },
+        {
+          "date": "2026-12-26",
+          "title": "Kana Hanaiwa Fan Meeting in Macao 2026"
+        },
+        {
+          "date": "2026-12-26",
+          "title": "花岩香奈·澳門粉絲見面會 夜場"
+        },
+        {
+          "date": "2026-12-20",
+          "title": "アリオ八尾でもオフレコでお願いします！ 昼の部(2026年12月20日)"
+        },
+        {
+          "date": "2026-12-20",
+          "title": "アリオ八尾でもオフレコでお願いします！ 夜の部(2026年12月20日)"
+        }
+      ]
+    },
+    {
+      "id": "miya",
+      "name": "湊みや",
+      "index": "https://www.eventernote.com/actors/%E6%B9%8A%E3%81%BF%E3%82%84/77243/events",
+      "eventDiscoveryStatus": "first_page_partial",
+      "radioStatus": "not_fully_audited",
+      "candidatesSeen": [
+        {
+          "date": "2027-06-13",
+          "title": "学園アイドルマスター The 3rd Period BeComing; DAY2"
+        },
+        {
+          "date": "2027-06-12",
+          "title": "学園アイドルマスター The 3rd Period BeComing; DAY1"
+        },
+        {
+          "date": "2027-02-14",
+          "title": "ワンカラーテーマトークイベント『ひといろ〜Type Pastel Pink〜』昼の部"
+        },
+        {
+          "date": "2027-02-14",
+          "title": "ワンカラーテーマトークイベント『ひといろ〜Type Pastel Pink〜』夜の部"
+        },
+        {
+          "date": "2027-02-07",
+          "title": "縁結びのゆかり様2ndイベント『縁と誓いの理想郷』昼公演"
+        },
+        {
+          "date": "2027-02-07",
+          "title": "縁結びのゆかり様2ndイベント『縁と誓いの理想郷』夜公演"
+        },
+        {
+          "date": "2027-01-16",
+          "title": "〖会場変更〗湊みや Fanmeeting in TOKYO（昼公演）"
+        },
+        {
+          "date": "2027-01-16",
+          "title": "〖会場変更〗湊みや Fanmeeting in TOKYO（夜公演）"
+        },
+        {
+          "date": "2026-12-27",
+          "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡 昼の部(2026年12月27日)"
+        },
+        {
+          "date": "2026-12-27",
+          "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡 夜の部(2026年12月27日)"
+        },
+        {
+          "date": "2026-12-20",
+          "title": "GEKIROCK CLOTHING Presents\"WEAR THE MUSIC\""
+        }
+      ]
+    },
+    {
+      "id": "mao",
+      "name": "伊藤舞音",
+      "index": "https://www.eventernote.com/actors/%E4%BC%8A%E8%97%A4%E8%88%9E%E9%9F%B3/77650/events",
+      "eventDiscoveryStatus": "first_page_partial",
+      "radioStatus": "not_fully_audited",
+      "candidatesSeen": [
+        {
+          "date": "2027-06-13",
+          "title": "学園アイドルマスター The 3rd Period BeComing; DAY2"
+        },
+        {
+          "date": "2027-06-12",
+          "title": "学園アイドルマスター The 3rd Period BeComing; DAY1"
+        },
+        {
+          "date": "2027-04-11",
+          "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡 昼の部(2027年4月11日)"
+        },
+        {
+          "date": "2027-04-11",
+          "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡 夜の部(2027年4月11日)"
+        },
+        {
+          "date": "2027-04-10",
+          "title": "ことばとば〖1部〗(2027年4月10日)"
+        },
+        {
+          "date": "2027-04-10",
+          "title": "ことばとば〖2部〗(2027年4月10日)"
+        },
+        {
+          "date": "2027-03-21",
+          "title": "OKAZU BANQUET ～３食おかづ付き！1食目"
+        },
+        {
+          "date": "2027-03-21",
+          "title": "OKAZU BANQUET ～３食おかづ付き！2食目"
+        },
+        {
+          "date": "2027-03-21",
+          "title": "OKAZU BANQUET ～３食おかづ付き！3食目"
+        },
+        {
+          "date": "2027-03-07",
+          "title": "らいおんちゃん！－Ride On Chance！－ FANMEETING 2027 MARCH 第2部"
+        },
+        {
+          "date": "2027-03-07",
+          "title": "らいおんちゃん！－Ride On Chance！－ FANMEETING 2027 MARCH 第1部"
+        },
+        {
+          "date": "2027-02-23",
+          "title": "学園アイドルマスター『氷渡香名江 1st Single』リリース記念イベント [東京] 2月23日〖2回目〗"
+        },
+        {
+          "date": "2027-02-23",
+          "title": "学園アイドルマスター『氷渡香名江 1st Single』リリース記念イベント [東京] 2月23日〖1回目〗"
+        },
+        {
+          "date": "2027-02-14",
+          "title": "ワンカラーテーマトークイベント『ひといろ〜Type Pastel Pink〜』昼の部"
+        },
+        {
+          "date": "2027-02-14",
+          "title": "ワンカラーテーマトークイベント『ひといろ〜Type Pastel Pink〜』夜の部"
+        }
+      ]
+    },
+    {
+      "id": "ayane",
+      "name": "松田彩音",
+      "index": "https://www.eventernote.com/actors/%E6%9D%BE%E7%94%B0%E5%BD%A9%E9%9F%B3/77941/events",
+      "eventDiscoveryStatus": "first_page_partial",
+      "radioStatus": "not_fully_audited",
+      "candidatesSeen": [
+        {
+          "date": "2027-07-11",
+          "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡 夜の部(2027年7月11日)"
+        },
+        {
+          "date": "2027-07-11",
+          "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡 昼の部(2027年7月11日)"
+        },
+        {
+          "date": "2027-06-13",
+          "title": "学園アイドルマスター The 3rd Period BeComing; DAY2"
+        },
+        {
+          "date": "2027-06-12",
+          "title": "学園アイドルマスター The 3rd Period BeComing; DAY1"
+        },
+        {
+          "date": "2027-03-13",
+          "title": "学園アイドルマスター『氷渡香名江 1st Single』リリース記念イベント [愛知]〖1回目〗"
+        },
+        {
+          "date": "2027-03-13",
+          "title": "学園アイドルマスター『氷渡香名江 1st Single』リリース記念イベント [愛知]〖2回目〗"
+        },
+        {
+          "date": "2027-02-13",
+          "title": "音泉祭り2027東京"
+        },
+        {
+          "date": "2027-01-30",
+          "title": "2027第15屆台北國際動漫節 ICHIBAN JAPAN 日本館 STAGE 1/30 松田彩音 トークショー＆サイン会"
+        },
+        {
+          "date": "2027-01-24",
+          "title": "薄井友里・川村玲奈のすーぱーかわちぃ☆ゆりれいしょん レク6〜はちゅもうで〜 夜の部"
+        },
+        {
+          "date": "2027-01-24",
+          "title": "薄井友里・川村玲奈のすーぱーかわちぃ☆ゆりれいしょん レク6〜はちゅもうで〜 昼の部"
+        }
+      ]
+    },
+    {
+      "id": "tsumugi",
+      "name": "七瀬つむぎ",
+      "index": "https://www.eventernote.com/actors/%E4%B8%83%E7%80%AC%E3%81%A4%E3%82%80%E3%81%8E/77781/events",
+      "eventDiscoveryStatus": "first_page_partial",
+      "radioStatus": "not_fully_audited",
+      "candidatesSeen": [
+        {
+          "date": "2027-06-13",
+          "title": "学園アイドルマスター The 3rd Period BeComing; DAY2"
+        },
+        {
+          "date": "2027-06-12",
+          "title": "学園アイドルマスター The 3rd Period BeComing; DAY1"
+        },
+        {
+          "date": "2027-04-10",
+          "title": "ことばとば〖1部〗(2027年4月10日)"
+        },
+        {
+          "date": "2027-04-10",
+          "title": "ことばとば〖2部〗(2027年4月10日)"
+        },
+        {
+          "date": "2027-03-07",
+          "title": "天音ゆかり・小鹿なお・希水しお・七瀬つむぎのTAI GAME²!! 夜の部"
+        },
+        {
+          "date": "2027-03-07",
+          "title": "天音ゆかり・小鹿なお・希水しお・七瀬つむぎのTAI GAME²!! 昼の部"
+        },
+        {
+          "date": "2027-02-13",
+          "title": "音泉祭り2027東京"
+        },
+        {
+          "date": "2027-01-31",
+          "title": "［Otona Project 第七十四弾］演劇ユニット〖爆走おとな小学生〗第二十九回全校集会 \"朗読×ACT\"theater『アイディール・セミナー/Prologue session-Replay-』⑧第8セッション"
+        },
+        {
+          "date": "2027-01-31",
+          "title": "［Otona Project 第七十四弾］演劇ユニット〖爆走おとな小学生〗第二十九回全校集会 \"朗読×ACT\"theater『アイディール・セミナー/Prologue session-Replay-』⑦第7セッション"
+        }
+      ]
+    },
+    {
+      "id": "mashiro",
+      "name": "陽高真白",
+      "index": "https://www.eventernote.com/actors/%E9%99%BD%E9%AB%98%E7%9C%9F%E7%99%BD/67164/events",
+      "eventDiscoveryStatus": "first_page_partial",
+      "radioStatus": "not_fully_audited",
+      "candidatesSeen": [
+        {
+          "date": "2027-06-13",
+          "title": "学園アイドルマスター The 3rd Period BeComing; DAY2"
+        },
+        {
+          "date": "2027-06-12",
+          "title": "学園アイドルマスター The 3rd Period BeComing; DAY1"
+        },
+        {
+          "date": "2027-03-20",
+          "title": "朗読劇「4月の花嫁」2027年3月20日 19:30"
+        },
+        {
+          "date": "2027-02-14",
+          "title": "〖出演者変更〗制服カノジョ スペシャルイベント in バレンタイン　昼の部"
+        },
+        {
+          "date": "2027-02-14",
+          "title": "〖出演者変更〗制服カノジョ スペシャルイベント in バレンタイン　夜の部"
+        },
+        {
+          "date": "2027-02-05",
+          "title": "「陽高真白のにこにこ誕生日ぱーてぃー」"
+        }
+      ]
+    },
+    {
+      "id": "non",
+      "name": "春咲暖",
+      "index": "https://www.eventernote.com/actors/%E6%98%A5%E5%92%B2%E6%9A%96/16058/events",
+      "eventDiscoveryStatus": "first_page_partial",
+      "radioStatus": "not_fully_audited",
+      "candidatesSeen": [
+        {
+          "date": "2027-06-13",
+          "title": "学園アイドルマスター The 3rd Period BeComing; DAY2"
+        },
+        {
+          "date": "2027-06-12",
+          "title": "学園アイドルマスター The 3rd Period BeComing; DAY1"
+        },
+        {
+          "date": "2027-03-06",
+          "title": "学園アイドルマスター『氷渡香名江 1st Single』リリース記念イベント [東京] 3月6日〖1回目〗"
+        },
+        {
+          "date": "2027-03-06",
+          "title": "学園アイドルマスター『氷渡香名江 1st Single』リリース記念イベント [東京] 3月6日〖2回目〗"
+        },
+        {
+          "date": "2027-02-14",
+          "title": "「HAPPY NON DAY 2027 ～with Valentine～」"
+        },
+        {
+          "date": "2026-12-27",
+          "title": "春咲暖1st Live「Light in Bloom」夜公演"
+        },
+        {
+          "date": "2026-12-27",
+          "title": "春咲暖1st Live「Light in Bloom」昼公演"
+        }
+      ]
+    },
+    {
+      "id": "yukari",
+      "name": "天音ゆかり",
+      "index": "https://www.eventernote.com/actors/%E5%A4%A9%E9%9F%B3%E3%82%86%E3%81%8B%E3%82%8A/81536/events",
+      "eventDiscoveryStatus": "first_page_partial",
+      "radioStatus": "not_fully_audited",
+      "candidatesSeen": [
+        {
+          "date": "2027-06-13",
+          "title": "学園アイドルマスター The 3rd Period BeComing; DAY2"
+        },
+        {
+          "date": "2027-06-12",
+          "title": "学園アイドルマスター The 3rd Period BeComing; DAY1"
+        },
+        {
+          "date": "2027-04-11",
+          "title": "〖振替〗セカショ朗読会‐00‐ ＜昼の部＞"
+        },
+        {
+          "date": "2027-03-07",
+          "title": "天音ゆかり・小鹿なお・希水しお・七瀬つむぎのTAI GAME²!! 夜の部"
+        },
+        {
+          "date": "2027-03-07",
+          "title": "天音ゆかり・小鹿なお・希水しお・七瀬つむぎのTAI GAME²!! 昼の部"
+        },
+        {
+          "date": "2027-02-07",
+          "title": "縁結びのゆかり様2ndイベント『縁と誓いの理想郷』昼公演"
+        },
+        {
+          "date": "2027-02-07",
+          "title": "縁結びのゆかり様2ndイベント『縁と誓いの理想郷』夜公演"
+        },
+        {
+          "date": "2027-01-24",
+          "title": "薄井友里・川村玲奈のすーぱーかわちぃ☆ゆりれいしょん レク6〜はちゅもうで〜 夜の部"
+        },
+        {
+          "date": "2027-01-24",
+          "title": "薄井友里・川村玲奈のすーぱーかわちぃ☆ゆりれいしょん レク6〜はちゅもうで〜 昼の部"
+        },
+        {
+          "date": "2027-01-17",
+          "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡 夜の部(2027年1月17日)"
+        },
+        {
+          "date": "2027-01-17",
+          "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡 昼の部(2027年1月17日)"
+        },
+        {
+          "date": "2026-12-27",
+          "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡 昼の部(2026年12月27日)"
+        },
+        {
+          "date": "2026-12-27",
+          "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡 夜の部(2026年12月27日)"
+        },
+        {
+          "date": "2026-12-26",
+          "title": "アース・スター エンターテイメント 20周年FES ～ずっと「ありがとう」、ずっと「よろしくね」！～"
+        }
+      ]
+    },
+    {
+      "id": "sayaka",
+      "name": "安倍彩野夏",
+      "index": "https://www.eventernote.com/actors/%E5%AE%89%E5%80%8D%E5%BD%A9%E9%87%8E%E5%A4%8F/73277/events",
+      "eventDiscoveryStatus": "alternative_actor_page_partial",
+      "radioStatus": "not_fully_audited",
+      "candidatesSeen": [
+        {
+          "date": "2026-12-27",
+          "title": "〖Big Bridge Company〗第4回公演 朗読劇『遠くで水の音がする』12月27日⑩"
+        },
+        {
+          "date": "2026-12-27",
+          "title": "〖Big Bridge Company〗第4回公演 朗読劇『遠くで水の音がする』12月27日⑨"
+        },
+        {
+          "date": "2027-02-23",
+          "title": "学園アイドルマスター『氷渡香名江 1st Single』リリース記念イベント [東京] 2月23日〖2回目〗"
+        },
+        {
+          "date": "2027-02-23",
+          "title": "学園アイドルマスター『氷渡香名江 1st Single』リリース記念イベント [東京] 2月23日〖1回目〗"
+        },
+        {
+          "date": "2027-03-06",
+          "title": "学園アイドルマスター『氷渡香名江 1st Single』リリース記念イベント [東京] 3月6日〖1回目〗"
+        },
+        {
+          "date": "2027-03-06",
+          "title": "学園アイドルマスター『氷渡香名江 1st Single』リリース記念イベント [東京] 3月6日〖2回目〗"
+        },
+        {
+          "date": "2027-03-13",
+          "title": "学園アイドルマスター『氷渡香名江 1st Single』リリース記念イベント [愛知]〖1回目〗"
+        },
+        {
+          "date": "2027-03-13",
+          "title": "学園アイドルマスター『氷渡香名江 1st Single』リリース記念イベント [愛知]〖2回目〗"
+        },
+        {
+          "date": "2027-03-14",
+          "title": "学園アイドルマスター『氷渡香名江 1st Single』リリース記念イベント [大阪]〖1回目〗"
+        },
+        {
+          "date": "2027-03-14",
+          "title": "学園アイドルマスター『氷渡香名江 1st Single』リリース記念イベント [大阪]〖2回目〗"
+        },
+        {
+          "date": "2027-03-14",
+          "title": "イベンターノート"
+        },
+        {
+          "date": "2027-03-14",
+          "title": "声優/アーティスト"
+        },
+        {
+          "date": "2027-03-14",
+          "title": "イベント・ライブ情報"
+        },
+        {
+          "date": "2027-03-14",
+          "title": "サポート"
+        }
+      ]
+    },
+    {
+      "id": "kazuki",
+      "name": "浅見香月",
+      "index": "https://www.eventernote.com/actors/%E6%B5%85%E8%A6%8B%E9%A6%99%E6%9C%88/78176/events",
+      "eventDiscoveryStatus": "first_page_partial",
+      "radioStatus": "not_fully_audited",
+      "candidatesSeen": [
+        {
+          "date": "2027-07-18",
+          "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡 夜の部(2027年7月18日)"
+        },
+        {
+          "date": "2027-07-18",
+          "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡 昼の部(2027年7月18日)"
+        },
+        {
+          "date": "2027-06-13",
+          "title": "学園アイドルマスター The 3rd Period BeComing; DAY2"
+        },
+        {
+          "date": "2027-06-12",
+          "title": "学園アイドルマスター The 3rd Period BeComing; DAY1"
+        },
+        {
+          "date": "2027-04-18",
+          "title": "ことばとば〖1部〗(2027年4月18日)"
+        },
+        {
+          "date": "2027-04-18",
+          "title": "ことばとば〖2部〗(2027年4月18日)"
+        },
+        {
+          "date": "2027-03-21",
+          "title": "OKAZU BANQUET ～３食おかづ付き！1食目"
+        },
+        {
+          "date": "2027-03-21",
+          "title": "OKAZU BANQUET ～３食おかづ付き！2食目"
+        },
+        {
+          "date": "2027-03-21",
+          "title": "OKAZU BANQUET ～３食おかづ付き！3食目"
+        },
+        {
+          "date": "2027-02-14",
+          "title": "ワンカラーテーマトークイベント『ひといろ〜Type Pastel Pink〜』昼の部"
+        },
+        {
+          "date": "2027-02-14",
+          "title": "ワンカラーテーマトークイベント『ひといろ〜Type Pastel Pink〜』夜の部"
+        },
+        {
+          "date": "2027-01-23",
+          "title": "ブルアカふぇす！〜ろっく・うぃず・みー♪〜 DAY1「ブルアカらいぶ！ しっくすあにばSP！Day1」"
+        },
+        {
+          "date": "2027-01-23",
+          "title": "ブルアカふぇす！〜ろっく・うぃず・みー♪〜 DAY1「ブルアカふぇす！すたーと！」"
+        },
+        {
+          "date": "2026-12-26",
+          "title": "『VOICEスタイルVOL.8』発売記念 浅見香月さんイベント HMV回"
+        }
+      ]
+    },
+    {
+      "id": "ayaka",
+      "name": "村田綾香",
+      "index": "https://www.eventernote.com/actors/%E6%9D%91%E7%94%B0%E7%B6%BE%E9%A6%99/79758/events",
+      "eventDiscoveryStatus": "first_page_partial",
+      "radioStatus": "not_fully_audited",
+      "candidatesSeen": [
+        {
+          "date": "2027-02-28",
+          "title": "飯田ヒカル・川村玲奈・花岩香奈・村田綾香のクアドロプル・カルテッド4〜おばあちゃんになるまで一緒〜 夜の部"
+        },
+        {
+          "date": "2027-02-28",
+          "title": "飯田ヒカル・川村玲奈・花岩香奈・村田綾香のクアドロプル・カルテッド4〜おばあちゃんになるまで一緒〜 昼の部"
+        },
+        {
+          "date": "2026-12-26",
+          "title": "あるあるCityが東京クリスマスマーケットにYATTEKURU！in 新豊洲 12月26日 第4部"
+        },
+        {
+          "date": "2026-12-26",
+          "title": "あるあるCityが東京クリスマスマーケットにYATTEKURU！in 新豊洲 12月26日 第6部"
+        }
+      ]
+    }
+  ],
+  "pending": [
+    {
+      "date": "2027-02-07",
+      "title": "縁結びのゆかり様2ndイベント 縁と誓いの理想郷",
+      "castIds": [
+        "kana",
+        "miya",
+        "yukari"
+      ],
+      "url": "https://sp.ch.nicovideo.jp/yukarisama/blomaga/ar2239016",
+      "reason": "公式告知ページの取得失敗。主催の公開公式投稿・チケットで再照合"
+    },
+    {
+      "date": "2027-02-28",
+      "title": "クアドロプル・カルテッド4",
+      "castIds": [
+        "kana",
+        "hikaru",
+        "reina",
+        "ayaka"
+      ],
+      "url": "https://sp.ch.nicovideo.jp/voicegarage/blomaga/ar2241361",
+      "reason": "公式告知ページ取得失敗。公式チケット・番組告知の再確認"
+    },
+    {
+      "date": "2027-02-14",
+      "title": "ひといろ〜Type Pastel Pink〜",
+      "castIds": [
+        "miya",
+        "mao",
+        "yuri",
+        "kazuki"
+      ],
+      "url": "https://ch.nicovideo.jp/voicegarage/blomaga/ar2241280",
+      "reason": "公式告知ページ取得失敗"
+    },
+    {
+      "date": "2027-03-21",
+      "title": "OKAZU BANQUET ～３食おかづ付き！",
+      "castIds": [
+        "mao",
+        "kazuki",
+        "reina"
+      ],
+      "url": "https://nicochannel.jp/okazuradio/articles/news/ard7Cm5bV6pNrxNQwdP6Hosc",
+      "reason": "公式告知ページ取得失敗。部別出演確認が必要"
+    },
+    {
+      "date": "2027-01-10",
+      "title": "アークナイツ：エンドフィールド 1st Anniversary Festival DAY1",
+      "castIds": [
+        "aoi"
+      ],
+      "url": "https://endfield.gryphline.com/special/festival-2027",
+      "reason": "公式開催日は確認、出演ステージの公式本文取得失敗。公式投稿やタイムテーブルを再確認"
+    }
+  ],
+  "nextRunRule": "すべての候補を日付・公演名・主催・出演者で既存データと突合。各人の候補を掲載済み・確認待ち・対象外に分類し、未確認は翌日引き継ぐ。初回取得結果の候補リストは掲載データではない。"
+}

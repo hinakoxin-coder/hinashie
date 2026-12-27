@@ -172,29 +172,27 @@
 @media(min-width:1100px){.schedule-page .calendar-day,.schedule-page .calendar-blank{min-height:145px;padding:10px}.calendar-entry-title{font-size:12px}}
 @media(max-width:700px){.home-page .event-row{grid-template-columns:62px minmax(0,1fr);gap:9px}.home-page .event-open{display:none}.home-page .event-date b{font-size:18px}.home-page .performer-name{font-size:10px}.schedule-page .calendar-bar{padding:14px}.schedule-page .calendar-day,.schedule-page .calendar-blank{min-height:120px}.schedule-page .calendar-selected .event-row{grid-template-columns:58px minmax(0,1fr) 18px}}
 
-/* Keep long-running game campaigns from obscuring radio/live appearances. */
-.calendar-campaigns{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 18px;background:#fff9fb;border-bottom:1px solid #e9dfe3}
-.calendar-campaign-label{flex:0 0 auto;color:#8e6572;font:700 11px 'Zen Kaku Gothic New',system-ui,sans-serif}
-.calendar-campaign{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 9px;min-width:0;max-width:100%;color:#805566;text-decoration:none;font:700 11px 'Zen Kaku Gothic New',system-ui,sans-serif}
-.calendar-campaign .news-tag{background:#fcecf1;border:0;color:#a35c71;padding:2px 8px}
-.calendar-campaign strong{font-size:12px}
-.calendar-campaign:hover strong{text-decoration:underline;text-underline-offset:3px}
-
-/* Cast filter and confirmed / routine status */
-.cast-filter{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 22px;font-size:13px;color:#35516e}
+/* Cast checkboxes — shared between announcements and schedule. */
+.cast-filter{display:block;margin:16px 0 24px;color:#35516e;font-size:13px}
+.cast-filter-head{display:flex;align-items:center;gap:10px;margin:0 0 10px;min-height:27px}
 .cast-filter-label{font-weight:800;letter-spacing:.05em}
-.cast-filter-control{position:relative;display:flex;align-items:center;min-width:210px;max-width:100%;height:42px;background:#fff9;border:1px solid #bdcedf;border-radius:11px;box-shadow:0 2px 9px #263b5410;overflow:hidden}
-.cast-filter-picture{width:32px;height:32px;margin-left:8px;display:grid;place-items:center;flex-shrink:0;color:#6689a9;font-size:22px;pointer-events:none}
-.cast-filter-picture .performer-avatar{width:29px!important;height:29px!important;min-width:29px!important;flex-basis:29px!important}
-.cast-filter-picture img{width:100%;height:100%;object-fit:cover}
-.cast-filter-control select{font:inherit;font-weight:700;color:#2c4663;border:0;background:transparent;appearance:none;padding:10px 27px 10px 7px;flex:1;min-width:0;min-height:40px;cursor:pointer;outline-offset:-3px}
-.cast-filter-chevron{pointer-events:none;position:absolute;right:11px;top:8px;font-size:17px;color:#6689a9}
-.cast-filter-reset{font:inherit;color:#57728e;border:0;padding:7px 9px;background:transparent;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.cast-filter-status{color:#657e92;font-size:12px}
+.cast-filter-reset{margin-left:auto;font:inherit;font-weight:700;color:#486e92;border:0;padding:4px 0;background:transparent;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .cast-filter-reset[hidden]{display:none}
+.cast-filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:6px}
+.cast-filter-chip{box-sizing:border-box;min-width:0;display:flex;align-items:center;gap:6px;min-height:45px;padding:5px 7px;background:#ffffffd9;border:1px solid #d6e3ed;border-radius:9px;cursor:pointer;transition:background .15s,border-color .15s;color:#35516e}
+.cast-filter-chip:hover{border-color:#96b9d5;background:#f2faff}
+.cast-filter-chip.is-checked{border-color:#6599c6;background:#e6f3ff;color:#204768;box-shadow:inset 0 0 0 1px #6599c620}
+.cast-filter-chip:focus-within{outline:2px solid #5594cc;outline-offset:2px}
+.cast-filter-chip input{width:15px;height:15px;flex:0 0 15px;margin:0;accent-color:#538bc0;cursor:pointer}
+.cast-filter-chip .performer-avatar{width:27px!important;height:27px!important;min-width:27px!important;max-width:27px!important;max-height:27px!important;flex:0 0 27px!important;overflow:hidden}
+.cast-filter-chip .performer-avatar img{width:100%;height:100%;object-fit:cover}
+.cast-filter-name{min-width:0;font-weight:700;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+@media(max-width:520px){.cast-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.cast-filter-chip{padding:5px 6px;gap:5px}.cast-filter-name{font-size:11px}}
 .news-cast-summary{display:flex;align-items:center;gap:4px;margin-top:5px;flex-wrap:wrap}
 .news-cast-summary .performer-avatar{width:24px!important;height:24px!important;min-width:24px!important;flex-basis:24px!important}
 .news-cast-more{font-size:10px;font-weight:700;color:#64819d}
 .event-tags{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 .event-status{font-size:10px;padding:2px 6px;border:1px dashed #9aafc3;border-radius:5px;color:#597994;background:#f2f8fc;line-height:1.5;font-weight:700}
 .calendar-status{font-size:.86em;color:#527b96}
-@media(max-width:520px){.cast-filter{margin:10px 0 17px;gap:7px}.cast-filter-control{min-width:180px;flex:0 1 230px}.news-cast-summary .performer-avatar{width:21px!important;height:21px!important;min-width:21px!important;flex-basis:21px!important}}
+@media(max-width:520px){.cast-filter{margin:10px 0 17px;gap:7px}.news-cast-summary .performer-avatar{width:21px!important;height:21px!important;min-width:21px!important;flex-basis:21px!important}}
