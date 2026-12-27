@@ -313,7 +313,7 @@
         <a href="${internal('live-archive.html')}"><span>◫</span><div><b>過去公演アーカイブ・視聴</b></div><i>›</i></a>
         <a href="${internal('setlist-predict.html')}"><span>♫</span><div><b>セットリスト予想</b></div><i>›</i></a>
       </div></details>
-      <details class="ph-global-play" data-active="${active('play')}"><summary><b>PLAY</b><span>⌄</span><small>遊ぶ・研究室</small></summary><div class="ph-global-live-menu">
+      <details class="ph-global-play" data-active="${active('play')}"><summary><b>PLAY</b><span>⌄</span><small>遊ぶ</small></summary><div class="ph-global-live-menu">
         <a href="${internal('tier-maker.html')}"><span>▦</span><div><b>ティア表スタジオ</b></div><i>›</i></a>
 
 
