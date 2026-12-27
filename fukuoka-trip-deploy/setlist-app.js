@@ -54,7 +54,7 @@ function memberImageTag(name,alt='',size=320){const src=MEMBER_IMAGES[name]||'',
 function memberShort(name=''){return MEMBER_SHORT[name]||name}
 function posterSpec(fmt){return fmt==='a4'?{w:2480,h:3508,pad:120,label:'A4縦'}:{w:2160,h:4500,pad:110,label:'スマホ縦'}}
 function formatStageTitle(){const t=$('#slStageTitle');if(t)t.innerHTML=FIXED_TITLE_HTML()}
-const song=id=>{const fromSource=S.find(x=>x.id===id);if(fromSource)return fromSource;const custom=(typeof state==='undefined'?[]:state?.items||[]).find(item=>item.type==='song'&&item.songId===id&&item.customSong);if(custom)return {id:custom.songId,title:custom.title,category:custom.category||'その他',slotCount:custom.requiredVocals||1,suggested:uniqueVocals(custom.vocals),image:'',customSong:true};return null;};
+const song=id=>{const fromSource=S.find(x=>x.id===id);if(fromSource)return fromSource;const custom=(state?.items||[]).find(item=>item.type==='song'&&item.songId===id&&item.customSong);if(custom)return {id:custom.songId,title:custom.title,category:custom.category||'その他',slotCount:custom.requiredVocals||1,suggested:uniqueVocals(custom.vocals),image:'',customSong:true};return null;};
 const HIST_CAST_TO_IDOL=new Map((LIVE_H.members||[]).map(m=>[m.cast,m.idol]));
 function histNorm(s=''){let v=String(s||'').normalize('NFKC').replace(/[?？]/g,'').replace(/\s*\(新曲\)\s*/g,' ').replace(/\s*\(short ver\.\)\s*/gi,' ').replace(/\s+(?:学園|765AS|ミリオン|シャニ|シンデレラ|SideM|IM@S|その他|塊魂|961プロ|ヴイアラ)$/,'').replace(/\s+/g,' ').trim();if(v.startsWith('ミラクルナナウ'))return 'ミラクルナナウ';return v.toLocaleLowerCase('en-US')}
 function histForTitle(title){const key=histNorm(title),hits=[];for(const ev of LIVE_H.events||[]){for(const row of ev.setlist||[]){if(histNorm(row.title)===key)hits.push({event:ev,row})}}return hits.sort((a,b)=>Date.parse(b.event.date)-Date.parse(a.event.date))}
@@ -82,7 +82,7 @@ function load(){
  return fresh();
 }
 function save(){localStorage.setItem(KEY(),JSON.stringify(state))}
-let state=load(),editingId='',posterDataUrl='',posterCanvas=null,dragId='',filterKey='all',exportFormat='phone',exportHeightMode='fixed',dragPlacement='',previewTask=null,songDetailReturnsToPicker=false;save();
+let state;state=load();let editingId='',posterDataUrl='',posterCanvas=null,dragId='',filterKey='all',exportFormat='phone',exportHeightMode='fixed',dragPlacement='',previewTask=null,songDetailReturnsToPicker=false;save();
 function isMobileSongFlow(){return window.matchMedia?.('(max-width: 820px)').matches===true}
 const exportAssetCache=new Map();
 function openModal(id){const el=$('#'+id);if(!el)return;el.classList.add('open');el.setAttribute('aria-hidden','false');document.body.classList.add('sl-modal-lock')}
