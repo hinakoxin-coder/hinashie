@@ -27,7 +27,7 @@
 .commu-masthead h1{font-weight:850;letter-spacing:.015em;font-size:clamp(31px,4vw,48px);line-height:1.25;margin:6px 0 10px;overflow-wrap:anywhere}
 .commu-masthead p:not(.commu-kicker){font-size:14px;color:#577187}
 .commu-home-link{font-size:12px;font-weight:650;white-space:nowrap;text-decoration:none;padding:7px 0;z-index:1}
-.commu-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:5px;margin:17px 0 15px;box-shadow:var(--shadow)}
+.commu-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:5px;margin:17px 0 15px;box-shadow:var(--shadow)}
 .commu-tab{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-weight:700;font-size:14px;border-radius:10px;min-height:44px;color:var(--muted)!important;transition:background .15s ease}
 .commu-tab:hover{background:#f1f7fb;color:var(--blue)!important}
 .commu-tab.active{background:#dceef9;color:#184c70!important}

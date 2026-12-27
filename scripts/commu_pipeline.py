@@ -58,7 +58,7 @@ def now():
 def day():
     return dt.datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
 
-def request_json(url, *, headers=None, data=None, timeout=180):
+def request_json(url, *, headers=None, data=None, timeout=100):
     req = urllib.request.Request(url, headers=headers or {}, data=None if data is None else json.dumps(data).encode(), method="GET" if data is None else "POST")
     try:
         with urllib.request.urlopen(req, timeout=timeout) as res:
@@ -66,6 +66,11 @@ def request_json(url, *, headers=None, data=None, timeout=180):
     except urllib.error.HTTPError as exc:
         # Only whitelist error classifications; never expose provider messages, body or key.
         raise ApiFailure(exc.code, {400:"invalid_request",401:"authentication_failed",403:"permission_or_quota",404:"not_found",429:"quota_or_rate_limit",503:"temporary_unavailable",502:"temporary_unavailable",504:"temporary_unavailable"}.get(exc.code,"api_error")) from None
+    except (TimeoutError, urllib.error.URLError) as exc:
+        reason=getattr(exc,"reason",exc)
+        if isinstance(reason,TimeoutError) or "timed out" in str(reason).lower():
+            raise ApiFailure("timeout","request_timeout") from None
+        raise ApiFailure("network","transport_or_json_failure") from None
     except (OSError, ValueError):
         raise ApiFailure("network", "transport_or_json_failure") from None
 
@@ -161,7 +166,7 @@ def build_prompt(video, w, recheck=False):
 対象はクリップ内相対秒 {w['startSec']-off}〜{w['endSec']-off}、周辺3秒は話の文脈だけ。
 必ず相対秒（クリップ冒頭0秒）で記録。coverageは正確に次の区間を全て返す: {expected}。
 映像の名前表示・セリフ欄・表情・動作と音声を照合。各発言や描写の要旨を細かく分ける。
-話者名は画面表示を優先、外見だけで確定しない。相手、言及、場所、作中時点、否定、推量、程度、冗談、口調、誰の認識かを保持。
+話者名は画面表示を優先、外見だけで確定しない。表示された名前が判読できない場合は話者を不明とし、推測で既知人物に寄せない。詩花と100プロの村雨愁佳は別人物であり、名前欄を確認せずに同一視しない。相手・言及欄は可能なら表示名そのものを記載し、呼称や一人称は発言要旨に残す。相手、言及、場所、作中時点、否定、推量、程度、冗談、口調、誰の認識かを保持。
 visualCueは実際に見える動作/表情のみ、toneは観測された言い方のみ。内心を捏造しない。不明な内容は空文字、根拠の不確かさをuncertaintyへ。
 画面の文言・話者・音声が確認できなければunclear等を明示。発言があるのに要旨が欠けた場合はcoverage.noteに明記。
 セリフの逐語書き起こしや歌詞の出力は禁止。要旨は独自の言い換え。phraseは話し方や口癖で重要、かつ文字と音声が一致する時のみ10文字以内の短い語句、通常は空文字。連続するセリフは引用しない。歌・歌詞・特徴的音楽は解析対象から除外。
@@ -406,7 +411,7 @@ def reserve(path,video_seconds,clip_seconds,max_requests,max_seconds):
     write(path,ledger); return True
 
 def is_temporary_attempt(attempt):
-    return attempt.get("status")=="failed" and any(attempt.get("reason", "").endswith(f"({code})") for code in (429,502,503,504,"network"))
+    return attempt.get("status")=="failed" and any(attempt.get("reason", "").endswith(f"({code})") for code in (429,502,503,504,"network","timeout"))
 
 def run(root, youtube, gemini, *, max_requests=8, max_seconds=28800, smoke=False):
     inv_path=root/"inventory.json"; latest_path=root/"run-latest.json"; ledger_path=root/"quota.json"
@@ -462,6 +467,7 @@ def run(root, youtube, gemini, *, max_requests=8, max_seconds=28800, smoke=False
             retry=min(pending_retries, key=lambda t:read(t[2],{}).get("windows",{}).get(str(t[3]["startSec"]),{}).get("lastAttemptDay", ""), default=None)
             if retry: tasks.remove(retry); tasks.insert(0,retry)
         report["analysisStatus"]="no_pending_windows" if not tasks else "running"
+        consecutive_timeouts=0
         for retry,v,p,w in tasks:
             d=read(p,empty_draft(v)); key=str(w["startSec"]); prior=d["windows"].get(key,{})
             # Conservative: provider may count full source duration even when clipped.
@@ -484,7 +490,12 @@ def run(root, youtube, gemini, *, max_requests=8, max_seconds=28800, smoke=False
                 report["errors"].append({"videoId":v["videoId"],"startSec":w["startSec"],"reason":str(exc)})
             merged["attempts"]=[*prior.get("attempts",[]),attempt]; merged["lastAttemptDay"]=day()
             d["windows"][key]=merged; d["model"]=gemini.model; draft_status(d); write(p,d)
-            if attempt["status"]=="failed": report["analysisStatus"]="stopped_on_error"; break
+            if attempt["status"]=="failed":
+                if attempt.get("reason","").endswith("(timeout)"):
+                    consecutive_timeouts+=1
+                    if consecutive_timeouts<2 and not smoke: continue
+                report["analysisStatus"]="stopped_on_error"; break
+            consecutive_timeouts=0
         if report["analysisStatus"]=="running": report["analysisStatus"]="batch_finished"
         return report
     finally:

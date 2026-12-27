@@ -7,7 +7,7 @@
   const badge=(label,status="")=>$("span","commu-badge "+status,label);
   const statusBadge=s=>badge(labels[s]??"状態不明",s==="partial"?"partial":"verification-"+s);
   const link=(label,url,css="commu-link",external=false)=>{const a=$("a",css,label);a.href=url;if(external){a.target="_blank";a.rel="noopener noreferrer";}return a;};
-  const fetchJSON=async path=>{const r=await fetch(path+"?v=7",{cache:"no-cache"});if(!r.ok)throw Error("HTTP "+r.status+" – "+path);return r.json();};
+  const fetchJSON=async path=>{const r=await fetch(path+"?v=9",{cache:"no-cache"});if(!r.ok)throw Error("HTTP "+r.status+" – "+path);return r.json();};
   const para=(text,cls="")=>$("p",cls,text);
   const tags=items=>add($("div","commu-tags"),...items.map(t=>$("span","commu-tag",t)));
   const note=text=>para(text,"commu-note");
@@ -92,7 +92,7 @@
   const categoryMeta={hatsuboshi:["初星","学校生活・メインストーリー"],affection:["親愛度","アイドルとPの物語"],event:["イベント","季節・公演・特別企画"],music:["楽曲","新曲制作や楽曲の背景"],support:["サポート","日常・仲間との交流"],unknown:["分類保留","出典やコミュ種別が未確定"]};
   function nav(current){
     const bar=$("nav","commu-tabs");bar.setAttribute("aria-label","ストーリー研究室");
-    for(const [id,label] of [["home","概要"],["episodes","コミュ一覧"],["people","人物事典"],["collection","収集状況"]]){
+    for(const [id,label] of [["home","概要"],["episodes","コミュ一覧"],["people","人物事典"],["knowledge","根拠検索"],["collection","収集状況"]]){
       const a=link(label,viewUrl(id),"commu-tab");
       if(id===current){a.setAttribute("aria-current","page");a.className+=" active";}bar.append(a);
     }return bar;
@@ -131,6 +131,7 @@
     add(app,add($("div","commu-stats"),stat(catalog.episodes.length,"整理済みコミュ","部分整理を含む"),stat(evidenceCount(),"登録した根拠","出典時刻あり"),stat(inventoryRows().length,"収集動画候補","切り抜き・分類保留を含む"),stat(analyzed,"自動解析した動画","AI候補を含む")),
       section("コミュを読む",...catalog.episodes.slice(0,3).map(listCard),catalog.episodes.length===0?empty("まだ整理済みのコミュがありません。"):null,link("すべてのコミュを見る →",viewUrl("episodes"),"commu-more-link")),
       section("種類から探す",categoryCards()),
+      section("発言・テーマから探す",add($("div","commu-panel"),para("呼称、家族、好み、価値観など、コミュを横断して出典を探せます。"),link("根拠検索を開く →",viewUrl("knowledge"),"commu-primary-action"))),
       section("人物から探す",add($("div","commu-people-grid compact"),...confirmedPeople().map(personCard)),link("人物事典を開く →",viewUrl("people"),"commu-more-link")),
       section("自動収集",add($("div","commu-panel commu-status-compact"),add($("div"),$("strong","",inventory?.scan?.status==="complete"?"動画一覧を取得済み":"収集状況を確認中"),note("最新の実行 "+jst(runReport?.finishedAt)+" JST")),link("収集・解析状況を見る →",viewUrl("collection"),"commu-link"))));
   }
@@ -195,10 +196,46 @@
     }));
     add(app,link("← 人物事典に戻る",viewUrl("people")),profile,
       section("人物の関係性",relationships.length?relations:empty("確認できた関係性はまだありません。")),
+      section("発言・特徴を調べる",link(p.name+"の発言・呼称・価値観など →",viewUrl("knowledge")+"&person="+encodeURIComponent(id),"commu-primary-action")),
       section("発言・描写から分かること",...(personalFacts.length?personalFacts.map(x=>claimCard(episodeMap.get(x.episodeId),x.claim,true)):[empty("まだ根拠付きの人物情報は登録されていません。")])),
       section("AIによる観察候補",note("話者・相手・言及欄の登録名と一致した記録。人手確認前のため、人物設定や関係性の事実には集計しません。"),...(aiCards.length?aiCards:[empty("この人物の関連観察候補はまだありません。")])),
       section("考察",...(inferences.length?inferences.map(x=>claimCard(episodeMap.get(x.episodeId),x.claim,true)):[empty("考察はまだ登録されていません。")])),
       section("登場・言及コミュ",...(related.length?related.map(listCard):[empty("今後のコミュ収集で追加します。")])));
+  }
+  async function renderKnowledge(params){
+    dashboard("knowledge","根拠検索","コミュを横断して発言・描写・呼称・人物の関わりを調べる。");
+    const [index,analysis]=await Promise.all([optionalJSON("commu/knowledge-index.json"),optionalJSON("commu/knowledge-notes.json")]);
+    if(!index){add(app,empty("根拠索引はまだ生成されていません。"));return;}
+    const rows=index.rows??[],rowMap=M.byId(rows);
+    const search=$("input","commu-search");search.type="search";search.setAttribute("aria-label","発言やテーマを検索");search.placeholder="例：お姉ちゃん、昼寝、信頼、家族";search.value=params.get("q")??"";
+    const personSet=new Set(personMap.has(params.get("person"))?[params.get("person")]:[]), topicSet=new Set(index.topics.some(t=>t.id===params.get("topic"))?[params.get("topic")]:[]);
+    const roleSet=new Set(),list=$("div","commu-list"),bar=$("div","commu-result-bar"),notes=$("div","commu-list"),limitStep=30;let limit=limitStep;
+    const more=$("button","commu-source-link","さらに表示");more.type="button";
+    const roles=[["speaker","発言者"],["target","会話相手"],["mention","言及された人物"]];
+    const personIds=r=>[...(!roleSet.size||roleSet.has("speaker")?[r.speakerId]:[]),...(!roleSet.size||roleSet.has("target")?r.targetIds:[]),...(!roleSet.size||roleSet.has("mention")?r.mentionedIds:[])];
+    const detail=r=>r.episodeId?M.detailUrl(r.episodeId)+"#"+r.anchor:"story-lab.html?draft="+encodeURIComponent(r.videoId);
+    function matches(r){
+      const query=M.normalize(search.value);
+      if(topicSet.size&&!r.topics.some(t=>topicSet.has(t)))return false;
+      if(personSet.size&&!personIds(r).some(id=>personSet.has(id)))return false;
+      const searchFields=[r.text,r.title,r.scene,r.phrase,r.speakerName,r.targetName,r.mentionedName,r.storyTime,r.location,...r.tags,...r.topics.map(t=>index.topics.find(x=>x.id===t)?.label),...[r.speakerId,...r.targetIds,...r.mentionedIds].flatMap(id=>{const p=personMap.get(id);return p?[p.name,...p.aliases]:[];})];
+      return !query||searchFields.some(f=>M.normalize(f).includes(query));
+    }
+    function card(r){
+      return add($("article","commu-evidence"),add($("div","commu-timecol"),link(M.time(r.startSec),M.videoUrl(r.videoId,r.startSec),"commu-timestamp",true),$("small","","〜 "+M.time(r.endSec))),add($("div"),meta(statusBadge(r.verification),badge(categoryName(r.category)),$("span","",r.publishedDate?"公開 "+r.publishedDate:"公開日不明")),link(r.title,detail(r),"commu-link"),$("h3","",r.speakerId?name(r.speakerId):r.speakerName||"話者未確認"),para(r.text),note("相手: "+(r.targetIds.map(name).join("、")||r.targetName||"未確認")+" ／ 言及: "+(r.mentionedIds.map(name).join("、")||r.mentionedName||"未確認")),note("作中時点: "+(r.storyTime||"未確認")+" ／ 場所: "+(r.location||"未確認")),tags(r.topics.map(t=>index.topics.find(x=>x.id===t)?.label).filter(Boolean))));
+    }
+    function paint(){
+      const hits=rows.filter(matches).sort((a,b)=>(b.publishedDate??"").localeCompare(a.publishedDate??"")||a.startSec-b.startSec),ids=new Set(hits.map(r=>r.id));
+      bar.textContent=fmt(hits.length)+"件 / "+fmt(rows.length)+"件の根拠候補（重なりを含む）";
+      list.replaceChildren(...(hits.length?hits.slice(0,limit).map(card):[empty("この条件の根拠はまだ収録されていません。該当する描写が存在しないという意味ではありません。")]));
+      more.hidden=hits.length<=limit;
+      // Interpretations remain separate, and only current, exact evidence fingerprints are allowed.
+      const valid=(analysis?.entries??[]).filter(n=>n.evidenceRefs?.length&&n.evidenceRefs.every(ref=>rowMap.get(ref.id)?.fingerprint===ref.fingerprint)&&n.evidenceRefs.some(ref=>ids.has(ref.id)));
+      notes.replaceChildren(...(valid.length?valid.map(n=>add($("article","commu-claim inference"),meta(badge("AI整理・原映像要確認","partial")), $("h3","",n.title),para(n.summary),add($("div","commu-ref"),...n.evidenceRefs.map(ref=>{const r=rowMap.get(ref.id);return link(r.title+" "+M.time(r.startSec),detail(r));})))):[empty("この条件のAI整理はまだありません。下の根拠を確認できます。")]));
+    }
+    const change=()=>{limit=limitStep;paint();};search.addEventListener("input",change);more.addEventListener("click",()=>{limit+=limitStep;paint();});
+    const filters=add($("div","commu-panel commu-filters"),search,add($("fieldset"),$("legend","","テーマ"),add($("div","commu-filter-row"),...index.topics.map(t=>choice(t.id,t.label,topicSet,change)))),add($("fieldset"),$("legend","","人物"),add($("div","commu-filter-row"),...people.characters.map(p=>choice(p.id,p.name,personSet,change)))),add($("fieldset"),$("legend","","人物の立場（人物を選択した場合）"),add($("div","commu-filter-row"),...roles.map(([id,label])=>choice(id,label,roleSet,change)))));
+    paint();add(app,filters,section("根拠から整理した考察",notes),section("発言・描写",note("表示順は動画公開日と動画内時刻です。作中時系列とは区別します。テーマは検索語から機械的に候補付けしています。"),bar,list,more));
   }
   function renderCollection(){
     dashboard("collection","収集・解析状況","動画の収集、映像解析、再確認の進捗を管理する。");
@@ -291,6 +328,7 @@
       const v=p.get("view");
       if(v==="episodes")renderEpisodes(p.get("category"));
       else if(v==="people")renderPeople();
+      else if(v==="knowledge")await renderKnowledge(p);
       else if(v==="collection")renderCollection();
       else renderHome();
       if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());

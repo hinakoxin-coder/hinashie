@@ -1,16 +1,54 @@
 {
   "schemaVersion": 1,
   "categories": [
-    {"id":"hatsuboshi","label":"初星コミュ"},
-    {"id":"affection","label":"親愛度コミュ"},
-    {"id":"event","label":"イベントコミュ"},
-    {"id":"music","label":"楽曲コミュ"},
-    {"id":"support","label":"サポートコミュ"}
+    {
+      "id": "hatsuboshi",
+      "label": "初星コミュ"
+    },
+    {
+      "id": "affection",
+      "label": "親愛度コミュ"
+    },
+    {
+      "id": "event",
+      "label": "イベントコミュ"
+    },
+    {
+      "id": "music",
+      "label": "楽曲コミュ"
+    },
+    {
+      "id": "support",
+      "label": "サポートコミュ"
+    }
   ],
   "sources": [
-    {"id":"gakup-to-issho","name":"学Pといっしょ","channelId":"UChLB1dKDWzGjYxJkzWv-7YA","url":"https://www.youtube.com/channel/UChLB1dKDWzGjYxJkzWv-7YA","inventoryStatus":"not_started"}
+    {
+      "id": "gakup-to-issho",
+      "name": "学Pといっしょ",
+      "channelId": "UChLB1dKDWzGjYxJkzWv-7YA",
+      "url": "https://www.youtube.com/channel/UChLB1dKDWzGjYxJkzWv-7YA",
+      "inventoryStatus": "not_started"
+    }
   ],
-  "episodes":[
-    {"id":"music-misuzu-kaisou-lullaby","category":"music","title":"海奏ララバイ","characterIds":["misuzu","saki","shika","producer"],"mentionedIds":[],"sourceVideoId":"-RXnJy-lTLQ","durationSeconds":645,"publishedDate":"2026-12-15","reviewStatus":"partial","file":"episodes/music-misuzu-kaisou-lullaby.json","summary":"新曲制作を通じて、美鈴が自分の歌の聴かれ方と表現への関わり方を考える。"}
+  "episodes": [
+    {
+      "id": "music-misuzu-kaisou-lullaby",
+      "category": "music",
+      "title": "海奏ララバイ",
+      "characterIds": [
+        "misuzu",
+        "saki",
+        "shuka",
+        "producer"
+      ],
+      "mentionedIds": [],
+      "sourceVideoId": "-RXnJy-lTLQ",
+      "durationSeconds": 645,
+      "publishedDate": "2026-12-15",
+      "reviewStatus": "partial",
+      "file": "episodes/music-misuzu-kaisou-lullaby.json",
+      "summary": "新曲制作を通じて、美鈴が自分の歌の聴かれ方と表現への関わり方を考える。"
+    }
   ]
 }

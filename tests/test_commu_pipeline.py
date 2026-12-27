@@ -110,6 +110,19 @@ class TestPipeline(unittest.TestCase):
             draft=m.read(root/"drafts"/(V+".json"),{})
             self.assertEqual(draft["processedSeconds"],0)
             self.assertEqual(draft["windows"]["0"]["attempts"][0]["status"],"failed")
+    def test_timeout_is_retryable_and_does_not_stop_after_one(self):
+        class SometimesTimeout(FakeGemini):
+            calls=0
+            def analyze(self,v,w,recheck=False):
+                self.calls+=1
+                if self.calls==1: raise m.ApiFailure("timeout","request_timeout")
+                return result(w)
+        with tempfile.TemporaryDirectory() as d:
+            r=m.run(Path(d),FakeYT(),SometimesTimeout(),max_requests=2)
+            self.assertEqual(r["attempted"],2)
+            self.assertEqual(r["saved"],1)
+            self.assertTrue(m.is_temporary_attempt({"status":"failed","reason":"request_timeout (timeout)"}))
+
     def test_unconfirmed_free_mode_never_calls_gemini(self):
         with tempfile.TemporaryDirectory() as d:
             r=m.run(Path(d),FakeYT(),None)

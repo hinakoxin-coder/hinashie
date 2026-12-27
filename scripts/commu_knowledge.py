@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Publish a deterministic source index; no API calls or generated facts."""
+import hashlib
+import json
+import re
+import unicodedata
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]/"fukuoka-trip-deploy"/"commu"
+TOPICS={
+ "address":("呼称・自称",r"お姉ちゃん|おねえちゃん|お兄ちゃん|呼び|呼称|自称|一人称|あだ名|愛称|先輩|後輩"),
+ "relationship":("関係性",r"友人|友達|交友|仲間|信頼|ライバル|相談|姉妹|兄弟|関係"),
+ "family":("家族・過去",r"家族|姉妹|兄弟|お姉ちゃん|おねえちゃん|母|父|幼少|過去|実家"),
+ "values":("価値観",r"価値観|理想|目標|主体性|努力|大切|こだわり|信念"),
+ "preferences":("趣味・好み",r"好み|趣味|好き|苦手|得意|昼寝|寝具|食べ|お気に入り"),
+ "speech":("話し方・口癖",r"口癖|口調|話し方|呼称|自称|一人称")
+}
+def read(path,default):
+ try:return json.loads(path.read_text())
+ except FileNotFoundError:return default
+def norm(s):return "".join(unicodedata.normalize("NFKC",str(s or "")).split()).casefold()
+def generate(root=ROOT):
+ people=read(root/"characters.json",{})["characters"]
+ names={}
+ for p in people:
+  for alias in [p["name"],*p.get("aliases",[])]:
+   names.setdefault(norm(alias),set()).add(p["id"])
+ def exact(s):
+  found=names.get(norm(s),set())
+  return next(iter(found)) if len(found)==1 else None
+ def mentions(s):
+  # Full canonical names can be detected in a longer mention field; only unique exact aliases otherwise.
+  normalized=norm(s)
+  match=exact(s)
+  return sorted({p["id"] for p in people if len(norm(p["name"]))>=4 and norm(p["name"]) in normalized}|({match} if match else set()))
+ def row(base):
+  data={k:v for k,v in base.items() if k!="fingerprint"}
+  text=" ".join(str(data.get(k,"")) for k in ("text","scene","phrase","tags","speakerName","targetName","mentionedName"))
+  data["topics"]=[k for k,(_,rule) in TOPICS.items() if re.search(rule,text)]
+  data["fingerprint"]=hashlib.sha256(json.dumps(data,sort_keys=True,ensure_ascii=False).encode()).hexdigest()[:16]
+  return data
+ catalog=read(root/"catalog.json",{});rows=[]
+ inventory={v["videoId"]:v for v in read(root/"inventory.json",{}).get("videos",[])}
+ for ep in catalog.get("episodes",[]):
+  d=read(root/ep["file"],{})
+  for e in d.get("evidence",[]):
+   rows.append(row({"id":"episode:"+ep["id"]+":"+e["id"],"episodeId":ep["id"],"anchor":"evidence-"+e["id"],"videoId":ep["sourceVideoId"],"title":ep["title"],"category":ep["category"],"publishedDate":ep.get("publishedDate"),"startSec":e["startSec"],"endSec":e["endSec"],"speakerId":e.get("speakerId"),"targetIds":e.get("targetIds",[]),"mentionedIds":e.get("mentionedIds",[]),"text":e["paraphrase"],"scene":e.get("scene"),"storyTime":e.get("storyTime"),"location":e.get("location"),"verification":e["verification"],"tags":e.get("tags",[])}))
+ for p in sorted((root/"drafts").glob("*.json")):
+  d=read(p,{});vid=d["videoId"]
+  for k,w in d.get("windows",{}).items():
+   for i,e in enumerate(w.get("evidence",[])):
+    rows.append(row({"id":f"draft:{vid}:{k}:{i}","videoId":vid,"title":d["title"],"category":d.get("category"),"publishedDate":inventory.get(vid,{}).get("publishedAt","")[:10],"startSec":e["startSec"],"endSec":e["endSec"],"speakerId":exact(e.get("speaker")),"targetIds":list(filter(None,[exact(e.get("target"))])),"mentionedIds":mentions(e.get("mentioned")),"speakerName":e.get("speaker"),"targetName":e.get("target"),"mentionedName":e.get("mentioned"),"text":e["paraphrase"],"scene":e.get("scene"),"storyTime":e.get("storyTime"),"location":e.get("location"),"phrase":e.get("phrase"),"verification":"candidate","tags":[]}))
+ return {"schemaVersion":1,"topics":[{"id":k,"label":v[0]} for k,v in TOPICS.items()],"rows":rows}
+if __name__=="__main__":
+ (ROOT/"knowledge-index.json").write_text(json.dumps(generate(),ensure_ascii=False,separators=(",",":"))+"\n")

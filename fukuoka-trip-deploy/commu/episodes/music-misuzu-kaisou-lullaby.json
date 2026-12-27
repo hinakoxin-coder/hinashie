@@ -176,15 +176,15 @@
       "endSec": 323,
       "speakerId": "misuzu",
       "targetIds": [
-        "shika"
+        "shuka"
       ],
       "mentionedIds": [],
       "scene": "先輩に新曲とMVの助言を求める",
       "location": null,
       "storyTime": null,
       "kind": "speech",
-      "verification": "caption_supported",
-      "paraphrase": "急な呼び出しに応じた詩花先輩へ礼を述べ、新曲とMVをより良くするための助言を求める。初回の動画分析による相手の識別は字幕と一致しなかったため訂正した。",
+      "verification": "disputed",
+      "paraphrase": "急な呼び出しに応じた愁佳先輩へ礼を述べ、新曲とMVをより良くするための助言を求める。",
       "tags": [
         "交友関係",
         "相談",
@@ -193,11 +193,11 @@
       ],
       "sourceSignals": {
         "wording": "caption_only",
-        "speakerBasis": "字幕と会話文脈からの判定",
+        "speakerBasis": "ユーザーによる人物訂正。原映像の名前欄・表情は未再確認",
         "visualStatus": "not_rechecked",
         "visualNote": null,
         "tone": null,
-        "gapReason": "映像の話者表示・表情・実際の口調との照合が未完了"
+        "gapReason": "旧解析の詩花という同定はユーザー指摘で村雨愁佳に訂正。映像での再照合が必要"
       }
     },
     {
@@ -206,7 +206,7 @@
       "endSec": 375,
       "speakerId": "misuzu",
       "targetIds": [
-        "shika"
+        "shuka"
       ],
       "mentionedIds": [
         "producer"
@@ -215,7 +215,7 @@
       "location": null,
       "storyTime": null,
       "kind": "speech",
-      "verification": "caption_supported",
+      "verification": "disputed",
       "paraphrase": "普段はプロデューサーを信頼して任せているが、今回は自らできることを探したいと伝える。",
       "tags": [
         "プロデューサー",
@@ -225,18 +225,18 @@
       ],
       "sourceSignals": {
         "wording": "caption_only",
-        "speakerBasis": "字幕と会話文脈からの判定",
+        "speakerBasis": "ユーザーによる人物訂正。原映像の名前欄・表情は未再確認",
         "visualStatus": "not_rechecked",
         "visualNote": null,
         "tone": null,
-        "gapReason": "映像の話者表示・表情・実際の口調との照合が未完了"
+        "gapReason": "旧解析の詩花という同定はユーザー指摘で村雨愁佳に訂正。映像での再照合が必要"
       }
     },
     {
       "id": "e07",
       "startSec": 408,
       "endSec": 446,
-      "speakerId": "shika",
+      "speakerId": "shuka",
       "targetIds": [
         "misuzu"
       ],
@@ -247,7 +247,7 @@
       "location": null,
       "storyTime": null,
       "kind": "speech",
-      "verification": "caption_supported",
+      "verification": "disputed",
       "paraphrase": "言葉だけでは希望を伝えきれていないのではないかと指摘し、自分なら即興で歌って伝える方法を試すと提案する。",
       "tags": [
         "相談",
@@ -256,18 +256,18 @@
       ],
       "sourceSignals": {
         "wording": "caption_only",
-        "speakerBasis": "字幕と会話文脈からの判定",
+        "speakerBasis": "ユーザーによる人物訂正。原映像の名前欄・表情は未再確認",
         "visualStatus": "not_rechecked",
         "visualNote": null,
         "tone": null,
-        "gapReason": "映像の話者表示・表情・実際の口調との照合が未完了"
+        "gapReason": "旧解析の詩花という同定はユーザー指摘で村雨愁佳に訂正。映像での再照合が必要"
       }
     },
     {
       "id": "e08",
       "startSec": 456,
       "endSec": 480,
-      "speakerId": "shika",
+      "speakerId": "shuka",
       "targetIds": [
         "misuzu"
       ],
@@ -276,7 +276,7 @@
       "location": null,
       "storyTime": null,
       "kind": "speech",
-      "verification": "caption_supported",
+      "verification": "disputed",
       "paraphrase": "悩みのきっかけになったVEILを使うことを提案する。",
       "tags": [
         "楽曲",
@@ -285,11 +285,11 @@
       ],
       "sourceSignals": {
         "wording": "caption_only",
-        "speakerBasis": "字幕と会話文脈からの判定",
+        "speakerBasis": "ユーザーによる人物訂正。原映像の名前欄・表情は未再確認",
         "visualStatus": "not_rechecked",
         "visualNote": null,
         "tone": null,
-        "gapReason": "映像の話者表示・表情・実際の口調との照合が未完了"
+        "gapReason": "旧解析の詩花という同定はユーザー指摘で村雨愁佳に訂正。映像での再照合が必要"
       }
     },
     {
@@ -409,16 +409,16 @@
     {
       "id": "c03",
       "subjectId": "misuzu",
-      "objectId": "shika",
+      "objectId": "shuka",
       "kind": "reported_fact",
       "topic": "相談関係",
-      "statement": "美鈴は詩花に新曲制作の助言を求め、言葉以外の表現方法について提案を受ける。",
+      "statement": "美鈴は愁佳に新曲制作の助言を求め、言葉以外の表現方法について提案を受ける。",
       "evidenceIds": [
         "e05",
         "e07",
         "e08"
       ],
-      "reviewStatus": "caption_supported"
+      "reviewStatus": "disputed"
     },
     {
       "id": "c04",
@@ -464,6 +464,10 @@
     {
       "date": "2026-12-28",
       "note": "動画解析の初回結果には美鈴の名字と相談相手の誤認があった。既存キャラクター名および字幕の先輩への呼びかけと対話で訂正。原映像による話者再確認は未実施。"
+    },
+    {
+      "date": "2026-12-28",
+      "note": "ユーザー指摘：このコミュで詩花と同定した相談相手は100プロの村雨愁佳。該当区間・主張・人物リンクを訂正した。別人物の詩花と同一視せず、映像照合までは保留する。"
     }
   ]
 }

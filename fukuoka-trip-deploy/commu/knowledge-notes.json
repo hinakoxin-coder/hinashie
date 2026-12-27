@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "saki-misuzu-rest",
+      "title": "咲季と美鈴の休息を通じた交流",
+      "summary": "美鈴は咲季を昼寝仲間として説明し、休息への姿勢を好意的に評価している。咲季側は美鈴の歌が睡眠前の支えになると述べている。これらは同一コミュの発言であり、別の時期やコミュでの変化は未収録。",
+      "topic": "relationship",
+      "characterIds": [
+        "saki",
+        "misuzu"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "episode:music-misuzu-kaisou-lullaby:e02",
+          "fingerprint": "090cb0ae86b5dba8"
+        },
+        {
+          "id": "episode:music-misuzu-kaisou-lullaby:e03",
+          "fingerprint": "9cd58935244a44e6"
+        }
+      ],
+      "updatedAt": "2026-12-28",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "misuzu-intent",
+      "title": "美鈴の歌へのこだわり",
+      "summary": "美鈴は、自分の歌が意図した形で聴かれることを重視する様子を示している。新曲の評価と終盤の発言もその読み方を支持する。ただし、作品全体にわたる一貫した性格と断定するには別コミュの確認が必要。",
+      "topic": "values",
+      "characterIds": [
+        "misuzu"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "episode:music-misuzu-kaisou-lullaby:e04",
+          "fingerprint": "298083c436753b1f"
+        },
+        {
+          "id": "episode:music-misuzu-kaisou-lullaby:e10",
+          "fingerprint": "8dbb1afd219ec735"
+        },
+        {
+          "id": "episode:music-misuzu-kaisou-lullaby:e11",
+          "fingerprint": "e548a5e313903523"
+        }
+      ],
+      "updatedAt": "2026-12-28",
+      "reviewStatus": "candidate"
+    }
+  ]
+}

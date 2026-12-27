@@ -16,7 +16,7 @@ test("5 classification axes, exact or multi selection, character and evidence qu
   assert.equal(M.filterEpisodes(catalog,people,episodes,"寝具",[],["misuzu"]).length,1);
   assert.equal(M.filterEpisodes(catalog,people,episodes,"",["support"],[]).length,0);
   assert.equal(M.filterEpisodes(catalog,people,episodes,"絶対にない文言",[],[]).length,0);
-  assert.equal(M.characterClaims(episodes,"shika").length,1);
+  assert.equal(M.characterClaims(episodes,"shuka").length,1);
 });
 test("permalink and source timestamps are stable and Trip-user independent",()=>{
   assert.equal(M.detailUrl("music-misuzu-kaisou-lullaby"),"story-lab.html?commu=music-misuzu-kaisou-lullaby");
@@ -41,5 +41,5 @@ test("rejects coverage gaps and claims whose asserted verification exceeds evide
 test("unknown story time and place are retained; inference remains separate",()=>{
   assert.ok(episodes[0].evidence.every(x=>x.storyTime===null&&x.location===null));
   assert.ok(episodes[0].claims.some(c=>c.kind==="inference"&&c.reviewStatus==="candidate"));
-  assert.ok(episodes[0].evidence.some(e=>e.speakerId==="misuzu"&&e.targetIds.includes("shika")));
+  assert.ok(episodes[0].evidence.some(e=>e.speakerId==="misuzu"&&e.targetIds.includes("shuka")));
 });

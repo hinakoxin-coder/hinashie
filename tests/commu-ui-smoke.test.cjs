@@ -110,11 +110,11 @@ test("inventory category and state checkboxes filter actual candidate rows",asyn
 test("overview, people directory and unprocessed video detail have distinct routes",async()=>{
   const fixtures={"commu/inventory.json":{scan:{status:"complete"},videos:[{videoId:"abcdefghijk",title:"未処理の動画",category:"support",availability:"public",durationSeconds:300}]}};
   const home=await render("",fixtures);
-  assert.equal(cls(home.app,"commu-tab").length,4);
+  assert.equal(cls(home.app,"commu-tab").length,5);
   assert.equal(cls(home.app,"commu-category-card").length,5);
   assert.equal(cls(home.app,"commu-queue-item").length,0);
   const people=await render("?view=people",fixtures);
-  assert.equal(cls(people.app,"commu-person-card").length,18);
+  assert.equal(cls(people.app,"commu-person-card").length,19);
   assert.ok(people.app.textContent.includes("情報収集待ち"));
   const p=await render("?character=temari",fixtures);
   assert.ok(p.app.textContent.includes("月村手毬"));
@@ -129,4 +129,12 @@ test("profile links AI observations without promoting them to claims",async()=>{
   assert.ok(app.textContent.includes("1件の人物関連観察"));
   assert.ok(app.walk().some(e=>e.href==="https://www.youtube.com/watch?v=-RXnJy-lTLQ&t=60s"));
   assert.ok(app.textContent.includes("人物設定や関係性の事実には集計しません"));
+});
+
+test("knowledge search uses source and person filters without fabricating absence",async()=>{
+  const {app}=await render("?view=knowledge&person=saki&q=昼寝");
+  assert.ok(app.textContent.includes("発言・描写"));
+  assert.ok(cls(app,"commu-evidence").length>0);
+  const empty=await render("?view=knowledge&person=saki&q=全くない検索語");
+  assert.ok(empty.app.textContent.includes("存在しないという意味ではありません"));
 });
