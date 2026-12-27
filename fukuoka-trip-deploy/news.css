@@ -114,3 +114,60 @@
 .schedule-filter .info-filter-button[data-event-category="イベント"]:not(.is-active){border-color:#e9d8ad;background:#fff8e5;color:#8a7139}
 .schedule-filter .info-filter-button[data-event-category="TV"]:not(.is-active),.schedule-filter .info-filter-button[data-event-category="配信"]:not(.is-active){border-color:#b9d8ca;background:#eff8f2;color:#4c8065}
 @media(max-width:700px){.event-month-heading{padding:12px 2px 10px}.event-month-number{font-size:27px}.event-month-meta{display:grid;gap:2px}.event-month-items .event-date b{font-size:23px}}
+
+
+/* Shared, strictly bounded cast icons. No nested links in event rows. */
+.event-row,.event-copy,.event-cast,.event-performer{min-width:0}
+.event-main-link{display:block;color:inherit;text-decoration:none;overflow-wrap:anywhere}
+.event-main-link:hover{color:#387d91;text-decoration:underline;text-underline-offset:3px}
+.event-row .event-open{display:inline-grid;place-items:center;text-decoration:none;justify-self:end}
+.event-cast,.schedule-page .event-cast{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:9px;max-width:100%}
+.event-performer,.schedule-page .event-performer{display:inline-flex;align-items:center;gap:6px;max-width:100%;color:#536a7b;font-size:11px;font-weight:700;line-height:1.4;text-decoration:none}
+.performer-avatar,.schedule-page .performer-avatar{box-sizing:border-box;position:relative;display:inline-grid;place-items:center;flex:0 0 32px;width:32px;height:32px;max-width:32px;max-height:32px;overflow:hidden;border-radius:50%;border:1px solid #fff;background:#e8f3f7;box-shadow:0 0 0 1px #d7e6ed;color:#4b788b;font:700 11px 'Zen Kaku Gothic New',sans-serif}
+.performer-avatar img,.schedule-page .performer-avatar img{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:cover;border-radius:50%;margin:0!important;padding:0!important}
+.performer-avatar img[hidden]{display:none!important}
+.performer-name{overflow-wrap:anywhere;white-space:normal!important}
+.home-page .event-row{grid-template-columns:76px minmax(0,1fr) 24px;gap:12px;overflow:hidden}
+.home-page .event-date b{font-size:21px}
+.home-page .event-cast{gap:7px 12px}
+.home-page .performer-avatar,.home-page .event-row.is-compact .performer-avatar{flex-basis:28px;width:28px;height:28px;max-width:28px;max-height:28px}
+.home-page .event-copy strong{overflow-wrap:anywhere}
+.news-date-kind{display:block;margin-top:3px;font:600 10px system-ui;color:#8394a4}
+
+/* Calendar: titles, start times and cast in the actual date cells. */
+.schedule-page .portal-section{max-width:1440px}
+.schedule-page .calendar-card{overflow:hidden;border:1px solid #d8e6ed;background:#fff;box-shadow:0 12px 34px #294e610d}
+.schedule-page .calendar-bar{background:linear-gradient(110deg,#f6fbff,#fff);padding:18px 24px;color:#263d50;border-bottom:1px solid #dce8ee}
+.schedule-page .calendar-title h3{margin:0;color:#29465a;font-size:clamp(25px,3.2vw,38px)}
+.schedule-page .calendar-title h3 em{color:#92bac9}
+.schedule-page .calendar-controls button{background:#fff;border:1px solid #d8e6ed;color:#35596d;border-radius:8px}
+.schedule-page .calendar-controls button:hover{background:#eaf6fa}
+.calendar-table-scroll{overflow-x:auto;max-width:100%;padding:0 0 2px;-webkit-overflow-scrolling:touch}
+.schedule-page .calendar-week,.schedule-page .calendar-grid{box-sizing:border-box;min-width:790px;gap:0;padding:0;grid-template-columns:repeat(7,minmax(0,1fr))}
+.schedule-page .calendar-week{color:#718597;padding:13px 0;border-bottom:1px solid #dce8ee;text-align:center;font-size:11px}
+.schedule-page .calendar-day,.schedule-page .calendar-blank{box-sizing:border-box;min-height:135px;min-width:0;width:100%;padding:9px 8px;border:0;border-right:1px solid #e0eaf0;border-bottom:1px solid #e0eaf0;border-radius:0;background:#fff}
+.schedule-page .calendar-day{display:flex;align-items:stretch;justify-content:flex-start;gap:8px;text-align:left;cursor:pointer;color:#30465a;box-shadow:none;transition:background .12s}
+.schedule-page .calendar-day:nth-child(7n),.schedule-page .calendar-blank:nth-child(7n){border-right:0}
+.schedule-page .calendar-day:nth-child(7n) .calendar-date-number{color:#bd7281}
+.schedule-page .calendar-day:nth-child(7n - 1) .calendar-date-number{color:#629ab9}
+.schedule-page .calendar-blank{background:#f8fafb}
+.schedule-page .calendar-day:hover{background:#f8fcfe}
+.schedule-page .calendar-day.is-selected{background:#f2f9fc;color:#2e4b5c;box-shadow:inset 0 0 0 2px #95c9d8}
+.schedule-page .calendar-day.is-today .calendar-date-number{background:#447e92;color:#fff;border-radius:50%}
+.calendar-date-number{display:inline-grid;place-items:center;align-self:flex-start;width:26px;height:26px;font:800 15px Manrope,system-ui}
+.calendar-entries{display:flex;width:100%;flex-direction:column;gap:6px;min-width:0}
+.calendar-entry{box-sizing:border-box;display:flex;flex-direction:column;gap:5px;min-width:0;padding:6px 7px;border-left:3px solid var(--event-accent,#8ca3ae);border-radius:4px;background:var(--event-fill,#f0f4f6);color:#263f50}
+.calendar-entry[data-category="ラジオ"]{--event-accent:#64b2c5;--event-fill:#eaf6fa}
+.calendar-entry[data-category="ガシャ"]{--event-accent:#dba2b1;--event-fill:#fdf1f4}
+.calendar-entry[data-category="イベント"]{--event-accent:#d5ae63;--event-fill:#fcf5e7}
+.calendar-entry[data-category="ライブ"]{--event-accent:#a897d9;--event-fill:#f4effc}
+.calendar-entry[data-category="配信"],.calendar-entry[data-category="TV"]{--event-accent:#7eb99d;--event-fill:#edf8f2}
+.calendar-entry-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 5px;color:#657b87;font:700 9px/1.4 'Zen Kaku Gothic New',sans-serif}
+.calendar-entry-category{font-weight:900}
+.calendar-entry-time{font-family:Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.calendar-entry-title{font:700 11px/1.5 'Zen Kaku Gothic New',system-ui,sans-serif;overflow-wrap:anywhere;white-space:normal}
+.calendar-avatars{display:flex;flex-wrap:wrap;gap:3px}
+.calendar-avatars .performer-avatar,.schedule-page .calendar-avatars .performer-avatar{width:24px;height:24px;max-width:24px;max-height:24px;flex-basis:24px;border-radius:50%}
+.schedule-page .calendar-selected{margin-top:18px}
+@media(min-width:1100px){.schedule-page .calendar-day,.schedule-page .calendar-blank{min-height:145px;padding:10px}.calendar-entry-title{font-size:12px}}
+@media(max-width:700px){.home-page .event-row{grid-template-columns:62px minmax(0,1fr);gap:9px}.home-page .event-open{display:none}.home-page .event-date b{font-size:18px}.home-page .performer-name{font-size:10px}.schedule-page .calendar-bar{padding:14px}.schedule-page .calendar-day,.schedule-page .calendar-blank{min-height:120px}.schedule-page .calendar-selected .event-row{grid-template-columns:58px minmax(0,1fr) 18px}}
