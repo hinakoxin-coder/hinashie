@@ -8,8 +8,8 @@
 <meta name="robots" content="noindex,nofollow">
 <title>初星学園プロデューサー手帳</title>
 <link rel="icon" href="app-icon.svg">
-<link rel="stylesheet" href="site-nav.css?v=17">
-<script src="site-nav.js?v=17" defer></script>
+<link rel="stylesheet" href="site-nav.css?v=18">
+<script src="site-nav.js?v=18" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Manrope:wght@500;600;700;800&family=Kaisei+Decol:wght@500;700&display=swap" rel="stylesheet">
@@ -39,11 +39,21 @@ body{background:radial-gradient(circle at 8% 88%,#78d7e925,transparent 36%),radi
 .footer{background:rgba(255,253,248,.72)}
 @media(max-width:520px){.directory{gap:10px}.feature{border-radius:15px}.feature .en{font-size:20px}}
 </style>
+<link rel="stylesheet" href="news.css?v=1">
 </head>
-<body>
+<body class="home-page">
 
 <main>
 <section class="hero" aria-label="初星学園キービジュアル"><img src="home-key-visual.jpg?v=2" alt="初星学園のアイドルたちが校舎を背景に並ぶキービジュアル" width="3424" height="2436" fetchpriority="high"></section>
+
+<section class="portal-section" id="information"><div class="portal-head"><div><h2>INFORMATION</h2><p>お知らせ</p></div><a class="portal-link" href="information.html">すべて見る ↗</a></div><div class="news-list" data-info-list></div><p class="feed-note">掲載情報は各公式発表をご確認ください。</p></section>
+<section class="portal-section" id="schedule"><div class="portal-head"><div><h2>SCHEDULE</h2><p>スケジュール</p></div><a class="portal-link" href="events.html">すべて見る ↗</a></div><div data-event-list></div></section>
+<section class="portal-section" id="video"><div class="portal-head"><div><h2>VIDEO</h2><p>ライブ映像</p></div></div><div class="video-grid">
+<article class="video-card"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/Ce9-fe0IpvM" title="Howling over the World／湊みや・花岩香奈・七瀬つむぎ" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><h3>Howling over the World／湊みや・花岩香奈・七瀬つむぎ<br>初星学園放送部 公開録音2025 第1部</h3></article>
+<article class="video-card"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/ECKEYQRqgI4" title="アンバランス／乖轟（七瀬つむぎ・天音ゆかり）" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><h3>アンバランス／乖轟（七瀬つむぎ・天音ゆかり）<br>標ツアーファイナル DAY1</h3></article>
+<article class="video-card"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/eJweWtf_DM8" title="慟哭のコンチェルト／月村手毬・秦谷美鈴" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><h3>慟哭のコンチェルト／月村手毬・秦谷美鈴（小鹿なお・春咲暖）<br>標ツアーファイナル DAY1</h3></article>
+</div></section>
+
 <section class="intro"><div><h1>コンテンツ</h1></div></section>
 <section class="directory" id="contents" aria-label="コンテンツ一覧">
 <a data-user-link class="feature music" href="music-directory.html"><div><div class="en">MUSIC</div><h2>楽曲一覧</h2></div><div class="desc">楽曲情報・人気ランキング</div><span class="arrow">↗</span></a>
@@ -58,4 +68,5 @@ body{background:radial-gradient(circle at 8% 88%,#78d7e925,transparent 36%),radi
 <script>
 (()=>{const p=new URLSearchParams(location.search);let user=p.get("user");try{if(!["hinako","shieba"].includes(user))user=localStorage.getItem("fukuokaActiveUser")||localStorage.getItem("fukuoka_last_user")}catch(_){}if(["hinako","shieba"].includes(user))document.querySelectorAll("[data-user-link]").forEach(a=>{const u=new URL(a.href);u.searchParams.set("user",user);a.href=u.href})})();
 </script>
+<script src="news-data.js?v=1"></script><script src="news-ui.js?v=1"></script>
 </body></html>

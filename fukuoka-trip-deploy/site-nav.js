@@ -7,6 +7,8 @@
   const PAGE_META = {
     'index.html': ['トップ','top'],
     'main.html': ['福岡遠征','home'],
+    'events.html': ['スケジュール','events'],
+    'information.html': ['お知らせ','info'],
     'schedule.html': ['スケジュール','schedule'],
     'checklist.html': ['持ち物チェック','checklist'],
     'risk.html': ['リスク対策','risk'],
@@ -299,10 +301,12 @@
     const idolActive = ['idol','cast','relations','produce'].includes(pageKey) ? 'true':'false';
     links.innerHTML = `
       <a data-active="${active('top')}" href="${internal('index.html')}"><b>HOME</b><small>トップ</small></a>
+      <a data-active="${active('info')}" href="${internal('information.html')}"><b>INFO</b><small>お知らせ</small></a>
+      <a data-active="${active('events')}" href="${internal('events.html')}"><b>SCHEDULE</b><small>予定</small></a>
       <details class="ph-global-live" data-active="${idolActive}"><summary><b>IDOL / CAST</b><span>⌄</span><small>アイドル・声優</small></summary><div class="ph-global-live-menu">
         <a href="${internal('producer-select.html','mode=idol')}"><span>✦</span><div><b>アイドル</b></div><i>›</i></a>
         <a href="${internal('producer-select.html','mode=cast')}"><span>✦</span><div><b>キャスト</b></div><i>›</i></a>
-        <a href="${internal('cast-relations.html')}"><span>◫</span><div><b>関係年表</b></div><i>›</i></a>
+        
       </div></details>
       <a data-active="${chartsActive}" href="${internal('music-directory.html')}"><b>MUSIC</b><small>楽曲一覧</small></a>
       <details class="ph-global-live" data-active="${['setlist','archive'].includes(pageKey)}"><summary><b>LIVE</b><span>⌄</span><small>ライブ</small></summary><div class="ph-global-live-menu">
@@ -311,10 +315,11 @@
       </div></details>
       <details class="ph-global-play" data-active="${active('play')}"><summary><b>PLAY</b><span>⌄</span><small>遊ぶ・研究室</small></summary><div class="ph-global-live-menu">
         <a href="${internal('tier-maker.html')}"><span>▦</span><div><b>ティア表スタジオ</b></div><i>›</i></a>
-        <a href="${internal('music-lab.html')}"><span>♫</span><div><b>楽曲研究室</b></div><i>›</i></a>
-        <a href="${internal('story-lab.html')}"><span>◇</span><div><b>ストーリー研究室</b></div><i>›</i></a>
+
+
       </div></details>
-      <a href="${internal('fukuoka.html')}"><b>TRIP</b><small>遠征</small></a>`;
+      <a href="${internal('fukuoka.html')}"><b>TRIP</b><small>遠征</small></a>
+      <a class="ph-ticket" href="https://asobiticket2.asobistore.jp/mypage/tickets" target="_blank" rel="noopener noreferrer"><b>TICKET ↗</b><small>ASOBI TICKET</small></a>`;
     root.classList.add('ph-site-general');
     if(pageKey==='top'||['music-lab.html','story-lab.html'].includes(pathname)) {
       root.classList.add('ph-site-top');
@@ -322,20 +327,29 @@
     }
     ['scheduleNavLink','checklistNavLink'].forEach(id=>root.querySelector('#'+id)?.remove());
     ['mapNavLink','riskNavLink'].forEach(id=>root.querySelector('#'+id)?.closest('.ph-nav-group')?.remove());
-    root.querySelectorAll('a[href*="asobiticket"],a[href*="fukuoka.php"]').forEach(a=>a.remove());
+    root.querySelectorAll('.ph-nav-drawer a[href*="asobiticket"],.ph-nav-drawer a[href*="fukuoka.php"]').forEach(a=>a.remove());
     root.querySelector('.ph-nav-help')?.remove();
     root.querySelector('.ph-nav-foot').innerHTML = '<span>HATSUBOSHI PRODUCER HANDBOOK</span><small>初星学園プロデューサー手帳</small>';
   }
-  // Add the research and cast links to the mobile drawer as well.
-  if(!tripPage) {
-    const playGroup=root.querySelector('.ph-nav-play-group');
-    for(const [path,label,icon] of [['music-lab.html','楽曲研究室','♫'],['story-lab.html','ストーリー研究室','◇']]){
-      const a=document.createElement('a');a.className='ph-nav-item';a.href=internal(path);a.innerHTML=`<span class="ph-nav-icon">${icon}</span><span class="ph-nav-copy"><b>${label}</b></span><span class="ph-nav-arrow">›</span>`;playGroup.append(a);
-    }
-    const castGroup=root.querySelector('.ph-nav-performer-group');
-    const relation=document.createElement('a');relation.className='ph-nav-item';relation.href=internal('cast-relations.html');relation.innerHTML='<span class="ph-nav-icon">◫</span><span class="ph-nav-copy"><b>キャスト関係年表</b></span><span class="ph-nav-arrow">›</span>';castGroup.append(relation);
+  if (tripPage) {
+    links.querySelectorAll('.ph-global-performer,.ph-global-live,.ph-global-play').forEach(el=>el.remove());
+    const relation=document.createElement('a'); relation.href=internal('cast-relations.html'); relation.innerHTML='♡ <b>関係性</b>'; links.append(relation);
+    root.querySelector('.ph-nav-performer-group')?.remove();
+    root.querySelector('.ph-nav-play-group')?.remove();
+    const liveGroup=[...root.querySelectorAll('.ph-nav-group')].find(el=>el.querySelector('.ph-nav-group-label')?.textContent.trim()==='LIVE'); if(liveGroup)liveGroup.remove();
+    const link=document.createElement('a'); link.className='ph-nav-item';link.href=internal('cast-relations.html');link.innerHTML='<span class="ph-nav-icon">♡</span><span class="ph-nav-copy"><b>関係性</b></span><span class="ph-nav-arrow">›</span>';drawerMain.append(link);
+  } else {
+    const relation=root.querySelector('.ph-nav-performer-group a[href*="cast-relations"]'); if(relation)relation.remove();
+    const top=root.querySelector('.ph-nav-group');
+    for(const [path,label,icon] of [['information.html','お知らせ','✦'],['events.html','スケジュール','📅']]){const a=document.createElement('a');a.className='ph-nav-item';a.href=internal(path);a.innerHTML=`<span class="ph-nav-icon">${icon}</span><span class="ph-nav-copy"><b>${label}</b></span><span class="ph-nav-arrow">›</span>`;top.append(a)}
+    const ticket=document.createElement('a');ticket.className='ph-nav-item';ticket.href='https://asobiticket2.asobistore.jp/mypage/tickets';ticket.target='_blank';ticket.rel='noopener noreferrer';ticket.innerHTML='<span class="ph-nav-icon">🎫</span><span class="ph-nav-copy"><b>ASOBI TICKET</b></span><span class="ph-nav-arrow">↗</span>';top.append(ticket);
   }
   document.body.insertBefore(root, document.body.firstChild);
+  if (pageKey === 'top') {
+    const updateHeader=()=>root.classList.toggle('ph-scrolled',window.scrollY>36);
+    window.addEventListener('scroll',updateHeader,{passive:true}); updateHeader();
+  }
+
 
   // The selection screen deliberately has its own visual language. A short,
   // gacha-like cut makes that change feel intentional without slowing navigation.

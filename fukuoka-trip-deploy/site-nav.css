@@ -752,3 +752,15 @@ body.ph-produce-transitioning .ph-produce-transition-core{animation:phProduceCor
 #phSiteNav.ph-site-top .ph-global-header-inner{grid-template-columns:auto minmax(0,1fr)}
 @media(min-width:901px) and (max-width:1150px){#phSiteNav .ph-global-header-inner{width:calc(100% - 24px);gap:10px}#phSiteNav .ph-site-logo{width:145px}#phSiteNav .ph-trip-caption{display:none}#phSiteNav.ph-site-general .ph-global-links{gap:2px}#phSiteNav.ph-site-general .ph-global-links>a,#phSiteNav.ph-site-general .ph-global-links>details>summary{padding:5px 5px;font-size:11px}}
 @media(max-width:900px){#phSiteNav .ph-global-header-inner{width:100%}#phSiteNav.ph-site-top .ph-mobile-header{grid-template-columns:43px minmax(0,1fr) 43px}#phSiteNav.ph-site-top .ph-mobile-current{grid-column:2}#phSiteNav .ph-mobile-current .ph-trip-caption{display:none}#phSiteNav .ph-mobile-header{gap:6px}}
+
+/* The homepage header floats over the visual and settles onto white when scrolling. */
+#phSiteNav.ph-site-top .ph-global-header{transition:background .35s ease,box-shadow .35s ease,border-color .35s ease,backdrop-filter .35s ease}
+body.home-page #phSiteNav.ph-site-top:not(.ph-scrolled) .ph-global-header{background:linear-gradient(180deg,rgba(12,25,42,.64),rgba(12,25,42,.10));box-shadow:none;border-color:transparent;backdrop-filter:none}
+body.home-page #phSiteNav.ph-site-top:not(.ph-scrolled) .ph-global-links>a,body.home-page #phSiteNav.ph-site-top:not(.ph-scrolled) .ph-global-links>details>summary{color:#fff;text-shadow:0 1px 8px #102033}
+body.home-page #phSiteNav.ph-site-top:not(.ph-scrolled) .ph-global-links small{color:#fff}
+body.home-page #phSiteNav.ph-site-top:not(.ph-scrolled) .ph-site-logo{filter:drop-shadow(0 1px 3px #fff) drop-shadow(0 0 5px #fff)}
+body.home-page #phSiteNav.ph-site-top:not(.ph-scrolled) .ph-global-links>a:hover,body.home-page #phSiteNav.ph-site-top:not(.ph-scrolled) .ph-global-links>details>summary:hover{background:#172b49bb!important}
+body.home-page #phSiteNav .ph-global-header-spacer{height:0}
+#phSiteNav.ph-site-general .ph-global-links .ph-ticket{background:linear-gradient(135deg,#f9dfb2,#f9f3dc)!important;color:#563e18;border:1px solid #d8bd82!important;border-radius:12px}
+@media(max-width:1200px) and (min-width:901px){#phSiteNav.ph-site-general .ph-global-links{gap:0}#phSiteNav.ph-site-general .ph-global-links>a,#phSiteNav.ph-site-general .ph-global-links>details>summary{font-size:10px;padding:5px 4px}#phSiteNav .ph-site-logo{width:130px}#phSiteNav.ph-site-general .ph-global-links small{font-size:8px}}
+@media(prefers-reduced-motion:reduce){#phSiteNav .ph-global-header{transition:none!important}}
