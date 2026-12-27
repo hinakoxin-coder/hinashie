@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "startedAt": "2026-12-27T19:35:51+00:00",
-  "parserVersion": "2026-12-28-v1",
+  "startedAt": "2026-12-27T19:48:50+00:00",
+  "parserVersion": "2026-12-28-v2",
   "model": "gemini-3.5-flash-lite",
   "inventoryStatus": "complete",
   "analysisStatus": "local_budget_reached",
@@ -9,9 +9,11 @@
   "saved": 0,
   "errors": [],
   "videoCount": 743,
-  "queuedWindows": 4531,
+  "eligibleVideoCount": 280,
+  "excludedVideoCount": 463,
+  "queuedWindows": 3817,
   "deferred": [],
-  "finishedAt": "2026-12-27T19:35:57+00:00",
+  "finishedAt": "2026-12-27T19:48:59+00:00",
   "quota": {
     "quotaDate": "2026-12-27",
     "requests": 8,
