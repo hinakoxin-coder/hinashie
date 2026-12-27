@@ -398,39 +398,50 @@ async function saveToDevice(){if(!ensureMinimumVocals(true)||!await ensurePoster
 function initEventPicker(){
  const hero=$('.sl-hero-copy');if(!hero)return;
  const wrap=document.createElement('div');wrap.className='sl-event-picker';
- const label=document.createElement('label');label.textContent='予想する公演を選択';label.htmlFor='slEventSelect';
- const select=document.createElement('select');select.id='slEventSelect';select.className='sl-input';
+ const label=document.createElement('span');label.className='sl-event-picker-label';label.textContent='予想する公演';
+ const trigger=document.createElement('button');trigger.type='button';trigger.id='slOpenEventPicker';trigger.className='sl-event-trigger';
+ trigger.innerHTML='<span><strong>'+esc(activeEvent.series)+'</strong><small>'+esc([activeEvent.day,activeEvent.date,activeEvent.venue].filter(Boolean).join(' / '))+'</small></span><span aria-hidden="true">変更する ›</span>';
+ trigger.addEventListener('click',()=>{renderEventPicker();openModal('slEventModal')});
+ wrap.append(label,trigger);hero.insertBefore(wrap,hero.querySelector('.sl-event-facts'));
+ const search=$('#slEventSearch'),list=$('#slEventList');
+ const tabs=$$('[data-event-scope]');
+ let scope='upcoming';
  const now=new Date();
- const upcoming=ACTIVE_EVENTS.filter(e=>REGISTRY.dateStatus(e,now)!=='held').sort((a,b)=>a.date.localeCompare(b.date));
- const past=ACTIVE_EVENTS.filter(e=>REGISTRY.dateStatus(e,now)==='held').sort((a,b)=>b.date.localeCompare(a.date));
- const appendGroup=(title,items)=>{
-  if(!items.length)return;
-  const group=document.createElement('optgroup');group.label=title+'（'+items.length+'公演）';
-  for(const e of items){
-   const option=document.createElement('option');
-   option.value=e.id;
-   option.textContent=e.date+'｜'+e.title+(e.venue&&e.venue!=='会場未登録'?'｜'+e.venue:'');
-   group.appendChild(option);
+ if(REGISTRY.dateStatus(activeEvent,now)==='held')scope='past';
+ const updateTabs=()=>tabs.forEach(t=>{const on=t.dataset.eventScope===scope;t.classList.toggle('active',on);t.setAttribute('aria-pressed',String(on))});
+ function renderEventPicker(){
+  if(!list)return;
+  updateTabs();
+  const q=(search?.value||'').normalize('NFKC').trim().toLocaleLowerCase('ja-JP');
+  const rows=ACTIVE_EVENTS.filter(e=>(scope==='all'||(scope==='upcoming'?REGISTRY.dateStatus(e,now)!=='held':REGISTRY.dateStatus(e,now)==='held'))&&(!q||[e.title,e.series,e.day,e.date,e.venue].join(' ').normalize('NFKC').toLocaleLowerCase('ja-JP').includes(q)));
+  const groups=new Map();
+  for(const e of rows){
+   const key=e.seriesId||e.series;
+   if(!groups.has(key))groups.set(key,{name:e.series,events:[]});
+   groups.get(key).events.push(e);
   }
-  select.appendChild(group);
- };
- appendGroup('開催予定',upcoming);
- appendGroup('過去公演',past);
- select.value=activeEvent.id;
- select.addEventListener('change',()=>{
-  const nextId=select.value;
-  if(!REGISTRY.get(nextId)){console.error('Unknown concert',nextId);return}
-  localStorage.setItem('setlist:selectedEvent',nextId);
-  const next=new URL(location.href);next.searchParams.set('event',nextId);
-  location.assign(next.toString());
- });
- wrap.append(label,select);hero.insertBefore(wrap,hero.querySelector('.sl-event-facts'));
+  const sorted=[...groups.values()].sort((x,y)=>{
+   const dx=Math.max(...x.events.map(e=>Date.parse(e.date))),dy=Math.max(...y.events.map(e=>Date.parse(e.date)));
+   return scope==='past'?dy-dx:Math.min(...x.events.map(e=>Date.parse(e.date)))-Math.min(...y.events.map(e=>Date.parse(e.date)));
+  });
+  list.innerHTML=sorted.length?sorted.map(g=>'<section class="sl-event-group"><header><strong>'+esc(g.name)+'</strong><span>'+g.events.length+'公演</span></header><div class="sl-event-cards">'+g.events.sort((x,y)=>scope==='past'?y.date.localeCompare(x.date):x.date.localeCompare(y.date)).map(e=>'<button type="button" class="sl-event-card'+(e.id===activeEvent.id?' selected':'')+'" data-pick-event="'+esc(e.id)+'" aria-current="'+(e.id===activeEvent.id?'true':'false')+'"><span class="sl-event-card-day">'+esc(e.day||'公演')+'</span><span class="sl-event-card-body"><strong>'+esc(e.date.replaceAll('-','.'))+'</strong><small>'+esc(e.venue||'会場未登録')+'</small></span><span class="sl-event-card-action">'+(e.id===activeEvent.id?'選択中':'選択')+'</span></button>').join('')+'</div></section>').join(''):'<p class="sl-event-empty">該当する公演はありません。</p>';
+  $$('[data-pick-event]').forEach(btn=>btn.addEventListener('click',()=>{
+   const id=btn.dataset.pickEvent;
+   if(!REGISTRY.get(id))return;
+   localStorage.setItem('setlist:selectedEvent',id);
+   const next=new URL(location.href);next.searchParams.set('event',id);
+   location.assign(next.toString());
+  }));
+ }
+ tabs.forEach(t=>t.addEventListener('click',()=>{scope=t.dataset.eventScope;renderEventPicker()}));
+ search?.addEventListener('input',renderEventPicker);
  const kicker=hero.querySelector('.sl-kicker');if(kicker)kicker.textContent='SETLIST PREDICTION';
  const heading=hero.querySelector('h1');if(heading)heading.textContent='セトリ予想';
  const intro=hero.querySelector('p');if(intro)intro.textContent='公演を選んで、自分だけのセットリストを予想しよう。';
  const facts=hero.querySelector('.sl-event-facts');if(facts)facts.innerHTML='<span>'+esc(FIXED_META.date)+'</span><b>'+esc(FIXED_META.venue)+'</b>';
  const fixed=$$('.sl-export-fixed, #slSettingsModal .sl-fixed-event');fixed.forEach(el=>{el.innerHTML='<small>公演情報</small><b>'+esc(FIXED_META.title)+'</b><span>'+esc(FIXED_META.date)+' / '+esc(FIXED_META.venue)+'</span>'});
 }
+
 function init(){
  // Bind critical controls first; a rendering failure must not disable the Add Song button.
  const addSong=$('#slAddSong');
