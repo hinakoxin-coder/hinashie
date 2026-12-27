@@ -92,3 +92,25 @@
 .schedule-page .event-row.is-compact .performer-avatar{width:29px;height:29px;flex-basis:29px}
 .schedule-page .event-row.is-compact .event-cast{gap:7px;margin-top:8px}
 @media(max-width:700px){.schedule-filter{gap:7px;margin-bottom:20px}.schedule-filter .info-filter-button{padding:8px 12px}.schedule-page .event-performer{font-size:10px}.schedule-page .performer-avatar{flex-basis:31px;width:31px;height:31px}}
+
+/* Month grouped list and Monday-first calendar. */
+.event-month-group{padding:8px 0 18px;border-bottom:1px solid #dce7ee}
+.event-month-heading{display:flex;align-items:center;gap:12px;padding:14px 4px 12px}
+.event-month-number{color:#29465a;font:800 31px/.9 Manrope,system-ui,sans-serif;letter-spacing:-.06em}
+.event-month-meta{display:flex;align-items:baseline;gap:9px}
+.event-month-meta b{color:#627384;font:700 11px Manrope,system-ui,sans-serif;letter-spacing:.04em}
+.event-month-meta small{color:#8794a1;font-size:10px}
+.event-month-count{margin-left:auto;color:#99a6b2;font:700 9px Manrope,system-ui,sans-serif;letter-spacing:.08em}
+.event-month-items .event-row{border-top:1px solid #edf1f4;border-bottom:0}
+.event-month-items .event-date{min-width:0}
+.event-month-items .event-date small{grid-column:auto;color:#9aa5af;font-size:10px;text-transform:uppercase}
+.event-month-items .event-date b{font-size:26px}
+.schedule-page .calendar-week span:first-child{color:inherit}
+.schedule-page .calendar-week span:nth-child(6){color:#82abd3}
+.schedule-page .calendar-week span:last-child{color:#e49cb1}
+.schedule-filter .info-filter-button[data-event-category="ラジオ"]:not(.is-active){border-color:#b8dce5;background:#eaf7fa;color:#417c8d}
+.schedule-filter .info-filter-button[data-event-category="ガシャ"]:not(.is-active){border-color:#e6c9d1;background:#fff0f3;color:#a05e70}
+.schedule-filter .info-filter-button[data-event-category="ライブ"]:not(.is-active){border-color:#d2c3eb;background:#f3effc;color:#785eaa}
+.schedule-filter .info-filter-button[data-event-category="イベント"]:not(.is-active){border-color:#e9d8ad;background:#fff8e5;color:#8a7139}
+.schedule-filter .info-filter-button[data-event-category="TV"]:not(.is-active),.schedule-filter .info-filter-button[data-event-category="配信"]:not(.is-active){border-color:#b9d8ca;background:#eff8f2;color:#4c8065}
+@media(max-width:700px){.event-month-heading{padding:12px 2px 10px}.event-month-number{font-size:27px}.event-month-meta{display:grid;gap:2px}.event-month-items .event-date b{font-size:23px}}
