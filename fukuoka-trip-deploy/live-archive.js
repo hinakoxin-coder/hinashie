@@ -1,6 +1,15 @@
 // BUILD: v5.54-fukui-day2-cache-bump-20260821
 (()=>{'use strict';
 const H=window.LIVE_HISTORY||{members:[],events:[]},MASTER=(window.SETLIST_SOURCE||{}).songs||[],ARCHIVE_META=(window.ARCHIVE_SONG_META||{}).songs||[];
+// Share the same verified local portraits as the tier maker.
+const TIER_PORTRAITS={
+ saki:'jpg',temari:'jpg',kotone:'jpg',mao:'jpg',lilja:'jpg',china:'png',sumika:'png',
+ hiro:'jpg',rinami:'jpg',ume:'jpg',misuzu:'png',sena:'png',tsubame:'jpg',kanae:'png'
+};
+for(const member of H.members||[]){
+ const ext=TIER_PORTRAITS[member.id];
+ if(ext)member.image='tier-assets/idol-'+member.id+'.'+ext;
+}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=(v='')=>String(v).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 function normalize(s=''){let v=String(s||'').normalize('NFKC').replace(/[?？]/g,'').replace(/\s*\(新曲\)\s*/g,' ').replace(/\s*\(short ver\.\)\s*/gi,' ').replace(/\s+(?:学園|765AS|ミリオン|シャニ|シンデレラ|SideM|IM@S|その他|塊魂|961プロ|ヴイアラ)$/,'').replace(/\s+/g,' ').trim();if(v.startsWith('ミラクルナナウ'))return 'ミラクルナナウ';return v.toLocaleLowerCase('en-US')}
