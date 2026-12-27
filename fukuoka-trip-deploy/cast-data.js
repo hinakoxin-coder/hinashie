@@ -7,6 +7,7 @@
 
 const castData = {
   aoi: {
+    xUrl: window.HATSUBOSHI_CAST.find(person => person.id === 'aoi').xUrl,
     name: "長月 あおい (Aoi Nagatsuki)", role: "花海咲季 役",
     birthday: "3月30日", origin: "三重県", agency: "アミュレート",
     icon: "https://cimg.kgl-systems.io/camion/files/famitsu/7152/a2305db1d8d6da00d9e27caeca9155dce.jpg?x=767",
@@ -51,12 +52,13 @@ const castData = {
       "https://pbs.twimg.com/media/HQI_foobsAAl4ox?format=jpg&name=large"
     ],
     links: [
-      { sub: "Official X", name: "長月あおい 公式X (Twitter)", url: "https://x.com/aoi___nagatsuki?lang=ja" },
+      { sub: "Official X", name: "長月あおい 公式X (Twitter)", url: window.HATSUBOSHI_CAST.find(person => person.id === 'aoi').xUrl },
       { sub: "YouTube", name: "長月あおいの Streaming Club", url: "https://www.youtube.com/playlist?list=PLiLe0DLQBt5fZPSyHAgyzR04eiCmLjOPP" },
       { sub: "Program X", name: "長月あおいの『お世話係に転生しました』", url: "https://x.com/ngtk_itagochi" }
     ]
   },
   nao: {
+    xUrl: window.HATSUBOSHI_CAST.find(person => person.id === 'nao').xUrl,
     name: "小鹿 なお (Nao Ojika)", role: "月村手毬 役",
     birthday: "8月9日", origin: "愛知県名古屋市", agency: "アイムエンタープライズ",
     icon: "https://pbs.twimg.com/profile_images/1883125052536918016/prDEHxXp_400x400.jpg",
@@ -113,11 +115,12 @@ const castData = {
       "https://pbs.twimg.com/media/HQfZobUbMAA0l1m?format=jpg&name=large"
     ],
     links: [
-      { sub: "Official X", name: "小鹿なお 公式X (Twitter)", url: "https://x.com/ojikanao0809?lang=ja" },
+      { sub: "Official X", name: "小鹿なお 公式X (Twitter)", url: window.HATSUBOSHI_CAST.find(person => person.id === 'nao').xUrl },
       { sub: "Program X", name: "小鹿さん!辞令です!", url: "https://x.com/Ojicompany_ch" }
     ]
   },
   hikaru: {
+    xUrl: window.HATSUBOSHI_CAST.find(person => person.id === 'hikaru').xUrl,
     name: "飯田 ヒカル (Hikaru Iida)", role: "藤田ことね 役",
     birthday: "8月28日", origin: "福岡県", agency: "ラクーンドッグ",
     icon: "https://www.raccoon-dog.co.jp/talent/talentpic/r18.jpg",
@@ -170,11 +173,12 @@ const castData = {
       "https://pbs.twimg.com/media/GuXsMb3bsAEDyk4?format=jpg&name=large"
     ],
     links: [
-      { sub: "Official X", name: "飯田ヒカル 公式X (Twitter)", url: "https://x.com/Iida_Hikaru_828?lang=ja" },
+      { sub: "Official X", name: "飯田ヒカル 公式X (Twitter)", url: window.HATSUBOSHI_CAST.find(person => person.id === 'hikaru').xUrl },
       { sub: "Program X", name: "飯田ヒカルのヒカROOM", url: "https://x.com/iidahikaroom" }
     ]
   },
   reina: {
+    xUrl: window.HATSUBOSHI_CAST.find(person => person.id === 'reina').xUrl,
     name: "川村 玲奈 (Reina Kawamura)", role: "篠澤広 役",
     birthday: "1月6日", origin: "大阪府", agency: "アイムエンタープライズ",
     icon: "https://pbs.twimg.com/profile_images/1846183743440277504/0EYJ7rye_400x400.jpg",
@@ -224,12 +228,13 @@ const castData = {
       "https://pbs.twimg.com/media/HQZ4hbUakAARL2e?format=jpg&name=large"
     ],
     links: [
-      { sub: "Official X", name: "川村玲奈 公式X (Twitter)", url: "https://x.com/reina_kawamura6?lang=ja" },
+      { sub: "Official X", name: "川村玲奈 公式X (Twitter)", url: window.HATSUBOSHI_CAST.find(person => person.id === 'reina').xUrl },
       { sub: "Program X", name: "川村玲奈のすーかわ", url: "https://x.com/su_kawa_vg" },
       { sub: "Program X", name: "川村玲奈のウラめしや", url: "https://x.com/Kawaurameshiya" }
     ]
   },
   yukari: {
+    xUrl: window.HATSUBOSHI_CAST.find(person => person.id === 'yukari').xUrl,
     name: "天音 ゆかり (Yukari Amane)", role: "雨夜燕 役",
     birthday: "11月4日", origin: "神奈川県", agency: "リマックス",
     icon: "https://prcdn.freetls.fastly.net/release_image/25577/735/25577-735-77f6e35ac94bcb082c25a0656f67a9aa-1801x2700.jpg?width=1950&height=1350&quality=85%2C65&format=jpeg&auto=webp&fit=bounds&bg-color=fff",
@@ -273,7 +278,7 @@ const castData = {
       "https://pbs.twimg.com/media/HPuiiWEa4AAow9k?format=jpg&name=large"
     ],
     links: [
-      { sub: "Official X", name: "天音ゆかり 公式X (Twitter)", url: "https://x.com/yukari_amane_?lang=ja" },
+      { sub: "Official X", name: "天音ゆかり 公式X (Twitter)", url: window.HATSUBOSHI_CAST.find(person => person.id === 'yukari').xUrl },
       { sub: "Program X", name: "天音ゆかりのあまねくハーモニー", url: "https://x.com/amaneku_harmony" },
       { sub: "Program X", name: "縁結びのゆかり様", url: "https://x.com/yukarisama_en" }
     ]
