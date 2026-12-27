@@ -2,7 +2,7 @@
 'use strict';
 const data=Array.isArray(window.HATSUBOSHI_INFO)?window.HATSUBOSHI_INFO:[];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const safeUrl=s=>{try{const u=new URL(s);return u.protocol==='https:'?esc(u.href):'#'}catch(_){return '#'}};
+const safeUrl=s=>{try{const u=new URL(s,window.location.href);return u.protocol==='https:'?esc(u.href):'#'}catch(_){return '#'}};
 const datePattern=/^\d{4}-\d{2}-\d{2}$/;
 const events=data.filter(x=>datePattern.test(x.eventDate||'')).filter(x=>!x.eventEndDate||(datePattern.test(x.eventEndDate)&&x.eventEndDate>=x.eventDate));
 const eventEnd=x=>x.eventEndDate||x.eventDate;
