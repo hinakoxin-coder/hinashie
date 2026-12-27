@@ -36,11 +36,12 @@
   const stored = localStorage.getItem('fukuokaActiveUser');
   const user = ['hinako','shieba'].includes(requested) ? requested :
                (['hinako','shieba'].includes(stored) ? stored : 'hinako');
-  localStorage.setItem('fukuokaActiveUser', user);
+  if (tripPage) localStorage.setItem('fukuokaActiveUser', user);
 
   const internal = (path, extra='') => {
     const u = new URL(path === 'index.html' ? '../index.html' : path, document.baseURI);
-    u.searchParams.set('user', user);
+    const destination = u.pathname.split('/').pop();
+    if (['main.html','schedule.html','checklist.html','risk.html','map.html','feature-ainoshima.html'].includes(destination)) u.searchParams.set('user', user);
     if(extra){
       const extras = new URLSearchParams(extra);
       extras.forEach((v,k)=>u.searchParams.set(k,v));
