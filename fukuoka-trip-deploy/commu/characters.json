@@ -1,9 +1,139 @@
 {
   "schemaVersion": 1,
   "characters": [
-    {"id":"misuzu","name":"秦谷美鈴","aliases":["美鈴"],"legacyId":"misuzu","legacyProfileVerified":false},
-    {"id":"saki","name":"花海咲季","aliases":["咲季"],"legacyId":"saki","legacyProfileVerified":true},
-    {"id":"shika","name":"詩花","aliases":["詩花先輩"],"legacyId":null,"legacyProfileVerified":false},
-    {"id":"producer","name":"プロデューサー","aliases":["P"],"legacyId":null,"legacyProfileVerified":false}
+    {
+      "id": "saki",
+      "name": "花海咲季",
+      "aliases": [
+        "咲季"
+      ],
+      "legacyId": "saki",
+      "legacyProfileVerified": true
+    },
+    {
+      "id": "temari",
+      "name": "月村手毬",
+      "aliases": [],
+      "legacyId": "temari",
+      "legacyProfileVerified": false
+    },
+    {
+      "id": "kotone",
+      "name": "藤田ことね",
+      "aliases": [],
+      "legacyId": "kotone",
+      "legacyProfileVerified": false
+    },
+    {
+      "id": "hiro",
+      "name": "篠澤広",
+      "aliases": [],
+      "legacyId": "hiro",
+      "legacyProfileVerified": false
+    },
+    {
+      "id": "rinami",
+      "name": "姫崎莉波",
+      "aliases": [],
+      "legacyId": "rinami",
+      "legacyProfileVerified": false
+    },
+    {
+      "id": "lilja",
+      "name": "葛城リーリヤ",
+      "aliases": [],
+      "legacyId": "lilja",
+      "legacyProfileVerified": false
+    },
+    {
+      "id": "sumika",
+      "name": "紫雲清夏",
+      "aliases": [],
+      "legacyId": "sumika",
+      "legacyProfileVerified": false
+    },
+    {
+      "id": "china",
+      "name": "倉本千奈",
+      "aliases": [],
+      "legacyId": "china",
+      "legacyProfileVerified": false
+    },
+    {
+      "id": "ume",
+      "name": "花海佑芽",
+      "aliases": [],
+      "legacyId": "ume",
+      "legacyProfileVerified": false
+    },
+    {
+      "id": "mao",
+      "name": "有村麻央",
+      "aliases": [],
+      "legacyId": "mao",
+      "legacyProfileVerified": false
+    },
+    {
+      "id": "sena",
+      "name": "十王星南",
+      "aliases": [],
+      "legacyId": "sena",
+      "legacyProfileVerified": false
+    },
+    {
+      "id": "misuzu",
+      "name": "秦谷美鈴",
+      "aliases": [
+        "美鈴"
+      ],
+      "legacyId": "misuzu",
+      "legacyProfileVerified": false
+    },
+    {
+      "id": "tsubame",
+      "name": "雨夜燕",
+      "aliases": [],
+      "legacyId": "tsubame",
+      "legacyProfileVerified": false
+    },
+    {
+      "id": "kanae",
+      "name": "氷渡香名江",
+      "aliases": [],
+      "legacyId": "kanae",
+      "legacyProfileVerified": false
+    },
+    {
+      "id": "rinwa",
+      "name": "賀陽燐羽",
+      "aliases": [],
+      "legacyId": "rinwa",
+      "legacyProfileVerified": false
+    },
+    {
+      "id": "yu",
+      "name": "真城優",
+      "aliases": [],
+      "legacyId": "yu",
+      "legacyProfileVerified": false
+    },
+    {
+      "id": "shika",
+      "name": "詩花",
+      "aliases": [
+        "詩花先輩"
+      ],
+      "legacyId": null,
+      "legacyProfileVerified": false
+    },
+    {
+      "id": "producer",
+      "name": "プロデューサー",
+      "aliases": [
+        "P"
+      ],
+      "legacyId": null,
+      "legacyProfileVerified": false
+    }
   ]
 }

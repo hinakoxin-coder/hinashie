@@ -28,7 +28,7 @@ async function render(query="",fixtures={}){
 }
 const cls=(app,name)=>app.walk().filter(e=>e.className.split(" ").includes(name));
 test("list renders five categories, four people, real filters and search",async()=>{
-  const {app}=await render();
+  const {app}=await render("?view=episodes");
   assert.equal(cls(app,"commu-card").length,1);
   const filters=cls(app,"commu-filters")[0];
   assert.equal(filters.walk().filter(e=>e.type==="checkbox").length,9);
@@ -56,7 +56,8 @@ test("detail renders evidence, claim separation, source timestamp and unknown st
 });
 test("character route displays derived claims and rejects unknown ids",async()=>{
   const view=await render("?character=misuzu");
-  assert.ok(view.app.textContent.includes("秦谷美鈴の根拠付き情報"));
+  assert.ok(view.app.textContent.includes("秦谷美鈴"));
+  assert.ok(view.app.textContent.includes("人物の関係性"));
   assert.ok(cls(view.app,"commu-claim").length>=5);
   for(const [query,message] of [["?commu=missing","コミュが見つかりません"],["?character=missing","人物が見つかりません"]]){
     const {app}=await render(query);assert.ok(app.textContent.includes(message));
@@ -77,9 +78,9 @@ test("inventory and draft route remain clearly unverified",async()=>{
     "commu/run-latest.json":{drafts:[{videoId:id,status:"partial",processedSeconds:60,durationSeconds:645,gapCount:1}]},
     ["commu/drafts/"+id+".json"]:{title:"テスト動画",durationSeconds:645,processedSeconds:60,gaps:[{startSec:60,endSec:645,reasons:["not_processed"]}],windows:{"0":{startSec:0,evidence:[{startSec:0,endSec:10,speaker:"テスト",paraphrase:"テスト用の要旨",wordingBasis:"audio_only",speakerBasis:"audio_only",visualCue:"",tone:"",uncertainty:"話者未確認"}]}}}
   };
-  const list=await render("",fixtures);
+  const list=await render("?view=episodes",fixtures);
   assert.ok(list.app.textContent.includes("動画候補 1本"));
-  assert.ok(list.app.walk().some(e=>e.href==="story-lab.html?draft="+id));
+  assert.ok(list.app.walk().some(e=>e.href==="story-lab.html?commu=music-misuzu-kaisou-lullaby"));
   const view=await render("?draft="+id,fixtures);
   assert.ok(view.app.textContent.includes("AIによる観察候補"));
   assert.ok(view.app.textContent.includes("未解析"));
@@ -94,7 +95,7 @@ test("inventory category and state checkboxes filter actual candidate rows",asyn
     {videoId:"abcdefghijk",title:"サポート検証",category:"support",availability:"public",durationSeconds:300}
   ]},"commu/run-latest.json":{drafts:[{videoId:"-RXnJy-lTLQ",processedSeconds:60,durationSeconds:645,gapCount:1}]},
    "commu/diagnostic.json":{textStatus:"passed",videoStatus:"failed"}};
-  const {app}=await render("",fixtures);
+  const {app}=await render("?view=episodes",fixtures);
   const queue=cls(app,"commu-queue")[0];
   assert.equal(cls(queue,"commu-queue-item").length,2);
   const music=queue.walk().find(e=>e.type==="checkbox"&&e.value==="music");music.checked=true;music.listeners.change();
@@ -102,5 +103,23 @@ test("inventory category and state checkboxes filter actual candidate rows",asyn
   assert.ok(queue.textContent.includes("楽曲検証"));
   const skipped=queue.walk().find(e=>e.type==="checkbox"&&e.value==="not_started");skipped.checked=true;skipped.listeners.change();
   assert.equal(cls(queue,"commu-queue-item").length,0);
-  assert.ok(queue.textContent.includes("文字入力 成功 ／ 動画入力 失敗"));
+  const status=await render("?view=collection",fixtures);
+  assert.ok(status.app.textContent.includes("文字入力 成功 ／ 動画入力 失敗"));
+});
+
+test("overview, people directory and unprocessed video detail have distinct routes",async()=>{
+  const fixtures={"commu/inventory.json":{scan:{status:"complete"},videos:[{videoId:"abcdefghijk",title:"未処理の動画",category:"support",availability:"public",durationSeconds:300}]}};
+  const home=await render("",fixtures);
+  assert.equal(cls(home.app,"commu-tab").length,4);
+  assert.equal(cls(home.app,"commu-category-card").length,5);
+  assert.equal(cls(home.app,"commu-queue-item").length,0);
+  const people=await render("?view=people",fixtures);
+  assert.equal(cls(people.app,"commu-person-card").length,18);
+  assert.ok(people.app.textContent.includes("情報収集待ち"));
+  const p=await render("?character=temari",fixtures);
+  assert.ok(p.app.textContent.includes("月村手毬"));
+  assert.ok(p.app.textContent.includes("まだ根拠付き"));
+  const d=await render("?draft=abcdefghijk",fixtures);
+  assert.ok(d.app.textContent.includes("未処理の動画"));
+  assert.ok(d.app.textContent.includes("まだ解析されていません"));
 });

@@ -4,6 +4,9 @@ No video downloads, no raw transcripts, no credentials in outputs.
 """
 from __future__ import annotations
 import argparse
+import base64
+import subprocess
+import tempfile
 import datetime as dt
 import json
 import os
@@ -20,6 +23,7 @@ CHANNEL = "UChLB1dKDWzGjYxJkzWv-7YA"
 PILOT = "-RXnJy-lTLQ"
 MODEL = "gemini-helium"
 FALLBACK_MODEL = "gemini-3.8-flash"
+LITE_MODEL = "gemini-3.5-flash-lite"
 VERSION = "2026-12-28-v1"
 VIDEO_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
 CATEGORIES = {
@@ -256,6 +260,56 @@ def run_diagnostic(root,gemini,max_requests=5):
     return report
 
 
+def media_probe(gemini, part, question):
+    """Minimal documented Interactions input, deliberately without offsets or schema."""
+    result=request_json("https://generativelanguage.googleapis.com/v1beta/interactions",
+        headers={"x-goog-api-key":gemini.key,"Content-Type":"application/json","Api-Revision":"2026-05-20"},
+        data={"model":gemini.model,"store":False,"input":[{"type":"text","text":question},part]},timeout=90)
+    if result.get("status")!="completed":raise ApiFailure("incomplete","model_incomplete")
+    blocks=[b["text"] for step in result.get("steps",[]) if step.get("type")=="model_output"
+            for b in step.get("content",[]) if b.get("type")=="text" and isinstance(b.get("text"),str)]
+    return "".join(blocks).strip()
+
+def create_probe_video():
+    # Original silent red/blue frames; no copyrighted recordings or downloaded media.
+    with tempfile.TemporaryDirectory() as d:
+        p=Path(d)/"probe.mp4"
+        subprocess.run(["ffmpeg","-nostdin","-loglevel","error","-f","lavfi","-i","color=c=red:s=160x90:r=10:d=2",
+                        "-f","lavfi","-i","color=c=blue:s=160x90:r=10:d=2",
+                        "-filter_complex","[0:v][1:v]concat=n=2:v=1:a=0[v]","-map","[v]","-c:v","libx264",
+                        "-pix_fmt","yuv420p","-movflags","+faststart",str(p)],check=True,timeout=30)
+        return base64.b64encode(p.read_bytes()).decode("ascii")
+
+def run_media_diagnostic(root,gemini,*,max_requests=8):
+    """One bounded test of inline video and simplest public-YouTube URL on a free Lite model."""
+    path=root/"media-diagnostic.json";ledger=root/"quota.json"
+    previous=read(path,{})
+    if previous:return previous
+    report={"schemaVersion":1,"startedAt":now(),"model":LITE_MODEL,"inlineStatus":"not_run","urlStatus":"not_run"}
+    if not gemini:report["reason"]="free_mode_or_key_missing";return report
+    if not reserve(ledger,0,4,max_requests,MAX_DAY_SECONDS):report["reason"]="local_budget_reached";return report
+    report["inlineStatus"]="started";write(path,report)
+    try:
+        output=media_probe(gemini,{"type":"video","data":create_probe_video(),"mime_type":"video/mp4"},
+                           "Observe the silent video. Reply only with the two colors in order, in English, separated by a space. Do not guess.")
+        report["inlineStatus"]="passed" if re.sub(r"[^A-Z ]","",output.upper()).split()==["RED","BLUE"] else "response_unverified"
+    except ApiFailure as e:report["inlineStatus"]="failed";report["inlineError"]=str(e)
+    except (OSError,subprocess.SubprocessError):report["inlineStatus"]="failed";report["inlineError"]="synthetic_video_creation_failed"
+    write(path,report)
+    video=next((v for v in read(root/"inventory.json",{}).get("videos",[]) if v.get("videoId")==PILOT and v.get("availability")=="public" and v.get("durationSeconds")),None)
+    if not video:report["urlStatus"]="missing_metadata"
+    elif not reserve(ledger,video["durationSeconds"],video["durationSeconds"],max_requests,MAX_DAY_SECONDS):report["urlStatus"]="local_budget_reached"
+    else:
+        report["urlStatus"]="started";write(path,report)
+        try:
+            output=media_probe(gemini,{"type":"video","uri":video["url"]},
+                               "Inspect the supplied video frames only, not any music or lyrics. Reply VISIBLE if you can actually see frames, or UNAVAILABLE if you cannot. No quotations or transcription.")
+            report["urlStatus"]="response_accepted" if output.upper().strip(". !\n")=="VISIBLE" else "response_unverified"
+        except ApiFailure as e:report["urlStatus"]="failed";report["urlError"]=str(e)
+    report["finishedAt"]=now();write(path,report)
+    return report
+
+
 def clean_text(v,limit):
     if not isinstance(v,str): return ""
     return v.strip()[:limit]
@@ -445,6 +499,7 @@ def choose_model(root):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--root",type=Path,default=ROOT)
+    parser.add_argument("--media-diagnostic",action="store_true",help="one separate inline vs plain YouTube probe")
     parser.add_argument("--diagnostic",action="store_true",help="one alternate-transport diagnostic")
     parser.add_argument("--smoke",action="store_true",help="one window of pilot, not complete analysis")
     parser.add_argument("--max-requests",type=int,default=8)
@@ -454,13 +509,20 @@ def main():
     yt=os.environ.get("YOUTUBE_API_KEY"); key=os.environ.get("GEMINI_API_KEY")
     # This is an operator attestation, not an API-side billing check.
     free=os.environ.get("COMMU_FREE_TIER_CONFIRMED","").lower()=="true"
+    if args.media_diagnostic:
+        result=run_media_diagnostic(args.root,Gemini(key,LITE_MODEL) if key and free else None,max_requests=args.max_requests)
+        print(json.dumps(result,ensure_ascii=False))
+        return 0 if result.get("urlStatus")=="response_accepted" else 1
     if args.diagnostic:
         result=run_diagnostic(args.root,GenerateContentGemini(key,FALLBACK_MODEL) if key and free else None)
         print(json.dumps(result,ensure_ascii=False))
         return 0 if result.get("videoStatus")=="passed" else 1
     diag=read(args.root/"diagnostic.json",{})
     Transport=GenerateContentGemini if diag.get("videoStatus")=="passed" else Gemini
-    report=run(args.root,YouTube(yt) if yt else None,Transport(key,choose_model(args.root)) if key and free else None,
+    media=read(args.root/"media-diagnostic.json",{})
+    model=LITE_MODEL if media.get("urlStatus")=="response_accepted" else choose_model(args.root)
+    if model==LITE_MODEL:Transport=Gemini
+    report=run(args.root,YouTube(yt) if yt else None,Transport(key,model) if key and free else None,
                max_requests=3 if args.smoke else args.max_requests,max_seconds=args.max_seconds,smoke=args.smoke)
     print(json.dumps({k:report[k] for k in ("inventoryStatus","analysisStatus","attempted","saved","errors")},ensure_ascii=False))
     return 0 if report["inventoryStatus"]=="complete" and not report["errors"] else 1

@@ -188,6 +188,22 @@ class TestPipeline(unittest.TestCase):
             p=req.call_args.kwargs["data"]["contents"][0]["parts"][0]
             self.assertEqual(p["videoMetadata"]["contentLayers"],["FRAMES","AUDIO"])
             self.assertEqual(p["mediaProcessing"],"STATIC")
+    def test_media_probe_distinguishes_inline_from_url_without_retaining_output(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            m.write(root/"inventory.json",m.inventory_scan(FakeYT(),{}))
+            with patch.object(m,"create_probe_video",return_value="test"),patch.object(m,"media_probe",side_effect=["RED BLUE",m.ApiFailure(503,"temporary_unavailable")]) as probe:
+                r=m.run_media_diagnostic(root,m.Gemini("FAKE",m.LITE_MODEL))
+                self.assertEqual(r["inlineStatus"],"passed"); self.assertEqual(r["urlStatus"],"failed")
+                self.assertEqual(probe.call_args_list[1].args[1],{"type":"video","uri":video()["url"]})
+                self.assertEqual(m.read(root/"quota.json",{})["requests"],2)
+                self.assertEqual(m.run_media_diagnostic(root,m.Gemini("FAKE",m.LITE_MODEL)),r)
+                self.assertEqual(probe.call_count,2)
+    def test_media_probe_no_free_key(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);r=m.run_media_diagnostic(root,None)
+            self.assertEqual(r["reason"],"free_mode_or_key_missing")
+            self.assertFalse((root/"quota.json").exists())
     def test_request_contract(self):
         w=m.windows(645)[1];raw=result(w)
         with patch.object(m,"request_json",return_value={"status":"completed","steps":[{"type":"model_output","content":[{"type":"text","text":m.json.dumps(raw)}]}]}) as req:

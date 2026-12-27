@@ -46,7 +46,7 @@ jobs:
           SMOKE: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.smoke) }}
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
-            python scripts/commu_pipeline.py --diagnostic # one idempotent alternate-transport diagnostic
+            python scripts/commu_pipeline.py --media-diagnostic # one idempotent inline vs URL probe
           elif [ "$SMOKE" = "true" ]; then
             python scripts/commu_pipeline.py --smoke
           else
@@ -60,7 +60,7 @@ jobs:
           case "$TARGET_BRANCH" in main|feature/commu-story-db) ;; *) exit 1 ;; esac
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for path in inventory.json run-latest.json quota.json diagnostic.json drafts; do
+          for path in inventory.json run-latest.json quota.json diagnostic.json media-diagnostic.json drafts; do
             if [ -e "fukuoka-trip-deploy/commu/$path" ]; then
               git add "fukuoka-trip-deploy/commu/$path"
             fi
@@ -78,5 +78,6 @@ jobs:
             fukuoka-trip-deploy/commu/run-latest.json
             fukuoka-trip-deploy/commu/quota.json
             fukuoka-trip-deploy/commu/diagnostic.json
+            fukuoka-trip-deploy/commu/media-diagnostic.json
           if-no-files-found: warn
           retention-days: 14
