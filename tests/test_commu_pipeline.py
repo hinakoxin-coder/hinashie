@@ -44,6 +44,7 @@ class TestPipeline(unittest.TestCase):
     def test_categories_duration(self):
         self.assertEqual([m.classify(s) for s in ["初星コミュ","親愛度10話","イベントコミュ","楽曲コミュ","サポートカード"]],list(m.CATEGORIES))
         self.assertEqual(m.classify("楽曲コミュ 親愛度"),"unknown")
+        self.assertEqual(m.classify("SSRサポカ『テスト』コミュまとめ"),"support")
         self.assertEqual(m.seconds("PT1H5M30S"),3930)
         self.assertIsNone(m.seconds("no"))
     def test_partition(self):
@@ -118,6 +119,15 @@ class TestPipeline(unittest.TestCase):
         d={"windows":{str(i):{"startSec":i,"evidence":[{"phrase":"1234567890"}]} for i in range(6)}}
         m.cap_phrases(d)
         self.assertEqual(sum(len(w["evidence"][0]["phrase"]) for w in d["windows"].values()),30)
+    def test_model_fallback_not_for_quota(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            report={"model":m.MODEL,"quota":{"requests":2},"errors":[{"reason":"temporary_unavailable (503)"}]}
+            m.write(root/"run-latest.json",report)
+            self.assertEqual(m.choose_model(root),m.FALLBACK_MODEL)
+            report["errors"]=[{"reason":"quota_or_rate_limit (429)"}]
+            m.write(root/"run-latest.json",report)
+            self.assertEqual(m.choose_model(root),m.MODEL)
     def test_request_contract(self):
         w=m.windows(645)[1];raw=result(w)
         with patch.object(m,"request_json",return_value={"status":"completed","steps":[{"type":"model_output","content":[{"type":"text","text":m.json.dumps(raw)}]}]}) as req:

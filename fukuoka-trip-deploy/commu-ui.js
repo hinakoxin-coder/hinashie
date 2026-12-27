@@ -120,7 +120,11 @@
     const rows=inventory.videos??[], drafts=runReport.drafts??[];
     add(area,meta(badge(inventory.scan?.status==="complete"?"投稿一覧を取得":"投稿一覧の取得が不完全"),$("span","","最終実行 "+(runReport.finishedAt??"不明"))),
       para("動画候補 "+rows.length+"本 ／ 解析記録 "+drafts.length+"本 ／ 分類保留 "+rows.filter(v=>v.category==="unknown").length+"本"),
-      note("動画候補はコミュの正確な話数ではありません。未確認・分類保留・切り抜きも記録します。"));
+      note("動画候補はコミュの正確な話数ではありません。未確認・分類保留・切り抜きも記録します。"),
+      add($("div","commu-tags"),...catalog.categories.map(c=>badge(c.label+" "+rows.filter(v=>v.category===c.id).length+"本"))),
+      runReport.analysisStatus==="stopped_on_error"?warning("最新の動画解析はエラーで停止。既存データを保持し、未確認区間は次回再試行します。"):null,
+      ...(runReport.errors??[]).map(e=>add($("div","commu-gap"),link(M.time(e.startSec),M.videoUrl(e.videoId,e.startSec),"commu-timestamp",true),note("解析エラー: "+e.reason))));
+
     const search=$("input","commu-search");search.type="search";search.placeholder="収集動画名で検索";
     const list=$("div","commu-list");let limit=30;
     const more=$("button","commu-link","さらに表示");more.type="button";

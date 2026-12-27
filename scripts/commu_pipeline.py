@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1] / "fukuoka-trip-deploy" / "commu"
 CHANNEL = "UChLB1dKDWzGjYxJkzWv-7YA"
 PILOT = "-RXnJy-lTLQ"
 MODEL = "gemini-helium"
+FALLBACK_MODEL = "gemini-3.8-flash"
 VERSION = "2026-12-28-v1"
 VIDEO_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
 CATEGORIES = {
@@ -26,7 +27,7 @@ CATEGORIES = {
     "affection": r"親愛度|親愛コミュ",
     "event": r"イベントコミュ|イベントストーリー",
     "music": r"楽曲コミュ|楽曲ストーリー",
-    "support": r"サポートコミュ|サポートカード|サポカコミュ",
+    "support": r"サポートコミュ|サポートカード|サポカ.*コミュ",
 }
 MAX_DAY_SECONDS = 28800
 WINDOW = 60
@@ -272,6 +273,7 @@ def run(root, youtube, gemini, *, max_requests=8, max_seconds=28800, smoke=False
     old=read(inv_path,{"schemaVersion":1,"videos":[]})
     report={"schemaVersion":1,"startedAt":now(),"parserVersion":VERSION,"model":MODEL,
             "inventoryStatus":"not_run","analysisStatus":"not_run","attempted":0,"saved":0,"errors":[]}
+    if gemini: report["model"]=gemini.model
     try:
         if youtube:
             inv=inventory_scan(youtube,old)
@@ -288,6 +290,9 @@ def run(root, youtube, gemini, *, max_requests=8, max_seconds=28800, smoke=False
         rows.sort(key=lambda v:(v["videoId"]!=PILOT,v["category"]=="unknown"))
         tasks=[]; deferred=[]
         for v in rows:
+            if v["durationSeconds"]>max_seconds:
+                deferred.append({"videoId":v["videoId"],"reason":"source_duration_exceeds_local_budget"})
+                continue
             p=root/"drafts"/(v["videoId"]+".json")
             d=read(p,empty_draft(v))
             if d["durationSeconds"]!=v["durationSeconds"]:
@@ -330,7 +335,7 @@ def run(root, youtube, gemini, *, max_requests=8, max_seconds=28800, smoke=False
                 merged=dict(prior) if prior.get("coverage") else {**w,"status":"failed","gaps":[{"startSec":w["startSec"],"endSec":w["endSec"],"reasons":[exc.reason]}]}
                 report["errors"].append({"videoId":v["videoId"],"startSec":w["startSec"],"reason":str(exc)})
             merged["attempts"]=[*prior.get("attempts",[]),attempt]; merged["lastAttemptDay"]=day()
-            d["windows"][key]=merged; draft_status(d); write(p,d)
+            d["windows"][key]=merged; d["model"]=gemini.model; draft_status(d); write(p,d)
             if attempt["status"]=="failed": report["analysisStatus"]="stopped_on_error"; break
         if report["analysisStatus"]=="running": report["analysisStatus"]="batch_finished"
         return report
@@ -343,6 +348,14 @@ def run(root, youtube, gemini, *, max_requests=8, max_seconds=28800, smoke=False
             report["drafts"].append({k:d.get(k) for k in ("videoId","title","category","durationSeconds","processedSeconds","status")}|{"gapCount":len(d.get("gaps",[]))})
         write(latest_path,report)
 
+def choose_model(root):
+    previous=read(root/"run-latest.json",{})
+    if previous.get("model")==FALLBACK_MODEL:
+        return FALLBACK_MODEL
+    if previous.get("quota",{}).get("requests",0)>=2 and any(e.get("reason","").endswith("(503)") for e in previous.get("errors",[])):
+        return FALLBACK_MODEL
+    return MODEL
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--root",type=Path,default=ROOT)
@@ -354,7 +367,7 @@ def main():
     yt=os.environ.get("YOUTUBE_API_KEY"); key=os.environ.get("GEMINI_API_KEY")
     # This is an operator attestation, not an API-side billing check.
     free=os.environ.get("COMMU_FREE_TIER_CONFIRMED","").lower()=="true"
-    report=run(args.root,YouTube(yt) if yt else None,Gemini(key) if key and free else None,
+    report=run(args.root,YouTube(yt) if yt else None,Gemini(key,choose_model(args.root)) if key and free else None,
                max_requests=2 if args.smoke else args.max_requests,max_seconds=args.max_seconds,smoke=args.smoke)
     print(json.dumps({k:report[k] for k in ("inventoryStatus","analysisStatus","attempted","saved","errors")},ensure_ascii=False))
     return 0 if report["inventoryStatus"]=="complete" and not report["errors"] else 1
