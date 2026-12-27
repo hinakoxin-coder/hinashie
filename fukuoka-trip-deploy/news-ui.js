@@ -32,10 +32,37 @@ if(info){
  renderInfo();
 }
 function rangeLabel(x){const start=`${formatDate(x.eventDate)}${x.eventTime?' '+x.eventTime:''}`;return x.eventEndDate?`${start} 〜 ${formatDate(x.eventEndDate)}${x.eventEndTime?' '+x.eventEndTime:''}`:start}
-function eventCard(x,compact=false){return `<a class="event-row${compact?' is-compact':''}" href="${safeUrl(x.url)}" target="_blank" rel="noopener noreferrer"><span class="event-date"><small>${esc(x.eventDate.slice(0,4))}</small><b>${esc(x.eventDate.slice(5).replace('-','.'))}</b></span><span class="event-copy"><span class="news-tag">${esc(x.category||'予定')}</span><strong>${esc(x.eventLabel||x.title)}</strong><small>${esc(rangeLabel(x))}</small>${x.eventDetail?`<small>${esc(x.eventDetail)}</small>`:''}</span><span class="news-arrow">↗</span></a>`}
-const schedule=document.querySelector('[data-event-list]');
-if(schedule){const list=events.filter(x=>eventEnd(x)>=today).sort((a,b)=>a.eventDate.localeCompare(b.eventDate)||(a.eventTime||'').localeCompare(b.eventTime||''));schedule.innerHTML=list.length?list.map(x=>eventCard(x)).join(''):'<p class="feed-empty">掲載中の予定はありません。</p>'}
-const calendar=document.querySelector('[data-calendar]');
+function performerMarkup(x){
+ if(!Array.isArray(x.castMembers)||!x.castMembers.length)return "";
+ return `<span class="event-cast" aria-label="出演キャスト">${x.castMembers.map(p=>{
+  const destination=safeUrl(p.url||"#"), external=/^https:\/\//i.test(p.url||"");
+  return `<a class="event-performer" href="${destination}" ${external?'target="_blank" rel="noopener noreferrer"':""} title="${esc(p.name)}（${esc(p.role||"出演")}）"><span class="performer-avatar"><span aria-hidden="true">${esc((p.name||"？").slice(0,1))}</span><img src="${safeUrl(p.icon||"")}" alt="" loading="lazy" onerror="this.hidden=true"></span><span class="performer-name">${esc(p.name)}</span></a>`;
+ }).join("")}</span>`;
+}
+function eventCard(x,compact=false){return `<a class="event-row${compact?" is-compact":""}" href="${safeUrl(x.url)}" target="_blank" rel="noopener noreferrer"><span class="event-date"><small>${esc(x.eventDate.slice(0,4))}</small><b>${esc(x.eventDate.slice(5).replace("-","."))}</b></span><span class="event-copy"><span class="news-tag">${esc(x.category||"予定")}</span><strong>${esc(x.eventLabel||x.title)}</strong><small>${esc(rangeLabel(x))}</small>${x.eventDetail?`<small>${esc(x.eventDetail)}</small>` :""}${performerMarkup(x)}</span><span class="news-arrow" aria-hidden="true">↗</span></a>`}
+const schedule=document.querySelector("[data-event-list]");
+const calendar=document.querySelector("[data-calendar]");
+const eventFilter=document.querySelector("[data-event-filter]");
+const upcomingEvents=events.filter(x=>eventEnd(x)>=today).sort((a,b)=>a.eventDate.localeCompare(b.eventDate)||(a.eventTime||"").localeCompare(b.eventTime||""));
+let activeEventCategory="all";
+const selectedEventsList=()=>activeEventCategory==="all"?upcomingEvents:upcomingEvents.filter(x=>x.category===activeEventCategory);
+const renderScheduleList=()=>{
+ if(!schedule)return;
+ const list=selectedEventsList();
+ schedule.innerHTML=list.length?list.map(x=>eventCard(x)).join(""):"<p class=\"feed-empty\">このカテゴリーの予定はありません。</p>";
+};
+renderScheduleList();
+if(eventFilter){
+ const categories=[...new Set(upcomingEvents.map(x=>x.category).filter(Boolean))];
+ eventFilter.innerHTML=[["all","すべて"],...categories.map(x=>[x,x])].map(([key,label],i)=>`<button type="button" class="info-filter-button${i===0?" is-active":""}" data-event-category="${esc(key)}" aria-pressed="${i===0}">${esc(label)} <small>${key==="all"?upcomingEvents.length:upcomingEvents.filter(x=>x.category===key).length}</small></button>`).join("");
+ eventFilter.addEventListener("click",e=>{
+  const button=e.target.closest("[data-event-category]");if(!button)return;
+  activeEventCategory=button.dataset.eventCategory;
+  eventFilter.querySelectorAll("[data-event-category]").forEach(x=>{const active=x===button;x.classList.toggle("is-active",active);x.setAttribute("aria-pressed",String(active))});
+  renderScheduleList();
+  if(calendar)render();
+ });
+}
 const scheduleSwitch=document.querySelector('[data-schedule-switch]');
 if(scheduleSwitch){
  scheduleSwitch.addEventListener('click',e=>{
@@ -52,13 +79,14 @@ const belongs=(x,key)=>x.eventDate<=key&&key<=eventEnd(x);
 function render(){
  const first=new Date(Date.UTC(year,month,1)).getUTCDay(), days=new Date(Date.UTC(year,month+1,0)).getUTCDate();
  const monthStart=dateKey(year,month,1),monthEnd=dateKey(year,month,days);
- const count=events.filter(x=>x.eventDate<=monthEnd&&eventEnd(x)>=monthStart).length;
+ const visibleEvents=selectedEventsList();
+ const count=visibleEvents.filter(x=>x.eventDate<=monthEnd&&eventEnd(x)>=monthStart).length;
  let cells=Array.from({length:first},()=>'<span class="calendar-blank" aria-hidden="true"></span>').join('');
  for(let day=1;day<=days;day++){
-  const key=dateKey(year,month,day), matched=events.filter(x=>belongs(x,key)),isSelected=key===selected,isToday=key===today;
+  const key=dateKey(year,month,day), matched=visibleEvents.filter(x=>belongs(x,key)),isSelected=key===selected,isToday=key===today;
   cells+=`<button type="button" class="calendar-day${isSelected?' is-selected':''}${isToday?' is-today':''}${matched.length?' has-events':''}" data-date="${key}" aria-pressed="${isSelected}" aria-label="${year}年${month+1}月${day}日${matched.length?'、予定'+matched.length+'件':''}${isToday?'、今日':''}"><span>${day}</span>${matched.length?`<i aria-hidden="true"></i><small>${matched.length}件</small>`:''}</button>`;
  }
- const selectedEvents=events.filter(x=>belongs(x,selected)).sort((a,b)=>a.eventDate.localeCompare(b.eventDate));
+ const selectedEvents=visibleEvents.filter(x=>belongs(x,selected)).sort((a,b)=>a.eventDate.localeCompare(b.eventDate));
  calendar.innerHTML=`<div class="calendar-card"><div class="calendar-bar"><div class="calendar-title"><span>CALENDAR</span><h3>${year}<em>.</em>${String(month+1).padStart(2,'0')}</h3><p>${count?`今月 ${count} 件の予定`:'今月の予定はありません'}</p></div><div class="calendar-controls"><button type="button" data-calendar-prev aria-label="前の月">‹</button><button type="button" class="calendar-today" data-calendar-today>今日</button><button type="button" data-calendar-next aria-label="次の月">›</button></div></div><div class="calendar-week" aria-hidden="true"><span>SUN</span><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span></div><div class="calendar-grid">${cells}</div><div class="calendar-selected" aria-live="polite"><div class="calendar-selected-head"><h4>${esc(formatDate(selected))}</h4><span>${selectedEvents.length} EVENTS</span></div><div>${selectedEvents.length?selectedEvents.map(x=>eventCard(x,true)).join(''):'<p class="calendar-empty">この日の予定はありません</p>'}</div></div></div>`;
 }
 calendar.addEventListener('click',e=>{
