@@ -55,7 +55,7 @@ function memberImageTag(name,alt='',size=320){
  const src=MEMBER_IMAGES[name]||'';
  const proxy=proxyImageUrl(src,size,size);
  const color=ICON_DATA[name]?.color||'#58769a';
- const short=Array.from(name).slice(-2).join('');
+ const short=Array.from(name).slice(0,1).join('');
  const fallback='<span class="sl-member-avatar-fallback" style="--avatar-color:'+esc(color)+'" aria-hidden="true">'+esc(short)+'</span>';
  if(!src)return fallback;
  // The text avatar is always present underneath; if the remote image fails it stays visible.
