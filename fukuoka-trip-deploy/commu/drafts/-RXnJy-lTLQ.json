@@ -5,7 +5,7 @@
   "durationSeconds": 645,
   "category": "music",
   "url": "https://www.youtube.com/watch?v=-RXnJy-lTLQ",
-  "model": "gemini-3.8-flash",
+  "model": "gemini-3.5-flash-lite",
   "parserVersion": "2026-12-28-v1",
   "windows": {
     "0": {
@@ -59,6 +59,210 @@
         }
       ],
       "lastAttemptDay": "2026-12-27"
+    },
+    "60": {
+      "startSec": 60,
+      "endSec": 120,
+      "clipStartSec": 57,
+      "clipEndSec": 123,
+      "coverage": [
+        {
+          "startSec": 60,
+          "endSec": 70,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 70,
+          "endSec": 80,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 80,
+          "endSec": 90,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 90,
+          "endSec": 100,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 100,
+          "endSec": 110,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 110,
+          "endSec": 120,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 60,
+          "endSec": 66,
+          "speaker": "プロデューサー",
+          "target": "美鈴",
+          "mentioned": "美鈴の個性的なリクエスト",
+          "scene": "教室での会話",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "プロデューサーが美鈴にどんなリクエストをするのか興味を示している",
+          "visualCue": "テキスト表示と美鈴のポーズ",
+          "tone": "穏やか",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 66,
+          "endSec": 71,
+          "speaker": "美鈴",
+          "target": "プロデューサー",
+          "mentioned": "花海咲季",
+          "scene": "教室での会話",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "美鈴がプロデューサーに花海咲季を知っているか尋ねている",
+          "visualCue": "美鈴が手を胸元に当てて話す",
+          "tone": "丁寧",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 71,
+          "endSec": 78,
+          "speaker": "プロデューサー",
+          "target": "美鈴",
+          "mentioned": "花海咲季のプロフィール",
+          "scene": "教室での会話",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "プロデューサーが首席入学の優等生にして有望なアイドルであり美鈴のお昼寝友達だと答えている",
+          "visualCue": "テキスト欄の表示",
+          "tone": "穏やか",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 78,
+          "endSec": 85,
+          "speaker": "美鈴",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサーの知識",
+          "scene": "教室での会話",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "美鈴が自分のことなら何でも知っているプロデューサーに関心している",
+          "visualCue": "美鈴が笑顔で手を組む",
+          "tone": "感心している様子",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 85,
+          "endSec": 98,
+          "speaker": "美鈴",
+          "target": "プロデューサー",
+          "mentioned": "花海咲季の普段の様子とお休みの日",
+          "scene": "教室での会話",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "美鈴と咲季はお昼寝友達であり、普段は勤勉だがお休みの日は人が変わったように気が合うと語っている",
+          "visualCue": "美鈴が表情豊かに話す",
+          "tone": "説明的",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 98,
+          "endSec": 110,
+          "speaker": "美鈴",
+          "target": "プロデューサー",
+          "mentioned": "咲季のお休みの日の過ごし方と理想",
+          "scene": "教室での会話",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "休むときは全力で休むという理想を体現している咲季について説明している",
+          "visualCue": "美鈴が両手を組んで語る",
+          "tone": "感心した口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 110,
+          "endSec": 120,
+          "speaker": "美鈴",
+          "target": "プロデューサー",
+          "mentioned": "お昼寝スポットや寝具の共有",
+          "scene": "教室での会話",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "素敵なお昼寝スポットを教え合ったり、最先端科学で作られた寝具について教わったりしていると話している",
+          "visualCue": "美鈴が指を軽く当てて話す",
+          "tone": "楽しげ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-27T19:27:35+00:00",
+          "quotaDate": "2026-12-27",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
     }
   },
   "status": "partial",
@@ -68,13 +272,6 @@
       "endSec": 60,
       "reasons": [
         "temporary_unavailable"
-      ]
-    },
-    {
-      "startSec": 60,
-      "endSec": 120,
-      "reasons": [
-        "not_processed"
       ]
     },
     {
@@ -141,5 +338,5 @@
       ]
     }
   ],
-  "processedSeconds": 0
+  "processedSeconds": 60
 }

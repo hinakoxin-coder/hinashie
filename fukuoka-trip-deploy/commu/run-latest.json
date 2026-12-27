@@ -1,28 +1,22 @@
 {
   "schemaVersion": 1,
-  "startedAt": "2026-12-27T19:06:00+00:00",
+  "startedAt": "2026-12-27T19:27:30+00:00",
   "parserVersion": "2026-12-28-v1",
-  "model": "gemini-3.8-flash",
+  "model": "gemini-3.5-flash-lite",
   "inventoryStatus": "complete",
-  "analysisStatus": "stopped_on_error",
+  "analysisStatus": "local_budget_reached",
   "attempted": 1,
-  "saved": 0,
-  "errors": [
-    {
-      "videoId": "-RXnJy-lTLQ",
-      "startSec": 0,
-      "reason": "temporary_unavailable (503)"
-    }
-  ],
+  "saved": 1,
+  "errors": [],
   "videoCount": 743,
-  "queuedWindows": 11,
+  "queuedWindows": 4532,
   "deferred": [],
-  "finishedAt": "2026-12-27T19:06:31+00:00",
+  "finishedAt": "2026-12-27T19:27:41+00:00",
   "quota": {
     "quotaDate": "2026-12-27",
-    "requests": 3,
-    "reservedVideoSeconds": 1935,
-    "requestedClipSeconds": 189
+    "requests": 8,
+    "reservedVideoSeconds": 3870,
+    "requestedClipSeconds": 967
   },
   "drafts": [
     {
@@ -30,9 +24,9 @@
       "title": "【海奏ララバイ】秦谷美鈴  楽曲コミュまとめ【学マス】",
       "category": "music",
       "durationSeconds": 645,
-      "processedSeconds": 0,
+      "processedSeconds": 60,
       "status": "partial",
-      "gapCount": 11
+      "gapCount": 10
     }
   ]
 }
