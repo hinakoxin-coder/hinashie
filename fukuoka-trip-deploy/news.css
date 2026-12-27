@@ -196,3 +196,6 @@
 .event-status{font-size:10px;padding:2px 6px;border:1px dashed #9aafc3;border-radius:5px;color:#597994;background:#f2f8fc;line-height:1.5;font-weight:700}
 .calendar-status{font-size:.86em;color:#527b96}
 @media(max-width:520px){.cast-filter{margin:10px 0 17px;gap:7px}.news-cast-summary .performer-avatar{width:21px!important;height:21px!important;min-width:21px!important;flex-basis:21px!important}}
+
+/* INFORMATION: readable cast/action summary beneath each headline */
+.news-description{display:block;margin-top:5px;font-size:12px;font-weight:600;line-height:1.6;color:#667b92}
