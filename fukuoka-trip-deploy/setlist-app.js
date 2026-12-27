@@ -147,7 +147,7 @@ function renderFilters(){const w=$('#slFilters');if(!w)return;const data=[['all'
 function songCard(x){return `<button class="sl-song-card tone-${categoryTone(x.category)}" data-song="${x.id}"><span class="art">${imageTag(x.image,x.title)}</span><span class="copy"><small>${esc(friendlyCategory(x))}</small><b>${esc(x.title)}</b><span>${esc(singerLabel(x))}</span>${liveActionChips(x,true)}</span><span class="arrow">＋</span></button>`}
 function renderLibrary(){
  const q=($('#slSearch')?.value||'').trim().toLowerCase();
- const list=S.filter(x=>(filterKey='all'||bucket(x)===filterKey||(x.extraBuckets||[]).includes(filterKey))&&(!q||`${x.title} ${x.category} ${(x.suggested||[]).join(' ')}`.toLowerCase().includes(q)));
+ const list=S.filter(x=>(filterKey==='all'||bucket(x)===filterKey||(x.extraBuckets||[]).includes(filterKey))&&(!q||`${x.title} ${x.category} ${(x.suggested||[]).join(' ')}`.toLowerCase().includes(q)));
  const w=$('#slSongGrid');if(!w)return;
  if(!list.length){w.innerHTML='<div class="sl-empty"><b>該当する曲がありません</b>検索条件を変えてください。</div>';return}
  if(filterKey==='group'){
