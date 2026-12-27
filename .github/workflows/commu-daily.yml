@@ -47,6 +47,10 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
             python scripts/commu_pipeline.py --media-diagnostic # one idempotent inline vs URL probe
+            # After a successful URL response, make only one real evidence extraction.
+            # Daily quota is persistent and never exceeded.
+            LIMIT=$(python -c 'import json,pathlib; from zoneinfo import ZoneInfo; from datetime import datetime; p=pathlib.Path("fukuoka-trip-deploy/commu/quota.json"); x=json.loads(p.read_text()) if p.exists() else {}; n=x.get("requests",0) if x.get("quotaDate")==datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat() else 0; print(min(8,n+1))')
+            python scripts/commu_pipeline.py --max-requests "$LIMIT" --max-seconds 28800
           elif [ "$SMOKE" = "true" ]; then
             python scripts/commu_pipeline.py --smoke
           else

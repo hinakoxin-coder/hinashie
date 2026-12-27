@@ -23,7 +23,7 @@
   const sourceLabels={caption_only:"字幕のみ",screen_audio_agree:"画面と音声の一致（AI判定）",screen_only:"画面のみ",audio_only:"音声のみ",conflict:"不一致",unclear:"未確認",not_applicable:"対象外"};
   const visualLabels={not_rechecked:"再照合未実施",observed:"観察記録あり",unclear:"不明",unavailable:"取得不可"};
   const name=id=>personMap.get(id)?.name??"不明";
-  const categoryName=id=>catalog.categories.find(c=>c.id===id)?.label??"未分類";
+  const categoryName=id=>catalog.categories.find(c=>c.id===id)?.label??"分類保留";
   const personLink=id=>personMap.has(id)?link(name(id),M.characterUrl(id),"commu-person"):$("span","commu-tag","不明");
   const evidenceLink=(epId,e)=>link(M.time(e.startSec),M.detailUrl(epId)+"#evidence-"+e.id);
   function evidenceCard(ep,e){
@@ -100,7 +100,7 @@
   const stat=(num,label,caption)=>add($("div","commu-stat"),$("span","commu-stat-label",label),$("strong","commu-stat-num",fmt(num)),$("small","",caption));
   function dashboard(current,title,description){
     app.replaceChildren();
-    add(app,add($("header","commu-masthead"),add($("div","commu-masthead-inner"),$("p","commu-kicker","STORY LAB"),$("h1","",title),para(description)),link("初星学園プロデューサー手帳","main.html","commu-home-link")),nav(current),spoiler());
+    add(app,add($("header","commu-masthead"),add($("div","commu-masthead-inner"),$("p","commu-kicker","STORY LAB"),$("h1","",title),para(description)),link("手帳トップ","../index.html","commu-home-link")),nav(current),spoiler());
   }
   function listCard(e){
     const d=episodeMap.get(e.id);
