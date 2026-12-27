@@ -1,8 +1,8 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "checkedOn": "2026-12-27",
   "timezone": "Asia/Tokyo",
-  "coverage": "全16名の出演者別ページまたは代替ページにアクセス。1ページ目の取得テキストのみ。完全な全公演・ラジオ照合は未完了。候補未掲載は公式確認が必要。",
+  "coverage": "16名の横断候補調査を実施。本人Xの直接取得は無料容量制限で未完了。番組リストは公式リンクまたは確認候補を識別。申込日・締切が未確認のものは継続調査。",
   "initialAddedRecords": 21,
   "actors": [
     {
@@ -10,7 +10,7 @@
       "name": "長月あおい",
       "index": "https://www.eventernote.com/actors/%E9%95%B7%E6%9C%88%E3%81%82%E3%81%8A%E3%81%84/77017/events",
       "eventDiscoveryStatus": "first_page_partial",
-      "radioStatus": "not_fully_audited",
+      "radioStatus": "program_catalog_seeded; episode_audit_pending",
       "candidatesSeen": [
         {
           "date": "2027-07-25",
@@ -52,6 +52,31 @@
           "date": "2027-01-10",
           "title": "アークナイツ：エンドフィールド 1st Anniversary Festival DAY1"
         }
+      ],
+      "xStatus": "partial_free_capacity",
+      "xReason": "本人X直接取得が無料容量制限。公開検索索引で代替調査したが投稿網羅は未確認。",
+      "programs": [
+        {
+          "id": "aoi-one",
+          "name": "長月あおいのOne and Only",
+          "url": "https://www.onsen.ag/program/aoi",
+          "confidence": "official",
+          "status": "next_episode_check_required"
+        },
+        {
+          "id": "aoi-itagochi",
+          "name": "長月あおい様のお世話係に転生したので、生涯をかけて尽くします！",
+          "url": "https://nicochannel.jp/nagatsuki/",
+          "confidence": "official",
+          "status": "next_episode_check_required"
+        },
+        {
+          "id": "aoi-sc",
+          "name": "長月あおいのStreaming Club",
+          "url": "https://bangumi.imas-db.jp/title/1052",
+          "confidence": "discovery",
+          "status": "next_episode_check_required"
+        }
       ]
     },
     {
@@ -59,7 +84,7 @@
       "name": "小鹿なお",
       "index": "https://www.eventernote.com/actors/%E5%B0%8F%E9%B9%BF%E3%81%AA%E3%81%8A/56410/events",
       "eventDiscoveryStatus": "first_page_partial",
-      "radioStatus": "not_fully_audited",
+      "radioStatus": "program_catalog_seeded; episode_audit_pending",
       "candidatesSeen": [
         {
           "date": "2027-06-13",
@@ -121,6 +146,24 @@
           "date": "2027-01-10",
           "title": "アンビエントシアター「君と続きを書く、君の続きを読む」教室篇『君と続きを書く』1.10 16:00"
         }
+      ],
+      "xStatus": "partial_free_capacity",
+      "xReason": "本人X直接取得が無料容量制限。公開検索索引で代替調査したが投稿網羅は未確認。",
+      "programs": [
+        {
+          "id": "nao-ojika",
+          "name": "小鹿なおの「小鹿さん！辞令です！」",
+          "url": "https://ch.nicovideo.jp/ojika-bambi-nao",
+          "confidence": "official",
+          "status": "next_episode_check_required"
+        },
+        {
+          "id": "taigame",
+          "name": "TAI GAME!!（出演特番）",
+          "url": "https://ch.nicovideo.jp/voicegarage",
+          "confidence": "official",
+          "status": "next_episode_check_required"
+        }
       ]
     },
     {
@@ -128,7 +171,7 @@
       "name": "飯田ヒカル",
       "index": "https://www.eventernote.com/actors/%E9%A3%AF%E7%94%B0%E3%83%92%E3%82%AB%E3%83%AB/51873/events",
       "eventDiscoveryStatus": "first_page_partial",
-      "radioStatus": "not_fully_audited",
+      "radioStatus": "program_catalog_seeded; episode_audit_pending",
       "candidatesSeen": [
         {
           "date": "2027-06-13",
@@ -178,6 +221,45 @@
           "date": "2027-01-30",
           "title": "飯田ヒカルのヒカROOM Route OKINAWA PHOTOBOOK 1部 PHOTOBOOKへのサイン会 大阪"
         }
+      ],
+      "xStatus": "partial_free_capacity",
+      "xReason": "本人X直接取得が無料容量制限。公開検索索引で代替調査したが投稿網羅は未確認。",
+      "programs": [
+        {
+          "id": "hikaru-room",
+          "name": "飯田ヒカルのヒカROOM",
+          "url": "https://ch.nicovideo.jp/hikaroom",
+          "confidence": "official",
+          "status": "next_episode_check_required"
+        },
+        {
+          "id": "kanna",
+          "name": "カンナヒカル",
+          "url": "https://www.onsen.ag/program/umauma",
+          "confidence": "official",
+          "status": "next_episode_check_required"
+        },
+        {
+          "id": "pikanono",
+          "name": "ぴかのの定理",
+          "url": "https://bangumi.imas-db.jp/title/1140",
+          "confidence": "discovery",
+          "status": "next_episode_check_required"
+        },
+        {
+          "id": "cooking",
+          "name": "飯田ヒカルの3時間クッキング",
+          "url": "https://www.youtube.com/watch?v=xkzyx5n8_-8",
+          "confidence": "official",
+          "status": "next_episode_check_required"
+        },
+        {
+          "id": "lion",
+          "name": "らいおんちゃん！－Ride On Chance！－",
+          "url": "https://bangumi.imas-db.jp/title/1161",
+          "confidence": "discovery",
+          "status": "next_episode_check_required"
+        }
       ]
     },
     {
@@ -185,7 +267,7 @@
       "name": "川村玲奈",
       "index": "https://www.eventernote.com/actors/%E5%B7%9D%E6%9D%91%E7%8E%B2%E5%A5%88/77840/events",
       "eventDiscoveryStatus": "first_page_partial",
-      "radioStatus": "not_fully_audited",
+      "radioStatus": "program_catalog_seeded; episode_audit_pending",
       "candidatesSeen": [
         {
           "date": "2027-07-11",
@@ -247,6 +329,24 @@
           "date": "2027-01-30",
           "title": "朗読劇『明治法廷異聞 ―残照の狼牙―』1月30日 マチネ"
         }
+      ],
+      "xStatus": "partial_free_capacity",
+      "xReason": "本人X直接取得が無料容量制限。公開検索索引で代替調査したが投稿網羅は未確認。",
+      "programs": [
+        {
+          "id": "yurirei",
+          "name": "薄井友里・川村玲奈のすーぱーかわちぃ☆ゆりれいしょん",
+          "url": "https://x.com/su_kawa_vg",
+          "confidence": "official",
+          "status": "next_episode_check_required"
+        },
+        {
+          "id": "urameshi",
+          "name": "川村玲奈の「ウラめしや Kawamura」",
+          "url": "https://nicochannel.jp/kawamura/",
+          "confidence": "official",
+          "status": "next_episode_check_required"
+        }
       ]
     },
     {
@@ -254,7 +354,7 @@
       "name": "薄井友里",
       "index": "https://www.eventernote.com/actors/%E8%96%84%E4%BA%95%E5%8F%8B%E9%87%8C/56962/events",
       "eventDiscoveryStatus": "first_page_partial",
-      "radioStatus": "not_fully_audited",
+      "radioStatus": "program_catalog_seeded; episode_audit_pending",
       "candidatesSeen": [
         {
           "date": "2027-07-25",
@@ -316,6 +416,38 @@
           "date": "2027-01-31",
           "title": "ことばとば〖1部〗(2027年1月31日)"
         }
+      ],
+      "xStatus": "partial_free_capacity",
+      "xReason": "本人X直接取得が無料容量制限。公開検索索引で代替調査したが投稿網羅は未確認。",
+      "programs": [
+        {
+          "id": "yurirei",
+          "name": "薄井友里・川村玲奈のすーぱーかわちぃ☆ゆりれいしょん",
+          "url": "https://x.com/su_kawa_vg",
+          "confidence": "official",
+          "status": "next_episode_check_required"
+        },
+        {
+          "id": "frontier",
+          "name": "薄井友里のツイてる！フロンティア",
+          "url": "https://nicochannel.jp/usui/",
+          "confidence": "official",
+          "status": "next_episode_check_required"
+        },
+        {
+          "id": "yurisaki",
+          "name": "ごきげんよう！百合咲リヲです。",
+          "url": "https://bangumi.imas-db.jp/title/1013",
+          "confidence": "discovery",
+          "status": "next_episode_check_required"
+        },
+        {
+          "id": "lion",
+          "name": "らいおんちゃん！－Ride On Chance！－",
+          "url": "https://bangumi.imas-db.jp/title/1161",
+          "confidence": "discovery",
+          "status": "next_episode_check_required"
+        }
       ]
     },
     {
@@ -323,7 +455,7 @@
       "name": "花岩香奈",
       "index": "https://www.eventernote.com/actors/%E8%8A%B1%E5%B2%A9%E9%A6%99%E5%A5%88/77489/events",
       "eventDiscoveryStatus": "first_page_partial",
-      "radioStatus": "not_fully_audited",
+      "radioStatus": "program_catalog_seeded; episode_audit_pending",
       "candidatesSeen": [
         {
           "date": "2027-06-13",
@@ -385,6 +517,24 @@
           "date": "2026-12-20",
           "title": "アリオ八尾でもオフレコでお願いします！ 夜の部(2026年12月20日)"
         }
+      ],
+      "xStatus": "partial_free_capacity",
+      "xReason": "本人X直接取得が無料容量制限。公開検索索引で代替調査したが投稿網羅は未確認。",
+      "programs": [
+        {
+          "id": "hanai",
+          "name": "花岩香奈のはないわーるど",
+          "url": "https://audee-membership.jp/hanaiwa-kana",
+          "confidence": "official",
+          "status": "next_episode_check_required"
+        },
+        {
+          "id": "friends",
+          "name": "鈴原希実と花岩香奈の「今日からあなたもお友達！」",
+          "url": "https://hi-sing.co.jp/",
+          "confidence": "official",
+          "status": "next_episode_check_required"
+        }
       ]
     },
     {
@@ -392,7 +542,7 @@
       "name": "湊みや",
       "index": "https://www.eventernote.com/actors/%E6%B9%8A%E3%81%BF%E3%82%84/77243/events",
       "eventDiscoveryStatus": "first_page_partial",
-      "radioStatus": "not_fully_audited",
+      "radioStatus": "program_catalog_seeded; episode_audit_pending",
       "candidatesSeen": [
         {
           "date": "2027-06-13",
@@ -438,6 +588,31 @@
           "date": "2026-12-20",
           "title": "GEKIROCK CLOTHING Presents\"WEAR THE MUSIC\""
         }
+      ],
+      "xStatus": "partial_free_capacity",
+      "xReason": "本人X直接取得が無料容量制限。公開検索索引で代替調査したが投稿網羅は未確認。",
+      "programs": [
+        {
+          "id": "minato-tower",
+          "name": "湊みやのみなとタワーへようこそ！",
+          "url": "https://nicochannel.jp/minato/",
+          "confidence": "official",
+          "status": "next_episode_check_required"
+        },
+        {
+          "id": "minato-camera",
+          "name": "湊みやの一枚いいですか？",
+          "url": "https://bangumi.imas-db.jp/title/1148",
+          "confidence": "discovery",
+          "status": "next_episode_check_required"
+        },
+        {
+          "id": "minato-sc",
+          "name": "湊みやのStreaming Club",
+          "url": "https://bangumi.imas-db.jp/title/1051",
+          "confidence": "discovery",
+          "status": "next_episode_check_required"
+        }
       ]
     },
     {
@@ -445,7 +620,7 @@
       "name": "伊藤舞音",
       "index": "https://www.eventernote.com/actors/%E4%BC%8A%E8%97%A4%E8%88%9E%E9%9F%B3/77650/events",
       "eventDiscoveryStatus": "first_page_partial",
-      "radioStatus": "not_fully_audited",
+      "radioStatus": "program_catalog_seeded; episode_audit_pending",
       "candidatesSeen": [
         {
           "date": "2027-06-13",
@@ -507,6 +682,31 @@
           "date": "2027-02-14",
           "title": "ワンカラーテーマトークイベント『ひといろ〜Type Pastel Pink〜』夜の部"
         }
+      ],
+      "xStatus": "partial_free_capacity",
+      "xReason": "本人X直接取得が無料容量制限。公開検索索引で代替調査したが投稿網羅は未確認。",
+      "programs": [
+        {
+          "id": "okazu",
+          "name": "伊藤舞音と浅見香月のおかづラジオ",
+          "url": "https://nicochannel.jp/okazuradio/",
+          "confidence": "official",
+          "status": "next_episode_check_required"
+        },
+        {
+          "id": "maou",
+          "name": "伊藤舞音のおいでよ まおーこく",
+          "url": "https://bangumi.imas-db.jp/title/1076",
+          "confidence": "discovery",
+          "status": "next_episode_check_required"
+        },
+        {
+          "id": "lion",
+          "name": "らいおんちゃん！－Ride On Chance！－",
+          "url": "https://bangumi.imas-db.jp/title/1161",
+          "confidence": "discovery",
+          "status": "next_episode_check_required"
+        }
       ]
     },
     {
@@ -514,7 +714,7 @@
       "name": "松田彩音",
       "index": "https://www.eventernote.com/actors/%E6%9D%BE%E7%94%B0%E5%BD%A9%E9%9F%B3/77941/events",
       "eventDiscoveryStatus": "first_page_partial",
-      "radioStatus": "not_fully_audited",
+      "radioStatus": "program_catalog_seeded; episode_audit_pending",
       "candidatesSeen": [
         {
           "date": "2027-07-11",
@@ -556,6 +756,17 @@
           "date": "2027-01-24",
           "title": "薄井友里・川村玲奈のすーぱーかわちぃ☆ゆりれいしょん レク6〜はちゅもうで〜 昼の部"
         }
+      ],
+      "xStatus": "partial_free_capacity",
+      "xReason": "本人X直接取得が無料容量制限。公開検索索引で代替調査したが投稿網羅は未確認。",
+      "programs": [
+        {
+          "id": "mma",
+          "name": "もえ・つむぎ・きゅーとあぐれっしょんっ！あやねもいるよ♪",
+          "url": "https://www.onsen.ag/program/mma",
+          "confidence": "official",
+          "status": "next_episode_check_required"
+        }
       ]
     },
     {
@@ -563,7 +774,7 @@
       "name": "七瀬つむぎ",
       "index": "https://www.eventernote.com/actors/%E4%B8%83%E7%80%AC%E3%81%A4%E3%82%80%E3%81%8E/77781/events",
       "eventDiscoveryStatus": "first_page_partial",
-      "radioStatus": "not_fully_audited",
+      "radioStatus": "program_catalog_seeded; episode_audit_pending",
       "candidatesSeen": [
         {
           "date": "2027-06-13",
@@ -601,6 +812,17 @@
           "date": "2027-01-31",
           "title": "［Otona Project 第七十四弾］演劇ユニット〖爆走おとな小学生〗第二十九回全校集会 \"朗読×ACT\"theater『アイディール・セミナー/Prologue session-Replay-』⑦第7セッション"
         }
+      ],
+      "xStatus": "partial_free_capacity",
+      "xReason": "本人X直接取得が無料容量制限。公開検索索引で代替調査したが投稿網羅は未確認。",
+      "programs": [
+        {
+          "id": "mma",
+          "name": "もえ・つむぎ・きゅーとあぐれっしょんっ！あやねもいるよ♪",
+          "url": "https://www.onsen.ag/program/mma",
+          "confidence": "official",
+          "status": "next_episode_check_required"
+        }
       ]
     },
     {
@@ -608,7 +830,7 @@
       "name": "陽高真白",
       "index": "https://www.eventernote.com/actors/%E9%99%BD%E9%AB%98%E7%9C%9F%E7%99%BD/67164/events",
       "eventDiscoveryStatus": "first_page_partial",
-      "radioStatus": "not_fully_audited",
+      "radioStatus": "program_catalog_seeded; episode_audit_pending",
       "candidatesSeen": [
         {
           "date": "2027-06-13",
@@ -634,6 +856,24 @@
           "date": "2027-02-05",
           "title": "「陽高真白のにこにこ誕生日ぱーてぃー」"
         }
+      ],
+      "xStatus": "partial_free_capacity",
+      "xReason": "本人X直接取得が無料容量制限。公開検索索引で代替調査したが投稿網羅は未確認。",
+      "programs": [
+        {
+          "id": "posipri",
+          "name": "陽高真白はぽじてぃぶ☆ぷりんせす",
+          "url": "https://ch.nicovideo.jp/posipri",
+          "confidence": "official",
+          "status": "next_episode_check_required"
+        },
+        {
+          "id": "uchitore",
+          "name": "春咲暖と陽高真白のおうちとれーにんぐっ！",
+          "url": "https://www.depth-live.com/uchitore/",
+          "confidence": "official",
+          "status": "next_episode_check_required"
+        }
       ]
     },
     {
@@ -641,7 +881,7 @@
       "name": "春咲暖",
       "index": "https://www.eventernote.com/actors/%E6%98%A5%E5%92%B2%E6%9A%96/16058/events",
       "eventDiscoveryStatus": "first_page_partial",
-      "radioStatus": "not_fully_audited",
+      "radioStatus": "program_catalog_seeded; episode_audit_pending",
       "candidatesSeen": [
         {
           "date": "2027-06-13",
@@ -671,6 +911,24 @@
           "date": "2026-12-27",
           "title": "春咲暖1st Live「Light in Bloom」昼公演"
         }
+      ],
+      "xStatus": "partial_free_capacity",
+      "xReason": "本人X直接取得が無料容量制限。公開検索索引で代替調査したが投稿網羅は未確認。",
+      "programs": [
+        {
+          "id": "uchitore",
+          "name": "春咲暖と陽高真白のおうちとれーにんぐっ！",
+          "url": "https://www.depth-live.com/uchitore/",
+          "confidence": "official",
+          "status": "next_episode_check_required"
+        },
+        {
+          "id": "nontitle",
+          "name": "春咲暖ののんたいとる",
+          "url": "https://qlover.jp/nonontitle",
+          "confidence": "official",
+          "status": "next_episode_check_required"
+        }
       ]
     },
     {
@@ -678,7 +936,7 @@
       "name": "天音ゆかり",
       "index": "https://www.eventernote.com/actors/%E5%A4%A9%E9%9F%B3%E3%82%86%E3%81%8B%E3%82%8A/81536/events",
       "eventDiscoveryStatus": "first_page_partial",
-      "radioStatus": "not_fully_audited",
+      "radioStatus": "program_catalog_seeded; episode_audit_pending",
       "candidatesSeen": [
         {
           "date": "2027-06-13",
@@ -736,6 +994,31 @@
           "date": "2026-12-26",
           "title": "アース・スター エンターテイメント 20周年FES ～ずっと「ありがとう」、ずっと「よろしくね」！～"
         }
+      ],
+      "xStatus": "partial_free_capacity",
+      "xReason": "本人X直接取得が無料容量制限。公開検索索引で代替調査したが投稿網羅は未確認。",
+      "programs": [
+        {
+          "id": "amane",
+          "name": "天音ゆかりのあまねくハーモニー♪",
+          "url": "https://koelink.co.jp/koelink/programs/amaneku_harmony",
+          "confidence": "official",
+          "status": "next_episode_check_required"
+        },
+        {
+          "id": "yukarisama",
+          "name": "縁結びのゆかり様",
+          "url": "https://ch.nicovideo.jp/yukarisama",
+          "confidence": "official",
+          "status": "next_episode_check_required"
+        },
+        {
+          "id": "taigame",
+          "name": "TAI GAME!!（出演特番）",
+          "url": "https://ch.nicovideo.jp/voicegarage",
+          "confidence": "official",
+          "status": "next_episode_check_required"
+        }
       ]
     },
     {
@@ -743,7 +1026,7 @@
       "name": "安倍彩野夏",
       "index": "https://www.eventernote.com/actors/%E5%AE%89%E5%80%8D%E5%BD%A9%E9%87%8E%E5%A4%8F/73277/events",
       "eventDiscoveryStatus": "alternative_actor_page_partial",
-      "radioStatus": "not_fully_audited",
+      "radioStatus": "program_catalog_seeded; episode_audit_pending",
       "candidatesSeen": [
         {
           "date": "2026-12-27",
@@ -801,14 +1084,17 @@
           "date": "2027-03-14",
           "title": "サポート"
         }
-      ]
+      ],
+      "xStatus": "partial_free_capacity",
+      "xReason": "本人X直接取得が無料容量制限。公開検索索引で代替調査したが投稿網羅は未確認。",
+      "programs": []
     },
     {
       "id": "kazuki",
       "name": "浅見香月",
       "index": "https://www.eventernote.com/actors/%E6%B5%85%E8%A6%8B%E9%A6%99%E6%9C%88/78176/events",
       "eventDiscoveryStatus": "first_page_partial",
-      "radioStatus": "not_fully_audited",
+      "radioStatus": "program_catalog_seeded; episode_audit_pending",
       "candidatesSeen": [
         {
           "date": "2027-07-18",
@@ -866,6 +1152,31 @@
           "date": "2026-12-26",
           "title": "『VOICEスタイルVOL.8』発売記念 浅見香月さんイベント HMV回"
         }
+      ],
+      "xStatus": "partial_free_capacity",
+      "xReason": "本人X直接取得が無料容量制限。公開検索索引で代替調査したが投稿網羅は未確認。",
+      "programs": [
+        {
+          "id": "okazu",
+          "name": "伊藤舞音と浅見香月のおかづラジオ",
+          "url": "https://nicochannel.jp/okazuradio/",
+          "confidence": "official",
+          "status": "next_episode_check_required"
+        },
+        {
+          "id": "daiboso",
+          "name": "浅見香月の月まで大ぼーそー！",
+          "url": "https://www.s-next-girls.net/daiboso",
+          "confidence": "official",
+          "status": "next_episode_check_required"
+        },
+        {
+          "id": "asamichi",
+          "name": "あさ道♡はる未知",
+          "url": "https://bangumi.imas-db.jp/title/1134",
+          "confidence": "discovery",
+          "status": "next_episode_check_required"
+        }
       ]
     },
     {
@@ -873,7 +1184,7 @@
       "name": "村田綾香",
       "index": "https://www.eventernote.com/actors/%E6%9D%91%E7%94%B0%E7%B6%BE%E9%A6%99/79758/events",
       "eventDiscoveryStatus": "first_page_partial",
-      "radioStatus": "not_fully_audited",
+      "radioStatus": "program_catalog_seeded; episode_audit_pending",
       "candidatesSeen": [
         {
           "date": "2027-02-28",
@@ -890,6 +1201,17 @@
         {
           "date": "2026-12-26",
           "title": "あるあるCityが東京クリスマスマーケットにYATTEKURU！in 新豊洲 12月26日 第6部"
+        }
+      ],
+      "xStatus": "partial_free_capacity",
+      "xReason": "本人X直接取得が無料容量制限。公開検索索引で代替調査したが投稿網羅は未確認。",
+      "programs": [
+        {
+          "id": "hatsuboshi",
+          "name": "初星学園放送部（出演回を確認）",
+          "url": "https://idolmaster-official.jp/news/01_12471",
+          "confidence": "official",
+          "status": "next_episode_check_required"
         }
       ]
     }
@@ -951,5 +1273,413 @@
       "reason": "公式開催日は確認、出演ステージの公式本文取得失敗。公式投稿やタイムテーブルを再確認"
     }
   ],
-  "nextRunRule": "すべての候補を日付・公演名・主催・出演者で既存データと突合。各人の候補を掲載済み・確認待ち・対象外に分類し、未確認は翌日引き継ぐ。初回取得結果の候補リストは掲載データではない。"
+  "nextRunRule": "すべての候補を日付・公演名・主催・出演者で既存データと突合。各人の候補を掲載済み・確認待ち・対象外に分類し、未確認は翌日引き継ぐ。初回取得結果の候補リストは掲載データではない。",
+  "registrationReview": {
+    "checkedOn": "2026-12-27",
+    "rowsWithRound": 29,
+    "rounds": 36,
+    "pending": [
+      {
+        "eventId": "event-2-2027-02-05",
+        "date": "2027-02-05",
+        "title": "陽高真白のにこにこあふたーぱーてぃー",
+        "url": "https://www.sma.co.jp/s/sma/news/detail/114935?ima=0000",
+        "status": "partial",
+        "reason": "確認済み受付あり。追加・未確認の受付枠を再確認"
+      },
+      {
+        "eventId": "event-5-2026-12-26",
+        "date": "2026-12-26",
+        "title": "花岩香奈 マカオファンミーティング 2026",
+        "url": "https://mall.bilibili.com/neul-next/ticket-renovation/detail.html?id=1007791",
+        "status": "pending",
+        "reason": "受付開始・締切の公式確認が必要"
+      },
+      {
+        "eventId": "event-6-2027-01-10",
+        "date": "2027-01-10",
+        "title": "北海道ベストフレンドパーク",
+        "url": "https://lunafield.jp/hbfp2027/",
+        "status": "pending",
+        "reason": "受付開始・締切の公式確認が必要"
+      },
+      {
+        "eventId": "event-7-2027-01-10",
+        "date": "2027-01-10",
+        "title": "朗読劇「君と続きを書く、君の続きを読む」教室篇",
+        "url": "https://musicrayn.com/s/mra/news/detail/10076",
+        "status": "partial",
+        "reason": "確認済み受付あり。追加・未確認の受付枠を再確認"
+      },
+      {
+        "eventId": "event-8-2027-01-17",
+        "date": "2027-01-17",
+        "title": "朗読劇「君と続きを書く、君の続きを読む」教室篇",
+        "url": "https://musicrayn.com/s/mra/news/detail/10076",
+        "status": "partial",
+        "reason": "確認済み受付あり。追加・未確認の受付枠を再確認"
+      },
+      {
+        "eventId": "event-9-2027-02-14",
+        "date": "2027-02-14",
+        "title": "制服カノジョ スペシャルイベント in バレンタイン",
+        "url": "https://www.entergram.co.jp/event/seikano0214/",
+        "status": "partial",
+        "reason": "確認済み受付あり。追加・未確認の受付枠を再確認"
+      },
+      {
+        "eventId": "event-10-2027-03-20",
+        "date": "2027-03-20",
+        "title": "朗読劇「4月の花嫁」",
+        "url": "https://www.sma.co.jp/s/sma/news/detail/115842?ima=0000",
+        "status": "pending",
+        "reason": "受付開始・締切の公式確認が必要"
+      },
+      {
+        "eventId": "event-11-2027-02-21",
+        "date": "2027-02-21",
+        "title": "紫月杏朱彩のお姫様になるんだもん☆ FANMEETING 2027",
+        "url": "https://livepocket.jp/e/azupri2027hvd",
+        "status": "partial",
+        "reason": "確認済み受付あり。追加・未確認の受付枠を再確認"
+      },
+      {
+        "eventId": "event-12-2026-12-27",
+        "date": "2026-12-27",
+        "title": "ヒカROOM 写真集発売記念イベント 東京",
+        "url": "https://hikaroomokinawa.stores.jp/",
+        "status": "partial",
+        "reason": "確認済み受付あり。追加・未確認の受付枠を再確認"
+      },
+      {
+        "eventId": "event-13-2027-01-10",
+        "date": "2027-01-10",
+        "title": "ヒカROOM 写真集発売記念イベント 福岡",
+        "url": "https://hikaroomokinawa.stores.jp/",
+        "status": "partial",
+        "reason": "確認済み受付あり。追加・未確認の受付枠を再確認"
+      },
+      {
+        "eventId": "event-14-2027-02-13",
+        "date": "2027-02-13",
+        "title": "薄井友里と川村玲奈がYATTEKURU",
+        "url": "https://aruarucity.com/event/?act=Detail&mode=View&e_id=00002483",
+        "status": "partial",
+        "reason": "第1・2部の先行抽選を公式チケットページで確認。追加受付のみ継続確認。"
+      },
+      {
+        "eventId": "event-15-2027-03-07",
+        "date": "2027-03-07",
+        "title": "らいおんちゃん！－Ride On Chance！－ FANMEETING 2027 MARCH",
+        "url": "https://livepocket.jp/e/roc2026march",
+        "status": "partial",
+        "reason": "確認済み受付あり。追加・未確認の受付枠を再確認"
+      },
+      {
+        "eventId": "event-16-2026-12-27",
+        "date": "2026-12-27",
+        "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡",
+        "url": "https://2ndl.tstar.jp/",
+        "status": "pending",
+        "reason": "受付開始・締切の公式確認が必要"
+      },
+      {
+        "eventId": "event-17-2027-01-17",
+        "date": "2027-01-17",
+        "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡",
+        "url": "https://2ndl.tstar.jp/",
+        "status": "pending",
+        "reason": "受付開始・締切の公式確認が必要"
+      },
+      {
+        "eventId": "event-18-2027-04-11",
+        "date": "2027-04-11",
+        "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡",
+        "url": "https://2ndl.tstar.jp/",
+        "status": "pending",
+        "reason": "受付開始・締切の公式確認が必要"
+      },
+      {
+        "eventId": "event-19-2027-05-16",
+        "date": "2027-05-16",
+        "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡",
+        "url": "https://2ndl.tstar.jp/",
+        "status": "pending",
+        "reason": "受付開始・締切の公式確認が必要"
+      },
+      {
+        "eventId": "event-20-2027-07-11",
+        "date": "2027-07-11",
+        "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡",
+        "url": "https://2ndl.tstar.jp/",
+        "status": "pending",
+        "reason": "受付開始・締切の公式確認が必要"
+      },
+      {
+        "eventId": "event-21-2027-07-18",
+        "date": "2027-07-18",
+        "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡",
+        "url": "https://2ndl.tstar.jp/",
+        "status": "pending",
+        "reason": "受付開始・締切の公式確認が必要"
+      },
+      {
+        "eventId": "event-22-2027-07-25",
+        "date": "2027-07-25",
+        "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡",
+        "url": "https://2ndl.tstar.jp/",
+        "status": "pending",
+        "reason": "受付開始・締切の公式確認が必要"
+      },
+      {
+        "eventId": "event-26-2027-01-23",
+        "date": "2027-01-23",
+        "title": "朗読劇トークショー「星の王子さま」",
+        "url": "https://livepocket.jp/e/61zy8",
+        "status": "partial",
+        "reason": "確認済み受付あり。追加・未確認の受付枠を再確認"
+      },
+      {
+        "eventId": "event-27-2027-02-13",
+        "date": "2027-02-13",
+        "title": "音泉祭り2027 東京",
+        "url": "https://www.onsen.ag/sp/onsenfes2026/",
+        "status": "partial",
+        "reason": "確認済み受付あり。追加・未確認の受付枠を再確認"
+      },
+      {
+        "eventId": "event-28-2027-04-03",
+        "date": "2027-04-03",
+        "title": "長月あおいのいたごち 2ndイベント",
+        "url": "https://livepocket.jp/e/v3ftc",
+        "status": "partial",
+        "reason": "確認済み受付あり。追加・未確認の受付枠を再確認"
+      },
+      {
+        "eventId": "event-31-2027-01-24",
+        "date": "2027-01-24",
+        "title": "ゆりれいしょん レク6〜はちゅもうで〜",
+        "url": "https://voicegarage.zaiko.io/ja/e/0124ske",
+        "status": "partial",
+        "reason": "確認済み受付あり。追加・未確認の受付枠を再確認"
+      },
+      {
+        "eventId": "event-32-2027-02-06",
+        "date": "2027-02-06",
+        "title": "小鹿なおの休日",
+        "url": "https://x.com/Ojicompany_ch/status/2129941821573009618",
+        "status": "partial",
+        "reason": "確認済み受付あり。追加・未確認の受付枠を再確認"
+      },
+      {
+        "eventId": "event-33-2027-02-17",
+        "date": "2027-02-17",
+        "title": "初星学園ロングHR",
+        "url": "https://idolmaster-official.jp/lp/gakuen-LHR",
+        "status": "partial",
+        "reason": "確認済み受付あり。追加・未確認の受付枠を再確認"
+      },
+      {
+        "eventId": "event-34-2027-06-12",
+        "date": "2027-06-12",
+        "title": "The 3rd Period BeComing; DAY1",
+        "url": "https://idolmaster-official.jp/live_event/gkmas_3rdperiod/",
+        "status": "partial",
+        "reason": "確認済み受付あり。追加・未確認の受付枠を再確認"
+      },
+      {
+        "eventId": "event-35-2027-06-13",
+        "date": "2027-06-13",
+        "title": "The 3rd Period BeComing; DAY2",
+        "url": "https://idolmaster-official.jp/live_event/gkmas_3rdperiod/",
+        "status": "partial",
+        "reason": "確認済み受付あり。追加・未確認の受付枠を再確認"
+      },
+      {
+        "eventId": "event-45-2026-12-27",
+        "date": "2026-12-27",
+        "title": "春咲暖1st Live「Light in Bloom」",
+        "url": "https://www.womblive.jp/ja/events/20261227",
+        "status": "partial",
+        "reason": "確認済み受付あり。追加・未確認の受付枠を再確認"
+      },
+      {
+        "eventId": "event-46-2027-01-16",
+        "date": "2027-01-16",
+        "title": "湊みやファンミーティング in TOKYO",
+        "url": "https://ticketdive.com/event/minatomiyaFM",
+        "status": "partial",
+        "reason": "確認済み受付あり。追加・未確認の受付枠を再確認"
+      },
+      {
+        "eventId": "event-47-2027-01-16",
+        "date": "2027-01-16",
+        "title": "七瀬つむぎ 1st写真集発売記念サイン会 東京",
+        "url": "https://www.animate-onlineshop.jp/contents/fair_event/detail.php?id=115921",
+        "status": "partial",
+        "reason": "確認済み受付あり。追加・未確認の受付枠を再確認"
+      },
+      {
+        "eventId": "event-48-2027-01-30",
+        "date": "2027-01-30",
+        "title": "ヒカROOM 写真集発売記念イベント 大阪",
+        "url": "https://hikaroomokinawa.stores.jp/",
+        "status": "partial",
+        "reason": "確認済み受付あり。追加・未確認の受付枠を再確認"
+      },
+      {
+        "eventId": "event-49-2027-01-31",
+        "date": "2027-01-31",
+        "title": "ことばとば",
+        "url": "https://threclo-hiragana.com/2026/10/14/270131/",
+        "status": "partial",
+        "reason": "確認済み受付あり。追加・未確認の受付枠を再確認"
+      },
+      {
+        "eventId": "event-50-2027-02-05",
+        "date": "2027-02-05",
+        "title": "陽高真白のにこにこ誕生日ぱーてぃー",
+        "url": "https://www.sma.co.jp/s/sma/news/detail/115542?ima=0000",
+        "status": "partial",
+        "reason": "確認済み受付あり。追加・未確認の受付枠を再確認"
+      },
+      {
+        "eventId": "event-51-2027-02-14",
+        "date": "2027-02-14",
+        "title": "HAPPY NON DAY 2027 ～with Valentine～",
+        "url": "https://www.sma.co.jp/s/sma/news/detail/115554?ima=0000&link=ROBO004",
+        "status": "partial",
+        "reason": "確認済み受付あり。追加・未確認の受付枠を再確認"
+      },
+      {
+        "eventId": "event-52-2027-02-21",
+        "date": "2027-02-21",
+        "title": "小鹿なお・稲垣好トークショー",
+        "url": "https://www.keiokoeken.com/event/2027exevent/",
+        "status": "partial",
+        "reason": "確認済み受付あり。追加・未確認の受付枠を再確認"
+      },
+      {
+        "eventId": "event-54-2027-03-07",
+        "date": "2027-03-07",
+        "title": "TAI GAME²!!",
+        "url": "https://www.imenterprise.jp/info.php?id=7",
+        "status": "partial",
+        "reason": "確認済み受付あり。追加・未確認の受付枠を再確認"
+      },
+      {
+        "eventId": "event-55-2027-02-23",
+        "date": "2027-02-23",
+        "title": "氷渡香名江 1st Single リリース記念（東京・池袋）",
+        "url": "https://www.animate-onlineshop.jp/sphone/contents/fair_event/detail.php?id=116833",
+        "status": "pending",
+        "reason": "受付開始・締切の公式確認が必要"
+      },
+      {
+        "eventId": "event-56-2027-03-06",
+        "date": "2027-03-06",
+        "title": "氷渡香名江 1st Single リリース記念（東京・秋葉原）",
+        "url": "https://www.animate-onlineshop.jp/sphone/contents/fair_event/detail.php?id=116833",
+        "status": "pending",
+        "reason": "受付開始・締切の公式確認が必要"
+      },
+      {
+        "eventId": "event-57-2027-03-13",
+        "date": "2027-03-13",
+        "title": "氷渡香名江 1st Single リリース記念（愛知）",
+        "url": "https://www.animate-onlineshop.jp/sphone/contents/fair_event/detail.php?id=116833",
+        "status": "pending",
+        "reason": "受付開始・締切の公式確認が必要"
+      },
+      {
+        "eventId": "event-58-2027-03-14",
+        "date": "2027-03-14",
+        "title": "氷渡香名江 1st Single リリース記念（大阪）",
+        "url": "https://www.animate-onlineshop.jp/sphone/contents/fair_event/detail.php?id=116833",
+        "status": "pending",
+        "reason": "受付開始・締切の公式確認が必要"
+      },
+      {
+        "eventId": "nanase-photo-osaka",
+        "date": "2027-01-17",
+        "title": "七瀬つむぎ 1st写真集発売記念サイン会 大阪",
+        "url": "https://www.animate-onlineshop.jp/contents/fair_event/detail.php?id=115921",
+        "status": "partial",
+        "reason": "確認済み受付あり。追加・未確認の受付枠を再確認"
+      },
+      {
+        "eventId": "event-88-2026-12-20",
+        "date": "2026-12-20",
+        "title": "WEAR THE MUSIC ゲキクロ12周年",
+        "url": "https://gekirock.com/news/2026/10/wear_the_music_lineup_2.php",
+        "status": "partial",
+        "reason": "確認済み受付あり。追加・未確認の受付枠を再確認"
+      },
+      {
+        "eventId": "event-93-2027-04-17",
+        "date": "2027-04-17",
+        "title": "薄井友里のツイてる！フロンティア 番組イベント",
+        "url": "https://livepocket.jp/e/p4e8v",
+        "status": "partial",
+        "reason": "確認済み受付あり。追加・未確認の受付枠を再確認"
+      },
+      {
+        "eventId": null,
+        "date": "2026-12-26",
+        "title": "飯田ヒカルの3時間クッキング Xmasスペシャル",
+        "url": "https://www.youtube.com/watch?v=xkzyx5n8_-8",
+        "status": "pending",
+        "reason": "受付開始・締切の公式確認が必要"
+      }
+    ],
+    "roundsMissingDates": [
+      {
+        "id": "seikano-general",
+        "title": "制服カノジョ スペシャルイベント in バレンタイン 一般販売",
+        "url": "https://eplus.jp/sf/detail/4617860001",
+        "reason": "受付開始または締切が未確認"
+      },
+      {
+        "id": "yurirei-first",
+        "title": "ゆりれいしょん レク6〜はちゅもうで〜 会員先行抽選",
+        "url": "https://voicegarage.zaiko.io/en/e/0124ske",
+        "reason": "受付開始または締切が未確認"
+      },
+      {
+        "id": "yurirei-general",
+        "title": "ゆりれいしょん レク6〜はちゅもうで〜 一般先着販売",
+        "url": "https://voicegarage.zaiko.io/en/e/0124ske",
+        "reason": "受付開始または締切が未確認"
+      },
+      {
+        "id": "taigame-general",
+        "title": "TAI GAME²!! 一般販売",
+        "url": "https://ch.nicovideo.jp/voicegarage/blomaga/ar2240764",
+        "reason": "受付開始または締切が未確認"
+      },
+      {
+        "id": "nanase-photo-gamers-online",
+        "title": "七瀬つむぎ 写真集サイン会 ゲーマーズ通販",
+        "url": "https://www.gamers.co.jp/contents/event_fair/detail.php?id=7722",
+        "reason": "通販締切のみ確認"
+      }
+    ],
+    "discoveryLeads": [
+      {
+        "title": "氷渡香名江 1st Single リリース記念イベント（全会場）",
+        "url": "https://www.animate-onlineshop.jp/sphone/contents/fair_event/detail.php?id=116833",
+        "reason": "候補情報に2026-11-15〜2026-12-20 23:59の応募期間あり。公式ページで再確認してから反映。"
+      },
+      {
+        "title": "湊みや×ゲキクロ 新コラボ",
+        "url": "https://skream.jp/news/2026/12/minato_miya_gekirock_clothing_collaboration.php",
+        "reason": "企画発表済み。受注日と特典会の有無確認待ち。"
+      },
+      {
+        "title": "七瀬つむぎ本人X投稿",
+        "url": "https://x.com/tsumugi_nanase/status/2137114181006684436",
+        "reason": "本文未取得。運営媒体でロンT受注は確認。別特典会告知があるか次回再確認。"
+      }
+    ]
+  }
 }

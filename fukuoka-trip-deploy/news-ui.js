@@ -5,9 +5,9 @@ const concertRegistry=window.LIVE_EVENT_REGISTRY;
 const registeredConcerts=concertRegistry?.events||[];
 // For concert-date announcements, the shared concert registry is authoritative.
 // Preserve editorial details (start times, application deadlines, cast, source).
-const data=rawData.map(item=>{
+const canonicalData=rawData.map(item=>{
  if(item.category!=='ライブ'||!item.eventDate)return item;
- const concert=registeredConcerts.find(e=>e.date===item.eventDate&&(
+ const concert=(item.concertId&&concertRegistry?.get(item.concertId))||registeredConcerts.find(e=>e.date===item.eventDate&&(
   (e.officialUrl&&item.url===e.officialUrl)||
   (e.series&&String(item.title||'').includes(e.series))||
   (e.series&&String(item.eventLabel||'').includes(e.series))
@@ -16,9 +16,13 @@ const data=rawData.map(item=>{
  return {...item,concertId:concert.id,eventDate:concert.date,
   title:'学園アイドルマスター '+concert.series+' '+(concert.day||''),
   eventLabel:concert.series+' '+(concert.day||''),
-  url:concert.officialUrl||item.url,
+  url:concert.officialUrl||item.url,castIds:concert.castIds?.length?concert.castIds:item.castIds,
   eventDetail:item.eventDetail||concert.venue};
 });
+// Registry entries with no editorial news still appear in the schedule.
+const data=[...canonicalData,...registeredConcerts.filter(e=>!e.actualSetlistVerified&&!canonicalData.some(x=>x.concertId===e.id)).map(e=>({concertId:e.id,eventId:e.id,category:'ライブ',title:'学園アイドルマスター '+e.series+' '+e.day,eventLabel:e.series+' '+e.day,eventDate:e.date,url:e.officialUrl,eventDetail:e.venue,castIds:e.castIds||[],scheduleOnly:true,registrationIds:[],registrationCoverage:'pending'}))];
+const model=window.HATSUBOSHI_SCHEDULE;
+const applications=model.applications(data);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=s=>{try{const u=new URL(s,document.baseURI);return u.protocol==='https:'?esc(u.href):'#'}catch(_){return '#'}};
 const castRegistry=Array.isArray(window.HATSUBOSHI_CAST)?window.HATSUBOSHI_CAST:[];
@@ -42,23 +46,12 @@ function mountCastFilter(host,onChange){
 }
 const infoDescription=x=>{
  const names=performers(x).map(p=>p.name);
- const quoted=names.map(n=>'「'+n+'」').join('・');
- const category=x.category||'';
- const role=/ゲスト/.test(x.title+' '+(x.eventDetail||''))?'ゲスト出演':'出演';
- if(names.length&&/イベント|舞台|ライブ|ラジオ|配信|番組/.test(category))return quoted+'が'+role;
- if(names.length)return quoted+'に関する'+category+'情報';
- return x.eventDetail||'';
+ const cast=names.filter(n=>!String(x.title||'').includes(n));
+ const detail=x.eventDetail||'';
+ const actual=cast.length?cast.join('・'):'';
+ return [actual?('関連キャスト '+actual):'',detail].filter(Boolean).join('　');
 };
-const datePattern=/^\d{4}-\d{2}-\d{2}$/;
-const events=data.filter(x=>datePattern.test(x.eventDate||'')).filter(x=>!x.eventEndDate||(datePattern.test(x.eventEndDate)&&x.eventEndDate>=x.eventDate));
-// Keep original range records intact; display only their actual start/end points.
-const schedulePoints=events.flatMap(x=>{
- if(!x.eventEndDate||x.eventEndDate===x.eventDate)return [x];
- const deadline=x.category==="チケット"||/締切|締め切り|申込|申し込|受付|応募|募集|入金|予約|期限/.test(x.eventLabel||x.title);
- const base=(x.eventLabel||x.title).replace(/(?:\s*期限|\s*締切)$/,"").trim();
- const point=(end)=>({...x,eventDate:end?x.eventEndDate:x.eventDate,eventTime:end?x.eventEndTime:x.eventTime,eventTimeLabel:end?undefined:x.eventTimeLabel,eventEndDate:undefined,eventEndTime:undefined,eventLabel:`${base} · ${end?(deadline?"締切":"終了"):"開始"}`,_range:x});
- return [point(false),point(true)];
-}).sort((a,b)=>a.eventDate.localeCompare(b.eventDate)||(a.eventTime||"").localeCompare(b.eventTime||""));
+const schedulePoints=model.points(data);
 const weekday=x=>new Intl.DateTimeFormat("en",{weekday:"short",timeZone:"UTC"}).format(new Date(x+"T00:00:00Z"));
 const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const formatDate=s=>String(s).replaceAll('-','.');
@@ -71,7 +64,7 @@ if(info){
  const renderInfo=()=>{
   const filtered=items.filter(x=>(activeCategory==='all'||x.category===activeCategory)&&castMatches(x.newsCastIds?{...x,castIds:x.newsCastIds}:x,activeInfoCast));
   const visible=(isHome?filtered.slice(0,4):filtered).map(x=>x.newsCastIds?{...x,castIds:x.newsCastIds}:x);
-  info.innerHTML=visible.length?visible.map(x=>`<a class="news-row" href="${safeUrl(x.url)}" ${/^https?:\/\//i.test(x.url)?'target="_blank" rel="noopener noreferrer"':''}><span class="news-date">${esc(x.date).replaceAll('-','.')}${/^([01]\\d|2[0-3]):[0-5]\\d$/.test(x.publishedTime||'')?`<small class="news-published-time">${esc(x.publishedTime)} JST</small>`:''}</span><span class="news-tag">${esc(x.category)}</span><span class="news-title">${esc(x.title)}${infoDescription(x)?`<span class="news-description">${esc(infoDescription(x))}</span>`:""}${!isHome&&performers(x).length?`<span class="news-cast-summary" aria-label="${esc(performers(x).map(p=>p.name).join("・"))}">${performers(x).slice(0,6).map(p=>avatarMarkup(p)).join("")}${performers(x).length>6?`<span class="news-cast-more">+${performers(x).length-6}</span>`:""}</span>`:""}</span><span class="news-arrow" aria-hidden="true">↗</span></a>`).join(''):'<p class="feed-empty">該当するお知らせはありません。</p>';
+  info.innerHTML=visible.length?visible.map(x=>`<a class="news-row" href="${safeUrl(x.url)}" ${/^https?:\/\//i.test(x.url)?'target="_blank" rel="noopener noreferrer"':''}><span class="news-date">${esc(x.date).replaceAll('-','.')}${/^([01]\d|2[0-3]):[0-5]\d$/.test(x.publishedTime||'')?`<small class="news-published-time">${esc(x.publishedTime)} JST</small>`:''}</span><span class="news-tag">${esc(x.category)}</span><span class="news-title">${esc(x.title)}${infoDescription(x)?`<span class="news-description">${esc(infoDescription(x))}</span>`:""}${!isHome&&performers(x).length?`<span class="news-cast-summary" aria-label="${esc(performers(x).map(p=>p.name).join("・"))}">${performers(x).slice(0,6).map(p=>avatarMarkup(p)).join("")}${performers(x).length>6?`<span class="news-cast-more">+${performers(x).length-6}</span>`:""}</span>`:""}</span><span class="news-arrow" aria-hidden="true">↗</span></a>`).join(''):'<p class="feed-empty">該当するお知らせはありません。</p>';
  };
  if(infoFilter&&!isHome){
   const categories=[...new Set(items.map(x=>x.category).filter(Boolean))];
@@ -86,9 +79,9 @@ if(info){
  mountCastFilter(document.querySelector('[data-info-cast-filter]'),id=>{activeInfoCast=id;renderInfo()});
  renderInfo();
 }
-function rangeLabel(x){const start=`${formatDate(x.eventDate)}${x.eventTime?' '+(x.eventTimeLabel||x.eventTime):''}`;if(x._range){const r=x._range;return `${start} ｜ 期間：${formatDate(r.eventDate)}〜${formatDate(r.eventEndDate)}`}return x.eventEndDate?`${start} 〜 ${formatDate(x.eventEndDate)}${x.eventEndTime?' '+x.eventEndTime:''}`:start}
-function avatarMarkup(p){
- const image=p.icon||'';
+function rangeLabel(x){if(x._registrationPhase){const r=x._range;return registrationDate(r,x._registrationPhase==="締切"?"end":"start")}const start=`${formatDate(x.eventDate)}${x.eventTime?' '+(x.eventTimeLabel||x.eventTime):''}`;if(x._range){const r=x._range;return `${start} ｜ 期間：${formatDate(r.eventDate)}〜${formatDate(r.eventEndDate)}`}return x.eventEndDate?`${start} 〜 ${formatDate(x.eventEndDate)}${x.eventEndTime?' '+x.eventEndTime:''}`:start}
+function avatarMarkup(p,character=false){
+ const image=(character?p.characterIcon||p.icon:p.icon||p.characterIcon)||'';
  return `<span class="performer-avatar" title="${esc(p.name)}"><span aria-hidden="true">${esc((p.name||"？").slice(0,1))}</span>${image?`<img src="${safeUrl(image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.hidden=true">`:''}</span>`;
 }
 function performerMarkup(x){
@@ -98,15 +91,40 @@ function performerMarkup(x){
   return `<a class="event-performer" href="${destination}" ${external?'target="_blank" rel="noopener noreferrer"':""} title="${esc(p.name)}（${esc(p.role||"出演")}）">${avatarMarkup(p)}<span class="performer-name">${esc(p.name)}</span></a>`;
  }).join("")}</div>`;
 }
+function registrationDate(x,which){
+ const end=which==='end';
+ const date=x.deadlineOnly?(end?x.eventDate:null):(end?x.eventEndDate:x.eventDate);
+ const time=x.deadlineOnly?(end?x.eventTime:null):(end?x.eventEndTime:x.eventTime);
+ return date?formatDate(date)+(time?' '+time:''):'未確認';
+}
+function registrationState(x){
+ const now=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
+ const start=x.deadlineOnly?null:x.eventDate&&(x.eventDate+' '+(x.eventTime||'00:00'));
+ const end=(x.deadlineOnly?x.eventDate:x.eventEndDate);
+ const endTime=(x.deadlineOnly?x.eventTime:x.eventEndTime);
+ if(end&&(end<today||end===today&&endTime&&now>(end+' '+endTime)))return '受付期間終了';
+ if(start&&now<start)return '受付開始前';
+ if(!start||!end)return '受付状況を公式確認';
+ return '受付期間中';
+}
+function relatedMarkup(x){return (x.relatedUrls||[]).map(link=>`<a class="registration-related" href="${safeUrl(link.url)}" target="_blank" rel="noopener noreferrer">${esc(link.label)} ↗</a>`).join("")}
+function registrationRound(x){
+ const state=registrationState(x);return `<div class="registration-round"><div class="registration-round-head"><a href="${safeUrl(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.eventLabel||x.title)} ↗</a><span class="registration-state" data-state="${esc(state)}">${esc(state)}</span></div><div class="registration-dates"><span><small>${esc(x.registrationKind||'申込')}開始</small><b>${esc(registrationDate(x,'start'))}</b></span><span><small>${esc(x.registrationKind||'申込')}締切</small><b>${esc(registrationDate(x,'end'))}</b></span></div>${relatedMarkup(x)}</div>`;
+}
+function registrationMarkup(x){
+ if(x.registrationId||!Array.isArray(x.registrationIds)&&!model.isEvent(x))return '';
+ const rounds=applications.forEvent(x);
+ return `<details class="registration-details"><summary>申込日程 ${rounds.length?rounds.length+'枠':'確認中'}<span>${x.registrationCoverage==='complete'?'':'追加受付・未確認日程は引き続き確認'}</span></summary><div class="registration-rounds">${rounds.length?rounds.map(registrationRound).join(''):'<p class="feed-note">申込開始・締切は公式情報を確認中です。</p>'}</div></details>`;
+}
 function eventCard(x,compact=false){
  const external=/^https?:\/\//i.test(x.url||""),target=external?'target="_blank" rel="noopener noreferrer"':'';
  const home=document.body.classList.contains('home-page');
- return `<article class="event-row${compact?" is-compact":""}"><span class="event-date"><small>${weekday(x.eventDate)}</small><b>${esc(home?x.eventDate.slice(5).replace("-","."):x.eventDate.slice(8,10))}</b></span><div class="event-copy"><span class="event-tags"><span class="news-tag">${esc(x.category||"予定")}</span>${x.status?`<span class="event-status">${esc(x.status)}</span>`:""}</span><a class="event-main-link" href="${safeUrl(x.url)}" ${target}><strong>${esc(x.eventLabel||x.title)}</strong></a><small>${esc(rangeLabel(x))}</small>${x.eventDetail?`<small>${esc(x.eventDetail)}</small>`:""}${performerMarkup(x)}</div><a class="news-arrow event-open" href="${safeUrl(x.url)}" ${target} aria-label="${esc(x.eventLabel||x.title)}の詳細">↗</a></article>`;
+ return `<article class="event-row${compact?" is-compact":""}"><span class="event-date"><small>${weekday(x.eventDate)}</small><b>${esc(home?x.eventDate.slice(5).replace("-","."):x.eventDate.slice(8,10))}</b></span><div class="event-copy"><span class="event-tags"><span class="news-tag">${esc(x.category||"予定")}</span>${x.status?`<span class="event-status">${esc(x.status)}</span>`:""}</span><a class="event-main-link" href="${safeUrl(x.url)}" ${target}><strong>${esc(x.eventLabel||x.title)}</strong></a><small>${esc(rangeLabel(x))}</small>${x.eventDetail?`<small>${esc(x.eventDetail)}</small>`:""}${performerMarkup(x)}${!home?relatedMarkup(x)+registrationMarkup(x):""}</div><a class="news-arrow event-open" href="${safeUrl(x.url)}" ${target} aria-label="${esc(x.eventLabel||x.title)}の詳細">↗</a></article>`;
 }
 function calendarEventMarkup(x,key){
  const people=performers(x);
  const timeText=x.eventTimeLabel||x.eventTime||"";
- return `<span class="calendar-entry" data-category="${esc(x.category||"予定")}" title="${esc(x.eventLabel||x.title)}${people.length?"｜"+esc(people.map(p=>p.name).join("・")):""}"><span class="calendar-entry-meta"><span class="calendar-entry-category">${esc(x.category||"予定")}</span>${timeText?`<span class="calendar-entry-time">${esc(timeText)}</span>`:''}</span><span class="calendar-entry-title">${x.status?`<span class="calendar-status">${esc(x.status)} · </span>`:""}${esc(x.eventLabel||x.title)}</span>${people.length?`<span class="calendar-avatars">${people.map(p=>avatarMarkup(p)).join("")}</span>`:''}</span>`;
+ return `<span class="calendar-entry" data-category="${esc(x.category||"予定")}" title="${esc(x.eventLabel||x.title)}${people.length?"｜"+esc(people.map(p=>p.name).join("・")):""}"><span class="calendar-entry-meta"><span class="calendar-entry-category">${esc(x.category||"予定")}</span>${timeText?`<span class="calendar-entry-time">${esc(timeText)}</span>`:''}</span><span class="calendar-entry-title">${x.status?`<span class="calendar-status">${esc(x.status)} · </span>`:""}${esc(x.eventLabel||x.title)}</span>${people.length?`<span class="calendar-avatars">${people.map(p=>avatarMarkup(p,true)).join("")}</span>`:''}</span>`;
 }
 const schedule=document.querySelector("[data-event-list]");
 const calendar=document.querySelector("[data-calendar]");
@@ -115,7 +133,22 @@ const upcomingEvents=schedulePoints.filter(x=>x.eventDate>=today);
 let activeEventCategory="all",activeEventCast=[];
 const eventMatches=x=>(activeEventCategory==="all"||x.category===activeEventCategory)&&castMatches(x,activeEventCast);
 const selectedEventsList=()=>upcomingEvents.filter(eventMatches);
+const applicationPanel=document.querySelector('[data-application-list]');
+const programPanel=document.querySelector('[data-program-list]');
+function renderExtras(){
+ if(applicationPanel){
+  const eligible=applications.events.filter(x=>x.eventDate>=today&&castMatches(x,activeEventCast)&&(activeEventCategory==='all'||activeEventCategory==='チケット'||x.category===activeEventCategory));
+  const sales=data.filter(x=>model.isRegistration(x)&&!applications.linked.has(x.registrationId)&&(x.eventEndDate||x.eventDate)>=today&&castMatches(x,activeEventCast)&&(activeEventCategory==='all'||activeEventCategory==='チケット'||x.category===activeEventCategory));
+  const rank=x=>{const r=applications.forEvent(x),end=r.map(y=>y.eventEndDate||(y.deadlineOnly?y.eventDate:null)).filter(s=>s&&s>=today).sort()[0];return end||x.eventDate};
+  applicationPanel.innerHTML=[...eligible].sort((a,b)=>rank(a).localeCompare(rank(b))).map(x=>`<section class="registration-overview"><div class="registration-round-head"><a href="${safeUrl(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.eventLabel||x.title)} ↗</a><span class="registration-event-date">${esc(formatDate(x.eventDate))} 開催</span></div>${performerMarkup(x)}<div class="registration-rounds">${applications.forEvent(x).map(registrationRound).join('')||'<p class="feed-note">申込開始・締切は確認中です。</p>'}</div>${x.registrationCoverage==='complete'?'':'<small class="registration-review">追加受付・未確認の日付は継続調査中</small>'}</section>`).join('')+sales.map(x=>`<section class="registration-overview">${performerMarkup(x)}${registrationRound(x)}</section>`).join('')||'<p class="feed-empty">該当する申込予定はありません。</p>';
+ }
+ if(programPanel){
+  const people=castRegistry.filter(p=>!activeEventCast.length||activeEventCast.includes(p.id));
+  programPanel.innerHTML=people.map(p=>`<section class="program-card"><div class="program-person">${avatarMarkup(p)}<b>${esc(p.name)}</b><a href="${safeUrl(p.xUrl)}" target="_blank" rel="noopener noreferrer">公式X ↗</a></div><ul>${(p.programs||[]).map(b=>`<li><a href="${safeUrl(b.url)}" target="_blank" rel="noopener noreferrer">${esc(b.name)} ↗</a><small>${b.confidence==='official'?'公式リンク':'確認候補'}</small></li>`).join('')||'<li>個人番組の公式情報を調査中</li>'}</ul></section>`).join('');
+ }
+}
 const renderScheduleList=()=>{
+ renderExtras();
  if(!schedule)return;
  const list=selectedEventsList();
  if(document.body.classList.contains("home-page")){

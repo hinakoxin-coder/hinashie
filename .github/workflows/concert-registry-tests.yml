@@ -21,3 +21,6 @@ jobs:
           node-version: '22'
       - name: Validate concert registry and linked pages
         run: node fukuoka-trip-deploy/tests/concert-registry.test.cjs
+
+      - name: Validate calendar endpoint projection and registration links
+        run: node fukuoka-trip-deploy/tests/schedule-model.test.cjs

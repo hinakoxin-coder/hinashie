@@ -14,3 +14,6 @@
 .article-feature--notice .article-feature__eyebrow,.article-feature--notice p strong{color:#89612f}
 .article-feature--notice .article-feature__badge{border-color:#e8d3b2;color:#89612f}
 @media(max-width:480px){.article-feature__example{gap:9px}.article-feature__example-text{font-size:11px}}
+
+/* Shared update article shell, CTA and header */
+.update-article{max-width:860px;margin:auto;padding:clamp(30px,5vw,64px);background:linear-gradient(160deg,#eef8ff 0%,#fff 56%);border:1px solid #dbe3ed;border-radius:24px;box-shadow:0 15px 40px #1a2b4810}.update-meta{display:flex;gap:12px;align-items:center;color:#71839b;font-size:12px}.update-article h1{margin:16px 0 22px;font-size:clamp(24px,4vw,38px);line-height:1.45;color:#1a2b48}.update-article p,.update-article li{line-height:1.9;color:#42546e}.update-article h2{font-size:19px;color:#203550;margin:36px 0 18px}.update-action{display:inline-flex;align-items:center;gap:24px;margin:26px 12px 0 0;padding:15px 21px;border:1px solid #cad8e7;border-radius:13px;background:linear-gradient(125deg,#f8fbff,#eef4fa);color:#203b5e;text-decoration:none;font-weight:800;font-size:13px}.update-back{display:inline-block;margin:0 0 22px;color:#84632d;text-decoration:none;font-weight:800;font-size:12px}@media(max-width:600px){.update-article{padding:22px}}
