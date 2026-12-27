@@ -1,0 +1,31 @@
+{
+  "schemaVersion":1,
+  "id":"music-misuzu-kaisou-lullaby",
+  "source":{"videoId":"-RXnJy-lTLQ","channelId":"UChLB1dKDWzGjYxJkzWv-7YA","channelName":"学Pといっしょ","title":"【海奏ララバイ】秦谷美鈴 楽曲コミュまとめ【学マス】","publishedDate":"2026-12-15","durationSeconds":645,"url":"https://www.youtube.com/watch?v=-RXnJy-lTLQ"},
+  "storyContext":{"time":null,"route":null,"location":null},
+  "reviewStatus":"partial",
+  "analysis":{"date":"2026-12-28","methods":["Geminiの動画分析結果","YouTube由来の日本語文字起こし照合"],"note":"原映像の再確認と全発言の網羅検証は未完了。文字起こしに誤変換があるため、話者や場所を断定しない。"},
+  "coverage":{"status":"partial","durationSeconds":645,"intervals":[{"startSec":0,"endSec":645,"status":"not_fully_verified"}],"note":"全体の動画解析は実施されたが、証拠は照合できた場面のみ。全区間の個別検証は未実施。"},
+  "evidence":[
+    {"id":"e01","startSec":18,"endSec":55,"speakerId":"misuzu","targetIds":["producer"],"mentionedIds":[],"scene":"新曲制作についての話し合い","location":null,"storyTime":null,"kind":"speech","verification":"caption_supported","paraphrase":"次の段階に向けた準備について、面倒さと楽しみの両方を感じている。新曲への強い希望があることをプロデューサーに伝える。","tags":["新曲","価値観","仕事"]},
+    {"id":"e02","startSec":90,"endSec":129,"speakerId":"misuzu","targetIds":["producer"],"mentionedIds":["saki"],"scene":"咲季との交流について説明","location":null,"storyTime":null,"kind":"speech","verification":"caption_supported","paraphrase":"咲季とは昼寝を通じて交流する友人で、休むときは徹底して休む姿勢を高く評価している。昼寝場所や寝具について情報交換していると説明する。","tags":["交友関係","昼寝","寝具","価値観"]},
+    {"id":"e03","startSec":144,"endSec":210,"speakerId":"saki","targetIds":["misuzu"],"mentionedIds":[],"scene":"咲季が美鈴の歌について話す場面（会話の複数話者を含む）","location":null,"storyTime":null,"kind":"recollection","verification":"caption_supported","paraphrase":"咲季は美鈴のVEILを眠る前に聴き、悩みから一時的に離れて眠りにつけると伝え、感謝する。","tags":["楽曲","睡眠","他者評価"]},
+    {"id":"e04","startSec":224,"endSec":267,"speakerId":"misuzu","targetIds":["producer"],"mentionedIds":["saki"],"scene":"歌の聴かれ方についての希望","location":null,"storyTime":null,"kind":"speech","verification":"caption_supported","paraphrase":"咲季以外のファンにもVEILを睡眠前に聴く人がいると述べ、歌が自分の望む形で聴かれることを求める。眠りを導くララバイを作りたいと話す。","tags":["ファン","楽曲","価値観","表現"]},
+    {"id":"e05","startSec":273,"endSec":323,"speakerId":"misuzu","targetIds":["shika"],"mentionedIds":[],"scene":"先輩に新曲とMVの助言を求める","location":null,"storyTime":null,"kind":"speech","verification":"caption_supported","paraphrase":"急な呼び出しに応じた詩花先輩へ礼を述べ、新曲とMVをより良くするための助言を求める。初回の動画分析による相手の識別は字幕と一致しなかったため訂正した。","tags":["交友関係","相談","新曲","MV"]},
+    {"id":"e06","startSec":349,"endSec":375,"speakerId":"misuzu","targetIds":["shika"],"mentionedIds":["producer"],"scene":"制作への関わり方についての対話（切り替わる話者を含む）","location":null,"storyTime":null,"kind":"speech","verification":"caption_supported","paraphrase":"普段はプロデューサーを信頼して任せているが、今回は自らできることを探したいと伝える。","tags":["プロデューサー","信頼","主体性","価値観"]},
+    {"id":"e07","startSec":408,"endSec":446,"speakerId":"shika","targetIds":["misuzu"],"mentionedIds":["producer"],"scene":"美鈴の悩みについての助言（応答を含む）","location":null,"storyTime":null,"kind":"speech","verification":"caption_supported","paraphrase":"言葉だけでは希望を伝えきれていないのではないかと指摘し、自分なら即興で歌って伝える方法を試すと提案する。","tags":["相談","表現","歌"]},
+    {"id":"e08","startSec":456,"endSec":480,"speakerId":"shika","targetIds":["misuzu"],"mentionedIds":[],"scene":"即興で使う楽曲についての提案","location":null,"storyTime":null,"kind":"speech","verification":"caption_supported","paraphrase":"悩みのきっかけになったVEILを使うことを提案する。","tags":["楽曲","相談","表現"]},
+    {"id":"e09","startSec":531,"endSec":540,"speakerId":"misuzu","targetIds":["producer"],"mentionedIds":[],"scene":"新曲の感想","location":null,"storyTime":null,"kind":"speech","verification":"caption_supported","paraphrase":"新曲を歌うと自身も眠気を感じると述べ、気に入る歌ができたことを喜ぶ。","tags":["睡眠","楽曲","嗜好"]},
+    {"id":"e10","startSec":553,"endSec":586,"speakerId":"misuzu","targetIds":["producer"],"mentionedIds":[],"scene":"制作を通じた気づき","location":null,"storyTime":null,"kind":"speech","verification":"caption_supported","paraphrase":"VEILを自分の代表曲と認識し、今後の新曲もそれと比較されると考える。そのうえで海奏ララバイはVEILに劣らない特別な歌になったと評価する。","tags":["楽曲","自己認識","価値観"]},
+    {"id":"e11","startSec":613,"endSec":642,"speakerId":"misuzu","targetIds":["producer"],"mentionedIds":[],"scene":"新曲についての最後の言葉","location":null,"storyTime":null,"kind":"speech","verification":"caption_supported","paraphrase":"自分の望むとおりにファンを安らかな眠りへ導けるという意志を語り、眠気がありそうなプロデューサーにも一緒に休むことを促す。","tags":["ファン","睡眠","プロデューサー","価値観"]}
+  ],
+  "claims":[
+    {"id":"c01","subjectId":"misuzu","objectId":"saki","kind":"reported_fact","topic":"交友関係","statement":"美鈴は咲季を昼寝を通じて交流する友人だと説明し、休息への姿勢を好意的に評価している。","evidenceIds":["e02"],"reviewStatus":"caption_supported"},
+    {"id":"c02","subjectId":"saki","objectId":"misuzu","kind":"reported_fact","topic":"他者への評価","statement":"咲季は美鈴の歌を寝る前に聴くと話している。","evidenceIds":["e03"],"reviewStatus":"caption_supported"},
+    {"id":"c03","subjectId":"misuzu","objectId":"shika","kind":"reported_fact","topic":"相談関係","statement":"美鈴は詩花に新曲制作の助言を求め、言葉以外の表現方法について提案を受ける。","evidenceIds":["e05","e07","e08"],"reviewStatus":"caption_supported"},
+    {"id":"c04","subjectId":"misuzu","objectId":"producer","kind":"reported_fact","topic":"信頼・主体性","statement":"美鈴は普段プロデューサーに任せる姿勢を説明しているが、今回は自ら制作に関わることを望む。","evidenceIds":["e06"],"reviewStatus":"caption_supported"},
+    {"id":"c05","subjectId":"misuzu","objectId":null,"kind":"reported_fact","topic":"自己認識","statement":"美鈴はVEILを自分の代表曲と位置づけ、海奏ララバイをそれに劣らない歌として評価している。","evidenceIds":["e10"],"reviewStatus":"caption_supported"},
+    {"id":"c06","subjectId":"misuzu","objectId":null,"kind":"inference","topic":"価値観・表現の主体性","statement":"美鈴にとって単に聞き手を癒やすことだけでなく、自らが意図した形で歌を受け取ってもらうことが重要である可能性がある。このコミュでの描写に限った考察。","evidenceIds":["e04","e06","e10","e11"],"reviewStatus":"candidate"}
+  ],
+  "corrections":[{"date":"2026-12-28","note":"動画解析の初回結果には美鈴の名字と相談相手の誤認があった。既存キャラクター名および字幕の先輩への呼びかけと対話で訂正。原映像による話者再確認は未実施。"}]
+}
