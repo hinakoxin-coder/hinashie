@@ -11,11 +11,12 @@ META_SONGS.forEach((x,n)=>{const key=String(x.title||'').normalize('NFKC').trim(
  const suggested=LIVE_MEMBERS.filter(m=>String(x.singer||'').includes(m));
  S.push({id:'archive:'+n,title:x.title,category:x.category||'その他',suggested,slotCount:Math.max(1,suggested.length),allMembers:/全員/.test(x.singer||''),image:x.image||'',lyrics:x.lyrics||'',compose:x.compose||'',arrange:x.arrange||'',streamUrl:x.streamUrl||'',videoUrl:x.videoUrl||''});
 });
-const EVENTS=window.SETLIST_EVENT_REGISTRY?.events||[];
-const LEGACY_EVENT={id:'legacy:fukuoka-2026',title:'学園アイドルマスター LIVE TOUR -標- 福岡公演',date:'2026-09-06',venue:'福岡サンパレスホール'};
-const ACTIVE_EVENTS=[...EVENTS,LEGACY_EVENT];
-const selectedEventId=()=>new URLSearchParams(location.search).get('event')||localStorage.getItem('setlist:selectedEvent')||EVENTS.find(e=>e.date>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'}))?.id||EVENTS[0]?.id||LEGACY_EVENT.id;
-let activeEvent=ACTIVE_EVENTS.find(e=>e.id===selectedEventId())||EVENTS[0]||LEGACY_EVENT;
+const REGISTRY=window.LIVE_EVENT_REGISTRY;
+if(!REGISTRY?.validate?.().ok)throw new Error('Concert registry unavailable or invalid');
+const EVENTS=REGISTRY.events.map(e=>({...e,title:'学園アイドルマスター '+e.series+(e.day?' '+e.day:''),venue:e.venue||'会場未登録'}));
+const ACTIVE_EVENTS=[...EVENTS].sort((a,b)=>a.date.localeCompare(b.date));
+const selectedEventId=()=>REGISTRY.resolveId(new URLSearchParams(location.search).get('event')||localStorage.getItem('setlist:selectedEvent')||EVENTS.find(e=>REGISTRY.dateStatus(e)!=='held')?.id||EVENTS.at(-1)?.id);
+let activeEvent=ACTIVE_EVENTS.find(e=>e.id===selectedEventId())||ACTIVE_EVENTS.find(e=>REGISTRY.dateStatus(e)!=='held')||ACTIVE_EVENTS.at(-1);
 let FIXED_META={title:activeEvent.title,date:activeEvent.date.replaceAll('-','.'),venue:activeEvent.venue};
 const ICON_DATA=window.IDOL_ICON_DATA||{};
 const MEMBER_IMAGES={
@@ -34,7 +35,13 @@ const MEMBER_EXPORT_IMAGES={
 };
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const user=()=>{const p=new URLSearchParams(location.search).get('user');return ['hinako','shieba'].includes(p)?p:(localStorage.getItem('fukuokaActiveUser')||'hinako')};
-const KEY=()=>activeEvent.id===LEGACY_EVENT.id?`fukuokaSetlistStudio:${user()}`:`setlistStudio:v2:${user()}:${activeEvent.id}`;
+const KEY=()=>`setlistStudio:v3:${user()}:${activeEvent.id}`;
+const legacyKeys=()=>{
+ const ids=Object.entries(REGISTRY.aliases).filter(([,canonical])=>canonical===activeEvent.id).map(([old])=>old);
+ const keys=[`setlistStudio:v2:${user()}:${activeEvent.id}`,...ids.map(id=>`setlistStudio:v2:${user()}:${id}`)];
+ if(activeEvent.id==='shirube_fukuoka_day2_2026_09_06')keys.unshift(`fukuokaSetlistStudio:${user()}`);
+ return keys;
+};
 const esc=(v='')=>String(v).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const clean=v=>String(v||'').trim();
 const uid=p=>`${p}_${Date.now()}_${Math.random().toString(36).slice(2,7)}`;
@@ -47,7 +54,7 @@ function memberImageTag(name,alt='',size=320){const src=MEMBER_IMAGES[name]||'',
 function memberShort(name=''){return MEMBER_SHORT[name]||name}
 function posterSpec(fmt){return fmt==='a4'?{w:2480,h:3508,pad:120,label:'A4縦'}:{w:2160,h:4500,pad:110,label:'スマホ縦'}}
 function formatStageTitle(){const t=$('#slStageTitle');if(t)t.innerHTML=FIXED_TITLE_HTML()}
-const song=id=>{const fromSource=S.find(x=>x.id===id);if(fromSource)return fromSource;const custom=state?.items?.find(item=>item.type==='song'&&item.songId===id&&item.customSong);if(custom)return {id:custom.songId,title:custom.title,category:custom.category||'その他',slotCount:custom.requiredVocals||1,suggested:uniqueVocals(custom.vocals),image:'',customSong:true};return null;};
+const song=id=>{const fromSource=S.find(x=>x.id===id);if(fromSource)return fromSource;const custom=(typeof state==='undefined'?[]:state?.items||[]).find(item=>item.type==='song'&&item.songId===id&&item.customSong);if(custom)return {id:custom.songId,title:custom.title,category:custom.category||'その他',slotCount:custom.requiredVocals||1,suggested:uniqueVocals(custom.vocals),image:'',customSong:true};return null;};
 const HIST_CAST_TO_IDOL=new Map((LIVE_H.members||[]).map(m=>[m.cast,m.idol]));
 function histNorm(s=''){let v=String(s||'').normalize('NFKC').replace(/[?？]/g,'').replace(/\s*\(新曲\)\s*/g,' ').replace(/\s*\(short ver\.\)\s*/gi,' ').replace(/\s+(?:学園|765AS|ミリオン|シャニ|シンデレラ|SideM|IM@S|その他|塊魂|961プロ|ヴイアラ)$/,'').replace(/\s+/g,' ').trim();if(v.startsWith('ミラクルナナウ'))return 'ミラクルナナウ';return v.toLocaleLowerCase('en-US')}
 function histForTitle(title){const key=histNorm(title),hits=[];for(const ev of LIVE_H.events||[]){for(const row of ev.setlist||[]){if(histNorm(row.title)===key)hits.push({event:ev,row})}}return hits.sort((a,b)=>Date.parse(b.event.date)-Date.parse(a.event.date))}
@@ -63,7 +70,17 @@ const fresh=()=>({schemaVersion:531,meta:{...FIXED_META,author:user()==='shieba'
 function uniqueVocals(arr){return [...new Set((arr||[]).filter(x=>MEMBERS.includes(x)))]}
 function normalizeItems(items=[],migrate=false){return items.map(i=>{if(i.type!=='song')return {...i,title:i.type==='mc'?'MC':i.type==='encore'?'ENCORE':'MEMO',cue:'',members:uniqueVocals(i.members||i.participants||[])};const x=song(i.songId);if(!x)return i;const need=Math.max(1,x.slotCount||1);let vocals=uniqueVocals(i.vocals);if(migrate&&!Array.isArray(i.vocals))vocals=uniqueVocals(x.suggested);return {...i,title:x.title,category:x.category,requiredVocals:need,vocals};})}
 function normalizeState(raw){const b=fresh(),r=raw&&typeof raw==='object'?raw:{};const migrate=Number(r.schemaVersion||0)<531;return {...b,...r,schemaVersion:531,meta:{...b.meta,...r.meta,...FIXED_META},items:normalizeItems(r.items,migrate),saved:Array.isArray(r.saved)?r.saved:[]}}
-function load(){try{return normalizeState(JSON.parse(localStorage.getItem(KEY())||'{}'))}catch(_){return fresh()}}
+function load(){
+ const existing=localStorage.getItem(KEY());
+ if(existing!==null){try{return normalizeState(JSON.parse(existing))}catch(err){console.warn('Saved setlist unreadable',err);return fresh()}}
+ for(const key of legacyKeys()){
+  const raw=localStorage.getItem(key);
+  if(raw===null)continue;
+  try{const migrated=normalizeState(JSON.parse(raw));localStorage.setItem(KEY(),JSON.stringify(migrated));return migrated}
+  catch(err){console.warn('Legacy setlist unreadable',key,err)}
+ }
+ return fresh();
+}
 function save(){localStorage.setItem(KEY(),JSON.stringify(state))}
 let state=load(),editingId='',posterDataUrl='',posterCanvas=null,dragId='',filterKey='all',exportFormat='phone',exportHeightMode='fixed',dragPlacement='',previewTask=null,songDetailReturnsToPicker=false;save();
 function isMobileSongFlow(){return window.matchMedia?.('(max-width: 820px)').matches===true}
@@ -381,7 +398,8 @@ function initEventPicker(){
  const wrap=document.createElement('div');wrap.className='sl-event-picker';
  const label=document.createElement('label');label.textContent='予想する公演を選択';label.htmlFor='slEventSelect';
  const select=document.createElement('select');select.id='slEventSelect';select.className='sl-input';
- ACTIVE_EVENTS.forEach(e=>{const o=document.createElement('option');o.value=e.id;o.textContent=e.title+' / '+e.date;select.appendChild(o)});
+ ACTIVE_EVENTS.filter(e=>REGISTRY.dateStatus(e)!=='held').forEach(e=>{const o=document.createElement('option');o.value=e.id;o.textContent=e.title+' / '+e.date;select.appendChild(o)});
+ if(![...select.options].some(o=>o.value===activeEvent.id)){const old=document.createElement('option');old.value=activeEvent.id;old.textContent=activeEvent.title+' / '+activeEvent.date+'（過去公演）';select.prepend(old)}
  select.value=activeEvent.id;select.addEventListener('change',()=>{
   localStorage.setItem('setlist:selectedEvent',select.value);
   const next=new URL(location.href);next.searchParams.set('event',select.value);location.assign(next.toString());
