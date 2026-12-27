@@ -30,13 +30,14 @@ const cls=(app,name)=>app.walk().filter(e=>e.className.split(" ").includes(name)
 test("list renders five categories, four people, real filters and search",async()=>{
   const {app}=await render();
   assert.equal(cls(app,"commu-card").length,1);
-  assert.equal(app.walk().filter(e=>e.type==="checkbox").length,9);
-  const box=app.walk().find(e=>e.type==="checkbox"&&e.value==="support");
+  const filters=cls(app,"commu-filters")[0];
+  assert.equal(filters.walk().filter(e=>e.type==="checkbox").length,9);
+  const box=filters.walk().find(e=>e.type==="checkbox"&&e.value==="support");
   box.checked=true;box.listeners.change();
   assert.equal(cls(app,"commu-card").length,0);
   box.checked=false;box.listeners.change();
   assert.equal(cls(app,"commu-card").length,1);
-  const search=app.walk().find(e=>e.type==="search");
+  const search=filters.walk().find(e=>e.type==="search");
   search.value="寝具";search.listeners.input();
   assert.equal(cls(app,"commu-card").length,1);
   search.value="未登録の字";search.listeners.input();
