@@ -1630,6 +1630,38 @@
         "url": "https://www.youtube.com/watch?v=xkzyx5n8_-8",
         "status": "pending",
         "reason": "受付開始・締切の公式確認が必要"
+      },
+      {
+        "eventId": "bbc-mizuoto-2026-12-23",
+        "date": "2026-12-23",
+        "title": "安倍彩野夏 朗読劇「遠くで水の音がする」",
+        "url": "https://ameblo.jp/bigbridge-company/entry-12984401316.html",
+        "status": "partial",
+        "reason": "変更後の販売締切が未確認"
+      },
+      {
+        "eventId": "bbc-mizuoto-2026-12-25",
+        "date": "2026-12-25",
+        "title": "伊藤舞音 朗読劇「遠くで水の音がする」",
+        "url": "https://ameblo.jp/bigbridge-company/entry-12984401316.html",
+        "status": "partial",
+        "reason": "変更後の販売締切が未確認"
+      },
+      {
+        "eventId": "bbc-mizuoto-2026-12-26",
+        "date": "2026-12-26",
+        "title": "伊藤舞音 朗読劇「遠くで水の音がする」",
+        "url": "https://ameblo.jp/bigbridge-company/entry-12984401316.html",
+        "status": "partial",
+        "reason": "変更後の販売締切が未確認"
+      },
+      {
+        "eventId": "bbc-mizuoto-2026-12-27",
+        "date": "2026-12-27",
+        "title": "安倍彩野夏 朗読劇「遠くで水の音がする」",
+        "url": "https://ameblo.jp/bigbridge-company/entry-12984401316.html",
+        "status": "partial",
+        "reason": "変更後の販売締切が未確認"
       }
     ],
     "roundsMissingDates": [
@@ -1662,6 +1694,12 @@
         "title": "七瀬つむぎ 写真集サイン会 ゲーマーズ通販",
         "url": "https://www.gamers.co.jp/contents/event_fair/detail.php?id=7722",
         "reason": "通販締切のみ確認"
+      },
+      {
+        "id": "bbc-mizuoto-resale",
+        "title": "安倍彩野夏・伊藤舞音 朗読劇『遠くで水の音がする』チケット再販売",
+        "url": "https://ameblo.jp/bigbridge-company/entry-12984401316.html",
+        "reason": "変更後の販売締切が未確認"
       }
     ],
     "discoveryLeads": [
@@ -1681,5 +1719,32 @@
         "reason": "本文未取得。運営媒体でロンT受注は確認。別特典会告知があるか次回再確認。"
       }
     ]
+  },
+  "manualDailySearchExample": {
+    "date": "2026-12-27",
+    "scope": "安倍彩野夏・伊藤舞音の氏名と開催日によるウェブ検索の実例。16人全件確認およびX取得を意味しない。",
+    "officialUrls": [
+      "https://ameblo.jp/bigbridge-company/entry-12983426519.html",
+      "https://ameblo.jp/bigbridge-company/entry-12984401316.html"
+    ],
+    "addedEventDates": [
+      {
+        "date": "2026-12-23",
+        "castId": "sayaka"
+      },
+      {
+        "date": "2026-12-25",
+        "castId": "mao"
+      },
+      {
+        "date": "2026-12-26",
+        "castId": "mao"
+      },
+      {
+        "date": "2026-12-27",
+        "castId": "sayaka"
+      }
+    ],
+    "addedRegistrationId": "bbc-mizuoto-resale"
   }
 }
