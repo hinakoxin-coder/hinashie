@@ -7,6 +7,7 @@ import argparse
 import base64
 import subprocess
 import tempfile
+import time
 import datetime as dt
 import json
 import os
@@ -24,7 +25,7 @@ PILOT = "-RXnJy-lTLQ"
 MODEL = "gemini-helium"
 FALLBACK_MODEL = "gemini-3.8-flash"
 LITE_MODEL = "gemini-3.5-flash-lite"
-VERSION = "2026-12-28-v2"
+VERSION = "2026-12-28-v3"
 VIDEO_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
 CATEGORIES = {
     "hatsuboshi": r"初星コミュ|初星編|初星学園コミュ",
@@ -67,6 +68,13 @@ def request_json(url, *, headers=None, data=None, timeout=100):
             return json.load(res)
     except urllib.error.HTTPError as exc:
         # Only whitelist error classifications; never expose provider messages, body or key.
+        if exc.code==429:
+            # Only classify structured quota identifiers. Never log error bodies.
+            try:
+                details=json.loads(exc.read(65536))["error"]["details"]
+                if any("perday" in str(v.get("quotaId","")).lower() for item in details for v in item.get("violations",[])):
+                    raise ApiFailure(429,"daily_quota") from None
+            except (ValueError,KeyError,AttributeError,TypeError,OSError): pass
         raise ApiFailure(exc.code, {400:"invalid_request",401:"authentication_failed",403:"permission_or_quota",404:"not_found",429:"quota_or_rate_limit",503:"temporary_unavailable",502:"temporary_unavailable",504:"temporary_unavailable"}.get(exc.code,"api_error")) from None
     except (TimeoutError, urllib.error.URLError) as exc:
         reason=getattr(exc,"reason",exc)
@@ -219,7 +227,7 @@ EVIDENCE_SCHEMA = obj({"startSec":I,"endSec":I,"speaker":S,"speakerBasis":string
     "target":S,"mentioned":S,"scene":S,"location":S,"storyTime":S,"paraphrase":S,
     "wordingBasis":string_enum("screen_audio_agree","screen_only","audio_only","conflict","unclear","not_applicable"),
     "visualCue":S,"tone":S,"speechKind":string_enum("speech","action","recollection","quotation","hearsay","unknown"),
-    "phrase":S,"uncertainty":S})
+    "phrase":S,"phraseKind":string_enum("self","address","ending","habit","hesitation","other","none"),"uncertainty":S})
 SCHEMA = obj({"coverage":{"type":"array","items":COVERAGE_SCHEMA},"evidence":{"type":"array","items":EVIDENCE_SCHEMA}})
 
 def build_prompt(video, w, recheck=False):
@@ -232,7 +240,8 @@ def build_prompt(video, w, recheck=False):
 話者名は画面表示を優先、外見だけで確定しない。表示された名前が判読できない場合は話者を不明とし、推測で既知人物に寄せない。詩花と100プロの村雨愁佳は別人物であり、名前欄を確認せずに同一視しない。相手・言及欄は可能なら表示名そのものを記載し、呼称や一人称は発言要旨に残す。相手、言及、場所、作中時点、否定、推量、程度、冗談、口調、誰の認識かを保持。
 visualCueは実際に見える動作/表情のみ、toneは観測された言い方のみ。内心を捏造しない。不明な内容は空文字、根拠の不確かさをuncertaintyへ。
 画面の文言・話者・音声が確認できなければunclear等を明示。発言があるのに要旨が欠けた場合はcoverage.noteに明記。言い回しの詳細（丁寧語、愛称・皮肉、言い淀み、呼び方の揺れ）はtoneやuncertaintyに記録する。正確な語が聞き取れない・読めない部分はその理由・該当範囲をuncertainty/coverage.noteで明示し、推測で補完しない。
-セリフの逐語書き起こしや歌詞の出力は禁止。要旨は独自の言い換え。phraseは話し方や口癖で重要、かつ文字と音声が一致する時のみ10文字以内の短い語句、通常は空文字。連続するセリフは引用しない。歌・歌詞・特徴的音楽は解析対象から除外。
+発言ごとに、画面の台詞欄と名前欄を読み、音声と区別して確認する。toneには実際の自称・呼称（誰が誰をどう呼ぶか）、語尾、敬語の切替、言い直し、間、笑い等の観察を簡潔に残す。複数回の証拠なしに口癖と断定しない。
+この区間で最も人物理解につながる一箇所を選び、phraseに画面から正確に読めた短いセリフまたは連続した原文の一部を24文字以内で抜き出す。句読点・表記・語尾・伸ばし・ためらいもそのまま、引用符を足さない。phraseKindは自称self、呼びかけaddress、語尾ending、特徴語habit、言い淀みhesitation、その他other。画面と音声が一致ならscreen_audio_agree、声のない台詞で表示だけ明瞭ならscreen_only。読めない、音声のみ、食い違い、話者不明ならphraseは空、phraseKindはnone、uncertaintyに理由と時刻。推測や要旨を原文にしない。引用対象に選ばなかった他の発言はphraseを空、phraseKindをnoneとし、要旨・口調を個別に残す。連続した台本は作らない。歌・歌詞・音楽は抽出しない。
 全体を要約するのではなく各区間の根拠を調べる。JSONのみ。{"再確認: 話者や文言が前回判定できなかった可能性に特に注目。" if recheck else ""}"""
 
 class Gemini:
@@ -407,9 +416,16 @@ def validate_result(raw,w):
              ("speechKind",EVIDENCE_SCHEMA["properties"]["speechKind"]["enum"])):
             out[field]=e.get(field) if e.get(field) in enum else enum[-1]
         if not out["paraphrase"]: invalid=True; continue
-        p=clean_text(e.get("phrase"),60)
-        # Small isolated candidate quote only; never accumulate a transcript.
-        out["phrase"]=p if 0<len(p)<=10 and out["wordingBasis"]=="screen_audio_agree" and out["speechKind"]=="speech" and not out["uncertainty"] else ""
+        p=e.get("phrase","")
+        kind=e.get("phraseKind","none")
+        out["phraseKind"]="none"
+        if (isinstance(p,str) and 0<len(p)<=24 and p.strip()==p and not any(ord(c)<32 for c in p)
+            and out["wordingBasis"] in ("screen_audio_agree","screen_only") and out["speechKind"]=="speech"
+            and out["speakerBasis"]=="screen_label" and out["speaker"] not in ("","不明","話者不明")
+            and not out["uncertainty"] and kind in EVIDENCE_SCHEMA["properties"]["phraseKind"]["enum"][:-1]):
+            out["phrase"]=p
+            out["phraseKind"]=kind
+        else: out["phrase"]=""
         evidence.append({"startSec":s,"endSec":t,**out,"verification":"model_candidate"})
     evidence.sort(key=lambda e:(e["startSec"],e["endSec"]))
     coverage=[]; gaps=[]
@@ -433,16 +449,28 @@ def validate_result(raw,w):
         coverage.append({"startSec":s,"endSec":t,"frames":frames if frames in ("readable","unclear","unavailable") else "unavailable",
                          "audio":audio if audio in ("clear","unclear","unavailable") else "unavailable","dialogue":dialogue if dialogue in ("present","none","uncertain") else "uncertain","note":note})
         if reasons: gaps.append({"startSec":s,"endSec":t,"reasons":sorted(set(reasons))})
-    return {"coverage":coverage,"evidence":evidence,"gaps":gaps,"status":"needs_recheck" if gaps else "model_reviewed"}
+    selected=False
+    for e in evidence:
+        if not e["phrase"]: continue
+        bins_seen=[c for c in coverage if c["startSec"]<e["endSec"] and c["endSec"]>e["startSec"]]
+        if selected or not all(c["frames"]=="readable" and c["dialogue"]=="present" and not c["note"] and
+                              (e["wordingBasis"]=="screen_only" or c["audio"]=="clear") for c in bins_seen):
+            e["phrase"]=""; e["phraseKind"]="none"
+        else: selected=True
+    if not selected and any(e["speechKind"]=="speech" for e in evidence) and not gaps:
+        gaps.append({"startSec":a,"endSec":b,"reasons":["wording_sample_missing"]})
+    return {"coverage":coverage,"evidence":evidence,"gaps":gaps,"wordingVersion":1,"status":"needs_recheck" if gaps else "model_reviewed"}
 
-def cap_phrases(draft):
-    # A strict per-video limit for isolated non-lyric wording examples.
-    remaining=30; n=0
-    for w in sorted(draft["windows"].values(),key=lambda w:w["startSec"]):
-        for e in w.get("evidence",[]):
-            p=e.get("phrase","")
-            if p and len(p)<=remaining and n<3: remaining-=len(p); n+=1
-            else: e["phrase"]=""
+def prefer_retry(prior,new):
+    if not prior.get("coverage"):return True
+    # Preserve prior evidence when a retry is empty, less complete, or loses an excerpt.
+    before=prior.get("evidence",[])
+    after=new.get("evidence",[])
+    if before and not after:return False
+    if any(e.get("phrase") for e in before) and not any(e.get("phrase") for e in after):return False
+    def issues(w):
+        return sum(len([r for r in g["reasons"] if r!="wording_sample_missing"]) for g in w.get("gaps",[]))
+    return (issues(new),not any(e.get("phrase") for e in after),-len(after)) < (issues(prior),not any(e.get("phrase") for e in before),-len(before))
 
 def draft_summary(d):
     # Keep only structured participant references for the people index; do not infer relationships.
@@ -450,7 +478,7 @@ def draft_summary(d):
     for w in d.get("windows",{}).values():
         for e in w.get("evidence",[]):
             refs.append({"startSec":e["startSec"],"speaker":e.get("speaker",""),"target":e.get("target",""),"mentioned":e.get("mentioned","")})
-    return {k:d.get(k) for k in ("videoId","title","category","durationSeconds","processedSeconds","status")}|{"gapCount":len(d.get("gaps",[])),"participantRefs":refs}
+    return {k:d.get(k) for k in ("videoId","title","category","durationSeconds","processedSeconds","status","updatedAt")}|{"gapCount":len(d.get("gaps",[])),"participantRefs":refs}
 
 def draft_status(draft):
     intervals=windows(draft["durationSeconds"])
@@ -460,7 +488,6 @@ def draft_status(draft):
     draft["gaps"]=sorted(gaps,key=lambda g:g["startSec"])
     draft["status"]="partial" if missing or gaps else "model_reviewed_needs_human_review"
     draft["processedSeconds"]=sum(w["endSec"]-w["startSec"] for w in intervals if seen.get(str(w["startSec"]),{}).get("coverage"))
-    cap_phrases(draft)
 
 def empty_draft(v):
     return {"schemaVersion":1,"videoId":v["videoId"],"title":v["title"],"durationSeconds":v["durationSeconds"],
@@ -469,22 +496,27 @@ def empty_draft(v):
 def reserve(path,video_seconds,clip_seconds,max_requests,max_seconds):
     ledger=read(path,{})
     if ledger.get("quotaDate")!=day(): ledger={"quotaDate":day(),"requests":0,"reservedVideoSeconds":0,"requestedClipSeconds":0}
-    if ledger["requests"]>=max_requests or ledger["reservedVideoSeconds"]+video_seconds>min(max_seconds,MAX_DAY_SECONDS): return False
+    if (max_requests is not None and ledger["requests"]>=max_requests) or ledger["reservedVideoSeconds"]+video_seconds>min(max_seconds,MAX_DAY_SECONDS): return False
     ledger["requests"]+=1; ledger["reservedVideoSeconds"]+=video_seconds; ledger["requestedClipSeconds"]+=clip_seconds
     write(path,ledger); return True
 
 def is_temporary_attempt(attempt):
     return attempt.get("status")=="failed" and any(attempt.get("reason", "").endswith(f"({code})") for code in (429,502,503,504,"network","timeout"))
 
-def run(root, youtube, gemini, *, max_requests=8, max_seconds=28800, smoke=False):
+def run(root, youtube, gemini, *, max_requests=None, max_seconds=MAX_DAY_SECONDS, smoke=False, max_runtime=None, refresh=True):
+    started=time.monotonic()
+    quota_day=day()
     inv_path=root/"inventory.json"; latest_path=root/"run-latest.json"; ledger_path=root/"quota.json"
     old=read(inv_path,{"schemaVersion":1,"videos":[]})
     report={"schemaVersion":1,"startedAt":now(),"parserVersion":VERSION,"model":MODEL,
             "inventoryStatus":"not_run","analysisStatus":"not_run","attempted":0,"saved":0,"errors":[]}
     if gemini: report["model"]=gemini.model
     try:
-        if youtube:
+        if not refresh and old.get("scan",{}).get("status")=="complete" and old["scan"].get("quotaDate")==quota_day:
+            inv=old; report["inventoryStatus"]="complete"; report["videoCount"]=len(inv["videos"])
+        elif youtube:
             inv=inventory_scan(youtube,old)
+            inv["scan"]["quotaDate"]=quota_day
             write(inv_path,inv); report["inventoryStatus"]=inv["scan"]["status"]; report["videoCount"]=len(inv["videos"])
         else:
             inv=old; report["inventoryStatus"]="missing_youtube_key"
@@ -498,11 +530,8 @@ def run(root, youtube, gemini, *, max_requests=8, max_seconds=28800, smoke=False
         if smoke: rows=[v for v in rows if v["videoId"]==PILOT]
         # One active title per category is preferred, rather than abandoning started titles.
         rows.sort(key=lambda v:(PRIORITY.index(v["category"]),not bool(read(root/"drafts"/(v["videoId"]+".json"),{}).get("windows")),v["videoId"]!=PILOT if v["category"]=="music" else False))
-        tasks=[]; deferred=[]
+        tasks=[]; deferred=[]; upgrades=[]
         for v in rows:
-            if v["durationSeconds"]>max_seconds:
-                deferred.append({"videoId":v["videoId"],"reason":"source_duration_exceeds_local_budget"})
-                continue
             p=root/"drafts"/(v["videoId"]+".json")
             d=read(p,empty_draft(v))
             if d["durationSeconds"]!=v["durationSeconds"]:
@@ -516,24 +545,38 @@ def run(root, youtube, gemini, *, max_requests=8, max_seconds=28800, smoke=False
                 fallback_smoke=(smoke and gemini.model==FALLBACK_MODEL and len(attempts)==2 and
                                 all(x.get("status")=="failed" and x.get("reason","").endswith("(503)") and x.get("model")==MODEL for x in attempts))
                 retry_smoke=(smoke and transient and len(attempts)==1) or fallback_smoke
-                if prior.get("status")=="model_reviewed": continue
+                if prior.get("status")=="model_reviewed":
+                    if not smoke and not prior.get("wordingVersion") and any(e.get("speechKind")=="speech" for e in prior.get("evidence",[])):
+                        upgrades.append((True,v,p,w))
+                    continue
                 # Provider outages/rate limits are not failures of the source material.
                 # Keep these windows eligible on another quota day, even after many 5xxs.
                 if sum(not is_temporary_attempt(a) for a in attempts)>=MAX_ATTEMPTS:
                     deferred.append({"videoId":v["videoId"],"startSec":w["startSec"],"reason":"recheck_limit_needs_review"}); continue
                 if prior.get("lastAttemptDay")==day() and not retry_smoke: continue
                 tasks.append((bool(attempts) and not retry_smoke,v,p,w))
-        if not smoke: tasks=fair_order(tasks,max_requests)
+        if not smoke:
+            tasks=fair_order(tasks,min(max_requests or 6,6))
+            # Backfill existing observations once, without losing earlier evidence.
+            tasks[0:0]=upgrades
         report["queuedWindows"]=len(tasks); report["deferred"]=deferred
         if smoke: tasks=tasks[:1]
         report["analysisStatus"]="no_pending_windows" if not tasks else "running"
-        consecutive_timeouts=0
+        failures=0
+        throttles=0
+        active=read(ledger_path,{})
+        if active.get("quotaDate")==quota_day and active.get("providerDailyLimit"):
+            report["analysisStatus"]="provider_daily_limit";return report
+        touched=set()
         for retry,v,p,w in tasks:
+            if day()!=quota_day or (max_runtime is not None and time.monotonic()-started>=max_runtime):
+                report["analysisStatus"]="resume_next_run";break
             d=read(p,empty_draft(v)); key=str(w["startSec"]); prior=d["windows"].get(key,{})
-            # Conservative: provider may count full source duration even when clipped.
-            if not reserve(ledger_path,v["durationSeconds"],w["clipEndSec"]-w["clipStartSec"],max_requests,max_seconds):
+            # Count requested intervals, including overlap and retries. Provider limits take precedence.
+            clip=w["clipEndSec"]-w["clipStartSec"]
+            if not reserve(ledger_path,clip,clip,max_requests,max_seconds):
                 ledger=read(ledger_path,{})
-                if ledger.get("requests",0)>=max_requests:
+                if max_requests is not None and ledger.get("requests",0)>=max_requests:
                     report["analysisStatus"]="local_budget_reached"; break
                 report["analysisStatus"]="local_budget_reached"
                 continue
@@ -543,23 +586,47 @@ def run(root, youtube, gemini, *, max_requests=8, max_seconds=28800, smoke=False
                 extracted=validate_result(gemini.analyze(v,w,retry),w)
                 attempt["status"]=extracted["status"]
                 # Do not replace a prior observation with a worse retry; retain attempt summaries.
-                if prior.get("coverage") and len(prior.get("gaps",[]))<=len(extracted["gaps"]):
+                if not prefer_retry(prior,extracted):
                     attempt["status"]="retry_not_improved"
                     merged=dict(prior)
-                else: merged={**w,**extracted}
-                report["saved"]+=1
+                    merged["wordingVersion"]=1
+                    if prior.get("status")=="model_reviewed" and not any(e.get("phrase") for e in prior.get("evidence",[])):
+                        merged["gaps"]=extracted["gaps"] or [{"startSec":w["startSec"],"endSec":w["endSec"],"reasons":["wording_sample_missing"]}]
+                        merged["status"]="needs_recheck"
+                else:
+                    merged={**w,**extracted}
+                    report["saved"]+=1
+                    touched.add(v["videoId"])
+                    report["updatedVideos"]=len(touched)
+                    report["wordingSamples"]=report.get("wordingSamples",0)+sum(bool(e.get("phrase")) for e in merged["evidence"])
             except ApiFailure as exc:
                 attempt["status"]="failed"; attempt["reason"]=str(exc)
                 merged=dict(prior) if prior.get("coverage") else {**w,"status":"failed","gaps":[{"startSec":w["startSec"],"endSec":w["endSec"],"reasons":[exc.reason]}]}
                 report["errors"].append({"videoId":v["videoId"],"startSec":w["startSec"],"reason":str(exc)})
             merged["attempts"]=[*prior.get("attempts",[]),attempt]; merged["lastAttemptDay"]=day()
+            if attempt["status"]=="failed" and prior.get("status")=="model_reviewed":
+                merged["status"]="needs_recheck"
+                merged["gaps"]=[{"startSec":w["startSec"],"endSec":w["endSec"],"reasons":["wording_sample_missing"]}]
+            d["updatedAt"]=now()
+            d["parserVersion"]=VERSION
             d["windows"][key]=merged; d["model"]=gemini.model; draft_status(d); write(p,d)
             if attempt["status"]=="failed":
-                if attempt.get("reason","").endswith("(timeout)"):
-                    consecutive_timeouts+=1
-                    if consecutive_timeouts<2 and not smoke: continue
+                failures+=1
+                if attempt["reason"]=="daily_quota (429)":
+                    ledger=read(ledger_path,{})
+                    ledger["providerDailyLimit"]=True
+                    write(ledger_path,ledger)
+                    report["analysisStatus"]="provider_daily_limit";break
+                if not smoke and max_runtime and attempt["reason"].endswith("(429)") and throttles<2 and time.monotonic()-started+70<max_runtime:
+                    throttles+=1
+                    time.sleep(65)
+                    continue
+                if not smoke and failures<3 and not attempt["reason"].endswith(("(400)","(401)","(403)","(404)","(429)")):
+                    if max_runtime is not None:time.sleep(5*failures)
+                    continue
                 report["analysisStatus"]="stopped_on_error"; break
-            consecutive_timeouts=0
+            failures=0
+            throttles=0
         if report["analysisStatus"]=="running": report["analysisStatus"]="batch_finished"
         return report
     finally:
@@ -585,15 +652,17 @@ def main():
     parser.add_argument("--media-diagnostic",action="store_true",help="one separate inline vs plain YouTube probe")
     parser.add_argument("--diagnostic",action="store_true",help="one alternate-transport diagnostic")
     parser.add_argument("--smoke",action="store_true",help="one window of pilot, not complete analysis")
-    parser.add_argument("--max-requests",type=int,default=8)
+    parser.add_argument("--max-requests",type=int)
+    parser.add_argument("--max-runtime",type=int,default=2100)
+    parser.add_argument("--reuse-inventory",action="store_true")
     parser.add_argument("--max-seconds",type=int,default=MAX_DAY_SECONDS)
     args=parser.parse_args()
-    if not 1<=args.max_requests<=100 or not 1<=args.max_seconds<=MAX_DAY_SECONDS: parser.error("invalid local budget")
+    if (args.max_requests is not None and args.max_requests<1) or args.max_runtime<1 or not 1<=args.max_seconds<=MAX_DAY_SECONDS: parser.error("invalid local budget")
     yt=os.environ.get("YOUTUBE_API_KEY"); key=os.environ.get("GEMINI_API_KEY")
     # This is an operator attestation, not an API-side billing check.
     free=os.environ.get("COMMU_FREE_TIER_CONFIRMED","").lower()=="true"
     if args.media_diagnostic:
-        result=run_media_diagnostic(args.root,Gemini(key,LITE_MODEL) if key and free else None,max_requests=args.max_requests)
+        result=run_media_diagnostic(args.root,Gemini(key,LITE_MODEL) if key and free else None,max_requests=args.max_requests or 8)
         print(json.dumps(result,ensure_ascii=False))
         return 0 if result.get("urlStatus")=="response_accepted" else 1
     if args.diagnostic:
@@ -606,8 +675,8 @@ def main():
     model=LITE_MODEL if media.get("urlStatus")=="response_accepted" else choose_model(args.root)
     if model==LITE_MODEL:Transport=Gemini
     report=run(args.root,YouTube(yt) if yt else None,Transport(key,model) if key and free else None,
-               max_requests=3 if args.smoke else args.max_requests,max_seconds=args.max_seconds,smoke=args.smoke)
+               max_requests=args.max_requests,max_seconds=args.max_seconds,smoke=args.smoke,max_runtime=args.max_runtime,refresh=not args.reuse_inventory)
     print(json.dumps({k:report[k] for k in ("inventoryStatus","analysisStatus","attempted","saved","errors")},ensure_ascii=False))
-    return 0 if report["inventoryStatus"]=="complete" and not report["errors"] else 1
+    return 0 if report["inventoryStatus"]=="complete" and report["analysisStatus"] not in ("stopped_on_error","not_enabled_or_key_missing") else 1
 
 if __name__=="__main__": sys.exit(main())

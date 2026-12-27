@@ -1,15 +1,14 @@
 name: Commu collection and multimodal evidence
 on:
   schedule:
-    # 17:20 JST (after Pacific midnight); 04:35 JST resume only within same free daily budget.
-    - cron: '20 8 * * *'
-    - cron: '35 19 * * *'
+    # Keep advancing the same daily queue, including after rate limits or outages.
+    - cron: '20 * * * *'
   workflow_dispatch:
     inputs:
       smoke:
         description: "Analyze only the first pending 60-second segment of the pilot"
         type: boolean
-        default: true
+        default: false
   push:
     branches: [main, feature/commu-story-db]
     paths:
@@ -44,18 +43,15 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           # User confirmed on 2026-12-28 that billing is disabled. Set to false if the project changes.
           COMMU_FREE_TIER_CONFIRMED: ${{ vars.COMMU_FREE_TIER_CONFIRMED || 'true' }}
-          SMOKE: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.smoke) }}
+          SMOKE: ${{ github.event_name == 'workflow_dispatch' && inputs.smoke }}
         run: |
-          if [ "${{ github.event_name }}" = "push" ]; then
-            python scripts/commu_pipeline.py --media-diagnostic # one idempotent inline vs URL probe
-            # After a successful URL response, make only one real evidence extraction.
-            # Daily quota is persistent and never exceeded.
-            LIMIT=$(python -c 'import json,pathlib; from zoneinfo import ZoneInfo; from datetime import datetime; p=pathlib.Path("fukuoka-trip-deploy/commu/quota.json"); x=json.loads(p.read_text()) if p.exists() else {}; n=x.get("requests",0) if x.get("quotaDate")==datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat() else 0; print(min(8,n+1))')
-            python scripts/commu_pipeline.py --max-requests "$LIMIT" --max-seconds 28800
-          elif [ "$SMOKE" = "true" ]; then
+          if [ "$SMOKE" = "true" ]; then
             python scripts/commu_pipeline.py --smoke
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            # Publish an early checkpoint after rollout, then resume hourly.
+            python scripts/commu_pipeline.py --max-runtime 100
           else
-            python scripts/commu_pipeline.py --max-requests 8 --max-seconds 28800
+            python scripts/commu_pipeline.py --reuse-inventory --max-runtime 2100
           fi
       - name: Preserve inventory, drafts and quota even on API failure
         if: always() && steps.collect.outcome != 'skipped'

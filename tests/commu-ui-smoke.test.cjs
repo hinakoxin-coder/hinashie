@@ -148,3 +148,22 @@ test("commu queue excludes clips and unclassified videos",async()=>{
  assert.equal(cls(app,"commu-queue-item").length,1);
  assert.ok(!app.textContent.includes("面白い場面"));
 });
+
+test("screen wording is separate from summaries and searchable by exact phrase and tone",async()=>{
+ const id="-RXnJy-lTLQ";
+ const ev={startSec:61,endSec:67,speaker:"テスト人物",phrase:"えっ、わたし……？",tone:"言い直している",speakerBasis:"screen_label",wordingBasis:"screen_only",phraseKind:"hesitation",paraphrase:"テスト要旨"};
+ const draft={videoId:id,durationSeconds:645,processedSeconds:60,windows:{"60":{startSec:60,evidence:[ev]}}};
+ const fixture={["commu/drafts/"+id+".json"]:draft};
+ const ep=await render("?commu=music-misuzu-kaisou-lullaby",fixture);
+ assert.ok(ep.app.textContent.includes(ev.phrase));
+ assert.ok(ep.app.walk().some(e=>e.href==="https://www.youtube.com/watch?v=-RXnJy-lTLQ&t=61s"));
+ const view=await render("?draft="+id,fixture);
+ assert.equal(cls(view.app,"commu-wording").length,1);
+ assert.ok(view.app.textContent.includes("画面のみ"));
+ const row={...ev,id:"test",videoId:id,title:"テスト",verification:"candidate",targetIds:[],mentionedIds:[],tags:[],topics:[]};
+ for(const q of [ev.phrase,ev.tone]){
+   const result=await render("?view=knowledge&phrases=1&q="+encodeURIComponent(q),{"commu/knowledge-index.json":{topics:[],rows:[row,{...row,id:"test2",wordingBasis:"audio_only"}]}});
+   assert.equal(cls(result.app,"commu-wording").length,1);
+   assert.equal(cls(result.app,"commu-evidence").length,1);
+ }
+});

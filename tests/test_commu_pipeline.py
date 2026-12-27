@@ -24,7 +24,7 @@ def result(w,frame="readable",speaker="screen_label",wording="screen_audio_agree
     off=w["clipStartSec"]
     a=w["startSec"]-off;b=w["endSec"]-off
     return {"coverage":[{"startSec":s-off,"endSec":t-off,"frames":frame,"audio":"clear","dialogue":"present","note":""} for s,t in m.bins(w)],
-            "evidence":[{"startSec":a,"endSec":b,"speaker":"架空テスト人物","speakerBasis":speaker,"target":"","mentioned":"","scene":"テスト用場面","location":"","storyTime":"","paraphrase":"架空のテスト要旨","wordingBasis":wording,"visualCue":"テスト動作","tone":"","speechKind":"speech","phrase":"テスト","uncertainty":""}]}
+            "evidence":[{"startSec":a,"endSec":b,"speaker":"架空テスト人物","speakerBasis":speaker,"target":"","mentioned":"","scene":"テスト用場面","location":"","storyTime":"","paraphrase":"架空のテスト要旨","wordingBasis":wording,"visualCue":"テスト動作","tone":"","speechKind":"speech","phrase":"テスト","phraseKind":"other","uncertainty":""}]}
 class FakeGemini:
     model=m.MODEL
     def __init__(self,fail=False): self.fail=fail
@@ -151,10 +151,68 @@ class TestPipeline(unittest.TestCase):
             r=m.run(Path(d),FakeYT(),None)
             self.assertEqual(r["analysisStatus"],"not_enabled_or_key_missing")
             self.assertEqual(r["attempted"],0)
-    def test_phrase_limit(self):
-        d={"windows":{str(i):{"startSec":i,"evidence":[{"phrase":"1234567890"}]} for i in range(6)}}
-        m.cap_phrases(d)
-        self.assertEqual(sum(len(w["evidence"][0]["phrase"]) for w in d["windows"].values()),30)
+    def test_free_batch_continues_across_videos_with_clip_accounting(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            r=m.run(root,FakeYT(),FakeGemini())
+            self.assertEqual((r["attempted"],r["updatedVideos"],r["saved"]),(22,2,22))
+            self.assertEqual(r["quota"]["reservedVideoSeconds"],2*(645+10*6))
+            self.assertEqual(r["wordingSamples"],22)
+            self.assertEqual(m.run(root,None,FakeGemini(),refresh=False)["attempted"],0)
+
+    def test_short_interval_of_long_video_fits(self):
+        with tempfile.TemporaryDirectory() as d:
+            r=m.run(Path(d),FakeYT(),FakeGemini(),max_seconds=63)
+            self.assertEqual(r["saved"],1)
+            self.assertEqual(r["quota"]["reservedVideoSeconds"],63)
+
+    def test_only_readable_named_screen_evidence_with_exact_wording(self):
+        w=m.windows(645)[1]
+        raw=result(w,wording="screen_only")
+        e=raw["evidence"][0]
+        e.update(phrase="わたし、ですか……？",phraseKind="hesitation")
+        for c in raw["coverage"]:c["audio"]="unavailable"
+        self.assertEqual(m.validate_result(raw,w)["evidence"][0]["phrase"],e["phrase"])
+        for change in [dict(phrase="あ"*25),dict(phrase="改行\nあり"),dict(speakerBasis="audio_only"),dict(uncertainty="曖昧"),dict(wordingBasis="conflict"),dict(speechKind="action")]:
+            self.assertFalse(m.validate_result(raw|{"evidence":[e|change]},w)["evidence"][0]["phrase"])
+        raw["coverage"][1]["frames"]="unavailable"
+        self.assertFalse(m.validate_result(raw,w)["evidence"][0]["phrase"])
+
+    def test_missing_quote_tracked_and_backfill_keeps_prior_on_failure(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            m.run(root,FakeYT(),FakeGemini(),smoke=True)
+            p=root/"drafts"/(V+".json");draft=m.read(p,{})
+            w=draft["windows"]["0"];w.pop("wordingVersion");w["evidence"][0]["phrase"]=""
+            m.write(p,draft)
+            r=m.run(root,FakeYT(),FakeGemini(),max_requests=4)
+            self.assertEqual(m.read(p,{})["windows"]["0"]["evidence"][0]["phrase"],"テスト")
+            raw=result(m.windows(645)[0]);raw["evidence"][0]["phrase"]=""
+            gap=m.validate_result(raw,m.windows(645)[0])
+            self.assertIn("wording_sample_missing",gap["gaps"][0]["reasons"])
+            self.assertFalse(m.prefer_retry(m.read(p,{})["windows"]["0"],gap))
+
+    def test_daily_provider_quota_stops_calls_until_reset(self):
+        class Exhausted(FakeGemini):
+            def analyze(self,*a):raise m.ApiFailure(429,"daily_quota")
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            self.assertEqual(m.run(root,FakeYT(),Exhausted())["analysisStatus"],"provider_daily_limit")
+            self.assertEqual(m.run(root,FakeYT(),FakeGemini())["attempted"],0)
+            with patch.object(m,"day",return_value="new"):
+                self.assertGreater(m.run(root,FakeYT(),FakeGemini())["saved"],8)
+
+    def test_continue_past_temporary_unavailability(self):
+        class Unstable(FakeGemini):
+            n=0
+            def analyze(self,*a):
+                self.n+=1
+                if self.n==1:raise m.ApiFailure(503,"temporary_unavailable")
+                return super().analyze(*a)
+        with tempfile.TemporaryDirectory() as d:
+            r=m.run(Path(d),FakeYT(),Unstable())
+            self.assertEqual(r["saved"],21)
+            self.assertEqual(len(r["errors"]),1)
     def test_smoke_model_fallback_after_two_503s(self):
         class Unavailable(FakeGemini):
             def analyze(self,v,w,recheck=False): raise m.ApiFailure(503,"temporary_unavailable")

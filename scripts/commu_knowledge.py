@@ -35,8 +35,10 @@ def generate(root=ROOT):
   return sorted({p["id"] for p in people if len(norm(p["name"]))>=4 and norm(p["name"]) in normalized}|({match} if match else set()))
  def row(base):
   data={k:v for k,v in base.items() if k!="fingerprint"}
-  text=" ".join(str(data.get(k,"")) for k in ("text","scene","phrase","tags","speakerName","targetName","mentionedName"))
+  text=" ".join(str(data.get(k,"")) for k in ("text","scene","phrase","tone","tags","speakerName","targetName","mentionedName"))
   data["topics"]=[k for k,(_,rule) in TOPICS.items() if re.search(rule,text)]
+  if data.get("phraseKind") in ("self","address") and "address" not in data["topics"]:data["topics"].append("address")
+  if (data.get("phrase") or data.get("tone")) and "speech" not in data["topics"]:data["topics"].append("speech")
   data["fingerprint"]=hashlib.sha256(json.dumps(data,sort_keys=True,ensure_ascii=False).encode()).hexdigest()[:16]
   return data
  catalog=read(root/"catalog.json",{});rows=[]
@@ -50,7 +52,7 @@ def generate(root=ROOT):
   for k,w in d.get("windows",{}).items():
    for i,e in enumerate(w.get("evidence",[])):
     ambiguous="high" if e.get("uncertainty") or e.get("wordingBasis") in ("unclear","conflict") or e.get("speakerBasis")=="unclear" or any(g["startSec"]<e["endSec"] and g["endSec"]>e["startSec"] for g in w.get("gaps",[])) else "low" if e.get("wordingBasis")=="screen_audio_agree" and e.get("speakerBasis")=="screen_label" else "medium"
-    rows.append(row({"id":f"draft:{vid}:{k}:{i}","videoId":vid,"title":d["title"],"category":d.get("category"),"publishedDate":inventory.get(vid,{}).get("publishedAt","")[:10],"startSec":e["startSec"],"endSec":e["endSec"],"speakerId":exact(e.get("speaker")),"targetIds":list(filter(None,[exact(e.get("target"))])),"mentionedIds":mentions(e.get("mentioned")),"speakerName":e.get("speaker"),"targetName":e.get("target"),"mentionedName":e.get("mentioned"),"text":e["paraphrase"],"scene":e.get("scene"),"storyTime":e.get("storyTime"),"location":e.get("location"),"phrase":e.get("phrase"),"verification":"candidate","ambiguity":ambiguous,"tags":[]}))
+    rows.append(row({"id":f"draft:{vid}:{k}:{i}","videoId":vid,"title":d["title"],"category":d.get("category"),"publishedDate":inventory.get(vid,{}).get("publishedAt","")[:10],"startSec":e["startSec"],"endSec":e["endSec"],"speakerId":exact(e.get("speaker")),"targetIds":list(filter(None,[exact(e.get("target"))])),"mentionedIds":mentions(e.get("mentioned")),"speakerName":e.get("speaker"),"targetName":e.get("target"),"mentionedName":e.get("mentioned"),"text":e["paraphrase"],"scene":e.get("scene"),"storyTime":e.get("storyTime"),"location":e.get("location"),"phrase":e.get("phrase"),"phraseKind":e.get("phraseKind"),"wordingBasis":e.get("wordingBasis"),"speakerBasis":e.get("speakerBasis"),"tone":e.get("tone"),"verification":"candidate","ambiguity":ambiguous,"tags":[]}))
  return {"schemaVersion":1,"topics":[{"id":k,"label":v[0]} for k,v in TOPICS.items()],"rows":rows}
 if __name__=="__main__":
  (ROOT/"knowledge-index.json").write_text(json.dumps(generate(),ensure_ascii=False,separators=(",",":"))+"\n")
