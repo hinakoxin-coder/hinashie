@@ -248,3 +248,9 @@ html.la-modal-lock,body.la-modal-lock{overflow:hidden!important;overscroll-behav
 
 
 .la-history-watch{display:inline-flex;align-items:center;margin-top:8px;padding:6px 10px;border-radius:9px;background:#eef4fb;border:1px solid #dae5f1;color:#355b85;font-size:10px;font-weight:800;text-decoration:none}.la-history-watch:hover{background:#e0edf9}
+
+/* Video availability: subtle accent and play indicator on the existing event row. */
+.la-event-row.has-video{border-left:4px solid #3296ad;padding-left:8px}
+.la-event-row.has-video:hover{border-color:#8dc8d5;border-left-color:#258da6;background:#f6fcfe}
+.la-video-badge{display:inline-flex;align-items:center;justify-content:flex-end;gap:4px;margin-bottom:4px;padding:3px 6px;border-radius:6px;background:#e4f4f8;color:#236e84;font-size:9px;font-weight:800;line-height:1.3;white-space:nowrap}
+.la-video-badge svg{flex:none}
