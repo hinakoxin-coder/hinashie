@@ -398,7 +398,7 @@ function initEventPicker(){
  const wrap=document.createElement('div');wrap.className='sl-event-picker';
  const label=document.createElement('label');label.textContent='予想する公演を選択';label.htmlFor='slEventSelect';
  const select=document.createElement('select');select.id='slEventSelect';select.className='sl-input';
- ACTIVE_EVENTS.filter(e=>REGISTRY.dateStatus(e)!=='held').forEach(e=>{const o=document.createElement('option');o.value=e.id;o.textContent=e.title+' / '+e.date;select.appendChild(o)});
+ ACTIVE_EVENTS.forEach(e=>{const o=document.createElement('option');o.value=e.id;o.textContent=e.title+' / '+e.date;select.appendChild(o)});
  if(![...select.options].some(o=>o.value===activeEvent.id)){const old=document.createElement('option');old.value=activeEvent.id;old.textContent=activeEvent.title+' / '+activeEvent.date+'（過去公演）';select.prepend(old)}
  select.value=activeEvent.id;select.addEventListener('change',()=>{
   localStorage.setItem('setlist:selectedEvent',select.value);
