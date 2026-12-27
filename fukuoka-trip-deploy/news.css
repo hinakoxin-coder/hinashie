@@ -179,3 +179,22 @@
 .calendar-campaign .news-tag{background:#fcecf1;border:0;color:#a35c71;padding:2px 8px}
 .calendar-campaign strong{font-size:12px}
 .calendar-campaign:hover strong{text-decoration:underline;text-underline-offset:3px}
+
+/* Cast filter and confirmed / routine status */
+.cast-filter{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 22px;font-size:13px;color:#35516e}
+.cast-filter-label{font-weight:800;letter-spacing:.05em}
+.cast-filter-control{position:relative;display:flex;align-items:center;min-width:210px;max-width:100%;height:42px;background:#fff9;border:1px solid #bdcedf;border-radius:11px;box-shadow:0 2px 9px #263b5410;overflow:hidden}
+.cast-filter-picture{width:32px;height:32px;margin-left:8px;display:grid;place-items:center;flex-shrink:0;color:#6689a9;font-size:22px;pointer-events:none}
+.cast-filter-picture .performer-avatar{width:29px!important;height:29px!important;min-width:29px!important;flex-basis:29px!important}
+.cast-filter-picture img{width:100%;height:100%;object-fit:cover}
+.cast-filter-control select{font:inherit;font-weight:700;color:#2c4663;border:0;background:transparent;appearance:none;padding:10px 27px 10px 7px;flex:1;min-width:0;min-height:40px;cursor:pointer;outline-offset:-3px}
+.cast-filter-chevron{pointer-events:none;position:absolute;right:11px;top:8px;font-size:17px;color:#6689a9}
+.cast-filter-reset{font:inherit;color:#57728e;border:0;padding:7px 9px;background:transparent;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.cast-filter-reset[hidden]{display:none}
+.news-cast-summary{display:flex;align-items:center;gap:4px;margin-top:5px;flex-wrap:wrap}
+.news-cast-summary .performer-avatar{width:24px!important;height:24px!important;min-width:24px!important;flex-basis:24px!important}
+.news-cast-more{font-size:10px;font-weight:700;color:#64819d}
+.event-tags{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.event-status{font-size:10px;padding:2px 6px;border:1px dashed #9aafc3;border-radius:5px;color:#597994;background:#f2f8fc;line-height:1.5;font-weight:700}
+.calendar-status{font-size:.86em;color:#527b96}
+@media(max-width:520px){.cast-filter{margin:10px 0 17px;gap:7px}.cast-filter-control{min-width:180px;flex:0 1 230px}.news-cast-summary .performer-avatar{width:21px!important;height:21px!important;min-width:21px!important;flex-basis:21px!important}}
