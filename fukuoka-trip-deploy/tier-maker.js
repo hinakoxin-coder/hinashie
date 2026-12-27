@@ -331,7 +331,7 @@
   }
 
   function imageMarkup(item,variant) {
-    const style = `--item-focus:${esc(item.focus || '50% 50%')};--item-zoom:${Number(item.zoom)||1};${item.id==='idol-mystery-girl-100pro'?'filter:brightness(3.2) saturate(.65);':''}`;
+    const style = `--item-focus:${esc(item.focus || '50% 50%')};--item-zoom:${Number(item.zoom)||1};${['idol-murasame-shuka','idol-oboro','idol-mizushima-serina'].includes(item.id)?'background-color:#dce8f2;':''}`;
     const fallbackClass = variant === 'library' || variant === 'picker' ? 'tm-library-item-fallback' : 'tm-tier-item-fallback';
     const fallback = `<span class="${fallbackClass}" aria-hidden="true">${esc(item.name)}</span>`;
     if (!item.image) return fallback;
@@ -927,7 +927,7 @@
         const col=itemIndex%columns,row=Math.floor(itemIndex/columns);
         const x=margin+labelWidth+14+col*(tile+gap),itemY=y+10+row*rowHeight;
         ctx.fillStyle='#fff';ctx.shadowColor='rgba(17,26,53,.16)';ctx.shadowBlur=8;ctx.shadowOffsetY=3;roundedRect(ctx,x,itemY,tile,tile,10);ctx.fill();ctx.shadowColor='transparent';
-        const img=images.get(item.id);if(img){ctx.save();if(item.id==='idol-mystery-girl-100pro')ctx.filter='brightness(3.2) saturate(.65)';drawCover(ctx,img,x,itemY,tile,item);ctx.restore();}else drawFallback(ctx,item,x,itemY,tile);
+        const img=images.get(item.id);if(img){if(['idol-murasame-shuka','idol-oboro','idol-mizushima-serina'].includes(item.id)){ctx.save();roundedRect(ctx,x,itemY,tile,tile,10);ctx.fillStyle='#dce8f2';ctx.fill();ctx.restore();}drawCover(ctx,img,x,itemY,tile,item);}else drawFallback(ctx,item,x,itemY,tile);
         ctx.strokeStyle=color;ctx.lineWidth=2;roundedRect(ctx,x,itemY,tile,tile,10);ctx.stroke();
       });
       ctx.strokeStyle='rgba(17,26,53,.14)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(margin,y+laneHeight-.5);ctx.lineTo(width-margin,y+laneHeight-.5);ctx.stroke();
