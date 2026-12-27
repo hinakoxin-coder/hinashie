@@ -3,13 +3,14 @@
 const SRC=window.SETLIST_SOURCE||{members:[],songs:[]};
 const LIVE_H=window.LIVE_HISTORY||{members:[],events:[]};
 const META_SONGS=window.ARCHIVE_SONG_META?.songs||[];
-const LIVE_MEMBERS=[...new Set([...(LIVE_H.members||[]).map(x=>x.idol),...Object.keys(window.IDOL_ICON_DATA||{})])];
+const LIVE_MEMBERS=[...new Set([...(LIVE_H.members||[]).map(x=>x.idol),...Object.keys(window.IDOL_ICON_DATA||{}),...META_SONGS.filter(x=>x.category==='ソロ').map(x=>String(x.singer||'').trim()).filter(x=>/^氷渡香名江$/.test(x))])];
 const MEMBERS=[...new Set([...(SRC.members||[]),...LIVE_MEMBERS,...META_SONGS.flatMap(x=>LIVE_MEMBERS.filter(m=>String(x.singer||'').includes(m)) )])];
 const S=[...(SRC.songs||[])];
 const sourceTitles=new Set(S.map(x=>x.title.normalize('NFKC').trim()));
 META_SONGS.forEach((x,n)=>{const key=String(x.title||'').normalize('NFKC').trim();if(!key||sourceTitles.has(key))return;sourceTitles.add(key);
  const suggested=LIVE_MEMBERS.filter(m=>String(x.singer||'').includes(m));
- S.push({id:'archive:'+n,title:x.title,category:x.category||'その他',suggested,slotCount:Math.max(1,suggested.length),allMembers:/全員/.test(x.singer||''),image:x.image||'',lyrics:x.lyrics||'',compose:x.compose||'',arrange:x.arrange||'',streamUrl:x.streamUrl||'',videoUrl:x.videoUrl||''});
+ const isExercise=x.title==='初星体操第一';
+ S.push({id:'archive:'+n,title:x.title,category:isExercise?'運動会':(x.category||'その他'),suggested,slotCount:isExercise?1:Math.max(1,suggested.length),allMembers:/全員/.test(x.singer||''),image:x.image||'',lyrics:x.lyrics||'',compose:x.compose||'',arrange:x.arrange||'',streamUrl:x.streamUrl||'',videoUrl:x.videoUrl||''});
 });
 const REGISTRY=window.LIVE_EVENT_REGISTRY;
 if(!REGISTRY?.validate?.().ok)throw new Error('Concert registry unavailable or invalid');
@@ -50,7 +51,7 @@ function normalizeImageUrl(src=''){return String(src||'').trim()}
 function proxyImageUrl(src,w=900,h=900){const u=normalizeImageUrl(src);if(!/^https?:\/\//i.test(u))return u;return `https://wsrv.nl/?url=${encodeURIComponent(u)}&w=${Math.max(1,Math.round(w))}&h=${Math.max(1,Math.round(h))}&fit=cover&a=attention&output=png`}
 function artFallback(alt=''){const label=[...clean(alt)].slice(0,2).join('')||'♪';return `<span class="sl-art-fallback" aria-hidden="true"><i>♪</i><b>${esc(label)}</b></span>`}
 function imageTag(src,alt=''){const u=clean(src),fb=artFallback(alt),loader='<span class="sl-art-loader" aria-hidden="true"><i></i></span>';if(!u)return fb;const proxy=proxyImageUrl(u,900,900);return `${fb}${loader}<img src="${esc(u)}" data-proxy="${esc(proxy)}" alt="${esc(alt)}" loading="lazy" onload="var p=this.parentElement;if(p){p.classList.add('is-loaded');var l=p.querySelector('.sl-art-loader');if(l)l.remove();}" onerror="if(!this.dataset.slProxyTried&&this.dataset.proxy&&this.src!==this.dataset.proxy){this.dataset.slProxyTried='1';this.referrerPolicy='no-referrer';this.src=this.dataset.proxy;return;}this.onerror=null;var p=this.parentElement;if(p){p.classList.add('is-fallback');var l=p.querySelector('.sl-art-loader');if(l)l.remove();}this.remove();">`}
-function memberImageTag(name,alt='',size=320){const src=MEMBER_IMAGES[name]||'',proxy=proxyImageUrl(src,size,size);if(!src)return '';return `<img src="${esc(src)}" data-proxy="${esc(proxy)}" alt="${esc(alt)}" loading="lazy" onerror="if(!this.dataset.slProxyTried&&this.dataset.proxy){this.dataset.slProxyTried='1';this.src=this.dataset.proxy;return;}this.onerror=null;this.remove()">`}
+function memberImageTag(name,alt='',size=320){const src=MEMBER_IMAGES[name]||'',proxy=proxyImageUrl(src,size,size);if(!src)return `<span class="sl-member-initial" aria-label="${esc(name)}">${esc(name.slice(-2))}</span>`;return `<img src="${esc(src)}" data-proxy="${esc(proxy)}" alt="${esc(alt)}" loading="lazy" onerror="if(!this.dataset.slProxyTried&&this.dataset.proxy){this.dataset.slProxyTried='1';this.src=this.dataset.proxy;return;}this.onerror=null;this.remove()">`}
 function memberShort(name=''){return MEMBER_SHORT[name]||name}
 function posterSpec(fmt){return fmt==='a4'?{w:2480,h:3508,pad:120,label:'A4縦'}:{w:2160,h:4500,pad:110,label:'スマホ縦'}}
 function formatStageTitle(){const t=$('#slStageTitle');if(t)t.innerHTML=FIXED_TITLE_HTML()}
@@ -155,10 +156,11 @@ function bucket(x){
  const c=x.category||'';
  if(/コラボ|カバー/.test(c))return 'collab';
  if(/ブランド越境|外部|特典/.test(c))return 'other';
+ if(/運動会/.test(c))return 'group';
  return 'group';
 }
 function categoryTone(c=''){if(/^ツアー/.test(c))return 'tour';if(c==='シーズン')return 'season';if(c==='ユニット')return 'unit';if(c==='ソロ')return 'solo';if(c==='クラス')return 'class';if(c==='校歌')return 'school';if(c==='全体')return 'all';return 'group'}
-function groupSection(c=''){if(/^ツアー/.test(c))return ['01','ツアー・イベント','tour'];if(c==='シーズン')return ['02','シーズン','season'];if(c==='全体')return ['03','全体曲','all'];if(c==='校歌')return ['04','校歌','school'];if(c==='ユニット')return ['05','ユニット','unit'];if(c==='クラス')return ['06','クラス','class'];return ['07',c||'その他','group']}
+function groupSection(c=''){if(/^ツアー/.test(c))return ['01','ツアー・イベント','tour'];if(c==='シーズン')return ['02','シーズン','season'];if(c==='全体')return ['03','全体曲','all'];if(c==='校歌')return ['04','校歌','school'];if(c==='運動会')return ['06','運動会','group'];if(c==='ユニット')return ['05','ユニット','unit'];if(c==='クラス')return ['06','クラス','class'];return ['07',c||'その他','group']}
 function renderFilters(){const w=$('#slFilters');if(!w)return;const data=[['all','すべて'],...MEMBERS.map(m=>['member:'+m,m]),['group','全体・ユニット'],['collab','コラボ'],['other','他媒体']];w.innerHTML=data.map(([k,l])=>`<button class="sl-filter-btn ${k===filterKey?'active':''} ${k.startsWith('member:')?'member':''}" data-filter="${esc(k)}">${k.startsWith('member:')?`${memberImageTag(l,'',180)}`:''}<span>${esc(l)}</span></button>`).join('');$$('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filterKey=b.dataset.filter;renderFilters();renderLibrary()}))}
 function songCard(x){return `<button class="sl-song-card tone-${categoryTone(x.category)}" data-song="${x.id}"><span class="art">${imageTag(x.image,x.title)}</span><span class="copy"><small>${esc(friendlyCategory(x))}</small><b>${esc(x.title)}</b><span>${esc(singerLabel(x))}</span>${liveActionChips(x,true)}</span><span class="arrow">＋</span></button>`}
 function renderLibrary(){
