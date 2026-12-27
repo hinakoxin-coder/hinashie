@@ -1,6 +1,24 @@
 (()=>{
 'use strict';
-const data=Array.isArray(window.HATSUBOSHI_INFO)?window.HATSUBOSHI_INFO:[];
+const rawData=Array.isArray(window.HATSUBOSHI_INFO)?window.HATSUBOSHI_INFO:[];
+const concertRegistry=window.LIVE_EVENT_REGISTRY;
+const registeredConcerts=concertRegistry?.events||[];
+// For concert-date announcements, the shared concert registry is authoritative.
+// Preserve editorial details (start times, application deadlines, cast, source).
+const data=rawData.map(item=>{
+ if(item.category!=='ライブ'||!item.eventDate)return item;
+ const concert=registeredConcerts.find(e=>e.date===item.eventDate&&(
+  (e.officialUrl&&item.url===e.officialUrl)||
+  (e.series&&String(item.title||'').includes(e.series))||
+  (e.series&&String(item.eventLabel||'').includes(e.series))
+ ));
+ if(!concert)return item;
+ return {...item,concertId:concert.id,eventDate:concert.date,
+  title:'学園アイドルマスター '+concert.series+' '+(concert.day||''),
+  eventLabel:concert.series+' '+(concert.day||''),
+  url:concert.officialUrl||item.url,
+  eventDetail:item.eventDetail||concert.venue};
+});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=s=>{try{const u=new URL(s,document.baseURI);return u.protocol==='https:'?esc(u.href):'#'}catch(_){return '#'}};
 const castRegistry=Array.isArray(window.HATSUBOSHI_CAST)?window.HATSUBOSHI_CAST:[];
