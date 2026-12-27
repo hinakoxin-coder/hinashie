@@ -54,7 +54,7 @@
     { id:'kanae', name:'氷渡香名江', cast:'安倍 彩野夏', group:'hatsuboshi-idol', image:'tier-assets/idol-kanae.png', focus:'50% 26%', zoom:1.08 },
     { id:'asari', name:'根緒 亜紗里', cast:'古賀 葵', group:'hatsuboshi-teacher', image:'tier-assets/idol-asari.png', focus:'50% 30%', zoom:1.04 },
     { id:'murasame-shuka', name:'村雨 愁佳', cast:'', group:'100pro', image:'' },
-    { id:'oboro', name:'おぼろ', cast:'', group:'100pro', image:'tier-assets/idol-oboro.webp' },
+    { id:'oboro', name:'おぼろ', cast:'', group:'100pro', image:'' },
     { id:'mizushima-serina', name:'水嶋 芹菜', cast:'', group:'100pro', image:'' },
     { id:'mystery-girl-100pro', name:'謎の少女', cast:'', group:'unknown', image:'' }
   ];
