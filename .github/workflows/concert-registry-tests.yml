@@ -1,0 +1,23 @@
+name: Concert registry smoke tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'fukuoka-trip-deploy/**'
+      - '.github/workflows/concert-registry-tests.yml'
+  pull_request:
+    paths:
+      - 'fukuoka-trip-deploy/**'
+      - '.github/workflows/concert-registry-tests.yml'
+  workflow_dispatch:
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate concert registry and linked pages
+        run: node fukuoka-trip-deploy/tests/concert-registry.test.cjs
