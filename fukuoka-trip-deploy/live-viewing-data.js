@@ -1,4 +1,6 @@
 window.LIVE_VIEWING_VIDEOS=Object.freeze({
+ shirube_iwate_day1_2026_09_22:'tV1hYedxUNE',
+ shirube_iwate_day2_2026_09_23:'dbdiT1cNjZs',
  gakuen_1stperiod_hs_day1:'RWVZ1hoxnXI',
  gakuen_debut_uijin_nagoya_day:'7Dp9hFoH3Do',
  gakuen_debut_uijin_nagoya_night:'QaIWKvKF1iA',
