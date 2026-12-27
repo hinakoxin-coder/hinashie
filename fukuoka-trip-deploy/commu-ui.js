@@ -18,9 +18,10 @@
   const meta=(...children)=>add($("div","commu-meta"),...children);
   let catalog, people, episodes, personMap, episodeMap, catalogMap, inventory=null, runReport=null, diagnostic=null, mediaDiagnostic=null;
   const optionalJSON=async path=>{try{return await fetchJSON(path);}catch{return null;}};
-  const gapLabels={not_processed:"未解析",coverage_missing_or_duplicate:"区間の記録欠落",frames_unconfirmed:"画面未確認",audio_unconfirmed:"音声未確認",dialogue_uncertain:"発言有無未確認",dialogue_without_evidence:"発言の根拠が不足",speaker_unconfirmed:"話者未確認",wording_unconfirmed:"セリフ照合未完了",model_uncertainty:"AI判定保留",model_note:"モデルからの注意",invalid_evidence_range_or_shape:"無効な証拠",dialogue_conflict:"発言判定の矛盾"};
+  const gapLabels={temporary_unavailable:"APIの一時的なエラー・再試行待ち",quota_or_rate_limit:"無料枠・レート制限・再試行待ち",not_processed:"未解析",coverage_missing_or_duplicate:"区間の記録欠落",frames_unconfirmed:"画面未確認",audio_unconfirmed:"音声未確認",dialogue_uncertain:"発言有無未確認",dialogue_without_evidence:"発言の根拠が不足",speaker_unconfirmed:"話者未確認",wording_unconfirmed:"セリフ照合未完了",model_uncertainty:"AI判定保留",model_note:"モデルからの注意",invalid_evidence_range_or_shape:"無効な証拠",dialogue_conflict:"発言判定の矛盾"};
   const gapCard=(videoId,g)=>add($("div","commu-gap"),link(M.time(g.startSec)+" – "+M.time(g.endSec),M.videoUrl(videoId,g.startSec),"commu-timestamp",true),para(g.reasons.map(r=>gapLabels[r]??r).join("／"),"commu-note"));
   const sourceLabels={caption_only:"字幕のみ",screen_audio_agree:"画面と音声の一致（AI判定）",screen_only:"画面のみ",audio_only:"音声のみ",conflict:"不一致",unclear:"未確認",not_applicable:"対象外"};
+  const speakerLabels={screen_label:"画面の話者名",voice_only:"音声から推定",audio_only:"音声から推定",screen_audio_agree:"画面・音声の一致",unclear:"不明",not_applicable:"対象外"};
   const visualLabels={not_rechecked:"再照合未実施",observed:"観察記録あり",unclear:"不明",unavailable:"取得不可"};
   const name=id=>personMap.get(id)?.name??"不明";
   const categoryName=id=>catalog.categories.find(c=>c.id===id)?.label??"分類保留";
@@ -261,13 +262,13 @@
     dashboard("episodes",d.title,"自動解析記録");
     add(app,link("← コミュ一覧",viewUrl("episodes")),add($("div","commu-panel"),meta(badge(categoryName(d.category??v?.category)),badge(d.processedSeconds>0?"AI解析候補":"解析未成功","partial")),para("解析済み "+M.time(d.processedSeconds??0)+" / "+M.time(d.durationSeconds)),link("原動画を見る ↗",M.videoUrl(id),"commu-source-link",true)),
       warning("AIによる観察候補。原映像の人手確認は未実施です。未処理区間と不明箇所は別に表示します。"),
-      section("再確認・未解析区間",...(d.gaps??[]).map(g=>gapCard(id,g))),
       section("発言・映像の観察候補",!Object.values(d.windows??{}).some(w=>w.evidence?.length)?empty("映像解析による観察記録はまだありません。"):null,...Object.values(d.windows??{}).sort((a,b)=>a.startSec-b.startSec).flatMap(w=>(w.evidence??[]).map(e=>
         add($("article","commu-evidence"),add($("div","commu-timecol"),link(M.time(e.startSec),M.videoUrl(id,e.startSec),"commu-timestamp",true),$("small","","〜 "+M.time(e.endSec))),
           add($("div"),meta(badge("AI候補"),badge(sourceLabels[e.wordingBasis]??"未確認")),$("h3","",e.speaker||"話者不明"),para(e.paraphrase),
             e.phrase?para("短い文言候補（要原動画確認）: "+e.phrase):null,note("相手: "+(e.target||"未確認")+" ／ 言及: "+(e.mentioned||"なし・未確認")),
-            note("話者根拠: "+e.speakerBasis+" ／ 場面: "+(e.scene||"未確認")),note("表情・動作: "+(e.visualCue||"未確認")+" ／ 口調: "+(e.tone||"未確認")),
-            note("場所: "+(e.location||"未確認")+" ／ 作中時点: "+(e.storyTime||"未確認")),e.uncertainty?warning(e.uncertainty):null))))));
+            note("話者根拠: "+(speakerLabels[e.speakerBasis]??"未確認")+" ／ 場面: "+(e.scene||"未確認")),note("表情・動作: "+(e.visualCue||"未確認")+" ／ 口調: "+(e.tone||"未確認")),
+            note("場所: "+(e.location||"未確認")+" ／ 作中時点: "+(e.storyTime||"未確認")),e.uncertainty?warning(e.uncertainty):null))))),
+      section("再確認・未解析区間",...(d.gaps??[]).map(g=>gapCard(id,g))));
   }
   async function main(){
     [catalog,people,inventory,runReport,diagnostic,mediaDiagnostic]=await Promise.all([fetchJSON("commu/catalog.json"),fetchJSON("commu/characters.json"),optionalJSON("commu/inventory.json"),optionalJSON("commu/run-latest.json"),optionalJSON("commu/diagnostic.json"),optionalJSON("commu/media-diagnostic.json")]);
