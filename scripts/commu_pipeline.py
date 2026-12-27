@@ -1,0 +1,375 @@
+#!/usr/bin/env python3
+"""Public YouTube inventory + source-grounded, unverified multimodal drafts.
+No video downloads, no raw transcripts, no credentials in outputs.
+"""
+from __future__ import annotations
+import argparse
+import datetime as dt
+import json
+import os
+from pathlib import Path
+import re
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parents[1] / "fukuoka-trip-deploy" / "commu"
+CHANNEL = "UChLB1dKDWzGjYxJkzWv-7YA"
+PILOT = "-RXnJy-lTLQ"
+MODEL = "gemini-helium"
+FALLBACK_MODEL = "gemini-3.8-flash"
+VERSION = "2026-12-28-v1"
+VIDEO_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
+CATEGORIES = {
+    "hatsuboshi": r"初星コミュ|初星編|初星学園コミュ",
+    "affection": r"親愛度|親愛コミュ",
+    "event": r"イベントコミュ|イベントストーリー",
+    "music": r"楽曲コミュ|楽曲ストーリー",
+    "support": r"サポートコミュ|サポートカード|サポカ.*コミュ",
+}
+MAX_DAY_SECONDS = 28800
+WINDOW = 60
+OVERLAP = 3
+MAX_ATTEMPTS = 3
+
+class ApiFailure(Exception):
+    def __init__(self, status, reason="api_error"):
+        self.status, self.reason = status, reason
+        super().__init__(f"{reason} ({status})")
+
+def read(path, default):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+def write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+def now():
+    return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+
+def day():
+    return dt.datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
+
+def request_json(url, *, headers=None, data=None, timeout=180):
+    req = urllib.request.Request(url, headers=headers or {}, data=None if data is None else json.dumps(data).encode(), method="GET" if data is None else "POST")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as res:
+            return json.load(res)
+    except urllib.error.HTTPError as exc:
+        # Only whitelist error classifications; never expose provider messages, body or key.
+        raise ApiFailure(exc.code, {400:"invalid_request",401:"authentication_failed",403:"permission_or_quota",404:"not_found",429:"quota_or_rate_limit",503:"temporary_unavailable",502:"temporary_unavailable",504:"temporary_unavailable"}.get(exc.code,"api_error")) from None
+    except (OSError, ValueError):
+        raise ApiFailure("network", "transport_or_json_failure") from None
+
+class YouTube:
+    def __init__(self, key):
+        self.key = key
+    def get(self, resource, **params):
+        return request_json("https://www.googleapis.com/youtube/v3/" + resource + "?" + urllib.parse.urlencode(params), headers={"x-goog-api-key": self.key}, timeout=45)
+
+def seconds(value):
+    m = re.fullmatch(r"P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?", value or "")
+    if not m: return None
+    d,h,mn,s = map(lambda a:int(a or 0), m.groups())
+    return d*86400+h*3600+mn*60+s
+
+def classify(title):
+    matches = [key for key, expr in CATEGORIES.items() if re.search(expr, title, re.I)]
+    return matches[0] if len(matches) == 1 else "unknown"
+
+def inventory_scan(api, previous):
+    records = {x["videoId"]: dict(x) for x in previous.get("videos", [])}
+    seen = set()
+    scan = {"status":"partial","scannedAt":now(),"listed":0,"resolved":0}
+    try:
+        channel = api.get("channels", part="contentDetails", id=CHANNEL)
+        uploads = channel["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        token, tokens = None, set()
+        while True:
+            params = {"part":"snippet,contentDetails","playlistId":uploads,"maxResults":50}
+            if token: params["pageToken"] = token
+            page = api.get("playlistItems", **params)
+            ids = []
+            for item in page["items"]:
+                vid = item["contentDetails"]["videoId"]
+                if not VIDEO_ID.fullmatch(vid) or vid in seen: continue
+                seen.add(vid); ids.append(vid)
+                old = records.get(vid,{})
+                title = item["snippet"].get("title","")
+                records[vid] = {**old,"videoId":vid,"url":"https://www.youtube.com/watch?v="+vid,
+                    "title":old.get("title") or title,"category":old.get("category",classify(title)),
+                    "availability":"pending_metadata","lastSeenAt":scan["scannedAt"]}
+            if ids:
+                details = api.get("videos",part="snippet,contentDetails,status",id=",".join(ids))
+                for item in details["items"]:
+                    vid = item["id"]
+                    if vid not in ids: continue
+                    old = records[vid]; sn = item["snippet"]
+                    duration = seconds(item["contentDetails"].get("duration"))
+                    availability = "public" if item["status"].get("privacyStatus") == "public" and duration and sn.get("channelId")==CHANNEL else "unavailable"
+                    records[vid] = {**old,"title":sn["title"],"category":classify(sn["title"]),
+                        "publishedAt":sn.get("publishedAt"),"durationSeconds":duration,
+                        "availability":availability,"metadataStatus":"youtube_api",
+                        "possibleClip":bool(re.search(r"切り抜き|shorts|ショート",sn["title"],re.I))}
+                    scan["resolved"] += 1
+            token = page.get("nextPageToken")
+            if not token: break
+            if token in tokens: raise ApiFailure("pagination","repeated_page")
+            tokens.add(token)
+        for vid,row in records.items():
+            if vid not in seen: row["availability"]="not_in_current_uploads"
+            elif row["availability"]=="pending_metadata": row["availability"]="metadata_unavailable"
+        scan["status"]="complete"
+    except (ApiFailure, KeyError, IndexError, TypeError) as exc:
+        scan["reason"] = str(exc) if isinstance(exc,ApiFailure) else "unexpected_youtube_response"
+    scan["listed"]=len(seen)
+    return {"schemaVersion":1,"channelId":CHANNEL,"scan":scan,"videos":sorted(records.values(),key=lambda v:(v.get("publishedAt") or "",v["videoId"]),reverse=True)}
+
+def windows(duration):
+    return [{"startSec":s,"endSec":min(s+WINDOW,duration),"clipStartSec":max(0,s-OVERLAP),"clipEndSec":min(s+WINDOW+OVERLAP,duration)} for s in range(0,duration,WINDOW)]
+
+def bins(window):
+    a=window["startSec"]; b=window["endSec"]
+    return [(s,min(s+10,b)) for s in range(a,b,10)]
+
+def obj(properties):
+    return {"type":"object","properties":properties,"required":list(properties)}
+def string_enum(*values): return {"type":"string","enum":list(values)}
+S={"type":"string"}; I={"type":"integer"}
+COVERAGE_SCHEMA = obj({"startSec":I,"endSec":I,"frames":string_enum("readable","unclear","unavailable"),
+    "audio":string_enum("clear","unclear","unavailable"),"dialogue":string_enum("present","none","uncertain"),
+    "note":S})
+EVIDENCE_SCHEMA = obj({"startSec":I,"endSec":I,"speaker":S,"speakerBasis":string_enum("screen_label","visual_audio","audio_only","unclear"),
+    "target":S,"mentioned":S,"scene":S,"location":S,"storyTime":S,"paraphrase":S,
+    "wordingBasis":string_enum("screen_audio_agree","screen_only","audio_only","conflict","unclear","not_applicable"),
+    "visualCue":S,"tone":S,"speechKind":string_enum("speech","action","recollection","quotation","hearsay","unknown"),
+    "phrase":S,"uncertainty":S})
+SCHEMA = obj({"coverage":{"type":"array","items":COVERAGE_SCHEMA},"evidence":{"type":"array","items":EVIDENCE_SCHEMA}})
+
+def build_prompt(video, w, recheck=False):
+    off=w["clipStartSec"]
+    expected=[(a-off,b-off) for a,b in bins(w)]
+    return f"""学園アイドルマスターのコミュの根拠を抽出する。これは {w['clipStartSec']}〜{w['clipEndSec']} 秒の映像と音声。
+対象はクリップ内相対秒 {w['startSec']-off}〜{w['endSec']-off}、周辺3秒は話の文脈だけ。
+必ず相対秒（クリップ冒頭0秒）で記録。coverageは正確に次の区間を全て返す: {expected}。
+映像の名前表示・セリフ欄・表情・動作と音声を照合。各発言や描写の要旨を細かく分ける。
+話者名は画面表示を優先、外見だけで確定しない。相手、言及、場所、作中時点、否定、推量、程度、冗談、口調、誰の認識かを保持。
+visualCueは実際に見える動作/表情のみ、toneは観測された言い方のみ。内心を捏造しない。不明な内容は空文字、根拠の不確かさをuncertaintyへ。
+画面の文言・話者・音声が確認できなければunclear等を明示。発言があるのに要旨が欠けた場合はcoverage.noteに明記。
+セリフの逐語書き起こしや歌詞の出力は禁止。要旨は独自の言い換え。phraseは話し方や口癖で重要、かつ文字と音声が一致する時のみ10文字以内の短い語句、通常は空文字。連続するセリフは引用しない。歌・歌詞・特徴的音楽は解析対象から除外。
+全体を要約するのではなく各区間の根拠を調べる。JSONのみ。{"再確認: 話者や文言が前回判定できなかった可能性に特に注目。" if recheck else ""}"""
+
+class Gemini:
+    def __init__(self, key, model=MODEL):
+        self.key, self.model = key, model
+    def analyze(self, video, w, recheck=False):
+        req={"model":self.model,"store":False,"input":[
+            {"type":"video","uri":video["url"],"processing":{"type":"static","start_offset":str(w["clipStartSec"])+"s",
+              "end_offset":str(w["clipEndSec"])+"s","fps":3 if recheck else 2,"content_layers":["frames","audio"]}},
+            {"type":"text","text":build_prompt(video,w,recheck)}],
+            "response_format":{"type":"text","mime_type":"application/json","schema":SCHEMA}}
+        result=request_json("https://generativelanguage.googleapis.com/v1beta/interactions",
+             headers={"x-goog-api-key":self.key,"Content-Type":"application/json","Api-Revision":"2026-05-20"},data=req)
+        if result.get("status")!="completed": raise ApiFailure("incomplete","model_incomplete")
+        blocks=[b["text"] for step in result.get("steps",[]) if step.get("type")=="model_output"
+                for b in step.get("content",[]) if b.get("type")=="text" and isinstance(b.get("text"),str)]
+        if not blocks: raise ApiFailure("empty","model_no_output")
+        try: return json.loads("".join(blocks))
+        except ValueError: raise ApiFailure("json","model_invalid_json") from None
+
+def clean_text(v,limit):
+    if not isinstance(v,str): return ""
+    return v.strip()[:limit]
+
+def validate_result(raw,w):
+    """Strict ranges, bins, gaps and observation distinctions. Never human verified."""
+    if not isinstance(raw,dict) or not isinstance(raw.get("coverage"),list) or not isinstance(raw.get("evidence"),list):
+        raise ApiFailure("schema","model_invalid_shape")
+    offset=w["clipStartSec"]
+    a,b=w["startSec"],w["endSec"]
+    expected=bins(w)
+    coverage_by={}
+    for c in raw["coverage"]:
+        if not isinstance(c,dict) or type(c.get("startSec")) is not int or type(c.get("endSec")) is not int: continue
+        k=(c["startSec"]+offset,c["endSec"]+offset)
+        if k in coverage_by: coverage_by[k]=None
+        else: coverage_by[k]=c
+    evidence=[]; invalid=False
+    for e in raw["evidence"]:
+        if not isinstance(e,dict) or type(e.get("startSec")) is not int or type(e.get("endSec")) is not int:
+            invalid=True; continue
+        s,t=e["startSec"]+offset,e["endSec"]+offset
+        if not a<=s<t<=b: invalid=True; continue
+        out={k:clean_text(e.get(k),limit) for k,limit in {"speaker":50,"target":80,"mentioned":100,"scene":120,"location":60,"storyTime":60,"paraphrase":220,"visualCue":150,"tone":100,"uncertainty":150}.items()}
+        for field,enum in (("speakerBasis",EVIDENCE_SCHEMA["properties"]["speakerBasis"]["enum"]),
+             ("wordingBasis",EVIDENCE_SCHEMA["properties"]["wordingBasis"]["enum"]),
+             ("speechKind",EVIDENCE_SCHEMA["properties"]["speechKind"]["enum"])):
+            out[field]=e.get(field) if e.get(field) in enum else enum[-1]
+        if not out["paraphrase"]: invalid=True; continue
+        p=clean_text(e.get("phrase"),60)
+        # Small isolated candidate quote only; never accumulate a transcript.
+        out["phrase"]=p if 0<len(p)<=10 and out["wordingBasis"]=="screen_audio_agree" and out["speechKind"]=="speech" and not out["uncertainty"] else ""
+        evidence.append({"startSec":s,"endSec":t,**out,"verification":"model_candidate"})
+    evidence.sort(key=lambda e:(e["startSec"],e["endSec"]))
+    coverage=[]; gaps=[]
+    for s,t in expected:
+        c=coverage_by.get((s,t)); reasons=[]
+        if not c:
+            c={}; reasons.append("coverage_missing_or_duplicate")
+        frames=c.get("frames","unavailable"); audio=c.get("audio","unavailable"); dialogue=c.get("dialogue","uncertain")
+        if frames!="readable": reasons.append("frames_unconfirmed")
+        if audio!="clear": reasons.append("audio_unconfirmed")
+        if dialogue not in ("present","none"): reasons.append("dialogue_uncertain")
+        ev=[e for e in evidence if e["startSec"]<t and e["endSec"]>s]
+        if dialogue=="present" and not ev: reasons.append("dialogue_without_evidence")
+        if dialogue=="none" and any(e["speechKind"]!="action" for e in ev): reasons.append("dialogue_conflict")
+        if any(e["speakerBasis"]!="screen_label" and e["speechKind"]!="action" for e in ev): reasons.append("speaker_unconfirmed")
+        if any(e["wordingBasis"]!="screen_audio_agree" and e["speechKind"]!="action" for e in ev): reasons.append("wording_unconfirmed")
+        if any(e["uncertainty"] for e in ev): reasons.append("model_uncertainty")
+        note=clean_text(c.get("note"),180)
+        if note: reasons.append("model_note")
+        if invalid: reasons.append("invalid_evidence_range_or_shape")
+        coverage.append({"startSec":s,"endSec":t,"frames":frames if frames in ("readable","unclear","unavailable") else "unavailable",
+                         "audio":audio if audio in ("clear","unclear","unavailable") else "unavailable","dialogue":dialogue if dialogue in ("present","none","uncertain") else "uncertain","note":note})
+        if reasons: gaps.append({"startSec":s,"endSec":t,"reasons":sorted(set(reasons))})
+    return {"coverage":coverage,"evidence":evidence,"gaps":gaps,"status":"needs_recheck" if gaps else "model_reviewed"}
+
+def cap_phrases(draft):
+    # A strict per-video limit for isolated non-lyric wording examples.
+    remaining=30; n=0
+    for w in sorted(draft["windows"].values(),key=lambda w:w["startSec"]):
+        for e in w.get("evidence",[]):
+            p=e.get("phrase","")
+            if p and len(p)<=remaining and n<3: remaining-=len(p); n+=1
+            else: e["phrase"]=""
+
+def draft_status(draft):
+    intervals=windows(draft["durationSeconds"])
+    seen=draft["windows"]
+    missing=[{"startSec":w["startSec"],"endSec":w["endSec"],"reasons":["not_processed"]} for w in intervals if str(w["startSec"]) not in seen or not seen[str(w["startSec"])].get("coverage")]
+    gaps=[g for g in missing if not seen.get(str(g["startSec"]),{}).get("gaps")]+[g for w in seen.values() for g in w.get("gaps",[])]
+    draft["gaps"]=sorted(gaps,key=lambda g:g["startSec"])
+    draft["status"]="partial" if missing or gaps else "model_reviewed_needs_human_review"
+    draft["processedSeconds"]=sum(w["endSec"]-w["startSec"] for w in intervals if seen.get(str(w["startSec"]),{}).get("coverage"))
+    cap_phrases(draft)
+
+def empty_draft(v):
+    return {"schemaVersion":1,"videoId":v["videoId"],"title":v["title"],"durationSeconds":v["durationSeconds"],
+            "category":v["category"],"url":v["url"],"model":MODEL,"parserVersion":VERSION,"windows":{},"status":"partial"}
+
+def reserve(path,video_seconds,clip_seconds,max_requests,max_seconds):
+    ledger=read(path,{})
+    if ledger.get("quotaDate")!=day(): ledger={"quotaDate":day(),"requests":0,"reservedVideoSeconds":0,"requestedClipSeconds":0}
+    if ledger["requests"]>=max_requests or ledger["reservedVideoSeconds"]+video_seconds>min(max_seconds,MAX_DAY_SECONDS): return False
+    ledger["requests"]+=1; ledger["reservedVideoSeconds"]+=video_seconds; ledger["requestedClipSeconds"]+=clip_seconds
+    write(path,ledger); return True
+
+def run(root, youtube, gemini, *, max_requests=8, max_seconds=28800, smoke=False):
+    inv_path=root/"inventory.json"; latest_path=root/"run-latest.json"; ledger_path=root/"quota.json"
+    old=read(inv_path,{"schemaVersion":1,"videos":[]})
+    report={"schemaVersion":1,"startedAt":now(),"parserVersion":VERSION,"model":MODEL,
+            "inventoryStatus":"not_run","analysisStatus":"not_run","attempted":0,"saved":0,"errors":[]}
+    if gemini: report["model"]=gemini.model
+    try:
+        if youtube:
+            inv=inventory_scan(youtube,old)
+            write(inv_path,inv); report["inventoryStatus"]=inv["scan"]["status"]; report["videoCount"]=len(inv["videos"])
+        else:
+            inv=old; report["inventoryStatus"]="missing_youtube_key"
+        if not gemini:
+            report["analysisStatus"]="not_enabled_or_key_missing"; return report
+        if report["inventoryStatus"]!="complete":
+            report["analysisStatus"]="inventory_not_complete"; return report
+        rows=[v for v in inv["videos"] if v.get("availability")=="public" and v.get("durationSeconds") and not v.get("possibleClip")]
+        if smoke: rows=[v for v in rows if v["videoId"]==PILOT]
+        # Pilot first; then known commu before unknown candidates, newest first.
+        rows.sort(key=lambda v:(v["videoId"]!=PILOT,v["category"]=="unknown"))
+        tasks=[]; deferred=[]
+        for v in rows:
+            if v["durationSeconds"]>max_seconds:
+                deferred.append({"videoId":v["videoId"],"reason":"source_duration_exceeds_local_budget"})
+                continue
+            p=root/"drafts"/(v["videoId"]+".json")
+            d=read(p,empty_draft(v))
+            if d["durationSeconds"]!=v["durationSeconds"]:
+                deferred.append({"videoId":v["videoId"],"reason":"duration_changed_needs_review"}); continue
+            for w in windows(v["durationSeconds"]):
+                prior=d["windows"].get(str(w["startSec"]),{})
+                attempts=prior.get("attempts",[])
+                last=attempts[-1] if attempts else {}
+                transient=last.get("status")=="failed" and any(last.get("reason","").endswith(f"({code})") for code in (502,503,504))
+                # Only one explicitly requested smoke retry on a provider 5xx on the same day.
+                retry_smoke=smoke and transient and len(attempts)==1
+                if prior.get("status")=="model_reviewed" or len(attempts)>=MAX_ATTEMPTS or (prior.get("lastAttemptDay")==day() and not retry_smoke): continue
+                tasks.append((bool(prior.get("coverage")) and not retry_smoke,v,p,w))
+        tasks.sort(key=lambda t:t[0]) # first pass before retries; no silent deletion of gaps
+        report["queuedWindows"]=len(tasks); report["deferred"]=deferred
+        if smoke: tasks=tasks[:1]
+        else:
+            # Reserve one opportunity for recheck per run even with large new backlog.
+            retry=next((t for t in tasks if t[0]),None)
+            if retry: tasks.remove(retry); tasks.insert(0,retry)
+        report["analysisStatus"]="no_pending_windows" if not tasks else "running"
+        for retry,v,p,w in tasks:
+            d=read(p,empty_draft(v)); key=str(w["startSec"]); prior=d["windows"].get(key,{})
+            # Conservative: provider may count full source duration even when clipped.
+            if not reserve(ledger_path,v["durationSeconds"],w["clipEndSec"]-w["clipStartSec"],max_requests,max_seconds):
+                report["analysisStatus"]="local_budget_reached"; break
+            report["attempted"]+=1
+            attempt={"at":now(),"quotaDate":day(),"model":gemini.model,"fps":3 if retry else 2}
+            try:
+                extracted=validate_result(gemini.analyze(v,w,retry),w)
+                attempt["status"]=extracted["status"]
+                # Do not replace a prior observation with a worse retry; retain attempt summaries.
+                if prior.get("coverage") and len(prior.get("gaps",[]))<=len(extracted["gaps"]):
+                    attempt["status"]="retry_not_improved"
+                    merged=dict(prior)
+                else: merged={**w,**extracted}
+                report["saved"]+=1
+            except ApiFailure as exc:
+                attempt["status"]="failed"; attempt["reason"]=str(exc)
+                merged=dict(prior) if prior.get("coverage") else {**w,"status":"failed","gaps":[{"startSec":w["startSec"],"endSec":w["endSec"],"reasons":[exc.reason]}]}
+                report["errors"].append({"videoId":v["videoId"],"startSec":w["startSec"],"reason":str(exc)})
+            merged["attempts"]=[*prior.get("attempts",[]),attempt]; merged["lastAttemptDay"]=day()
+            d["windows"][key]=merged; d["model"]=gemini.model; draft_status(d); write(p,d)
+            if attempt["status"]=="failed": report["analysisStatus"]="stopped_on_error"; break
+        if report["analysisStatus"]=="running": report["analysisStatus"]="batch_finished"
+        return report
+    finally:
+        report["finishedAt"]=now()
+        report["quota"]=read(ledger_path,{})
+        report["drafts"]=[]
+        for p in sorted((root/"drafts").glob("*.json")):
+            d=read(p,{})
+            report["drafts"].append({k:d.get(k) for k in ("videoId","title","category","durationSeconds","processedSeconds","status")}|{"gapCount":len(d.get("gaps",[]))})
+        write(latest_path,report)
+
+def choose_model(root):
+    previous=read(root/"run-latest.json",{})
+    if previous.get("model")==FALLBACK_MODEL:
+        return FALLBACK_MODEL
+    if previous.get("quota",{}).get("requests",0)>=2 and any(e.get("reason","").endswith("(503)") for e in previous.get("errors",[])):
+        return FALLBACK_MODEL
+    return MODEL
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--root",type=Path,default=ROOT)
+    parser.add_argument("--smoke",action="store_true",help="one window of pilot, not complete analysis")
+    parser.add_argument("--max-requests",type=int,default=8)
+    parser.add_argument("--max-seconds",type=int,default=MAX_DAY_SECONDS)
+    args=parser.parse_args()
+    if not 1<=args.max_requests<=100 or not 1<=args.max_seconds<=MAX_DAY_SECONDS: parser.error("invalid local budget")
+    yt=os.environ.get("YOUTUBE_API_KEY"); key=os.environ.get("GEMINI_API_KEY")
+    # This is an operator attestation, not an API-side billing check.
+    free=os.environ.get("COMMU_FREE_TIER_CONFIRMED","").lower()=="true"
+    report=run(args.root,YouTube(yt) if yt else None,Gemini(key,choose_model(args.root)) if key and free else None,
+               max_requests=2 if args.smoke else args.max_requests,max_seconds=args.max_seconds,smoke=args.smoke)
+    print(json.dumps({k:report[k] for k in ("inventoryStatus","analysisStatus","attempted","saved","errors")},ensure_ascii=False))
+    return 0 if report["inventoryStatus"]=="complete" and not report["errors"] else 1
+
+if __name__=="__main__": sys.exit(main())
