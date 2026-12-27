@@ -194,7 +194,8 @@
           "speechKind": "speech",
           "phraseKind": "none",
           "phrase": "",
-          "verification": "model_candidate"
+          "verification": "model_candidate",
+          "reviewHold": "attribution_conflict"
         },
         {
           "startSec": 100,
@@ -237,9 +238,17 @@
           "verification": "model_candidate"
         }
       ],
-      "gaps": [],
+      "gaps": [
+        {
+          "startSec": 90,
+          "endSec": 100,
+          "reasons": [
+            "attribution_conflict"
+          ]
+        }
+      ],
       "wordingVersion": 2,
-      "status": "model_reviewed",
+      "status": "needs_recheck",
       "attempts": [
         {
           "at": "2026-12-27T19:27:35+00:00",
@@ -371,7 +380,8 @@
           "speechKind": "speech",
           "phraseKind": "none",
           "phrase": "",
-          "verification": "model_candidate"
+          "verification": "model_candidate",
+          "reviewHold": "attribution_conflict"
         },
         {
           "startSec": 190,
@@ -391,7 +401,8 @@
           "speechKind": "speech",
           "phraseKind": "none",
           "phrase": "",
-          "verification": "model_candidate"
+          "verification": "model_candidate",
+          "reviewHold": "attribution_conflict"
         },
         {
           "startSec": 200,
@@ -411,7 +422,8 @@
           "speechKind": "speech",
           "phraseKind": "none",
           "phrase": "",
-          "verification": "model_candidate"
+          "verification": "model_candidate",
+          "reviewHold": "attribution_conflict"
         },
         {
           "startSec": 210,
@@ -431,7 +443,8 @@
           "speechKind": "speech",
           "phraseKind": "none",
           "phrase": "",
-          "verification": "model_candidate"
+          "verification": "model_candidate",
+          "reviewHold": "attribution_conflict"
         },
         {
           "startSec": 220,
@@ -451,7 +464,8 @@
           "speechKind": "speech",
           "phraseKind": "none",
           "phrase": "",
-          "verification": "model_candidate"
+          "verification": "model_candidate",
+          "reviewHold": "attribution_conflict"
         },
         {
           "startSec": 230,
@@ -471,7 +485,8 @@
           "speechKind": "speech",
           "phraseKind": "none",
           "phrase": "",
-          "verification": "model_candidate"
+          "verification": "model_candidate",
+          "reviewHold": "attribution_conflict"
         }
       ],
       "gaps": [
@@ -515,6 +530,48 @@
           "endSec": 240,
           "reasons": [
             "model_note"
+          ]
+        },
+        {
+          "startSec": 180,
+          "endSec": 190,
+          "reasons": [
+            "attribution_conflict"
+          ]
+        },
+        {
+          "startSec": 190,
+          "endSec": 200,
+          "reasons": [
+            "attribution_conflict"
+          ]
+        },
+        {
+          "startSec": 200,
+          "endSec": 210,
+          "reasons": [
+            "attribution_conflict"
+          ]
+        },
+        {
+          "startSec": 210,
+          "endSec": 220,
+          "reasons": [
+            "attribution_conflict"
+          ]
+        },
+        {
+          "startSec": 220,
+          "endSec": 230,
+          "reasons": [
+            "attribution_conflict"
+          ]
+        },
+        {
+          "startSec": 230,
+          "endSec": 240,
+          "reasons": [
+            "attribution_conflict"
           ]
         }
       ],
@@ -676,7 +733,8 @@
           "speechKind": "speech",
           "phraseKind": "none",
           "phrase": "",
-          "verification": "model_candidate"
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
         },
         {
           "startSec": 273,
@@ -696,7 +754,8 @@
           "speechKind": "speech",
           "phraseKind": "none",
           "phrase": "",
-          "verification": "model_candidate"
+          "verification": "model_candidate",
+          "reviewHold": "attribution_conflict"
         },
         {
           "startSec": 278,
@@ -716,7 +775,8 @@
           "speechKind": "speech",
           "phraseKind": "none",
           "phrase": "",
-          "verification": "model_candidate"
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
         },
         {
           "startSec": 290,
@@ -736,7 +796,8 @@
           "speechKind": "speech",
           "phraseKind": "none",
           "phrase": "",
-          "verification": "model_candidate"
+          "verification": "model_candidate",
+          "reviewHold": "attribution_conflict"
         }
       ],
       "gaps": [
@@ -745,6 +806,34 @@
           "endSec": 300,
           "reasons": [
             "wording_sample_missing"
+          ]
+        },
+        {
+          "startSec": 269,
+          "endSec": 273,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 278,
+          "endSec": 290,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 273,
+          "endSec": 278,
+          "reasons": [
+            "attribution_conflict"
+          ]
+        },
+        {
+          "startSec": 290,
+          "endSec": 300,
+          "reasons": [
+            "attribution_conflict"
           ]
         }
       ],
@@ -774,6 +863,13 @@
       ]
     },
     {
+      "startSec": 90,
+      "endSec": 100,
+      "reasons": [
+        "attribution_conflict"
+      ]
+    },
+    {
       "startSec": 120,
       "endSec": 180,
       "reasons": [
@@ -788,10 +884,24 @@
       ]
     },
     {
+      "startSec": 180,
+      "endSec": 190,
+      "reasons": [
+        "attribution_conflict"
+      ]
+    },
+    {
       "startSec": 190,
       "endSec": 200,
       "reasons": [
         "model_note"
+      ]
+    },
+    {
+      "startSec": 190,
+      "endSec": 200,
+      "reasons": [
+        "attribution_conflict"
       ]
     },
     {
@@ -802,10 +912,24 @@
       ]
     },
     {
+      "startSec": 200,
+      "endSec": 210,
+      "reasons": [
+        "attribution_conflict"
+      ]
+    },
+    {
       "startSec": 210,
       "endSec": 220,
       "reasons": [
         "model_note"
+      ]
+    },
+    {
+      "startSec": 210,
+      "endSec": 220,
+      "reasons": [
+        "attribution_conflict"
       ]
     },
     {
@@ -816,6 +940,13 @@
       ]
     },
     {
+      "startSec": 220,
+      "endSec": 230,
+      "reasons": [
+        "attribution_conflict"
+      ]
+    },
+    {
       "startSec": 230,
       "endSec": 240,
       "reasons": [
@@ -823,10 +954,45 @@
       ]
     },
     {
+      "startSec": 230,
+      "endSec": 240,
+      "reasons": [
+        "attribution_conflict"
+      ]
+    },
+    {
       "startSec": 240,
       "endSec": 300,
       "reasons": [
         "wording_sample_missing"
+      ]
+    },
+    {
+      "startSec": 269,
+      "endSec": 273,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 273,
+      "endSec": 278,
+      "reasons": [
+        "attribution_conflict"
+      ]
+    },
+    {
+      "startSec": 278,
+      "endSec": 290,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 290,
+      "endSec": 300,
+      "reasons": [
+        "attribution_conflict"
       ]
     },
     {

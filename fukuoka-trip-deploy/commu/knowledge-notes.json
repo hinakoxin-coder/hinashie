@@ -47,6 +47,32 @@
       ],
       "updatedAt": "2026-12-28",
       "reviewStatus": "candidate"
+    },
+    {
+      "id": "saki-ume-sister-hif",
+      "title": "佑芽が呼ぶ「お姉ちゃん」と、咲季が語る姉の意地",
+      "summary": "佑芽は咲季に飛びつくとき、姉への呼びかけを長く伸ばす。対する咲季は、身体能力ではすでに妹に追い越されたと認めたうえで、姉としての意地でついてきたと語る。佑芽には甘えるときの呼び名、咲季には背伸びしてでも妹に応えたい自分を語る言葉、と読める。呼び始めた時期はこの場面だけでは分からない。",
+      "topic": "address",
+      "characterIds": [
+        "saki",
+        "ume"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:T5i_EWtQZjM:0:0",
+          "fingerprint": "a44e0ebc5a0f6e8c"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:60:7",
+          "fingerprint": "3a08d7c2f88f17d0"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:60:11",
+          "fingerprint": "e1910c30daf06dee"
+        }
+      ],
+      "updatedAt": "2026-12-28",
+      "reviewStatus": "candidate"
     }
   ]
 }

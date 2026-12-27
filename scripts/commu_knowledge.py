@@ -51,6 +51,7 @@ def generate(root=ROOT):
   d=read(p,{});vid=d["videoId"]
   for k,w in d.get("windows",{}).items():
    for i,e in enumerate(w.get("evidence",[])):
+    if e.get("reviewHold"):continue
     ambiguous="high" if e.get("uncertainty") or e.get("wordingBasis") in ("unclear","conflict") or e.get("speakerBasis")=="unclear" or any(g["startSec"]<e["endSec"] and g["endSec"]>e["startSec"] for g in w.get("gaps",[])) else "low" if e.get("wordingBasis")=="screen_audio_agree" and e.get("speakerBasis")=="screen_label" else "medium"
     rows.append(row({"id":f"draft:{vid}:{k}:{i}","videoId":vid,"title":d["title"],"category":d.get("category"),"publishedDate":inventory.get(vid,{}).get("publishedAt","")[:10],"startSec":e["startSec"],"endSec":e["endSec"],"speakerId":exact(e.get("speaker")),"targetIds":list(filter(None,[exact(e.get("target"))])),"mentionedIds":mentions(e.get("mentioned")),"speakerName":e.get("speaker"),"targetName":e.get("target"),"mentionedName":e.get("mentioned"),"text":e["paraphrase"],"scene":e.get("scene"),"storyTime":e.get("storyTime"),"location":e.get("location"),"phrase":e.get("phrase"),"phraseKind":e.get("phraseKind"),"wordingBasis":e.get("wordingBasis"),"speakerBasis":e.get("speakerBasis"),"tone":e.get("tone"),"verification":"candidate","ambiguity":ambiguous,"tags":[]}))
  return {"schemaVersion":1,"topics":[{"id":k,"label":v[0]} for k,v in TOPICS.items()],"rows":rows}

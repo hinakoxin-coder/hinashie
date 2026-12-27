@@ -42,7 +42,7 @@
       "processedSeconds": 180,
       "status": "partial",
       "updatedAt": "2026-12-27T20:04:22+00:00",
-      "gapCount": 15,
+      "gapCount": 26,
       "participantRefs": [
         {
           "startSec": 60,
@@ -63,12 +63,6 @@
           "mentioned": "花海咲季"
         },
         {
-          "startSec": 90,
-          "speaker": "美鈴",
-          "target": "プロデューサー",
-          "mentioned": "花海咲季"
-        },
-        {
           "startSec": 100,
           "speaker": "美鈴",
           "target": "プロデューサー",
@@ -79,42 +73,6 @@
           "speaker": "美鈴",
           "target": "プロデューサー",
           "mentioned": "花海咲季"
-        },
-        {
-          "startSec": 180,
-          "speaker": "愁佳",
-          "target": "プロデューサー",
-          "mentioned": "自身の悩み"
-        },
-        {
-          "startSec": 190,
-          "speaker": "愁佳",
-          "target": "プロデューサー",
-          "mentioned": "あなたの歌"
-        },
-        {
-          "startSec": 200,
-          "speaker": "愁佳",
-          "target": "プロデューサー",
-          "mentioned": "感謝の言葉"
-        },
-        {
-          "startSec": 210,
-          "speaker": "美鈴",
-          "target": "プロデューサー",
-          "mentioned": "愁佳の歌の使われ方"
-        },
-        {
-          "startSec": 220,
-          "speaker": "美鈴",
-          "target": "プロデューサー",
-          "mentioned": "他のファンの様子"
-        },
-        {
-          "startSec": 230,
-          "speaker": "美鈴",
-          "target": "自身",
-          "mentioned": "自分の歌の在り方"
         },
         {
           "startSec": 241,
@@ -133,30 +91,6 @@
           "speaker": "美鈴",
           "target": "咲季先輩、皆さん",
           "mentioned": "自分のファン、眠れるララバイ、自分の歌"
-        },
-        {
-          "startSec": 269,
-          "speaker": "音葉",
-          "target": "美鈴、稔仁先輩",
-          "mentioned": "こっち"
-        },
-        {
-          "startSec": 273,
-          "speaker": "美鈴",
-          "target": "稔仁先輩",
-          "mentioned": "お礼、急な呼び出し"
-        },
-        {
-          "startSec": 278,
-          "speaker": "稔仁",
-          "target": "美鈴",
-          "mentioned": "キミ、トップアイドル、SyngUp!"
-        },
-        {
-          "startSec": 290,
-          "speaker": "美鈴",
-          "target": "稔仁",
-          "mentioned": "わたしと同期"
         }
       ]
     },
@@ -168,7 +102,7 @@
       "processedSeconds": 180,
       "status": "partial",
       "updatedAt": "2026-12-27T20:04:38+00:00",
-      "gapCount": 33,
+      "gapCount": 42,
       "participantRefs": [
         {
           "startSec": 0,
@@ -337,60 +271,6 @@
           "speaker": "咲季",
           "target": "佑芽",
           "mentioned": "佑芽"
-        },
-        {
-          "startSec": 120,
-          "speaker": "咲季",
-          "target": "佐芽",
-          "mentioned": "佐芽の身体"
-        },
-        {
-          "startSec": 126,
-          "speaker": "佐芽",
-          "target": "咲季",
-          "mentioned": "勝負への挑み方"
-        },
-        {
-          "startSec": 132,
-          "speaker": "咲季",
-          "target": "佐芽",
-          "mentioned": "勝負への返答"
-        },
-        {
-          "startSec": 138,
-          "speaker": "佐芽",
-          "target": "咲季",
-          "mentioned": "納得と用事"
-        },
-        {
-          "startSec": 144,
-          "speaker": "佐芽",
-          "target": "咲季",
-          "mentioned": "優勝の祝福"
-        },
-        {
-          "startSec": 152,
-          "speaker": "咲季",
-          "target": "佐芽",
-          "mentioned": "感謝と戦績"
-        },
-        {
-          "startSec": 160,
-          "speaker": "佐芽",
-          "target": "咲季",
-          "mentioned": "初めての抜きつ抜かれつ"
-        },
-        {
-          "startSec": 168,
-          "speaker": "佐芽",
-          "target": "咲季",
-          "mentioned": "夢"
-        },
-        {
-          "startSec": 174,
-          "speaker": "佐芽",
-          "target": "咲季",
-          "mentioned": "トップアイドルになる夢"
         }
       ]
     },
@@ -630,7 +510,7 @@
       "processedSeconds": 180,
       "status": "partial",
       "updatedAt": "2026-12-27T20:04:30+00:00",
-      "gapCount": 9,
+      "gapCount": 10,
       "participantRefs": [
         {
           "startSec": 0,
@@ -703,12 +583,6 @@
           "speaker": "リーリヤ",
           "target": "手毬",
           "mentioned": "手入れ"
-        },
-        {
-          "startSec": 85,
-          "speaker": "莉央",
-          "target": "清夏、ことね",
-          "mentioned": "帰り"
         },
         {
           "startSec": 91,
@@ -822,44 +696,8 @@
       "processedSeconds": 180,
       "status": "partial",
       "updatedAt": "2026-12-27T20:04:16+00:00",
-      "gapCount": 75,
+      "gapCount": 82,
       "participantRefs": [
-        {
-          "startSec": 1,
-          "speaker": "プロデューサー",
-          "target": "氷渡香名江",
-          "mentioned": "氷渡香名江"
-        },
-        {
-          "startSec": 15,
-          "speaker": "村雨愁佳",
-          "target": "プロデューサー",
-          "mentioned": "氷渡香名江"
-        },
-        {
-          "startSec": 26,
-          "speaker": "プロデューサー",
-          "target": "村雨愁佳",
-          "mentioned": ""
-        },
-        {
-          "startSec": 29,
-          "speaker": "村雨愁佳",
-          "target": "プロデューサー",
-          "mentioned": "氷渡香名江"
-        },
-        {
-          "startSec": 41,
-          "speaker": "村雨愁佳",
-          "target": "プロデューサー",
-          "mentioned": "氷渡香名江"
-        },
-        {
-          "startSec": 54,
-          "speaker": "プロデューサー",
-          "target": "村雨愁佳",
-          "mentioned": "氷渡香名江"
-        },
         {
           "startSec": 60,
           "speaker": "千奈",
@@ -907,12 +745,6 @@
           "speaker": "千奈",
           "target": "プロデューサー",
           "mentioned": "わたくしたち"
-        },
-        {
-          "startSec": 141,
-          "speaker": "篠名江",
-          "target": "お嬢様",
-          "mentioned": "お嬢様"
         },
         {
           "startSec": 147,

@@ -446,7 +446,8 @@
           "speechKind": "speech",
           "phraseKind": "none",
           "phrase": "",
-          "verification": "model_candidate"
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
         },
         {
           "startSec": 91,
@@ -569,9 +570,17 @@
           "verification": "model_candidate"
         }
       ],
-      "gaps": [],
+      "gaps": [
+        {
+          "startSec": 85,
+          "endSec": 91,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
       "wordingVersion": 2,
-      "status": "model_reviewed",
+      "status": "needs_recheck",
       "attempts": [
         {
           "at": "2026-12-27T20:00:33+00:00",
@@ -930,6 +939,13 @@
       "endSec": 60,
       "reasons": [
         "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 85,
+      "endSec": 91,
+      "reasons": [
+        "unresolved_speaker"
       ]
     },
     {

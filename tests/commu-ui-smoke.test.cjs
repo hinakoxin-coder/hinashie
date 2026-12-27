@@ -160,10 +160,12 @@ test("screen wording is separate from summaries and searchable by exact phrase a
  const view=await render("?draft="+id,fixture);
  assert.equal(cls(view.app,"commu-wording").length,1);
  assert.ok(view.app.textContent.includes("画面のみ"));
+ assert.ok(view.app.walk().some(e=>e.id==="line-61"));
  const row={...ev,id:"test",videoId:id,title:"テスト",verification:"candidate",targetIds:[],mentionedIds:[],tags:[],topics:[]};
  for(const q of [ev.phrase,ev.tone]){
    const result=await render("?view=knowledge&phrases=1&q="+encodeURIComponent(q),{"commu/knowledge-index.json":{topics:[],rows:[row,{...row,id:"test2",wordingBasis:"audio_only"}]}});
    assert.equal(cls(result.app,"commu-wording").length,1);
+   assert.ok(result.app.walk().some(e=>e.href==="story-lab.html?draft="+id+"#line-61"));
    assert.equal(cls(result.app,"commu-evidence").length,1);
  }
 });

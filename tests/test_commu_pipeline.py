@@ -168,6 +168,12 @@ class TestPipeline(unittest.TestCase):
         raw["coverage"][0]["missingDetail"]="話者名の一部が隠れた"
         self.assertFalse(m.validate_result(raw,w)["evidence"][0]["phrase"])
         self.assertNotIn("村雨",m.build_prompt(video(),w))
+    def test_unmatched_name_is_retained_for_review_not_profile(self):
+        w=m.windows(645)[0];checked=m.validate_result(result(w),w)
+        m.check_speakers(checked,[{"name":"別の名前","aliases":[]}])
+        self.assertEqual(checked["status"],"needs_recheck")
+        self.assertEqual(checked["evidence"][0]["speaker"],"架空テスト人物")
+        self.assertFalse(m.draft_summary({"windows":{"0":checked}})["participantRefs"])
     def test_short_interval_of_long_video_fits(self):
         with tempfile.TemporaryDirectory() as d:
             r=m.run(Path(d),FakeYT(),FakeGemini(),max_seconds=63)

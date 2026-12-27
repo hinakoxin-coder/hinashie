@@ -150,3 +150,8 @@
 .commu-wording{display:grid;gap:3px;margin:10px 0;padding:10px 14px;border-left:3px solid #58a6ce;background:#eff8fd;border-radius:0 10px 10px 0;overflow-wrap:anywhere}
 .commu-wording>span{color:#356080;font-size:12px;font-weight:600}
 .commu-wording>strong{font-size:1.08rem;white-space:pre-wrap;line-height:1.65;color:#163956}
+
+.commu-speech-detail{font-size:13px;color:var(--blue);margin:6px 0}
+.commu-speech-detail summary{cursor:pointer;width:fit-content;padding:3px 0}
+.commu-evidence[id^="line-"]{scroll-margin-top:105px}
+.commu-evidence[id^="line-"]:target{outline:2px solid #58a6ce;background:#f5fbff}

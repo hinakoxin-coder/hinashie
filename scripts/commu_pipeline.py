@@ -235,7 +235,7 @@ def build_prompt(video, w, recheck=False):
     expected=[(a-off,b-off) for a,b in bins(w)]
     return f"""学園アイドルマスターのコミュの根拠を抽出する。これは {w['clipStartSec']}〜{w['clipEndSec']} 秒の映像と音声。
 対象はクリップ内相対秒 {w['startSec']-off}〜{w['endSec']-off}、周辺3秒は話の文脈だけ。
-自由記述は全て日本語。coverage.missingDetailとuncertaintyは実際の欠落・読めない文字・矛盾だけを記入し、問題がなければ必ず空文字。場面の説明や要約はここに書かない。
+自由記述は全て日本語。paraphraseは発言内容の短い要旨とし、台詞の原文を引用しない。coverage.missingDetailとuncertaintyは実際の欠落・読めない文字・矛盾だけを記入し、問題がなければ必ず空文字。場面の説明や要約はここに書かない。
 必ず相対秒（クリップ冒頭0秒）で記録。coverageは正確に次の区間を全て返す: {expected}。
 映像の名前表示・セリフ欄・表情・動作と音声を照合。各発言や描写の要旨を細かく分ける。
 話者名は画面表示を優先、外見だけで確定しない。表示された名前が判読できない場合は話者を不明とし、推測で既知人物に寄せない。話者名を勝手にフルネームに補わず、毎回、現在のゲーム画面の話者ラベルをそのまま読む。別の発言者や言及先を混同しない。相手・言及欄は可能なら表示名そのものを記載し、呼称や一人称は発言要旨に残す。相手、言及、場所、作中時点、否定、推量、程度、冗談、口調、誰の認識かを保持。
@@ -470,13 +470,25 @@ def validate_result(raw,w):
         gaps.append({"startSec":a,"endSec":b,"reasons":["wording_sample_missing"]})
     return {"coverage":coverage,"evidence":evidence,"gaps":gaps,"wordingVersion":2,"status":"needs_recheck" if gaps else "model_reviewed"}
 
+def check_speakers(extracted,people):
+    if not people: return
+    known={"".join(x.split()) for c in people for x in [c["name"],*c.get("aliases",[])]}
+    for e in extracted.get("evidence",[]):
+        if e["speechKind"]!="speech":continue
+        if "".join(e["speaker"].split()) in known:continue
+        # Keep ambiguous OCR, including possible unregistered characters, for later review.
+        e["reviewHold"]="unresolved_speaker"
+        extracted["status"]="needs_recheck"
+        gap={"startSec":e["startSec"],"endSec":e["endSec"],"reasons":["unresolved_speaker"]}
+        if gap not in extracted["gaps"]: extracted["gaps"].append(gap)
+
 def prefer_retry(prior,new):
     if not prior.get("coverage"):return True
     # Preserve prior evidence when a retry is empty, less complete, or loses an excerpt.
     before=prior.get("evidence",[])
     after=new.get("evidence",[])
     if before and not after:return False
-    if any(e.get("phrase") for e in before) and not any(e.get("phrase") for e in after):return False
+    if any(e.get("phrase") and not e.get("reviewHold") for e in before) and not any(e.get("phrase") and not e.get("reviewHold") for e in after):return False
     def issues(w):
         return sum(len([r for r in g["reasons"] if r!="wording_sample_missing"]) for g in w.get("gaps",[]))
     return (issues(new),not any(e.get("phrase") for e in after),-len(after)) < (issues(prior),not any(e.get("phrase") for e in before),-len(before))
@@ -486,6 +498,7 @@ def draft_summary(d):
     refs=[]
     for w in d.get("windows",{}).values():
         for e in w.get("evidence",[]):
+            if e.get("reviewHold"):continue
             refs.append({"startSec":e["startSec"],"speaker":e.get("speaker",""),"target":e.get("target",""),"mentioned":e.get("mentioned","")})
     return {k:d.get(k) for k in ("videoId","title","category","durationSeconds","processedSeconds","status","updatedAt")}|{"gapCount":len(d.get("gaps",[])),"participantRefs":refs}
 
@@ -581,6 +594,7 @@ def run(root, youtube, gemini, *, max_requests=None, max_seconds=MAX_DAY_SECONDS
         active=read(ledger_path,{})
         if active.get("quotaDate")==quota_day and active.get("providerDailyLimit"):
             report["analysisStatus"]="provider_daily_limit";return report
+        people=read(root/"characters.json",{}).get("characters",[])
         touched=set()
         for retry,v,p,w in tasks:
             if day()!=quota_day or (max_runtime is not None and time.monotonic()-started>=max_runtime):
@@ -598,6 +612,7 @@ def run(root, youtube, gemini, *, max_requests=None, max_seconds=MAX_DAY_SECONDS
             attempt={"at":now(),"quotaDate":day(),"parserVersion":VERSION,"model":gemini.model,"transport":getattr(gemini,"transport","interactions"),"fps":3 if retry else 2}
             try:
                 extracted=validate_result(gemini.analyze(v,w,retry),w)
+                check_speakers(extracted,people)
                 attempt["status"]=extracted["status"]
                 # Do not replace a prior observation with a worse retry; retain attempt summaries.
                 if not prefer_retry(prior,extracted):
@@ -612,7 +627,7 @@ def run(root, youtube, gemini, *, max_requests=None, max_seconds=MAX_DAY_SECONDS
                     report["saved"]+=1
                     touched.add(v["videoId"])
                     report["updatedVideos"]=len(touched)
-                    report["wordingSamples"]=report.get("wordingSamples",0)+sum(bool(e.get("phrase")) for e in merged["evidence"])
+                    report["wordingSamples"]=report.get("wordingSamples",0)+sum(bool(e.get("phrase")) and not e.get("reviewHold") for e in merged["evidence"])
             except ApiFailure as exc:
                 attempt["status"]="failed"; attempt["reason"]=str(exc)
                 merged=dict(prior) if prior.get("coverage") else {**w,"status":"failed","gaps":[{"startSec":w["startSec"],"endSec":w["endSec"],"reasons":[exc.reason]}]}
