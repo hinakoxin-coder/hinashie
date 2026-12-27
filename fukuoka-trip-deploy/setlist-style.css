@@ -515,3 +515,10 @@ body.sl-drag-active *{-webkit-user-select:none!important;user-select:none!import
     cursor:pointer;
   }
 }
+
+
+/* Shared event selector for every setlist prediction event. */
+.sl-event-picker{display:grid;gap:7px;max-width:460px;margin:18px 0 12px}
+.sl-event-picker label{color:#d7edf8;font-size:12px;font-weight:800;letter-spacing:.06em}
+.sl-event-picker select{width:100%;min-height:46px;background:#f5f9ff;color:#203550;border:1px solid #a4c5d9;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:750}
+.sl-event-picker select:focus-visible{outline:3px solid #7dd8ed;outline-offset:2px}
