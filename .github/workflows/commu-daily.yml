@@ -45,8 +45,10 @@ jobs:
           COMMU_FREE_TIER_CONFIRMED: ${{ vars.COMMU_FREE_TIER_CONFIRMED || 'true' }}
           SMOKE: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.smoke) }}
         run: |
-          if [ "$SMOKE" = "true" ]; then
-            python scripts/commu_pipeline.py --smoke # one window, bounded retry / model fallback after provider 5xx
+          if [ "${{ github.event_name }}" = "push" ]; then
+            python scripts/commu_pipeline.py --diagnostic # one idempotent alternate-transport diagnostic
+          elif [ "$SMOKE" = "true" ]; then
+            python scripts/commu_pipeline.py --smoke
           else
             python scripts/commu_pipeline.py --max-requests 8 --max-seconds 28800
           fi
@@ -58,7 +60,7 @@ jobs:
           case "$TARGET_BRANCH" in main|feature/commu-story-db) ;; *) exit 1 ;; esac
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for path in inventory.json run-latest.json quota.json drafts; do
+          for path in inventory.json run-latest.json quota.json diagnostic.json drafts; do
             if [ -e "fukuoka-trip-deploy/commu/$path" ]; then
               git add "fukuoka-trip-deploy/commu/$path"
             fi
@@ -75,5 +77,6 @@ jobs:
           path: |
             fukuoka-trip-deploy/commu/run-latest.json
             fukuoka-trip-deploy/commu/quota.json
+            fukuoka-trip-deploy/commu/diagnostic.json
           if-no-files-found: warn
           retention-days: 14

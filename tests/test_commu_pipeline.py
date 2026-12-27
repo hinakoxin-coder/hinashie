@@ -145,6 +145,36 @@ class TestPipeline(unittest.TestCase):
             report["errors"]=[{"reason":"quota_or_rate_limit (429)"}]
             m.write(root/"run-latest.json",report)
             self.assertEqual(m.choose_model(root),m.MODEL)
+    def test_diagnostic_alternate_transport_once_and_preserve_history(self):
+        class Probe(FakeGemini):
+            model=m.FALLBACK_MODEL
+            def probe(self): return True
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            m.write(root/"inventory.json",m.inventory_scan(FakeYT(),{}))
+            r=m.run_diagnostic(root,Probe())
+            self.assertEqual(r["textStatus"],"passed")
+            self.assertEqual(r["videoStatus"],"passed")
+            self.assertEqual(m.read(root/"quota.json",{})["requests"],2)
+            self.assertEqual(m.read(root/"drafts"/(V+".json"),{})["processedSeconds"],60)
+            self.assertEqual(m.run_diagnostic(root,Probe()),r)
+            self.assertEqual(m.read(root/"quota.json",{})["requests"],2)
+    def test_diagnostic_stops_if_text_fails(self):
+        class Probe(FakeGemini):
+            def probe(self): raise m.ApiFailure(503,"temporary_unavailable")
+            def analyze(self,*a):raise AssertionError("video must not be called")
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);r=m.run_diagnostic(root,Probe())
+            self.assertEqual(r["textStatus"],"failed")
+            self.assertEqual(r["videoStatus"],"not_run")
+            self.assertEqual(m.read(root/"quota.json",{})["requests"],1)
+    def test_generate_content_contract(self):
+        w=m.windows(645)[0];raw=result(w)
+        with patch.object(m,"request_json",return_value={"candidates":[{"finishReason":"STOP","content":{"parts":[{"thought":True,"text":"internal"},{"text":m.json.dumps(raw)}]}}]}) as req:
+            self.assertEqual(m.GenerateContentGemini("FAKE",m.FALLBACK_MODEL).analyze(video(),w),raw)
+            p=req.call_args.kwargs["data"]["contents"][0]["parts"][0]
+            self.assertEqual(p["videoMetadata"]["contentLayers"],["FRAMES","AUDIO"])
+            self.assertEqual(p["mediaProcessing"],"STATIC")
     def test_request_contract(self):
         w=m.windows(645)[1];raw=result(w)
         with patch.object(m,"request_json",return_value={"status":"completed","steps":[{"type":"model_output","content":[{"type":"text","text":m.json.dumps(raw)}]}]}) as req:

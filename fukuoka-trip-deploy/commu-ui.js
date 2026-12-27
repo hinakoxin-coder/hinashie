@@ -16,7 +16,7 @@
   const empty=text=>$("div","commu-empty",text);
   const warning=text=>$("div","commu-warning",text);
   const meta=(...children)=>add($("div","commu-meta"),...children);
-  let catalog, people, episodes, personMap, episodeMap, catalogMap, inventory=null, runReport=null;
+  let catalog, people, episodes, personMap, episodeMap, catalogMap, inventory=null, runReport=null, diagnostic=null;
   const optionalJSON=async path=>{try{return await fetchJSON(path);}catch{return null;}};
   const gapLabels={not_processed:"未解析",coverage_missing_or_duplicate:"区間の記録欠落",frames_unconfirmed:"画面未確認",audio_unconfirmed:"音声未確認",dialogue_uncertain:"発言有無未確認",dialogue_without_evidence:"発言の根拠が不足",speaker_unconfirmed:"話者未確認",wording_unconfirmed:"セリフ照合未完了",model_uncertainty:"AI判定保留",model_note:"モデルからの注意",invalid_evidence_range_or_shape:"無効な証拠",dialogue_conflict:"発言判定の矛盾"};
   const gapCard=(videoId,g)=>add($("div","commu-gap"),link(M.time(g.startSec)+" – "+M.time(g.endSec),M.videoUrl(videoId,g.startSec),"commu-timestamp",true),para(g.reasons.map(r=>gapLabels[r]??r).join("／"),"commu-note"));
@@ -115,26 +115,45 @@
       section("収集元",add($("div","commu-panel"),link(catalog.sources[0].name,catalog.sources[0].url,"commu-source-link",true),note("チャンネルの収集範囲と作品全体のコミュ一覧は一致するとは限りません。"))));
   }
   function renderQueue(){
-    const area=$("div","commu-panel");
+    const area=$("div","commu-panel commu-queue");
     if(!inventory||!runReport){add(area,note("まだ日次収集の実行結果がありません。"));return section("自動収集・解析状況",area);}
-    const rows=inventory.videos??[], drafts=runReport.drafts??[];
-    add(area,meta(badge(inventory.scan?.status==="complete"?"投稿一覧を取得":"投稿一覧の取得が不完全"),$("span","","最終実行 "+(runReport.finishedAt??"不明"))),
-      para("動画候補 "+rows.length+"本 ／ 解析記録 "+drafts.length+"本 ／ 分類保留 "+rows.filter(v=>v.category==="unknown").length+"本"),
+    const rows=inventory.videos??[], drafts=runReport.drafts??[], draftMap=new Map(drafts.map(d=>[d.videoId,d]));
+    const jst=value=>{const date=new Date(value);return value&&!Number.isNaN(date.getTime())?new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(date)+" JST":"不明";};
+    const seconds=drafts.reduce((n,d)=>n+(d.processedSeconds??0),0);
+    add(area,meta(badge(inventory.scan?.status==="complete"?"投稿一覧を取得":"投稿一覧の取得が不完全"),$("span","","最終実行 "+jst(runReport.finishedAt))),
+      para("動画候補 "+rows.length+"本 ／ 試行記録 "+drafts.length+"本 ／ 実際の解析 "+drafts.filter(d=>d.processedSeconds>0).length+"本（"+M.time(seconds)+"）"),
       note("動画候補はコミュの正確な話数ではありません。未確認・分類保留・切り抜きも記録します。"),
-      add($("div","commu-tags"),...catalog.categories.map(c=>badge(c.label+" "+rows.filter(v=>v.category===c.id).length+"本"))),
+      diagnostic?note("接続診断: 文字入力 "+({passed:"成功",failed:"失敗",started:"実行中"}[diagnostic.textStatus]??"未実行")+" ／ 動画入力 "+({passed:"成功",failed:"失敗",started:"実行中"}[diagnostic.videoStatus]??"未実行")):null,
       runReport.analysisStatus==="stopped_on_error"?warning("最新の動画解析はエラーで停止。既存データを保持し、未確認区間は次回再試行します。"):null,
       ...(runReport.errors??[]).map(e=>add($("div","commu-gap"),link(M.time(e.startSec),M.videoUrl(e.videoId,e.startSec),"commu-timestamp",true),note("解析エラー: "+e.reason))));
-
-    const search=$("input","commu-search");search.type="search";search.placeholder="収集動画名で検索";
-    const list=$("div","commu-list");let limit=30;
-    const more=$("button","commu-link","さらに表示");more.type="button";
-    const paint=()=>{const q=M.normalize(search.value);const matches=rows.filter(v=>!q||M.normalize(v.title).includes(q));list.replaceChildren(...matches.slice(0,limit).map(v=>{
-      const d=drafts.find(x=>x.videoId===v.videoId);
-      return add($("article","commu-evidence"),add($("div"),meta(badge(categoryName(v.category)),badge(d?"AI解析候補":"未解析")),para(v.title),
-        note((v.availability==="public"?"公開動画":"取得状態: "+v.availability)+(d?" ／ 解析 "+M.time(d.processedSeconds??0)+" / "+M.time(d.durationSeconds)+" ／ 要確認区間 "+d.gapCount:"")),
-        link("原動画",M.videoUrl(v.videoId),"commu-link",true),d?link("解析記録","story-lab.html?draft="+encodeURIComponent(v.videoId)):null));}));more.hidden=matches.length<=limit;};
+    const search=$("input","commu-search");search.type="search";search.placeholder="収集動画名で検索";search.setAttribute("aria-label","収集動画名で検索");
+    const list=$("div","commu-list"), count=$("div","commu-result-bar");let limit=30;
+    const cats=new Set(), states=new Set();
+    const more=$("button","commu-source-link commu-more","さらに表示");more.type="button";
+    const choices=(title,opts,set)=>add($("fieldset"),$("legend","",title),add($("div","commu-filter-row"),...opts.map(([id,label])=>{
+      const input=$("input");input.type="checkbox";input.value=id;input.checked=false;
+      input.addEventListener("change",()=>{if(input.checked)set.add(id);else set.delete(id);limit=30;paint();});
+      return add($("label","commu-choice"),input,$("span","",label));
+    })));
+    const categoryFilter=choices("動画の分類", [...catalog.categories,{id:"unknown",label:"分類保留"}].map(c=>[c.id,c.label+" "+rows.filter(v=>v.category===c.id).length+"本"]),cats);
+    const statusFilter=choices("解析状態",[["not_started","未試行"],["attempted","解析試行あり"],["processed","一部以上解析済み"],["needs_recheck","要再確認"]],states);
+    const paint=()=>{const q=M.normalize(search.value);const matches=rows.filter(v=>{
+      if(q&&!M.normalize(v.title).includes(q))return false;
+      if(cats.size&&!cats.has(v.category))return false;
+      const d=draftMap.get(v.videoId),vs=[d?"attempted":"not_started"];
+      if(d?.processedSeconds>0)vs.push("processed");
+      if(d?.gapCount>0)vs.push("needs_recheck");
+      return !states.size||vs.some(s=>states.has(s));
+    });
+    count.textContent=matches.length+"本 / "+rows.length+"本";
+    list.replaceChildren(...(matches.length?matches.slice(0,limit).map(v=>{
+      const d=draftMap.get(v.videoId), status=!d?"未試行":d.processedSeconds>0?"AI解析候補":"解析未成功";
+      return add($("article","commu-queue-item"),add($("div","commu-queue-body"),meta(badge(categoryName(v.category)),badge(status,d&&d.processedSeconds===0?"partial":""),$("span","",M.time(v.durationSeconds??0))),$("h3","",v.title),
+        note((v.availability==="public"?"公開動画":"取得状態: "+v.availability)+(d?" ／ 解析 "+M.time(d.processedSeconds??0)+" / "+M.time(d.durationSeconds)+" ／ 要確認区間 "+d.gapCount:""))),
+        add($("div","commu-queue-actions"),link("原動画 ↗",M.videoUrl(v.videoId),"commu-source-link",true),d?link("解析記録","story-lab.html?draft="+encodeURIComponent(v.videoId),"commu-source-link"):null));}):[empty("該当する動画候補がありません。")]));
+    more.hidden=matches.length<=limit;};
     search.addEventListener("input",()=>{limit=30;paint();});more.addEventListener("click",()=>{limit+=30;paint();});paint();
-    add(area,search,list,more);return section("自動収集・解析状況",area);
+    add(area,search,add($("div","commu-filters"),categoryFilter,statusFilter),count,list,more);return section("自動収集・解析状況",area);
   }
   async function renderDraft(id){
     app.replaceChildren();
@@ -152,7 +171,7 @@
             note("場所: "+(e.location||"未確認")+" ／ 作中時点: "+(e.storyTime||"未確認")),e.uncertainty?warning(e.uncertainty):null))))));
   }
   async function main(){
-    [catalog,people,inventory,runReport]=await Promise.all([fetchJSON("commu/catalog.json"),fetchJSON("commu/characters.json"),optionalJSON("commu/inventory.json"),optionalJSON("commu/run-latest.json")]);
+    [catalog,people,inventory,runReport,diagnostic]=await Promise.all([fetchJSON("commu/catalog.json"),fetchJSON("commu/characters.json"),optionalJSON("commu/inventory.json"),optionalJSON("commu/run-latest.json"),optionalJSON("commu/diagnostic.json")]);
     // MVP: one episode; after inventory expansion replace bulk fetch with a generated search index.
     episodes=await Promise.all(catalog.episodes.map(e=>{
       if(!/^[a-z0-9][a-z0-9_-]*$/.test(e.id)||e.file!=="episodes/"+e.id+".json")throw Error("Invalid episode path");

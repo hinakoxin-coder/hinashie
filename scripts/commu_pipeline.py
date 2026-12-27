@@ -181,6 +181,81 @@ class Gemini:
         try: return json.loads("".join(blocks))
         except ValueError: raise ApiFailure("json","model_invalid_json") from None
 
+class GenerateContentGemini(Gemini):
+    """Documented alternative API surface. No downloads or proxying."""
+    transport="generateContent"
+    def content(self, parts, schema=None):
+        payload={"contents":[{"role":"user","parts":parts}],"generationConfig":{"maxOutputTokens":8192 if schema else 64}}
+        if schema: payload["generationConfig"].update({"responseMimeType":"application/json","responseJsonSchema":schema})
+        result=request_json("https://generativelanguage.googleapis.com/v1beta/models/"+self.model+":generateContent",
+            headers={"x-goog-api-key":self.key,"Content-Type":"application/json"},data=payload)
+        candidates=result.get("candidates",[])
+        if not candidates or candidates[0].get("finishReason")!="STOP":raise ApiFailure("incomplete","model_incomplete")
+        blocks=[p["text"] for p in candidates[0].get("content",{}).get("parts",[]) if isinstance(p.get("text"),str) and not p.get("thought")]
+        if not blocks:raise ApiFailure("empty","model_no_output")
+        return "".join(blocks)
+    def probe(self):
+        return self.content([{"text":"Reply with exactly OK."}]).strip()=="OK"
+    def analyze(self,video,w,recheck=False):
+        part={"fileData":{"fileUri":video["url"],"mimeType":"video/mp4"},"mediaProcessing":"STATIC",
+              "videoMetadata":{"startOffset":str(w["clipStartSec"])+"s","endOffset":str(w["clipEndSec"])+"s",
+                              "fps":3 if recheck else 2,"contentLayers":["FRAMES","AUDIO"]}}
+        try:return json.loads(self.content([part,{"text":build_prompt(video,w,recheck)}],SCHEMA))
+        except ValueError:raise ApiFailure("json","model_invalid_json") from None
+
+def run_diagnostic(root,gemini,max_requests=5):
+    """One deliberate alternate-transport check, then stop. Persist no raw API output."""
+    p=root/"diagnostic.json"; ledger=root/"quota.json"; latest=root/"run-latest.json"
+    prior=read(p,{})
+    if prior:return prior
+    report={"schemaVersion":1,"startedAt":now(),"model":gemini.model if gemini else FALLBACK_MODEL,
+            "transport":"generateContent","textStatus":"not_run","videoStatus":"not_run"}
+    if not gemini:
+        report["reason"]="free_mode_or_key_missing";return report
+    if not reserve(ledger,0,0,max_requests,MAX_DAY_SECONDS):
+        report["reason"]="local_budget_reached";return report
+    report["textStatus"]="started";write(p,report)
+    try:
+        if not gemini.probe():raise ApiFailure("unexpected","text_probe_unexpected")
+        report["textStatus"]="passed"
+    except ApiFailure as exc:
+        report["textStatus"]="failed";report["textError"]=str(exc)
+    write(p,report)
+    if report["textStatus"]=="passed":
+        inv=read(root/"inventory.json",{})
+        v=next((v for v in inv.get("videos",[]) if v.get("videoId")==PILOT and v.get("availability")=="public" and v.get("durationSeconds")),None)
+        if not v:report["videoStatus"]="missing_video_metadata"
+        else:
+            w=windows(v["durationSeconds"])[0]
+            if not reserve(ledger,v["durationSeconds"],w["clipEndSec"],max_requests,MAX_DAY_SECONDS):
+                report["videoStatus"]="local_budget_reached"
+            else:
+                report["videoStatus"]="started";write(p,report)
+                target=root/"drafts"/(PILOT+".json");d=read(target,empty_draft(v));old=d["windows"].get("0",{})
+                attempt={"at":now(),"quotaDate":day(),"model":gemini.model,"transport":"generateContent","fps":2}
+                try:
+                    result=validate_result(gemini.analyze(v,w),w)
+                    attempt["status"]=result["status"]
+                    report["videoStatus"]="passed"
+                    report["evidenceCount"]=len(result["evidence"])
+                    report["gapCount"]=len(result["gaps"])
+                    merged={**w,**result} if not old.get("coverage") or len(result["gaps"])<len(old.get("gaps",[])) else dict(old)
+                except ApiFailure as exc:
+                    attempt["status"]="failed";attempt["reason"]=str(exc)
+                    report["videoStatus"]="failed";report["videoError"]=str(exc)
+                    merged=dict(old) if old.get("coverage") else {**w,"status":"failed","gaps":[{"startSec":w["startSec"],"endSec":w["endSec"],"reasons":[exc.reason]}]}
+                merged["attempts"]=[*old.get("attempts",[]),attempt];merged["lastAttemptDay"]=day()
+                d["windows"]["0"]=merged;d["model"]=gemini.model;draft_status(d);write(target,d)
+                if report["videoStatus"]=="passed":
+                    previous=read(latest,{})
+                    previous["analysisStatus"]="diagnostic_window_saved";previous["model"]=gemini.model
+                    previous["errors"]=[];updated={k:d.get(k) for k in ("videoId","title","category","durationSeconds","processedSeconds","status")}|{"gapCount":len(d.get("gaps",[]))}
+                    previous["drafts"]=[x for x in previous.get("drafts",[]) if x.get("videoId")!=PILOT]+[updated]
+                    previous["finishedAt"]=now();previous["quota"]=read(ledger,{});write(latest,previous)
+    report["finishedAt"]=now();write(p,report)
+    return report
+
+
 def clean_text(v,limit):
     if not isinstance(v,str): return ""
     return v.strip()[:limit]
@@ -322,7 +397,7 @@ def run(root, youtube, gemini, *, max_requests=8, max_seconds=28800, smoke=False
             if not reserve(ledger_path,v["durationSeconds"],w["clipEndSec"]-w["clipStartSec"],max_requests,max_seconds):
                 report["analysisStatus"]="local_budget_reached"; break
             report["attempted"]+=1
-            attempt={"at":now(),"quotaDate":day(),"model":gemini.model,"fps":3 if retry else 2}
+            attempt={"at":now(),"quotaDate":day(),"model":gemini.model,"transport":getattr(gemini,"transport","interactions"),"fps":3 if retry else 2}
             try:
                 extracted=validate_result(gemini.analyze(v,w,retry),w)
                 attempt["status"]=extracted["status"]
@@ -361,6 +436,7 @@ def choose_model(root):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--root",type=Path,default=ROOT)
+    parser.add_argument("--diagnostic",action="store_true",help="one alternate-transport diagnostic")
     parser.add_argument("--smoke",action="store_true",help="one window of pilot, not complete analysis")
     parser.add_argument("--max-requests",type=int,default=8)
     parser.add_argument("--max-seconds",type=int,default=MAX_DAY_SECONDS)
@@ -369,7 +445,13 @@ def main():
     yt=os.environ.get("YOUTUBE_API_KEY"); key=os.environ.get("GEMINI_API_KEY")
     # This is an operator attestation, not an API-side billing check.
     free=os.environ.get("COMMU_FREE_TIER_CONFIRMED","").lower()=="true"
-    report=run(args.root,YouTube(yt) if yt else None,Gemini(key,choose_model(args.root)) if key and free else None,
+    if args.diagnostic:
+        result=run_diagnostic(args.root,GenerateContentGemini(key,FALLBACK_MODEL) if key and free else None)
+        print(json.dumps(result,ensure_ascii=False))
+        return 0 if result.get("videoStatus")=="passed" else 1
+    diag=read(args.root/"diagnostic.json",{})
+    Transport=GenerateContentGemini if diag.get("videoStatus")=="passed" else Gemini
+    report=run(args.root,YouTube(yt) if yt else None,Transport(key,choose_model(args.root)) if key and free else None,
                max_requests=3 if args.smoke else args.max_requests,max_seconds=args.max_seconds,smoke=args.smoke)
     print(json.dumps({k:report[k] for k in ("inventoryStatus","analysisStatus","attempted","saved","errors")},ensure_ascii=False))
     return 0 if report["inventoryStatus"]=="complete" and not report["errors"] else 1

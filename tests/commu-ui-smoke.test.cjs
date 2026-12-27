@@ -86,3 +86,20 @@ test("inventory and draft route remain clearly unverified",async()=>{
   assert.ok(view.app.textContent.includes("話者未確認"));
   assert.ok(view.app.walk().some(e=>e.href==="https://www.youtube.com/watch?v=-RXnJy-lTLQ&t=60s"));
 });
+
+test("inventory category and state checkboxes filter actual candidate rows",async()=>{
+  const fixtures={"commu/inventory.json":{scan:{status:"complete"},videos:[
+    {videoId:"-RXnJy-lTLQ",title:"楽曲検証",category:"music",availability:"public",durationSeconds:645},
+    {videoId:"abcdefghijk",title:"サポート検証",category:"support",availability:"public",durationSeconds:300}
+  ]},"commu/run-latest.json":{drafts:[{videoId:"-RXnJy-lTLQ",processedSeconds:60,durationSeconds:645,gapCount:1}]},
+   "commu/diagnostic.json":{textStatus:"passed",videoStatus:"failed"}};
+  const {app}=await render("",fixtures);
+  const queue=cls(app,"commu-queue")[0];
+  assert.equal(cls(queue,"commu-queue-item").length,2);
+  const music=queue.walk().find(e=>e.type==="checkbox"&&e.value==="music");music.checked=true;music.listeners.change();
+  assert.equal(cls(queue,"commu-queue-item").length,1);
+  assert.ok(queue.textContent.includes("楽曲検証"));
+  const skipped=queue.walk().find(e=>e.type==="checkbox"&&e.value==="not_started");skipped.checked=true;skipped.listeners.change();
+  assert.equal(cls(queue,"commu-queue-item").length,0);
+  assert.ok(queue.textContent.includes("文字入力 成功 ／ 動画入力 失敗"));
+});

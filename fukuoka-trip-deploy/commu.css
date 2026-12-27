@@ -8,3 +8,11 @@
 .commu-gap{border-bottom:1px solid #dce7ed;padding:10px 0}
 .commu-gap:last-child{border-bottom:0}
 .commu-gap .commu-note{margin:5px 0 0}
+
+/* A single shared list component for the metadata queue, not a timed evidence card. */
+.commu-queue-item{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.commu-queue-body{min-width:0;flex:1}.commu-queue-body h3{font-size:15px;line-height:1.55;margin:6px 0!important;overflow-wrap:anywhere}
+.commu-queue-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0}
+.commu-queue .commu-warning{margin-top:13px}.commu-queue .commu-search{margin-top:16px}
+.commu-queue-item .commu-note{margin:4px 0}.commu-more{margin-top:15px;cursor:pointer;color:var(--blue)}
+@media(max-width:650px){.commu-queue-item{align-items:flex-start;flex-direction:column;gap:10px;padding:12px}.commu-queue-actions{justify-content:flex-start}.commu-queue-body h3{font-size:14px}}
