@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "startedAt": "2026-12-27T17:59:31+00:00",
+  "startedAt": "2026-12-27T19:06:00+00:00",
   "parserVersion": "2026-12-28-v1",
-  "model": "gemini-helium",
+  "model": "gemini-3.8-flash",
   "inventoryStatus": "complete",
   "analysisStatus": "stopped_on_error",
   "attempted": 1,
@@ -17,12 +17,12 @@
   "videoCount": 743,
   "queuedWindows": 11,
   "deferred": [],
-  "finishedAt": "2026-12-27T18:01:42+00:00",
+  "finishedAt": "2026-12-27T19:06:31+00:00",
   "quota": {
     "quotaDate": "2026-12-27",
-    "requests": 2,
-    "reservedVideoSeconds": 1290,
-    "requestedClipSeconds": 126
+    "requests": 3,
+    "reservedVideoSeconds": 1935,
+    "requestedClipSeconds": 189
   },
   "drafts": [
     {

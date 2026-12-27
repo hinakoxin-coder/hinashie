@@ -5,7 +5,7 @@
   "durationSeconds": 645,
   "category": "music",
   "url": "https://www.youtube.com/watch?v=-RXnJy-lTLQ",
-  "model": "gemini-helium",
+  "model": "gemini-3.8-flash",
   "parserVersion": "2026-12-28-v1",
   "windows": {
     "0": {
@@ -36,6 +36,14 @@
           "at": "2026-12-27T17:59:36+00:00",
           "quotaDate": "2026-12-27",
           "model": "gemini-helium",
+          "fps": 2,
+          "status": "failed",
+          "reason": "temporary_unavailable (503)"
+        },
+        {
+          "at": "2026-12-27T19:06:05+00:00",
+          "quotaDate": "2026-12-27",
+          "model": "gemini-3.8-flash",
           "fps": 2,
           "status": "failed",
           "reason": "temporary_unavailable (503)"
