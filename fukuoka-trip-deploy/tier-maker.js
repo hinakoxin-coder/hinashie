@@ -35,7 +35,8 @@
     { id:'kyokugetsu', label:'極月学園' },
     { id:'hatsuboshi-general', label:'初星学園 普通科' },
     { id:'hatsuboshi-teacher', label:'初星学園 教師' },
-    { id:'100pro', label:'100プロ' }
+    { id:'100pro', label:'100プロ' },
+    { id:'unknown', label:'所属不明' }
   ];
   const IDOL_ORDER = ['花海咲季','月村手毬','藤田ことね','有村麻央','葛城リーリヤ','倉本千奈','紫雲清夏','篠澤広','姫崎莉波','花海佑芽','秦谷美鈴','十王星南','雨夜燕'];
   const LOCAL_IDOL_IMAGES = {
@@ -55,7 +56,7 @@
     { id:'murasame-shuka', name:'村雨 愁佳', cast:'', group:'100pro', image:'' },
     { id:'oboro', name:'おぼろ', cast:'', group:'100pro', image:'' },
     { id:'mizushima-serina', name:'水嶋 芹菜', cast:'', group:'100pro', image:'' },
-    { id:'mystery-girl-100pro', name:'謎の少女', cast:'', group:'100pro', image:'' }
+    { id:'mystery-girl-100pro', name:'謎の少女', cast:'', group:'unknown', image:'' }
   ];
   const CAST_ITEMS = [
     { id:'aoi', name:'長月あおい', role:'花海咲季 役', group:'hatsuboshi-idol', image:'https://pbs.twimg.com/media/HKNlOafbwAE9luy?format=jpg&name=large', focus:'50% 42%', zoom:1.55 },
