@@ -1,0 +1,97 @@
+/* Shared community knowledge model — no DOM or network dependency. */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.CommuModel = api;
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  "use strict";
+  const categories = new Set(["hatsuboshi","affection","event","music","support"]);
+  const review = new Set(["candidate","caption_supported","source_verified","disputed"]);
+  const episodeReview = new Set(["partial","needs_review","verified"]);
+  const validId = s => typeof s === "string" && /^[a-z0-9][a-z0-9_-]*$/.test(s);
+  const nonempty = s => typeof s === "string" && !!s.trim();
+  const integer = n => Number.isInteger(n);
+  function normalize(s){ return String(s ?? "").normalize("NFKC").replace(/\s+/g,"").toLowerCase(); }
+  function time(seconds){
+    if (!integer(seconds) || seconds < 0) return "不明";
+    const h=Math.floor(seconds/3600), m=Math.floor(seconds%3600/60), s=seconds%60;
+    return (h ? h+":"+String(m).padStart(2,"0") : String(m).padStart(2,"0"))+":"+String(s).padStart(2,"0");
+  }
+  function videoUrl(videoId, start){
+    if (typeof videoId !== "string" || !/^[A-Za-z0-9_-]{11}$/.test(videoId)) throw Error("Invalid video ID");
+    const url=new URL("https://www.youtube.com/watch");
+    url.searchParams.set("v",videoId);
+    if (integer(start) && start>=0) url.searchParams.set("t",start+"s");
+    return url.href;
+  }
+  function detailUrl(id){ if(!validId(id)) throw Error("Invalid community ID"); return "story-lab.html?commu="+encodeURIComponent(id); }
+  function characterUrl(id){ if(!validId(id)) throw Error("Invalid character ID"); return "story-lab.html?character="+encodeURIComponent(id); }
+  function byId(array){ return new Map((array??[]).map(x=>[x.id,x])); }
+  function validate(catalog, characterData, episodes){
+    const errors=[];
+    const err=(s)=>errors.push(s);
+    if(catalog.schemaVersion!==1||characterData.schemaVersion!==1)err("schemaVersion");
+    const people=byId(characterData.characters), entries=byId(catalog.episodes), ids=new Set();
+    function unique(rows, label){ids.clear(); for(const row of rows){ if(!validId(row.id)||ids.has(row.id))err(label+": invalid/duplicate "+row.id);ids.add(row.id);}}
+    unique(characterData.characters,"character"); unique(catalog.episodes,"episode");
+    if(catalog.categories.length!==5 || new Set(catalog.categories.map(c=>c.id)).size!==5 || catalog.categories.some(c=>!categories.has(c.id)))err("five category registry");
+    for(const p of characterData.characters){if(!nonempty(p.name))err("character name "+p.id);}
+    const refs=(items, label)=>{if(!Array.isArray(items)||items.some(x=>!people.has(x))||new Set(items).size!==items.length)err("character reference "+label);};
+    if(!Array.isArray(episodes) || episodes.length!==entries.size)err("episode count mismatch");
+    unique(episodes,"episode detail");
+    for(const ep of episodes){
+      const e=entries.get(ep.id);
+      if(!e){err("unknown episode "+ep.id);continue;}
+      if(ep.schemaVersion!==1||!episodeReview.has(ep.reviewStatus)||ep.reviewStatus!==e.reviewStatus||!categories.has(e.category)||e.file!=="episodes/"+e.id+".json")err("episode metadata "+e.id);
+      refs(e.characterIds,e.id);refs(e.mentionedIds,e.id);
+      if(e.characterIds.some(x=>e.mentionedIds.includes(x)))err("appearance/mention overlap "+e.id);
+      const dur=ep.source.durationSeconds;
+      if(!integer(dur)||dur<=0||dur!==e.durationSeconds||ep.source.videoId!==e.sourceVideoId||ep.source.publishedDate!==e.publishedDate)err("source metadata "+ep.id);
+      try{if(videoUrl(ep.source.videoId)!==ep.source.url)err("noncanonical source URL "+ep.id);}catch{err("bad source URL "+ep.id);}
+      if(ep.coverage.durationSeconds!==dur||!["partial","complete"].includes(ep.coverage.status))err("coverage "+ep.id);
+      let cursor=0;
+      for(const range of ep.coverage.intervals){
+        if(!integer(range.startSec)||!integer(range.endSec)||range.startSec!==cursor||range.endSec<=range.startSec||range.endSec>dur||!["verified","not_fully_verified","no_dialogue","failed"].includes(range.status))err("coverage gap/invalid "+ep.id);
+        cursor=range.endSec;
+      }
+      if(cursor!==dur)err("coverage not to duration "+ep.id);
+      if(ep.coverage.status==="complete"&&ep.coverage.intervals.some(r=>!["verified","no_dialogue"].includes(r.status)))err("false complete "+ep.id);
+      if(ep.reviewStatus==="verified"&&ep.coverage.status!=="complete")err("episode marked verified with incomplete coverage "+ep.id);
+      unique(ep.evidence,"evidence "+ep.id);
+      const evidence=byId(ep.evidence);
+      for(const ev of ep.evidence){
+        if(!integer(ev.startSec)||!integer(ev.endSec)||ev.startSec<0||ev.endSec<=ev.startSec||ev.endSec>dur)err("evidence range "+ev.id);
+        if(ev.speakerId!==null&&!people.has(ev.speakerId))err("unknown speaker "+ev.id);
+        if(ev.speakerId!==null&&!e.characterIds.includes(ev.speakerId))err("speaker not an appearing character "+ev.id);
+        refs(ev.targetIds,ev.id);refs(ev.mentionedIds,ev.id);
+        if(!nonempty(ev.paraphrase)||!nonempty(ev.scene)||!review.has(ev.verification)||!["speech","action","recollection"].includes(ev.kind))err("evidence fields "+ev.id);
+        if(ev.location!==null&&!nonempty(ev.location))err("location must be null or meaningful "+ev.id);
+        if(ev.storyTime!==null&&!nonempty(ev.storyTime))err("storyTime must be null or meaningful "+ev.id);
+      }
+      unique(ep.claims,"claim "+ep.id);
+      for(const cl of ep.claims){
+        if(!people.has(cl.subjectId)||(cl.objectId!==null&&!people.has(cl.objectId)))err("claim character "+cl.id);
+        if(!nonempty(cl.statement)||!nonempty(cl.topic)||!["reported_fact","observed_fact","inference"].includes(cl.kind)||!review.has(cl.reviewStatus)||!cl.evidenceIds?.length||cl.evidenceIds.some(k=>!evidence.has(k)))err("unsupported claim "+cl.id);
+        if(cl.kind==="inference"&&cl.reviewStatus==="source_verified")err("inference marked fact "+cl.id);
+        if(cl.reviewStatus==="source_verified"&&cl.evidenceIds.some(k=>evidence.get(k)?.verification!=="source_verified"))err("claim verification exceeds evidence "+cl.id);
+      }
+    }
+    return errors;
+  }
+  function filterEpisodes(catalog, people, episodes, query="",categoryIds=[],characterIds=[]){
+    const q=normalize(query), names=byId(people.characters), details=byId(episodes);
+    return catalog.episodes.filter(e=>{
+      if(categoryIds.length&&!categoryIds.includes(e.category))return false;
+      const cast=[...e.characterIds,...e.mentionedIds];
+      if(characterIds.length&&!characterIds.some(id=>cast.includes(id)))return false;
+      if(!q)return true;
+      const d=details.get(e.id);
+      const fields=[e.title,e.summary,catalog.categories.find(c=>c.id===e.category)?.label,...cast.flatMap(id=>[names.get(id)?.name,...(names.get(id)?.aliases??[])]),...(d?.evidence??[]).flatMap(ev=>[ev.paraphrase,ev.scene,...ev.tags]),...(d?.claims??[]).flatMap(cl=>[cl.statement,cl.topic])];
+      return fields.some(f=>normalize(f).includes(q));
+    });
+  }
+  function characterClaims(details, id){
+    return details.flatMap(ep=>ep.claims.filter(c=>c.subjectId===id||c.objectId===id).map(c=>({episodeId:ep.id,claim:c})));
+  }
+  return Object.freeze({normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
+});
