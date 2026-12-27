@@ -21,7 +21,7 @@ class Element {
 async function render(query="",fixtures={}){
   const app=new Element("main");app.id="commu-app";
   const document={title:"",createElement:t=>new Element(t),getElementById:id=>app.walk().find(el=>el.id===id)};
-  const context={document,window:{CommuModel:M},URLSearchParams,location:{search:query,hash:""},fetch:async p=>({ok:true,json:async()=>Object.hasOwn(fixtures,p)?fixtures[p]:JSON.parse(fs.readFileSync(path.join(dir,p),"utf8"))}),requestAnimationFrame:fn=>fn()};
+  const context={document,window:{CommuModel:M},URLSearchParams,location:{search:query,hash:""},fetch:async raw=>{const p=raw.split("?")[0];return {ok:true,json:async()=>Object.hasOwn(fixtures,p)?fixtures[p]:JSON.parse(fs.readFileSync(path.join(dir,p),"utf8"))}},requestAnimationFrame:fn=>fn()};
   vm.runInNewContext(source,context);
   for(let i=0;i<5;i++)await new Promise(resolve=>setImmediate(resolve));
   return {app,document};
@@ -122,4 +122,11 @@ test("overview, people directory and unprocessed video detail have distinct rout
   const d=await render("?draft=abcdefghijk",fixtures);
   assert.ok(d.app.textContent.includes("未処理の動画"));
   assert.ok(d.app.textContent.includes("まだ解析されていません"));
+});
+
+test("profile links AI observations without promoting them to claims",async()=>{
+  const {app}=await render("?character=misuzu",{"commu/run-latest.json":{drafts:[{videoId:"-RXnJy-lTLQ",title:"観察テスト",processedSeconds:60,participantRefs:[{startSec:60,speaker:"美鈴",target:"プロデューサー"},{startSec:65,speaker:"別人",target:"別人"}]}]}});
+  assert.ok(app.textContent.includes("1件の人物関連観察"));
+  assert.ok(app.walk().some(e=>e.href==="https://www.youtube.com/watch?v=-RXnJy-lTLQ&t=60s"));
+  assert.ok(app.textContent.includes("人物設定や関係性の事実には集計しません"));
 });

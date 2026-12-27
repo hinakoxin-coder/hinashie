@@ -253,7 +253,7 @@ def run_diagnostic(root,gemini,max_requests=5):
                 if report["videoStatus"]=="passed":
                     previous=read(latest,{})
                     previous["analysisStatus"]="diagnostic_window_saved";previous["model"]=gemini.model
-                    previous["errors"]=[];updated={k:d.get(k) for k in ("videoId","title","category","durationSeconds","processedSeconds","status")}|{"gapCount":len(d.get("gaps",[]))}
+                    previous["errors"]=[];updated=draft_summary(d)
                     previous["drafts"]=[x for x in previous.get("drafts",[]) if x.get("videoId")!=PILOT]+[updated]
                     previous["finishedAt"]=now();previous["quota"]=read(ledger,{});write(latest,previous)
     report["finishedAt"]=now();write(p,report)
@@ -376,6 +376,14 @@ def cap_phrases(draft):
             if p and len(p)<=remaining and n<3: remaining-=len(p); n+=1
             else: e["phrase"]=""
 
+def draft_summary(d):
+    # Keep only structured participant references for the people index; do not infer relationships.
+    refs=[]
+    for w in d.get("windows",{}).values():
+        for e in w.get("evidence",[]):
+            refs.append({"startSec":e["startSec"],"speaker":e.get("speaker",""),"target":e.get("target",""),"mentioned":e.get("mentioned","")})
+    return {k:d.get(k) for k in ("videoId","title","category","durationSeconds","processedSeconds","status")}|{"gapCount":len(d.get("gaps",[])),"participantRefs":refs}
+
 def draft_status(draft):
     intervals=windows(draft["durationSeconds"])
     seen=draft["windows"]
@@ -485,7 +493,7 @@ def run(root, youtube, gemini, *, max_requests=8, max_seconds=28800, smoke=False
         report["drafts"]=[]
         for p in sorted((root/"drafts").glob("*.json")):
             d=read(p,{})
-            report["drafts"].append({k:d.get(k) for k in ("videoId","title","category","durationSeconds","processedSeconds","status")}|{"gapCount":len(d.get("gaps",[]))})
+            report["drafts"].append(draft_summary(d))
         write(latest_path,report)
 
 def choose_model(root):

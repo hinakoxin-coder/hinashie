@@ -7,7 +7,7 @@
   const badge=(label,status="")=>$("span","commu-badge "+status,label);
   const statusBadge=s=>badge(labels[s]??"状態不明",s==="partial"?"partial":"verification-"+s);
   const link=(label,url,css="commu-link",external=false)=>{const a=$("a",css,label);a.href=url;if(external){a.target="_blank";a.rel="noopener noreferrer";}return a;};
-  const fetchJSON=async path=>{const r=await fetch(path,{cache:"no-cache"});if(!r.ok)throw Error("HTTP "+r.status+" – "+path);return r.json();};
+  const fetchJSON=async path=>{const r=await fetch(path+"?v=7",{cache:"no-cache"});if(!r.ok)throw Error("HTTP "+r.status+" – "+path);return r.json();};
   const para=(text,cls="")=>$("p",cls,text);
   const tags=items=>add($("div","commu-tags"),...items.map(t=>$("span","commu-tag",t)));
   const note=text=>para(text,"commu-note");
@@ -168,8 +168,21 @@
     };search.addEventListener("input",paint);paint();
     add(app,add($("div","commu-panel"),search,bar,list));
   }
-  function renderPerson(id){
+  async function renderPerson(id){
     const p=personMap.get(id),cs=M.characterClaims(episodes,id),related=catalog.episodes.filter(e=>e.characterIds.includes(id)||e.mentionedIds.includes(id));
+    // Old reports without the compact participant index can still expose their observations.
+    const aliases=new Set([p.name,...p.aliases].map(M.normalize));
+    const candidates=await Promise.all(draftRows().filter(d=>d.processedSeconds>0).map(async d=>{
+      let refs=d.participantRefs;
+      if(!Array.isArray(refs)&&/^[A-Za-z0-9_-]{11}$/.test(d.videoId)){
+        const full=await optionalJSON("commu/drafts/"+d.videoId+".json");
+        refs=Object.values(full?.windows??{}).flatMap(w=>w.evidence??[]);
+      }
+      const matched=(refs??[]).filter(r=>[r.speaker,r.target,r.mentioned].some(n=>aliases.has(M.normalize(n))));
+      return matched.length?{...d,matched}:null;
+    }));
+    const ai=candidates.filter(Boolean);
+    const aiCards=ai.map(d=>add($("article","commu-claim"),meta(badge("AI候補","partial"),$("span","",d.matched.length+"件の人物関連観察")),link(d.title??"解析記録","story-lab.html?draft="+encodeURIComponent(d.videoId)),add($("div","commu-ref"),...d.matched.map(r=>link(M.time(r.startSec),M.videoUrl(d.videoId,r.startSec),"commu-link",true)))));
     const facts=cs.filter(x=>x.claim.kind!=="inference"),inferences=cs.filter(x=>x.claim.kind==="inference");
     const relationships=facts.filter(x=>x.claim.objectId&&x.claim.subjectId!==x.claim.objectId);
     const personalFacts=facts.filter(x=>!relationships.includes(x));
@@ -182,6 +195,7 @@
     add(app,link("← 人物事典に戻る",viewUrl("people")),profile,
       section("人物の関係性",relationships.length?relations:empty("確認できた関係性はまだありません。")),
       section("発言・描写から分かること",...(personalFacts.length?personalFacts.map(x=>claimCard(episodeMap.get(x.episodeId),x.claim,true)):[empty("まだ根拠付きの人物情報は登録されていません。")])),
+      section("AIによる観察候補",note("話者・相手・言及欄の登録名と一致した記録。人手確認前のため、人物設定や関係性の事実には集計しません。"),...(aiCards.length?aiCards:[empty("この人物の関連観察候補はまだありません。")])),
       section("考察",...(inferences.length?inferences.map(x=>claimCard(episodeMap.get(x.episodeId),x.claim,true)):[empty("考察はまだ登録されていません。")])),
       section("登場・言及コミュ",...(related.length?related.map(listCard):[empty("今後のコミュ収集で追加します。")])));
   }
@@ -271,7 +285,7 @@
       renderDetail(catalogMap.get(id),episodeMap.get(id));
     }else if(character!==null&&!personMap.has(character)){
       app.replaceChildren(hero("人物が見つかりません","未登録またはURLが異なる可能性があります。"),link("コミュ一覧へ","story-lab.html"));
-    }else if(character!==null){renderPerson(character);}
+    }else if(character!==null){await renderPerson(character);}
     else{
       const v=p.get("view");
       if(v==="episodes")renderEpisodes(p.get("category"));
