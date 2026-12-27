@@ -199,3 +199,6 @@
 
 /* INFORMATION: readable cast/action summary beneath each headline */
 .news-description{display:block;margin-top:5px;font-size:12px;font-weight:600;line-height:1.6;color:#667b92}
+
+/* Publication time shown only when recorded in the news item. */
+.information-page .news-published-time{display:block;margin-top:4px;font:700 11px Manrope,system-ui,sans-serif;letter-spacing:.025em;color:#4b8194}
