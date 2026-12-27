@@ -3584,90 +3584,96 @@ window.LIVE_HISTORY = {
         },
         {
           "order": 2,
+          "title": "初星体操第一",
+          "performers": "出演者全員",
+          "encore": false
+        },
+        {
+          "order": 3,
           "title": "古今東西ちょちょいのちょい",
           "performers": "飯田ヒカル, 松田彩音, 陽高真白",
           "encore": false
         },
         {
-          "order": 3,
+          "order": 4,
           "title": "SUPREMACY",
           "performers": "1年1組 (長月あおい, 小鹿なお, 飯田ヒカル, 花岩香奈, 湊みや)",
           "encore": false
         },
         {
-          "order": 4,
+          "order": 5,
           "title": "Our Chant",
           "performers": "陽高真白, 七瀬つむぎ, 薄井友里, 天音ゆかり",
           "encore": false
         },
         {
-          "order": 5,
+          "order": 6,
           "title": "グースーピー",
           "performers": "松田彩音, 伊藤舞音, 川村玲奈, 春咲暖",
           "encore": false
         },
         {
-          "order": 6,
+          "order": 7,
           "title": "世界一可愛い私",
           "performers": "飯田ヒカル, 長月あおい, 小鹿なお, 花岩香奈, 湊みや",
           "encore": false
         },
         {
-          "order": 7,
+          "order": 8,
           "title": "Let's GO!! ICHI-NO-NI!!",
           "performers": "1年2組 (伊藤舞音, 川村玲奈, 松田彩音, 春咲暖)",
           "encore": false
         },
         {
-          "order": 8,
+          "order": 9,
           "title": "仮装狂騒曲",
           "performers": "小鹿なお, 伊藤舞音, 天音ゆかり",
           "encore": false
         },
         {
-          "order": 9,
+          "order": 10,
           "title": "白線",
           "performers": "花岩香奈, 長月あおい, 湊みや",
           "encore": false
         },
         {
-          "order": 10,
+          "order": 11,
           "title": "clumsy trick",
           "performers": "薄井友里, 七瀬つむぎ",
           "encore": false
         },
         {
-          "order": 11,
+          "order": 12,
           "title": "ENDLESS DANCE",
           "performers": "川村玲奈, 春咲暖",
           "encore": false
         },
         {
-          "order": 12,
+          "order": 13,
           "title": "ナイワ",
           "performers": "3年1組 (七瀬つむぎ, 薄井友里, 陽高真白, 天音ゆかり)",
           "encore": false
         },
         {
-          "order": 13,
+          "order": 14,
           "title": "初",
           "performers": "全員",
           "encore": false
         },
         {
-          "order": 14,
+          "order": 15,
           "title": "SUPREMACY",
           "performers": "1年1組 (長月あおい, 小鹿なお, 飯田ヒカル, 花岩香奈, 湊みや)",
           "encore": false
         },
         {
-          "order": 15,
+          "order": 16,
           "title": "Campus mode!!",
           "performers": "全員",
           "encore": false
         },
         {
-          "order": 16,
+          "order": 17,
           "title": "理論武装して (新曲)",
           "performers": "天音ゆかり",
           "encore": false
@@ -3707,90 +3713,96 @@ window.LIVE_HISTORY = {
         },
         {
           "order": 2,
+          "title": "初星体操第一",
+          "performers": "出演者全員",
+          "encore": false
+        },
+        {
+          "order": 3,
           "title": "SUPREMACY",
           "performers": "1年1組 (長月あおい, 小鹿なお, 飯田ヒカル, 花岩香奈, 湊みや)",
           "encore": false
         },
         {
-          "order": 3,
+          "order": 4,
           "title": "Let's GO!! ICHI-NO-NI!!",
           "performers": "1年2組 (伊藤舞音, 川村玲奈, 松田彩音, 春咲暖)",
           "encore": false
         },
         {
-          "order": 4,
+          "order": 5,
           "title": "ナイワ",
           "performers": "3年1組 (七瀬つむぎ, 薄井友里, 陽高真白, 天音ゆかり)",
           "encore": false
         },
         {
-          "order": 5,
+          "order": 6,
           "title": "つよつよ最強エクササイズ",
           "performers": "松田彩音, 伊藤舞音, 川村玲奈",
           "encore": false
         },
         {
-          "order": 6,
+          "order": 7,
           "title": "ハッピーミルフィーユ",
           "performers": "七瀬つむぎ, 薄井友里, 陽高真白",
           "encore": false
         },
         {
-          "order": 7,
+          "order": 8,
           "title": "仮装狂騒曲",
           "performers": "湊みや, 春咲暖, 陽高真白",
           "encore": false
         },
         {
-          "order": 8,
+          "order": 9,
           "title": "がむしゃらに行こう！",
           "performers": "伊藤舞音, 川村玲奈, 松田彩音, 春咲暖",
           "encore": false
         },
         {
-          "order": 9,
+          "order": 10,
           "title": "Yellow Big Bang!",
           "performers": "飯田ヒカル, 長月あおい, 花岩香奈, 湊みや",
           "encore": false
         },
         {
-          "order": 10,
+          "order": 11,
           "title": "ENDLESS DANCE",
           "performers": "七瀬つむぎ, 薄井友里, 陽高真白, 天音ゆかり",
           "encore": false
         },
         {
-          "order": 11,
+          "order": 12,
           "title": "Howling over the World",
           "performers": "小鹿なお, 花岩香奈",
           "encore": false
         },
         {
-          "order": 12,
+          "order": 13,
           "title": "ミラクルナナウ(゜∀゜)！",
           "performers": "七瀬つむぎ, 湊みや, 川村玲奈",
           "encore": false
         },
         {
-          "order": 13,
+          "order": 14,
           "title": "EGO",
           "performers": "長月あおい, 小鹿なお, 飯田ヒカル",
           "encore": false
         },
         {
-          "order": 14,
+          "order": 15,
           "title": "キミとセミブルー",
           "performers": "全員",
           "encore": false
         },
         {
-          "order": 15,
+          "order": 16,
           "title": "SUPREMACY",
           "performers": "1年1組 (長月あおい, 小鹿なお, 飯田ヒカル, 花岩香奈, 湊みや)",
           "encore": false
         },
         {
-          "order": 16,
+          "order": 17,
           "title": "Campus mode!!",
           "performers": "全員",
           "encore": false
