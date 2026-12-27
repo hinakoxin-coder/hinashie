@@ -3,7 +3,7 @@
 window.SETLIST_EVENT_REGISTRY = (() => {
  const rows=window.HATSUBOSHI_INFO||[];
  const seen=new Set();
- const events=rows.filter(x=>x.category==='ライブ'&&x.eventDate&&x.eventLabel)
+ const events=rows.filter(x=>x.category==='ライブ'&&x.eventDate&&x.eventLabel&&/^学園アイドルマスター\s/.test(x.title||'')&&/学マス公式|アイドルマスター公式/.test(x.source||''))
   .map(x=>{
    const day=(x.eventLabel.match(/DAY\s*[12]/i)||[])[0]||'';
    const series=x.eventLabel.replace(/\s*DAY\s*[12].*$/i,'').trim();
