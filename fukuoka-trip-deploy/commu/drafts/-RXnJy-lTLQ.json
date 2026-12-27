@@ -6,7 +6,7 @@
   "category": "music",
   "url": "https://www.youtube.com/watch?v=-RXnJy-lTLQ",
   "model": "gemini-3.5-flash-lite",
-  "parserVersion": "2026-12-28-v3",
+  "parserVersion": "2026-12-28-v4",
   "windows": {
     "0": {
       "startSec": 0,
@@ -118,189 +118,128 @@
       "evidence": [
         {
           "startSec": 60,
-          "endSec": 66,
-          "speaker": "プロデューサー",
-          "target": "美鈴",
-          "mentioned": "美鈴の個性的なリクエスト",
-          "scene": "教室での会話",
-          "location": "教室",
-          "storyTime": "昼",
-          "paraphrase": "プロデューサーが美鈴にどんなリクエストをするのか興味を示している",
-          "visualCue": "テキスト表示と美鈴のポーズ",
-          "tone": "穏やか",
-          "uncertainty": "",
-          "speakerBasis": "screen_label",
-          "wordingBasis": "screen_audio_agree",
-          "speechKind": "speech",
-          "phrase": "",
-          "verification": "model_candidate"
-        },
-        {
-          "startSec": 66,
-          "endSec": 71,
-          "speaker": "美鈴",
-          "target": "プロデューサー",
-          "mentioned": "花海咲季",
-          "scene": "教室での会話",
-          "location": "教室",
-          "storyTime": "昼",
-          "paraphrase": "美鈴がプロデューサーに花海咲季を知っているか尋ねている",
-          "visualCue": "美鈴が手を胸元に当てて話す",
-          "tone": "丁寧",
-          "uncertainty": "",
-          "speakerBasis": "screen_label",
-          "wordingBasis": "screen_audio_agree",
-          "speechKind": "speech",
-          "phrase": "",
-          "verification": "model_candidate"
-        },
-        {
-          "startSec": 71,
-          "endSec": 78,
-          "speaker": "プロデューサー",
-          "target": "美鈴",
-          "mentioned": "花海咲季のプロフィール",
-          "scene": "教室での会話",
-          "location": "教室",
-          "storyTime": "昼",
-          "paraphrase": "プロデューサーが首席入学の優等生にして有望なアイドルであり美鈴のお昼寝友達だと答えている",
-          "visualCue": "テキスト欄の表示",
-          "tone": "穏やか",
-          "uncertainty": "",
-          "speakerBasis": "screen_label",
-          "wordingBasis": "screen_audio_agree",
-          "speechKind": "speech",
-          "phrase": "",
-          "verification": "model_candidate"
-        },
-        {
-          "startSec": 78,
-          "endSec": 85,
-          "speaker": "美鈴",
-          "target": "プロデューサー",
-          "mentioned": "プロデューサーの知識",
-          "scene": "教室での会話",
-          "location": "教室",
-          "storyTime": "昼",
-          "paraphrase": "美鈴が自分のことなら何でも知っているプロデューサーに関心している",
-          "visualCue": "美鈴が笑顔で手を組む",
-          "tone": "感心している様子",
-          "uncertainty": "",
-          "speakerBasis": "screen_label",
-          "wordingBasis": "screen_audio_agree",
-          "speechKind": "speech",
-          "phrase": "",
-          "verification": "model_candidate"
-        },
-        {
-          "startSec": 85,
-          "endSec": 98,
-          "speaker": "美鈴",
-          "target": "プロデューサー",
-          "mentioned": "花海咲季の普段の様子とお休みの日",
-          "scene": "教室での会話",
-          "location": "教室",
-          "storyTime": "昼",
-          "paraphrase": "美鈴と咲季はお昼寝友達であり、普段は勤勉だがお休みの日は人が変わったように気が合うと語っている",
-          "visualCue": "美鈴が表情豊かに話す",
-          "tone": "説明的",
-          "uncertainty": "",
-          "speakerBasis": "screen_label",
-          "wordingBasis": "screen_audio_agree",
-          "speechKind": "speech",
-          "phrase": "",
-          "verification": "model_candidate"
-        },
-        {
-          "startSec": 98,
-          "endSec": 110,
-          "speaker": "美鈴",
-          "target": "プロデューサー",
-          "mentioned": "咲季のお休みの日の過ごし方と理想",
-          "scene": "教室での会話",
-          "location": "教室",
-          "storyTime": "昼",
-          "paraphrase": "休むときは全力で休むという理想を体現している咲季について説明している",
-          "visualCue": "美鈴が両手を組んで語る",
-          "tone": "感心した口調",
-          "uncertainty": "",
-          "speakerBasis": "screen_label",
-          "wordingBasis": "screen_audio_agree",
-          "speechKind": "speech",
-          "phrase": "",
-          "verification": "model_candidate"
-        },
-        {
-          "startSec": 110,
-          "endSec": 120,
-          "speaker": "美鈴",
-          "target": "プロデューサー",
-          "mentioned": "お昼寝スポットや寝具の共有",
-          "scene": "教室での会話",
-          "location": "教室",
-          "storyTime": "昼",
-          "paraphrase": "素敵なお昼寝スポットを教え合ったり、最先端科学で作られた寝具について教わったりしていると話している",
-          "visualCue": "美鈴が指を軽く当てて話す",
-          "tone": "楽しげ",
-          "uncertainty": "",
-          "speakerBasis": "screen_label",
-          "wordingBasis": "screen_audio_agree",
-          "speechKind": "speech",
-          "phrase": "",
-          "verification": "model_candidate"
-        }
-      ],
-      "gaps": [
-        {
-          "startSec": 60,
           "endSec": 70,
-          "reasons": [
-            "model_note",
-            "model_uncertainty"
-          ]
+          "speaker": "プロデューサー",
+          "target": "美鈴",
+          "mentioned": "美鈴",
+          "scene": "教室",
+          "location": "学校",
+          "storyTime": "日中",
+          "paraphrase": "プロデューサーが、積極的ではない美鈴がどのようなリクエストをするのか尋ねている。",
+          "visualCue": "画面にテキストウィンドウと立ち絵が表示されている",
+          "tone": "丁寧語、穏やか",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "どんなリクエストを",
+          "verification": "model_candidate"
         },
         {
           "startSec": 70,
           "endSec": 80,
-          "reasons": [
-            "model_note",
-            "model_uncertainty"
-          ]
+          "speaker": "美鈴",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー",
+          "scene": "教室",
+          "location": "学校",
+          "storyTime": "日中",
+          "paraphrase": "美鈴が、プロデューサーの質問に承諾しつつ、どこかで見聞きした話だと切り出している。",
+          "visualCue": "首をかしげる、考え込むような表情",
+          "tone": "丁寧語、言い淀み",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
         },
         {
           "startSec": 80,
           "endSec": 90,
-          "reasons": [
-            "model_note",
-            "model_uncertainty"
-          ]
+          "speaker": "美鈴",
+          "target": "プロデューサー",
+          "mentioned": "花海咲季",
+          "scene": "教室",
+          "location": "学校",
+          "storyTime": "日中",
+          "paraphrase": "美鈴が、プロデューサーに花海咲季をご存知かと問いかけている。",
+          "visualCue": "微笑みながら話す",
+          "tone": "丁寧語、疑問形",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
         },
         {
           "startSec": 90,
           "endSec": 100,
-          "reasons": [
-            "model_note",
-            "model_uncertainty"
-          ]
+          "speaker": "美鈴",
+          "target": "プロデューサー",
+          "mentioned": "花海咲季",
+          "scene": "教室",
+          "location": "学校",
+          "storyTime": "日中",
+          "paraphrase": "美鈴が、花海咲季が首席入学の優等生でありプロデューサーのお昼寝友達であると言及している。",
+          "visualCue": "両手を合わせて話す",
+          "tone": "丁寧語、感嘆",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
         },
         {
           "startSec": 100,
           "endSec": 110,
-          "reasons": [
-            "model_note",
-            "model_uncertainty"
-          ]
+          "speaker": "美鈴",
+          "target": "プロデューサー",
+          "mentioned": "花海咲季",
+          "scene": "教室",
+          "location": "学校",
+          "storyTime": "日中",
+          "paraphrase": "美鈴が、自分と咲季はお昼寝友達であり、普段は勤勉だがお休みの日は人が変わると語っている。",
+          "visualCue": "軽く笑うような表情",
+          "tone": "丁寧語、少し楽しげ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
         },
         {
           "startSec": 110,
           "endSec": 120,
-          "reasons": [
-            "model_note",
-            "model_uncertainty"
-          ]
+          "speaker": "美鈴",
+          "target": "プロデューサー",
+          "mentioned": "花海咲季",
+          "scene": "教室",
+          "location": "学校",
+          "storyTime": "日中",
+          "paraphrase": "美鈴が、休むときは全力で休むという咲季の理想や、お昼寝スポットの教え合いについて話している。",
+          "visualCue": "指をあてて考える仕草",
+          "tone": "丁寧語、説明的",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
         }
       ],
-      "status": "needs_recheck",
+      "gaps": [],
+      "wordingVersion": 2,
+      "status": "model_reviewed",
       "attempts": [
         {
           "at": "2026-12-27T19:27:35+00:00",
@@ -317,10 +256,18 @@
           "transport": "interactions",
           "fps": 3,
           "status": "retry_not_improved"
+        },
+        {
+          "at": "2026-12-27T20:02:43+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "model_reviewed"
         }
       ],
-      "lastAttemptDay": "2026-12-27",
-      "wordingVersion": 1
+      "lastAttemptDay": "2026-12-27"
     },
     "120": {
       "startSec": 120,
@@ -581,6 +528,237 @@
           "transport": "interactions",
           "fps": 2,
           "status": "needs_recheck"
+        },
+        {
+          "at": "2026-12-27T20:02:49+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "failed",
+          "reason": "temporary_unavailable (503)"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "240": {
+      "startSec": 240,
+      "endSec": 300,
+      "clipStartSec": 237,
+      "clipEndSec": 303,
+      "coverage": [
+        {
+          "startSec": 240,
+          "endSec": 250,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 250,
+          "endSec": 260,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 260,
+          "endSec": 270,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 270,
+          "endSec": 280,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 280,
+          "endSec": 290,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 290,
+          "endSec": 300,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 241,
+          "endSec": 250,
+          "speaker": "美鈴",
+          "target": "咲季先輩、皆さん、プロデューサー",
+          "mentioned": "自分の歌、ファン、眠れるララバイ",
+          "scene": "学校の教室、回想のアイドルステージ",
+          "location": "学校の教室",
+          "storyTime": "昼",
+          "paraphrase": "美鈴は、自分の歌が自分の望むように聴かれなければならない、ファンのための眠れるララバイを皆さんに届けたいと語る。",
+          "visualCue": "直立して真剣な表情、手をつなぐ",
+          "tone": "真剣、言い淀みや間を交えつつ丁寧な語り口",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 250,
+          "endSec": 254,
+          "speaker": "プロデューサー",
+          "target": "美鈴",
+          "mentioned": "美鈴のリクエスト",
+          "scene": "学校の教室",
+          "location": "学校の教室",
+          "storyTime": "昼",
+          "paraphrase": "プロデューサーは、傲慢な考えだが気持ちは理解できるとして、美鈴のリクエストについて確認する。",
+          "visualCue": "画面にテキストと話者名が表示されている",
+          "tone": "理解を示しつつ落ち着いた語り口",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 254,
+          "endSec": 269,
+          "speaker": "美鈴",
+          "target": "咲季先輩、皆さん",
+          "mentioned": "自分のファン、眠れるララバイ、自分の歌",
+          "scene": "学校の教室",
+          "location": "学校の教室",
+          "storyTime": "昼",
+          "paraphrase": "美鈴は、自分のファンが眠れるララバイを、咲季さんや皆さんに自分の歌で眠りについていただきたいと微笑みながら話す。",
+          "visualCue": "手を胸の前で組み、穏やかな微笑み",
+          "tone": "丁寧で穏やか、やや硬めの敬語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 269,
+          "endSec": 273,
+          "speaker": "音葉",
+          "target": "美鈴、稔仁先輩",
+          "mentioned": "こっち",
+          "scene": "カフェ、喫茶店",
+          "location": "カフェの店内",
+          "storyTime": "昼",
+          "paraphrase": "音葉が美鈴を呼んでこちらに来るよう促す。",
+          "visualCue": "カフェの背景に吹き出し表示",
+          "tone": "明るく親しげな呼びかけ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 273,
+          "endSec": 278,
+          "speaker": "美鈴",
+          "target": "稔仁先輩",
+          "mentioned": "お礼、急な呼び出し",
+          "scene": "カフェ、喫茶店",
+          "location": "カフェの店内",
+          "storyTime": "昼",
+          "paraphrase": "美鈴が稔仁先輩に、お待たせしたことと急な呼び出しに応えてくれたことへの感謝を伝える。",
+          "visualCue": "カフェ店内で手を組んで微笑む",
+          "tone": "丁寧で礼儀正しい敬語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 278,
+          "endSec": 290,
+          "speaker": "稔仁",
+          "target": "美鈴",
+          "mentioned": "キミ、トップアイドル、SyngUp!",
+          "scene": "カフェ、喫茶店",
+          "location": "カフェの店内",
+          "storyTime": "昼",
+          "paraphrase": "稔仁は、どういたしましてと返しつつ、トップアイドルなのに超気軽に呼び出す美鈴の物怖ぎしなさを指摘する。",
+          "visualCue": "カフェの店内でテキスト表示",
+          "tone": "親しみを含んだややぶっきらぼうな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 290,
+          "endSec": 300,
+          "speaker": "美鈴",
+          "target": "稔仁",
+          "mentioned": "わたしと同期",
+          "scene": "カフェ、喫茶店",
+          "location": "カフェの店内",
+          "storyTime": "昼",
+          "paraphrase": "美鈴はそれなら私と同期だと返す。",
+          "visualCue": "微笑みながら穏やかに話す",
+          "tone": "落ち着いた丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 240,
+          "endSec": 300,
+          "reasons": [
+            "wording_sample_missing"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-27T20:04:16+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
         }
       ],
       "lastAttemptDay": "2026-12-27"
@@ -593,54 +771,6 @@
       "endSec": 60,
       "reasons": [
         "temporary_unavailable"
-      ]
-    },
-    {
-      "startSec": 60,
-      "endSec": 70,
-      "reasons": [
-        "model_note",
-        "model_uncertainty"
-      ]
-    },
-    {
-      "startSec": 70,
-      "endSec": 80,
-      "reasons": [
-        "model_note",
-        "model_uncertainty"
-      ]
-    },
-    {
-      "startSec": 80,
-      "endSec": 90,
-      "reasons": [
-        "model_note",
-        "model_uncertainty"
-      ]
-    },
-    {
-      "startSec": 90,
-      "endSec": 100,
-      "reasons": [
-        "model_note",
-        "model_uncertainty"
-      ]
-    },
-    {
-      "startSec": 100,
-      "endSec": 110,
-      "reasons": [
-        "model_note",
-        "model_uncertainty"
-      ]
-    },
-    {
-      "startSec": 110,
-      "endSec": 120,
-      "reasons": [
-        "model_note",
-        "model_uncertainty"
       ]
     },
     {
@@ -696,7 +826,7 @@
       "startSec": 240,
       "endSec": 300,
       "reasons": [
-        "not_processed"
+        "wording_sample_missing"
       ]
     },
     {
@@ -742,6 +872,6 @@
       ]
     }
   ],
-  "processedSeconds": 120,
-  "updatedAt": "2026-12-27T20:00:33+00:00"
+  "processedSeconds": 180,
+  "updatedAt": "2026-12-27T20:04:22+00:00"
 }

@@ -6,7 +6,7 @@
   "category": "affection",
   "url": "https://www.youtube.com/watch?v=mi8mQI31Xi0",
   "model": "gemini-3.5-flash-lite",
-  "parserVersion": "2026-12-28-v3",
+  "parserVersion": "2026-12-28-v4",
   "windows": {
     "0": {
       "startSec": 0,
@@ -245,6 +245,16 @@
           "transport": "interactions",
           "fps": 2,
           "status": "needs_recheck"
+        },
+        {
+          "at": "2026-12-27T20:03:30+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "failed",
+          "reason": "temporary_unavailable (503)"
         }
       ],
       "lastAttemptDay": "2026-12-27"
@@ -440,10 +450,203 @@
         }
       ],
       "lastAttemptDay": "2026-12-27"
+    },
+    "120": {
+      "startSec": 120,
+      "endSec": 180,
+      "clipStartSec": 117,
+      "clipEndSec": 183,
+      "coverage": [
+        {
+          "startSec": 120,
+          "endSec": 130,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 130,
+          "endSec": 140,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 140,
+          "endSec": 150,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 150,
+          "endSec": 160,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 160,
+          "endSec": 170,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 170,
+          "endSec": 180,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 120,
+          "endSec": 131,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "あの娘",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "放課後",
+          "paraphrase": "あの娘の気持ちはすべて従者としてわたくしに向いてしまっていて、生徒会選挙の後もこっそり伝えましたのに、",
+          "visualCue": "腕を組んで真剣な表情で話す",
+          "tone": "丁寧で少し困惑した口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "あの子の気持ちは、すべて従者として",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 131,
+          "endSec": 141,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "わたくしたち",
+          "scene": "屋外の庭園風の場所",
+          "location": "学園の敷地",
+          "storyTime": "昼",
+          "paraphrase": "たとえアイドルでなくともわたくしたちは夢を見、頂点を目指して良いのです。",
+          "visualCue": "庭園の景色を背景にまっすぐ前を見る",
+          "tone": "真剣で強い決意を示す口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 141,
+          "endSec": 147,
+          "speaker": "篠名江",
+          "target": "お嬢様",
+          "mentioned": "お嬢様",
+          "scene": "室内・鏡の前",
+          "location": "屋敷の部屋",
+          "storyTime": "室内",
+          "paraphrase": "お嬢様……ご立派です……！",
+          "visualCue": "メイド服姿の少女が微笑みながら手を合わせる",
+          "tone": "感極まったような丁寧で優しい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 147,
+          "endSec": 158,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "あの娘",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "放課後",
+          "paraphrase": "あの娘、まったく自分のことだとは受け取っていないのです。直接、伝えないのですか？アイドルをやってみたら、と。",
+          "visualCue": "教室で申し訳なさそうに手を握る",
+          "tone": "相手を心配しつつ少しもどかしそうにする口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 158,
+          "endSec": 169,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "あの娘",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "放課後",
+          "paraphrase": "それはできませんわ。わたくしが命じれば、あの子は従います。でもそれでは……メイドのお仕事になってしまいますもの。",
+          "visualCue": "胸に手を当てて困ったような表情をする",
+          "tone": "申し訳なさそうにためらう口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 169,
+          "endSec": 180,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "あの娘",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "放課後",
+          "paraphrase": "だからこそ、先生のお力を借りて、夢を見るきっかけを与えたいのです。",
+          "visualCue": "真剣な表情でプロデューサーに語りかける",
+          "tone": "強く訴えかけるような丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 2,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-27T20:04:10+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
     }
   },
   "status": "partial",
-  "updatedAt": "2026-12-27T20:00:25+00:00",
+  "updatedAt": "2026-12-27T20:04:16+00:00",
   "gaps": [
     {
       "startSec": 0,
@@ -491,13 +694,6 @@
       "reasons": [
         "invalid_evidence_range_or_shape",
         "model_note"
-      ]
-    },
-    {
-      "startSec": 120,
-      "endSec": 180,
-      "reasons": [
-        "not_processed"
       ]
     },
     {
@@ -984,5 +1180,5 @@
       ]
     }
   ],
-  "processedSeconds": 120
+  "processedSeconds": 180
 }
