@@ -1,0 +1,53 @@
+name: Cache official idol icons
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'fukuoka-trip-deploy/idol-icon-data.js'
+      - '.github/workflows/cache-idol-icons.yml'
+permissions:
+  contents: write
+jobs:
+  cache:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and validate official icon images
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, re, urllib.request, imghdr
+          base=pathlib.Path('fukuoka-trip-deploy')
+          source=(base/'idol-icon-data.js').read_text(encoding='utf-8')
+          entries=json.loads(re.sub(r';\s*$', '', source.split('=',1)[1].strip()))
+          directory=base/'idol-icons'
+          directory.mkdir(exist_ok=True)
+          failed=[]
+          for name,item in entries.items():
+              dest=base/item['url']
+              url=item['remoteUrl']
+              try:
+                  req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (compatible; icon-cache/1.0)'})
+                  with urllib.request.urlopen(req,timeout=25) as response:
+                      payload=response.read(3_000_000)
+                  kind=imghdr.what(None,payload)
+                  expected='png' if dest.suffix=='.png' else 'jpeg'
+                  if kind!=expected or len(payload)<1000:
+                      raise ValueError(f'Invalid image: {kind}, {len(payload)} bytes')
+                  dest.write_bytes(payload)
+                  print(f'OK {name}: {dest} ({len(payload)} bytes)')
+              except Exception as exc:
+                  failed.append(name)
+                  print(f'FAILED {name}: {exc}')
+          print(f'Cached {len(entries)-len(failed)}/{len(entries)} icons')
+          if failed: print('Missing icons:', ', '.join(failed))
+          PY
+      - name: Commit verified image assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fukuoka-trip-deploy/idol-icons/
+          if ! git diff --cached --quiet; then
+            git commit -m "Cache verified official idol icons locally"
+            git push
+          fi
