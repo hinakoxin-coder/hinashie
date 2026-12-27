@@ -171,3 +171,11 @@
 .schedule-page .calendar-selected{margin-top:18px}
 @media(min-width:1100px){.schedule-page .calendar-day,.schedule-page .calendar-blank{min-height:145px;padding:10px}.calendar-entry-title{font-size:12px}}
 @media(max-width:700px){.home-page .event-row{grid-template-columns:62px minmax(0,1fr);gap:9px}.home-page .event-open{display:none}.home-page .event-date b{font-size:18px}.home-page .performer-name{font-size:10px}.schedule-page .calendar-bar{padding:14px}.schedule-page .calendar-day,.schedule-page .calendar-blank{min-height:120px}.schedule-page .calendar-selected .event-row{grid-template-columns:58px minmax(0,1fr) 18px}}
+
+/* Keep long-running game campaigns from obscuring radio/live appearances. */
+.calendar-campaigns{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 18px;background:#fff9fb;border-bottom:1px solid #e9dfe3}
+.calendar-campaign-label{flex:0 0 auto;color:#8e6572;font:700 11px 'Zen Kaku Gothic New',system-ui,sans-serif}
+.calendar-campaign{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 9px;min-width:0;max-width:100%;color:#805566;text-decoration:none;font:700 11px 'Zen Kaku Gothic New',system-ui,sans-serif}
+.calendar-campaign .news-tag{background:#fcecf1;border:0;color:#a35c71;padding:2px 8px}
+.calendar-campaign strong{font-size:12px}
+.calendar-campaign:hover strong{text-decoration:underline;text-underline-offset:3px}
