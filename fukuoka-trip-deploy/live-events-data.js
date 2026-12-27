@@ -6,8 +6,8 @@
 (function(root){
  'use strict';
  const upcoming=[
-  {id:'gakumas_3rdperiod_becoming_day1',seriesId:'gakumas_3rdperiod_becoming',series:'The 3rd Period BeComing;',day:'DAY1',date:'2027-06-12',venue:'Kアリーナ横浜',officialUrl:'https://idolmaster-official.jp/live_event/gkmas_3rdperiod/',castIds:['aoi','nao','hikaru','reina','yuri','kana','miya','mao','ayane','tsumugi','mashiro','non','yukari','sayaka','kazuki'],castIdNamespace:'cast-directory',actualSetlistId:null,actualSetlistVerified:false},
-  {id:'gakumas_3rdperiod_becoming_day2',seriesId:'gakumas_3rdperiod_becoming',series:'The 3rd Period BeComing;',day:'DAY2',date:'2027-06-13',venue:'Kアリーナ横浜',officialUrl:'https://idolmaster-official.jp/live_event/gkmas_3rdperiod/',castIds:['aoi','nao','hikaru','reina','yuri','kana','miya','mao','ayane','tsumugi','mashiro','non','yukari','sayaka','kazuki'],castIdNamespace:'cast-directory',actualSetlistId:null,actualSetlistVerified:false}
+  {id:'gakumas_3rdperiod_becoming_day1',seriesId:'gakumas_3rdperiod_becoming',series:'The 3rd Period BeComing',day:'DAY1',date:'2027-06-12',venue:'Kアリーナ横浜',officialUrl:'https://idolmaster-official.jp/live_event/gkmas_3rdperiod/',castIds:['aoi','nao','hikaru','reina','yuri','kana','miya','mao','ayane','tsumugi','mashiro','non','yukari','sayaka','kazuki'],castIdNamespace:'cast-directory',actualSetlistId:null,actualSetlistVerified:false},
+  {id:'gakumas_3rdperiod_becoming_day2',seriesId:'gakumas_3rdperiod_becoming',series:'The 3rd Period BeComing',day:'DAY2',date:'2027-06-13',venue:'Kアリーナ横浜',officialUrl:'https://idolmaster-official.jp/live_event/gkmas_3rdperiod/',castIds:['aoi','nao','hikaru','reina','yuri','kana','miya','mao','ayane','tsumugi','mashiro','non','yukari','sayaka','kazuki'],castIdNamespace:'cast-directory',actualSetlistId:null,actualSetlistVerified:false}
  ];
  const history=root.LIVE_HISTORY?.events||[];
  const past=history.map(e=>({
