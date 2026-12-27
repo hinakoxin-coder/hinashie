@@ -22,6 +22,15 @@ function mountCastFilter(host,onChange){
  checks.forEach(x=>x.addEventListener("change",apply));
  reset.addEventListener("click",()=>{checks.forEach(x=>x.checked=false);apply();checks[0]?.focus()});
 }
+const infoDescription=x=>{
+ const names=performers(x).map(p=>p.name);
+ const quoted=names.map(n=>'「'+n+'」').join('・');
+ const category=x.category||'';
+ const role=/ゲスト/.test(x.title+' '+(x.eventDetail||''))?'ゲスト出演':'出演';
+ if(names.length&&/イベント|舞台|ライブ|ラジオ|配信|番組/.test(category))return quoted+'が'+role;
+ if(names.length)return quoted+'に関する'+category+'情報';
+ return x.eventDetail||'';
+};
 const datePattern=/^\d{4}-\d{2}-\d{2}$/;
 const events=data.filter(x=>datePattern.test(x.eventDate||'')).filter(x=>!x.eventEndDate||(datePattern.test(x.eventEndDate)&&x.eventEndDate>=x.eventDate));
 // Keep original range records intact; display only their actual start/end points.
@@ -44,7 +53,7 @@ if(info){
  const renderInfo=()=>{
   const filtered=items.filter(x=>(activeCategory==='all'||x.category===activeCategory)&&castMatches(x.newsCastIds?{...x,castIds:x.newsCastIds}:x,activeInfoCast));
   const visible=(isHome?filtered.slice(0,4):filtered).map(x=>x.newsCastIds?{...x,castIds:x.newsCastIds}:x);
-  info.innerHTML=visible.length?visible.map(x=>`<a class="news-row" href="${safeUrl(x.url)}" ${/^https?:\/\//i.test(x.url)?'target="_blank" rel="noopener noreferrer"':''}><span class="news-date">${esc(x.date).replaceAll('-','.')}${x.dateKind==="確認日"?'<small class="news-date-kind">確認</small>':""}</span><span class="news-tag">${esc(x.category)}</span><span class="news-title">${esc(x.title)}${!isHome&&performers(x).length?`<span class="news-cast-summary" aria-label="${esc(performers(x).map(p=>p.name).join("・"))}">${performers(x).slice(0,6).map(p=>avatarMarkup(p,true)).join("")}${performers(x).length>6?`<span class="news-cast-more">+${performers(x).length-6}</span>`:""}</span>`:""}</span><span class="news-arrow" aria-hidden="true">↗</span></a>`).join(''):'<p class="feed-empty">該当するお知らせはありません。</p>';
+  info.innerHTML=visible.length?visible.map(x=>`<a class="news-row" href="${safeUrl(x.url)}" ${/^https?:\/\//i.test(x.url)?'target="_blank" rel="noopener noreferrer"':''}><span class="news-date">${esc(x.date).replaceAll('-','.')}${x.dateKind==="確認日"?'<small class="news-date-kind">確認</small>':""}</span><span class="news-tag">${esc(x.category)}</span><span class="news-title">${esc(x.title)}${infoDescription(x)?`<span class="news-description">${esc(infoDescription(x))}</span>`:""}${!isHome&&performers(x).length?`<span class="news-cast-summary" aria-label="${esc(performers(x).map(p=>p.name).join("・"))}">${performers(x).slice(0,6).map(p=>avatarMarkup(p,true)).join("")}${performers(x).length>6?`<span class="news-cast-more">+${performers(x).length-6}</span>`:""}</span>`:""}</span><span class="news-arrow" aria-hidden="true">↗</span></a>`).join(''):'<p class="feed-empty">該当するお知らせはありません。</p>';
  };
  if(infoFilter&&!isHome){
   const categories=[...new Set(items.map(x=>x.category).filter(Boolean))];
