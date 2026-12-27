@@ -16,7 +16,7 @@ const performers=x=>{
 const castMatches=(x,ids)=>!ids.length||performers(x).some(p=>ids.includes(p.id)||ids.some(id=>p.name===castById.get(id)?.name));
 function mountCastFilter(host,onChange){
  if(!host||!castRegistry.length)return;
- host.innerHTML=`<div class="cast-filter-head"><span class="cast-filter-label">キャスト</span><span class="cast-filter-status" aria-live="polite">すべて表示</span><button type="button" class="cast-filter-reset" hidden>選択解除</button></div><div class="cast-filter-grid" role="group" aria-label="キャストで絞り込む">${castRegistry.map(p=>`<label class="cast-filter-chip"><input type="checkbox" value="${esc(p.id)}">${avatarMarkup(p,true)}<span class="cast-filter-name">${esc(p.name)}</span></label>`).join("")}</div>`;
+ host.innerHTML=`<div class="cast-filter-head"><span class="cast-filter-label">キャスト</span><span class="cast-filter-status" aria-live="polite">すべて表示</span><button type="button" class="cast-filter-reset" hidden>選択解除</button></div><div class="cast-filter-grid" role="group" aria-label="キャストで絞り込む">${castRegistry.map(p=>`<label class="cast-filter-chip"><input type="checkbox" value="${esc(p.id)}">${avatarMarkup(p)}<span class="cast-filter-name">${esc(p.name)}</span></label>`).join("")}</div>`;
  const checks=[...host.querySelectorAll("input[type=checkbox]")],status=host.querySelector(".cast-filter-status"),reset=host.querySelector("button");
  const apply=()=>{const ids=checks.filter(x=>x.checked).map(x=>x.value);checks.forEach(x=>x.closest("label").classList.toggle("is-checked",x.checked));status.textContent=ids.length?`${ids.length}人選択中`:"すべて表示";reset.hidden=!ids.length;onChange(ids)};
  checks.forEach(x=>x.addEventListener("change",apply));
@@ -53,7 +53,7 @@ if(info){
  const renderInfo=()=>{
   const filtered=items.filter(x=>(activeCategory==='all'||x.category===activeCategory)&&castMatches(x.newsCastIds?{...x,castIds:x.newsCastIds}:x,activeInfoCast));
   const visible=(isHome?filtered.slice(0,4):filtered).map(x=>x.newsCastIds?{...x,castIds:x.newsCastIds}:x);
-  info.innerHTML=visible.length?visible.map(x=>`<a class="news-row" href="${safeUrl(x.url)}" ${/^https?:\/\//i.test(x.url)?'target="_blank" rel="noopener noreferrer"':''}><span class="news-date">${esc(x.date).replaceAll('-','.')}${/^([01]\\d|2[0-3]):[0-5]\\d$/.test(x.publishedTime||'')?`<small class="news-published-time">${esc(x.publishedTime)} JST</small>`:''}</span><span class="news-tag">${esc(x.category)}</span><span class="news-title">${esc(x.title)}${infoDescription(x)?`<span class="news-description">${esc(infoDescription(x))}</span>`:""}${!isHome&&performers(x).length?`<span class="news-cast-summary" aria-label="${esc(performers(x).map(p=>p.name).join("・"))}">${performers(x).slice(0,6).map(p=>avatarMarkup(p,true)).join("")}${performers(x).length>6?`<span class="news-cast-more">+${performers(x).length-6}</span>`:""}</span>`:""}</span><span class="news-arrow" aria-hidden="true">↗</span></a>`).join(''):'<p class="feed-empty">該当するお知らせはありません。</p>';
+  info.innerHTML=visible.length?visible.map(x=>`<a class="news-row" href="${safeUrl(x.url)}" ${/^https?:\/\//i.test(x.url)?'target="_blank" rel="noopener noreferrer"':''}><span class="news-date">${esc(x.date).replaceAll('-','.')}${/^([01]\\d|2[0-3]):[0-5]\\d$/.test(x.publishedTime||'')?`<small class="news-published-time">${esc(x.publishedTime)} JST</small>`:''}</span><span class="news-tag">${esc(x.category)}</span><span class="news-title">${esc(x.title)}${infoDescription(x)?`<span class="news-description">${esc(infoDescription(x))}</span>`:""}${!isHome&&performers(x).length?`<span class="news-cast-summary" aria-label="${esc(performers(x).map(p=>p.name).join("・"))}">${performers(x).slice(0,6).map(p=>avatarMarkup(p)).join("")}${performers(x).length>6?`<span class="news-cast-more">+${performers(x).length-6}</span>`:""}</span>`:""}</span><span class="news-arrow" aria-hidden="true">↗</span></a>`).join(''):'<p class="feed-empty">該当するお知らせはありません。</p>';
  };
  if(infoFilter&&!isHome){
   const categories=[...new Set(items.map(x=>x.category).filter(Boolean))];
@@ -69,9 +69,9 @@ if(info){
  renderInfo();
 }
 function rangeLabel(x){const start=`${formatDate(x.eventDate)}${x.eventTime?' '+(x.eventTimeLabel||x.eventTime):''}`;if(x._range){const r=x._range;return `${start} ｜ 期間：${formatDate(r.eventDate)}〜${formatDate(r.eventEndDate)}`}return x.eventEndDate?`${start} 〜 ${formatDate(x.eventEndDate)}${x.eventEndTime?' '+x.eventEndTime:''}`:start}
-function avatarMarkup(p,useCharacter=false){
- const image=useCharacter?(p.characterIcon||p.icon):p.icon;
- return `<span class="performer-avatar" title="${esc(p.name)}"><span aria-hidden="true">${esc((p.name||"？").slice(0,1))}</span>${image?`<img src="${safeUrl(image)}" alt="${esc(p.name)}" loading="lazy" data-fallback="${!useCharacter&&p.characterIcon?safeUrl(p.characterIcon):''}" onerror="if(this.dataset.fallback&&this.dataset.fallback!==this.src){this.src=this.dataset.fallback;this.dataset.fallback=''}else{this.hidden=true}">`:''}</span>`;
+function avatarMarkup(p){
+ const image=p.icon||'';
+ return `<span class="performer-avatar" title="${esc(p.name)}"><span aria-hidden="true">${esc((p.name||"？").slice(0,1))}</span>${image?`<img src="${safeUrl(image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.hidden=true">`:''}</span>`;
 }
 function performerMarkup(x){
  const people=performers(x);if(!people.length)return "";
@@ -88,7 +88,7 @@ function eventCard(x,compact=false){
 function calendarEventMarkup(x,key){
  const people=performers(x);
  const timeText=x.eventTimeLabel||x.eventTime||"";
- return `<span class="calendar-entry" data-category="${esc(x.category||"予定")}" title="${esc(x.eventLabel||x.title)}${people.length?"｜"+esc(people.map(p=>p.name).join("・")):""}"><span class="calendar-entry-meta"><span class="calendar-entry-category">${esc(x.category||"予定")}</span>${timeText?`<span class="calendar-entry-time">${esc(timeText)}</span>`:''}</span><span class="calendar-entry-title">${x.status?`<span class="calendar-status">${esc(x.status)} · </span>`:""}${esc(x.eventLabel||x.title)}</span>${people.length?`<span class="calendar-avatars">${people.map(p=>avatarMarkup(p,true)).join("")}</span>`:''}</span>`;
+ return `<span class="calendar-entry" data-category="${esc(x.category||"予定")}" title="${esc(x.eventLabel||x.title)}${people.length?"｜"+esc(people.map(p=>p.name).join("・")):""}"><span class="calendar-entry-meta"><span class="calendar-entry-category">${esc(x.category||"予定")}</span>${timeText?`<span class="calendar-entry-time">${esc(timeText)}</span>`:''}</span><span class="calendar-entry-title">${x.status?`<span class="calendar-status">${esc(x.status)} · </span>`:""}${esc(x.eventLabel||x.title)}</span>${people.length?`<span class="calendar-avatars">${people.map(p=>avatarMarkup(p)).join("")}</span>`:''}</span>`;
 }
 const schedule=document.querySelector("[data-event-list]");
 const calendar=document.querySelector("[data-calendar]");
