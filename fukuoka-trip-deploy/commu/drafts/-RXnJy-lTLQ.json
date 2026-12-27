@@ -19,7 +19,7 @@
           "startSec": 0,
           "endSec": 60,
           "reasons": [
-            "api_error"
+            "temporary_unavailable"
           ]
         }
       ],
@@ -31,6 +31,14 @@
           "fps": 2,
           "status": "failed",
           "reason": "api_error (503)"
+        },
+        {
+          "at": "2026-12-27T17:59:36+00:00",
+          "quotaDate": "2026-12-27",
+          "model": "gemini-helium",
+          "fps": 2,
+          "status": "failed",
+          "reason": "temporary_unavailable (503)"
         }
       ],
       "lastAttemptDay": "2026-12-27"
@@ -42,14 +50,7 @@
       "startSec": 0,
       "endSec": 60,
       "reasons": [
-        "not_processed"
-      ]
-    },
-    {
-      "startSec": 0,
-      "endSec": 60,
-      "reasons": [
-        "api_error"
+        "temporary_unavailable"
       ]
     },
     {
