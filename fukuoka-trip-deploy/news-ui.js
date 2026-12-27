@@ -9,12 +9,42 @@ const eventEnd=x=>x.eventEndDate||x.eventDate;
 const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const formatDate=s=>String(s).replaceAll('-','.');
 const info=document.querySelector('[data-info-list]');
-if(info){const items=[...data].sort((a,b)=>(b.date||'').localeCompare(a.date||''));const visible=document.body.classList.contains('home-page')?items.slice(0,4):items;info.innerHTML=visible.length?visible.map(x=>`<a class="news-row" href="${safeUrl(x.url)}" ${/^https?:\/\//i.test(x.url)?'target="_blank" rel="noopener noreferrer"':''}><span class="news-date">${esc(x.date).replaceAll('-','.')}</span><span class="news-tag">${esc(x.category)}</span><span class="news-title">${esc(x.title)}</span><span class="news-arrow">↗</span></a>`).join(''):'<p class="feed-empty">お知らせを確認中です。</p>'}
+const infoFilter=document.querySelector('[data-info-filter]');
+if(info){
+ const items=[...data].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ const isHome=document.body.classList.contains('home-page');
+ let activeCategory='all';
+ const renderInfo=()=>{
+  const filtered=activeCategory==='all'?items:items.filter(x=>x.category===activeCategory);
+  const visible=isHome?filtered.slice(0,4):filtered;
+  info.innerHTML=visible.length?visible.map(x=>`<a class="news-row" href="${safeUrl(x.url)}" ${/^https?:\/\//i.test(x.url)?'target="_blank" rel="noopener noreferrer"':''}><span class="news-date">${esc(x.date).replaceAll('-','.')}</span><span class="news-tag">${esc(x.category)}</span><span class="news-title">${esc(x.title)}</span><span class="news-arrow" aria-hidden="true">↗</span></a>`).join(''):'<p class="feed-empty">このカテゴリーのお知らせはありません。</p>';
+ };
+ if(infoFilter&&!isHome){
+  const categories=[...new Set(items.map(x=>x.category).filter(Boolean))];
+  infoFilter.innerHTML=[['all','すべて'],...categories.map(x=>[x,x])].map(([key,label],i)=>`<button type="button" class="info-filter-button${i===0?' is-active':''}" data-info-category="${esc(key)}" aria-pressed="${i===0}">${esc(label)}</button>`).join('');
+  infoFilter.addEventListener('click',e=>{
+   const button=e.target.closest('[data-info-category]');if(!button)return;
+   activeCategory=button.dataset.infoCategory;
+   infoFilter.querySelectorAll('[data-info-category]').forEach(x=>{const active=x===button;x.classList.toggle('is-active',active);x.setAttribute('aria-pressed',String(active))});
+   renderInfo();
+  });
+ }
+ renderInfo();
+}
 function rangeLabel(x){const start=`${formatDate(x.eventDate)}${x.eventTime?' '+x.eventTime:''}`;return x.eventEndDate?`${start} 〜 ${formatDate(x.eventEndDate)}${x.eventEndTime?' '+x.eventEndTime:''}`:start}
 function eventCard(x,compact=false){return `<a class="event-row${compact?' is-compact':''}" href="${safeUrl(x.url)}" target="_blank" rel="noopener noreferrer"><span class="event-date"><small>${esc(x.eventDate.slice(0,4))}</small><b>${esc(x.eventDate.slice(5).replace('-','.'))}</b></span><span class="event-copy"><span class="news-tag">${esc(x.category||'予定')}</span><strong>${esc(x.eventLabel||x.title)}</strong><small>${esc(rangeLabel(x))}</small>${x.eventDetail?`<small>${esc(x.eventDetail)}</small>`:''}</span><span class="news-arrow">↗</span></a>`}
 const schedule=document.querySelector('[data-event-list]');
 if(schedule){const list=events.filter(x=>eventEnd(x)>=today).sort((a,b)=>a.eventDate.localeCompare(b.eventDate)||(a.eventTime||'').localeCompare(b.eventTime||''));schedule.innerHTML=list.length?list.map(x=>eventCard(x)).join(''):'<p class="feed-empty">掲載中の予定はありません。</p>'}
 const calendar=document.querySelector('[data-calendar]');
+const scheduleSwitch=document.querySelector('[data-schedule-switch]');
+if(scheduleSwitch){
+ scheduleSwitch.addEventListener('click',e=>{
+  const button=e.target.closest('[data-schedule-view]');if(!button)return;
+  const view=button.dataset.scheduleView;
+  scheduleSwitch.querySelectorAll('[data-schedule-view]').forEach(x=>{const active=x===button;x.classList.toggle('is-active',active);x.setAttribute('aria-pressed',String(active))});
+  document.querySelectorAll('[data-schedule-panel]').forEach(panel=>{const active=panel.dataset.schedulePanel===view;panel.hidden=!active;panel.classList.toggle('is-active',active)});
+ });
+}
 if(!calendar)return;
 let year=Number(today.slice(0,4)),month=Number(today.slice(5,7))-1,selected=today;
 const dateKey=(y,m,d)=>`${String(y).padStart(4,'0')}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
