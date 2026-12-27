@@ -164,9 +164,10 @@ window.ARCHIVE_SONG_META = {
     },
     {
       "title": "修楽旅行",
+      "image": "syugaku_ryokou_jacket.png",
       "versions": [
         {
-          "image": "https://imgs.ototoy.jp/imgs/jacket/4070/00050800.4070432.1786335796.9122_640.jpg",
+          "image": "song-jackets/shugaku-fukui-jacket.jpg",
           "videoUrl": "https://youtu.be/8-mcIcYhP1M?si=vZZ7cw_blZN1u2wx",
           "videoType": "YouTube",
           "streamUrl": "https://youtu.be/8-mcIcYhP1M?si=vZZ7cw_blZN1u2wx"
@@ -1371,7 +1372,7 @@ window.ARCHIVE_SONG_META = {
       "lyrics": "かめりあ",
       "compose": "かめりあ",
       "arrange": "かめりあ",
-      "image": "https://imgs.ototoy.jp/imgs/jacket/4273/00050800.4273415.1790671065.1136_640.jpg",
+      "image": "song-jackets/dondoko-jacket.jpg",
       "streamUrl": "https://gamemusic.bn-ent.net/release/1399/",
       "videoUrl": "https://www.youtube.com/watch?v=s8OtRQkGYrA",
       "videoType": "公式MV"
