@@ -86,6 +86,21 @@ class TestPipeline(unittest.TestCase):
             self.assertEqual(draft["gaps"][0]["startSec"],60)
             second=m.run(root,FakeYT(),FakeGemini(),smoke=True,max_requests=1)
             self.assertEqual(second["attempted"],0)
+    def test_smoke_transient_retry_same_day_and_no_duplicate_gap(self):
+        class Unavailable(FakeGemini):
+            def analyze(self,v,w,recheck=False): raise m.ApiFailure(503,"temporary_unavailable")
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d); first=m.run(root,FakeYT(),Unavailable(),smoke=True,max_requests=2)
+            self.assertEqual(first["attempted"],1)
+            draft=m.read(root/"drafts"/(V+".json"),{})
+            self.assertEqual(len(draft["gaps"]),11)
+            second=m.run(root,FakeYT(),FakeGemini(),smoke=True,max_requests=2)
+            self.assertEqual(second["attempted"],1)
+            draft=m.read(root/"drafts"/(V+".json"),{})
+            self.assertEqual(draft["processedSeconds"],60)
+            self.assertEqual(len(draft["windows"]["0"]["attempts"]),2)
+            third=m.run(root,FakeYT(),FakeGemini(),smoke=True,max_requests=2)
+            self.assertEqual(third["attempted"],0)
     def test_failure_is_recorded_and_stops_batch(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);r=m.run(root,FakeYT(),FakeGemini(True))

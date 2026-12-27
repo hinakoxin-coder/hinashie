@@ -46,7 +46,7 @@ jobs:
           SMOKE: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.smoke) }}
         run: |
           if [ "$SMOKE" = "true" ]; then
-            python scripts/commu_pipeline.py --smoke
+            python scripts/commu_pipeline.py --smoke # one window, bounded second attempt after provider 5xx
           else
             python scripts/commu_pipeline.py --max-requests 8 --max-seconds 28800
           fi

@@ -60,7 +60,7 @@ def request_json(url, *, headers=None, data=None, timeout=180):
             return json.load(res)
     except urllib.error.HTTPError as exc:
         # Only whitelist error classifications; never expose provider messages, body or key.
-        raise ApiFailure(exc.code, {400:"invalid_request",401:"authentication_failed",403:"permission_or_quota",404:"not_found",429:"quota_or_rate_limit"}.get(exc.code,"api_error")) from None
+        raise ApiFailure(exc.code, {400:"invalid_request",401:"authentication_failed",403:"permission_or_quota",404:"not_found",429:"quota_or_rate_limit",503:"temporary_unavailable",502:"temporary_unavailable",504:"temporary_unavailable"}.get(exc.code,"api_error")) from None
     except (OSError, ValueError):
         raise ApiFailure("network", "transport_or_json_failure") from None
 
@@ -250,7 +250,7 @@ def draft_status(draft):
     intervals=windows(draft["durationSeconds"])
     seen=draft["windows"]
     missing=[{"startSec":w["startSec"],"endSec":w["endSec"],"reasons":["not_processed"]} for w in intervals if str(w["startSec"]) not in seen or not seen[str(w["startSec"])].get("coverage")]
-    gaps=missing+[g for w in seen.values() for g in w.get("gaps",[])]
+    gaps=[g for g in missing if not seen.get(str(g["startSec"]),{}).get("gaps")]+[g for w in seen.values() for g in w.get("gaps",[])]
     draft["gaps"]=sorted(gaps,key=lambda g:g["startSec"])
     draft["status"]="partial" if missing or gaps else "model_reviewed_needs_human_review"
     draft["processedSeconds"]=sum(w["endSec"]-w["startSec"] for w in intervals if seen.get(str(w["startSec"]),{}).get("coverage"))
@@ -294,8 +294,13 @@ def run(root, youtube, gemini, *, max_requests=8, max_seconds=28800, smoke=False
                 deferred.append({"videoId":v["videoId"],"reason":"duration_changed_needs_review"}); continue
             for w in windows(v["durationSeconds"]):
                 prior=d["windows"].get(str(w["startSec"]),{})
-                if prior.get("status")=="model_reviewed" or len(prior.get("attempts",[]))>=MAX_ATTEMPTS or prior.get("lastAttemptDay")==day(): continue
-                tasks.append((bool(prior.get("coverage")),v,p,w))
+                attempts=prior.get("attempts",[])
+                last=attempts[-1] if attempts else {}
+                transient=last.get("status")=="failed" and any(last.get("reason","").endswith(f"({code})") for code in (502,503,504))
+                # Only one explicitly requested smoke retry on a provider 5xx on the same day.
+                retry_smoke=smoke and transient and len(attempts)==1
+                if prior.get("status")=="model_reviewed" or len(attempts)>=MAX_ATTEMPTS or (prior.get("lastAttemptDay")==day() and not retry_smoke): continue
+                tasks.append((bool(prior.get("coverage")) and not retry_smoke,v,p,w))
         tasks.sort(key=lambda t:t[0]) # first pass before retries; no silent deletion of gaps
         report["queuedWindows"]=len(tasks); report["deferred"]=deferred
         if smoke: tasks=tasks[:1]
@@ -350,7 +355,7 @@ def main():
     # This is an operator attestation, not an API-side billing check.
     free=os.environ.get("COMMU_FREE_TIER_CONFIRMED","").lower()=="true"
     report=run(args.root,YouTube(yt) if yt else None,Gemini(key) if key and free else None,
-               max_requests=1 if args.smoke else args.max_requests,max_seconds=args.max_seconds,smoke=args.smoke)
+               max_requests=2 if args.smoke else args.max_requests,max_seconds=args.max_seconds,smoke=args.smoke)
     print(json.dumps({k:report[k] for k in ("inventoryStatus","analysisStatus","attempted","saved","errors")},ensure_ascii=False))
     return 0 if report["inventoryStatus"]=="complete" and not report["errors"] else 1
 
