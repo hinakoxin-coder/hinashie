@@ -575,3 +575,11 @@ body.sl-drag-active *{-webkit-user-select:none!important;user-select:none!import
 .sl-filter-btn.member .sl-member-avatar-fallback,.sl-filter-btn.member>.sl-member-avatar-fallback{display:inline-flex;align-items:center;justify-content:center;flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:var(--avatar-color,#58769a);color:#fff;font-size:13px;font-weight:800;line-height:1}
 .sl-filter-btn.member .sl-member-avatar img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
 .sl-filter-btn.member>span:last-child{white-space:nowrap}
+
+/* All member pickers share the same avatar layout, not only filter chips. */
+.sl-member-avatar{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;overflow:hidden;border-radius:50%;width:28px;height:28px}
+.sl-member-avatar .sl-member-avatar-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--avatar-color,#58769a);color:white;font-size:12px;font-weight:700}
+.sl-member-avatar .sl-member-avatar-fallback[hidden]{display:none!important}
+.sl-member-avatar>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.sl-member-choice .sl-member-avatar{width:100%;height:100%;border-radius:inherit}
+.sl-selected-member .sl-member-avatar{width:28px;height:28px}
