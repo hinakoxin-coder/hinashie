@@ -10,7 +10,7 @@ window.SETLIST_EVENT_REGISTRY = (() => {
    const id='upcoming:'+x.eventDate+':'+series.replace(/\W+/g,'-').toLowerCase()+':'+day.replace(/\s+/g,'').toLowerCase();
    return {id,title:'学園アイドルマスター '+x.eventLabel,date:x.eventDate,venue:(x.eventDetail||'').split('・')[0],castIds:x.castIds||[],sourceUrl:x.url||'',series,day};
   }).filter(x=>{if(seen.has(x.id))return false;seen.add(x.id);return true;})
-  .filter(x=>x.date>=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'}))
+  .filter(x=>x.date>='2026-12-01')
   .sort((a,b)=>a.date.localeCompare(b.date));
  return {events};
 })();
