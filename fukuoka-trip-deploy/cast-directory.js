@@ -1,20 +1,114 @@
-/* Shared cast account registry. Keep X account IDs here for site features and scheduled updates. */
+/* Shared cast registry: individual program sources are monitoring leads; validate dates on original announcements. */
 window.HATSUBOSHI_CAST = Object.freeze([
-  {"id":"aoi","name":"長月あおい","xHandle":"aoi___nagatsuki","role":"花海咲季 役","icon":"https://cimg.kgl-systems.io/camion/files/famitsu/7152/a2305db1d8d6da00d9e27caeca9155dce.jpg?x=767","characterIcon":"tier-assets/idol-saki.jpg","url":"cast.html?cast=aoi","sources":[{"name":"長月あおいのOne and Only","url":"https://www.onsen.ag/program/aoi"},{"name":"長月あおいのいたごち","url":"https://nicochannel.jp/nagatsuki/"},{"name":"いたごち公式X","url":"https://x.com/ngtk_itagochi"},{"name":"音泉祭り","url":"https://www.onsen.ag/sp/onsenfes2026/"}]},
-  {"id":"nao","name":"小鹿なお","xHandle":"ojikanao0809","role":"月村手毬 役","icon":"https://pbs.twimg.com/media/HKIaMJWbwAA7Uo0.jpg","characterIcon":"tier-assets/idol-temari.jpg","url":"cast.html?cast=nao"},
-  {"id":"hikaru","name":"飯田ヒカル","xHandle":"Iida_Hikaru_828","role":"藤田ことね 役","icon":"https://pbs.twimg.com/media/HKNtloVbcAAuM5p.jpg","characterIcon":"tier-assets/idol-kotone.jpg","url":"cast.html?cast=hikaru"},
-  {"id":"reina","name":"川村玲奈","xHandle":"reina_kawamura6","role":"篠澤広 役","icon":"https://pbs.twimg.com/media/HKIebpqagAAz-w0.jpg","characterIcon":"tier-assets/idol-hiro.jpg","url":"cast.html?cast=reina"},
-  {"id":"yuri","name":"薄井友里","xHandle":"yuri_usui0515","role":"姫崎莉波 役","icon":"https://pbs.twimg.com/media/HKIYJ3YawAAzDq6?format=jpg&name=large","characterIcon":"tier-assets/idol-rinami.jpg","url":"cast.html?cast=yuri"},
-  {"id":"kana","name":"花岩香奈","xHandle":"kana_hanaiwa","role":"葛城リーリヤ 役","icon":"https://pbs.twimg.com/media/HKIcUoIbMAAKnXI?format=jpg&name=large","characterIcon":"tier-assets/idol-lilja.jpg","url":"cast.html?cast=kana"},
-  {"id":"miya","name":"湊みや","xHandle":"miya_minato1216","role":"紫雲清夏 役","icon":"https://pbs.twimg.com/media/HKNtTfgagAAwG0x?format=jpg&name=large","characterIcon":"tier-assets/idol-sumika.png","url":"cast.html?cast=miya"},
-  {"id":"mao","name":"伊藤舞音","xHandle":"mao_ito05","role":"倉本千奈 役","icon":"https://pbs.twimg.com/media/HKIr3j_awAAUDjW?format=jpg&name=large","characterIcon":"tier-assets/idol-china.png","url":"cast.html?cast=maito"},
-  {"id":"ayane","name":"松田彩音","xHandle":"Matsuda_Ayane7","role":"花海佑芽 役","icon":"https://pbs.twimg.com/media/HKNsInTbAAAE340?format=jpg&name=large","characterIcon":"tier-assets/idol-ume.jpg","url":"cast.html?cast=ayane"},
-  {"id":"tsumugi","name":"七瀬つむぎ","xHandle":"tsumugi_nanase","role":"有村麻央 役","icon":"https://pbs.twimg.com/media/HKNiWgabwAANMUw?format=jpg&name=large","characterIcon":"tier-assets/idol-mao.jpg","url":"cast.html?cast=tsumugi"},
-  {"id":"mashiro","name":"陽高真白","xHandle":"hitaka_mashiro","role":"十王星南 役","icon":"https://pbs.twimg.com/media/HKiF8n5bsAAHid4?format=jpg&name=large","characterIcon":"tier-assets/idol-sena.png","url":"cast.html?cast=mashiro"},
-  {"id":"non","name":"春咲暖","xHandle":"Harusaki_non","role":"秦谷美鈴 役","icon":"https://pbs.twimg.com/media/HKIZ-GKbcAAG16O?format=jpg&name=large","characterIcon":"tier-assets/idol-misuzu.png","url":"cast.html?cast=non"},
-  {"id":"yukari","name":"天音ゆかり","xHandle":"yukari_amane_","role":"雨夜燕 役","icon":"https://pbs.twimg.com/media/HKNkwrQacAE1OYv.jpg:large","characterIcon":"tier-assets/idol-tsubame.jpg","url":"cast.html?cast=yukari"},
-  {"id":"sayaka","name":"安倍彩野夏","xHandle":"abe_sayaka88","role":"氷渡香名江 役","icon":"https://www.aoni.co.jp/search/items/abe-sayaka.jpg","characterIcon":"tier-assets/idol-kanae.png","url":"https://www.aoni.co.jp/search/abe-sayaka.html"},
-  {"id":"kazuki","name":"浅見香月","xHandle":"kzk_asami_0105","role":"賀陽燐羽 役","icon":"https://pbs.twimg.com/media/Gzu1LHkbcAACw67.jpg","characterIcon":"tier-assets/idol-rinwa.png","url":"cast.html?cast=katsuki"},
-  {"id":"ayaka","name":"村田綾香","xHandle":"ayaka_M37","role":"真城優 役","icon":"https://pbs.twimg.com/media/G1Ss81AbQAYoVyK?format=jpg&name=large","characterIcon":"tier-assets/idol-yu.png","url":"cast.html?cast=ayaka"}
+  {"id":"aoi","name":"長月あおい","xHandle":"aoi___nagatsuki","role":"花海咲季 役","icon":"https://cimg.kgl-systems.io/camion/files/famitsu/7152/a2305db1d8d6da00d9e27caeca9155dce.jpg?x=767","characterIcon":"tier-assets/idol-saki.jpg","url":"cast.html?cast=aoi","sources":[{"name":"長月あおいのOne and Only","url":"https://www.onsen.ag/program/aoi"},{"name":"長月あおいのいたごち","url":"https://nicochannel.jp/nagatsuki/"},{"name":"いたごち公式X","url":"https://x.com/ngtk_itagochi"},{"name":"音泉祭り","url":"https://www.onsen.ag/sp/onsenfes2026/"},{"name":"あみあみ公式配信","url":"https://www.youtube.com/@amiamihobbychannel"}],"recurring":[{"name":"長月あおいのOne and Only","url":"https://www.onsen.ag/program/aoi","intervalDays":14,"weekday":"月","time":"20:00","anchorDate":"2026-12-14","asOf":"2026-12-27"}]},
+  {"id":"nao","name":"小鹿なお","xHandle":"ojikanao0809","role":"月村手毬 役","icon":"https://pbs.twimg.com/media/HKIaMJWbwAA7Uo0.jpg","characterIcon":"tier-assets/idol-temari.jpg","url":"cast.html?cast=nao","sources":[{"name":"小鹿なおの小鹿カンパニー 公式X","url":"https://x.com/Ojicompany_ch"},{"name":"小鹿なおの小鹿カンパニー","url":"https://ch.nicovideo.jp/ojika-bambi-nao"}]},
+  {"id":"hikaru","name":"飯田ヒカル","xHandle":"Iida_Hikaru_828","role":"藤田ことね 役","icon":"https://pbs.twimg.com/media/HKNtloVbcAAuM5p.jpg","characterIcon":"tier-assets/idol-kotone.jpg","url":"cast.html?cast=hikaru","sources":[{"name":"音泉 うまうま","url":"https://www.onsen.ag/program/umauma"},{"name":"飯田ヒカルーム 公式X","url":"https://x.com/iidahikaroom"},{"name":"飯田ヒカルーム","url":"https://ch.nicovideo.jp/hikaroom"},{"name":"ぴかのの定理 番組関連情報","url":"https://e-stonemusic.com/nonoka/media/web/FDllW"},{"name":"ボイスガレッジ公式イベント","url":"https://voicegarage.zaiko.io/"}]},
+  {"id":"reina","name":"川村玲奈","xHandle":"reina_kawamura6","role":"篠澤広 役","icon":"https://pbs.twimg.com/media/HKIebpqagAAz-w0.jpg","characterIcon":"tier-assets/idol-hiro.jpg","url":"cast.html?cast=reina","sources":[{"name":"ゆりれいしょん 公式X","url":"https://x.com/su_kawa_vg"},{"name":"川村玲奈 番組チャンネル","url":"https://nicochannel.jp/kawamura/"},{"name":"ボイスガレッジ公式イベント","url":"https://voicegarage.zaiko.io/"},{"name":"ボイスガレッジ","url":"https://ch.nicovideo.jp/voicegarage"}]},
+  {"id":"yuri","name":"薄井友里","xHandle":"yuri_usui0515","role":"姫崎莉波 役","icon":"https://pbs.twimg.com/media/HKIYJ3YawAAzDq6?format=jpg&name=large","characterIcon":"tier-assets/idol-rinami.jpg","url":"cast.html?cast=yuri","sources":[{"name":"ゆりれいしょん 公式X","url":"https://x.com/su_kawa_vg"},{"name":"薄井友里 番組チャンネル","url":"https://nicochannel.jp/usui/"},{"name":"ボイスガレッジ公式イベント","url":"https://voicegarage.zaiko.io/"},{"name":"ボイスガレッジ","url":"https://ch.nicovideo.jp/voicegarage"}]},
+  {"id":"kana","name":"花岩香奈","xHandle":"kana_hanaiwa","role":"葛城リーリヤ 役","icon":"https://pbs.twimg.com/media/HKIcUoIbMAAKnXI?format=jpg&name=large","characterIcon":"tier-assets/idol-lilja.jpg","url":"cast.html?cast=kana","sources":[{"name":"ハナイワールド","url":"https://audee-membership.jp/hanaiwa-kana"},{"name":"AuDee公式 番組情報","url":"https://news.audee.jp/news/MkA2A6CLZU.html"},{"name":"俳協プロフィール","url":"https://haikyo.co.jp/profile/profile.php?ActorID=12991"}]},
+  {"id":"miya","name":"湊みや","xHandle":"miya_minato1216","role":"紫雲清夏 役","icon":"https://pbs.twimg.com/media/HKNtTfgagAAwG0x?format=jpg&name=large","characterIcon":"tier-assets/idol-sumika.png","url":"cast.html?cast=miya","sources":[{"name":"湊みや 番組チャンネル","url":"https://nicochannel.jp/minato/"},{"name":"あみあみ公式配信","url":"https://www.youtube.com/@amiamihobbychannel"},{"name":"俳協プロフィール","url":"https://haikyo.co.jp/profile/profile.php?ActorID=13064&VoiceFile=2"},{"name":"ボイスガレッジ公式イベント","url":"https://voicegarage.zaiko.io/"}]},
+  {"id":"mao","name":"伊藤舞音","xHandle":"mao_ito05","role":"倉本千奈 役","icon":"https://pbs.twimg.com/media/HKIr3j_awAAUDjW?format=jpg&name=large","characterIcon":"tier-assets/idol-china.png","url":"cast.html?cast=maito","sources":[{"name":"おかづラジオ","url":"https://nicochannel.jp/okazuradio/"},{"name":"番組公式X","url":"https://x.com/pxwcw_info"},{"name":"SPWN 番組情報","url":"https://crew.spwn.jp/mari-sp"},{"name":"ボイスガレッジ公式イベント","url":"https://voicegarage.zaiko.io/"}]},
+  {"id":"ayane","name":"松田彩音","xHandle":"Matsuda_Ayane7","role":"花海佑芽 役","icon":"https://pbs.twimg.com/media/HKNsInTbAAAE340?format=jpg&name=large","characterIcon":"tier-assets/idol-ume.jpg","url":"cast.html?cast=ayane","sources":[{"name":"音泉 番組ページ","url":"https://www.onsen.ag/program/mma"},{"name":"音泉祭り","url":"https://www.onsen.ag/sp/onsenfes2026/"},{"name":"ボイスガレッジ公式イベント","url":"https://voicegarage.zaiko.io/"}]},
+  {"id":"tsumugi","name":"七瀬つむぎ","xHandle":"tsumugi_nanase","role":"有村麻央 役","icon":"https://pbs.twimg.com/media/HKNiWgabwAANMUw?format=jpg&name=large","characterIcon":"tier-assets/idol-mao.jpg","url":"cast.html?cast=tsumugi","sources":[{"name":"音泉 番組ページ","url":"https://www.onsen.ag/program/mma"},{"name":"音泉祭り","url":"https://www.onsen.ag/sp/onsenfes2026/"},{"name":"事務所プロフィール","url":"https://holypeak.com/talent/voice-actor-women/%E4%B8%83%E7%80%AC-%E3%81%A4%E3%82%80%E3%81%8E/"},{"name":"ボイスガレッジ公式イベント","url":"https://voicegarage.zaiko.io/"}]},
+  {"id":"mashiro","name":"陽高真白","xHandle":"hitaka_mashiro","role":"十王星南 役","icon":"https://pbs.twimg.com/media/HKiF8n5bsAAHid4?format=jpg&name=large","characterIcon":"tier-assets/idol-sena.png","url":"cast.html?cast=mashiro","sources":[{"name":"うちトレ","url":"https://www.depth-live.com/uchitore/"},{"name":"うちトレ 番組サイト","url":"https://www.mellow-fan.com/user/uchitore"},{"name":"ポジプリ","url":"https://ch.nicovideo.jp/posipri"},{"name":"事務所番組案内","url":"https://smavoice.jp/s/sma03/news/detail/14956?code=NEWS&ima=3520"}]},
+  {"id":"non","name":"春咲暖","xHandle":"Harusaki_non","role":"秦谷美鈴 役","icon":"https://pbs.twimg.com/media/HKIZ-GKbcAAG16O?format=jpg&name=large","characterIcon":"tier-assets/idol-misuzu.png","url":"cast.html?cast=non","sources":[{"name":"うちトレ","url":"https://www.depth-live.com/uchitore/"},{"name":"うちトレ 番組サイト","url":"https://www.mellow-fan.com/user/uchitore"},{"name":"春咲暖のノンタイトル","url":"https://qlover.jp/nonontitle"},{"name":"文化放送番組案内","url":"https://www.joqr.co.jp/ag/article/154322/"},{"name":"radiko 番組情報","url":"https://radiko.jp/r_seasons/10030849"},{"name":"本人YouTube","url":"https://www.youtube.com/@harusakinon"}]},
+  {"id":"yukari","name":"天音ゆかり","xHandle":"yukari_amane_","role":"雨夜燕 役","icon":"https://pbs.twimg.com/media/HKNkwrQacAE1OYv.jpg:large","characterIcon":"tier-assets/idol-tsubame.jpg","url":"cast.html?cast=yukari","sources":[{"name":"あまねくハーモニー","url":"https://koelink.co.jp/koelink/programs/amaneku_harmony"},{"name":"あまねくハーモニー 公式X","url":"https://x.com/amaneku_harmony"},{"name":"ゆかり様","url":"https://ch.nicovideo.jp/yukarisama"},{"name":"ボイスガレッジ公式イベント","url":"https://voicegarage.zaiko.io/"}]},
+  {"id":"sayaka","name":"安倍彩野夏","xHandle":"abe_sayaka88","role":"氷渡香名江 役","icon":"https://www.aoni.co.jp/search/items/abe-sayaka.jpg","characterIcon":"tier-assets/idol-kanae.png","url":"https://www.aoni.co.jp/search/abe-sayaka.html","sources":[{"name":"青二プロダクション プロフィール","url":"https://www.aoni.co.jp/search/abe-sayaka.html"}]},
+  {"id":"kazuki","name":"浅見香月","xHandle":"kzk_asami_0105","role":"賀陽燐羽 役","icon":"https://pbs.twimg.com/media/Gzu1LHkbcAACw67.jpg","characterIcon":"tier-assets/idol-rinwa.png","url":"cast.html?cast=katsuki","sources":[{"name":"声優バラエティ番組 大暴走","url":"https://www.s-next-girls.net/daiboso"},{"name":"おかづラジオ","url":"https://nicochannel.jp/okazuradio/"},{"name":"番組公式X","url":"https://x.com/pxwcw_info"}]},
+  {"id":"ayaka","name":"村田綾香","xHandle":"ayaka_M37","role":"真城優 役","icon":"https://pbs.twimg.com/media/G1Ss81AbQAYoVyK?format=jpg&name=large","characterIcon":"tier-assets/idol-yu.png","url":"cast.html?cast=ayaka","sources":[{"name":"マウスプロモーション プロフィール","url":"https://mausu.net/talent/murata-ayaka.html"}]}
 ].map(person=>Object.freeze({...person,xUrl:`https://x.com/${person.xHandle}`})));
-window.HATSUBOSHI_OFFICIAL = Object.freeze({name:'学園アイドルマスター公式',xHandle:'gkmas_official',xUrl:'https://x.com/gkmas_official'});
+window.HATSUBOSHI_OFFICIAL = Object.freeze({
+  "name": "学園アイドルマスター公式",
+  "xHandle": "gkmas_official",
+  "xUrl": "https://x.com/gkmas_official",
+  "sources": [
+    {
+      "name": "学園アイドルマスター公式サイト",
+      "url": "https://gakuen.idolmaster-official.jp/"
+    },
+    {
+      "name": "アイドルマスター ポータル（ニュース・ライブ）",
+      "url": "https://idolmaster-official.jp/"
+    },
+    {
+      "name": "レーベル公式",
+      "url": "https://gakuen-label.idolmaster-official.jp/"
+    },
+    {
+      "name": "3rdライブ公式",
+      "url": "https://idolmaster-official.jp/live_event/gkmas_3rdperiod/"
+    },
+    {
+      "name": "初星学園ロングHR 公式",
+      "url": "https://idolmaster-official.jp/lp/gakuen-LHR"
+    },
+    {
+      "name": "公式ショップ（ポップアップ・コラボ）",
+      "url": "https://bandainamco-am.co.jp/chara_shop/idolmaster/"
+    },
+    {
+      "name": "アソビストア",
+      "url": "https://shop.asobistore.jp/"
+    },
+    {
+      "name": "アソビチケット",
+      "url": "https://asobiticket2.asobistore.jp/"
+    },
+    {
+      "name": "学マス公式X",
+      "url": "https://x.com/gkmas_official"
+    },
+    {
+      "name": "オフィシャルショップX",
+      "url": "https://x.com/ImasShop_bnam"
+    },
+    {
+      "name": "アイマス公式YouTube",
+      "url": "https://www.youtube.com/@imas-official"
+    }
+  ],
+  "sharedCastSources": [
+    {
+      "name": "音泉 番組・イベント",
+      "url": "https://www.onsen.ag/"
+    },
+    {
+      "name": "ボイスガレッジ公式イベント",
+      "url": "https://voicegarage.zaiko.io/"
+    },
+    {
+      "name": "ボイスガレッジ公式YouTube",
+      "url": "https://www.youtube.com/channel/UCUkLVRbeXnvZr3-SCXpoN3g"
+    },
+    {
+      "name": "文化放送",
+      "url": "https://www.joqr.co.jp/"
+    },
+    {
+      "name": "AuDee",
+      "url": "https://audee.jp/"
+    },
+    {
+      "name": "ニコニコチャンネルプラス",
+      "url": "https://nicochannel.jp/"
+    },
+    {
+      "name": "あみあみ公式配信",
+      "url": "https://www.youtube.com/@amiamihobbychannel"
+    }
+  ],
+  "discoverySources": [
+    {
+      "name": "アイマス番組情報（候補発見用・掲載前に公式照合）",
+      "url": "https://bangumi.imas-db.jp/scheduled"
+    },
+    {
+      "name": "学マス番組一覧（候補発見用）",
+      "url": "https://bangumi.imas-db.jp/title/category/9"
+    },
+    {
+      "name": "Eventernote（候補発見用）",
+      "url": "https://www.eventernote.com/"
+    }
+  ]
+});
