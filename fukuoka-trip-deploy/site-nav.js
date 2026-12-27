@@ -1,10 +1,11 @@
-/* BUILD: v16-home-and-trip-20261227 */
+/* BUILD: v17-unified-site-header-20261227 */
 (() => {
   'use strict';
 
   if (document.getElementById('phSiteNav')) return;
 
   const PAGE_META = {
+    'index.html': ['トップ','top'],
     'main.html': ['福岡遠征','home'],
     'schedule.html': ['スケジュール','schedule'],
     'checklist.html': ['持ち物チェック','checklist'],
@@ -19,10 +20,12 @@
     'hatsuboshi-charts.html': ['人気楽曲ランキング','charts'],
     'music-directory.html': ['楽曲一覧','charts'],
     'tier-maker.html': ['ティア表スタジオ','play'],
+    'music-lab.html': ['楽曲研究室','play'],
+    'story-lab.html': ['ストーリー研究室','play'],
     'feature-ainoshima.html': ['聖地巡礼','feature']
   };
 
-  const pathname = location.pathname.split('/').pop() || 'main.html';
+  const pathname = location.pathname.split('/').pop() || 'index.html';
   const [pageLabel,pageKey] = PAGE_META[pathname] || ['プロデューサー手帳','other'];
 
   const tripPage = ['home','schedule','checklist','risk','map','feature'].includes(pageKey);
@@ -34,7 +37,7 @@
   localStorage.setItem('fukuokaActiveUser', user);
 
   const internal = (path, extra='') => {
-    const u = new URL(path, location.href);
+    const u = new URL(path === 'index.html' ? '../index.html' : path, document.baseURI);
     u.searchParams.set('user', user);
     if(extra){
       const extras = new URLSearchParams(extra);
@@ -263,7 +266,11 @@
   // Keep the travel workspace separate from the general fan-site navigation.
   const brand = root.querySelector('.ph-global-brand');
   brand.href = internal('index.html');
-  brand.querySelector('.ph-global-brand-copy b').textContent = tripPage ? '福岡遠征プラン' : '初星学園プロデューサー手帳';
+  const logoURL = new URL('hatsuboshi_producer_techo_logo.webp', document.baseURI).href;
+  brand.innerHTML = `<img class="ph-site-logo" src="${logoURL}" alt="初星学園プロデューサー手帳">${tripPage?'<span class="ph-trip-caption">福岡遠征</span>':''}`;
+  const mobileCurrent = root.querySelector('.ph-mobile-current');
+  mobileCurrent.innerHTML = `<a class="ph-mobile-brand" href="${internal('index.html')}"><img src="${logoURL}" alt="初星学園プロデューサー手帳"></a>${tripPage?'<span class="ph-trip-caption">福岡遠征</span>':''}`;
+  root.querySelector('.ph-nav-mark').outerHTML = `<img class="ph-drawer-logo" src="${logoURL}" alt="">`;
   const drawerTitle = root.querySelector('.ph-nav-head-main b');
   drawerTitle.textContent = tripPage ? '福岡遠征メニュー' : '初星学園プロデューサー手帳';
   root.querySelector('.ph-global-header').setAttribute('aria-label',tripPage?'福岡遠征 共通ヘッダー':'サイト共通ヘッダー');
@@ -271,7 +278,7 @@
   const drawerMain = root.querySelector('.ph-nav-group');
   const homeItem = drawerMain.querySelector('a');
   homeItem.href = internal('index.html');
-  homeItem.dataset.active = 'false';
+  homeItem.dataset.active = active('top');
   homeItem.querySelector('b').textContent = 'サイトトップ';
   homeItem.querySelector('em').textContent = '初星学園プロデューサー手帳';
   const tripItem = homeItem.cloneNode(true);
@@ -288,14 +295,45 @@
   tripLink.innerHTML = '✈ <b>遠征</b>';
   links.prepend(tripLink);
   if (!tripPage) {
-    links.querySelectorAll('a[href]').forEach(a => {
-      if (['schedule.html','checklist.html','map.html','risk.html'].includes(new URL(a.href).pathname.split('/').pop())) a.remove();
-    });
+    const chartsActive = active('charts');
+    const idolActive = ['idol','cast','relations','produce'].includes(pageKey) ? 'true':'false';
+    links.innerHTML = `
+      <a data-active="${active('top')}" href="${internal('index.html')}"><b>HOME</b><small>トップ</small></a>
+      <details class="ph-global-live" data-active="${idolActive}"><summary><b>IDOL / CAST</b><span>⌄</span><small>アイドル・声優</small></summary><div class="ph-global-live-menu">
+        <a href="${internal('producer-select.html','mode=idol')}"><span>✦</span><div><b>アイドル</b></div><i>›</i></a>
+        <a href="${internal('producer-select.html','mode=cast')}"><span>✦</span><div><b>キャスト</b></div><i>›</i></a>
+        <a href="${internal('cast-relations.html')}"><span>◫</span><div><b>関係年表</b></div><i>›</i></a>
+      </div></details>
+      <a data-active="${chartsActive}" href="${internal('music-directory.html')}"><b>MUSIC</b><small>楽曲一覧</small></a>
+      <details class="ph-global-live" data-active="${['setlist','archive'].includes(pageKey)}"><summary><b>LIVE</b><span>⌄</span><small>ライブ</small></summary><div class="ph-global-live-menu">
+        <a href="${internal('live-archive.html')}"><span>◫</span><div><b>過去公演アーカイブ・視聴</b></div><i>›</i></a>
+        <a href="${internal('setlist-predict.html')}"><span>♫</span><div><b>セットリスト予想</b></div><i>›</i></a>
+      </div></details>
+      <details class="ph-global-play" data-active="${active('play')}"><summary><b>PLAY</b><span>⌄</span><small>遊ぶ・研究室</small></summary><div class="ph-global-live-menu">
+        <a href="${internal('tier-maker.html')}"><span>▦</span><div><b>ティア表スタジオ</b></div><i>›</i></a>
+        <a href="${internal('music-lab.html')}"><span>♫</span><div><b>楽曲研究室</b></div><i>›</i></a>
+        <a href="${internal('story-lab.html')}"><span>◇</span><div><b>ストーリー研究室</b></div><i>›</i></a>
+      </div></details>
+      <a href="${internal('fukuoka.html')}"><b>TRIP</b><small>遠征</small></a>`;
+    root.classList.add('ph-site-general');
+    if(pageKey==='top'||['music-lab.html','story-lab.html'].includes(pathname)) {
+      root.classList.add('ph-site-top');
+      root.querySelectorAll('[data-ph-ask]').forEach(el=>el.remove());
+    }
     ['scheduleNavLink','checklistNavLink'].forEach(id=>root.querySelector('#'+id)?.remove());
     ['mapNavLink','riskNavLink'].forEach(id=>root.querySelector('#'+id)?.closest('.ph-nav-group')?.remove());
     root.querySelectorAll('a[href*="asobiticket"],a[href*="fukuoka.php"]').forEach(a=>a.remove());
     root.querySelector('.ph-nav-help')?.remove();
     root.querySelector('.ph-nav-foot').innerHTML = '<span>HATSUBOSHI PRODUCER HANDBOOK</span><small>初星学園プロデューサー手帳</small>';
+  }
+  // Add the research and cast links to the mobile drawer as well.
+  if(!tripPage) {
+    const playGroup=root.querySelector('.ph-nav-play-group');
+    for(const [path,label,icon] of [['music-lab.html','楽曲研究室','♫'],['story-lab.html','ストーリー研究室','◇']]){
+      const a=document.createElement('a');a.className='ph-nav-item';a.href=internal(path);a.innerHTML=`<span class="ph-nav-icon">${icon}</span><span class="ph-nav-copy"><b>${label}</b></span><span class="ph-nav-arrow">›</span>`;playGroup.append(a);
+    }
+    const castGroup=root.querySelector('.ph-nav-performer-group');
+    const relation=document.createElement('a');relation.className='ph-nav-item';relation.href=internal('cast-relations.html');relation.innerHTML='<span class="ph-nav-icon">◫</span><span class="ph-nav-copy"><b>キャスト関係年表</b></span><span class="ph-nav-arrow">›</span>';castGroup.append(relation);
   }
   document.body.insertBefore(root, document.body.firstChild);
 

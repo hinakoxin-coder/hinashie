@@ -2,13 +2,60 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e8edf4">
+<base href="./fukuoka-trip-deploy/">
+<meta name="robots" content="noindex,nofollow">
 <title>初星学園プロデューサー手帳</title>
-<meta http-equiv="refresh" content="0; url=./fukuoka-trip-deploy/">
-<link rel="canonical" href="./fukuoka-trip-deploy/">
-<script>const target=new URL("./fukuoka-trip-deploy/",location.href);target.search=location.search;target.hash=location.hash;location.replace(target.href);</script>
+<link rel="icon" href="app-icon.svg">
+<link rel="stylesheet" href="site-nav.css?v=17">
+<script src="site-nav.js?v=17" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Manrope:wght@500;600;700;800&family=Kaisei+Decol:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#162438;--blue:#275f9e;--gold:#cba154;--paper:#f7f9fc;--line:#dce4ee;--pad:clamp(20px,4vw,76px);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #367ec5;outline-offset:5px}
+.hero{position:relative;background:#9cb8d1}.hero img{display:block;width:100%;height:auto;max-height:calc(100svh - 68px);object-fit:cover;object-position:center 32%}.hero::after{content:"";display:block;height:5px;background:linear-gradient(90deg,#ca8b61,#eecf7b,#81bddb,#8c9fcf,#e3a5b6)}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:30px;padding:clamp(30px,5vw,76px) var(--pad) 25px;background:white}.intro h1{margin:0;font-size:clamp(29px,4.5vw,70px);font-weight:900;line-height:1.15;letter-spacing:-.035em}.intro p{margin:9px 0 0;font:800 clamp(10px,1.25vw,16px) "Manrope",sans-serif;letter-spacing:.13em;color:#6d829c}.intro .jump{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;white-space:nowrap}.jump span,.feature .arrow{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;font-size:20px}
+.directory{padding:20px var(--pad) clamp(50px,7vw,105px);background:white;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.feature{min-height:182px;position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:20px;overflow:hidden;padding:clamp(18px,2vw,32px);border:1px solid var(--line);background:linear-gradient(125deg,#fff 25%,var(--tint));transition:transform .2s,box-shadow .2s;border-radius:10px}.feature:hover{transform:translateY(-4px);box-shadow:0 10px 25px #1c33561a}.feature .en{font:800 clamp(24px,3vw,43px) "Manrope",sans-serif;letter-spacing:-.055em;color:var(--accent)}.feature h2{font-size:clamp(15px,1.5vw,23px);margin:4px 0;font-weight:900}.feature .arrow{position:absolute;right:19px;bottom:19px;background:#fff;color:var(--accent)}.feature .desc{font-size:12px;font-weight:500;color:#52677c;padding-right:36px}.feature.trip{--tint:#f9efde;--accent:#9b6a25}.feature.idol{--tint:#fae9ef;--accent:#b0577b}.feature.music{--tint:#e4effb;--accent:#2d64a4}.feature.live{--tint:#e5f2f3;--accent:#267981}.feature.play{--tint:#ece8f8;--accent:#6552a4}.feature.predict{--tint:#f3eadf;--accent:#9b7145}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:25px var(--pad);border-top:1px solid var(--line);font-size:12px;color:#66758a}.footer b{color:var(--ink)} 
+@media(max-width:1150px){.hero img{max-height:none;object-fit:contain}.directory{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.intro{align-items:start;display:block;padding-top:30px}.intro .jump{display:none}.directory{gap:10px}.feature{min-height:148px;padding:14px;gap:12px}.feature .en{font-size:22px}.feature h2{font-size:14px}.feature .desc{font-size:11px;padding-right:18px}.feature .arrow{right:9px;bottom:10px;width:24px;height:24px;font-size:15px}.footer{align-items:start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Same paper, navy and soft gradients as the music directory and live archive. */
+:root{--ink:#18263d;--blue:#2a4670;--gold:#d2ad54;--paper:#e8edf4;--line:#dce4ee}
+body{background:radial-gradient(circle at 8% 88%,#78d7e925,transparent 36%),radial-gradient(circle at 90% 90%,#e79abd22,transparent 36%),#e8edf4}
+.hero::after{height:4px;background:linear-gradient(90deg,#78d7e9,#d2ad54,#e79abd)}
+.intro,.directory{background:transparent}
+.intro{padding-bottom:18px}
+.intro h1{font:700 clamp(24px,3vw,40px)/1.3 "Kaisei Decol","Yu Mincho",serif;letter-spacing:.02em}
+.directory{gap:18px}
+.feature{border-radius:22px;background:radial-gradient(circle at 100% 0,var(--tint),transparent 75%),linear-gradient(110deg,#fffdf8,#fbfcfe);border-color:#ffffffc9;box-shadow:0 12px 36px #21395310}
+.feature .en{font:800 clamp(20px,2.4vw,36px) "Manrope",sans-serif;color:var(--blue);letter-spacing:-.03em}
+.feature h2{font-family:"Kaisei Decol","Yu Mincho",serif}
+.feature .arrow{color:#a57c32;background:#fffdf8;border-color:#eadfc7}
+.footer{background:rgba(255,253,248,.72)}
+@media(max-width:520px){.directory{gap:10px}.feature{border-radius:15px}.feature .en{font-size:20px}}
+</style>
 </head>
 <body>
-<p>初星学園プロデューサー手帳へ移動します。<a href="./fukuoka-trip-deploy/">移動しない場合はこちら</a></p>
-</body>
-</html>
+
+<main>
+<section class="hero" aria-label="初星学園キービジュアル"><img src="home-key-visual.jpg?v=2" alt="初星学園のアイドルたちが校舎を背景に並ぶキービジュアル" width="3424" height="2436" fetchpriority="high"></section>
+<section class="intro"><div><h1>コンテンツ</h1></div></section>
+<section class="directory" id="contents" aria-label="コンテンツ一覧">
+<a data-user-link class="feature music" href="music-directory.html"><div><div class="en">MUSIC</div><h2>楽曲一覧</h2></div><div class="desc">楽曲情報・人気ランキング</div><span class="arrow">↗</span></a>
+<a data-user-link class="feature live" href="live-archive.html"><div><div class="en">LIVE</div><h2>過去公演アーカイブ</h2></div><div class="desc">セットリスト・披露履歴・ライブ視聴</div><span class="arrow">↗</span></a>
+<a data-user-link class="feature idol" href="producer-select.html"><div><div class="en">IDOL / CAST</div><h2>アイドル・キャスト</h2></div><div class="desc">アイドルと声優の情報</div><span class="arrow">↗</span></a>
+<a data-user-link class="feature predict" href="setlist-predict.html"><div><div class="en">SETLIST</div><h2>セットリスト予想</h2></div><div class="desc">次の公演のセトリを組み立てる</div><span class="arrow">↗</span></a>
+<a data-user-link class="feature play" href="tier-maker.html"><div><div class="en">TIER LIST</div><h2>ティア表スタジオ</h2></div><div class="desc">楽曲・アイドル・声優のティア表</div><span class="arrow">↗</span></a>
+<a class="feature trip" href="fukuoka.html"><div><div class="en">TRIP</div><h2>福岡遠征プラン</h2></div><div class="desc">2026.09.05 – 09.07</div><span class="arrow">↗</span></a>
+</section>
+</main>
+<footer class="footer"><b>初星学園プロデューサー手帳</b><span>非公式ファンサイト</span><a href="../index.html">ページ上部へ ↑</a></footer>
+<script>
+(()=>{const p=new URLSearchParams(location.search);let user=p.get("user");try{if(!["hinako","shieba"].includes(user))user=localStorage.getItem("fukuokaActiveUser")||localStorage.getItem("fukuoka_last_user")}catch(_){}if(["hinako","shieba"].includes(user))document.querySelectorAll("[data-user-link]").forEach(a=>{const u=new URL(a.href);u.searchParams.set("user",user);a.href=u.href})})();
+</script>
+</body></html>
