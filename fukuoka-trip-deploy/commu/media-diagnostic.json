@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-27T19:25:49+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "inlineStatus": "failed",
+  "urlStatus": "response_accepted",
+  "inlineError": "synthetic_video_creation_failed",
+  "finishedAt": "2026-12-27T19:25:55+00:00"
+}
