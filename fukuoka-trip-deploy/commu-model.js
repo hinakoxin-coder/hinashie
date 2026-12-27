@@ -56,6 +56,8 @@
       }
       if(cursor!==dur)err("coverage not to duration "+ep.id);
       if(ep.coverage.status==="complete"&&ep.coverage.intervals.some(r=>!["verified","no_dialogue"].includes(r.status)))err("false complete "+ep.id);
+      if(!Array.isArray(ep.coverage.gaps)||ep.coverage.gaps.some(g=>!integer(g.startSec)||!integer(g.endSec)||g.startSec<0||g.endSec<=g.startSec||g.endSec>dur||!g.reasons?.length))err("invalid recheck gaps "+ep.id);
+      if(ep.coverage.status==="complete"&&ep.coverage.gaps?.length)err("false complete with unresolved gaps "+ep.id);
       if(ep.reviewStatus==="verified"&&ep.coverage.status!=="complete")err("episode marked verified with incomplete coverage "+ep.id);
       unique(ep.evidence,"evidence "+ep.id);
       const evidence=byId(ep.evidence);
@@ -65,6 +67,9 @@
         if(ev.speakerId!==null&&!e.characterIds.includes(ev.speakerId))err("speaker not an appearing character "+ev.id);
         refs(ev.targetIds,ev.id);refs(ev.mentionedIds,ev.id);
         if(!nonempty(ev.paraphrase)||!nonempty(ev.scene)||!review.has(ev.verification)||!["speech","action","recollection"].includes(ev.kind))err("evidence fields "+ev.id);
+        const signals=ev.sourceSignals;
+        if(!signals||!["caption_only","screen_audio_agree","screen_only","audio_only","conflict","unclear","not_applicable"].includes(signals.wording)||!["not_rechecked","observed","unclear","unavailable"].includes(signals.visualStatus)||!nonempty(signals.speakerBasis))err("source signals "+ev.id);
+        if(ev.verification==="source_verified"&&(signals?.wording!=="screen_audio_agree"||signals?.visualStatus!=="observed"||signals?.gapReason))err("verification exceeds modalities "+ev.id);
         if(ev.location!==null&&!nonempty(ev.location))err("location must be null or meaningful "+ev.id);
         if(ev.storyTime!==null&&!nonempty(ev.storyTime))err("storyTime must be null or meaningful "+ev.id);
       }

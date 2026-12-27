@@ -1,0 +1,114 @@
+import copy
+import importlib.util
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+spec=importlib.util.spec_from_file_location("commu_pipeline",Path(__file__).resolve().parents[1]/"scripts"/"commu_pipeline.py")
+m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+V=m.PILOT; V2="abcdefghijk"
+def video(vid=V,duration=645):
+    return {"videoId":vid,"title":"海奏ララバイ 楽曲コミュ","category":"music","url":"https://www.youtube.com/watch?v="+vid,"durationSeconds":duration,"availability":"public"}
+class FakeYT:
+    def __init__(self,fail=False): self.fail=fail
+    def get(self,resource,**p):
+        if resource=="channels": return {"items":[{"contentDetails":{"relatedPlaylists":{"uploads":"UUtest"}}}]}
+        if resource=="playlistItems":
+            if p.get("pageToken") and self.fail: raise m.ApiFailure(429,"quota")
+            vid=V2 if p.get("pageToken") else V
+            return {"items":[{"contentDetails":{"videoId":vid},"snippet":{"title":"楽曲コミュ"}}], **({} if vid==V2 else {"nextPageToken":"second"})}
+        return {"items":[{"id":i,"snippet":{"title":"楽曲コミュ","publishedAt":"2026-12-15T00:00:00Z","channelId":m.CHANNEL},
+                           "contentDetails":{"duration":"PT10M45S"},"status":{"privacyStatus":"public"}} for i in p["id"].split(",")]}
+def result(w,frame="readable",speaker="screen_label",wording="screen_audio_agree"):
+    off=w["clipStartSec"]
+    a=w["startSec"]-off;b=w["endSec"]-off
+    return {"coverage":[{"startSec":s-off,"endSec":t-off,"frames":frame,"audio":"clear","dialogue":"present","note":""} for s,t in m.bins(w)],
+            "evidence":[{"startSec":a,"endSec":b,"speaker":"架空テスト人物","speakerBasis":speaker,"target":"","mentioned":"","scene":"テスト用場面","location":"","storyTime":"","paraphrase":"架空のテスト要旨","wordingBasis":wording,"visualCue":"テスト動作","tone":"","speechKind":"speech","phrase":"テスト","uncertainty":""}]}
+class FakeGemini:
+    model=m.MODEL
+    def __init__(self,fail=False): self.fail=fail
+    def analyze(self,v,w,recheck=False):
+        if self.fail:raise m.ApiFailure(429,"quota_or_rate_limit")
+        return result(w)
+class TestPipeline(unittest.TestCase):
+    def test_full_and_failed_inventory(self):
+        old={"videos":[video("oldvideo123")]}
+        full=m.inventory_scan(FakeYT(),old)
+        self.assertEqual(full["scan"]["status"],"complete")
+        self.assertEqual(full["scan"]["listed"],2)
+        self.assertEqual(len(full["videos"]),3)
+        self.assertEqual(next(v for v in full["videos"] if v["videoId"]=="oldvideo123")["availability"],"not_in_current_uploads")
+        partial=m.inventory_scan(FakeYT(True),old)
+        self.assertEqual(partial["scan"]["status"],"partial")
+        self.assertEqual(next(v for v in partial["videos"] if v["videoId"]=="oldvideo123")["availability"],"public")
+    def test_categories_duration(self):
+        self.assertEqual([m.classify(s) for s in ["初星コミュ","親愛度10話","イベントコミュ","楽曲コミュ","サポートカード"]],list(m.CATEGORIES))
+        self.assertEqual(m.classify("楽曲コミュ 親愛度"),"unknown")
+        self.assertEqual(m.seconds("PT1H5M30S"),3930)
+        self.assertIsNone(m.seconds("no"))
+    def test_partition(self):
+        w=m.windows(645)
+        self.assertEqual(len(w),11);self.assertEqual(w[-1]["endSec"],645)
+        self.assertEqual(w[1]["clipStartSec"],57)
+        self.assertTrue(all(a["endSec"]==b["startSec"] for a,b in zip(w,w[1:])))
+    def test_relative_timestamp_and_gaps(self):
+        w=m.windows(645)[1];good=m.validate_result(result(w),w)
+        self.assertEqual(good["status"],"model_reviewed")
+        self.assertEqual(good["evidence"][0]["startSec"],60)
+        bad=m.validate_result(result(w,"unclear","audio_only","audio_only"),w)
+        self.assertEqual(bad["status"],"needs_recheck")
+        self.assertIn("frames_unconfirmed",bad["gaps"][0]["reasons"])
+        self.assertIn("speaker_unconfirmed",bad["gaps"][0]["reasons"])
+        self.assertEqual(bad["evidence"][0]["phrase"],"")
+    def test_missing_coverage_and_evidence(self):
+        w=m.windows(645)[0];r=result(w);r["coverage"].pop();r["evidence"]=[]
+        checked=m.validate_result(r,w)
+        self.assertIn("coverage_missing_or_duplicate",checked["gaps"][-1]["reasons"])
+        self.assertIn("dialogue_without_evidence",checked["gaps"][0]["reasons"])
+        r=result(w);r["evidence"][0]["endSec"]=9999
+        self.assertIn("invalid_evidence_range_or_shape",m.validate_result(r,w)["gaps"][0]["reasons"])
+    def test_budget_is_durable_per_day(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"ledger.json"
+            self.assertTrue(m.reserve(p,645,60,1,28800))
+            self.assertFalse(m.reserve(p,645,60,1,28800))
+            with patch.object(m,"day",return_value="future"):
+                self.assertTrue(m.reserve(p,645,60,1,28800))
+            self.assertFalse(m.reserve(p,29000,60,9,28800))
+    def test_one_window_smoke_and_missing_ranges(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            report=m.run(root,FakeYT(),FakeGemini(),smoke=True,max_requests=1)
+            self.assertEqual(report["attempted"],1)
+            draft=m.read(root/"drafts"/(V+".json"),{})
+            self.assertEqual(draft["processedSeconds"],60)
+            self.assertEqual(draft["status"],"partial")
+            self.assertEqual(draft["gaps"][0]["startSec"],60)
+            second=m.run(root,FakeYT(),FakeGemini(),smoke=True,max_requests=1)
+            self.assertEqual(second["attempted"],0)
+    def test_failure_is_recorded_and_stops_batch(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);r=m.run(root,FakeYT(),FakeGemini(True))
+            self.assertEqual(r["analysisStatus"],"stopped_on_error")
+            self.assertEqual(r["attempted"],1)
+            draft=m.read(root/"drafts"/(V+".json"),{})
+            self.assertEqual(draft["processedSeconds"],0)
+            self.assertEqual(draft["windows"]["0"]["attempts"][0]["status"],"failed")
+    def test_unconfirmed_free_mode_never_calls_gemini(self):
+        with tempfile.TemporaryDirectory() as d:
+            r=m.run(Path(d),FakeYT(),None)
+            self.assertEqual(r["analysisStatus"],"not_enabled_or_key_missing")
+            self.assertEqual(r["attempted"],0)
+    def test_phrase_limit(self):
+        d={"windows":{str(i):{"startSec":i,"evidence":[{"phrase":"1234567890"}]} for i in range(6)}}
+        m.cap_phrases(d)
+        self.assertEqual(sum(len(w["evidence"][0]["phrase"]) for w in d["windows"].values()),30)
+    def test_request_contract(self):
+        w=m.windows(645)[1];raw=result(w)
+        with patch.object(m,"request_json",return_value={"status":"completed","steps":[{"type":"model_output","content":[{"type":"text","text":m.json.dumps(raw)}]}]}) as req:
+            self.assertEqual(m.Gemini("FAKE").analyze(video(),w),raw)
+            data=req.call_args.kwargs["data"]
+            self.assertEqual(data["input"][0]["processing"]["content_layers"],["frames","audio"])
+            self.assertEqual(data["input"][0]["processing"]["start_offset"],"57s")
+            self.assertFalse(data["store"])
+if __name__=="__main__":unittest.main()

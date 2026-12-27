@@ -16,7 +16,12 @@
   const empty=text=>$("div","commu-empty",text);
   const warning=text=>$("div","commu-warning",text);
   const meta=(...children)=>add($("div","commu-meta"),...children);
-  let catalog, people, episodes, personMap, episodeMap, catalogMap;
+  let catalog, people, episodes, personMap, episodeMap, catalogMap, inventory=null, runReport=null;
+  const optionalJSON=async path=>{try{return await fetchJSON(path);}catch{return null;}};
+  const gapLabels={not_processed:"未解析",coverage_missing_or_duplicate:"区間の記録欠落",frames_unconfirmed:"画面未確認",audio_unconfirmed:"音声未確認",dialogue_uncertain:"発言有無未確認",dialogue_without_evidence:"発言の根拠が不足",speaker_unconfirmed:"話者未確認",wording_unconfirmed:"セリフ照合未完了",model_uncertainty:"AI判定保留",model_note:"モデルからの注意",invalid_evidence_range_or_shape:"無効な証拠",dialogue_conflict:"発言判定の矛盾"};
+  const gapCard=(videoId,g)=>add($("div","commu-gap"),link(M.time(g.startSec)+" – "+M.time(g.endSec),M.videoUrl(videoId,g.startSec),"commu-timestamp",true),para(g.reasons.map(r=>gapLabels[r]??r).join("／"),"commu-note"));
+  const sourceLabels={caption_only:"字幕のみ",screen_audio_agree:"画面と音声の一致（AI判定）",screen_only:"画面のみ",audio_only:"音声のみ",conflict:"不一致",unclear:"未確認",not_applicable:"対象外"};
+  const visualLabels={not_rechecked:"再照合未実施",observed:"観察記録あり",unclear:"不明",unavailable:"取得不可"};
   const name=id=>personMap.get(id)?.name??"不明";
   const categoryName=id=>catalog.categories.find(c=>c.id===id)?.label??"未分類";
   const personLink=id=>personMap.has(id)?link(name(id),M.characterUrl(id),"commu-person"):$("span","commu-tag","不明");
@@ -29,6 +34,7 @@
       add($("div","commu-tags"),personLink(e.speakerId??"unknown"),...e.targetIds.map(id=>personLink(id))),
       para("発言者（判定）: "+name(e.speakerId)+" ／ 相手: "+(e.targetIds.map(name).join("、")||"不明"),"commu-note"),
       para(e.paraphrase),
+      add($("div","commu-source-signals"),note("文言の根拠: "+(sourceLabels[e.sourceSignals.wording]??"不明")+" ／ 映像: "+(visualLabels[e.sourceSignals.visualStatus]??"不明")),note("話者の根拠: "+e.sourceSignals.speakerBasis),note("表情・動き: "+(e.sourceSignals.visualNote??"未確認")+" ／ 口調: "+(e.sourceSignals.tone??"未確認")),e.sourceSignals.gapReason?warning(e.sourceSignals.gapReason):null),
       note("作中の場所: "+(e.location??"未確認")+" ／ 作中の時点: "+(e.storyTime??"未確認")),
       e.mentionedIds.length?note("言及: "+e.mentionedIds.map(name).join("、")):null,tags(e.tags));
     add(el,time,body);return el;
@@ -52,7 +58,7 @@
       note(ep.analysis.note),note(ep.coverage.note));
     const persons=add($("div","commu-panel"),$("h2","","登場・言及人物"),add($("div","commu-tags"),...item.characterIds.map(personLink)),item.mentionedIds.length?add($("div","commu-tags"),$("span","commu-note","言及のみ"),...item.mentionedIds.map(personLink)):null,note("話者・場所・作中時点は根拠が不十分な場合、未確認として扱います。"));
     const facts=ep.claims.filter(c=>c.kind!=="inference"),interpretations=ep.claims.filter(c=>c.kind==="inference");
-    const right=add($("aside"),source,section("登場人物・関係",persons),section("発言から整理した情報",...facts.map(c=>claimCard(ep,c))),section("AI考察",...interpretations.map(c=>claimCard(ep,c))),section("確認・訂正履歴",add($("div","commu-panel"),...ep.corrections.map(c=>add($("div"),note(c.date),para(c.note))))));
+    const right=add($("aside"),source,section("再確認が必要な区間",add($("div","commu-panel"),...ep.coverage.gaps.map(g=>gapCard(ep.source.videoId,g)),link("自動解析の記録を開く","story-lab.html?draft="+encodeURIComponent(ep.source.videoId)))),section("登場人物・関係",persons),section("発言から整理した情報",...facts.map(c=>claimCard(ep,c))),section("AI考察",...interpretations.map(c=>claimCard(ep,c))),section("確認・訂正履歴",add($("div","commu-panel"),...ep.corrections.map(c=>add($("div"),note(c.date),para(c.note))))));
     const sorted=[...ep.evidence].sort((a,b)=>a.startSec-b.startSec);
     const search=$("input","commu-search");search.type="search";search.placeholder="このコミュの発言・人物・タグを検索";search.setAttribute("aria-label","コミュ内検索");
     const list=$("div","commu-list"),count=$("div","commu-result-bar");
@@ -76,7 +82,7 @@
     document.title="ストーリー研究室｜初星学園プロデューサー手帳";
     app.replaceChildren();
     add(app,hero("ストーリー研究室","コミュの出来事・発言・人物の関係を、根拠の動画と時間から調べる。"),
-      warning("ネタバレ注意｜試作版。収集済みは"+catalog.episodes.length+"本で、全コミュの棚卸し・日次自動解析は未開始です。"));
+      warning("ネタバレ注意｜整理済みコミュ "+catalog.episodes.length+"件。AIの解析候補と確認済み情報は区別します。"));
     const filters=$("section","commu-panel commu-filters");
     const search=$("input","commu-search");search.type="search";search.id="commu-search";search.placeholder="コミュ名・発言の要旨・人物・タグを検索";
     const label=$("label","commu-label","検索");label.htmlFor="commu-search";
@@ -105,11 +111,44 @@
           p.legacyProfileVerified&&p.legacyId?link("既存キャラページ →","idol.html?idol="+encodeURIComponent(p.legacyId)):null,
           link("人物選択を解除","story-lab.html"),...cs.map(x=>claimCard(episodeMap.get(x.episodeId),x.claim,true))));
     }
-    add(app,profile,filters,section("コミュ一覧",bar,list),
-      section("収集元",add($("div","commu-panel"),link(catalog.sources[0].name,catalog.sources[0].url,"commu-source-link",true),note("動画一覧の自動取得・全5分類の網羅確認はこれから実装します。旧ストーリー研究室の取得失敗記録は保持しています。"))));
+    add(app,profile,filters,section("コミュ一覧",bar,list),renderQueue(),
+      section("収集元",add($("div","commu-panel"),link(catalog.sources[0].name,catalog.sources[0].url,"commu-source-link",true),note("チャンネルの収集範囲と作品全体のコミュ一覧は一致するとは限りません。"))));
+  }
+  function renderQueue(){
+    const area=$("div","commu-panel");
+    if(!inventory||!runReport){add(area,note("まだ日次収集の実行結果がありません。"));return section("自動収集・解析状況",area);}
+    const rows=inventory.videos??[], drafts=runReport.drafts??[];
+    add(area,meta(badge(inventory.scan?.status==="complete"?"投稿一覧を取得":"投稿一覧の取得が不完全"),$("span","","最終実行 "+(runReport.finishedAt??"不明"))),
+      para("動画候補 "+rows.length+"本 ／ 解析記録 "+drafts.length+"本 ／ 分類保留 "+rows.filter(v=>v.category==="unknown").length+"本"),
+      note("動画候補はコミュの正確な話数ではありません。未確認・分類保留・切り抜きも記録します。"));
+    const search=$("input","commu-search");search.type="search";search.placeholder="収集動画名で検索";
+    const list=$("div","commu-list");let limit=30;
+    const more=$("button","commu-link","さらに表示");more.type="button";
+    const paint=()=>{const q=M.normalize(search.value);const matches=rows.filter(v=>!q||M.normalize(v.title).includes(q));list.replaceChildren(...matches.slice(0,limit).map(v=>{
+      const d=drafts.find(x=>x.videoId===v.videoId);
+      return add($("article","commu-evidence"),add($("div"),meta(badge(categoryName(v.category)),badge(d?"AI解析候補":"未解析")),para(v.title),
+        note((v.availability==="public"?"公開動画":"取得状態: "+v.availability)+(d?" ／ 解析 "+M.time(d.processedSeconds??0)+" / "+M.time(d.durationSeconds)+" ／ 要確認区間 "+d.gapCount:"")),
+        link("原動画",M.videoUrl(v.videoId),"commu-link",true),d?link("解析記録","story-lab.html?draft="+encodeURIComponent(v.videoId)):null));}));more.hidden=matches.length<=limit;};
+    search.addEventListener("input",()=>{limit=30;paint();});more.addEventListener("click",()=>{limit+=30;paint();});paint();
+    add(area,search,list,more);return section("自動収集・解析状況",area);
+  }
+  async function renderDraft(id){
+    app.replaceChildren();
+    if(!/^[A-Za-z0-9_-]{11}$/.test(id)){add(app,hero("解析記録が見つかりません","URLを確認してください。"),link("一覧","story-lab.html"));return;}
+    const d=await optionalJSON("commu/drafts/"+id+".json");
+    if(!d){add(app,hero("自動解析記録","この動画はまだ自動解析されていません。"),link("一覧","story-lab.html"),link("原動画",M.videoUrl(id),"commu-link",true));return;}
+    add(app,hero(d.title,"解析済み "+M.time(d.processedSeconds??0)+" / "+M.time(d.durationSeconds)),link("一覧へ","story-lab.html"),
+      warning("AIによる観察候補。原映像の人手確認は未実施です。未処理区間と不明箇所は別に表示します。"),
+      section("再確認・未解析区間",...(d.gaps??[]).map(g=>gapCard(id,g))),
+      section("発言・映像の観察候補",...Object.values(d.windows??{}).sort((a,b)=>a.startSec-b.startSec).flatMap(w=>(w.evidence??[]).map(e=>
+        add($("article","commu-evidence"),add($("div","commu-timecol"),link(M.time(e.startSec),M.videoUrl(id,e.startSec),"commu-timestamp",true),$("small","","〜 "+M.time(e.endSec))),
+          add($("div"),meta(badge("AI候補"),badge(sourceLabels[e.wordingBasis]??"未確認")),$("h3","",e.speaker||"話者不明"),para(e.paraphrase),
+            e.phrase?para("短い文言候補（要原動画確認）: "+e.phrase):null,note("相手: "+(e.target||"未確認")+" ／ 言及: "+(e.mentioned||"なし・未確認")),
+            note("話者根拠: "+e.speakerBasis+" ／ 場面: "+(e.scene||"未確認")),note("表情・動作: "+(e.visualCue||"未確認")+" ／ 口調: "+(e.tone||"未確認")),
+            note("場所: "+(e.location||"未確認")+" ／ 作中時点: "+(e.storyTime||"未確認")),e.uncertainty?warning(e.uncertainty):null))))));
   }
   async function main(){
-    [catalog,people]=await Promise.all([fetchJSON("commu/catalog.json"),fetchJSON("commu/characters.json")]);
+    [catalog,people,inventory,runReport]=await Promise.all([fetchJSON("commu/catalog.json"),fetchJSON("commu/characters.json"),optionalJSON("commu/inventory.json"),optionalJSON("commu/run-latest.json")]);
     // MVP: one episode; after inventory expansion replace bulk fetch with a generated search index.
     episodes=await Promise.all(catalog.episodes.map(e=>{
       if(!/^[a-z0-9][a-z0-9_-]*$/.test(e.id)||e.file!=="episodes/"+e.id+".json")throw Error("Invalid episode path");
@@ -118,6 +157,7 @@
     const errors=M.validate(catalog,people,episodes);if(errors.length)throw Error("データ検証失敗: "+errors.join(" / "));
     personMap=M.byId(people.characters);episodeMap=M.byId(episodes);catalogMap=M.byId(catalog.episodes);
     const p=new URLSearchParams(location.search),id=p.get("commu"),character=p.get("character");
+    if(p.has("draft")){await renderDraft(p.get("draft"));return;}
     if(id!==null){
       if(!catalogMap.has(id)){app.replaceChildren(hero("コミュが見つかりません","URLを確認してください。"),link("コミュ一覧へ","story-lab.html"));return;}
       renderDetail(catalogMap.get(id),episodeMap.get(id));
