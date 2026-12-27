@@ -3,7 +3,7 @@
 const SRC=window.SETLIST_SOURCE||{members:[],songs:[]};
 const LIVE_H=window.LIVE_HISTORY||{members:[],events:[]};
 const META_SONGS=window.ARCHIVE_SONG_META?.songs||[];
-const LIVE_MEMBERS=(LIVE_H.members||[]).map(x=>x.idol);
+const LIVE_MEMBERS=[...new Set([...(LIVE_H.members||[]).map(x=>x.idol),...Object.keys(window.IDOL_ICON_DATA||{})])];
 const MEMBERS=[...new Set([...(SRC.members||[]),...LIVE_MEMBERS,...META_SONGS.flatMap(x=>LIVE_MEMBERS.filter(m=>String(x.singer||'').includes(m)) )])];
 const S=[...(SRC.songs||[])];
 const sourceTitles=new Set(S.map(x=>x.title.normalize('NFKC').trim()));
@@ -56,7 +56,7 @@ function historyMini(title){const h=histForTitle(title);if(!h.length)return '';r
 function histPerformerDisplay(row,ev){const raw=String(row.performers||'').trim(),ms=histMemberNames(row,ev);if(raw.includes('全員')||raw==='学園アイドルマスター')return ms.length?ms.join('・'):raw;return raw}
 function historyPanel(title){const h=histForTitle(title);if(!h.length)return '<div class="sl-history-empty">登録公演での披露履歴はありません。</div>';const years=new Map();h.forEach(x=>{const y=x.event.date.slice(0,4);if(!years.has(y))years.set(y,[]);years.get(y).push(x)});const groups=[...years.entries()].sort((a,b)=>Number(b[0])-Number(a[0])).map(([year,items])=>`<section class="sl-history-year"><header><b>${year}</b><span>${items.length}回</span></header><div>${items.map(x=>{const ms=histMemberNames(x.row,x.event),pos=x.row.positionLabel||`#${String(x.row.order).padStart(2,'0')}`;return `<div class="sl-history-row"><div class="sl-history-date"><b>${x.event.date.slice(5).replace('-','.')}</b><small>${x.event.day}</small></div><div class="sl-history-copy"><b>${esc(x.event.series)}</b><span>${esc(histPerformerDisplay(x.row,x.event))}</span>${ms.length?`<div>${ms.map(memberBadge).join('')}</div>`:''}</div><em class="${x.row.encore?'encore':''}">${esc(pos)}</em></div>`}).join('')}</div></section>`).join('');return `<div class="sl-history-summary"><div><b>${h.length}</b><span>回披露</span></div><p>最終披露 <strong>${h[0].event.date.replaceAll('-','.')}</strong><small>現在登録されている過去公演内の集計です。</small></p></div><div class="sl-history-list">${groups}</div><a class="sl-history-archive-link" href="live-archive.html?user=${encodeURIComponent(user())}">過去公演アーカイブを開く →</a>`}
 
-const MEMBER_COLORS=Object.fromEntries(MEMBERS.map(m=>[m,(LIVE_H.members||[]).find(x=>x.idol===m)?.color||'#8aa0bf']));
+const MEMBER_COLORS=Object.fromEntries(MEMBERS.map(m=>[m,ICON_DATA[m]?.color||(LIVE_H.members||[]).find(x=>x.idol===m)?.color||'#8aa0bf']));
 const MEMBER_SHORT=Object.fromEntries(MEMBERS.map(m=>[m,m.replace(/^花海/,'').replace(/^月村/,'').replace(/^藤田/,'').replace(/^篠澤/,'')]));
 const FIXED_TITLE_HTML=()=>'<span class="sl-title-lock">学園アイドルマスター</span> '+esc(FIXED_META.title.replace(/^学園アイドルマスター\s*/,''));
 const fresh=()=>({schemaVersion:531,meta:{...FIXED_META,author:user()==='shieba'?'しえば':'ひなこ',memo:''},items:[],saved:[]});
