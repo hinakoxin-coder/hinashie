@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#14233b">
 <title>セトリ予想｜初星学園プロデューサー手帳</title>
 <link rel="stylesheet" href="site-nav.css?v=18">
-<link rel="stylesheet" href="setlist-style.css?v=multi-event-2">
+<link rel="stylesheet" href="setlist-style.css?v=registry-dialog-1">
 <link rel="stylesheet" href="chatbot.css?v=18-5">
 <link rel="stylesheet" href="site-ux.css?v=5-16">
 <script src="site-config.js?v=5-16" defer></script>
@@ -61,6 +61,22 @@
     </section>
   </div>
 </main>
+
+<!-- Concert selection: grouped by live series, not a long native dropdown -->
+<div class="sl-modal" id="slEventModal" aria-hidden="true">
+ <div class="sl-sheet sl-song-sheet sl-event-sheet" role="dialog" aria-modal="true" aria-labelledby="slEventModalTitle">
+  <header class="sl-sheet-head"><div><small>LIVE LIBRARY</small><h2 id="slEventModalTitle">予想する公演を選ぶ</h2></div><button type="button" class="sl-close" data-close="slEventModal" aria-label="閉じる">×</button></header>
+  <div class="sl-event-tools">
+   <div class="sl-searchbox"><span>⌕</span><input id="slEventSearch" class="sl-input" type="search" placeholder="ツアー名・会場・日付で検索" aria-label="公演を検索"></div>
+   <div class="sl-event-tabs" role="group" aria-label="公演の絞り込み">
+    <button type="button" data-event-scope="upcoming">開催予定</button>
+    <button type="button" data-event-scope="past">過去公演</button>
+    <button type="button" data-event-scope="all">すべて</button>
+   </div>
+  </div>
+  <div id="slEventList" class="sl-event-list"></div>
+ </div>
+</div>
 
 <!-- song library -->
 <div class="sl-modal" id="slSongModal" aria-hidden="true">
@@ -182,7 +198,7 @@
 <script src="archive-song-meta.js?v=1"></script>
 <script src="news-data.js?v=14"></script>
 <script src="live-events-data.js?v=1"></script>
-<script src="setlist-app.js?v=registry-5"></script>
+<script src="setlist-app.js?v=registry-dialog-1"></script>
 <script src="chatbot.js?v=18-5" defer></script>
 <script src="site-ux.js?v=5.14" defer></script>
 </body></html>
