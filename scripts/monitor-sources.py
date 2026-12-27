@@ -23,7 +23,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 JST = ZoneInfo("Asia/Tokyo")
 UA = "HatsuboshiScheduleMonitor/1.0 (+https://github.com/hinakoxin-coder/hinashie)"
-MAX_BYTES = 3_000_000
+MAX_BYTES = 12_000_000
 MAX_LINKS = 100
 TIMEOUT = 12
 X_HOSTS = {"x.com", "twitter.com", "www.x.com", "www.twitter.com", "mobile.twitter.com", "t.co"}
@@ -172,7 +172,11 @@ class Page(HTMLParser):
         self.handle_endtag(tag)
 
 def extract(raw, content_type, url, source, aliases):
-    if "xml" in content_type or raw.lstrip().startswith(("<?xml", "<rss", "<feed")):
+    # XHTML is HTML, not a feed. Some Japanese shops serve an XML declaration
+    # and XHTML markup that is not valid XML (for example unescaped ampersands).
+    is_feed = ("rss" in content_type or "atom" in content_type or
+               re.search(r"^\s*(?:<\?xml[^>]*>\s*)?<(?:rss|feed|rdf:RDF)\b", raw[:2000], re.I))
+    if is_feed:
         tree = ElementTree.fromstring(raw)
         title = ""
         links = []
@@ -194,7 +198,7 @@ def extract(raw, content_type, url, source, aliases):
         title = "RSS/Atom"
         if not links:
             raise ValueError("empty or unsupported feed")
-    elif "html" in content_type or raw.lstrip().startswith(("<!DOCTYPE", "<!doctype", "<html", "<HTML")):
+    elif "html" in content_type or re.search(r"<(?:!doctype\s+html|html)\b", raw[:2000], re.I):
         parser = Page()
         parser.feed(raw)
         parser.close()

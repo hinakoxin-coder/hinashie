@@ -60,6 +60,12 @@ class MonitorTest(unittest.TestCase):
         self.assertEqual(r["status"], "failed")
         self.assertEqual(state, state2)
 
+    def test_xhtml_is_not_rss(self):
+        page = '<?xml version="1.0"?><!DOCTYPE html>' + BASE.replace("番組情報", "番組情報 & イベント")
+        result = monitor.extract(page, "application/xhtml+xml", URL, SRC, [])
+        self.assertEqual(result["links"][0]["url"], "https://example.org/event/1")
+        self.assertEqual(result["title"], "番組のお知らせ")
+
     def test_rss_and_deferred(self):
         rss = '<rss><channel><item><title>新しい配信</title><link>https://example.org/video/1</link><pubDate>2026-12-27</pubDate></item></channel></rss>'
         parsed = monitor.extract(rss, "application/rss+xml", URL, SRC, [])
