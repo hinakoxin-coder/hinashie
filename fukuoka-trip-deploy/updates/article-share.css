@@ -1,1 +1,17 @@
-.article-share{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:34px;padding-top:22px;border-top:1px solid #dbe3ed}.article-share-label{width:100%;font-size:12px;font-weight:800;color:#71839b}.article-share-x,.article-share-copy{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 17px;border-radius:10px;font:800 12px 'Zen Kaku Gothic New',sans-serif;cursor:pointer;text-decoration:none}.article-share-x{background:#172338;color:#fff;border:1px solid #172338}.article-share-copy{background:#fff;color:#203550;border:1px solid #bfcbd9}.article-share-x:hover,.article-share-copy:hover{opacity:.85}.article-share-feedback{font-size:11px;color:#516782}@media(max-width:460px){.article-share-x,.article-share-copy{flex:1}}
+.article-share{margin-top:36px;padding:25px 0 0;border-top:1px solid #dce5ee;font-family:'Zen Kaku Gothic New',system-ui,sans-serif}
+.article-share-heading{display:flex;align-items:baseline;gap:12px;margin-bottom:15px}
+.article-share-label{font:800 10px Manrope,system-ui,sans-serif;letter-spacing:.15em;color:#8c9bb0}
+.article-share-caption{font-size:12px;font-weight:700;color:#5c7089}
+.article-share-actions{display:flex;flex-wrap:wrap;gap:10px}
+.article-share-button{box-sizing:border-box;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:11px;padding:0 19px;border-radius:12px;font:800 12px 'Zen Kaku Gothic New',system-ui,sans-serif;letter-spacing:.015em;text-decoration:none;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease}
+.article-share-button svg{display:block;flex-shrink:0}
+.article-share-x{background:#17253c;color:#fff;border:1px solid #17253c;box-shadow:0 5px 13px #17253c16}
+.article-share-copy{background:#f8fafc;color:#253d5c;border:1px solid #d8e1eb}
+.article-share-chevron{margin-left:7px;font-size:15px;color:#afc0d7}
+.article-share-button:hover{transform:translateY(-2px);box-shadow:0 8px 20px #17253c1a}
+.article-share-copy:hover{background:#eef3f9;border-color:#b8c9dc}
+.article-share-copy.is-copied{background:#eaf6f1;border-color:#a7d9c5;color:#21694d}
+.article-share-button:focus-visible{outline:3px solid #73a6d7;outline-offset:3px}
+.article-share-feedback{display:block;margin-top:7px;min-height:16px;font-size:11px;color:#56748c}
+@media(max-width:460px){.article-share-heading{gap:8px}.article-share-button{flex:1;min-width:0;padding:0 12px;gap:7px}}
+@media(prefers-reduced-motion:reduce){.article-share-button{transition:none}}
