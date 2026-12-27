@@ -133,7 +133,6 @@ function liveActionPanel(x){const a=liveActions(x);return `<div class="sl-live-p
 function youtubeEmbed(url=''){try{const u=new URL(url,location.href);let id='';if(u.hostname.includes('youtu.be'))id=u.pathname.slice(1);else if(u.hostname.includes('youtube.com'))id=u.searchParams.get('v')||u.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)?.[1]||'';return id?`https://www.youtube.com/embed/${id}`:''}catch(_){return ''}}
 function renderMemberLine(){const w=$('#slMemberLine');if(!w)return;w.innerHTML=MEMBERS.map((m,n)=>`<div class="sl-member-portrait" style="--member-index:${n};--member-color:${MEMBER_COLORS[m]}" title="${esc(m)}"><i class="sl-portrait-fallback">${esc(memberShort(m).slice(0,1))}</i>${memberImageTag(m,m,320)}<span>${esc(m)}</span></div>`).join('')}
 function singerLabel(x){const a=slots(x),need=Math.max(1,x.slotCount||1);if(need===1&&a[0])return a[0];if(a.length===need)return `${need}人曲 · ${a.join('・')}`;if(a.length)return `${need}人曲 · 初期${a.length}人`;return `${need}人曲 · 歌唱担当を選択`}
-function isFukuokaEligibleSong(x){return !!x;}
 function bucket(x){
  if((x.slotCount||1)===1&&(x.suggested||[]).length===1&&MEMBERS.includes(x.suggested[0]))return 'member:'+x.suggested[0];
  const c=x.category||'';
