@@ -1,0 +1,988 @@
+{
+  "schemaVersion": 1,
+  "videoId": "mi8mQI31Xi0",
+  "title": "【学マス】氷渡香名江 親愛度コミュ 1～10話まとめ",
+  "durationSeconds": 4299,
+  "category": "affection",
+  "url": "https://www.youtube.com/watch?v=mi8mQI31Xi0",
+  "model": "gemini-3.5-flash-lite",
+  "parserVersion": "2026-12-28-v3",
+  "windows": {
+    "0": {
+      "startSec": 0,
+      "endSec": 60,
+      "clipStartSec": 0,
+      "clipEndSec": 63,
+      "coverage": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "Initial profile stats of Kanae Imamiya shown, followed by episode title card."
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "Flashback indicator shown, then Shuka Murasame speaks to the producer in the classroom."
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "Shuka explains her wish to have Kanae transfer to the idol course, producer reacts."
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "Shuka continues explaining the context behind Kanae wanting to support her better."
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "Shuka expresses concern that Kanae herself might not realize her own interest in idol activities."
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "Producer prompts for details, and Shuka recalls a past instance when they helped with committee duties."
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 1,
+          "endSec": 3,
+          "speaker": "プロデューサー",
+          "target": "氷渡香名江",
+          "mentioned": "氷渡香名江",
+          "scene": "profile",
+          "location": "unknown",
+          "storyTime": "present",
+          "paraphrase": "Producer expresses surprise at the idea of producing a maid.",
+          "visualCue": "Profile screen with radar chart and text description",
+          "tone": "monologue, surprised",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 15,
+          "endSec": 26,
+          "speaker": "村雨愁佳",
+          "target": "プロデューサー",
+          "mentioned": "氷渡香名江",
+          "scene": "classroom",
+          "location": "classroom",
+          "storyTime": "flashback",
+          "paraphrase": "Shuka consults the producer about wanting her maid and close supporter, Kanae Imamiya, to transfer to the idol course.",
+          "visualCue": "Shuka standing in classroom speaking politely with hand gestures",
+          "tone": "polite, formal self-reference (わたくし), polite ending (-のです)",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 26,
+          "endSec": 28,
+          "speaker": "プロデューサー",
+          "target": "村雨愁佳",
+          "mentioned": "",
+          "scene": "classroom",
+          "location": "classroom",
+          "storyTime": "flashback",
+          "paraphrase": "Producer expresses surprise at the sudden request.",
+          "visualCue": "Dialogue box showing producer's prompt",
+          "tone": "questioning, surprised",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 29,
+          "endSec": 40,
+          "speaker": "村雨愁佳",
+          "target": "プロデューサー",
+          "mentioned": "氷渡香名江",
+          "scene": "classroom",
+          "location": "classroom",
+          "storyTime": "flashback",
+          "paraphrase": "Shuka explains Kanae thought about experiencing being an idol to better support Shuka, looking into open campuses and public lectures.",
+          "visualCue": "Shuka with hand on chin thoughtfully",
+          "tone": "explanatory, polite",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 41,
+          "endSec": 54,
+          "speaker": "村雨愁佳",
+          "target": "プロデューサー",
+          "mentioned": "氷渡香名江",
+          "scene": "classroom",
+          "location": "classroom",
+          "storyTime": "flashback",
+          "paraphrase": "Shuka explains that Kanae is too dull to her own feelings and hasn't noticed she is actually deeply interested in idol activities herself.",
+          "visualCue": "Shuka expressing concern with slightly troubled expression",
+          "tone": "hesitant, emphatic",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 54,
+          "endSec": 56,
+          "speaker": "プロデューサー",
+          "target": "村雨愁佳",
+          "mentioned": "氷渡香名江",
+          "scene": "classroom",
+          "location": "classroom",
+          "storyTime": "flashback",
+          "paraphrase": "Producer asks for more details and examples.",
+          "visualCue": "Dialogue box showing producer inquiry",
+          "tone": "inquisitive",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "reasons": [
+            "invalid_evidence_range_or_shape",
+            "model_note"
+          ]
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "reasons": [
+            "invalid_evidence_range_or_shape",
+            "model_note"
+          ]
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "reasons": [
+            "invalid_evidence_range_or_shape",
+            "model_note"
+          ]
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "reasons": [
+            "invalid_evidence_range_or_shape",
+            "model_note"
+          ]
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "reasons": [
+            "invalid_evidence_range_or_shape",
+            "model_note"
+          ]
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "reasons": [
+            "invalid_evidence_range_or_shape",
+            "model_note"
+          ]
+        }
+      ],
+      "wordingVersion": 1,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-27T19:59:42+00:00",
+          "quotaDate": "2026-12-27",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "60": {
+      "startSec": 60,
+      "endSec": 120,
+      "clipStartSec": 57,
+      "clipEndSec": 123,
+      "coverage": [
+        {
+          "startSec": 60,
+          "endSec": 70,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 70,
+          "endSec": 80,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 80,
+          "endSec": 90,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 90,
+          "endSec": 100,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 100,
+          "endSec": 110,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 110,
+          "endSec": 120,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 60,
+          "endSec": 70,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "香名江",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "過去の自主練時",
+          "paraphrase": "以前自主練を手伝ってもらった時、香名江も一緒に踊ってくれたが、とても上手だったと語る。",
+          "visualCue": "体を少し動かしながら話す",
+          "tone": "丁寧で少し弾んだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 70,
+          "endSec": 80,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "香名江",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "過去の自主練時",
+          "paraphrase": "自分の支援のために研究したと言っていたが、",
+          "visualCue": "上を向いて両手を広げる回想アニメーション",
+          "tone": "回想を語る落ち着いたトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 80,
+          "endSec": 90,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "香名江",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "過去の自主練時",
+          "paraphrase": "好きでなければあんなに上手にはならない、他にも自分の衣装を見て目をきらきらさせたりしていたと話す。",
+          "visualCue": "胸に手を当てて説明する",
+          "tone": "熱心で感心したような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "好きでなければ、あんなに上手にはなりませんわ。",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 90,
+          "endSec": 100,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "千奈",
+          "scene": "メイド服姿の回想",
+          "location": "屋敷",
+          "storyTime": "過去",
+          "paraphrase": "フリフリが可愛くお姫様みたいだと千奈の衣装を褒める。",
+          "visualCue": "頬に手をあてて照れながら微笑む",
+          "tone": "感嘆と嬉しさが混じった口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 100,
+          "endSec": 110,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "香名江",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "過去の回想の続き",
+          "paraphrase": "家事をしながら口ずさんだりしていた様子を回想する。",
+          "visualCue": "両手を組み直して話す",
+          "tone": "少し不思議そうに語る",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 110,
+          "endSec": 120,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "香名江",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "回想の解釈",
+          "paraphrase": "自分と一緒にいることで興味を抱いたようだが、あの子の気持ちはすべて従者として自分に向いていたと語る。",
+          "visualCue": "真剣な表情で身体を少し前に傾ける",
+          "tone": "納得と考察を込めた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 1,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-27T20:00:19+00:00",
+          "quotaDate": "2026-12-27",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    }
+  },
+  "status": "partial",
+  "updatedAt": "2026-12-27T20:00:25+00:00",
+  "gaps": [
+    {
+      "startSec": 0,
+      "endSec": 10,
+      "reasons": [
+        "invalid_evidence_range_or_shape",
+        "model_note"
+      ]
+    },
+    {
+      "startSec": 10,
+      "endSec": 20,
+      "reasons": [
+        "invalid_evidence_range_or_shape",
+        "model_note"
+      ]
+    },
+    {
+      "startSec": 20,
+      "endSec": 30,
+      "reasons": [
+        "invalid_evidence_range_or_shape",
+        "model_note"
+      ]
+    },
+    {
+      "startSec": 30,
+      "endSec": 40,
+      "reasons": [
+        "invalid_evidence_range_or_shape",
+        "model_note"
+      ]
+    },
+    {
+      "startSec": 40,
+      "endSec": 50,
+      "reasons": [
+        "invalid_evidence_range_or_shape",
+        "model_note"
+      ]
+    },
+    {
+      "startSec": 50,
+      "endSec": 60,
+      "reasons": [
+        "invalid_evidence_range_or_shape",
+        "model_note"
+      ]
+    },
+    {
+      "startSec": 120,
+      "endSec": 180,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 180,
+      "endSec": 240,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 240,
+      "endSec": 300,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 300,
+      "endSec": 360,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 360,
+      "endSec": 420,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 420,
+      "endSec": 480,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 480,
+      "endSec": 540,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 540,
+      "endSec": 600,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 600,
+      "endSec": 660,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 660,
+      "endSec": 720,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 720,
+      "endSec": 780,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 780,
+      "endSec": 840,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 840,
+      "endSec": 900,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 900,
+      "endSec": 960,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 960,
+      "endSec": 1020,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1020,
+      "endSec": 1080,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1080,
+      "endSec": 1140,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1140,
+      "endSec": 1200,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1200,
+      "endSec": 1260,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1260,
+      "endSec": 1320,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1320,
+      "endSec": 1380,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1380,
+      "endSec": 1440,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1440,
+      "endSec": 1500,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1500,
+      "endSec": 1560,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1560,
+      "endSec": 1620,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1620,
+      "endSec": 1680,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1680,
+      "endSec": 1740,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1740,
+      "endSec": 1800,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1800,
+      "endSec": 1860,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1860,
+      "endSec": 1920,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1920,
+      "endSec": 1980,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1980,
+      "endSec": 2040,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 2040,
+      "endSec": 2100,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 2100,
+      "endSec": 2160,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 2160,
+      "endSec": 2220,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 2220,
+      "endSec": 2280,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 2280,
+      "endSec": 2340,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 2340,
+      "endSec": 2400,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 2400,
+      "endSec": 2460,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 2460,
+      "endSec": 2520,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 2520,
+      "endSec": 2580,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 2580,
+      "endSec": 2640,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 2640,
+      "endSec": 2700,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 2700,
+      "endSec": 2760,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 2760,
+      "endSec": 2820,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 2820,
+      "endSec": 2880,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 2880,
+      "endSec": 2940,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 2940,
+      "endSec": 3000,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 3000,
+      "endSec": 3060,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 3060,
+      "endSec": 3120,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 3120,
+      "endSec": 3180,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 3180,
+      "endSec": 3240,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 3240,
+      "endSec": 3300,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 3300,
+      "endSec": 3360,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 3360,
+      "endSec": 3420,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 3420,
+      "endSec": 3480,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 3480,
+      "endSec": 3540,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 3540,
+      "endSec": 3600,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 3600,
+      "endSec": 3660,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 3660,
+      "endSec": 3720,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 3720,
+      "endSec": 3780,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 3780,
+      "endSec": 3840,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 3840,
+      "endSec": 3900,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 3900,
+      "endSec": 3960,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 3960,
+      "endSec": 4020,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 4020,
+      "endSec": 4080,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 4080,
+      "endSec": 4140,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 4140,
+      "endSec": 4200,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 4200,
+      "endSec": 4260,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 4260,
+      "endSec": 4299,
+      "reasons": [
+        "not_processed"
+      ]
+    }
+  ],
+  "processedSeconds": 120
+}

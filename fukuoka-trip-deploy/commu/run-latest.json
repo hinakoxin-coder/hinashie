@@ -1,24 +1,32 @@
 {
   "schemaVersion": 1,
-  "startedAt": "2026-12-27T19:48:50+00:00",
-  "parserVersion": "2026-12-28-v2",
+  "startedAt": "2026-12-27T19:59:18+00:00",
+  "parserVersion": "2026-12-28-v3",
   "model": "gemini-3.5-flash-lite",
   "inventoryStatus": "complete",
-  "analysisStatus": "local_budget_reached",
-  "attempted": 0,
-  "saved": 0,
-  "errors": [],
+  "analysisStatus": "resume_next_run",
+  "attempted": 12,
+  "saved": 10,
+  "errors": [
+    {
+      "videoId": "-RXnJy-lTLQ",
+      "startSec": 120,
+      "reason": "temporary_unavailable (503)"
+    }
+  ],
   "videoCount": 743,
   "eligibleVideoCount": 280,
   "excludedVideoCount": 463,
-  "queuedWindows": 3817,
+  "queuedWindows": 3818,
   "deferred": [],
-  "finishedAt": "2026-12-27T19:48:59+00:00",
+  "updatedVideos": 5,
+  "wordingSamples": 1,
+  "finishedAt": "2026-12-27T20:01:00+00:00",
   "quota": {
     "quotaDate": "2026-12-27",
-    "requests": 8,
-    "reservedVideoSeconds": 3870,
-    "requestedClipSeconds": 967
+    "requests": 20,
+    "reservedVideoSeconds": 4650,
+    "requestedClipSeconds": 1747
   },
   "drafts": [
     {
@@ -26,9 +34,10 @@
       "title": "【海奏ララバイ】秦谷美鈴  楽曲コミュまとめ【学マス】",
       "category": "music",
       "durationSeconds": 645,
-      "processedSeconds": 60,
+      "processedSeconds": 120,
       "status": "partial",
-      "gapCount": 10,
+      "updatedAt": "2026-12-27T20:00:33+00:00",
+      "gapCount": 21,
       "participantRefs": [
         {
           "startSec": 60,
@@ -71,6 +80,600 @@
           "speaker": "美鈴",
           "target": "プロデューサー",
           "mentioned": "お昼寝スポットや寝具の共有"
+        },
+        {
+          "startSec": 180,
+          "speaker": "愁佳",
+          "target": "プロデューサー",
+          "mentioned": "自身の悩み"
+        },
+        {
+          "startSec": 190,
+          "speaker": "愁佳",
+          "target": "プロデューサー",
+          "mentioned": "あなたの歌"
+        },
+        {
+          "startSec": 200,
+          "speaker": "愁佳",
+          "target": "プロデューサー",
+          "mentioned": "感謝の言葉"
+        },
+        {
+          "startSec": 210,
+          "speaker": "美鈴",
+          "target": "プロデューサー",
+          "mentioned": "愁佳の歌の使われ方"
+        },
+        {
+          "startSec": 220,
+          "speaker": "美鈴",
+          "target": "プロデューサー",
+          "mentioned": "他のファンの様子"
+        },
+        {
+          "startSec": 230,
+          "speaker": "美鈴",
+          "target": "自身",
+          "mentioned": "自分の歌の在り方"
+        }
+      ]
+    },
+    {
+      "videoId": "T5i_EWtQZjM",
+      "title": "【初星コミュ】第４章21～25話まとめ『Hatsuboshi IDOL FESTIVAL』【学マス】",
+      "category": "hatsuboshi",
+      "durationSeconds": 1766,
+      "processedSeconds": 120,
+      "status": "partial",
+      "updatedAt": "2026-12-27T20:00:54+00:00",
+      "gapCount": 40,
+      "participantRefs": [
+        {
+          "startSec": 2,
+          "speaker": "佐牙",
+          "target": "不特定",
+          "mentioned": "なし"
+        },
+        {
+          "startSec": 5,
+          "speaker": "咲季",
+          "target": "佐牙",
+          "mentioned": "佐牙"
+        },
+        {
+          "startSec": 8,
+          "speaker": "咲季",
+          "target": "佐牙",
+          "mentioned": "佐牙"
+        },
+        {
+          "startSec": 12,
+          "speaker": "佐牙",
+          "target": "咲季",
+          "mentioned": "咲季"
+        },
+        {
+          "startSec": 15,
+          "speaker": "咲季",
+          "target": "佐牙",
+          "mentioned": "佐牙"
+        },
+        {
+          "startSec": 18,
+          "speaker": "咲季",
+          "target": "佐牙",
+          "mentioned": "佐牙"
+        },
+        {
+          "startSec": 22,
+          "speaker": "咲季",
+          "target": "佐牙",
+          "mentioned": "佐牙"
+        },
+        {
+          "startSec": 25,
+          "speaker": "佐牙",
+          "target": "咲季",
+          "mentioned": "咲季"
+        },
+        {
+          "startSec": 28,
+          "speaker": "佐牙",
+          "target": "咲季",
+          "mentioned": "咲季"
+        },
+        {
+          "startSec": 33,
+          "speaker": "咲季",
+          "target": "佐牙",
+          "mentioned": "佐牙"
+        },
+        {
+          "startSec": 36,
+          "speaker": "咲季",
+          "target": "佐牙",
+          "mentioned": "佐牙"
+        },
+        {
+          "startSec": 43,
+          "speaker": "佐牙",
+          "target": "咲季",
+          "mentioned": "咲季"
+        },
+        {
+          "startSec": 47,
+          "speaker": "佐牙",
+          "target": "咲季",
+          "mentioned": "咲季"
+        },
+        {
+          "startSec": 50,
+          "speaker": "佐牙",
+          "target": "咲季",
+          "mentioned": "咲季"
+        },
+        {
+          "startSec": 60,
+          "speaker": "咲季",
+          "target": "佑芽",
+          "mentioned": "佑芽"
+        },
+        {
+          "startSec": 65,
+          "speaker": "佑芽",
+          "target": "咲季",
+          "mentioned": "咲季"
+        },
+        {
+          "startSec": 72,
+          "speaker": "咲季",
+          "target": "佑芽",
+          "mentioned": "なし"
+        },
+        {
+          "startSec": 75,
+          "speaker": "佑芽",
+          "target": "咲季",
+          "mentioned": "なし"
+        },
+        {
+          "startSec": 77,
+          "speaker": "咲季",
+          "target": "佑芽",
+          "mentioned": "なし"
+        },
+        {
+          "startSec": 81,
+          "speaker": "咲季",
+          "target": "佑芽",
+          "mentioned": "佑芽"
+        },
+        {
+          "startSec": 85,
+          "speaker": "佑芽",
+          "target": "咲季",
+          "mentioned": "なし"
+        },
+        {
+          "startSec": 88,
+          "speaker": "咲季",
+          "target": "佑芽",
+          "mentioned": "なし"
+        },
+        {
+          "startSec": 93,
+          "speaker": "佑芽",
+          "target": "咲季",
+          "mentioned": "なし"
+        },
+        {
+          "startSec": 96,
+          "speaker": "咲季",
+          "target": "佑芽",
+          "mentioned": "なし"
+        },
+        {
+          "startSec": 102,
+          "speaker": "咲季",
+          "target": "佑芽",
+          "mentioned": "なし"
+        },
+        {
+          "startSec": 105,
+          "speaker": "佑芽",
+          "target": "咲季",
+          "mentioned": "咲季"
+        },
+        {
+          "startSec": 107,
+          "speaker": "咲季",
+          "target": "佑芽",
+          "mentioned": "佑芽"
+        },
+        {
+          "startSec": 114,
+          "speaker": "佑芽",
+          "target": "咲季",
+          "mentioned": "なし"
+        },
+        {
+          "startSec": 116,
+          "speaker": "咲季",
+          "target": "佑芽",
+          "mentioned": "なし"
+        }
+      ]
+    },
+    {
+      "videoId": "YN9CA0t0X4g",
+      "title": "【学マス】イベントコミュ『年末の初星学園事件簿 』 全話まとめ",
+      "category": "event",
+      "durationSeconds": 1210,
+      "processedSeconds": 180,
+      "status": "partial",
+      "updatedAt": "2026-12-27T20:01:00+00:00",
+      "gapCount": 36,
+      "participantRefs": [
+        {
+          "startSec": 4,
+          "speaker": "ことね",
+          "target": "なし",
+          "mentioned": "選抜試験"
+        },
+        {
+          "startSec": 10,
+          "speaker": "愁佳",
+          "target": "ことね",
+          "mentioned": "目の前のため息"
+        },
+        {
+          "startSec": 14,
+          "speaker": "ことね",
+          "target": "愁佳",
+          "mentioned": "愁佳"
+        },
+        {
+          "startSec": 22,
+          "speaker": "ことね",
+          "target": "なし",
+          "mentioned": "選抜試験"
+        },
+        {
+          "startSec": 30,
+          "speaker": "ことね",
+          "target": "なし",
+          "mentioned": "努力と周囲の助け"
+        },
+        {
+          "startSec": 38,
+          "speaker": "愁佳",
+          "target": "ことね",
+          "mentioned": "落ち込んでいる時間"
+        },
+        {
+          "startSec": 44,
+          "speaker": "愁佳",
+          "target": "ことね",
+          "mentioned": "H.I.F.と実力"
+        },
+        {
+          "startSec": 53,
+          "speaker": "ことね",
+          "target": "愁佳",
+          "mentioned": "選抜試験"
+        },
+        {
+          "startSec": 60,
+          "speaker": "ことね",
+          "target": "なし",
+          "mentioned": "選抜試験"
+        },
+        {
+          "startSec": 70,
+          "speaker": "手毬",
+          "target": "ことね",
+          "mentioned": "十王会"
+        },
+        {
+          "startSec": 80,
+          "speaker": "ことね",
+          "target": "手毬",
+          "mentioned": "手毬"
+        },
+        {
+          "startSec": 90,
+          "speaker": "手毬",
+          "target": "ことね",
+          "mentioned": "会長"
+        },
+        {
+          "startSec": 100,
+          "speaker": "ことね",
+          "target": "手毬",
+          "mentioned": "会長"
+        },
+        {
+          "startSec": 110,
+          "speaker": "手毬",
+          "target": "ことね",
+          "mentioned": "会長"
+        },
+        {
+          "startSec": 120,
+          "speaker": "ことね",
+          "target": "手毬",
+          "mentioned": "会長"
+        },
+        {
+          "startSec": 125,
+          "speaker": "ことね",
+          "target": "手毬",
+          "mentioned": "会長"
+        },
+        {
+          "startSec": 130,
+          "speaker": "手毬",
+          "target": "ことね",
+          "mentioned": "選抜試験"
+        },
+        {
+          "startSec": 135,
+          "speaker": "ことね",
+          "target": "手毬",
+          "mentioned": "選抜試験"
+        },
+        {
+          "startSec": 145,
+          "speaker": "星南",
+          "target": "ことね",
+          "mentioned": "ことね"
+        },
+        {
+          "startSec": 150,
+          "speaker": "ことね",
+          "target": "星南",
+          "mentioned": "会長のスカウト"
+        },
+        {
+          "startSec": 155,
+          "speaker": "星南",
+          "target": "ことね",
+          "mentioned": "ことね"
+        },
+        {
+          "startSec": 160,
+          "speaker": "星南",
+          "target": "ことね",
+          "mentioned": "誤解"
+        },
+        {
+          "startSec": 165,
+          "speaker": "星南",
+          "target": "ことね",
+          "mentioned": "誤解"
+        },
+        {
+          "startSec": 170,
+          "speaker": "ことね",
+          "target": "星南",
+          "mentioned": "手違い"
+        }
+      ]
+    },
+    {
+      "videoId": "ZdLaY84Tl6k",
+      "title": "【学マス】SSRサポカ『いたずらチャンス♪』コミュまとめ",
+      "category": "support",
+      "durationSeconds": 313,
+      "processedSeconds": 120,
+      "status": "partial",
+      "updatedAt": "2026-12-27T20:00:42+00:00",
+      "gapCount": 16,
+      "participantRefs": [
+        {
+          "startSec": 0,
+          "speaker": "ことね",
+          "target": "",
+          "mentioned": "ことね"
+        },
+        {
+          "startSec": 7,
+          "speaker": "朱夏",
+          "target": "ことね",
+          "mentioned": "ことね"
+        },
+        {
+          "startSec": 17,
+          "speaker": "莉波",
+          "target": "ことね",
+          "mentioned": "ことね"
+        },
+        {
+          "startSec": 32,
+          "speaker": "朱夏",
+          "target": "ことね",
+          "mentioned": "ことね"
+        },
+        {
+          "startSec": 39,
+          "speaker": "朱夏",
+          "target": "ことね",
+          "mentioned": "ことね"
+        },
+        {
+          "startSec": 45,
+          "speaker": "朱夏",
+          "target": "ことね",
+          "mentioned": "ことね"
+        },
+        {
+          "startSec": 50,
+          "speaker": "手毬",
+          "target": "朱夏",
+          "mentioned": ""
+        },
+        {
+          "startSec": 54,
+          "speaker": "リーリヤ",
+          "target": "朱夏",
+          "mentioned": "朱夏"
+        },
+        {
+          "startSec": 60,
+          "speaker": "リーリヤ",
+          "target": "清夏",
+          "mentioned": "清夏の髪"
+        },
+        {
+          "startSec": 65,
+          "speaker": "清夏",
+          "target": "リーリヤ",
+          "mentioned": "清夏の髪の手触り"
+        },
+        {
+          "startSec": 70,
+          "speaker": "リーリヤ",
+          "target": "清夏",
+          "mentioned": "清夏の提案"
+        },
+        {
+          "startSec": 79,
+          "speaker": "手毬",
+          "target": "リーリヤ",
+          "mentioned": "髪に触ること"
+        },
+        {
+          "startSec": 81,
+          "speaker": "リーリヤ",
+          "target": "手毬",
+          "mentioned": "手毬の丁寧なお手入れ"
+        },
+        {
+          "startSec": 85,
+          "speaker": "咲季",
+          "target": "清夏、ことね",
+          "mentioned": "帰宅すること、ことねを起こすこと"
+        },
+        {
+          "startSec": 91,
+          "speaker": "清夏",
+          "target": "リーリヤ",
+          "mentioned": "三つ編みの長さ"
+        },
+        {
+          "startSec": 98,
+          "speaker": "ことね",
+          "target": "清夏",
+          "mentioned": "頭の違和感"
+        },
+        {
+          "startSec": 107,
+          "speaker": "ことね",
+          "target": "清夏",
+          "mentioned": "清夏の行為に対する怒り"
+        },
+        {
+          "startSec": 111,
+          "speaker": "清夏",
+          "target": "ことね",
+          "mentioned": "ことねの反応"
+        },
+        {
+          "startSec": 113,
+          "speaker": "リーリヤ",
+          "target": "清夏",
+          "mentioned": "清夏が逃げたこと"
+        },
+        {
+          "startSec": 115,
+          "speaker": "ことね",
+          "target": "清夏",
+          "mentioned": "清夏への仕返し"
+        }
+      ]
+    },
+    {
+      "videoId": "mi8mQI31Xi0",
+      "title": "【学マス】氷渡香名江 親愛度コミュ 1～10話まとめ",
+      "category": "affection",
+      "durationSeconds": 4299,
+      "processedSeconds": 120,
+      "status": "partial",
+      "updatedAt": "2026-12-27T20:00:25+00:00",
+      "gapCount": 76,
+      "participantRefs": [
+        {
+          "startSec": 1,
+          "speaker": "プロデューサー",
+          "target": "氷渡香名江",
+          "mentioned": "氷渡香名江"
+        },
+        {
+          "startSec": 15,
+          "speaker": "村雨愁佳",
+          "target": "プロデューサー",
+          "mentioned": "氷渡香名江"
+        },
+        {
+          "startSec": 26,
+          "speaker": "プロデューサー",
+          "target": "村雨愁佳",
+          "mentioned": ""
+        },
+        {
+          "startSec": 29,
+          "speaker": "村雨愁佳",
+          "target": "プロデューサー",
+          "mentioned": "氷渡香名江"
+        },
+        {
+          "startSec": 41,
+          "speaker": "村雨愁佳",
+          "target": "プロデューサー",
+          "mentioned": "氷渡香名江"
+        },
+        {
+          "startSec": 54,
+          "speaker": "プロデューサー",
+          "target": "村雨愁佳",
+          "mentioned": "氷渡香名江"
+        },
+        {
+          "startSec": 60,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "香名江"
+        },
+        {
+          "startSec": 70,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "香名江"
+        },
+        {
+          "startSec": 80,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "香名江"
+        },
+        {
+          "startSec": 90,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "千奈"
+        },
+        {
+          "startSec": 100,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "香名江"
+        },
+        {
+          "startSec": 110,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "香名江"
         }
       ]
     }

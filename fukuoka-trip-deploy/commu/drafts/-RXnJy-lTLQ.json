@@ -6,7 +6,7 @@
   "category": "music",
   "url": "https://www.youtube.com/watch?v=-RXnJy-lTLQ",
   "model": "gemini-3.5-flash-lite",
-  "parserVersion": "2026-12-28-v1",
+  "parserVersion": "2026-12-28-v3",
   "windows": {
     "0": {
       "startSec": 0,
@@ -250,8 +250,57 @@
           "verification": "model_candidate"
         }
       ],
-      "gaps": [],
-      "status": "model_reviewed",
+      "gaps": [
+        {
+          "startSec": 60,
+          "endSec": 70,
+          "reasons": [
+            "model_note",
+            "model_uncertainty"
+          ]
+        },
+        {
+          "startSec": 70,
+          "endSec": 80,
+          "reasons": [
+            "model_note",
+            "model_uncertainty"
+          ]
+        },
+        {
+          "startSec": 80,
+          "endSec": 90,
+          "reasons": [
+            "model_note",
+            "model_uncertainty"
+          ]
+        },
+        {
+          "startSec": 90,
+          "endSec": 100,
+          "reasons": [
+            "model_note",
+            "model_uncertainty"
+          ]
+        },
+        {
+          "startSec": 100,
+          "endSec": 110,
+          "reasons": [
+            "model_note",
+            "model_uncertainty"
+          ]
+        },
+        {
+          "startSec": 110,
+          "endSec": 120,
+          "reasons": [
+            "model_note",
+            "model_uncertainty"
+          ]
+        }
+      ],
+      "status": "needs_recheck",
       "attempts": [
         {
           "at": "2026-12-27T19:27:35+00:00",
@@ -260,6 +309,278 @@
           "transport": "interactions",
           "fps": 2,
           "status": "model_reviewed"
+        },
+        {
+          "at": "2026-12-27T19:59:27+00:00",
+          "quotaDate": "2026-12-27",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "retry_not_improved"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27",
+      "wordingVersion": 1
+    },
+    "120": {
+      "startSec": 120,
+      "endSec": 180,
+      "clipStartSec": 117,
+      "clipEndSec": 183,
+      "status": "failed",
+      "gaps": [
+        {
+          "startSec": 120,
+          "endSec": 180,
+          "reasons": [
+            "temporary_unavailable"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "at": "2026-12-27T19:59:49+00:00",
+          "quotaDate": "2026-12-27",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "failed",
+          "reason": "temporary_unavailable (503)"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "180": {
+      "startSec": 180,
+      "endSec": 240,
+      "clipStartSec": 177,
+      "clipEndSec": 243,
+      "coverage": [
+        {
+          "startSec": 180,
+          "endSec": 190,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "村雨愁佳が私には忘れられない、大切な悩みがあって……と思い悩む様子を語る区間。"
+        },
+        {
+          "startSec": 190,
+          "endSec": 200,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "そんなときあなたの歌を聴くと、世界があいまいになっていくの、と語る区間。"
+        },
+        {
+          "startSec": 200,
+          "endSec": 210,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "ほんのひとときだけ、悩みを忘れられる……やすらかな眠りを、いつもありがとう、と感謝を伝える区間。"
+        },
+        {
+          "startSec": 210,
+          "endSec": 220,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "場面が変わり、美鈴が愁佳の歌のファンによる意外な使われ方に驚き、戸惑いを口にする区間。"
+        },
+        {
+          "startSec": 220,
+          "endSec": 230,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "美鈴が、愁佳だけでなく他のファンも同じように世界があいまいになっていくと語る区間。"
+        },
+        {
+          "startSec": 230,
+          "endSec": 240,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "美鈴がこれはいけません……私の歌は、私が望むように、聴かれなければならない――と焦燥を漏らす区間。"
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 180,
+          "endSec": 190,
+          "speaker": "愁佳",
+          "target": "プロデューサー",
+          "mentioned": "自身の悩み",
+          "scene": "公園のベンチ前",
+          "location": "屋外の公園",
+          "storyTime": "昼",
+          "paraphrase": "私には忘れられない大切な悩みがあるが、思い悩んだままでは質のいい睡眠がとれないと語っている。",
+          "visualCue": "眉をひそめながら手を取り、悩ましげに話す",
+          "tone": "落ち着いた丁寧語で、悩みを吐露するようにゆっくり話す",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 190,
+          "endSec": 200,
+          "speaker": "愁佳",
+          "target": "プロデューサー",
+          "mentioned": "あなたの歌",
+          "scene": "公園のベンチ前",
+          "location": "屋外の公園",
+          "storyTime": "昼",
+          "paraphrase": "そんなときあなたの歌を聴くと、世界があいまいになっていくのだと語っている。",
+          "visualCue": "胸元に手を当てて目を閉じる",
+          "tone": "優しく語りかけるような穏やかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 200,
+          "endSec": 210,
+          "speaker": "愁佳",
+          "target": "プロデューサー",
+          "mentioned": "感謝の言葉",
+          "scene": "公園のベンチ前",
+          "location": "屋外の公園",
+          "storyTime": "昼",
+          "paraphrase": "ほんのひととき悩みを忘れられる、やすらかな眠りをいつもありがとうと感謝している。",
+          "visualCue": "目を閉じて安らいだ表情で両手を胸の前で組む",
+          "tone": "感謝と安堵を込めた柔らかいトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 210,
+          "endSec": 220,
+          "speaker": "美鈴",
+          "target": "プロデューサー",
+          "mentioned": "愁佳の歌の使われ方",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "愁佳の歌がファンの間でそんな使われ方をしているなんて、と驚きを言葉にしている。",
+          "visualCue": "制服姿で両手を胸の前で合わせ、戸惑ったように目を伏せる",
+          "tone": "驚きと戸惑いを含んだ丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 220,
+          "endSec": 230,
+          "speaker": "美鈴",
+          "target": "プロデューサー",
+          "mentioned": "他のファンの様子",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "愁佳さんだけではなく他のファンも同じように世界があいまいになっていくと指摘している。",
+          "visualCue": "真剣な表情で少し眉を寄せながら訴えかける",
+          "tone": "真面目で少し動揺したトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 230,
+          "endSec": 240,
+          "speaker": "美鈴",
+          "target": "自身",
+          "mentioned": "自分の歌の在り方",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "これはいけない、自分の歌は自分が望むように聴かれなければならないと焦燥感を吐露している。",
+          "visualCue": "目を伏せて苦悩や動揺に満ちた表情をする",
+          "tone": "切迫感と焦りを含んだ独り言のような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 180,
+          "endSec": 190,
+          "reasons": [
+            "model_note"
+          ]
+        },
+        {
+          "startSec": 190,
+          "endSec": 200,
+          "reasons": [
+            "model_note"
+          ]
+        },
+        {
+          "startSec": 200,
+          "endSec": 210,
+          "reasons": [
+            "model_note"
+          ]
+        },
+        {
+          "startSec": 210,
+          "endSec": 220,
+          "reasons": [
+            "model_note"
+          ]
+        },
+        {
+          "startSec": 220,
+          "endSec": 230,
+          "reasons": [
+            "model_note"
+          ]
+        },
+        {
+          "startSec": 230,
+          "endSec": 240,
+          "reasons": [
+            "model_note"
+          ]
+        }
+      ],
+      "wordingVersion": 1,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-27T20:00:25+00:00",
+          "quotaDate": "2026-12-27",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
         }
       ],
       "lastAttemptDay": "2026-12-27"
@@ -275,17 +596,100 @@
       ]
     },
     {
+      "startSec": 60,
+      "endSec": 70,
+      "reasons": [
+        "model_note",
+        "model_uncertainty"
+      ]
+    },
+    {
+      "startSec": 70,
+      "endSec": 80,
+      "reasons": [
+        "model_note",
+        "model_uncertainty"
+      ]
+    },
+    {
+      "startSec": 80,
+      "endSec": 90,
+      "reasons": [
+        "model_note",
+        "model_uncertainty"
+      ]
+    },
+    {
+      "startSec": 90,
+      "endSec": 100,
+      "reasons": [
+        "model_note",
+        "model_uncertainty"
+      ]
+    },
+    {
+      "startSec": 100,
+      "endSec": 110,
+      "reasons": [
+        "model_note",
+        "model_uncertainty"
+      ]
+    },
+    {
+      "startSec": 110,
+      "endSec": 120,
+      "reasons": [
+        "model_note",
+        "model_uncertainty"
+      ]
+    },
+    {
       "startSec": 120,
       "endSec": 180,
       "reasons": [
-        "not_processed"
+        "temporary_unavailable"
       ]
     },
     {
       "startSec": 180,
+      "endSec": 190,
+      "reasons": [
+        "model_note"
+      ]
+    },
+    {
+      "startSec": 190,
+      "endSec": 200,
+      "reasons": [
+        "model_note"
+      ]
+    },
+    {
+      "startSec": 200,
+      "endSec": 210,
+      "reasons": [
+        "model_note"
+      ]
+    },
+    {
+      "startSec": 210,
+      "endSec": 220,
+      "reasons": [
+        "model_note"
+      ]
+    },
+    {
+      "startSec": 220,
+      "endSec": 230,
+      "reasons": [
+        "model_note"
+      ]
+    },
+    {
+      "startSec": 230,
       "endSec": 240,
       "reasons": [
-        "not_processed"
+        "model_note"
       ]
     },
     {
@@ -338,5 +742,6 @@
       ]
     }
   ],
-  "processedSeconds": 60
+  "processedSeconds": 120,
+  "updatedAt": "2026-12-27T20:00:33+00:00"
 }

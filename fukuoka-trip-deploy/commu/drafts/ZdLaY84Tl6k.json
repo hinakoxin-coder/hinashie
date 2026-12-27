@@ -1,0 +1,771 @@
+{
+  "schemaVersion": 1,
+  "videoId": "ZdLaY84Tl6k",
+  "title": "【学マス】SSRサポカ『いたずらチャンス♪』コミュまとめ",
+  "durationSeconds": 313,
+  "category": "support",
+  "url": "https://www.youtube.com/watch?v=ZdLaY84Tl6k",
+  "model": "gemini-3.5-flash-lite",
+  "parserVersion": "2026-12-28-v3",
+  "windows": {
+    "0": {
+      "startSec": 0,
+      "endSec": 60,
+      "clipStartSec": 0,
+      "clipEndSec": 63,
+      "coverage": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "Kotone sleeping while other characters are present."
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "Shuuka talking about studying."
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "Lilia suggests ending the study session."
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "Shuuka commenting on Kotone still sleeping."
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "Shuuka admiring Kotone's hair and scent."
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "Sena and Lilia responding about Kotone."
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 0,
+          "endSec": 7,
+          "speaker": "ことね",
+          "target": "",
+          "mentioned": "ことね",
+          "scene": "classroom",
+          "location": "classroom",
+          "storyTime": "daytime",
+          "paraphrase": "寝息を立てている",
+          "visualCue": "sleeping with closed eyes",
+          "tone": "sleepy breathing",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 7,
+          "endSec": 17,
+          "speaker": "朱夏",
+          "target": "ことね",
+          "mentioned": "ことね",
+          "scene": "classroom",
+          "location": "classroom",
+          "storyTime": "daytime",
+          "paraphrase": "せっかく朱夏に勉強を教えてもらう会を開いたのにと不満を言う",
+          "visualCue": "standing and talking",
+          "tone": "complaining",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 17,
+          "endSec": 24,
+          "speaker": "莉波",
+          "target": "ことね",
+          "mentioned": "ことね",
+          "scene": "classroom",
+          "location": "classroom",
+          "storyTime": "daytime",
+          "paraphrase": "さっきまですごく頑張っていたし疲れたのだろうから終わりにしようと提案する",
+          "visualCue": "sitting and smiling gently",
+          "tone": "gentle and caring",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 32,
+          "endSec": 39,
+          "speaker": "朱夏",
+          "target": "ことね",
+          "mentioned": "ことね",
+          "scene": "classroom",
+          "location": "classroom",
+          "storyTime": "daytime",
+          "paraphrase": "全然起きないからイタズラをするチャンスだと言う",
+          "visualCue": "crossing arms and smiling mischievously",
+          "tone": "playful",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 39,
+          "endSec": 45,
+          "speaker": "朱夏",
+          "target": "ことね",
+          "mentioned": "ことね",
+          "scene": "classroom",
+          "location": "classroom",
+          "storyTime": "daytime",
+          "paraphrase": "起きてくれないと可愛い三つ編みで遊んじゃうぞと呼びかける",
+          "visualCue": "holding hands near chest",
+          "tone": "teasing",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 45,
+          "endSec": 50,
+          "speaker": "朱夏",
+          "target": "ことね",
+          "mentioned": "ことね",
+          "scene": "classroom",
+          "location": "classroom",
+          "storyTime": "daytime",
+          "paraphrase": "髪がサラサラでめちゃくちゃいい匂いがすると感心する",
+          "visualCue": "eyes wide with excitement",
+          "tone": "surprised and delighted",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 50,
+          "endSec": 53,
+          "speaker": "手毬",
+          "target": "朱夏",
+          "mentioned": "",
+          "scene": "classroom",
+          "location": "classroom",
+          "storyTime": "daytime",
+          "paraphrase": "その辺にしておいたらと呆れたように言う",
+          "visualCue": "standing with arms crossed",
+          "tone": "unimpressed",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 54,
+          "endSec": 58,
+          "speaker": "リーリヤ",
+          "target": "朱夏",
+          "mentioned": "朱夏",
+          "scene": "classroom",
+          "location": "classroom",
+          "storyTime": "daytime",
+          "paraphrase": "朱夏ちゃん、もうやめたほうが……と同意する",
+          "visualCue": "standing and talking",
+          "tone": "gentle warning",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "reasons": [
+            "invalid_evidence_range_or_shape",
+            "model_note"
+          ]
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "reasons": [
+            "invalid_evidence_range_or_shape",
+            "model_note"
+          ]
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "reasons": [
+            "invalid_evidence_range_or_shape",
+            "model_note"
+          ]
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "reasons": [
+            "invalid_evidence_range_or_shape",
+            "model_note"
+          ]
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "reasons": [
+            "invalid_evidence_range_or_shape",
+            "model_note"
+          ]
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "reasons": [
+            "invalid_evidence_range_or_shape",
+            "model_note"
+          ]
+        }
+      ],
+      "wordingVersion": 1,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-27T19:59:56+00:00",
+          "quotaDate": "2026-12-27",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "60": {
+      "startSec": 60,
+      "endSec": 120,
+      "clipStartSec": 57,
+      "clipEndSec": 123,
+      "coverage": [
+        {
+          "startSec": 60,
+          "endSec": 70,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "リーリヤと清夏の会話、リーリヤが清夏の髪を褒める。"
+        },
+        {
+          "startSec": 70,
+          "endSec": 80,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "清夏がリーリヤに三つ編みを試すよう勧める。"
+        },
+        {
+          "startSec": 80,
+          "endSec": 90,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "リーリヤが驚きつつも引き受ける。"
+        },
+        {
+          "startSec": 90,
+          "endSec": 100,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "愁佳が声をかけ、清夏とことねを帰るよう促す。"
+        },
+        {
+          "startSec": 100,
+          "endSec": 110,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "清夏が三つ編みの長さに驚き、ことねが違和感を覚える。"
+        },
+        {
+          "startSec": 110,
+          "endSec": 120,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "ことねが怒り出し、清夏が逃げ出す。"
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 60,
+          "endSec": 64,
+          "speaker": "リーリヤ",
+          "target": "清夏",
+          "mentioned": "清夏の髪",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "放課後",
+          "paraphrase": "リーリヤが清夏の髪をもうやめたほうがいいと労う",
+          "visualCue": "首をかしげ少し困ったような笑み",
+          "tone": "優しい口調、ためらいがち",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 65,
+          "endSec": 70,
+          "speaker": "清夏",
+          "target": "リーリヤ",
+          "mentioned": "清夏の髪の手触り",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "放課後",
+          "paraphrase": "清夏がリーリヤに自分の髪を触ってみるよう勧める",
+          "visualCue": "胸元で手を合わせて自慢げに勧める",
+          "tone": "明るく気さくな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 70,
+          "endSec": 79,
+          "speaker": "リーリヤ",
+          "target": "清夏",
+          "mentioned": "清夏の提案",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "放課後",
+          "paraphrase": "リーリヤが驚きつつも清夏の提案を受け入れる",
+          "visualCue": "口に手を当てて驚き、後に両手を組んで微笑む",
+          "tone": "驚きから少し照れくさそうな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 79,
+          "endSec": 81,
+          "speaker": "手毬",
+          "target": "リーリヤ",
+          "mentioned": "髪に触ること",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "放課後",
+          "paraphrase": "手毬が髪に触るよう指示する",
+          "visualCue": "真剣な表情でまっすぐ見つめる",
+          "tone": "真面目で淡々とした口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 81,
+          "endSec": 85,
+          "speaker": "リーリヤ",
+          "target": "手毬",
+          "mentioned": "手毬の丁寧なお手入れ",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "放課後",
+          "paraphrase": "リーリヤが手毬の髪の手入れの丁寧さに感心する",
+          "visualCue": "目を輝かせて感動した表情",
+          "tone": "感心したような穏やかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 85,
+          "endSec": 91,
+          "speaker": "咲季",
+          "target": "清夏、ことね",
+          "mentioned": "帰宅すること、ことねを起こすこと",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "放課後",
+          "paraphrase": "咲季が帰宅を促し、清夏にことねを起こすよう頼む",
+          "visualCue": "腰に手を当ててしっかりとした姿勢",
+          "tone": "ハキハキとした統率力のある口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 91,
+          "endSec": 98,
+          "speaker": "清夏",
+          "target": "リーリヤ",
+          "mentioned": "三つ編みの長さ",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "放課後",
+          "paraphrase": "清夏が三つ編みの長さに言及して感心する",
+          "visualCue": "腕組みをして自分の三つ編みを見つめる",
+          "tone": "呑気でリラックスした口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 98,
+          "endSec": 107,
+          "speaker": "ことね",
+          "target": "清夏",
+          "mentioned": "頭の違和感",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "放課後",
+          "paraphrase": "ことねが眠りから覚め、頭の違和感に気づく",
+          "visualCue": "目を覚まして怪訝そうな表情になる",
+          "tone": "眠たげで少し戸惑った口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 107,
+          "endSec": 111,
+          "speaker": "ことね",
+          "target": "清夏",
+          "mentioned": "清夏の行為に対する怒り",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "放課後",
+          "paraphrase": "ことねが清夏のイタズラに気づいて怒鳴る",
+          "visualCue": "驚愕して眉を吊り上げ怒る表情",
+          "tone": "怒りに満ちた大きな声",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 111,
+          "endSec": 113,
+          "speaker": "清夏",
+          "target": "ことね",
+          "mentioned": "ことねの反応",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "放課後",
+          "paraphrase": "清夏が笑い声を上げる",
+          "visualCue": "嬉しそうに笑っている",
+          "tone": "楽しげな笑い声",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 113,
+          "endSec": 115,
+          "speaker": "リーリヤ",
+          "target": "清夏",
+          "mentioned": "清夏が逃げたこと",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "放課後",
+          "paraphrase": "リーリヤが清夏が逃げ出したことを告げる",
+          "visualCue": "少し焦ったような表情で手を動かす",
+          "tone": "驚きを含んだ落ち着いた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 115,
+          "endSec": 120,
+          "speaker": "ことね",
+          "target": "清夏",
+          "mentioned": "清夏への仕返し",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "放課後",
+          "paraphrase": "ことねが清夏を追いかけて仕返しを誓う",
+          "visualCue": "不敵に微笑んで追いかける姿勢",
+          "tone": "勝ち気で仕返しを企む口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 60,
+          "endSec": 70,
+          "reasons": [
+            "model_note"
+          ]
+        },
+        {
+          "startSec": 70,
+          "endSec": 80,
+          "reasons": [
+            "model_note"
+          ]
+        },
+        {
+          "startSec": 80,
+          "endSec": 90,
+          "reasons": [
+            "model_note"
+          ]
+        },
+        {
+          "startSec": 90,
+          "endSec": 100,
+          "reasons": [
+            "model_note"
+          ]
+        },
+        {
+          "startSec": 100,
+          "endSec": 110,
+          "reasons": [
+            "model_note"
+          ]
+        },
+        {
+          "startSec": 110,
+          "endSec": 120,
+          "reasons": [
+            "model_note"
+          ]
+        }
+      ],
+      "wordingVersion": 1,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-27T20:00:33+00:00",
+          "quotaDate": "2026-12-27",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    }
+  },
+  "status": "partial",
+  "updatedAt": "2026-12-27T20:00:42+00:00",
+  "gaps": [
+    {
+      "startSec": 0,
+      "endSec": 10,
+      "reasons": [
+        "invalid_evidence_range_or_shape",
+        "model_note"
+      ]
+    },
+    {
+      "startSec": 10,
+      "endSec": 20,
+      "reasons": [
+        "invalid_evidence_range_or_shape",
+        "model_note"
+      ]
+    },
+    {
+      "startSec": 20,
+      "endSec": 30,
+      "reasons": [
+        "invalid_evidence_range_or_shape",
+        "model_note"
+      ]
+    },
+    {
+      "startSec": 30,
+      "endSec": 40,
+      "reasons": [
+        "invalid_evidence_range_or_shape",
+        "model_note"
+      ]
+    },
+    {
+      "startSec": 40,
+      "endSec": 50,
+      "reasons": [
+        "invalid_evidence_range_or_shape",
+        "model_note"
+      ]
+    },
+    {
+      "startSec": 50,
+      "endSec": 60,
+      "reasons": [
+        "invalid_evidence_range_or_shape",
+        "model_note"
+      ]
+    },
+    {
+      "startSec": 60,
+      "endSec": 70,
+      "reasons": [
+        "model_note"
+      ]
+    },
+    {
+      "startSec": 70,
+      "endSec": 80,
+      "reasons": [
+        "model_note"
+      ]
+    },
+    {
+      "startSec": 80,
+      "endSec": 90,
+      "reasons": [
+        "model_note"
+      ]
+    },
+    {
+      "startSec": 90,
+      "endSec": 100,
+      "reasons": [
+        "model_note"
+      ]
+    },
+    {
+      "startSec": 100,
+      "endSec": 110,
+      "reasons": [
+        "model_note"
+      ]
+    },
+    {
+      "startSec": 110,
+      "endSec": 120,
+      "reasons": [
+        "model_note"
+      ]
+    },
+    {
+      "startSec": 120,
+      "endSec": 180,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 180,
+      "endSec": 240,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 240,
+      "endSec": 300,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 300,
+      "endSec": 313,
+      "reasons": [
+        "not_processed"
+      ]
+    }
+  ],
+  "processedSeconds": 120
+}

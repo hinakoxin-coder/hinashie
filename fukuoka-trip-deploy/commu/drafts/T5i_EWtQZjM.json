@@ -1,0 +1,1143 @@
+{
+  "schemaVersion": 1,
+  "videoId": "T5i_EWtQZjM",
+  "title": "【初星コミュ】第４章21～25話まとめ『Hatsuboshi IDOL FESTIVAL』【学マス】",
+  "durationSeconds": 1766,
+  "category": "hatsuboshi",
+  "url": "https://www.youtube.com/watch?v=T5i_EWtQZjM",
+  "model": "gemini-3.5-flash-lite",
+  "parserVersion": "2026-12-28-v3",
+  "windows": {
+    "0": {
+      "startSec": 0,
+      "endSec": 60,
+      "clipStartSec": 0,
+      "clipEndSec": 63,
+      "coverage": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "A young girl named Suka runs into the room, shouts, and crashes into the main character Shika from behind."
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "Shika reacts to Suka bumping into her, expressing mild annoyance and reprimanding Suka for suddenly lunging at her with full emotion."
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "Shika continues to scold Suka, while Suka apologizes and makes excuses that today is a special occasion."
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "Suka proposes a do-over, and Shika responds that she will accept it, telling Suka to come at her with everything she's got."
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "Suka listens nervously, breathes in deeply, and prepares to try again."
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "Suka runs away and then charges back in again, shouting a greeting and tackling Shika once more."
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 2,
+          "endSec": 4,
+          "speaker": "佐牙",
+          "target": "不特定",
+          "mentioned": "なし",
+          "scene": "控室",
+          "location": "控室",
+          "storyTime": "日中",
+          "paraphrase": "佐牙が勢いよく部屋に入ってきて叫ぶ。",
+          "visualCue": "走って登場し叫ぶ表情",
+          "tone": "大声で叫ぶ調子",
+          "uncertainty": "なし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 5,
+          "endSec": 8,
+          "speaker": "咲季",
+          "target": "佐牙",
+          "mentioned": "佐牙",
+          "scene": "控室",
+          "location": "控室",
+          "storyTime": "日中",
+          "paraphrase": "咲季が後ろからぶつかられて驚き叫ぶ。",
+          "visualCue": "驚いて目を見開く表情",
+          "tone": "叫び声",
+          "uncertainty": "なし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 8,
+          "endSec": 11,
+          "speaker": "咲季",
+          "target": "佐牙",
+          "mentioned": "佐牙",
+          "scene": "控室",
+          "location": "控室",
+          "storyTime": "日中",
+          "paraphrase": "咲季が体勢を崩しながら佐牙に文句を言う。",
+          "visualCue": "不満そうな表情で仰向けに倒れ込む",
+          "tone": "困惑と怒りの混じった調子",
+          "uncertainty": "なし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 12,
+          "endSec": 17,
+          "speaker": "佐牙",
+          "target": "咲季",
+          "mentioned": "咲季",
+          "scene": "控室",
+          "location": "控室",
+          "storyTime": "日中",
+          "paraphrase": "佐牙が謝罪しつつ笑ってごまかす。",
+          "visualCue": "笑顔で謝る表情",
+          "tone": "軽い謝罪の調子",
+          "uncertainty": "なし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 15,
+          "endSec": 18,
+          "speaker": "咲季",
+          "target": "佐牙",
+          "mentioned": "佐牙",
+          "scene": "控室",
+          "location": "控室",
+          "storyTime": "日中",
+          "paraphrase": "咲季が笑ってごまかさないように注意する。",
+          "visualCue": "真剣で少し怒った表情",
+          "tone": "咎めるような調子",
+          "uncertainty": "なし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 18,
+          "endSec": 21,
+          "speaker": "咲季",
+          "target": "佐牙",
+          "mentioned": "佐牙",
+          "scene": "控室",
+          "location": "控室",
+          "storyTime": "日中",
+          "paraphrase": "咲季が感情任せに迫ってくるなと諫める。",
+          "visualCue": "腕を組んで説教する姿勢",
+          "tone": "お説教の調子",
+          "uncertainty": "なし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 22,
+          "endSec": 24,
+          "speaker": "咲季",
+          "target": "佐牙",
+          "mentioned": "佐牙",
+          "scene": "控室",
+          "location": "控室",
+          "storyTime": "日中",
+          "paraphrase": "咲季がいつも言っていると強調する。",
+          "visualCue": "真剣な表情でカメラを見据える",
+          "tone": "呆れた強い口調",
+          "uncertainty": "なし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 25,
+          "endSec": 27,
+          "speaker": "佐牙",
+          "target": "咲季",
+          "mentioned": "咲季",
+          "scene": "控室",
+          "location": "控室",
+          "storyTime": "日中",
+          "paraphrase": "佐牙が反省して謝る。",
+          "visualCue": "反省した表情",
+          "tone": "素直な謝罪の調子",
+          "uncertainty": "なし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 28,
+          "endSec": 32,
+          "speaker": "佐牙",
+          "target": "咲季",
+          "mentioned": "咲季",
+          "scene": "控室",
+          "location": "控室",
+          "storyTime": "日中",
+          "paraphrase": "佐牙が今だけは特別だと言い訳しようとする。",
+          "visualCue": "困り笑いの表情",
+          "tone": "言い訳がましい調子",
+          "uncertainty": "なし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 33,
+          "endSec": 35,
+          "speaker": "咲季",
+          "target": "佐牙",
+          "mentioned": "佐牙",
+          "scene": "控室",
+          "location": "控室",
+          "storyTime": "日中",
+          "paraphrase": "咲季が話を遮って提案する。",
+          "visualCue": "手を差し出しながら話す",
+          "tone": "諭すような調子",
+          "uncertainty": "なし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 36,
+          "endSec": 41,
+          "speaker": "咲季",
+          "target": "佐牙",
+          "mentioned": "佐牙",
+          "scene": "控室",
+          "location": "控室",
+          "storyTime": "日中",
+          "paraphrase": "咲季がやり直して全力でかかってこいと言う。",
+          "visualCue": "微笑みながら自信ありげな表情",
+          "tone": "寛大で頼もしい調子",
+          "uncertainty": "なし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 43,
+          "endSec": 46,
+          "speaker": "佐牙",
+          "target": "咲季",
+          "mentioned": "咲季",
+          "scene": "控室",
+          "location": "控室",
+          "storyTime": "日中",
+          "paraphrase": "佐牙が息を整えて決意を固める。",
+          "visualCue": "息を大きく吸って落ち着く表情",
+          "tone": "無言の息づかい",
+          "uncertainty": "なし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "action",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 47,
+          "endSec": 48,
+          "speaker": "佐牙",
+          "target": "咲季",
+          "mentioned": "咲季",
+          "scene": "控室",
+          "location": "控室",
+          "storyTime": "日中",
+          "paraphrase": "佐牙がうんと返事をする。",
+          "visualCue": "気合を入れた表情",
+          "tone": "元気な返事",
+          "uncertainty": "なし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 50,
+          "endSec": 52,
+          "speaker": "佐牙",
+          "target": "咲季",
+          "mentioned": "咲季",
+          "scene": "控室",
+          "location": "控室",
+          "storyTime": "日中",
+          "paraphrase": "佐牙が呼吸を整えてから再度挑む準備をする。",
+          "visualCue": "胸に手を当てて深く呼吸する動作",
+          "tone": "深呼吸の声",
+          "uncertainty": "なし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "action",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "reasons": [
+            "invalid_evidence_range_or_shape",
+            "model_note",
+            "model_uncertainty"
+          ]
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "reasons": [
+            "invalid_evidence_range_or_shape",
+            "model_note",
+            "model_uncertainty"
+          ]
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "reasons": [
+            "invalid_evidence_range_or_shape",
+            "model_note",
+            "model_uncertainty"
+          ]
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "reasons": [
+            "invalid_evidence_range_or_shape",
+            "model_note",
+            "model_uncertainty"
+          ]
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "reasons": [
+            "invalid_evidence_range_or_shape",
+            "model_note",
+            "model_uncertainty"
+          ]
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "reasons": [
+            "invalid_evidence_range_or_shape",
+            "model_note",
+            "model_uncertainty"
+          ]
+        }
+      ],
+      "wordingVersion": 1,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-27T20:00:03+00:00",
+          "quotaDate": "2026-12-27",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "60": {
+      "startSec": 60,
+      "endSec": 120,
+      "clipStartSec": 57,
+      "clipEndSec": 123,
+      "coverage": [
+        {
+          "startSec": 60,
+          "endSec": 70,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "村雨愁佳が笑顔で跳ねるように近づき、背後から急に抱きついて激しく揺さぶる。その勢いに驚いた佑芽が目を白黒させて苦しそうな表情を浮かべる。"
+        },
+        {
+          "startSec": 70,
+          "endSec": 80,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "勢いよく跳ね返された愁佳が天井を見上げた後、メイク室の鏡の前で息を整えながら不満げな表情を浮かべる。佑芽は満足そうな笑顔を見せる。"
+        },
+        {
+          "startSec": 80,
+          "endSec": 90,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "愁佳が腕を組んで真剣な表情になり、佑芽に対して身体能力について説教を始める。佑芽は目を丸くして戸惑う。"
+        },
+        {
+          "startSec": 90,
+          "endSec": 100,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "愁佳が「お姉ちゃんとしての見栄と意地」を語り、自分が今まで何とか合わせてきたことを明かす。佑芽は不安げに聞いている。"
+        },
+        {
+          "startSec": 100,
+          "endSec": 110,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "愁佳が「さすがに潮時ね」と告げ、今後はちゃんと予告してからやるように忠告する。佑芽は少し納得がいかない様子で首をかしげる。"
+        },
+        {
+          "startSec": 110,
+          "endSec": 120,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": "愁佳が自分の小さな身体を引き合いに出し、大きな妹を受け止めるには準備と覚悟がいるのだと説く。"
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 60,
+          "endSec": 65,
+          "speaker": "咲季",
+          "target": "佑芽",
+          "mentioned": "佑芽",
+          "scene": "メイク室での突然の抱きつき",
+          "location": "メイク室",
+          "storyTime": "レッスン後またはレッスン前",
+          "paraphrase": "勢いよく抱きついた際に興奮した様子で声をあげる。",
+          "visualCue": "背後から急に抱きつき、満面の笑みで身体を揺さぶる",
+          "tone": "高揚した叫び声、語気は非常に強い",
+          "uncertainty": "特になし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "action",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 65,
+          "endSec": 70,
+          "speaker": "佑芽",
+          "target": "咲季",
+          "mentioned": "咲季",
+          "scene": "突然抱きつかれて揉みくちゃにされる",
+          "location": "メイク室",
+          "storyTime": "レッスン後またはレッスン前",
+          "paraphrase": "苦しそうにもがきながら唸る。",
+          "visualCue": "目を閉じて苦しそうに顔を歪め、強く抱き締められている",
+          "tone": "苦悶のうめき声、息苦しそう",
+          "uncertainty": "特になし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "action",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 72,
+          "endSec": 75,
+          "speaker": "咲季",
+          "target": "佑芽",
+          "mentioned": "なし",
+          "scene": "体勢を立て直した後のやり取り",
+          "location": "メイク室",
+          "storyTime": "レッスン後またはレッスン前",
+          "paraphrase": "息を切らせながら満足したか尋ねる。",
+          "visualCue": "胸元を押さえながら不満げに眉をひそめる",
+          "tone": "息を弾ませながら少し不服そうな口調",
+          "uncertainty": "特になし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 75,
+          "endSec": 77,
+          "speaker": "佑芽",
+          "target": "咲季",
+          "mentioned": "なし",
+          "scene": "咲季の問いかけへの返答",
+          "location": "メイク室",
+          "storyTime": "レッスン後またはレッスン前",
+          "paraphrase": "満足したと機嫌よく答える。",
+          "visualCue": "満面の笑みで元気にうなずく",
+          "tone": "明るく弾んだ肯定の返事",
+          "uncertainty": "特になし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 77,
+          "endSec": 81,
+          "speaker": "咲季",
+          "target": "佑芽",
+          "mentioned": "なし",
+          "scene": "説教の導入",
+          "location": "メイク室",
+          "storyTime": "レッスン後またはレッスン前",
+          "paraphrase": "呆れたように一度しか言わないからよく聞くように言う。",
+          "visualCue": "不満そうな顔から真剣な表情に切り替える",
+          "tone": "やれやれといった呆れ混じりの厳しい口調",
+          "uncertainty": "特になし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 81,
+          "endSec": 85,
+          "speaker": "咲季",
+          "target": "佑芽",
+          "mentioned": "佑芽",
+          "scene": "身体能力についての指摘",
+          "location": "メイク室",
+          "storyTime": "レッスン後またはレッスン前",
+          "paraphrase": "相手の身体能力がとっくに自分を超えていると指摘する。",
+          "visualCue": "腕を組んで真剣な視線を向ける",
+          "tone": "落ち着いて諭すような、やや厳しい口調",
+          "uncertainty": "特になし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 85,
+          "endSec": 88,
+          "speaker": "佑芽",
+          "target": "咲季",
+          "mentioned": "なし",
+          "scene": "指摘に驚く様子",
+          "location": "メイク室",
+          "storyTime": "レッスン後またはレッスン前",
+          "paraphrase": "驚いて言葉を失う。",
+          "visualCue": "目を見開き、驚愕の表情を浮かべる",
+          "tone": "動揺した小さな驚きの声",
+          "uncertainty": "特になし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 88,
+          "endSec": 93,
+          "speaker": "咲季",
+          "target": "佑芽",
+          "mentioned": "なし",
+          "scene": "相手の反応に対するツッコミ",
+          "location": "メイク室",
+          "storyTime": "レッスン後またはレッスン前",
+          "paraphrase": "意外そうな顔をしているが、自分でも薄々気付いていただろうと指摘する。",
+          "visualCue": "相手の顔をじっと見つめながら話す",
+          "tone": "少しからかうような、見透かした口調",
+          "uncertainty": "特になし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 93,
+          "endSec": 96,
+          "speaker": "佑芽",
+          "target": "咲季",
+          "mentioned": "なし",
+          "scene": "図星を突かれて言い淀む様子",
+          "location": "メイク室",
+          "storyTime": "レッスン後またはレッスン前",
+          "paraphrase": "言葉を濁して戸惑う。",
+          "visualCue": "視線をさまよわせ、言い淀むような仕草をする",
+          "tone": "気まずそうな、歯切れの悪い口調",
+          "uncertainty": "特になし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 96,
+          "endSec": 102,
+          "speaker": "咲季",
+          "target": "佑芽",
+          "mentioned": "なし",
+          "scene": "これまでの経緯の回想・説明",
+          "location": "メイク室",
+          "storyTime": "レッスン後またはレッスン前",
+          "paraphrase": "お姉ちゃんとしての見栄と意地で今まで何とか合わせてきたと打ち明ける。",
+          "visualCue": "片手を腰に当てて呆れたように説明する",
+          "tone": "やれやれといった苦笑混じりの口調",
+          "uncertainty": "特になし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 102,
+          "endSec": 105,
+          "speaker": "咲季",
+          "target": "佑芽",
+          "mentioned": "なし",
+          "scene": "潮時だと判断する場面",
+          "location": "メイク室",
+          "storyTime": "レッスン後またはレッスン前",
+          "paraphrase": "もう限界だと判断して潮時だと告げる。",
+          "visualCue": "目を閉じ、納得したように頷く",
+          "tone": "さばさばとした納得の口調",
+          "uncertainty": "特になし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 105,
+          "endSec": 107,
+          "speaker": "佑芽",
+          "target": "咲季",
+          "mentioned": "咲季",
+          "scene": "「お姉ちゃん」と言いかける場面",
+          "location": "メイク室",
+          "storyTime": "レッスン後またはレッスン前",
+          "paraphrase": "困惑しながらお姉ちゃんと呼びかける。",
+          "visualCue": "切なそうな目でじっと見つめる",
+          "tone": "戸惑いと甘えが混じった声",
+          "uncertainty": "特になし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 107,
+          "endSec": 114,
+          "speaker": "咲季",
+          "target": "佑芽",
+          "mentioned": "佑芽",
+          "scene": "今後のルールを言い渡す場面",
+          "location": "メイク室",
+          "storyTime": "レッスン後またはレッスン前",
+          "paraphrase": "だからこそ、これからはちゃんと予告してからやるように命じる。",
+          "visualCue": "指を立てて自信満々な笑みを浮かべる",
+          "tone": "きっぱりとした指導口調",
+          "uncertainty": "特になし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 114,
+          "endSec": 116,
+          "speaker": "佑芽",
+          "target": "咲季",
+          "mentioned": "なし",
+          "scene": "理不尽な要求に戸惑う場面",
+          "location": "メイク室",
+          "storyTime": "レッスン後またはレッスン前",
+          "paraphrase": "突然の要求に戸惑い声を漏らす。",
+          "visualCue": "驚いた表情でまばたきをする",
+          "tone": "戸惑った短い疑問の声",
+          "uncertainty": "特になし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 116,
+          "endSec": 120,
+          "speaker": "咲季",
+          "target": "佑芽",
+          "mentioned": "なし",
+          "scene": "理由を説明する場面",
+          "location": "メイク室",
+          "storyTime": "レッスン後またはレッスン前",
+          "paraphrase": "こんな小さな身体では大きな妹を受け止めるのに準備と覚悟がいるのだと説明する。",
+          "visualCue": "自分の体を軽く押さえながら説明する",
+          "tone": "少しおどけつつも真面目なトーン",
+          "uncertainty": "特になし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 60,
+          "endSec": 70,
+          "reasons": [
+            "model_note",
+            "model_uncertainty"
+          ]
+        },
+        {
+          "startSec": 70,
+          "endSec": 80,
+          "reasons": [
+            "model_note",
+            "model_uncertainty"
+          ]
+        },
+        {
+          "startSec": 80,
+          "endSec": 90,
+          "reasons": [
+            "model_note",
+            "model_uncertainty"
+          ]
+        },
+        {
+          "startSec": 90,
+          "endSec": 100,
+          "reasons": [
+            "model_note",
+            "model_uncertainty"
+          ]
+        },
+        {
+          "startSec": 100,
+          "endSec": 110,
+          "reasons": [
+            "model_note",
+            "model_uncertainty"
+          ]
+        },
+        {
+          "startSec": 110,
+          "endSec": 120,
+          "reasons": [
+            "model_note",
+            "model_uncertainty"
+          ]
+        }
+      ],
+      "wordingVersion": 1,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-27T20:00:42+00:00",
+          "quotaDate": "2026-12-27",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    }
+  },
+  "status": "partial",
+  "updatedAt": "2026-12-27T20:00:54+00:00",
+  "gaps": [
+    {
+      "startSec": 0,
+      "endSec": 10,
+      "reasons": [
+        "invalid_evidence_range_or_shape",
+        "model_note",
+        "model_uncertainty"
+      ]
+    },
+    {
+      "startSec": 10,
+      "endSec": 20,
+      "reasons": [
+        "invalid_evidence_range_or_shape",
+        "model_note",
+        "model_uncertainty"
+      ]
+    },
+    {
+      "startSec": 20,
+      "endSec": 30,
+      "reasons": [
+        "invalid_evidence_range_or_shape",
+        "model_note",
+        "model_uncertainty"
+      ]
+    },
+    {
+      "startSec": 30,
+      "endSec": 40,
+      "reasons": [
+        "invalid_evidence_range_or_shape",
+        "model_note",
+        "model_uncertainty"
+      ]
+    },
+    {
+      "startSec": 40,
+      "endSec": 50,
+      "reasons": [
+        "invalid_evidence_range_or_shape",
+        "model_note",
+        "model_uncertainty"
+      ]
+    },
+    {
+      "startSec": 50,
+      "endSec": 60,
+      "reasons": [
+        "invalid_evidence_range_or_shape",
+        "model_note",
+        "model_uncertainty"
+      ]
+    },
+    {
+      "startSec": 60,
+      "endSec": 70,
+      "reasons": [
+        "model_note",
+        "model_uncertainty"
+      ]
+    },
+    {
+      "startSec": 70,
+      "endSec": 80,
+      "reasons": [
+        "model_note",
+        "model_uncertainty"
+      ]
+    },
+    {
+      "startSec": 80,
+      "endSec": 90,
+      "reasons": [
+        "model_note",
+        "model_uncertainty"
+      ]
+    },
+    {
+      "startSec": 90,
+      "endSec": 100,
+      "reasons": [
+        "model_note",
+        "model_uncertainty"
+      ]
+    },
+    {
+      "startSec": 100,
+      "endSec": 110,
+      "reasons": [
+        "model_note",
+        "model_uncertainty"
+      ]
+    },
+    {
+      "startSec": 110,
+      "endSec": 120,
+      "reasons": [
+        "model_note",
+        "model_uncertainty"
+      ]
+    },
+    {
+      "startSec": 120,
+      "endSec": 180,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 180,
+      "endSec": 240,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 240,
+      "endSec": 300,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 300,
+      "endSec": 360,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 360,
+      "endSec": 420,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 420,
+      "endSec": 480,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 480,
+      "endSec": 540,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 540,
+      "endSec": 600,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 600,
+      "endSec": 660,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 660,
+      "endSec": 720,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 720,
+      "endSec": 780,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 780,
+      "endSec": 840,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 840,
+      "endSec": 900,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 900,
+      "endSec": 960,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 960,
+      "endSec": 1020,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1020,
+      "endSec": 1080,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1080,
+      "endSec": 1140,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1140,
+      "endSec": 1200,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1200,
+      "endSec": 1260,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1260,
+      "endSec": 1320,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1320,
+      "endSec": 1380,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1380,
+      "endSec": 1440,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1440,
+      "endSec": 1500,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1500,
+      "endSec": 1560,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1560,
+      "endSec": 1620,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1620,
+      "endSec": 1680,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1680,
+      "endSec": 1740,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1740,
+      "endSec": 1766,
+      "reasons": [
+        "not_processed"
+      ]
+    }
+  ],
+  "processedSeconds": 120
+}
