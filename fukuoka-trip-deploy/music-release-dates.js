@@ -95,6 +95,13 @@ window.HATSUBOSHI_RELEASE_DATES = {
 };
 
 
+// Verified physical CD release dates (cover versions use the bundled CD release date).
+Object.assign(window.HATSUBOSHI_RELEASE_DATES, {
+  "GO MY WAY!!": "2025-08-07",
+  "エージェント夜を往く": "2026-03-06",
+  "初星体操第一": "2025-12-17"
+});
+
 // Official label entries and, where their displayed dates conflict, corroborating release sources.
 Object.assign(window.HATSUBOSHI_RELEASE_DATES, {
   "FANTASTIC GATHERING!": "2026-11-09",
@@ -152,3 +159,10 @@ window.HATSUBOSHI_RELEASE_DATE_SOURCES = {
   "Unhappy Light": "https://gakuen-label.idolmaster-official.jp/discography/qkcejj496x",
   "ふわふわ": "https://gakuen-label.idolmaster-official.jp/discography/1p96jr8yo5q"
 };
+
+Object.assign(window.HATSUBOSHI_RELEASE_DATE_SOURCES, {
+  "GO MY WAY!!": "https://www.akitashoten.co.jp/comics/4253298168",
+  "エージェント夜を往く": "https://www.akitashoten.co.jp/comics/4253012140",
+  "初星体操第一": "https://gakuen-label.idolmaster-official.jp/discography/4kxxmpl03w7",
+  "アイ NEED YOU（FOR WONDERFUL STORY）": "https://gakuen-label.idolmaster-official.jp/discography/0nbcc_4ut"
+});
