@@ -66,6 +66,34 @@ class PilotTests(unittest.TestCase):
         self.assertEqual(len(r["visualChangeCandidates"]),1)
         self.assertIsNone(r["visualChangeCandidates"][0]["description"])
         self.assertEqual(r["actions"],[])
+    def test_subtitle_profile_preserves_blank_and_short_runs(self):
+        layout={"name":[0,0,10,10],"body":[0,10,10,10],
+                "inkCountRange":[1,100],"minVisibleFrames":2,"sampleEveryFrames":1}
+        def pictures():
+            for active in [False,True,True,False,True,False]:
+                f=np.full((20,10),255,np.uint8)
+                if active:f[10:18,2:8]=0
+                yield f
+        def fake_read(image,kind):
+            return {"text":"A" if kind=="name" else "long synthetic sentence","confidence":90}
+        r=p.subtitle_runs(pictures(),[i*.04 for i in range(6)],.24,layout,fake_read,NAMES)
+        self.assertEqual(len(r["turns"]),2)
+        self.assertIn("short_visual_span",r["turns"][1]["reviewFlags"])
+        self.assertEqual(sum(s["endFrameExclusive"]-s["startFrame"] for s in r["visualSpans"]),6)
+        self.assertIsNone(r["dialogueCompleteness"])
+
+    def test_subtitle_name_retry_does_not_guess_conflicting_ids(self):
+        f=np.full((20,10),220,np.uint8);f[10:18,2:8]=0
+        layout={"name":[0,0,10,10],"body":[0,10,10,10],"inkCountRange":[1,100]}
+        candidates=iter(["unknown","A","B"])
+        def fake_read(image,kind):
+            return {"text":"sentence" if kind=="text" else next(candidates),"confidence":90}
+        r=p.subtitle_runs(iter([f,f]),[0,.04],.08,layout,fake_read,NAMES)
+        self.assertIsNone(r["turns"][0]["speakerId"])
+        self.assertEqual(r["turns"][0]["speakerRaw"],"unknown")
+        self.assertIn("speaker_ocr_retry",r["turns"][0]["reviewFlags"])
+        self.assertEqual(len(r["visualSpans"][0]["speakerOCRAlternatives"]),2)
+
     def test_audio_disagreement_and_unmatched(self):
         r=detect([(40,40,0),(40,40,0),(0,0,0),(0,0,0)])
         p.attach_audio(r,[{"start":0,"end":.05,"text":"Wrong"},{"start":.09,"end":.15,"text":"Other"}])
