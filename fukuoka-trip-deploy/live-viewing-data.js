@@ -66,3 +66,15 @@ window.LIVE_VIEWING_PROGRAM=Object.freeze({
  gakuen_debut_uijin_umeda_day:{0:['開演アナウンス'],2:['MC'],5:['MC'],8:['MC'],10:['MC'],11:['アンコール']},
  gakuen_debut_uijin_umeda_night:{0:['開演アナウンス'],2:['MC'],5:['MC'],8:['MC'],10:['MC'],11:['アンコール']}
 });
+
+/* Recording annotations belong to a specific video/performance, not the song master. */
+window.LIVE_VIEWING_ANNOTATIONS=Object.freeze({
+ gakuen_1stperiod_ss_day1:{13:{title:'初',types:['video-distortion']}}
+});
+window.LIVE_VIEWING_ANNOTATION_TYPES=Object.freeze({
+ 'video-distortion':{label:'映像乱れあり',description:'この曲のライブ映像には一部乱れがあります。'}
+});
+window.LIVE_VIEWING_SONG_ANNOTATIONS=(eventId,row)=>{
+ const annotation=row&&window.LIVE_VIEWING_ANNOTATIONS[eventId]?.[row.order];
+ return annotation?.title===row?.title&&annotation?annotation.types.map(type=>window.LIVE_VIEWING_ANNOTATION_TYPES[type]).filter(Boolean):[];
+};
