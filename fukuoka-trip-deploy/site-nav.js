@@ -101,11 +101,6 @@
 
         <section class="ph-nav-group">
           <div class="ph-nav-group-label">LIVE</div>
-          <a class="ph-nav-item" data-active="${active('setlist')}" href="${internal('setlist-predict.html')}">
-            <span class="ph-nav-icon">♫</span>
-            <span class="ph-nav-copy"><b>セットリスト予想</b><em>曲順・歌唱・MCを組み上げる</em></span>
-            <span class="ph-nav-arrow">›</span>
-          </a>
           <a class="ph-nav-item" data-active="${active('archive')}" href="${internal('live-archive.html')}">
             <span class="ph-nav-icon">◫</span>
             <span class="ph-nav-copy"><b>過去公演アーカイブ</b><em>セトリ・楽曲ごとの披露履歴</em></span>
@@ -130,7 +125,12 @@
 
         <section class="ph-nav-group ph-nav-play-group">
           <div class="ph-nav-group-label">PLAY</div>
-          <a class="ph-nav-item ph-nav-item-play" data-active="${active('play')}" href="${internal('tier-maker.html')}">
+          <a class="ph-nav-item" data-active="${active('setlist')}" href="${internal('setlist-predict.html')}">
+            <span class="ph-nav-icon">♫</span>
+            <span class="ph-nav-copy"><b>セットリスト予想</b><em>曲順・歌唱・MCを組み上げる</em></span>
+            <span class="ph-nav-arrow">›</span>
+          </a>
+          <a class="ph-nav-item ph-nav-item-play" data-active="${['play','setlist'].includes(pageKey)}" href="${internal('tier-maker.html')}">
             <span class="ph-nav-icon ph-nav-icon-play">▦</span>
             <span class="ph-nav-copy"><small>TIER TABLE STUDIO</small><b>ティア表を作る</b><em>楽曲・アイドル・声優を並べて画像にする</em></span>
             <span class="ph-nav-arrow">›</span>
@@ -206,9 +206,6 @@
           <details class="ph-global-live" data-active="${liveActive}">
             <summary>🎤 <b>LIVE</b><span>⌄</span></summary>
             <div class="ph-global-live-menu">
-              <a data-active="${active('setlist')}" href="${internal('setlist-predict.html')}">
-                <span>♫</span><div><b>セットリスト予想</b><small>曲順・歌唱・MCを予想</small></div><i>›</i>
-              </a>
               <a data-active="${active('archive')}" href="${internal('live-archive.html')}">
                 <span>◫</span><div><b>過去公演アーカイブ</b><small>セトリ・披露履歴を見る</small></div><i>›</i>
               </a>
@@ -223,10 +220,13 @@
               </a>
             </div>
           </details>
-          <details class="ph-global-play" data-active="${active('play')}">
+          <details class="ph-global-play" data-active="${['play','setlist'].includes(pageKey)}">
             <summary>▦ <b>遊ぶ</b><span>⌄</span></summary>
             <div class="ph-global-live-menu ph-global-play-menu">
-              <a data-active="${active('play')}" href="${internal('tier-maker.html')}">
+              <a data-active="${active('setlist')}" href="${internal('setlist-predict.html')}">
+                <span>♫</span><div><b>セットリスト予想</b><small>曲順・歌唱・MCを予想</small></div><i>›</i>
+              </a>
+              <a data-active="${['play','setlist'].includes(pageKey)}" href="${internal('tier-maker.html')}">
                 <span>▦</span><div><b>ティア表</b><small>楽曲・アイドル・声優を並べる</small></div><i>›</i>
               </a>
             </div>
@@ -310,11 +310,11 @@
         
       </div></details>
       <a data-active="${chartsActive}" href="${internal('music-directory.html')}"><b>MUSIC</b><small>楽曲一覧</small></a>
-      <details class="ph-global-live" data-active="${['setlist','archive'].includes(pageKey)}"><summary><b>LIVE</b><span>⌄</span><small>ライブ</small></summary><div class="ph-global-live-menu">
+      <details class="ph-global-live" data-active="${active('archive')}"><summary><b>LIVE</b><span>⌄</span><small>ライブ</small></summary><div class="ph-global-live-menu">
         <a href="${internal('live-archive.html')}"><span>◫</span><div><b>過去公演アーカイブ・視聴</b></div><i>›</i></a>
-        <a href="${internal('setlist-predict.html')}"><span>♫</span><div><b>セットリスト予想</b></div><i>›</i></a>
       </div></details>
-      <details class="ph-global-play" data-active="${active('play')}"><summary><b>PLAY</b><span>⌄</span><small>遊ぶ</small></summary><div class="ph-global-live-menu">
+      <details class="ph-global-play" data-active="${['play','setlist'].includes(pageKey)}"><summary><b>PLAY</b><span>⌄</span><small>遊ぶ</small></summary><div class="ph-global-live-menu">
+        <a href="${internal('setlist-predict.html')}"><span>♫</span><div><b>セットリスト予想</b></div><i>›</i></a>
         <a href="${internal('tier-maker.html')}"><span>▦</span><div><b>ティア表スタジオ</b></div><i>›</i></a>
 
 
