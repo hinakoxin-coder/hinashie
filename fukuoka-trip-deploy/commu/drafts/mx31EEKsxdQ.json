@@ -6,7 +6,7 @@
   "category": "event",
   "url": "https://www.youtube.com/watch?v=mx31EEKsxdQ",
   "model": "gemini-3.5-flash-lite",
-  "parserVersion": "2026-12-28-v6",
+  "parserVersion": "2026-12-28-v9",
   "windows": {
     "0": {
       "startSec": 0,
@@ -335,10 +335,39 @@
         }
       ],
       "lastAttemptDay": "2026-12-27"
+    },
+    "60": {
+      "startSec": 60,
+      "endSec": 120,
+      "clipStartSec": 57,
+      "clipEndSec": 123,
+      "status": "failed",
+      "gaps": [
+        {
+          "startSec": 60,
+          "endSec": 120,
+          "reasons": [
+            "temporary_unavailable"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "at": "2026-12-28T17:50:23+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "failed",
+          "reason": "temporary_unavailable (503)"
+        }
+      ],
+      "lastAttemptDay": "2026-12-28"
     }
   },
   "status": "partial",
-  "updatedAt": "2026-12-28T06:46:24+00:00",
+  "updatedAt": "2026-12-28T17:50:28+00:00",
   "gaps": [
     {
       "startSec": 0,
@@ -435,7 +464,7 @@
       "startSec": 60,
       "endSec": 120,
       "reasons": [
-        "not_processed"
+        "temporary_unavailable"
       ]
     },
     {

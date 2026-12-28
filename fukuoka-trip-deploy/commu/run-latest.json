@@ -1,26 +1,16 @@
 {
   "schemaVersion": 1,
-  "startedAt": "2026-12-28T06:33:18+00:00",
-  "parserVersion": "2026-12-28-v6",
+  "startedAt": "2026-12-28T17:49:44+00:00",
+  "parserVersion": "2026-12-28-v9",
   "model": "gemini-3.5-flash-lite",
   "inventoryStatus": "complete",
-  "analysisStatus": "local_budget_reached",
-  "attempted": 81,
-  "saved": 60,
+  "analysisStatus": "stopped_on_error",
+  "attempted": 3,
+  "saved": 0,
   "errors": [
     {
       "videoId": "qaJrhLL_dro",
       "startSec": 1140,
-      "reason": "temporary_unavailable (503)"
-    },
-    {
-      "videoId": "qaJrhLL_dro",
-      "startSec": 1200,
-      "reason": "temporary_unavailable (503)"
-    },
-    {
-      "videoId": "MSOPygD3uxE",
-      "startSec": 180,
       "reason": "temporary_unavailable (503)"
     },
     {
@@ -29,50 +19,45 @@
       "reason": "temporary_unavailable (503)"
     },
     {
-      "videoId": "qaJrhLL_dro",
-      "startSec": 1440,
-      "reason": "temporary_unavailable (503)"
-    },
-    {
-      "videoId": "mi8mQI31Xi0",
-      "startSec": 4080,
-      "reason": "temporary_unavailable (503)"
-    },
-    {
-      "videoId": "5K5VXP5dHh4",
-      "startSec": 0,
-      "reason": "temporary_unavailable (503)"
-    },
-    {
-      "videoId": "T-m1ChFDI8g",
-      "startSec": 0,
-      "reason": "temporary_unavailable (503)"
-    },
-    {
-      "videoId": "5K5VXP5dHh4",
-      "startSec": 180,
-      "reason": "temporary_unavailable (503)"
-    },
-    {
-      "videoId": "YN9CA0t0X4g",
-      "startSec": 840,
+      "videoId": "mx31EEKsxdQ",
+      "startSec": 60,
       "reason": "temporary_unavailable (503)"
     }
   ],
-  "videoCount": 743,
-  "eligibleVideoCount": 280,
-  "excludedVideoCount": 463,
-  "recoveryWindows": 11,
-  "queuedWindows": 3814,
-  "deferred": [],
-  "updatedVideos": 19,
-  "wordingSamples": 92,
-  "finishedAt": "2026-12-28T06:47:25+00:00",
+  "videoCount": 746,
+  "eligibleVideoCount": 282,
+  "excludedVideoCount": 464,
+  "mainStoryActive": "Jf60QjzKNMM",
+  "recoveryWindows": 8,
+  "queuedWindows": 3846,
+  "deferred": [
+    {
+      "videoId": "CTPvlF7ZhZU",
+      "reason": "earlier_main_story_pending"
+    },
+    {
+      "videoId": "6wHdWLjSbag",
+      "reason": "earlier_main_story_pending"
+    },
+    {
+      "videoId": "j1BPuDIPDgE",
+      "reason": "earlier_main_story_pending"
+    },
+    {
+      "videoId": "wS0nQ3LRFLM",
+      "reason": "earlier_main_story_pending"
+    },
+    {
+      "videoId": "T5i_EWtQZjM",
+      "reason": "earlier_main_story_pending"
+    }
+  ],
+  "finishedAt": "2026-12-28T17:50:28+00:00",
   "quota": {
-    "quotaDate": "2026-12-27",
-    "requests": 403,
-    "reservedVideoSeconds": 28798,
-    "requestedClipSeconds": 25895
+    "quotaDate": "2026-12-28",
+    "requests": 3,
+    "reservedVideoSeconds": 198,
+    "requestedClipSeconds": 198
   },
   "drafts": [
     {
@@ -5963,7 +5948,7 @@
       "processedSeconds": 1210,
       "status": "partial",
       "updatedAt": "2026-12-28T06:47:17+00:00",
-      "gapCount": 33,
+      "gapCount": 114,
       "participantRefs": [
         {
           "startSec": 4,
@@ -6129,37 +6114,37 @@
         },
         {
           "startSec": 185,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "手毬",
           "mentioned": ""
         },
         {
           "startSec": 187,
           "speaker": "手毬",
-          "target": "莉波",
+          "target": "雨夜燕",
           "mentioned": ""
         },
         {
           "startSec": 192,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "手毬",
           "mentioned": "生徒会室"
         },
         {
           "startSec": 201,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "",
           "mentioned": ""
         },
         {
           "startSec": 209,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "手毬",
           "mentioned": ""
         },
         {
           "startSec": 216,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "月村",
           "mentioned": "どいつもしゃべりだす"
         },
@@ -6171,31 +6156,31 @@
         },
         {
           "startSec": 228,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "手毬",
           "mentioned": ""
         },
         {
           "startSec": 233,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "",
           "mentioned": "姫崎"
         },
         {
           "startSec": 240,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "手毬",
           "mentioned": "目撃情報"
         },
         {
           "startSec": 245,
           "speaker": "手毬",
-          "target": "莉波",
-          "mentioned": "莉波"
+          "target": "雨夜燕",
+          "mentioned": "雨夜燕"
         },
         {
           "startSec": 250,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "手毬",
           "mentioned": "目撃情報"
         },
@@ -6208,18 +6193,18 @@
         {
           "startSec": 263,
           "speaker": "手毬",
-          "target": "莉波",
+          "target": "雨夜燕",
           "mentioned": "噂"
         },
         {
           "startSec": 269,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "手毬",
           "mentioned": "噂"
         },
         {
           "startSec": 275,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "手毬",
           "mentioned": "グッズ"
         },
@@ -6231,14 +6216,14 @@
         },
         {
           "startSec": 289,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "手毬",
           "mentioned": "噂"
         },
         {
           "startSec": 295,
           "speaker": "手毬",
-          "target": "莉波",
+          "target": "雨夜燕",
           "mentioned": "十王会長"
         },
         {
@@ -6273,43 +6258,43 @@
         },
         {
           "startSec": 362,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "手話",
           "mentioned": "十王星南"
         },
         {
           "startSec": 370,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "手話",
           "mentioned": "水着グラビア"
         },
         {
           "startSec": 375,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "手話",
           "mentioned": "十王星南"
         },
         {
           "startSec": 380,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "手話",
           "mentioned": "ことね"
         },
         {
           "startSec": 386,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "星南",
           "mentioned": "星南"
         },
         {
           "startSec": 392,
           "speaker": "星南",
-          "target": "莉波",
+          "target": "雨夜燕",
           "mentioned": "つばめ"
         },
         {
           "startSec": 398,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "星南",
           "mentioned": "月村、星南"
         },
@@ -6320,28 +6305,64 @@
           "mentioned": "藤田ことね"
         },
         {
+          "startSec": 422,
+          "speaker": "雨夜燕",
+          "target": "手毬",
+          "mentioned": "未確定"
+        },
+        {
+          "startSec": 423,
+          "speaker": "雨夜燕",
+          "target": "藤田ことね",
+          "mentioned": "藤田ことね"
+        },
+        {
           "startSec": 428,
           "speaker": "手毬",
-          "target": "莉南",
+          "target": "雨夜燕",
+          "mentioned": "未確定"
+        },
+        {
+          "startSec": 435,
+          "speaker": "雨夜燕",
+          "target": "手毬",
           "mentioned": "未確定"
         },
         {
           "startSec": 437,
           "speaker": "手毬",
-          "target": "莉南",
+          "target": "雨夜燕",
           "mentioned": "藤田ことね"
+        },
+        {
+          "startSec": 446,
+          "speaker": "雨夜燕",
+          "target": "手毬",
+          "mentioned": "星南"
         },
         {
           "startSec": 454,
           "speaker": "手毬",
-          "target": "莉南",
+          "target": "雨夜燕",
           "mentioned": "星南"
         },
         {
           "startSec": 461,
           "speaker": "手毬",
-          "target": "莉南",
+          "target": "雨夜燕",
           "mentioned": "会長"
+        },
+        {
+          "startSec": 467,
+          "speaker": "雨夜燕",
+          "target": "手毬",
+          "mentioned": "生徒会"
+        },
+        {
+          "startSec": 472,
+          "speaker": "雨夜燕",
+          "target": "手毬",
+          "mentioned": "月村さん"
         },
         {
           "startSec": 480,
@@ -6354,6 +6375,12 @@
           "speaker": "手毬",
           "target": "会長、ことね",
           "mentioned": "会長、ことね"
+        },
+        {
+          "startSec": 494,
+          "speaker": "雨夜燕",
+          "target": "手毬",
+          "mentioned": "キューピッド"
         },
         {
           "startSec": 511,
@@ -6375,98 +6402,110 @@
         },
         {
           "startSec": 540,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "千奈",
           "mentioned": "千奈"
         },
         {
           "startSec": 544,
           "speaker": "手毬",
-          "target": "莉波",
+          "target": "雨夜燕",
           "mentioned": "星南"
         },
         {
           "startSec": 551,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "手毬",
           "mentioned": "星南"
         },
         {
           "startSec": 554,
           "speaker": "手毬",
-          "target": "莉波",
+          "target": "雨夜燕",
           "mentioned": "十王会長"
         },
         {
           "startSec": 559,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "手毬",
           "mentioned": "星南"
         },
         {
           "startSec": 562,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "手毬",
           "mentioned": "月村、千奈"
         },
         {
           "startSec": 567,
           "speaker": "手毬",
-          "target": "莉波",
+          "target": "雨夜燕",
           "mentioned": "千奈"
         },
         {
           "startSec": 570,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "手毬",
           "mentioned": "倉本"
         },
         {
           "startSec": 573,
           "speaker": "手毬",
-          "target": "莉波",
+          "target": "雨夜燕",
           "mentioned": ""
         },
         {
           "startSec": 576,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "手毬",
           "mentioned": "倉本"
         },
         {
           "startSec": 579,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "ことね、千奈",
           "mentioned": ""
         },
         {
           "startSec": 584,
           "speaker": "ことね",
-          "target": "莉波",
+          "target": "雨夜燕",
           "mentioned": ""
+        },
+        {
+          "startSec": 600,
+          "speaker": "雨夜燕",
+          "target": "ことね",
+          "mentioned": "抽選会の列"
         },
         {
           "startSec": 602,
           "speaker": "ことね",
-          "target": "莉央",
+          "target": "雨夜燕",
           "mentioned": "福引"
+        },
+        {
+          "startSec": 609,
+          "speaker": "雨夜燕",
+          "target": "ことね",
+          "mentioned": "福引券のラインナップ"
         },
         {
           "startSec": 617,
           "speaker": "ことね",
-          "target": "莉央",
+          "target": "雨夜燕",
           "mentioned": "商品券"
         },
         {
           "startSec": 625,
           "speaker": "ことね",
-          "target": "莉央",
+          "target": "雨夜燕",
           "mentioned": "1万円分"
         },
         {
           "startSec": 635,
           "speaker": "ことね",
-          "target": "莉央",
+          "target": "雨夜燕",
           "mentioned": "その人"
         },
         {
@@ -6489,14 +6528,14 @@
         },
         {
           "startSec": 667,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "手毬",
           "mentioned": "選抜試験での奮闘"
         },
         {
           "startSec": 674,
           "speaker": "手毬",
-          "target": "莉波",
+          "target": "雨夜燕",
           "mentioned": "クラスメイト"
         },
         {
@@ -6507,7 +6546,7 @@
         },
         {
           "startSec": 681,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "手毬",
           "mentioned": "相手の様子"
         },
@@ -6705,25 +6744,25 @@
         },
         {
           "startSec": 934,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "",
           "mentioned": ""
         },
         {
           "startSec": 939,
           "speaker": "手毬",
-          "target": "莉波",
+          "target": "雨夜燕",
           "mentioned": "一番星"
         },
         {
           "startSec": 945,
           "speaker": "手毬",
-          "target": "莉波",
+          "target": "雨夜燕",
           "mentioned": ""
         },
         {
           "startSec": 949,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "手毬",
           "mentioned": ""
         },
@@ -6783,68 +6822,104 @@
         },
         {
           "startSec": 1030,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "月村",
           "mentioned": "明日雨が降ることへの言及と月村の気遣い"
         },
         {
           "startSec": 1040,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "手毬",
           "mentioned": "なぜ自分が一番だと思ったかという問いかけ"
         },
         {
           "startSec": 1050,
           "speaker": "手毬",
-          "target": "莉波",
+          "target": "雨夜燕",
           "mentioned": "自分が星南に勝っているとしたら何か"
         },
         {
           "startSec": 1060,
-          "speaker": "莉波",
+          "speaker": "雨夜燕",
           "target": "手毬",
           "mentioned": "ダンスとボーカルの評価の差"
         },
         {
+          "startSec": 1080,
+          "speaker": "雨夜燕",
+          "target": "手毬",
+          "mentioned": "ダンス、ボーカル"
+        },
+        {
           "startSec": 1084,
           "speaker": "手毬",
-          "target": "莉央",
+          "target": "雨夜燕",
           "mentioned": "ビジュアル"
+        },
+        {
+          "startSec": 1088,
+          "speaker": "雨夜燕",
+          "target": "手毬",
+          "mentioned": "言語化、人目を引きつけること"
         },
         {
           "startSec": 1095,
           "speaker": "手毬",
-          "target": "莉央",
+          "target": "雨夜燕",
           "mentioned": "抽象的な話"
+        },
+        {
+          "startSec": 1098,
+          "speaker": "雨夜燕",
+          "target": "手毬",
+          "mentioned": "アイドルの本質"
         },
         {
           "startSec": 1103,
           "speaker": "手毬",
-          "target": "莉央",
+          "target": "雨夜燕",
           "mentioned": "雨夜副会長"
+        },
+        {
+          "startSec": 1109,
+          "speaker": "雨夜燕",
+          "target": "手毬",
+          "mentioned": "似ていること"
         },
         {
           "startSec": 1114,
           "speaker": "手毬",
-          "target": "莉央",
+          "target": "雨夜燕",
           "mentioned": "驚き"
         },
         {
           "startSec": 1115,
-          "speaker": "莉央",
+          "speaker": "雨夜燕",
           "target": "手毬",
           "mentioned": "アイドル観の共有"
         },
         {
+          "startSec": 1122,
+          "speaker": "雨夜燕",
+          "target": "手毬",
+          "mentioned": "お互いの評価"
+        },
+        {
+          "startSec": 1132,
+          "speaker": "雨夜燕",
+          "target": "審査員・手毬",
+          "mentioned": "審査員の選択"
+        },
+        {
           "startSec": 1140,
           "speaker": "手毬",
-          "target": "莉波",
-          "mentioned": "莉波"
+          "target": "",
+          "mentioned": ""
         },
         {
           "startSec": 1145,
           "speaker": "手毬",
-          "target": "莉波",
+          "target": "",
           "mentioned": "自身の理想"
         },
         {
@@ -6868,7 +6943,7 @@
         {
           "startSec": 1165,
           "speaker": "燕",
-          "target": "莉波",
+          "target": "",
           "mentioned": "藤田"
         },
         {
@@ -8950,7 +9025,7 @@
       "durationSeconds": 4299,
       "processedSeconds": 4239,
       "status": "partial",
-      "updatedAt": "2026-12-28T06:46:28+00:00",
+      "updatedAt": "2026-12-28T17:50:13+00:00",
       "gapCount": 222,
       "participantRefs": [
         {
@@ -11572,7 +11647,7 @@
       "durationSeconds": 1609,
       "processedSeconds": 60,
       "status": "partial",
-      "updatedAt": "2026-12-28T06:46:24+00:00",
+      "updatedAt": "2026-12-28T17:50:28+00:00",
       "gapCount": 39,
       "participantRefs": []
     },
@@ -12555,7 +12630,7 @@
       "durationSeconds": 1576,
       "processedSeconds": 1396,
       "status": "partial",
-      "updatedAt": "2026-12-28T06:45:05+00:00",
+      "updatedAt": "2026-12-28T17:50:03+00:00",
       "gapCount": 50,
       "participantRefs": [
         {
