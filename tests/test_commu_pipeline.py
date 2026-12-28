@@ -32,6 +32,18 @@ class FakeGemini:
         if self.fail:raise m.ApiFailure(429,"quota_or_rate_limit")
         return result(w)
 class TestPipeline(unittest.TestCase):
+    def test_observation_first_prompt_and_truncation_hold(self):
+        w=m.windows(645)[0]
+        prompt=m.build_prompt(video(),w)
+        self.assertIn("重要そうな発言だけを選ばず",prompt)
+        self.assertIn("同じ話者の連続した異なる発言もまとめない",prompt)
+        raw=result(w)
+        raw["evidence"][0]["paraphrase"]="あ"*221
+        out=m.validate_result(raw,w)
+        self.assertIn("文字数超過",out["evidence"][0]["uncertainty"])
+        self.assertTrue(any("model_uncertainty" in g["reasons"] for g in out["gaps"]))
+        self.assertFalse(out["evidence"][0]["phrase"])
+
     def test_full_and_failed_inventory(self):
         old={"videos":[video("oldvideo123")]}
         full=m.inventory_scan(FakeYT(),old)

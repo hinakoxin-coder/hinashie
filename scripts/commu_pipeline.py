@@ -26,7 +26,7 @@ PILOT = "-RXnJy-lTLQ"
 MODEL = "gemini-helium"
 FALLBACK_MODEL = "gemini-3.8-flash"
 LITE_MODEL = "gemini-3.5-flash-lite"
-VERSION = "2026-12-28-v6"
+VERSION = "2026-12-28-v7"
 VIDEO_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
 CATEGORIES = {
     "hatsuboshi": r"初星コミュ|初星編|初星学園コミュ",
@@ -293,7 +293,9 @@ def build_prompt(video, w, recheck=False):
 前提（ユーザー提供の整理方針）：初星コミュと親愛度コミュは別世界線。初星学園の入学から翌冬までの1年間には夏・冬のHIFがある。イベント・サポートは同年の出来事として扱うが、特定の世界線・季節・順番は描写が裏付ける場合のみ記載。楽曲も所属する世界線は推定しない。動画投稿日は作中時間ではない。回想・劇中劇・内心と現時点の出来事を分離。要旨には解析状況、字幕、読み取り方法や確度を書かず、それらは専用項目へ。
 自由記述は全て日本語。paraphraseは発言内容の短い要旨とし、台詞の原文を引用しない。coverage.missingDetailとuncertaintyは実際の欠落・読めない文字・矛盾だけを記入し、問題がなければ必ず空文字。場面の説明や要約はここに書かない。
 必ず相対秒（クリップ冒頭0秒）で記録。coverageは正確に次の区間を全て返す: {expected}。
-映像の名前表示・セリフ欄・表情・動作と音声を照合。各発言や描写の要旨を細かく分ける。
+最優先は考察や人物像の編集ではなく、後から他の視点でも使える観察記録を蓄積すること。重要そうな発言だけを選ばず、画面の台詞欄が切り替わるたび、発言・反応・独白・選択肢・ナレーションを時刻順に別々の根拠として残す。同じ話者の連続した異なる発言もまとめない。音声のみの発言も別に記録する。映像の名前表示・セリフ欄・表情・動作と音声を照合。
+paraphraseは原文の転載ではなく、発言ごとの具体的な独自要旨を220文字以内で記録する。誰が何を認めたか、理由、条件、固有名詞、対象、否定、程度、時制、問いと返答、話の順序を落とさない。挨拶や相づちも意味・反応がある場合は残す。人物評・関係性の推論・話の総括より観察自体を優先する。分からない部分を補完しない。抜粋を採用しなかった発言も要旨・話者・時刻・言い方を保持する。
+coverage.missingDetailは各10秒の末尾まで、発言や描写の抜けがないか点検し、飛ばした箇所や部分的にしか読めなかった箇所はその時間範囲と欠けた要素を記録する。映像が読み取れたことと、すべての発言を記録できたことを混同しない。
 話者名は画面表示を優先、外見だけで確定しない。表示された名前が判読できない場合は話者を不明とし、推測で既知人物に寄せない。話者名を勝手にフルネームに補わず、毎回、現在のゲーム画面の話者ラベルをそのまま読む。別の発言者や言及先を混同しない。相手・言及欄は可能なら表示名そのものを記載し、呼称や一人称は発言要旨に残す。相手、言及、場所、作中時点、否定、推量、程度、冗談、口調、誰の認識かを保持。
 各発言で、画面の文字と実際に聞こえた音声を別々に観察してから照合する。audioSummaryには実際に聞き取れた発話の意味だけを画面から補わず40文字以内の独自要旨で記録する。逐語の書き起こし・歌詞・推測は不可。音声がない・聞き取れない場合は空文字。音声と画面で否定や主体、内容が異なる場合は両者を混ぜず、paraphraseに画面の要旨、audioSummaryに音声の要旨を残す。audioCueは声だけから分かる間・強調・語尾・言い直し・笑い、画面との違い等を40文字以内で要約。台詞・歌詞は書かない。声のない選択肢や内心、判別不能は空文字。文字を音声の代わりに使わない。一致を確認できたときだけscreen_audio_agree、音声のみはaudio_only、相違はconflictとしてuncertaintyに相違点を短く記す。音声のみの発話も独立した時刻と要旨を残し、画面の話者と同一とは推定しない。
 visualCueは実際に見える動作/表情のみ、toneは観測された言い方のみ。内心を捏造しない。不明な内容は空文字、根拠の不確かさをuncertaintyへ。
@@ -517,6 +519,9 @@ def validate_result(raw,w):
         out={k:clean_text(e.get(k),limit) for k,limit in {"speaker":50,"target":80,"mentioned":100,"scene":120,"location":60,"storyTime":60,"paraphrase":220,"visualCue":150,"tone":100,"uncertainty":150}.items()}
         for k in ("uncertainty","mentioned","target","tone"):
             out[k]=optional_note(out[k],150)
+        # Never silently present a clipped observation as a complete record.
+        if isinstance(e.get("paraphrase"),str) and len(e["paraphrase"].strip())>220:
+            out["uncertainty"]=("発言要旨の文字数超過・再確認必要 / "+out["uncertainty"]).rstrip(" /")[:150]
         if not re.search(r"[ぁ-んァ-ヶ一-龥]",out["paraphrase"]):
             out["uncertainty"]=out["uncertainty"] or "language_unconfirmed"
         for field,enum in (("speakerBasis",EVIDENCE_SCHEMA["properties"]["speakerBasis"]["enum"]),
