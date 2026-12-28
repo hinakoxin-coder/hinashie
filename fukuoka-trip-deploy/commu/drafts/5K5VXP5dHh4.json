@@ -1,0 +1,629 @@
+{
+  "schemaVersion": 1,
+  "videoId": "5K5VXP5dHh4",
+  "title": "【学マス】SRサポカ『ふたりで衣装作り』コミュまとめ",
+  "durationSeconds": 198,
+  "category": "support",
+  "url": "https://www.youtube.com/watch?v=5K5VXP5dHh4",
+  "model": "gemini-3.5-flash-lite",
+  "parserVersion": "2026-12-28-v6",
+  "windows": {
+    "0": {
+      "startSec": 0,
+      "endSec": 60,
+      "clipStartSec": 0,
+      "clipEndSec": 63,
+      "status": "failed",
+      "gaps": [
+        {
+          "startSec": 0,
+          "endSec": 60,
+          "reasons": [
+            "temporary_unavailable"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "at": "2026-12-28T06:43:32+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "failed",
+          "reason": "temporary_unavailable (503)"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "60": {
+      "startSec": 60,
+      "endSec": 120,
+      "clipStartSec": 57,
+      "clipEndSec": 123,
+      "coverage": [
+        {
+          "startSec": 60,
+          "endSec": 70,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 70,
+          "endSec": 80,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 80,
+          "endSec": 90,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 90,
+          "endSec": 100,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 100,
+          "endSec": 110,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 110,
+          "endSec": 120,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 60,
+          "endSec": 62,
+          "speaker": "咲季",
+          "target": "姫崎先輩",
+          "mentioned": "何",
+          "scene": "室内",
+          "location": "部室",
+          "storyTime": "昼",
+          "paraphrase": "姫崎先輩は何を塗っているのかと尋ねる。",
+          "visualCue": "首をかしげる笑顔",
+          "tone": "先輩への問いかけ、丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "姫崎先輩に何をしているのか尋ねる発話。",
+          "audioCue": "明るい声色",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 63,
+          "endSec": 68,
+          "speaker": "莉波",
+          "target": "咲季",
+          "mentioned": "吸血鬼の仮装",
+          "scene": "室内",
+          "location": "部室",
+          "storyTime": "昼",
+          "paraphrase": "魔女の仮装でお互いの仮装を作っており、吸血鬼のプリンスにしたと説明する。",
+          "visualCue": "胸の前で手を合わせる笑顔",
+          "tone": "丁寧語、自作の仮装を説明する嬉しそうな様子",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "魔女とお互いの仮装を作り、吸血鬼のプリンスにしたと説明する発話。",
+          "audioCue": "優しい語り口",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 69,
+          "endSec": 71,
+          "speaker": "咲季",
+          "target": "莉波",
+          "mentioned": "有村先輩",
+          "scene": "室内",
+          "location": "部室",
+          "storyTime": "昼",
+          "paraphrase": "本格的であり、有村先輩に似合いそうだと感心する。",
+          "visualCue": "両手を合わせて微笑む",
+          "tone": "感心した様子、丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "本格的で似合いそうだと褒める発話。",
+          "audioCue": "弾んだ声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 71,
+          "endSec": 77,
+          "speaker": "麻央",
+          "target": "相手不明",
+          "mentioned": "お菓子の供物",
+          "scene": "室内",
+          "location": "部室",
+          "storyTime": "昼",
+          "paraphrase": "自分にお菓子の供物を捧げるよう要求する。",
+          "visualCue": "目を閉じ微笑む",
+          "tone": "一人称ボク、芝居がかった調子",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "自分にお菓子を捧げるように言う発話。",
+          "audioCue": "気取った口調",
+          "phraseKind": "self",
+          "phrase": "ふふ、ボクにお菓子の供物を捧げたまえ。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 77,
+          "endSec": 82,
+          "speaker": "麻央",
+          "target": "相手不明",
+          "mentioned": "吸血鬼",
+          "scene": "室内",
+          "location": "部室",
+          "storyTime": "昼",
+          "paraphrase": "抵抗は無駄であり吸血鬼だからと言いながら食べる仕草をする。",
+          "visualCue": "胸に手を当てて目を閉じる",
+          "tone": "冗談めかした脅し、一人称ボク",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "抵抗は無駄で吸血鬼だからと語る発話。",
+          "audioCue": "不敵な笑みを含んだ声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 84,
+          "endSec": 88,
+          "speaker": "莉波",
+          "target": "麻央",
+          "mentioned": "麻央",
+          "scene": "室内",
+          "location": "部室",
+          "storyTime": "昼",
+          "paraphrase": "麻央にぴったりだと思い気に入ってくれるといいなと話す。",
+          "visualCue": "笑顔で語りかける",
+          "tone": "親愛を込めた丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "麻央にぴったりだと思うと微笑む発話。",
+          "audioCue": "温かみのある声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 92,
+          "endSec": 98,
+          "speaker": "莉波",
+          "target": "相手不明",
+          "mentioned": "お菓子",
+          "scene": "屋外",
+          "location": "公園のベンチ",
+          "storyTime": "昼",
+          "paraphrase": "トリック・オア・トリートとお菓子をくれないと悪戯すると言う。",
+          "visualCue": "両手を合わせておねだりするポーズ",
+          "tone": "仮装に合わせたイタズラっぽい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "お菓子をくれないと悪戯すると言う発話。",
+          "audioCue": "おどけた調子",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 99,
+          "endSec": 104,
+          "speaker": "ことね",
+          "target": "莉波",
+          "mentioned": "クッキー",
+          "scene": "屋外",
+          "location": "公園のベンチ",
+          "storyTime": "昼",
+          "paraphrase": "ちびどもと一緒に作ったクッキーをどうぞと渡す。",
+          "visualCue": "クッキーの入った袋を差し出しながら微笑む",
+          "tone": "丁寧語、優しい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "子供と一緒に作ったクッキーを渡す発話。",
+          "audioCue": "明るく親しみやすい声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 105,
+          "endSec": 108,
+          "speaker": "莉波",
+          "target": "ことね",
+          "mentioned": "クッキー",
+          "scene": "屋外",
+          "location": "公園のベンチ",
+          "storyTime": "昼",
+          "paraphrase": "お礼を言い、上手に焼けていると褒める。",
+          "visualCue": "嬉しそうに微笑む",
+          "tone": "感謝を伝える丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "お礼を言い上手に焼けていると感心する発話。",
+          "audioCue": "弾んだ声",
+          "phraseKind": "address",
+          "phrase": "わ、ありがとう。上手に焼けてるね。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 109,
+          "endSec": 114,
+          "speaker": "ことね",
+          "target": "莉波",
+          "mentioned": "砂糖",
+          "scene": "屋外",
+          "location": "公園のベンチ",
+          "storyTime": "昼",
+          "paraphrase": "端のほうは焦げているが、砂糖は控えめにしてあると伝える。",
+          "visualCue": "頬に手を当てて笑う",
+          "tone": "親しみのある丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "端は焦げているが砂糖は控えめだと説明する発話。",
+          "audioCue": "茶目っ気のある声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 116,
+          "endSec": 120,
+          "speaker": "咲季",
+          "target": "相手不明",
+          "mentioned": "お菓子",
+          "scene": "室内",
+          "location": "部室",
+          "storyTime": "昼",
+          "paraphrase": "お菓子をくれないと悪戯すると要求する。",
+          "visualCue": "少し不敵な笑みを浮かべて見つめる",
+          "tone": "仮装に合わせたセリフ回し",
+          "uncertainty": "文末が画面表示で途切れている",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "お菓子をくれないと悪戯すると要求する発話。",
+          "audioCue": "気合の入った調子",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 110,
+          "endSec": 120,
+          "reasons": [
+            "model_uncertainty"
+          ]
+        }
+      ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T06:44:28+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "120": {
+      "startSec": 120,
+      "endSec": 180,
+      "clipStartSec": 117,
+      "clipEndSec": 183,
+      "coverage": [
+        {
+          "startSec": 120,
+          "endSec": 130,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 130,
+          "endSec": 140,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 140,
+          "endSec": 150,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 150,
+          "endSec": 160,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 160,
+          "endSec": 170,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 170,
+          "endSec": 180,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 120,
+          "endSec": 124,
+          "speaker": "咲季",
+          "target": "",
+          "mentioned": "",
+          "scene": "学校の廊下または教室",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "ハロウィンの仮装の台詞を話す",
+          "visualCue": "微かに微笑む表情",
+          "tone": "丁寧",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "ハロウィンの仮装に関するセリフを語る",
+          "audioCue": "落ち着いたトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 127,
+          "endSec": 131,
+          "speaker": "咲季",
+          "target": "",
+          "mentioned": "",
+          "scene": "学校の廊下または教室",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "早く寝ないと悪戯されると言及する",
+          "visualCue": "指を立てて説明する動作",
+          "tone": "親しみやすい",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "早く寝るように促すセリフを話す",
+          "audioCue": "明るい調子",
+          "phraseKind": "other",
+          "phrase": "早く寝ないと、悪戯しちゃうわよ！",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 140,
+          "endSec": 145,
+          "speaker": "莉波",
+          "target": "咲季",
+          "mentioned": "",
+          "scene": "学校の屋外",
+          "location": "中庭",
+          "storyTime": "昼",
+          "paraphrase": "生徒会のイベントの手伝いにお礼を言う",
+          "visualCue": "手を軽く組んで微笑む",
+          "tone": "丁寧",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "手伝いに対して感謝の言葉を述べる",
+          "audioCue": "優しい口調",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 152,
+          "endSec": 155,
+          "speaker": "莉波",
+          "target": "咲季",
+          "mentioned": "",
+          "scene": "学校の屋外",
+          "location": "中庭",
+          "storyTime": "昼",
+          "paraphrase": "仮装した相手の姿を褒める",
+          "visualCue": "手を合わせて感心する",
+          "tone": "明るい",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "相手の様子を褒める発言をする",
+          "audioCue": "感嘆の響き",
+          "phraseKind": "other",
+          "phrase": "わ、咲季ちゃん、すごいねえ。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 162,
+          "endSec": 169,
+          "speaker": "咲季",
+          "target": "莉波",
+          "mentioned": "",
+          "scene": "学校の屋外",
+          "location": "中庭",
+          "storyTime": "昼",
+          "paraphrase": "どちらがお菓子をたくさんもらえるか勝負を持ちかける",
+          "visualCue": "得意げな表情をする",
+          "tone": "活発",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "お菓子の獲得数を競おうと提案する",
+          "audioCue": "楽しげな声",
+          "phraseKind": "other",
+          "phrase": "どっちがお菓子、たくさんもらえるか、勝負する？",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 174,
+          "endSec": 179,
+          "speaker": "咲季",
+          "target": "莉波",
+          "mentioned": "",
+          "scene": "学校の屋外",
+          "location": "中庭",
+          "storyTime": "昼",
+          "paraphrase": "面白そうだと応じて本気を出すと宣言する",
+          "visualCue": "両手を合わせて微笑む",
+          "tone": "前向き",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "提案に乗って本気で挑むと答える",
+          "audioCue": "意気込むトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 3,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-28T06:45:21+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "180": {
+      "startSec": 180,
+      "endSec": 198,
+      "clipStartSec": 177,
+      "clipEndSec": 198,
+      "status": "failed",
+      "gaps": [
+        {
+          "startSec": 180,
+          "endSec": 198,
+          "reasons": [
+            "temporary_unavailable"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "at": "2026-12-28T06:46:38+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "failed",
+          "reason": "temporary_unavailable (503)"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    }
+  },
+  "status": "partial",
+  "updatedAt": "2026-12-28T06:46:54+00:00",
+  "gaps": [
+    {
+      "startSec": 0,
+      "endSec": 60,
+      "reasons": [
+        "temporary_unavailable"
+      ]
+    },
+    {
+      "startSec": 110,
+      "endSec": 120,
+      "reasons": [
+        "model_uncertainty"
+      ]
+    },
+    {
+      "startSec": 180,
+      "endSec": 198,
+      "reasons": [
+        "temporary_unavailable"
+      ]
+    }
+  ],
+  "processedSeconds": 120
+}

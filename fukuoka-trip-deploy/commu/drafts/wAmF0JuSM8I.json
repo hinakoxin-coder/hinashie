@@ -6,23 +6,382 @@
   "category": "support",
   "url": "https://www.youtube.com/watch?v=wAmF0JuSM8I",
   "model": "gemini-3.5-flash-lite",
-  "parserVersion": "2026-12-28-v4",
+  "parserVersion": "2026-12-28-v6",
   "windows": {
     "0": {
       "startSec": 0,
       "endSec": 60,
       "clipStartSec": 0,
       "clipEndSec": 63,
-      "status": "failed",
+      "coverage": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 0,
+          "endSec": 5,
+          "speaker": "千春",
+          "target": "くまさん",
+          "mentioned": "くまさんのぬいぐるみ",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "大切なくまさんのぬいぐるみの一部分がほつれてしまったと語る。",
+          "visualCue": "眉を下げて困惑した表情で立っている",
+          "tone": "丁寧語、困惑した口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "大切なくまさんのぬいぐるみの縫い目がほつれてしまったと伝える",
+          "audioCue": "心配そうな声色で語りかける",
+          "phraseKind": "other",
+          "phrase": "あらっ、お嬢様。大切なくまさんが……",
+          "phraseScope": "sentence",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 5,
+          "endSec": 8,
+          "speaker": "香名江",
+          "target": "千春",
+          "mentioned": "お嬢様",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "お嬢様がどうされたのか尋ねる。",
+          "visualCue": "メイド服姿で微笑みながら立ち止まる",
+          "tone": "丁寧語、気遣う口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "お嬢様にどうされたのかと尋ねる",
+          "audioCue": "優しく落ち着いた声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 8,
+          "endSec": 12,
+          "speaker": "千春",
+          "target": "香名江",
+          "mentioned": "くまさんのぬいぐるみ",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "くまさんの縫い目がほつれてしまったと説明する。",
+          "visualCue": "両手を合わせて困ったように伏し目がちになる",
+          "tone": "丁寧語、困り気味の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "ぬいぐるみの縫い目がほつれてしまったと話す",
+          "audioCue": "少し申し訳なさそうな声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 12,
+          "endSec": 16,
+          "speaker": "香名江",
+          "target": "千春",
+          "mentioned": "ぬいぐるみ",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "お任せくださいと直ぐに直すことを伝える。",
+          "visualCue": "胸元に手を当てて頼もしく微笑む",
+          "tone": "丁寧語、自信のある口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "お任せくださいとすぐに直すと請け合う",
+          "audioCue": "快活で安心させるような声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 17,
+          "endSec": 21,
+          "speaker": "香名江",
+          "target": "千春",
+          "mentioned": "ぬいぐるみ",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "これで元通りになったとぬいぐるみを差し出す。",
+          "visualCue": "手元の直ったぬいぐるみを見せながら微笑む",
+          "tone": "丁寧語、明るい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "これで元通りになったと報告する",
+          "audioCue": "嬉しそうな声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 21,
+          "endSec": 26,
+          "speaker": "千春",
+          "target": "香名江",
+          "mentioned": "香名江",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "さすが香名江だと感心して喜ぶ。",
+          "visualCue": "手を合わせて嬉しそうに微笑む",
+          "tone": "丁寧語、感心の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "さすが香名江だと感嘆の声を上げる",
+          "audioCue": "感激したような高い声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 26,
+          "endSec": 30,
+          "speaker": "千春",
+          "target": "くまさん",
+          "mentioned": "くまさん",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "くまさんも嬉しそうだと微笑む。",
+          "visualCue": "胸元に手を当てて目を細めて喜ぶ",
+          "tone": "丁寧語、和やかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "くまさんも嬉しそうだと微笑む",
+          "audioCue": "優しく微笑むような声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 30,
+          "endSec": 36,
+          "speaker": "香名江",
+          "target": "くまさん",
+          "mentioned": "くまさん、お嬢様",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "このくまさんはお嬢様が出会う前からの付き合いだと語る。",
+          "visualCue": "手を揃えて穏やかに話す",
+          "tone": "丁寧語、回想的な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "お嬢様が出会う前からずっと一緒だと語る",
+          "audioCue": "懐かしむような優しい声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 36,
+          "endSec": 44,
+          "speaker": "千春",
+          "target": "両親",
+          "mentioned": "両親、くまさん",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "両親が忙しくて寂しいときも、このくまさんがいつもいてくれたと振り返る。",
+          "visualCue": "顎に手を当てて過去を回想する表情",
+          "tone": "丁寧語、回想的な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "recollection",
+          "audioSummary": "両親が忙しいときにこのくまさんがそばにいてくれたと話す",
+          "audioCue": "少し寂しげで懐かしむ声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 44,
+          "endSec": 52,
+          "speaker": "千春",
+          "target": "香名江",
+          "mentioned": "香名江、くまさん",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "香名江とお話しするようになってから、くまさんを抱きしめて眠る夜も減ったと語る。",
+          "visualCue": "指を組んで少し照れくさそうに微笑む",
+          "tone": "丁寧語、打ち解けた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "香名江と話すようになって抱きしめて眠る夜も減ったと語る",
+          "audioCue": "優しい笑顔を含んだ声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 52,
+          "endSec": 56,
+          "speaker": "香名江",
+          "target": "千春",
+          "mentioned": "お嬢様",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "自分はお嬢様のおそばにいただけだと謙遜する。",
+          "visualCue": "片手を胸に当てて控えめに微笑む",
+          "tone": "丁寧語、謙虚な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "お嬢様のおそばにいただけだと微笑む",
+          "audioCue": "控えめで温かみのある声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 56,
+          "endSec": 60,
+          "speaker": "千春",
+          "target": "香名江",
+          "mentioned": "昔のこと",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "こうして話していると昔のことが目に浮かぶと穏やかに話す。",
+          "visualCue": "指を口元にあてて感慨深げに微笑む",
+          "tone": "丁寧語、回想的な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "話していると昔のことを思い出すと語る",
+          "audioCue": "しっとりとした優しい声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
       "gaps": [
         {
           "startSec": 0,
+          "endSec": 5,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 8,
+          "endSec": 12,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 21,
+          "endSec": 26,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 26,
+          "endSec": 30,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 44,
+          "endSec": 52,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 56,
           "endSec": 60,
           "reasons": [
-            "temporary_unavailable"
+            "unresolved_speaker"
           ]
         }
       ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
       "attempts": [
         {
           "at": "2026-12-28T00:19:56+00:00",
@@ -33,6 +392,15 @@
           "fps": 2,
           "status": "failed",
           "reason": "temporary_unavailable (503)"
+        },
+        {
+          "at": "2026-12-28T06:41:13+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "needs_recheck"
         }
       ],
       "lastAttemptDay": "2026-12-27"
@@ -1310,13 +1678,48 @@
     }
   },
   "status": "partial",
-  "updatedAt": "2026-12-28T00:22:56+00:00",
+  "updatedAt": "2026-12-28T06:41:24+00:00",
   "gaps": [
     {
       "startSec": 0,
+      "endSec": 5,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 8,
+      "endSec": 12,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 21,
+      "endSec": 26,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 26,
+      "endSec": 30,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 44,
+      "endSec": 52,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 56,
       "endSec": 60,
       "reasons": [
-        "temporary_unavailable"
+        "unresolved_speaker"
       ]
     },
     {
@@ -1502,5 +1905,5 @@
       ]
     }
   ],
-  "processedSeconds": 268
+  "processedSeconds": 328
 }

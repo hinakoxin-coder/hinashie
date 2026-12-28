@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "videoId": "9y8wgW8Kilc",
+  "title": "【Roar】十王星南   楽曲コミュまとめ【学マス】",
+  "durationSeconds": 485,
+  "category": "music",
+  "url": "https://www.youtube.com/watch?v=9y8wgW8Kilc",
+  "model": "gemini-3.5-flash-lite",
+  "parserVersion": "2026-12-28-v6",
+  "windows": {
+    "480": {
+      "startSec": 480,
+      "endSec": 485,
+      "clipStartSec": 477,
+      "clipEndSec": 485,
+      "coverage": [
+        {
+          "startSec": 480,
+          "endSec": 485,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 480,
+          "endSec": 485,
+          "speaker": "星南",
+          "target": "ファン",
+          "mentioned": "ファン",
+          "scene": "学校の教室での会話",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "私の植物はあなたを含むすべてのファン、そして世界のトップアイドルたちよと語る",
+          "visualCue": "制服姿で少し微笑みながら話す",
+          "tone": "誇らしげで堂々とした口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "私の植物はあなたを含むすべてのファンそして世界のトップアイドルたちよと歌うように発言する",
+          "audioCue": "伸びやかな歌唱調のトーン",
+          "phraseKind": "other",
+          "phrase": "世界のトップアイドルたちよ！",
+          "phraseScope": "excerpt",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 3,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-28T06:47:22+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    }
+  },
+  "status": "partial",
+  "updatedAt": "2026-12-28T06:47:25+00:00",
+  "gaps": [
+    {
+      "startSec": 0,
+      "endSec": 60,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 60,
+      "endSec": 120,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 120,
+      "endSec": 180,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 180,
+      "endSec": 240,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 240,
+      "endSec": 300,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 300,
+      "endSec": 360,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 360,
+      "endSec": 420,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 420,
+      "endSec": 480,
+      "reasons": [
+        "not_processed"
+      ]
+    }
+  ],
+  "processedSeconds": 5
+}

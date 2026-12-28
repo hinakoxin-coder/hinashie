@@ -1,0 +1,618 @@
+{
+  "schemaVersion": 1,
+  "videoId": "mx31EEKsxdQ",
+  "title": "【学マス】イベントコミュ『さいごの文化祭 』全話まとめ",
+  "durationSeconds": 1609,
+  "category": "event",
+  "url": "https://www.youtube.com/watch?v=mx31EEKsxdQ",
+  "model": "gemini-3.5-flash-lite",
+  "parserVersion": "2026-12-28-v6",
+  "windows": {
+    "0": {
+      "startSec": 0,
+      "endSec": 60,
+      "clipStartSec": 0,
+      "clipEndSec": 63,
+      "coverage": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 1,
+          "endSec": 5,
+          "speaker": "担任",
+          "target": "みなさん",
+          "mentioned": "進路希望調査票",
+          "scene": "classroom",
+          "location": "school",
+          "storyTime": "daytime",
+          "paraphrase": "進路希望調査票の重要性を説いている。",
+          "visualCue": "blackboard with text, teacher standing",
+          "tone": "丁寧で真面目な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "生徒全員に向け進路希望調査票の大切さを説明している。",
+          "audioCue": "calm and formal tone",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 5,
+          "endSec": 10,
+          "speaker": "担任",
+          "target": "みなさん",
+          "mentioned": "文化祭",
+          "scene": "classroom",
+          "location": "school",
+          "storyTime": "daytime",
+          "paraphrase": "文化祭などで忙しくなるため早めに提出するよう促している。",
+          "visualCue": "changing student portraits on screen",
+          "tone": "落ち着いた指導口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "来週は文化祭で忙しくなるので早めに提出してほしいと告げている。",
+          "audioCue": "steady and advising tone",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "speaker": "前波",
+          "target": "自分",
+          "mentioned": "進路希望調査票",
+          "scene": "classroom",
+          "location": "school",
+          "storyTime": "daytime",
+          "paraphrase": "進路希望調査票と100プロ所属審査について考えている。",
+          "visualCue": "student looking thoughtfully at desk",
+          "tone": "内省的で丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "進路希望調査票と初星学園の100プロ所属審査について説明している。",
+          "audioCue": "thoughtful and reflective voice",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 20,
+          "endSec": 28,
+          "speaker": "前波",
+          "target": "自分",
+          "mentioned": "100プロ",
+          "scene": "classroom",
+          "location": "school",
+          "storyTime": "daytime",
+          "paraphrase": "合格すれば100プロ本所属が決まりプロへの道が開かれると述べる。",
+          "visualCue": "student speaking with serious expression",
+          "tone": "真剣で前向きな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "合格すれば100プロ本所属が決まりプロへのアイドルへの道が開かれると語る。",
+          "audioCue": "hopeful and earnest tone",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 28,
+          "endSec": 41,
+          "speaker": "前波",
+          "target": "自分",
+          "mentioned": "チャンス",
+          "scene": "classroom",
+          "location": "school",
+          "storyTime": "daytime",
+          "paraphrase": "本所属のチャンスは年2回であり、不合格でも仮所属でレッスンを続けられると語る。",
+          "visualCue": "student folding hands and speaking",
+          "tone": "思案げで慎重な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "チャンスは年2回で受からなくても仮所属してレッスンを続けられると説明する。",
+          "audioCue": "slightly hesitant voice at the end",
+          "phraseKind": "other",
+          "phrase": "本所属のチャンスは9月と1月の年2回。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 41,
+          "endSec": 52,
+          "speaker": "前波",
+          "target": "自分",
+          "mentioned": "未来",
+          "scene": "classroom",
+          "location": "school",
+          "storyTime": "daytime",
+          "paraphrase": "本所属できるかは別として自分の未来を決める大事なことだと噛みしめている。",
+          "visualCue": "student looking down with a concerned face",
+          "tone": "不安と決意が入り交じった口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "本所属できるかは別の話として自分の未来を決める大事なことだと感じている。",
+          "audioCue": "soft and emotional tone",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 54,
+          "endSec": 58,
+          "speaker": "クラス",
+          "target": "クラス",
+          "mentioned": "備品",
+          "scene": "classroom",
+          "location": "school",
+          "storyTime": "daytime",
+          "paraphrase": "各クラスの備品申請が出揃ったことを伝えている。",
+          "visualCue": "student representative standing with arms crossed",
+          "tone": "きっぱりとした事務的な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "各クラスの備品の申請が出揃ったと報告している。",
+          "audioCue": "clear and assertive tone",
+          "phraseKind": "other",
+          "phrase": "各クラスの備品の申請は、これで出揃ったな。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 1,
+          "endSec": 5,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 5,
+          "endSec": 10,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 20,
+          "endSec": 28,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 28,
+          "endSec": 41,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 41,
+          "endSec": 52,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 54,
+          "endSec": 58,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T06:46:17+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    }
+  },
+  "status": "partial",
+  "updatedAt": "2026-12-28T06:46:24+00:00",
+  "gaps": [
+    {
+      "startSec": 0,
+      "endSec": 10,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 1,
+      "endSec": 5,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 5,
+      "endSec": 10,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 10,
+      "endSec": 20,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 10,
+      "endSec": 20,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 20,
+      "endSec": 30,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 20,
+      "endSec": 28,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 28,
+      "endSec": 41,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 30,
+      "endSec": 40,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 40,
+      "endSec": 50,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 41,
+      "endSec": 52,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 50,
+      "endSec": 60,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 54,
+      "endSec": 58,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 60,
+      "endSec": 120,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 120,
+      "endSec": 180,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 180,
+      "endSec": 240,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 240,
+      "endSec": 300,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 300,
+      "endSec": 360,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 360,
+      "endSec": 420,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 420,
+      "endSec": 480,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 480,
+      "endSec": 540,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 540,
+      "endSec": 600,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 600,
+      "endSec": 660,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 660,
+      "endSec": 720,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 720,
+      "endSec": 780,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 780,
+      "endSec": 840,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 840,
+      "endSec": 900,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 900,
+      "endSec": 960,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 960,
+      "endSec": 1020,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1020,
+      "endSec": 1080,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1080,
+      "endSec": 1140,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1140,
+      "endSec": 1200,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1200,
+      "endSec": 1260,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1260,
+      "endSec": 1320,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1320,
+      "endSec": 1380,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1380,
+      "endSec": 1440,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1440,
+      "endSec": 1500,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1500,
+      "endSec": 1560,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 1560,
+      "endSec": 1609,
+      "reasons": [
+        "not_processed"
+      ]
+    }
+  ],
+  "processedSeconds": 60
+}

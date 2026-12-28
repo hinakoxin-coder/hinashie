@@ -6,7 +6,7 @@
   "category": "hatsuboshi",
   "url": "https://www.youtube.com/watch?v=wS0nQ3LRFLM",
   "model": "gemini-3.5-flash-lite",
-  "parserVersion": "2026-12-28-v4",
+  "parserVersion": "2026-12-28-v6",
   "windows": {
     "0": {
       "startSec": 0,
@@ -5583,7 +5583,7 @@
         }
       ],
       "gaps": [],
-      "wordingVersion": 2,
+      "wordingVersion": 3,
       "status": "model_reviewed",
       "attempts": [
         {
@@ -5594,6 +5594,15 @@
           "transport": "interactions",
           "fps": 2,
           "status": "model_reviewed"
+        },
+        {
+          "at": "2026-12-28T06:35:14+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "retry_not_improved"
         }
       ],
       "lastAttemptDay": "2026-12-27"
@@ -7643,10 +7652,366 @@
         }
       ],
       "lastAttemptDay": "2026-12-27"
+    },
+    "1800": {
+      "startSec": 1800,
+      "endSec": 1860,
+      "clipStartSec": 1797,
+      "clipEndSec": 1863,
+      "coverage": [
+        {
+          "startSec": 1800,
+          "endSec": 1810,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1810,
+          "endSec": 1820,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1820,
+          "endSec": 1830,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1830,
+          "endSec": 1840,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1840,
+          "endSec": 1850,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1850,
+          "endSec": 1860,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 1806,
+          "endSec": 1807,
+          "speaker": "篠澤 広",
+          "target": "",
+          "mentioned": "",
+          "scene": "flashback or interior thought",
+          "location": "indoor room",
+          "storyTime": "",
+          "paraphrase": "そんなことないからと否定している",
+          "visualCue": "blonde-haired girl speaking with gestures",
+          "tone": "真剣な口調",
+          "uncertainty": "",
+          "speakerBasis": "visual_audio",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "そんなことないんだからと言っている",
+          "audioCue": "serious and earnest tone",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1808,
+          "endSec": 1812,
+          "speaker": "篠澤 広",
+          "target": "",
+          "mentioned": "",
+          "scene": "interior thought",
+          "location": "indoor room",
+          "storyTime": "",
+          "paraphrase": "将来も全部うまくいくと思っていたと回想している",
+          "visualCue": "blonde-haired girl lying down and speaking",
+          "tone": "回想するような落ち着いた口調",
+          "uncertainty": "",
+          "speakerBasis": "visual_audio",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "recollection",
+          "audioSummary": "将来も全部うまくいくと思っていたと話す",
+          "audioCue": "calm and reflective tone",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1815,
+          "endSec": 1819,
+          "speaker": "紫雲 清夏",
+          "target": "",
+          "mentioned": "",
+          "scene": "indoor practice room",
+          "location": "studio",
+          "storyTime": "",
+          "paraphrase": "波のようにきらびやかに美しく映りたいと語る",
+          "visualCue": "brown-haired girl speaking in front of a window",
+          "tone": "明るく前向きな口調",
+          "uncertainty": "",
+          "speakerBasis": "visual_audio",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "波のようにきらびやかに美しくと語る",
+          "audioCue": "bright and cheerful tone",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1819,
+          "endSec": 1822,
+          "speaker": "篠澤 広",
+          "target": "",
+          "mentioned": "",
+          "scene": "indoor practice room",
+          "location": "studio",
+          "storyTime": "",
+          "paraphrase": "強くて感情で頑固で慎ましかったと語る",
+          "visualCue": "dark-haired girl with hoodie standing near windows",
+          "tone": "落ち着いた静かな口調",
+          "uncertainty": "",
+          "speakerBasis": "visual_audio",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "強くて感情で慎ましかったと語る",
+          "audioCue": "steady and quiet tone",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1823,
+          "endSec": 1827,
+          "speaker": "篠澤 広",
+          "target": "みんな",
+          "mentioned": "",
+          "scene": "indoor practice room",
+          "location": "studio",
+          "storyTime": "",
+          "paraphrase": "みんなにすてきなお返しができるようなユニットにしたいと話す",
+          "visualCue": "blonde-haired girl smiling with hands clasped",
+          "tone": "嬉しそうな柔らかい口調",
+          "uncertainty": "",
+          "speakerBasis": "visual_audio",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioCue": "happy and emotional tone",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1849,
+          "endSec": 1851,
+          "speaker": "篠澤 広",
+          "target": "",
+          "mentioned": "",
+          "scene": "dressing room",
+          "location": "dressing room",
+          "storyTime": "",
+          "paraphrase": "大嫌いで相性最悪だったと語る",
+          "visualCue": "dark-haired girl speaking seriously",
+          "tone": "ストレートな口調",
+          "uncertainty": "",
+          "speakerBasis": "visual_audio",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioCue": "direct and firm tone",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1851,
+          "endSec": 1853,
+          "speaker": "紫雲 清夏",
+          "target": "私たち三人",
+          "mentioned": "",
+          "scene": "dressing room",
+          "location": "dressing room",
+          "storyTime": "",
+          "paraphrase": "私たち三人でと話している",
+          "visualCue": "brown-haired girl speaking with a smile",
+          "tone": "親しみのある明るい口調",
+          "uncertainty": "",
+          "speakerBasis": "visual_audio",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioCue": "friendly and warm tone",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1854,
+          "endSec": 1856,
+          "speaker": "篠澤 広",
+          "target": "",
+          "mentioned": "",
+          "scene": "dressing room",
+          "location": "dressing room",
+          "storyTime": "",
+          "paraphrase": "がくえんのてっぺんを取ってきたと笑顔で語る",
+          "visualCue": "blonde-haired girl smiling broadly",
+          "tone": "誇らしげな明るい口調",
+          "uncertainty": "",
+          "speakerBasis": "visual_audio",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "がくえんのてっぺんを取ってきたと語る",
+          "audioCue": "triumphant and cheerful tone",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 1800,
+          "endSec": 1810,
+          "reasons": [
+            "invalid_evidence_range_or_shape",
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 1810,
+          "endSec": 1820,
+          "reasons": [
+            "invalid_evidence_range_or_shape",
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 1820,
+          "endSec": 1830,
+          "reasons": [
+            "invalid_evidence_range_or_shape",
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 1830,
+          "endSec": 1840,
+          "reasons": [
+            "dialogue_without_evidence",
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 1840,
+          "endSec": 1850,
+          "reasons": [
+            "invalid_evidence_range_or_shape",
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 1850,
+          "endSec": 1860,
+          "reasons": [
+            "invalid_evidence_range_or_shape",
+            "speaker_unconfirmed"
+          ]
+        }
+      ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T06:34:30+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "1860": {
+      "startSec": 1860,
+      "endSec": 1865,
+      "clipStartSec": 1857,
+      "clipEndSec": 1865,
+      "coverage": [
+        {
+          "startSec": 1860,
+          "endSec": 1865,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 1860,
+          "endSec": 1865,
+          "speaker": "",
+          "target": "",
+          "mentioned": "",
+          "scene": "",
+          "location": "控え室",
+          "storyTime": "",
+          "paraphrase": "アイドルたちの映像が切り替わり、それぞれのポーズやダンスの様子が映し出されている。",
+          "visualCue": "笑顔でピースをしたり、ステージ上で手を挙げて踊っている",
+          "tone": "元気",
+          "uncertainty": "画面に名前の表示がないため話者特定不可",
+          "speakerBasis": "unclear",
+          "wordingBasis": "not_applicable",
+          "speechKind": "action",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 1860,
+          "endSec": 1865,
+          "reasons": [
+            "model_uncertainty"
+          ]
+        }
+      ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T06:35:39+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
     }
   },
   "status": "partial",
-  "updatedAt": "2026-12-28T00:29:07+00:00",
+  "updatedAt": "2026-12-28T06:35:43+00:00",
   "gaps": [
     {
       "startSec": 330,
@@ -8018,18 +8383,59 @@
     },
     {
       "startSec": 1800,
+      "endSec": 1810,
+      "reasons": [
+        "invalid_evidence_range_or_shape",
+        "speaker_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 1810,
+      "endSec": 1820,
+      "reasons": [
+        "invalid_evidence_range_or_shape",
+        "speaker_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 1820,
+      "endSec": 1830,
+      "reasons": [
+        "invalid_evidence_range_or_shape",
+        "speaker_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 1830,
+      "endSec": 1840,
+      "reasons": [
+        "dialogue_without_evidence",
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 1840,
+      "endSec": 1850,
+      "reasons": [
+        "invalid_evidence_range_or_shape",
+        "speaker_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 1850,
       "endSec": 1860,
       "reasons": [
-        "not_processed"
+        "invalid_evidence_range_or_shape",
+        "speaker_unconfirmed"
       ]
     },
     {
       "startSec": 1860,
       "endSec": 1865,
       "reasons": [
-        "not_processed"
+        "model_uncertainty"
       ]
     }
   ],
-  "processedSeconds": 1800
+  "processedSeconds": 1865
 }

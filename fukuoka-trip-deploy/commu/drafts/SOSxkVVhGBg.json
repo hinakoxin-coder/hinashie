@@ -6,7 +6,7 @@
   "category": "support",
   "url": "https://www.youtube.com/watch?v=SOSxkVVhGBg",
   "model": "gemini-3.5-flash-lite",
-  "parserVersion": "2026-12-28-v4",
+  "parserVersion": "2026-12-28-v6",
   "windows": {
     "0": {
       "startSec": 0,
@@ -868,10 +868,104 @@
         }
       ],
       "lastAttemptDay": "2026-12-27"
+    },
+    "180": {
+      "startSec": 180,
+      "endSec": 191,
+      "clipStartSec": 177,
+      "clipEndSec": 191,
+      "coverage": [
+        {
+          "startSec": 180,
+          "endSec": 190,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 190,
+          "endSec": 191,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "none",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 182,
+          "endSec": 184,
+          "speaker": "美鈴",
+          "target": "",
+          "mentioned": "",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "眠っている様子で寝息を立てている",
+          "visualCue": "目を閉じて机に突っ伏して眠っている",
+          "tone": "眠そうな声",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "寝息を立てている",
+          "audioCue": "寝息の音",
+          "phraseKind": "other",
+          "phrase": "すぅ……すぅ……",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 185,
+          "endSec": 190,
+          "speaker": "紫雲清夏",
+          "target": "美鈴",
+          "mentioned": "美鈴",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "眠っている相手は大物かもしれないと考え直す",
+          "visualCue": "首をかしげて微笑んでいる",
+          "tone": "楽しげな声",
+          "uncertainty": "独白の台詞の一部をそのまま抜粋した",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "相手が大物ではないかと内心でつぶやき笑う",
+          "audioCue": "笑い声を含んだ独白",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 180,
+          "endSec": 190,
+          "reasons": [
+            "model_uncertainty"
+          ]
+        }
+      ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T06:34:12+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
     }
   },
   "status": "partial",
-  "updatedAt": "2026-12-28T00:29:03+00:00",
+  "updatedAt": "2026-12-28T06:34:16+00:00",
   "gaps": [
     {
       "startSec": 0,
@@ -952,11 +1046,11 @@
     },
     {
       "startSec": 180,
-      "endSec": 191,
+      "endSec": 190,
       "reasons": [
-        "not_processed"
+        "model_uncertainty"
       ]
     }
   ],
-  "processedSeconds": 180
+  "processedSeconds": 191
 }

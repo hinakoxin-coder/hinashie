@@ -6,7 +6,7 @@
   "category": "music",
   "url": "https://www.youtube.com/watch?v=qQsCOxLRG8I",
   "model": "gemini-3.5-flash-lite",
-  "parserVersion": "2026-12-28-v4",
+  "parserVersion": "2026-12-28-v6",
   "windows": {
     "0": {
       "startSec": 0,
@@ -2035,7 +2035,7 @@
           ]
         }
       ],
-      "wordingVersion": 2,
+      "wordingVersion": 3,
       "status": "needs_recheck",
       "attempts": [
         {
@@ -2046,6 +2046,15 @@
           "transport": "interactions",
           "fps": 2,
           "status": "needs_recheck"
+        },
+        {
+          "at": "2026-12-28T06:43:52+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "retry_not_improved"
         }
       ],
       "lastAttemptDay": "2026-12-27"
@@ -2055,16 +2064,305 @@
       "endSec": 480,
       "clipStartSec": 417,
       "clipEndSec": 483,
-      "status": "failed",
-      "gaps": [
+      "coverage": [
         {
           "startSec": 420,
+          "endSec": 430,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 430,
+          "endSec": 440,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 440,
+          "endSec": 450,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 450,
+          "endSec": 460,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 460,
+          "endSec": 470,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 470,
           "endSec": 480,
-          "reasons": [
-            "temporary_unavailable"
-          ]
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
         }
       ],
+      "evidence": [
+        {
+          "startSec": 420,
+          "endSec": 424,
+          "speaker": "手毬",
+          "target": "",
+          "mentioned": "",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "そう思えることが嬉しくて誇らしいと話す",
+          "visualCue": "直立し少し目を伏せて微笑む",
+          "tone": "丁寧で穏やか",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "そう思えることが嬉しくて誇らしい",
+          "audioCue": "穏やかな口調",
+          "phraseKind": "other",
+          "phrase": "そう思えることが、嬉しくて、誇らしい。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 425,
+          "endSec": 431,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "プロデューサーと呼んでくれないのかと問いかける",
+          "visualCue": "真剣な表情で見つめる",
+          "tone": "問いかけるような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "ねえプロデューサー、もう呼んでくれないんですか",
+          "audioCue": "少し不満げな語気",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 432,
+          "endSec": 434,
+          "speaker": "プロデューサー",
+          "target": "手毬",
+          "mentioned": "",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "あのときはそう呼ぶべきだと思ったと答える",
+          "visualCue": "手を組んで立ち話す",
+          "tone": "説明するような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "あのときはそう呼ぶべきだと思ったんですが",
+          "audioCue": "落ち着いた声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 435,
+          "endSec": 441,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "アイドル",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "担当アイドルを下野で呼ぶのは変じゃないと主張する",
+          "visualCue": "腕組みをして少し不機嫌そうにする",
+          "tone": "主張するような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "担当アイドルを下野で呼ぶのは別に変じゃないと思うけど",
+          "audioCue": "少し尖った語気",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 442,
+          "endSec": 446,
+          "speaker": "プロデューサー",
+          "target": "手毬",
+          "mentioned": "",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "まったく特別なことではないと否定する",
+          "visualCue": "姿勢を正して話す",
+          "tone": "冷静な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "まったく特別なことではないのですが",
+          "audioCue": "淡々とした口調",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 447,
+          "endSec": 452,
+          "speaker": "プロデューサー",
+          "target": "手毬",
+          "mentioned": "",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "いざ呼んでみたら照れくさかったと打ち明ける",
+          "visualCue": "少し体を動かす",
+          "tone": "打ち明けるような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "いざ呼んでみたら照れくさかったんです",
+          "audioCue": "気恥ずかしそうな声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 453,
+          "endSec": 455,
+          "speaker": "プロデューサー",
+          "target": "手毬",
+          "mentioned": "",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "笑わないでほしいと腹を立てる",
+          "visualCue": "腕を組んで不満げな表情",
+          "tone": "不機嫌な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "笑わないでください腹が立ちますね",
+          "audioCue": "怒ったような口調",
+          "phraseKind": "other",
+          "phrase": "笑わないでください。腹が立ちますね。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 456,
+          "endSec": 460,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "そんなことを言うとは思わず驚いたと弁解する",
+          "visualCue": "驚いたように目を見開く",
+          "tone": "弁解するような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "だってプロデューサーがそんなことを言うとは思わなくて",
+          "audioCue": "慌てたような声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 461,
+          "endSec": 465,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "部屋に戻ってから急に恥ずかしくなったと明かす",
+          "visualCue": "俯いて恥ずかしそうな表情をする",
+          "tone": "恥ずかしそうな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "部屋に戻ってから急に恥ずかしくなっちゃって",
+          "audioCue": "照れくさそうな声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 466,
+          "endSec": 471,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "あなたと会うたびに名前で呼ばれたら緊張したと伝える",
+          "visualCue": "真剣な目で真っ直ぐ見つめる",
+          "tone": "打ち明けるような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "あなたと会うたび名前で呼ばれたらどうしようって緊張してた",
+          "audioCue": "真剣な語気",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 472,
+          "endSec": 479,
+          "speaker": "プロデューサー",
+          "target": "手毬",
+          "mentioned": "",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "今まで通りの呼び方でいこうと提案する",
+          "visualCue": "落ち着いた表情で立つ",
+          "tone": "落ち着いた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "では今まで通りの呼び方で",
+          "audioCue": "穏やかな声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 3,
+      "status": "model_reviewed",
       "attempts": [
         {
           "at": "2026-12-28T00:14:57+00:00",
@@ -2075,6 +2373,15 @@
           "fps": 2,
           "status": "failed",
           "reason": "temporary_unavailable (503)"
+        },
+        {
+          "at": "2026-12-28T06:40:23+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "model_reviewed"
         }
       ],
       "lastAttemptDay": "2026-12-27"
@@ -2282,7 +2589,7 @@
     }
   },
   "status": "partial",
-  "updatedAt": "2026-12-28T00:15:41+00:00",
+  "updatedAt": "2026-12-28T06:44:00+00:00",
   "gaps": [
     {
       "startSec": 5,
@@ -2397,13 +2704,6 @@
       ]
     },
     {
-      "startSec": 420,
-      "endSec": 480,
-      "reasons": [
-        "temporary_unavailable"
-      ]
-    },
-    {
       "startSec": 490,
       "endSec": 500,
       "reasons": [
@@ -2419,5 +2719,5 @@
       ]
     }
   ],
-  "processedSeconds": 462
+  "processedSeconds": 522
 }

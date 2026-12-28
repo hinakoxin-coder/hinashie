@@ -6,7 +6,7 @@
   "category": "music",
   "url": "https://www.youtube.com/watch?v=q8sxF6SvOTI",
   "model": "gemini-3.5-flash-lite",
-  "parserVersion": "2026-12-28-v4",
+  "parserVersion": "2026-12-28-v6",
   "windows": {
     "0": {
       "startSec": 0,
@@ -2079,7 +2079,7 @@
         }
       ],
       "gaps": [],
-      "wordingVersion": 2,
+      "wordingVersion": 3,
       "status": "model_reviewed",
       "attempts": [
         {
@@ -2090,6 +2090,15 @@
           "transport": "interactions",
           "fps": 2,
           "status": "model_reviewed"
+        },
+        {
+          "at": "2026-12-28T06:45:38+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "retry_not_improved"
         }
       ],
       "lastAttemptDay": "2026-12-27"
@@ -2668,7 +2677,7 @@
     }
   },
   "status": "partial",
-  "updatedAt": "2026-12-28T00:03:45+00:00",
+  "updatedAt": "2026-12-28T06:46:17+00:00",
   "gaps": [
     {
       "startSec": 0,

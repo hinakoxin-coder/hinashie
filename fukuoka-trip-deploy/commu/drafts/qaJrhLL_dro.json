@@ -6,7 +6,7 @@
   "category": "event",
   "url": "https://www.youtube.com/watch?v=qaJrhLL_dro",
   "model": "gemini-3.5-flash-lite",
-  "parserVersion": "2026-12-28-v4",
+  "parserVersion": "2026-12-28-v6",
   "windows": {
     "0": {
       "startSec": 0,
@@ -4384,16 +4384,175 @@
       "endSec": 900,
       "clipStartSec": 837,
       "clipEndSec": 903,
-      "status": "failed",
-      "gaps": [
+      "coverage": [
         {
           "startSec": 840,
+          "endSec": 850,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 850,
+          "endSec": 860,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 860,
+          "endSec": 870,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 870,
+          "endSec": 880,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 880,
+          "endSec": 890,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 890,
           "endSec": 900,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 840,
+          "endSec": 845,
+          "speaker": "リーリヤ",
+          "target": "二人",
+          "mentioned": "衣装・写真",
+          "scene": "衣装部屋",
+          "location": "室内",
+          "storyTime": "撮影前",
+          "paraphrase": "二人揃った小悪魔衣装を記念の写真に残しておきたかったと語る。",
+          "visualCue": "優しい表情で微笑む",
+          "tone": "丁寧語、穏やかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "小悪魔衣装を記念の写真に残したいと語る音声",
+          "audioCue": "落ち着いたトーンで丁寧に発話",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 850,
+          "endSec": 853,
+          "speaker": "攻撃",
+          "target": "リーリヤ",
+          "mentioned": "写真撮影",
+          "scene": "衣装部屋",
+          "location": "室内",
+          "storyTime": "撮影前",
+          "paraphrase": "撮影は構わないが、どんな写真を撮る気なのかと尋ねる。",
+          "visualCue": "驚いた表情で両手を合わせる",
+          "tone": "常体、戸惑いと驚きのある口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "撮影は構わないがどんな写真を撮るのか驚きつつ尋ねる音声",
+          "audioCue": "動揺を含んだ高めのトーン",
+          "phraseKind": "other",
+          "phrase": "どんな写真を撮る気なの！？",
+          "phraseScope": "sentence",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 879,
+          "endSec": 882,
+          "speaker": "リーリヤ",
+          "target": "スタッフ",
+          "mentioned": "挨拶",
+          "scene": "撮影スタジオ",
+          "location": "スタジオ",
+          "storyTime": "撮影当日",
+          "paraphrase": "緊張しつつも、スタッフに今日の挨拶とよろしくお願いしますと伝える。",
+          "visualCue": "両手を握りしめ緊張した面持ち",
+          "tone": "丁寧語、緊張気味の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "緊張しつつスタッフに挨拶とお願いを伝える音声",
+          "audioCue": "緊張で息を呑むような間と震え声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 893,
+          "endSec": 898,
+          "speaker": "攻撃",
+          "target": "リーリヤ",
+          "mentioned": "CM・勝負",
+          "scene": "撮影スタジオ",
+          "location": "スタジオ",
+          "storyTime": "撮影当日",
+          "paraphrase": "リーリヤをサポートしつつ、どちらが良いCMを撮れるか勝負だと告げる。",
+          "visualCue": "腕を組んで不敵に微笑む",
+          "tone": "常体、挑発的かつ協力的な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "サポートしつつどちらが良いCMが撮れるか勝負だと提案する音声",
+          "audioCue": "自信ありげに明るくはっきりしたトーン",
+          "phraseKind": "other",
+          "phrase": "そうね、佐々。どっちが良いCMを撮れるか勝負——",
+          "phraseScope": "sentence",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 860,
+          "endSec": 870,
           "reasons": [
-            "temporary_unavailable"
+            "dialogue_without_evidence"
+          ]
+        },
+        {
+          "startSec": 850,
+          "endSec": 853,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 893,
+          "endSec": 898,
+          "reasons": [
+            "unresolved_speaker"
           ]
         }
       ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
       "attempts": [
         {
           "at": "2026-12-28T00:27:56+00:00",
@@ -4404,6 +4563,15 @@
           "fps": 2,
           "status": "failed",
           "reason": "temporary_unavailable (503)"
+        },
+        {
+          "at": "2026-12-28T06:41:50+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "needs_recheck"
         }
       ],
       "lastAttemptDay": "2026-12-27"
@@ -5030,10 +5198,2050 @@
         }
       ],
       "lastAttemptDay": "2026-12-27"
+    },
+    "1020": {
+      "startSec": 1020,
+      "endSec": 1080,
+      "clipStartSec": 1017,
+      "clipEndSec": 1083,
+      "coverage": [
+        {
+          "startSec": 1020,
+          "endSec": 1030,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1030,
+          "endSec": 1040,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1040,
+          "endSec": 1050,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1050,
+          "endSec": 1060,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1060,
+          "endSec": 1070,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1070,
+          "endSec": 1080,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 1020,
+          "endSec": 1027,
+          "speaker": "リーリヤ",
+          "target": "咲季",
+          "mentioned": "初星学園",
+          "scene": "スタジオ",
+          "location": "屋内ステージ",
+          "storyTime": "日中",
+          "paraphrase": "初星学園の宣伝をしているわけではないと戸惑いながら説明する",
+          "visualCue": "首をかしげながら不安そうな表情で話す",
+          "tone": "困惑した口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "初星学園の宣伝をしているわけではないと否定する",
+          "audioCue": "言い淀みや戸惑いを含んだ声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1027,
+          "endSec": 1032,
+          "speaker": "リーリヤ",
+          "target": "咲季",
+          "mentioned": "小悪魔キャラ",
+          "scene": "スタジオ",
+          "location": "屋内ステージ",
+          "storyTime": "日中",
+          "paraphrase": "とにかく小悪魔キャラになりきってやってみると意気込む",
+          "visualCue": "手を握りしめて決意を固めるように微笑む",
+          "tone": "前向きな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "咳払いをしてからとにかくやってみると語る",
+          "audioCue": "咳払いのあとに気を取り直してハッキリ話す",
+          "phraseKind": "self",
+          "phrase": "ゴホンゴホン！と、とにかく、やってみるね……！",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1040,
+          "endSec": 1048,
+          "speaker": "リーリヤ",
+          "target": "相手",
+          "mentioned": "小悪魔キャラ",
+          "scene": "スタジオ",
+          "location": "屋内ステージ",
+          "storyTime": "日中",
+          "paraphrase": "コスプレの時のようにキャラになりきって話しかける",
+          "visualCue": "胸元に手を当てて真っ直ぐ見つめる",
+          "tone": "芝居がかった口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "コスプレの時を例に挙げてキャラになりきるイメージを伝える",
+          "audioCue": "落ち着いたトーンで丁寧に話す",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1050,
+          "endSec": 1056,
+          "speaker": "スタッフ",
+          "target": "リーリヤ",
+          "mentioned": "演技",
+          "scene": "スタジオ",
+          "location": "屋内ステージ",
+          "storyTime": "日中",
+          "paraphrase": "カットをかけて今の演技を褒める",
+          "visualCue": "画面に文字表示のみで姿は見えない",
+          "tone": "褒める口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "カットをかけて良い出来だと褒める",
+          "audioCue": "明るく気さくなスタッフの声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 1057,
+          "endSec": 1062,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "リーリヤ",
+          "scene": "スタジオ",
+          "location": "屋内ステージ",
+          "storyTime": "日中",
+          "paraphrase": "莉央の演技を褒めて労う",
+          "visualCue": "両手を軽く合わせて嬉しそうに微笑む",
+          "tone": "褒める口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "お疲れ様と声をかけ、とても素敵だったと伝える",
+          "audioCue": "明るく元気な声",
+          "phraseKind": "address",
+          "phrase": "リーリヤ！お疲れ様！とっても素敵だったわよ！",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1068,
+          "endSec": 1076,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "小悪魔キャラの台詞",
+          "scene": "スタジオ",
+          "location": "屋内ステージ",
+          "storyTime": "日中",
+          "paraphrase": "小悪魔の台詞の練習を少し照れながら実演してみせる",
+          "visualCue": "恥ずかしそうに目を伏せて微笑む",
+          "tone": "恥ずかしそうな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "甘く華やかな香りで囚われちゃうと照れながらセリフを言う",
+          "audioCue": "照れ笑いを含んだ愛嬌のある声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 1050,
+          "endSec": 1056,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T06:33:41+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "1080": {
+      "startSec": 1080,
+      "endSec": 1140,
+      "clipStartSec": 1077,
+      "clipEndSec": 1143,
+      "coverage": [
+        {
+          "startSec": 1080,
+          "endSec": 1090,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1090,
+          "endSec": 1100,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1100,
+          "endSec": 1110,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1110,
+          "endSec": 1120,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1120,
+          "endSec": 1130,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1130,
+          "endSec": 1140,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 1080,
+          "endSec": 1082,
+          "speaker": "ワタシ、小悪魔♥4話",
+          "target": "視聴者",
+          "mentioned": "小悪魔",
+          "scene": "収録スタジオ",
+          "location": "スタジオ",
+          "storyTime": "日中",
+          "paraphrase": "小悪魔な自分に囚われてみるか尋ねている",
+          "visualCue": "小悪魔風の衣装で微笑む",
+          "tone": "誘いかけるような甘い口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "甘く華やかな香りで囚われないか問いかける",
+          "audioCue": "明るい声で誘うように話す",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 1082,
+          "endSec": 1086,
+          "speaker": "スタッフ",
+          "target": "梅",
+          "mentioned": "カット",
+          "scene": "収録スタジオ",
+          "location": "スタジオ",
+          "storyTime": "日中",
+          "paraphrase": "うまくいかないため一度カットをかける",
+          "visualCue": "困惑した表情の女性が立っている",
+          "tone": "困惑しながらも指示を出す口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "一度カットすると告げる",
+          "audioCue": "言い淀みながら判断を下す",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 1086,
+          "endSec": 1092,
+          "speaker": "咲季",
+          "target": "莉莉亞・姉ちゃん",
+          "mentioned": "莉莉亞",
+          "scene": "収録スタジオ",
+          "location": "スタジオ",
+          "storyTime": "日中",
+          "paraphrase": "お姉ちゃんと莉莉亞に声をかける",
+          "visualCue": "驚いたような表情でこちらを見る",
+          "tone": "動揺して呼びかける口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "お姉ちゃんと莉莉亞の名前を呼ぶ",
+          "audioCue": "慌てて名前を呼び直す",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1092,
+          "endSec": 1095,
+          "speaker": "咲季",
+          "target": "スタッフ",
+          "mentioned": "うまくいかない",
+          "scene": "収録スタジオ",
+          "location": "スタジオ",
+          "storyTime": "日中",
+          "paraphrase": "うまくできないと落ち込む様子を見せる",
+          "visualCue": "頭を抱えて悲しそうな顔をする",
+          "tone": "落ち込んで悲しげな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "何かうまくいかないと漏らす",
+          "audioCue": "泣きそうな声で不満を漏らす",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1095,
+          "endSec": 1098,
+          "speaker": "咲季",
+          "target": "莉莉亞",
+          "mentioned": "演技",
+          "scene": "収録スタジオ",
+          "location": "スタジオ",
+          "storyTime": "日中",
+          "paraphrase": "演技らしいと莉莉亞に話す",
+          "visualCue": "微笑みながら頷く",
+          "tone": "納得したような明るい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "演技らしくて良いと褒める",
+          "audioCue": "感心したように声を弾ませる",
+          "phraseKind": "other",
+          "phrase": "ふふ。そうね。演技らしいわね。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1098,
+          "endSec": 1101,
+          "speaker": "莉莉亞",
+          "target": "咲季",
+          "mentioned": "かっこいい",
+          "scene": "収録スタジオ",
+          "location": "スタジオ",
+          "storyTime": "日中",
+          "paraphrase": "強そうでかっこよかったと感想を伝える",
+          "visualCue": "両手を合わせて嬉しそうに微笑む",
+          "tone": "相手を褒める明るい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "とっても強そうでかっこよかったと褒める",
+          "audioCue": "嬉しそうに声を弾ませる",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 1101,
+          "endSec": 1105,
+          "speaker": "咲季",
+          "target": "莉莉亞",
+          "mentioned": "コンセプト",
+          "scene": "収録スタジオ",
+          "location": "スタジオ",
+          "storyTime": "日中",
+          "paraphrase": "褒められて照れつつコンセプトに合わせないとダメだと語る",
+          "visualCue": "照れながらも真剣な顔つきになる",
+          "tone": "照れから真面目な口調に切り替わる",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "褒められて照れつつコンセプトに合わせるべきだと話す",
+          "audioCue": "照れた後に気を取り直して話す",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1105,
+          "endSec": 1112,
+          "speaker": "莉莉亞",
+          "target": "咲季",
+          "mentioned": "アドバイス",
+          "scene": "収録スタジオ",
+          "location": "スタジオ",
+          "storyTime": "日中",
+          "paraphrase": "キャラになりきって演じるというアドバイスについて話す",
+          "visualCue": "考え込むように手を組む",
+          "tone": "控えめで思案するような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "キャラになりきって演じるのはどうかと提案する",
+          "audioCue": "探るような慎重な口調",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 1112,
+          "endSec": 1119,
+          "speaker": "咲季",
+          "target": "莉莉亞",
+          "mentioned": "お母さん役",
+          "scene": "収録スタジオ",
+          "location": "スタジオ",
+          "storyTime": "日中",
+          "paraphrase": "お母さん役は苦手でお父さん役ばかりだったと語る",
+          "visualCue": "身振り手振りを加えて説明する",
+          "tone": "回想混じりで身内を語る口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "お母さん役はできなくていつもお父さん役だったと話す",
+          "audioCue": "少し照れくさそうに早口で話す",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1119,
+          "endSec": 1125,
+          "speaker": "莉莉亞",
+          "target": "咲季",
+          "mentioned": "適性",
+          "scene": "収録スタジオ",
+          "location": "スタジオ",
+          "storyTime": "日中",
+          "paraphrase": "人それぞれ適性があると納得する",
+          "visualCue": "微笑んで相槌を打つ",
+          "tone": "納得したような穏やかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "人それぞれ適性があると話す",
+          "audioCue": "穏やかに納得したように話す",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 1125,
+          "endSec": 1134,
+          "speaker": "莉莉亞",
+          "target": "咲季",
+          "mentioned": "相手",
+          "scene": "収録スタジオ",
+          "location": "スタジオ",
+          "storyTime": "日中",
+          "paraphrase": "相手をイメージしてみると良いと意見を伝える",
+          "visualCue": "少し緊張した面持ちで話を続ける",
+          "tone": "控えめで提案する口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "相手をイメージしてみるといいと提案する",
+          "audioCue": "少し言い淀みながらも伝える",
+          "phraseKind": "address",
+          "phrase": "相手をイメージしてみると……いいんじゃないかな？",
+          "phraseScope": "sentence",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 1080,
+          "endSec": 1082,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 1082,
+          "endSec": 1086,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 1098,
+          "endSec": 1101,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 1105,
+          "endSec": 1112,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 1119,
+          "endSec": 1125,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 1125,
+          "endSec": 1134,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T06:34:37+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "1140": {
+      "startSec": 1140,
+      "endSec": 1200,
+      "clipStartSec": 1137,
+      "clipEndSec": 1203,
+      "status": "failed",
+      "gaps": [
+        {
+          "startSec": 1140,
+          "endSec": 1200,
+          "reasons": [
+            "temporary_unavailable"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "at": "2026-12-28T06:35:43+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "failed",
+          "reason": "temporary_unavailable (503)"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "1200": {
+      "startSec": 1200,
+      "endSec": 1260,
+      "clipStartSec": 1197,
+      "clipEndSec": 1263,
+      "status": "failed",
+      "gaps": [
+        {
+          "startSec": 1200,
+          "endSec": 1260,
+          "reasons": [
+            "temporary_unavailable"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "at": "2026-12-28T06:37:04+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "failed",
+          "reason": "temporary_unavailable (503)"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "1260": {
+      "startSec": 1260,
+      "endSec": 1320,
+      "clipStartSec": 1257,
+      "clipEndSec": 1323,
+      "coverage": [
+        {
+          "startSec": 1260,
+          "endSec": 1270,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1270,
+          "endSec": 1280,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1280,
+          "endSec": 1290,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1290,
+          "endSec": 1300,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1300,
+          "endSec": 1310,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1310,
+          "endSec": 1320,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 1260,
+          "endSec": 1265,
+          "speaker": "リーリヤ",
+          "target": "ふたり",
+          "mentioned": "ふたり",
+          "scene": "アイドルがインタビューに答える場面",
+          "location": "ステージ",
+          "storyTime": "ライブ後",
+          "paraphrase": "リーダーとして頼りなかったと謝罪する",
+          "visualCue": "穏やかな笑顔で手を組む",
+          "tone": "謙虚で落ち着いた丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "リーダーとしての頼りなさを振り返り謝罪する声",
+          "audioCue": "落ち着いた丁寧な口調",
+          "phraseKind": "self",
+          "phrase": "リーダーとしては、頼りなかったと思うけど……",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1265,
+          "endSec": 1269,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "CM",
+          "scene": "アイドルがインタビューに答える場面",
+          "location": "ステージ",
+          "storyTime": "ライブ後",
+          "paraphrase": "良いCMになったとリーリヤの謙遜を否定する",
+          "visualCue": "腕組みをして少し呆れたような表情",
+          "tone": "少し不満げでストレートな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "良いCMになったのだからと否定する声",
+          "audioCue": "強い口調でハキハキと話す",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1269,
+          "endSec": 1274,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "アドバイス",
+          "scene": "アイドルがインタビューに答える場面",
+          "location": "ステージ",
+          "storyTime": "ライブ後",
+          "paraphrase": "リーリヤのアドバイスで頼りになったと感謝する",
+          "visualCue": "胸に手を当てて嬉しそうに微笑む",
+          "tone": "明るく親しみを込めた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "アドバイスをくれて頼りになったと称える声",
+          "audioCue": "嬉しそうに明るいトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1274,
+          "endSec": 1279,
+          "speaker": "リーリヤ",
+          "target": "ふたり",
+          "mentioned": "ふたり",
+          "scene": "アイドルがインタビューに答える場面",
+          "location": "ステージ",
+          "storyTime": "ライブ後",
+          "paraphrase": "ふたりが支えてくれたからだと返す",
+          "visualCue": "少し照れくさそうに笑う",
+          "tone": "照れくさそうに感謝を返す口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "ふたりが支えてくれたからだと謙遜する声",
+          "audioCue": "笑いを含んだ柔らかな声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1279,
+          "endSec": 1283,
+          "speaker": "咲季",
+          "target": "佑芽",
+          "mentioned": "佑芽",
+          "scene": "アイドルがインタビューに答える場面",
+          "location": "ステージ",
+          "storyTime": "ライブ後",
+          "paraphrase": "話を変えて佑芽に話題を振る",
+          "visualCue": "真剣な表情で前を向く",
+          "tone": "仕切り直すような改まった口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "話題を変えて佑芽に話しかける声",
+          "audioCue": "急に真面目なトーンに切り替わる",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1283,
+          "endSec": 1292,
+          "speaker": "佑芽",
+          "target": "咲季",
+          "mentioned": "好きな人",
+          "scene": "アイドルがインタビューに答える場面",
+          "location": "ステージ",
+          "storyTime": "ライブ後",
+          "paraphrase": "さっきの好きな人の話を詳しく教えてほしいとせがむ",
+          "visualCue": "手を腰に当てて自信満々に迫る",
+          "tone": "好奇心旺盛でからかうような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "さっきの話をもっと詳しく教えてほしいと詰め寄る声",
+          "audioCue": "興味津々で生き生きとしたトーン",
+          "phraseKind": "other",
+          "phrase": "さっきの好きな人の話……もっと詳しく教えなさい。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1292,
+          "endSec": 1299,
+          "speaker": "咲季",
+          "target": "佑芽",
+          "mentioned": "相手",
+          "scene": "アイドルがインタビューに答える場面",
+          "location": "ステージ",
+          "storyTime": "ライブ後",
+          "paraphrase": "相手に相応しいか自分が直接見極める必要があると慌てて弁解する",
+          "visualCue": "焦った表情で手を大きく動かす",
+          "tone": "動揺を隠せない慌てた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "相手に相応しいか見極める必要があると弁解する声",
+          "audioCue": "慌てて早口になり声が上ずる",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1299,
+          "endSec": 1306,
+          "speaker": "佑芽",
+          "target": "咲季",
+          "mentioned": "OKテイク",
+          "scene": "アイドルがインタビューに答える場面",
+          "location": "ステージ",
+          "storyTime": "ライブ後",
+          "paraphrase": "OKテイクの時の甘えるようなおねだりの真似だと指摘する",
+          "visualCue": "腕を組んで得意げに微笑む",
+          "tone": "相手の弱みを握ったような茶化す口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "甘えておねだりしていた時の真似だと指摘する声",
+          "audioCue": "からかうような楽しげなトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1306,
+          "endSec": 1312,
+          "speaker": "咲季",
+          "target": "佑芽",
+          "mentioned": "一緒",
+          "scene": "アイドルがインタビューに答える場面",
+          "location": "ステージ",
+          "storyTime": "ライブ後",
+          "paraphrase": "一緒に寝たいとお願いした時のことを思い出していたと動揺して言い訳する",
+          "visualCue": "顔を真っ赤にして両手を胸の前で合わせる",
+          "tone": "気恥ずかしさと焦りが入り混じった口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "一緒に寝たいとお願いしたときのことだと焦って弁解する声",
+          "audioCue": "さらに慌てて声が大きくなる",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1312,
+          "endSec": 1320,
+          "speaker": "リーリヤ",
+          "target": "咲季",
+          "mentioned": "咲季",
+          "scene": "アイドルがインタビューに答える場面",
+          "location": "ステージ",
+          "storyTime": "ライブ後",
+          "paraphrase": "咲季が佑芽のほうを見ていたときの様子を微笑ましく語る",
+          "visualCue": "目を閉じて優しく微笑みながら話す",
+          "tone": "温かく見守るような柔らかい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "咲季が佑芽を見ているときの様子について語る声",
+          "audioCue": "穏やかでマイペースなトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 3,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-28T06:39:25+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "1320": {
+      "startSec": 1320,
+      "endSec": 1380,
+      "clipStartSec": 1317,
+      "clipEndSec": 1383,
+      "coverage": [
+        {
+          "startSec": 1320,
+          "endSec": 1330,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1330,
+          "endSec": 1340,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1340,
+          "endSec": 1350,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1350,
+          "endSec": 1360,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1360,
+          "endSec": 1370,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1370,
+          "endSec": 1380,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 1320,
+          "endSec": 1322,
+          "speaker": "咲季",
+          "target": "",
+          "mentioned": "リーリヤ",
+          "scene": "ライブ前の会話",
+          "location": "ステージ",
+          "storyTime": "日中",
+          "paraphrase": "リーリヤが気づいていると思ってたと語る",
+          "visualCue": "腕組みをして不満そうな表情",
+          "tone": "拗ねたような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "リーリヤが気づいていると思っていたと話す",
+          "audioCue": "不満な口調",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1322,
+          "endSec": 1325,
+          "speaker": "リーリヤ",
+          "target": "咲季",
+          "mentioned": "咲季、手毬",
+          "scene": "ライブ前の会話",
+          "location": "ステージ",
+          "storyTime": "日中",
+          "paraphrase": "咲季が手毬を見ているときの優しさを語る",
+          "visualCue": "目を閉じて微笑みながら両手を組む",
+          "tone": "穏やかな語り口",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "咲季が手毬を見る時の優しさに言及する",
+          "audioCue": "優しくおだやかな声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1327,
+          "endSec": 1332,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "手毬",
+          "scene": "ライブ前の会話",
+          "location": "ステージ",
+          "storyTime": "日中",
+          "paraphrase": "手毬が好きなのはお姉ちゃんだと返す",
+          "visualCue": "腰に手を当てて少し照れた表情",
+          "tone": "強気な弁解の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "手毬が好きなのはお姉ちゃんだと答える",
+          "audioCue": "言い聞かせるような調子",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1332,
+          "endSec": 1336,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "",
+          "scene": "ライブ前の会話",
+          "location": "ステージ",
+          "storyTime": "日中",
+          "paraphrase": "お姉ちゃんだからびっくりしたのだと弁解する",
+          "visualCue": "片手を上げて驚いた仕草をする",
+          "tone": "言い訳がましい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "驚いた理由をお姉ちゃんだからと釈明する",
+          "audioCue": "慌てた様子",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1336,
+          "endSec": 1341,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "",
+          "scene": "ライブ前の会話",
+          "location": "ステージ",
+          "storyTime": "日中",
+          "paraphrase": "悪い？ちょっとびっくりしちゃっただけだと返す",
+          "visualCue": "腕を組んで不服そうな顔をする",
+          "tone": "不満げな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "悪くないし少し驚いただけだと主張する",
+          "audioCue": "すねたような語気",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1341,
+          "endSec": 1345,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "お姉ちゃん",
+          "scene": "ライブ前の会話",
+          "location": "ステージ",
+          "storyTime": "日中",
+          "paraphrase": "お姉ちゃんはどんな人が好きなのかと尋ねる",
+          "visualCue": "両手を合わせて相手に尋ねる",
+          "tone": "好奇心のある口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "お姉ちゃんの好きなタイプについて尋ねる",
+          "audioCue": "話題を変える軽快な声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1346,
+          "endSec": 1348,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "",
+          "scene": "ライブ前の会話",
+          "location": "ステージ",
+          "storyTime": "日中",
+          "paraphrase": "急にそんなことを聞かれて戸惑う",
+          "visualCue": "眉を下げて戸惑う表情",
+          "tone": "驚きを含んだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "急な質問にとまどいを示す",
+          "audioCue": "戸惑いを含んだ声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1348,
+          "endSec": 1350,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "",
+          "scene": "ライブ前の会話",
+          "location": "ステージ",
+          "storyTime": "日中",
+          "paraphrase": "いいからいいからと話を促す",
+          "visualCue": "手を振って話を急かす",
+          "tone": "強引に流す口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "細かいことは気にせず話を進める",
+          "audioCue": "ごまかすような軽い声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1350,
+          "endSec": 1365,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "",
+          "scene": "ライブ前の会話",
+          "location": "ステージ",
+          "storyTime": "日中",
+          "paraphrase": "自分を理解してくれる悪友のような存在がお互いを高め合えると持論を述べる",
+          "visualCue": "考え込むようなポーズから真剣な表情になる",
+          "tone": "真剣な語り口",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "自分を理解し高め合える関係について語る",
+          "audioCue": "真面目なトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1365,
+          "endSec": 1369,
+          "speaker": "リーリヤ",
+          "target": "咲季",
+          "mentioned": "咲季",
+          "scene": "ライブ前の会話",
+          "location": "ステージ",
+          "storyTime": "日中",
+          "paraphrase": "咲季が咲季ちゃんを好きになりそうだと納得する",
+          "visualCue": "笑顔でうなずく",
+          "tone": "感心した口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "咲季の意見に感心して同意を示す",
+          "audioCue": "納得した明るい声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1369,
+          "endSec": 1373,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "リーリヤ",
+          "scene": "ライブ前の会話",
+          "location": "ステージ",
+          "storyTime": "日中",
+          "paraphrase": "今度はリーリヤの好みのタイプを尋ねる",
+          "visualCue": "胸元に手を当てて相手を見つめる",
+          "tone": "問いかける口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "リーリヤの好みのタイプを聞き返す",
+          "audioCue": "興味を持った声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1373,
+          "endSec": 1377,
+          "speaker": "リーリヤ",
+          "target": "咲季",
+          "mentioned": "",
+          "scene": "ライブ前の会話",
+          "location": "ステージ",
+          "storyTime": "日中",
+          "paraphrase": "自分が話題になるとは思わず驚きを隠せない",
+          "visualCue": "目を見開いて両手で口を抑える",
+          "tone": "動揺した口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "自分が対象だとは思わず驚く",
+          "audioCue": "動揺した高い声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1377,
+          "endSec": 1380,
+          "speaker": "リーリヤ",
+          "target": "咲季",
+          "mentioned": "",
+          "scene": "ライブ前の会話",
+          "location": "ステージ",
+          "storyTime": "日中",
+          "paraphrase": "そういう展開なのかと戸惑っている",
+          "visualCue": "困惑した表情で目を伏せる",
+          "tone": "困惑した口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "思いがけない流れに戸惑う",
+          "audioCue": "言い淀むような声",
+          "phraseKind": "other",
+          "phrase": "ええええええっ！？そういう流れなんですか……！？",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 3,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-28T06:40:41+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "1380": {
+      "startSec": 1380,
+      "endSec": 1440,
+      "clipStartSec": 1377,
+      "clipEndSec": 1443,
+      "coverage": [
+        {
+          "startSec": 1380,
+          "endSec": 1390,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1390,
+          "endSec": 1400,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1400,
+          "endSec": 1410,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1410,
+          "endSec": 1420,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1420,
+          "endSec": 1430,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1430,
+          "endSec": 1440,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 1380,
+          "endSec": 1383,
+          "speaker": "リーリヤ",
+          "target": "視聴者",
+          "mentioned": "自分",
+          "scene": "アプリータ風のダンス映像とトーク画面",
+          "location": "ステージ裏",
+          "storyTime": "不明",
+          "paraphrase": "自分が選ばれたことに対して驚きと戸惑いを示す",
+          "visualCue": "目を見開き口をわずかに開けて驚いた表情をする",
+          "tone": "驚愕、問いかけるような語尾",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "自分が選ばれたことへの驚きの声を上げる",
+          "audioCue": "驚きに満ちた高めの声と息継ぎ",
+          "phraseKind": "other",
+          "phrase": "えぇ～っ！？　わ、わたしですか……？",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1384,
+          "endSec": 1386,
+          "speaker": "リーリヤ",
+          "target": "視聴者",
+          "mentioned": "自分",
+          "scene": "アプリータ風のダンス映像とトーク画面",
+          "location": "ステージ裏",
+          "storyTime": "不明",
+          "paraphrase": "自分だとは思わなかったと信じられない様子を見せる",
+          "visualCue": "首をかしげ少し悲しげな瞳で見つめる",
+          "tone": "困惑、引き延ばす語尾",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "信じられない様子で感嘆を漏らす",
+          "audioCue": "戸惑いを含んだためらいがちな声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1386,
+          "endSec": 1392,
+          "speaker": "リーリヤ",
+          "target": "視聴者",
+          "mentioned": "清夏",
+          "scene": "アプリータ風のダンス映像とトーク画面",
+          "location": "ステージ裏",
+          "storyTime": "不明",
+          "paraphrase": "清夏のことが好きだと率直に伝える",
+          "visualCue": "手を胸元に当て恥ずかしそうに微笑む",
+          "tone": "照れ、告白するような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "清夏のことが好きだと伝える",
+          "audioCue": "少し照れくさそうに言葉を区切る",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1392,
+          "endSec": 1401,
+          "speaker": "リーリヤ",
+          "target": "視聴者",
+          "mentioned": "好きなキャラクターのタイプ",
+          "scene": "アプリータ風のダンス映像とトーク画面",
+          "location": "ステージ裏",
+          "storyTime": "不明",
+          "paraphrase": "普段は完璧だが少し抜けたところがあるギャップのある人に惹かれると説明する",
+          "visualCue": "指を軽く合わせながら説明する表情",
+          "tone": "思索的、丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "ギャップのある人に惹かれると語る",
+          "audioCue": "落ち着いたトーンで考えながら話す",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1401,
+          "endSec": 1406,
+          "speaker": "リーリヤ",
+          "target": "視聴者",
+          "mentioned": "キャラクターの傾向",
+          "scene": "アプリータ風のダンス映像とトーク画面",
+          "location": "ステージ裏",
+          "storyTime": "不明",
+          "paraphrase": "普段しっかりしているのに抜けている部分が好きだと付け加える",
+          "visualCue": "両手を合わせて穏やかに微笑む",
+          "tone": "穏やか、説明調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "普段の様子と抜けた部分のギャップについて語る",
+          "audioCue": "優しい語り口",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1407,
+          "endSec": 1410,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "清夏",
+          "scene": "アプリータ風のダンス映像とトーク画面",
+          "location": "ステージ裏",
+          "storyTime": "不明",
+          "paraphrase": "清夏にもそういうところがあると納得する",
+          "visualCue": "腕を組んで納得したように頷く",
+          "tone": "肯定、親しみやすい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "清夏にもそういうところがあると共感する",
+          "audioCue": "明るく弾んだ声",
+          "phraseKind": "other",
+          "phrase": "確かに清夏にもあるわね。そういうところ。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1410,
+          "endSec": 1416,
+          "speaker": "リーリヤ",
+          "target": "咲季",
+          "mentioned": "清夏",
+          "scene": "アプリータ風のダンス映像とトーク画面",
+          "location": "ステージ裏",
+          "storyTime": "不明",
+          "paraphrase": "清夏は強がりでヒーローのようにピンチを助けてくれるから好きだと語る",
+          "visualCue": "恥ずかしそうに頬を赤らめて目を伏せる",
+          "tone": "愛情、丁寧な語り",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "清夏の強がりな一面とヒーローのような魅力を語る",
+          "audioCue": "優しく噛み締めるような声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1416,
+          "endSec": 1426,
+          "speaker": "リーリヤ",
+          "target": "咲季",
+          "mentioned": "ヒーローのような人",
+          "scene": "アプリータ風のダンス映像とトーク画面",
+          "location": "ステージ裏",
+          "storyTime": "不明",
+          "paraphrase": "そういう困ったときに助けてくれる人が好きだと締める",
+          "visualCue": "優しく微笑みながらうなずく",
+          "tone": "満足、丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "困った時に助けてくれる人が好きだとまとめる",
+          "audioCue": "納得しているような穏やかな声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1426,
+          "endSec": 1433,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "リーリヤの好み",
+          "scene": "アプリータ風のダンス映像とトーク画面",
+          "location": "ステージ裏",
+          "storyTime": "不明",
+          "paraphrase": "リーリヤの好みが素敵だと楽しそうに褒める",
+          "visualCue": "両手を軽く握り締めて嬉しそうに体を揺らす",
+          "tone": "賞賛、親しい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "相手の好みを褒めて共感する",
+          "audioCue": "非常に明るく盛り上がった声",
+          "phraseKind": "other",
+          "phrase": "いいねいいね～♪　すっごく素敵な人だぁ～！",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1434,
+          "endSec": 1440,
+          "speaker": "リーリヤ",
+          "target": "咲季",
+          "mentioned": "咲季",
+          "scene": "アプリータ風のダンス映像とトーク画面",
+          "location": "ステージ裏",
+          "storyTime": "不明",
+          "paraphrase": "咲季にもそういうところがあると微笑み返す",
+          "visualCue": "優しく目を細めて微笑む",
+          "tone": "和やか、丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "咲季にも同じようなところがあると優しく返す",
+          "audioCue": "穏やかで親しみを込めた声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 3,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-28T06:42:04+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "1440": {
+      "startSec": 1440,
+      "endSec": 1500,
+      "clipStartSec": 1437,
+      "clipEndSec": 1503,
+      "status": "failed",
+      "gaps": [
+        {
+          "startSec": 1440,
+          "endSec": 1500,
+          "reasons": [
+            "temporary_unavailable"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "at": "2026-12-28T06:43:00+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "failed",
+          "reason": "temporary_unavailable (503)"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "1500": {
+      "startSec": 1500,
+      "endSec": 1560,
+      "clipStartSec": 1497,
+      "clipEndSec": 1563,
+      "coverage": [
+        {
+          "startSec": 1500,
+          "endSec": 1510,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1510,
+          "endSec": 1520,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1520,
+          "endSec": 1530,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1530,
+          "endSec": 1540,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1540,
+          "endSec": 1550,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1550,
+          "endSec": 1560,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 1500,
+          "endSec": 1505,
+          "speaker": "リーリヤ",
+          "target": "",
+          "mentioned": "",
+          "scene": "撮影後のスタジオでの会話",
+          "location": "スタジオ控室",
+          "storyTime": "日中",
+          "paraphrase": "咲季ちゃんらしい香りと微笑む",
+          "visualCue": "穏やかな笑顔で手を合わせる",
+          "tone": "穏やかで親しげな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "咲季らしいと微笑んで語る",
+          "audioCue": "笑い声から始まる",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1505,
+          "endSec": 1511,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "リーリヤ",
+          "scene": "撮影後のスタジオでの会話",
+          "location": "スタジオ控室",
+          "storyTime": "日中",
+          "paraphrase": "自分が助けてあげる側だと主張する",
+          "visualCue": "照れ笑いから自信ありげなポーズへ",
+          "tone": "得意げで明るい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "助けてあげる側だと笑って返す",
+          "audioCue": "明るく弾むような声",
+          "phraseKind": "self",
+          "phrase": "でもね、佐季！わたしだって助けてあげる側よ！",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1511,
+          "endSec": 1518,
+          "speaker": "咲季",
+          "target": "",
+          "mentioned": "",
+          "scene": "撮影後のスタジオでの会話",
+          "location": "スタジオ控室",
+          "storyTime": "日中",
+          "paraphrase": "どちらが多く数えられるか勝負だと言いかける",
+          "visualCue": "悩む表情から意気込むポーズ",
+          "tone": "熱心で負けず嫌いな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "数える勝負だと勢い込む",
+          "audioCue": "力強い語気",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1518,
+          "endSec": 1523,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "リーリヤ",
+          "scene": "撮影後のスタジオでの会話",
+          "location": "スタジオ控室",
+          "storyTime": "日中",
+          "paraphrase": "お姉ちゃんとは別の香りがすると気づく",
+          "visualCue": "驚いたように目を見開く",
+          "tone": "不思議がる口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "別の香りがすると指摘する",
+          "audioCue": "疑問を投げかけるような声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1523,
+          "endSec": 1528,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "リーリヤ",
+          "scene": "撮影後のスタジオでの会話",
+          "location": "スタジオ控室",
+          "storyTime": "日中",
+          "paraphrase": "撮影後に別の香水をつけたのだと説明する",
+          "visualCue": "指を立てて説明するポーズ",
+          "tone": "納得させるような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "撮影後に別の香水を試したと話す",
+          "audioCue": "説明するように落ち着いた声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1528,
+          "endSec": 1533,
+          "speaker": "リーリヤ",
+          "target": "咲季",
+          "mentioned": "咲季",
+          "scene": "撮影後のスタジオでの会話",
+          "location": "スタジオ控室",
+          "storyTime": "日中",
+          "paraphrase": "咲季の香りが良い匂いだと感心する",
+          "visualCue": "目を閉じて香りを確かめる仕草",
+          "tone": "感嘆を含んだ柔らかい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "良い香りがすると感心する",
+          "audioCue": "うっとりとした声",
+          "phraseKind": "address",
+          "phrase": "ほんとだ！咲季ちゃん、良い香り……！",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1533,
+          "endSec": 1537,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "リーリヤ",
+          "scene": "撮影後のスタジオでの会話",
+          "location": "スタジオ控室",
+          "storyTime": "日中",
+          "paraphrase": "距離が近すぎると慌てる",
+          "visualCue": "顔を赤らめてたじろぐ",
+          "tone": "慌てた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "距離が近いと慌てる",
+          "audioCue": "動揺した高い声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1537,
+          "endSec": 1542,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "リーリヤ",
+          "scene": "撮影後のスタジオでの会話",
+          "location": "スタジオ控室",
+          "storyTime": "日中",
+          "paraphrase": "お姉ちゃんのことを口説いていたと思い至る",
+          "visualCue": "ひらめいたように片手を上げる",
+          "tone": "追求するような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "お姉ちゃんを口説いていたのかと気づく",
+          "audioCue": "納得したような声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1542,
+          "endSec": 1548,
+          "speaker": "リーリヤ",
+          "target": "咲季",
+          "mentioned": "",
+          "scene": "撮影後のスタジオでの会話",
+          "location": "スタジオ控室",
+          "storyTime": "日中",
+          "paraphrase": "口説いていないと否定する",
+          "visualCue": "両手で口元を覆って焦る",
+          "tone": "動揺と否定の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioCue": "たじろぎながら答える声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1548,
+          "endSec": 1559,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "リーリヤ",
+          "scene": "撮影後のスタジオでの会話",
+          "location": "スタジオ控室",
+          "storyTime": "日中",
+          "paraphrase": "勝負だと教室まで走るよう促す",
+          "visualCue": "両手を握りしめて勝負を挑む",
+          "tone": "勝ち気で元気な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "教室まで勝負しようと呼びかける",
+          "audioCue": "元気いっぱいの掛け声",
+          "phraseKind": "ending",
+          "phrase": "じゃあ、教室まで競争！！よ～～い、どんっ！！",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 3,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-28T06:44:00+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "1560": {
+      "startSec": 1560,
+      "endSec": 1576,
+      "clipStartSec": 1557,
+      "clipEndSec": 1576,
+      "coverage": [
+        {
+          "startSec": 1560,
+          "endSec": 1570,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1570,
+          "endSec": 1576,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 1560,
+          "endSec": 1564,
+          "speaker": "玖珂",
+          "target": "リーリヤ",
+          "mentioned": "教室",
+          "scene": "スタジオ",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "相手を挑発して教室までの競争を持ちかける。",
+          "visualCue": "腕を曲げて身構える動作、笑顔",
+          "tone": "挑発的で楽しげな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "教室までの勝負を持ちかける元気な声",
+          "audioCue": "早口でテンポよく語りかける",
+          "phraseKind": "other",
+          "phrase": "じゃあ、教室まで競争！！よ〜〜い、どんっ！！",
+          "phraseScope": "sentence",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 1564,
+          "endSec": 1570,
+          "speaker": "玖珂",
+          "target": "リーリヤ",
+          "mentioned": "姉ちゃん",
+          "scene": "スタジオ",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "姉としての役割を果たしていくと宣言する。",
+          "visualCue": "両手を胸元で軽く合わせ、微笑む",
+          "tone": "自信を含んだ親しげな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "姉としての立場を語る前向きな声",
+          "audioCue": "語尾を少し伸ばして優しく話す",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 1570,
+          "endSec": 1576,
+          "speaker": "リーリヤ",
+          "target": "玖珂",
+          "mentioned": "",
+          "scene": "スタジオ",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "突然の勝負の提案に驚き動揺する。",
+          "visualCue": "目を見開き、驚いた表情で立ち尽くす",
+          "tone": "動揺した焦りのある口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "突然の事態に戸惑う高い声",
+          "audioCue": "語尾が上がり大きく引き延ばされる",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 1560,
+          "endSec": 1564,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 1564,
+          "endSec": 1570,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T06:45:01+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
     }
   },
   "status": "partial",
-  "updatedAt": "2026-12-28T00:29:14+00:00",
+  "updatedAt": "2026-12-28T06:45:05+00:00",
   "gaps": [
     {
       "startSec": 240,
@@ -5267,10 +7475,24 @@
       ]
     },
     {
-      "startSec": 840,
-      "endSec": 900,
+      "startSec": 850,
+      "endSec": 853,
       "reasons": [
-        "temporary_unavailable"
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 860,
+      "endSec": 870,
+      "reasons": [
+        "dialogue_without_evidence"
+      ]
+    },
+    {
+      "startSec": 893,
+      "endSec": 898,
+      "reasons": [
+        "unresolved_speaker"
       ]
     },
     {
@@ -5288,75 +7510,89 @@
       ]
     },
     {
-      "startSec": 1020,
-      "endSec": 1080,
+      "startSec": 1050,
+      "endSec": 1056,
       "reasons": [
-        "not_processed"
+        "unresolved_speaker"
       ]
     },
     {
       "startSec": 1080,
-      "endSec": 1140,
+      "endSec": 1082,
       "reasons": [
-        "not_processed"
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 1082,
+      "endSec": 1086,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 1098,
+      "endSec": 1101,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 1105,
+      "endSec": 1112,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 1119,
+      "endSec": 1125,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 1125,
+      "endSec": 1134,
+      "reasons": [
+        "unresolved_speaker"
       ]
     },
     {
       "startSec": 1140,
       "endSec": 1200,
       "reasons": [
-        "not_processed"
+        "temporary_unavailable"
       ]
     },
     {
       "startSec": 1200,
       "endSec": 1260,
       "reasons": [
-        "not_processed"
-      ]
-    },
-    {
-      "startSec": 1260,
-      "endSec": 1320,
-      "reasons": [
-        "not_processed"
-      ]
-    },
-    {
-      "startSec": 1320,
-      "endSec": 1380,
-      "reasons": [
-        "not_processed"
-      ]
-    },
-    {
-      "startSec": 1380,
-      "endSec": 1440,
-      "reasons": [
-        "not_processed"
+        "temporary_unavailable"
       ]
     },
     {
       "startSec": 1440,
       "endSec": 1500,
       "reasons": [
-        "not_processed"
-      ]
-    },
-    {
-      "startSec": 1500,
-      "endSec": 1560,
-      "reasons": [
-        "not_processed"
+        "temporary_unavailable"
       ]
     },
     {
       "startSec": 1560,
-      "endSec": 1576,
+      "endSec": 1564,
       "reasons": [
-        "not_processed"
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 1564,
+      "endSec": 1570,
+      "reasons": [
+        "unresolved_speaker"
       ]
     }
   ],
-  "processedSeconds": 960
+  "processedSeconds": 1396
 }

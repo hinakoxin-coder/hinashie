@@ -6,7 +6,7 @@
   "category": "support",
   "url": "https://www.youtube.com/watch?v=9eARTHL0yAM",
   "model": "gemini-3.5-flash-lite",
-  "parserVersion": "2026-12-28-v4",
+  "parserVersion": "2026-12-28-v6",
   "windows": {
     "0": {
       "startSec": 0,
@@ -759,16 +759,283 @@
       "endSec": 180,
       "clipStartSec": 117,
       "clipEndSec": 183,
-      "status": "failed",
-      "gaps": [
+      "coverage": [
         {
           "startSec": 120,
+          "endSec": 130,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 130,
+          "endSec": 140,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 140,
+          "endSec": 150,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 150,
+          "endSec": 160,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 160,
+          "endSec": 170,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 170,
           "endSec": 180,
-          "reasons": [
-            "temporary_unavailable"
-          ]
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
         }
       ],
+      "evidence": [
+        {
+          "startSec": 120,
+          "endSec": 123,
+          "speaker": "莉波",
+          "target": "月村手毬",
+          "mentioned": "月村手毬",
+          "scene": "ドリンクバーのある店内で莉波が手毬に話しかける",
+          "location": "ドリンクバー",
+          "storyTime": "不明",
+          "paraphrase": "手毬に会議中であることを急ぐ様子で伝える",
+          "visualCue": "体を少し前傾させて話す",
+          "tone": "切迫した口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "手毬を呼んで会議中だと急かす",
+          "audioCue": "急ぐような慌てた口調",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 123,
+          "endSec": 130,
+          "speaker": "莉波",
+          "target": "月村手毬",
+          "mentioned": "月村手毬",
+          "scene": "手毬の過去の様子について内心で回想する",
+          "location": "ドリンクバー",
+          "storyTime": "不明",
+          "paraphrase": "月村の方が問題児だったのではないかと内心で疑問に思う",
+          "visualCue": "真剣な表情で考え込んでいる",
+          "tone": "回想・疑問",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "recollection",
+          "audioSummary": "月村の方が問題児だったのではないかと内心で考える",
+          "audioCue": "落ち着いた内省的なトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 130,
+          "endSec": 132,
+          "speaker": "手毬",
+          "target": "莉波",
+          "mentioned": "莉波",
+          "scene": "手毬が莉波のもとに飲み物を持って戻ってくる",
+          "location": "ドリンクバー",
+          "storyTime": "不明",
+          "paraphrase": "お待たせしましたと言って飲み物を差し出す",
+          "visualCue": "穏やかな笑顔で向き直る",
+          "tone": "丁寧",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "お待たせしましたと言って飲み物を渡す",
+          "audioCue": "丁寧で柔らかい声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 132,
+          "endSec": 138,
+          "speaker": "莉波",
+          "target": "手毬",
+          "mentioned": "手毬",
+          "scene": "差し出された飲み物の色を見て動揺する莉波",
+          "location": "ドリンクバー",
+          "storyTime": "不明",
+          "paraphrase": "飲み物の変な色について驚きつつ問いかける",
+          "visualCue": "驚いた表情で飲み物を見つめる",
+          "tone": "動揺",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "飲み物の奇妙な色に動揺する",
+          "audioCue": "戸惑いを含んだ言い淀み",
+          "phraseKind": "other",
+          "phrase": "なんだ、この変な色は……！？",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 138,
+          "endSec": 143,
+          "speaker": "手毬",
+          "target": "莉波",
+          "mentioned": "莉波",
+          "scene": "手毬が特製のドリンクの組み合わせを説明する",
+          "location": "ドリンクバー",
+          "storyTime": "不明",
+          "paraphrase": "コーラとレモンスカッシュとオレンジとメロンのミックスだと説明する",
+          "visualCue": "胸の前で両手を組んで説明する",
+          "tone": "説明調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "いくつかの飲み物を混ぜたミックスだと説明する",
+          "audioCue": "得意げで滑らかな語り口",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 143,
+          "endSec": 151,
+          "speaker": "手毬",
+          "target": "莉波",
+          "mentioned": "莉波",
+          "scene": "手毬がドリンクバーでのこだわりを語る",
+          "location": "ドリンクバー",
+          "storyTime": "不明",
+          "paraphrase": "甘い飲み物は一杯までと決めているため好き嫌いせずミックスすると話す",
+          "visualCue": "真面目な顔で自身のルールを語る",
+          "tone": "真面目",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "甘い飲み物は一杯までというマイルールを語る",
+          "audioCue": "真剣なトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 151,
+          "endSec": 161,
+          "speaker": "手毬",
+          "target": "莉波",
+          "mentioned": "莉波",
+          "scene": "手毬が以前の出来事を回想して語る",
+          "location": "ドリンクバー",
+          "storyTime": "不明",
+          "paraphrase": "以前馬鹿にされてから人前で甘い飲み物を飲まないようにしていたと明かす",
+          "visualCue": "少し照れくさそうに説明を続ける",
+          "tone": "回想・少し気恥ずかしげ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "recollection",
+          "audioSummary": "以前馬鹿にされたことがあって人前で控えていたと説明する",
+          "audioCue": "少し言い淀みつつ話す",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 161,
+          "endSec": 168,
+          "speaker": "莉波",
+          "target": "手毬",
+          "mentioned": "手毬",
+          "scene": "手毬の言葉を受けて莉波が複雑な心境を吐露する",
+          "location": "ドリンクバー",
+          "storyTime": "不明",
+          "paraphrase": "お礼を述べつつ再び地獄を見ることになると心の中で呆れる",
+          "visualCue": "頭を抑えつつ困惑した表情をする",
+          "tone": "呆れ・困惑",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "お礼を言いつつも再び地獄を見ると内心で呆れる",
+          "audioCue": "脱力感のある声",
+          "phraseKind": "other",
+          "phrase": "……あ、ありがとうな。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 168,
+          "endSec": 171,
+          "speaker": "手毬",
+          "target": "莉波",
+          "mentioned": "莉波",
+          "scene": "手毬が莉波の様子を不審に思って尋ねる",
+          "location": "ドリンクバー",
+          "storyTime": "不明",
+          "paraphrase": "今何か言ったかと莉波に問いかける",
+          "visualCue": "首をかしげて怪訝な表情を浮かべる",
+          "tone": "疑問",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "今何か言ったかと尋ねる",
+          "audioCue": "不思議がるような声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 171,
+          "endSec": 180,
+          "speaker": "莉波",
+          "target": "手毬",
+          "mentioned": "手毬",
+          "scene": "ごまかしつつ手毬の特製ドリンクを飲む莉波",
+          "location": "ドリンクバー",
+          "storyTime": "不明",
+          "paraphrase": "何でもないとごまかしてドリンクを恐る恐る口にする",
+          "visualCue": "冷や汗をかきながら飲み物を口にする",
+          "tone": "焦り・ごまかし",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "何でもないとごまかして味を確かめる",
+          "audioCue": "慌てて言い繕う声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 3,
+      "status": "model_reviewed",
       "attempts": [
         {
           "at": "2026-12-27T23:57:36+00:00",
@@ -779,6 +1046,15 @@
           "fps": 2,
           "status": "failed",
           "reason": "temporary_unavailable (503)"
+        },
+        {
+          "at": "2026-12-28T06:35:30+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "model_reviewed"
         }
       ],
       "lastAttemptDay": "2026-12-27"
@@ -1364,7 +1640,7 @@
     }
   },
   "status": "partial",
-  "updatedAt": "2026-12-27T23:59:05+00:00",
+  "updatedAt": "2026-12-28T06:35:39+00:00",
   "gaps": [
     {
       "startSec": 0,
@@ -1493,13 +1769,6 @@
       ]
     },
     {
-      "startSec": 120,
-      "endSec": 180,
-      "reasons": [
-        "temporary_unavailable"
-      ]
-    },
-    {
       "startSec": 183,
       "endSec": 189,
       "reasons": [
@@ -1563,5 +1832,5 @@
       ]
     }
   ],
-  "processedSeconds": 237
+  "processedSeconds": 297
 }

@@ -6,23 +6,289 @@
   "category": "music",
   "url": "https://www.youtube.com/watch?v=NrIMDCT9ISk",
   "model": "gemini-3.5-flash-lite",
-  "parserVersion": "2026-12-28-v4",
+  "parserVersion": "2026-12-28-v6",
   "windows": {
     "0": {
       "startSec": 0,
       "endSec": 60,
       "clipStartSec": 0,
       "clipEndSec": 63,
-      "status": "failed",
+      "coverage": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 1,
+          "endSec": 5,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "プロデューサーに挨拶し、今日のプロデュースを依頼する。",
+          "visualCue": "笑顔で両手を組んで挨拶する",
+          "tone": "丁寧語、明るく元気な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "明るい声でプロデューサーに今日の指導を頼む",
+          "audioCue": "弾むような明るい声色",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 6,
+          "endSec": 9,
+          "speaker": "プロデューサー",
+          "target": "ことね",
+          "mentioned": "藤田さん",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "藤田さんのやる気を確認し、課題曲のミーティングを促す。",
+          "visualCue": "テキスト表示とキャラクターの立ち姿",
+          "tone": "丁寧語、落ち着いた指導者の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "やる気十分な様子を受け、課題曲のミーティングを進める",
+          "audioCue": "落ち着いたトーンの声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 10,
+          "endSec": 12,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "ガラクタロード",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "課題曲のタイトルを確認して喜ぶ。",
+          "visualCue": "両手を胸の前で合わせる",
+          "tone": "敬語混じりの砕けた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "ガラクタロードという曲名に納得して喜ぶ",
+          "audioCue": "期待に満ちた弾んだ声",
+          "phraseKind": "other",
+          "phrase": "「ガラクタロード」……ですねっ！",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 14,
+          "endSec": 21,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "テレビ",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "テレビでいつも見ていた曲を自分が歌えることへの喜びを語る。",
+          "visualCue": "両手で顔を覆い照れながら喜ぶ",
+          "tone": "興奮した少女の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "テレビで見ていたあの曲を歌える喜びを興奮気味に伝える",
+          "audioCue": "感極まったような高い声と伸びやかな語尾",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 22,
+          "endSec": 31,
+          "speaker": "ことね",
+          "target": "自身",
+          "mentioned": "アイドル",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "自分がアイドルになったという実感を噛み締める。",
+          "visualCue": "目を閉じ、胸に手を当てて思いに浸る",
+          "tone": "独白、感傷的な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "recollection",
+          "audioSummary": "自分がアイドルになったという実感をしみじみと振り返る",
+          "audioCue": "内省的な落ち着いた独白調の声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 33,
+          "endSec": 47,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "おとぎ話のヒロイン",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "相手と話していると夢見心地でおとぎ話のヒロインになった気分だと感じる。",
+          "visualCue": "目を閉じて胸元で手を組んだまま微笑む",
+          "tone": "独白、空想的な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "recollection",
+          "audioSummary": "この人と話しているとおとぎ話のヒロインのようだと夢見心地で語る",
+          "audioCue": "うっとりとした優しい声色",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 48,
+          "endSec": 49,
+          "speaker": "プロデューサー",
+          "target": "ことね",
+          "mentioned": "藤田さん",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "上の空の藤田さんの様子を心配して声をかける。",
+          "visualCue": "テキスト表示と立ち姿",
+          "tone": "丁寧語、心配する口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "藤田さんどうかしましたかと気遣う声",
+          "audioCue": "穏やかな問いかけの声",
+          "phraseKind": "address",
+          "phrase": "藤田さん？ どうかしましたか？",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 50,
+          "endSec": 56,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "誰かの話",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "誰かが言っていた話を思い出したと答える。",
+          "visualCue": "片手で腕を触りながら少し戸惑った表情をする",
+          "tone": "敬語混じりの言い淀む口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "誰かが言っていた話をふと思い出したと弁解する",
+          "audioCue": "言葉につまりながら言い直す様子",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
       "gaps": [
         {
           "startSec": 0,
+          "endSec": 10,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 50,
           "endSec": 60,
           "reasons": [
-            "temporary_unavailable"
+            "invalid_evidence_range_or_shape"
           ]
         }
       ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
       "attempts": [
         {
           "at": "2026-12-28T00:04:07+00:00",
@@ -33,6 +299,15 @@
           "fps": 2,
           "status": "failed",
           "reason": "temporary_unavailable (503)"
+        },
+        {
+          "at": "2026-12-28T06:36:11+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "needs_recheck"
         }
       ],
       "lastAttemptDay": "2026-12-27"
@@ -1683,7 +1958,7 @@
         }
       ],
       "gaps": [],
-      "wordingVersion": 2,
+      "wordingVersion": 3,
       "status": "model_reviewed",
       "attempts": [
         {
@@ -1694,6 +1969,15 @@
           "transport": "interactions",
           "fps": 2,
           "status": "model_reviewed"
+        },
+        {
+          "at": "2026-12-28T06:41:56+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "retry_not_improved"
         }
       ],
       "lastAttemptDay": "2026-12-27"
@@ -1916,16 +2200,223 @@
       "endSec": 600,
       "clipStartSec": 537,
       "clipEndSec": 603,
-      "status": "failed",
+      "coverage": [
+        {
+          "startSec": 540,
+          "endSec": 550,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 550,
+          "endSec": 560,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 560,
+          "endSec": 570,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 570,
+          "endSec": 580,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 580,
+          "endSec": 590,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 590,
+          "endSec": 600,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 540,
+          "endSec": 546,
+          "speaker": "ことね",
+          "target": "",
+          "mentioned": "",
+          "scene": "classroom",
+          "location": "classroom",
+          "storyTime": "",
+          "paraphrase": "お弁当を自分で用意できるようになったと語る",
+          "visualCue": "standing in the classroom, smiling, hands on chest",
+          "tone": "polite, self-reporting",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "お弁当を自分で用意できるようになったと話す",
+          "audioCue": "cheerful tone, even pacing",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 546,
+          "endSec": 555,
+          "speaker": "プロデューサー",
+          "target": "ことね",
+          "mentioned": "藤田さん",
+          "scene": "classroom",
+          "location": "classroom",
+          "storyTime": "",
+          "paraphrase": "レッスンが順調であり、アイドルとして良い影響を与え合っていると評価する",
+          "visualCue": "classroom background with text box",
+          "tone": "supportive, professional",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "レッスンの順調さと良い影響について語る",
+          "audioCue": "calm and encouraging male voice",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 555,
+          "endSec": 564,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー",
+          "scene": "classroom",
+          "location": "classroom",
+          "storyTime": "",
+          "paraphrase": "プロデューサーの作戦通りであると返す",
+          "visualCue": "smiling, clasping hands",
+          "tone": "friendly, confident",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "プロデューサーの作戦通りだと答える",
+          "audioCue": "pleased and lively tone",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 564,
+          "endSec": 572,
+          "speaker": "ことね",
+          "target": "",
+          "mentioned": "",
+          "scene": "classroom",
+          "location": "classroom",
+          "storyTime": "",
+          "paraphrase": "自分自身の性格が良いわけではなく、良い人たちとの出会いに恵まれていると謙遜する",
+          "visualCue": "slightly hesitant expression, hands near chest",
+          "tone": "modest, reflective",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "自分の性格ではなく周囲の人に恵まれていると話す",
+          "audioCue": "slight hesitation, modest tone",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 572,
+          "endSec": 583,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー",
+          "scene": "classroom",
+          "location": "classroom",
+          "storyTime": "",
+          "paraphrase": "プロデューサーを魔法使いに例えて幸運だったと語る",
+          "visualCue": "smiling broadly with closed eyes",
+          "tone": "affectionate, grateful",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "魔法使いであるプロデューサーに出会えて幸運だったと述べる",
+          "audioCue": "warm and grateful tone",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 583,
+          "endSec": 596,
+          "speaker": "プロデューサー",
+          "target": "ことね",
+          "mentioned": "藤田さん",
+          "scene": "classroom",
+          "location": "classroom",
+          "storyTime": "",
+          "paraphrase": "魔法使いは感謝ではなく相手を輝かせたかっただけだと諭す",
+          "visualCue": "classroom background",
+          "tone": "sincere, guiding",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "魔法使いは感謝のためではなく輝かせるためだったと返す",
+          "audioCue": "gentle and firm voice",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 596,
+          "endSec": 600,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "classroom",
+          "location": "classroom",
+          "storyTime": "",
+          "paraphrase": "知っているとしつつも言葉を詰まらせる",
+          "visualCue": "crossing arms, looking down slightly",
+          "tone": "shy, hesitant",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "知っていると返しながら言い淀む",
+          "audioCue": "hesitant and slightly embarrassed tone",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
       "gaps": [
         {
           "startSec": 540,
           "endSec": 600,
           "reasons": [
-            "temporary_unavailable"
+            "wording_sample_missing"
           ]
         }
       ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
       "attempts": [
         {
           "at": "2026-12-28T00:09:20+00:00",
@@ -1936,6 +2427,15 @@
           "fps": 2,
           "status": "failed",
           "reason": "temporary_unavailable (503)"
+        },
+        {
+          "at": "2026-12-28T06:37:33+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "needs_recheck"
         }
       ],
       "lastAttemptDay": "2026-12-27"
@@ -2115,13 +2615,48 @@
     }
   },
   "status": "partial",
-  "updatedAt": "2026-12-28T00:10:06+00:00",
+  "updatedAt": "2026-12-28T06:42:04+00:00",
   "gaps": [
     {
       "startSec": 0,
+      "endSec": 10,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 10,
+      "endSec": 20,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 20,
+      "endSec": 30,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 30,
+      "endSec": 40,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 40,
+      "endSec": 50,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 50,
       "endSec": 60,
       "reasons": [
-        "temporary_unavailable"
+        "invalid_evidence_range_or_shape"
       ]
     },
     {
@@ -2170,7 +2705,7 @@
       "startSec": 540,
       "endSec": 600,
       "reasons": [
-        "temporary_unavailable"
+        "wording_sample_missing"
       ]
     },
     {
@@ -2181,5 +2716,5 @@
       ]
     }
   ],
-  "processedSeconds": 521
+  "processedSeconds": 641
 }

@@ -6,23 +6,405 @@
   "category": "support",
   "url": "https://www.youtube.com/watch?v=f1Vp4qkSoHE",
   "model": "gemini-3.5-flash-lite",
-  "parserVersion": "2026-12-28-v4",
+  "parserVersion": "2026-12-28-v6",
   "windows": {
     "0": {
       "startSec": 0,
       "endSec": 60,
       "clipStartSec": 0,
       "clipEndSec": 63,
-      "status": "failed",
-      "gaps": [
+      "coverage": [
         {
           "startSec": 0,
+          "endSec": 10,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 1,
+          "endSec": 3,
+          "speaker": "麻央",
+          "target": "",
+          "mentioned": "",
+          "scene": "ゲームセンター前",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "せっかくなのでゲームセンターに行こうと提案している",
+          "visualCue": "首をかしげ手を胸に当てる",
+          "tone": "丁寧で提案する口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "せっかくなのでゲームセンターに行こうと誘う発言",
+          "audioCue": "明るい声で自然なトーン",
+          "phraseKind": "address",
+          "phrase": "せっかくだし、ゲームセンターにでも寄ってかない？",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 4,
+          "endSec": 8,
+          "speaker": "凛",
+          "target": "",
+          "mentioned": "",
+          "scene": "ゲームセンター前",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "ゲームセンターに行くことへの返答とオフの日であることを述べる",
+          "visualCue": "腕を組んで前を向く",
+          "tone": "冷静で淡々とした口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "ゲームセンターか、今日はオフだし構わないと応じる発言",
+          "audioCue": "落ち着いた声で納得するようなトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 10,
+          "endSec": 11,
+          "speaker": "麻央",
+          "target": "",
+          "mentioned": "",
+          "scene": "ゲームセンター前",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "あまりゲームセンターに来ないのかと尋ねている",
+          "visualCue": "少し首を傾げる",
+          "tone": "柔らかく問いかける口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "あまり来ないのかと疑問を呈する発言",
+          "audioCue": "少し驚いたような声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 12,
+          "endSec": 21,
+          "speaker": "凛",
+          "target": "",
+          "mentioned": "",
+          "scene": "ゲームセンター内",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "滅多に来ることはなく、プリクラ以外でゲームをしたことがないと説明する",
+          "visualCue": "真剣な表情で腕を組む",
+          "tone": "冷静で少し固い口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "滅多に来ることはなくプリクラ以外でゲームはほとんどしないという発言",
+          "audioCue": "真面目なトーンで淡々と話す",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 22,
+          "endSec": 27,
+          "speaker": "麻央",
+          "target": "",
+          "mentioned": "",
+          "scene": "ゲームセンター内",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "アニメや映画は好きなのにゲームはしないのかと驚いている",
+          "visualCue": "少し驚いた表情",
+          "tone": "親しみのある口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "アニメや映画は好きなのにゲームはほとんどしないんだねと驚く発言",
+          "audioCue": "少し感心したような声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 28,
+          "endSec": 32,
+          "speaker": "凛",
+          "target": "",
+          "mentioned": "",
+          "scene": "ゲームセンター内",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "単純に触れる機会が少なかっただけで興味がないわけではないと述べる",
+          "visualCue": "手をあごに当てて考える仕草",
+          "tone": "冷静で説明する口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "触れる機会が少なかっただけで興味がないわけではないという発言",
+          "audioCue": "納得させるようなトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 32,
+          "endSec": 35,
+          "speaker": "麻央",
+          "target": "",
+          "mentioned": "",
+          "scene": "ゲームセンター内",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "自分が遊び方を教えてあげようと提案している",
+          "visualCue": "微笑みながら胸に手を当てる",
+          "tone": "親切で前向きな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "自分が遊び方を教えてあげようと申し出る発言",
+          "audioCue": "嬉しそうな明るい声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 38,
+          "endSec": 40,
+          "speaker": "麻央",
+          "target": "",
+          "mentioned": "",
+          "scene": "ゲームセンター内",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "シューティングゲームはどうかと提案している",
+          "visualCue": "両手を軽く広げて勧める仕草",
+          "tone": "明るく誘う口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "シューティングゲームなんてどうかと提案する発言",
+          "audioCue": "楽しそうなトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 40,
+          "endSec": 44,
+          "speaker": "凛",
+          "target": "",
+          "mentioned": "",
+          "scene": "ゲームセンター内",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "銃を持ってプレイするのかと確認している",
+          "visualCue": "腕を組んで画面を見つめる",
+          "tone": "確認するような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "銃を持ってプレイするのかと聞き返す発言",
+          "audioCue": "少し訝しげなトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 44,
+          "endSec": 47,
+          "speaker": "麻央",
+          "target": "",
+          "mentioned": "",
+          "scene": "ゲームセンター内",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "銃でゾンビを倒すゲームだと説明している",
+          "visualCue": "微笑みながら説明する",
+          "tone": "弾んだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "銃でゾンビを倒すゲームだと教える発言",
+          "audioCue": "楽しげな声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 48,
+          "endSec": 52,
+          "speaker": "凛",
+          "target": "",
+          "mentioned": "",
+          "scene": "ゲームセンター内",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "こういうゲームを求めていたと納得している",
+          "visualCue": "少し笑顔になり嬉しそうな表情を見せる",
+          "tone": "満足げな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "こういうゲームを求めていたと納得する発言",
+          "audioCue": "力強くはっきりとした声",
+          "phraseKind": "other",
+          "phrase": "こういうゲームを求めていたんだ。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 53,
+          "endSec": 57,
+          "speaker": "麻央",
+          "target": "",
+          "mentioned": "",
+          "scene": "ゲームセンター内",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "二人で協力プレイをやってみようと提案している",
+          "visualCue": "嬉しそうに微笑む",
+          "tone": "楽しげな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "二人で協力プレイができるからやってみようと誘う発言",
+          "audioCue": "明るく弾んだ声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 58,
+          "endSec": 60,
+          "speaker": "凛",
+          "target": "",
+          "mentioned": "",
+          "scene": "ゲームセンター内",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "足手まといにならないよう釘を刺している",
+          "visualCue": "胸に手を当てて凛とした態度を取る",
+          "tone": "自信に満ちた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "足手まといになるなと釘を刺す発言",
+          "audioCue": "キリッとしたトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 4,
+          "endSec": 8,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 12,
+          "endSec": 21,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 28,
+          "endSec": 32,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 40,
+          "endSec": 44,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 48,
+          "endSec": 52,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 58,
           "endSec": 60,
           "reasons": [
-            "temporary_unavailable"
+            "unresolved_speaker"
           ]
         }
       ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
       "attempts": [
         {
           "at": "2026-12-28T00:08:11+00:00",
@@ -33,6 +415,15 @@
           "fps": 2,
           "status": "failed",
           "reason": "temporary_unavailable (503)"
+        },
+        {
+          "at": "2026-12-28T06:36:46+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "needs_recheck"
         }
       ],
       "lastAttemptDay": "2026-12-27"
@@ -980,7 +1371,7 @@
           ]
         }
       ],
-      "wordingVersion": 2,
+      "wordingVersion": 3,
       "status": "needs_recheck",
       "attempts": [
         {
@@ -991,6 +1382,15 @@
           "transport": "interactions",
           "fps": 2,
           "status": "needs_recheck"
+        },
+        {
+          "at": "2026-12-28T06:36:56+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "retry_not_improved"
         }
       ],
       "lastAttemptDay": "2026-12-27"
@@ -1267,13 +1667,48 @@
     }
   },
   "status": "partial",
-  "updatedAt": "2026-12-28T00:10:50+00:00",
+  "updatedAt": "2026-12-28T06:37:04+00:00",
   "gaps": [
     {
-      "startSec": 0,
+      "startSec": 4,
+      "endSec": 8,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 12,
+      "endSec": 21,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 28,
+      "endSec": 32,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 40,
+      "endSec": 44,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 48,
+      "endSec": 52,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 58,
       "endSec": 60,
       "reasons": [
-        "temporary_unavailable"
+        "unresolved_speaker"
       ]
     },
     {
@@ -1410,5 +1845,5 @@
       ]
     }
   ],
-  "processedSeconds": 212
+  "processedSeconds": 272
 }

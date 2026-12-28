@@ -6,7 +6,7 @@
   "category": "affection",
   "url": "https://www.youtube.com/watch?v=mi8mQI31Xi0",
   "model": "gemini-3.5-flash-lite",
-  "parserVersion": "2026-12-28-v4",
+  "parserVersion": "2026-12-28-v6",
   "windows": {
     "0": {
       "startSec": 0,
@@ -12967,6 +12967,16 @@
           "transport": "interactions",
           "fps": 2,
           "status": "needs_recheck"
+        },
+        {
+          "at": "2026-12-28T06:41:01+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "failed",
+          "reason": "temporary_unavailable (503)"
         }
       ],
       "lastAttemptDay": "2026-12-27"
@@ -13209,7 +13219,7 @@
         }
       ],
       "gaps": [],
-      "wordingVersion": 2,
+      "wordingVersion": 3,
       "status": "model_reviewed",
       "attempts": [
         {
@@ -13220,6 +13230,15 @@
           "transport": "interactions",
           "fps": 2,
           "status": "model_reviewed"
+        },
+        {
+          "at": "2026-12-28T06:33:27+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "retry_not_improved"
         }
       ],
       "lastAttemptDay": "2026-12-27"
@@ -13579,7 +13598,7 @@
           ]
         }
       ],
-      "wordingVersion": 2,
+      "wordingVersion": 3,
       "status": "needs_recheck",
       "attempts": [
         {
@@ -13590,6 +13609,15 @@
           "transport": "interactions",
           "fps": 2,
           "status": "needs_recheck"
+        },
+        {
+          "at": "2026-12-28T06:40:02+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "retry_not_improved"
         }
       ],
       "lastAttemptDay": "2026-12-27"
@@ -16420,10 +16448,2893 @@
         }
       ],
       "lastAttemptDay": "2026-12-27"
+    },
+    "3660": {
+      "startSec": 3660,
+      "endSec": 3720,
+      "clipStartSec": 3657,
+      "clipEndSec": 3723,
+      "coverage": [
+        {
+          "startSec": 3660,
+          "endSec": 3670,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 3670,
+          "endSec": 3680,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 3680,
+          "endSec": 3690,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 3690,
+          "endSec": 3700,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 3700,
+          "endSec": 3710,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 3710,
+          "endSec": 3720,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 3665,
+          "endSec": 3671,
+          "speaker": "香名江",
+          "target": "千華",
+          "mentioned": "自分",
+          "scene": "廊下",
+          "location": "学園の廊下",
+          "storyTime": "昼",
+          "paraphrase": "約束の復唱と承諾を示す返事",
+          "visualCue": "穏やかな笑顔で頷く",
+          "tone": "丁寧で従順な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "承諾の返事と条件の復唱",
+          "audioCue": "明るくはっきりとした口調",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3673,
+          "endSec": 3679,
+          "speaker": "香名江",
+          "target": "千華",
+          "mentioned": "自分宛ての荷物",
+          "scene": "部屋",
+          "location": "寮の部屋",
+          "storyTime": "昼",
+          "paraphrase": "自分宛ての荷物の到着に対する驚きと疑問",
+          "visualCue": "驚いた表情で首をかしげる",
+          "tone": "困惑した口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "自分宛ての荷物についての疑問",
+          "audioCue": "戸惑いを含んだ声",
+          "phraseKind": "self",
+          "phrase": "あら。私宛に荷物が届いています。なんでしょう？",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3680,
+          "endSec": 3685,
+          "speaker": "香名江",
+          "target": "千華",
+          "mentioned": "初星学園の制服",
+          "scene": "部屋",
+          "location": "寮の部屋",
+          "storyTime": "昼",
+          "paraphrase": "届いた荷物が初星学園の制服であることの確認",
+          "visualCue": "制服を見つめて目を丸くする",
+          "tone": "驚きを含んだ落ち着いた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "初星学園の制服であることへの気づき",
+          "audioCue": "息を呑むような間",
+          "phraseKind": "other",
+          "phrase": "――あ。初星学園の……制服です。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3685,
+          "endSec": 3690,
+          "speaker": "千華",
+          "target": "香名江",
+          "mentioned": "荷物と試着の促し",
+          "scene": "部屋",
+          "location": "寮の部屋",
+          "storyTime": "昼",
+          "paraphrase": "荷物が届いたことへの喜びと試着を勧める言葉",
+          "visualCue": "嬉しそうに手を合わせる",
+          "tone": "親しみやすく楽しげな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "荷物の到着を喜び試着を促す",
+          "audioCue": "弾んだ明るい声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 3690,
+          "endSec": 3694,
+          "speaker": "香名江",
+          "target": "千華",
+          "mentioned": "自分",
+          "scene": "部屋",
+          "location": "寮の部屋",
+          "storyTime": "昼",
+          "paraphrase": "指示を受け入れて退出する挨拶",
+          "visualCue": "軽くお辞儀をする",
+          "tone": "丁寧で慎ましい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "指示を受けて一度退室する旨の返事",
+          "audioCue": "控えめな声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3699,
+          "endSec": 3703,
+          "speaker": "香名江",
+          "target": "千華",
+          "mentioned": "制服の感想",
+          "scene": "部屋",
+          "location": "寮の部屋",
+          "storyTime": "昼",
+          "paraphrase": "制服を着た姿の感想を尋ねる言葉",
+          "visualCue": "制服姿で少し身じろぎする",
+          "tone": "遠慮がちで探るような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "着替えた姿についての感想を求める発言",
+          "audioCue": "少し恥ずかしそうな間",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3703,
+          "endSec": 3712,
+          "speaker": "千華",
+          "target": "香名江",
+          "mentioned": "香名江の制服姿",
+          "scene": "部屋",
+          "location": "寮の部屋",
+          "storyTime": "昼",
+          "paraphrase": "制服姿が非常によく似合っているという絶賛",
+          "visualCue": "感極まった様子で両手を頬に当てる",
+          "tone": "非常に感情的で喜びに満ちた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "非常によく似合っていると激賞する",
+          "audioCue": "興奮して声を震わせる",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 3713,
+          "endSec": 3717,
+          "speaker": "香名江",
+          "target": "千華",
+          "mentioned": "自分",
+          "scene": "部屋",
+          "location": "寮の部屋",
+          "storyTime": "昼",
+          "paraphrase": "見つめられて恥ずかしくなる心境",
+          "visualCue": "顔を赤らめて目を伏せる",
+          "tone": "恥じらいを含んだ謙遜の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "見つめられて気恥ずかしくなる様子",
+          "audioCue": "言い淀みと照れくさそうな声",
+          "phraseKind": "self",
+          "phrase": "そ、そんなに見つめられると……照れてしまいます。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 3685,
+          "endSec": 3690,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 3703,
+          "endSec": 3712,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T06:33:48+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "3720": {
+      "startSec": 3720,
+      "endSec": 3780,
+      "clipStartSec": 3717,
+      "clipEndSec": 3783,
+      "coverage": [
+        {
+          "startSec": 3720,
+          "endSec": 3730,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 3730,
+          "endSec": 3740,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 3740,
+          "endSec": 3750,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 3750,
+          "endSec": 3760,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 3760,
+          "endSec": 3770,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 3770,
+          "endSec": 3780,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 3720,
+          "endSec": 3723,
+          "speaker": "香名江",
+          "target": "千華",
+          "mentioned": "相手の視線",
+          "scene": "寮の部屋",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "見つめられて照れてしまうと話す。",
+          "visualCue": "目を伏せて微笑む",
+          "tone": "丁寧で恥ずかしそうな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "見つめられて恥ずかしくなると話す声",
+          "audioCue": "少し言い淀み照れた口調",
+          "phraseKind": "other",
+          "phrase": "そ、そんなに見つめられると……照れてしまいます。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3723,
+          "endSec": 3727,
+          "speaker": "千華",
+          "target": "香名江",
+          "mentioned": "じー",
+          "scene": "寮の部屋",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "見つめていることを表す短い声。",
+          "visualCue": "じっと見つめる表情",
+          "tone": "楽しげな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "じっと見つめる相槌の声",
+          "audioCue": "伸ばすような発声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 3727,
+          "endSec": 3731,
+          "speaker": "香名江",
+          "target": "千華",
+          "mentioned": "お嬢様のおたわれ",
+          "scene": "寮の部屋",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "お嬢様のおたわれについて焦る。",
+          "visualCue": "慌てたように表情を崩す",
+          "tone": "慌てた丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "お嬢様の言葉に慌てる声",
+          "audioCue": "語尾が詰まる",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3731,
+          "endSec": 3735,
+          "speaker": "千華",
+          "target": "香名江",
+          "mentioned": "制服の似合い方",
+          "scene": "寮の部屋",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "本当に似合っていると褒める。",
+          "visualCue": "笑顔で手を合わせる",
+          "tone": "褒めるような優しい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "本当に似合っていると伝える声",
+          "audioCue": "笑いを含んだ明るい声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 3735,
+          "endSec": 3739,
+          "speaker": "香名江",
+          "target": "千華",
+          "mentioned": "制服での登校",
+          "scene": "寮の部屋",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "これからは制服で登校した方がよいか尋ねる。",
+          "visualCue": "真面目な表情で話す",
+          "tone": "尋ねるような丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "制服での登校について確認する声",
+          "audioCue": "落ち着いた丁寧なトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3739,
+          "endSec": 3743,
+          "speaker": "千華",
+          "target": "香名江",
+          "mentioned": "好きな格好",
+          "scene": "寮の部屋",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "好きな日に行きたい格好をすればよいと答える。",
+          "visualCue": "微笑んで話す",
+          "tone": "優しい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "好きな格好で来たらよいと提案する声",
+          "audioCue": "穏やかな口調",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 3743,
+          "endSec": 3750,
+          "speaker": "千華",
+          "target": "香名江",
+          "mentioned": "アイドル科の一番星",
+          "scene": "寮の部屋",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "アイドル科に入ったからには一番星を目指してもよいと伝える。",
+          "visualCue": "指を立てて話す",
+          "tone": "励ますような明るい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "一番星を目指してもよいと励ます声",
+          "audioCue": "明るく前向きなトーン",
+          "phraseKind": "other",
+          "phrase": "「一番星」を目指してもいいと思いますわよ？",
+          "phraseScope": "sentence",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 3750,
+          "endSec": 3755,
+          "speaker": "香名江",
+          "target": "千華",
+          "mentioned": "お嬢様の歩み",
+          "scene": "寮の部屋",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "とんでもないと否定し、お嬢様の歩みを追いかけるところからと話す。",
+          "visualCue": "手で口を押さえて慌てる",
+          "tone": "慌てた丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "慌てて否定して話を続ける声",
+          "audioCue": "言い淀みと動揺",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3755,
+          "endSec": 3762,
+          "speaker": "千華",
+          "target": "香名江",
+          "mentioned": "頂点の座",
+          "scene": "寮の部屋",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "自分が来るまで頂点の座は誰にも渡さないと宣言する。",
+          "visualCue": "胸元に手を当てて微笑む",
+          "tone": "堂々とした口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "頂点の座は渡さないと伝える声",
+          "audioCue": "自信を持った落ち着いた声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 3762,
+          "endSec": 3769,
+          "speaker": "香名江",
+          "target": "千華",
+          "mentioned": "追いつくこと",
+          "scene": "寮の部屋",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "必ず追いつくからお待ちくださいと誓う。",
+          "visualCue": "胸に手を当てて真剣に話す",
+          "tone": "真摯な丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "必ず追いつくと誓う声",
+          "audioCue": "真剣で力強いトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3769,
+          "endSec": 3776,
+          "speaker": "香名江",
+          "target": "千華",
+          "mentioned": "お嬢様の強さ",
+          "scene": "寮の部屋",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "お嬢様がさらに強く輝くため、この先も支えると決意を語る。",
+          "visualCue": "真っ直ぐ前を見つめて微笑む",
+          "tone": "忠誠心のある丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "これからも支えると決意を伝える声",
+          "audioCue": "決意を込めた落ち着いた声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 3723,
+          "endSec": 3727,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 3731,
+          "endSec": 3735,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 3739,
+          "endSec": 3743,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 3743,
+          "endSec": 3750,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 3755,
+          "endSec": 3762,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T06:34:56+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "3780": {
+      "startSec": 3780,
+      "endSec": 3840,
+      "clipStartSec": 3777,
+      "clipEndSec": 3843,
+      "coverage": [
+        {
+          "startSec": 3780,
+          "endSec": 3790,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 3790,
+          "endSec": 3800,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 3800,
+          "endSec": 3810,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 3810,
+          "endSec": 3820,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 3820,
+          "endSec": 3830,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 3830,
+          "endSec": 3840,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 3780,
+          "endSec": 3782,
+          "speaker": "香名江",
+          "target": "お嬢様",
+          "mentioned": "お嬢様",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "必ず追い付くと告げ、お待たせすると伝える",
+          "visualCue": "胸に手を当てて話す",
+          "tone": "丁寧で穏やか",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "必ず追い付くので待つよう促す",
+          "audioCue": "丁寧な口調",
+          "phraseKind": "other",
+          "phrase": "必ず、追いつきます。お待ちくださいね。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3784,
+          "endSec": 3787,
+          "speaker": "香名江",
+          "target": "お嬢様",
+          "mentioned": "お嬢様",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "お嬢様がさらに強く輝くため、近侍として支え続けると語る",
+          "visualCue": "微笑みながら語りかける",
+          "tone": "丁寧、敬語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "お嬢様を支え続けると伝える",
+          "audioCue": "丁寧な語り",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3788,
+          "endSec": 3791,
+          "speaker": "香名江",
+          "target": "お嬢様",
+          "mentioned": "お嬢様",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "どちらもやるのは欲張りだと述べる",
+          "visualCue": "少し真剣な表情で話す",
+          "tone": "丁寧、少し考え込むような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "欲張りではないかと尋ねる",
+          "audioCue": "語尾に疑問のニュアンス",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3792,
+          "endSec": 3795,
+          "speaker": "千歳",
+          "target": "香名江",
+          "mentioned": "香名江",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "欲張りは大歓迎だと否定する",
+          "visualCue": "嬉しそうに微笑む",
+          "tone": "明るく肯定的",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "欲張りは大歓迎だと答える",
+          "audioCue": "明るい声色",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 3795,
+          "endSec": 3801,
+          "speaker": "千歳",
+          "target": "香名江",
+          "mentioned": "香名江",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "アイドル活動もいっぱい頑張ってほしいと伝える",
+          "visualCue": "両手を合わせて話す",
+          "tone": "親しげ、応援する口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "アイドル活動を頑張ってほしいと要望する",
+          "audioCue": "熱意のある口調",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 3801,
+          "endSec": 3806,
+          "speaker": "千歳",
+          "target": "香名江",
+          "mentioned": "香名江",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "負担を減らすために忘れ物の撲滅宣言をすると提案する",
+          "visualCue": "誇らしげに胸を張る",
+          "tone": "意気込んだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "忘れ物の撲滅宣言をすると告げる",
+          "audioCue": "元気な声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 3807,
+          "endSec": 3812,
+          "speaker": "香名江",
+          "target": "お嬢様",
+          "mentioned": "お嬢様",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "持ち物チェックをより厳しくすると引き受ける",
+          "visualCue": "優しく微笑んで話す",
+          "tone": "丁寧、従順",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "持ち物チェックを厳しくすると返す",
+          "audioCue": "穏やかな丁寧語",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3823,
+          "endSec": 3825,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー",
+          "scene": "教室",
+          "location": "学校",
+          "storyTime": "日中",
+          "paraphrase": "プロデューサーに挨拶する",
+          "visualCue": "お辞儀をする",
+          "tone": "丁寧、敬語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "プロデューサーに挨拶をする",
+          "audioCue": "礼儀正しい口調",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3826,
+          "endSec": 3828,
+          "speaker": "プロデューサー",
+          "target": "香名江",
+          "mentioned": "香名江",
+          "scene": "教室",
+          "location": "学校",
+          "storyTime": "日中",
+          "paraphrase": "挨拶を返し、今日今後の話をすると告げる",
+          "visualCue": "立ち姿で話す",
+          "tone": "落ち着いた丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "挨拶を返して今後の話を始める",
+          "audioCue": "落ち着いたトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3829,
+          "endSec": 3837,
+          "speaker": "香名江",
+          "target": "お嬢様",
+          "mentioned": "お嬢様",
+          "scene": "教室",
+          "location": "学校",
+          "storyTime": "日中",
+          "paraphrase": "プロデュースを続けるとお嬢様とふたり同等になってしまうと懸念を伝える",
+          "visualCue": "困惑したように胸に手を当てて話す",
+          "tone": "真面目、悩ましげ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "プロデュース継続でお嬢様と対等になることを懸念する",
+          "audioCue": "言い淀みを含む丁寧な語り",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 3792,
+          "endSec": 3795,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 3795,
+          "endSec": 3801,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 3801,
+          "endSec": 3806,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T06:35:52+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "3840": {
+      "startSec": 3840,
+      "endSec": 3900,
+      "clipStartSec": 3837,
+      "clipEndSec": 3903,
+      "coverage": [
+        {
+          "startSec": 3840,
+          "endSec": 3850,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 3850,
+          "endSec": 3860,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 3860,
+          "endSec": 3870,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 3870,
+          "endSec": 3880,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 3880,
+          "endSec": 3890,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 3890,
+          "endSec": 3900,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 3840,
+          "endSec": 3842,
+          "speaker": "篠名江",
+          "target": "プロデューサー",
+          "mentioned": "お嬢様",
+          "scene": "学校の教室での会話",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "自分のプロデュースを続けると同時に、お嬢様とふたりの担当になれるか尋ねる発言。",
+          "visualCue": "真剣な表情で両手を胸元にあてる",
+          "tone": "丁寧で少し期待を込めた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "プロデュース継続でお嬢様とふたりの担当になれるか尋ねる",
+          "audioCue": "丁寧な口調で問いかける",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 3844,
+          "endSec": 3850,
+          "speaker": "プロデューサー",
+          "target": "篠名江",
+          "mentioned": "倉本さん、十王星南",
+          "scene": "学校の教室での会話",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "問題なく倉本さんの承諾も得ており、十王星南のように複数プロデュースすれば相乗効果でファンも倍増すると説明する発言。",
+          "visualCue": "立ち姿で腕を組む",
+          "tone": "落ち着いた説得口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "複数担当による相乗効果で魅力もファンも増えると説明する",
+          "audioCue": "理路整然と前向きに語る",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3850,
+          "endSec": 3854,
+          "speaker": "篠名江",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー",
+          "scene": "学校の教室での会話",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "相手の頼もしい言葉を喜ぶ発言。",
+          "visualCue": "小さく微笑みお辞儀する",
+          "tone": "嬉しそうでにこやかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "頼もしい言葉を喜び感謝する",
+          "audioCue": "笑みを交えて穏やかに話す",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 3854,
+          "endSec": 3862,
+          "speaker": "篠名江",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー",
+          "scene": "学校の教室での会話",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "最初にお会いした日から随分経ったと振り返る発言。",
+          "visualCue": "少し照れたように表情を緩める",
+          "tone": "感慨深げで柔らかい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "最初に出会った日から随分経ったと振り返る",
+          "audioCue": "思い出を噛み締めるようにゆっくり話す",
+          "phraseKind": "other",
+          "phrase": "最初にお会いした日から、ずいぶん経ちましたね。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 3862,
+          "endSec": 3866,
+          "speaker": "プロデューサー",
+          "target": "篠名江",
+          "mentioned": "倉本さん",
+          "scene": "学校の教室での会話",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "倉本さんのプロデュースをする際、挨拶に向かった時だと返す発言。",
+          "visualCue": "立ち姿でうなずく",
+          "tone": "淡々とした説明口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "倉本さんのプロデュースの挨拶に向かった時のことだと返す",
+          "audioCue": "落ち着いたトーンで答える",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3867,
+          "endSec": 3871,
+          "speaker": "篠名江",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー",
+          "scene": "学校の教室での会話",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "粗相のないようくれぐれもお願いしたいと釘を刺す発言。",
+          "visualCue": "真剣な視線を向ける",
+          "tone": "真剣で少し厳しい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "粗相のないようにと念押しする",
+          "audioCue": "少し強めのトーンで要請する",
+          "phraseKind": "other",
+          "phrase": "くれぐれも粗相のないよう、お願いいたします。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 3872,
+          "endSec": 3883,
+          "speaker": "篠名江",
+          "target": "プロデューサー",
+          "mentioned": "お嬢様, プロデューサー",
+          "scene": "学校の教室での会話",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "あの頃はプロデューサーが自分のお嬢様の隣に立つことに嫉妬めいた感情を抱いて警戒していたと告白する発言。",
+          "visualCue": "胸元に手を当て少し複雑な表情を見せる",
+          "tone": "少し照れと率直さが混じった口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "お嬢様の隣に立つプロデューサーに嫉妬していたと告白する",
+          "audioCue": "恥ずかしそうにしつつ率直に打ち明ける",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 3883,
+          "endSec": 3885,
+          "speaker": "プロデューサー",
+          "target": "篠名江",
+          "mentioned": "篠名江",
+          "scene": "学校の教室での会話",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "やっぱりすねていたのかと確認する発言。",
+          "visualCue": "少し笑みを浮かべる",
+          "tone": "親しみを含んだ軽い口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "すねていたのかと笑いながら問いかける",
+          "audioCue": "からかうような親しげな声",
+          "phraseKind": "other",
+          "phrase": "やっぱり、すねてましたよね？",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3885,
+          "endSec": 3891,
+          "speaker": "篠名江",
+          "target": "プロデューサー",
+          "mentioned": "お嬢様",
+          "scene": "学校の教室での会話",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "全然すねてはいないが、今回お嬢様に一歩近づけたと否定する発言。",
+          "visualCue": "目を伏せて少し顔を赤らめる",
+          "tone": "否定しつつも照れた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "すねていないと否定しつつお嬢様に一歩近づけたと語る",
+          "audioCue": "少し慌てた様子で否定する",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 3892,
+          "endSec": 3900,
+          "speaker": "篠名江",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー",
+          "scene": "学校の教室での会話",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "それはさておき、プロデューサーが自分を夢の入り口に導いてくれたと感謝を述べる発言。",
+          "visualCue": "両手を胸の前で組み直して真剣な顔に戻る",
+          "tone": "真摯で感謝を込めた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "自分を夢の入り口に導いてくれたと感謝を伝える",
+          "audioCue": "真面目なトーンで落ち着いて話す",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 3840,
+          "endSec": 3842,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 3850,
+          "endSec": 3854,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 3854,
+          "endSec": 3862,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 3867,
+          "endSec": 3871,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 3872,
+          "endSec": 3883,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 3885,
+          "endSec": 3891,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 3892,
+          "endSec": 3900,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T06:37:13+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "3900": {
+      "startSec": 3900,
+      "endSec": 3960,
+      "clipStartSec": 3897,
+      "clipEndSec": 3963,
+      "coverage": [
+        {
+          "startSec": 3900,
+          "endSec": 3910,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 3910,
+          "endSec": 3920,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 3920,
+          "endSec": 3930,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 3930,
+          "endSec": 3940,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 3940,
+          "endSec": 3950,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 3950,
+          "endSec": 3960,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 3900,
+          "endSec": 3905,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー",
+          "scene": "学校の教室風の背景でメイド服を着た香名江が話している",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "それはさておき、あなたは私を夢の入り口に導いてくださいました深く、感謝しています。",
+          "visualCue": "胸元で手を合わせて微笑む",
+          "tone": "丁寧語、穏やか",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "夢の入り口へ導いてくれたことへの深い感謝を述べている",
+          "audioCue": "丁寧で落ち着いたトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3905,
+          "endSec": 3911,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "これまでのこと",
+          "scene": "メイド服の香名江が微笑んでいる",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "そこで、これまでのお礼として、おもてなしさせていただきます。",
+          "visualCue": "目を閉じて柔らかく微笑む",
+          "tone": "丁寧語、親しみ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "これまでの感謝のお礼としておもてなしをする旨を伝えている",
+          "audioCue": "穏やかに語りかける",
+          "phraseKind": "other",
+          "phrase": "おもてなしさせていただきます。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3913,
+          "endSec": 3920,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "スコーン、クロテッドクリーム、ジャム",
+          "scene": "テーブルの前に立つメイド服の香名江",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "スコーンを焼きました。クロテッドクリームとジャムも手作りです。",
+          "visualCue": "直立して手を手前に組む",
+          "tone": "丁寧語、誇らしげ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "手作りのスコーンやクリーム類を用意したことを紹介している",
+          "audioCue": "嬉しそうな落ち着いた声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3920,
+          "endSec": 3925,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "紅茶、ダージリン",
+          "scene": "香名江が手でティーカップを示す仕草をする",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "紅茶も淹れますね。最上級のダージリンをご用意しました。",
+          "visualCue": "片手を軽く挙げて微笑む",
+          "tone": "丁寧語、上品",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "最高級のダージリン紅茶を用意したと伝えている",
+          "audioCue": "柔らかな物言い",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3925,
+          "endSec": 3928,
+          "speaker": "プロデューサー",
+          "target": "香名江",
+          "mentioned": "おもてなし",
+          "scene": "香名江が微笑みながら立っている",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "本格的ですね。ありがとうございます。",
+          "visualCue": "軽く手を組む",
+          "tone": "丁寧語、感心",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "おもてなしの本格さに感心し感謝を述べる",
+          "audioCue": "男性の落ち着いた声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3930,
+          "endSec": 3938,
+          "speaker": "プロデューサー",
+          "target": "香名江",
+          "mentioned": "手作りの味",
+          "scene": "香名江が目を閉じて微笑む",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "ごちそうさまでした。手作りの優しさと、芳醇な香り。絶品でした。",
+          "visualCue": "目を閉じて穏やかな表情",
+          "tone": "丁寧語、賞賛",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "料理の美味しさと手作りの良さを称賛している",
+          "audioCue": "満足げなトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3938,
+          "endSec": 3942,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "おもてなし",
+          "scene": "香名江が少し考え込むような仕草をする",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "お気に召していただけて、よかったです。しかし、不思議なものですね。",
+          "visualCue": "人差し指をあごに当てて首をかしげる",
+          "tone": "丁寧語、思案",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "気に入ってもらえた安堵と、不思議な心境を語り始めている",
+          "audioCue": "少し戸惑いを含んだ声",
+          "phraseKind": "other",
+          "phrase": "しかし、不思議なものですね。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3942,
+          "endSec": 3950,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "未来、おもてなし",
+          "scene": "香名江が胸元で手を合わせて話している",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "あなたをもてなす未来など、想像もしていませんでした。それなのに、いま、妙にしっくりきて……",
+          "visualCue": "両手を胸に当てて少し体を傾ける",
+          "tone": "丁寧語、回想",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "予想していなかった現在にしっくりきている心境を明かしている",
+          "audioCue": "しみじみとした語り口",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3950,
+          "endSec": 3957,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "お客様",
+          "scene": "香名江が少し頬を赤らめて照れくさそうにする",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "こんなふうに思えたこと、お客様以外になかったのですが……光栄です / 本当ですか",
+          "visualCue": "指を口元に当てて恥ずかしそうに伏し目がちになる",
+          "tone": "丁寧語、照れ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "お客様以外に対してこのように思ったことがない戸惑いと嬉しさを表現している",
+          "audioCue": "恥じらうような柔らかい声",
+          "phraseKind": "other",
+          "phrase": "こんなふうに思えたこと、",
+          "phraseScope": "excerpt",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 3,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-28T06:39:45+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "3960": {
+      "startSec": 3960,
+      "endSec": 4020,
+      "clipStartSec": 3957,
+      "clipEndSec": 4023,
+      "coverage": [
+        {
+          "startSec": 3960,
+          "endSec": 3970,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 3970,
+          "endSec": 3980,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 3980,
+          "endSec": 3990,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 3990,
+          "endSec": 4000,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 4000,
+          "endSec": 4010,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 4010,
+          "endSec": 4020,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 3960,
+          "endSec": 3964,
+          "speaker": "香名江",
+          "target": "お客様",
+          "mentioned": "お客様以外に思ったこと",
+          "scene": "室内",
+          "location": "不明",
+          "storyTime": "日中",
+          "paraphrase": "お客様以外にこのように思ったことはなかったと語る。",
+          "visualCue": "手を組んで微笑む",
+          "tone": "丁寧語、穏やか",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "お客様以外にはなかったと述べる音声",
+          "audioCue": "落ち着いたトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3964,
+          "endSec": 3967,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "そうや、余地",
+          "scene": "室内",
+          "location": "不明",
+          "storyTime": "日中",
+          "paraphrase": "そうやって余裕を見せつけるのだと話す。",
+          "visualCue": "腕組みをして微笑む",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "余裕を見せつけるのだと述べる音声",
+          "audioCue": "やや調子を変える",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3967,
+          "endSec": 3973,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "自信",
+          "scene": "室内",
+          "location": "不明",
+          "storyTime": "日中",
+          "paraphrase": "その自信を分けていただきたいと伝える。",
+          "visualCue": "正面を向き手を前に組む",
+          "tone": "丁寧語、真面目",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "自信を分けてほしいと頼む音声",
+          "audioCue": "真剣なトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3973,
+          "endSec": 3978,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "プロデュースのお礼",
+          "scene": "室内",
+          "location": "不明",
+          "storyTime": "日中",
+          "paraphrase": "今後のプロデュースのお礼を気持ちとしてさせてほしいと述べる。",
+          "visualCue": "少し微笑みながら話す",
+          "tone": "丁寧語、感謝",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "お礼をさせてほしいと伝える音声",
+          "audioCue": "丁寧な口調",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3978,
+          "endSec": 3982,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "相談",
+          "scene": "室内",
+          "location": "不明",
+          "storyTime": "日中",
+          "paraphrase": "その上で一つ相談があると切り出す。",
+          "visualCue": "真剣な表情になる",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "相談があると伝える音声",
+          "audioCue": "少し間を取る",
+          "phraseKind": "other",
+          "phrase": "そのうえで……ひとつ、ご相談があります。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3982,
+          "endSec": 3987,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "アイドル活動、お客様のサポート",
+          "scene": "室内",
+          "location": "不明",
+          "storyTime": "日中",
+          "paraphrase": "自分がアイドル活動をする分、お客様のサポートをお願いできないかと問う。",
+          "visualCue": "優しく微笑み目を細める",
+          "tone": "丁寧語、疑問",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "サポートをお願いできないかと尋ねる音声",
+          "audioCue": "丁寧で柔らかい声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3987,
+          "endSec": 3992,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "ファンクラブの会報",
+          "scene": "室内",
+          "location": "不明",
+          "storyTime": "日中",
+          "paraphrase": "例えばファンクラブの会報を一緒に作っていただくなどと具体例を挙げる。",
+          "visualCue": "手を組んで説明する",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "会報を一緒に作ってほしいと提案する音声",
+          "audioCue": "穏やかなトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3992,
+          "endSec": 3997,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "誰かに譲るつもり",
+          "scene": "室内",
+          "location": "不明",
+          "storyTime": "日中",
+          "paraphrase": "誰かに譲るつもりはなかったがあなたとならと語る。",
+          "visualCue": "少し真剣な表情に戻る",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "あなたとならばと続ける音声",
+          "audioCue": "少し真面目な声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3997,
+          "endSec": 3999,
+          "speaker": "プロデューサー",
+          "target": "香名江",
+          "mentioned": "引き受け",
+          "scene": "室内",
+          "location": "不明",
+          "storyTime": "日中",
+          "paraphrase": "喜んで引き受けると返答する。",
+          "visualCue": "テキストボックスに選択肢が表示される",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "喜んで引き受けると答える音声",
+          "audioCue": "明るく肯定的な声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3999,
+          "endSec": 4003,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "お礼、ただし",
+          "scene": "室内",
+          "location": "不明",
+          "storyTime": "日中",
+          "paraphrase": "お礼を述べた上で、ただしと話を続ける。",
+          "visualCue": "頭を軽く下げる",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "お礼を言い、条件を続ける音声",
+          "audioCue": "改まったトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 4003,
+          "endSec": 4008,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "お客様の隣、特等席",
+          "scene": "室内",
+          "location": "不明",
+          "storyTime": "日中",
+          "paraphrase": "お客様の隣という特等席を譲るつもりはさらさら無いと伝える。",
+          "visualCue": "真剣な眼差しでまっすぐ前を見る",
+          "tone": "丁寧語、強い意志",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "特等席は譲らないと主張する音声",
+          "audioCue": "強い口調",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 4008,
+          "endSec": 4013,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "トップアイドル、磐石",
+          "scene": "室内",
+          "location": "不明",
+          "storyTime": "日中",
+          "paraphrase": "自分がトップアイドルになればその地位は磐石になると語る。",
+          "visualCue": "自信に満ちた表情で微笑む",
+          "tone": "丁寧語、自信",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "トップアイドルになって地位を固めると述べる音声",
+          "audioCue": "自信に満ちたトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 4013,
+          "endSec": 4020,
+          "speaker": "プロデューサー",
+          "target": "香名江",
+          "mentioned": "至高のツーショット、特等席",
+          "scene": "室内",
+          "location": "不明",
+          "storyTime": "日中",
+          "paraphrase": "至高のツーショットを見てみたいと返し、特等席を簡単に渡すつもりはないと返す。",
+          "visualCue": "対話のテキストが進行する",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "ツーショットが見たいと応じる音声",
+          "audioCue": "楽しげな声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 3,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-28T06:40:50+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "4020": {
+      "startSec": 4020,
+      "endSec": 4080,
+      "clipStartSec": 4017,
+      "clipEndSec": 4083,
+      "coverage": [
+        {
+          "startSec": 4020,
+          "endSec": 4030,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 4030,
+          "endSec": 4040,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 4040,
+          "endSec": 4050,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 4050,
+          "endSec": 4060,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 4060,
+          "endSec": 4070,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 4070,
+          "endSec": 4080,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 4020,
+          "endSec": 4023,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "トップアイドルになるための条件と覚悟を語る",
+          "visualCue": "目を閉じている",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "トップアイドルになるための条件について話す",
+          "audioCue": "落ち着いたトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 4023,
+          "endSec": 4027,
+          "speaker": "プロデューサー",
+          "target": "香名江",
+          "mentioned": "",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "至高のツーショットを見たいと返す",
+          "visualCue": "正面を向いている",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "至高のツーショットを見たいと答える",
+          "audioCue": "明るいトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 4027,
+          "endSec": 4031,
+          "speaker": "プロデューサー",
+          "target": "香名江",
+          "mentioned": "",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "特等席を簡単に譲るつもりはないと述べる",
+          "visualCue": "正面を向いている",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "特等席を譲るつもりはないと返す",
+          "audioCue": "少し焦ったようなトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 4031,
+          "endSec": 4034,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "譲るつもりはないと笑う",
+          "visualCue": "笑顔",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioCue": "笑い声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 4034,
+          "endSec": 4038,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "トップに至るにはプロデューサーの力が必要だと告げる",
+          "visualCue": "口元に手を当てる",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "トップに至るには力が必要だと伝える",
+          "audioCue": "真剣なトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 4038,
+          "endSec": 4040,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "そのためプロデューサーを最良の従者として尽くすと決めたと伝える",
+          "visualCue": "微笑み",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "最良の従者として尽くすと伝える",
+          "audioCue": "穏やかなトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 4040,
+          "endSec": 4042,
+          "speaker": "プロデューサー",
+          "target": "香名江",
+          "mentioned": "",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "自分も従者なのかと問い返す",
+          "visualCue": "驚いた表情",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "自分もなのかと問い返す",
+          "audioCue": "疑問のトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 4042,
+          "endSec": 4046,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "倒れられたら困るため肯定する",
+          "visualCue": "目を閉じて微笑む",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "倒れられたら困るので肯定する",
+          "audioCue": "優しく答える",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 4046,
+          "endSec": 4049,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "お嬢様のためにもなると説明する",
+          "visualCue": "腕を組む",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioCue": "納得させるようなトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 4049,
+          "endSec": 4051,
+          "speaker": "プロデューサー",
+          "target": "香名江",
+          "mentioned": "",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "そこは否定できないと返す",
+          "visualCue": "腕を組んでいる",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioCue": "納得したトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 4051,
+          "endSec": 4054,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "お嬢様至上主義であると語る",
+          "visualCue": "微笑み",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioCue": "誇らしげなトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 4054,
+          "endSec": 4062,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "先の給仕で満足感を感じた理由を心の中で反芻する",
+          "visualCue": "目を伏せる",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "recollection",
+          "audioSummary": "先の給仕の満足感について考える",
+          "audioCue": "内省的なトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 4062,
+          "endSec": 4064,
+          "speaker": "プロデューサー",
+          "target": "香名江",
+          "mentioned": "",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "ともあれトップアイドルを目指そうと促す",
+          "visualCue": "正面を向いている",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "トップアイドルを目指そうと促す",
+          "audioCue": "前向きなトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 4064,
+          "endSec": 4072,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "先ほど大きく出たがまだひよっこであると謙遜する",
+          "visualCue": "手を胸に当てて話す",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "まだひよっこであると謙遜する",
+          "audioCue": "控えめなトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 4072,
+          "endSec": 4080,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "どういうアイドルになりたいのか曖昧だと悩む",
+          "visualCue": "目を伏せて悩む表情",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "どうなりたいのか曖昧だと悩む",
+          "audioCue": "悩ましげなトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 4020,
+          "endSec": 4080,
+          "reasons": [
+            "wording_sample_missing"
+          ]
+        }
+      ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T06:42:14+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "4080": {
+      "startSec": 4080,
+      "endSec": 4140,
+      "clipStartSec": 4077,
+      "clipEndSec": 4143,
+      "status": "failed",
+      "gaps": [
+        {
+          "startSec": 4080,
+          "endSec": 4140,
+          "reasons": [
+            "temporary_unavailable"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "at": "2026-12-28T06:43:09+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "failed",
+          "reason": "temporary_unavailable (503)"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "4140": {
+      "startSec": 4140,
+      "endSec": 4200,
+      "clipStartSec": 4137,
+      "clipEndSec": 4203,
+      "coverage": [
+        {
+          "startSec": 4140,
+          "endSec": 4150,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 4150,
+          "endSec": 4160,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 4160,
+          "endSec": 4170,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 4170,
+          "endSec": 4180,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 4180,
+          "endSec": 4190,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 4190,
+          "endSec": 4200,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 4140,
+          "endSec": 4146,
+          "speaker": "十王 邦姫",
+          "target": "",
+          "mentioned": "",
+          "scene": "アイドル紹介の場面",
+          "location": "学校",
+          "storyTime": "日中",
+          "paraphrase": "自分の前途の明るさを語る",
+          "visualCue": "微笑み",
+          "tone": "前向きで明るい調子",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "未来の明るさを語る発言",
+          "audioCue": "元気よく弾む声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 4159,
+          "endSec": 4161,
+          "speaker": "十王 邦姫",
+          "target": "",
+          "mentioned": "",
+          "scene": "学校の紹介場面",
+          "location": "学園",
+          "storyTime": "日中",
+          "paraphrase": "一緒に駆け抜けると話す",
+          "visualCue": "穏やかに微笑む",
+          "tone": "親しみのある明るい調子",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "一緒に駆け抜けることを伝える",
+          "audioCue": "はきはきとした声",
+          "phraseKind": "other",
+          "phrase": "一緒に駆け抜けるぞ",
+          "phraseScope": "sentence",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 4180,
+          "endSec": 4185,
+          "speaker": "十王 邦姫",
+          "target": "",
+          "mentioned": "",
+          "scene": "学園の紹介場面",
+          "location": "学園敷地",
+          "storyTime": "日中",
+          "paraphrase": "扉を開けるか自分で決めるよう語る",
+          "visualCue": "真剣な表情で前を見つめる",
+          "tone": "落ち着いた諭すような調子",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "扉を開けるか自分でするべきか問う",
+          "audioCue": "少し真面目な語り口",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 4170,
+          "endSec": 4180,
+          "reasons": [
+            "dialogue_without_evidence"
+          ]
+        },
+        {
+          "startSec": 4190,
+          "endSec": 4200,
+          "reasons": [
+            "dialogue_without_evidence"
+          ]
+        },
+        {
+          "startSec": 4140,
+          "endSec": 4146,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 4159,
+          "endSec": 4161,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 4180,
+          "endSec": 4185,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T06:44:09+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "4200": {
+      "startSec": 4200,
+      "endSec": 4260,
+      "clipStartSec": 4197,
+      "clipEndSec": 4263,
+      "coverage": [
+        {
+          "startSec": 4200,
+          "endSec": 4210,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 4210,
+          "endSec": 4220,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 4220,
+          "endSec": 4230,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 4230,
+          "endSec": 4240,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 4240,
+          "endSec": 4250,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 4250,
+          "endSec": 4260,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 4200,
+          "endSec": 4210,
+          "speaker": "",
+          "target": "",
+          "mentioned": "",
+          "scene": "エンディング映像のスタッフロール表示中",
+          "location": "",
+          "storyTime": "",
+          "paraphrase": "スタッフロールが流れ、楽曲が流れている。",
+          "visualCue": "エンドロールの文字が上方にスクロールする",
+          "tone": "",
+          "uncertainty": "スタッフロール中のため特定のキャラクター発話ではない",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "unknown",
+          "audioSummary": "楽曲の演奏が継続している",
+          "audioCue": "音楽が流れている",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 4216,
+          "endSec": 4226,
+          "speaker": "",
+          "target": "",
+          "mentioned": "",
+          "scene": "エンディング楽曲の開始",
+          "location": "",
+          "storyTime": "",
+          "paraphrase": "エンディングの曲名と歌詞が表示される。",
+          "visualCue": "キャラクターのイラスト背景にエンディングの歌詞テロップが表示される",
+          "tone": "",
+          "uncertainty": "",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "unknown",
+          "audioSummary": "女性ボーカルの歌唱が始まる",
+          "audioCue": "明るい曲調で歌声が聞こえる",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 4226,
+          "endSec": 4240,
+          "speaker": "",
+          "target": "",
+          "mentioned": "",
+          "scene": "エンディング曲の歌唱とスタッフクレジット表示",
+          "location": "",
+          "storyTime": "",
+          "paraphrase": "歌詞の進行に合わせてテロップが切り替わる。",
+          "visualCue": "イラストとスタッフの役職名が表示される",
+          "tone": "",
+          "uncertainty": "",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "unknown",
+          "audioSummary": "歌唱が継続している",
+          "audioCue": "リズムに合わせた歌声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 4240,
+          "endSec": 4253,
+          "speaker": "",
+          "target": "",
+          "mentioned": "",
+          "scene": "スタッフクレジットの後半表示",
+          "location": "",
+          "storyTime": "",
+          "paraphrase": "制作に関わる多数の会社名や担当者名がスクロールする。",
+          "visualCue": "多数のクレジット表記が上方向へスクロールする",
+          "tone": "",
+          "uncertainty": "",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "unknown",
+          "audioSummary": "楽曲の歌唱が続く",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 4253,
+          "endSec": 4260,
+          "speaker": "",
+          "target": "",
+          "mentioned": "",
+          "scene": "エンディングの終盤",
+          "location": "",
+          "storyTime": "",
+          "paraphrase": "エンディングのスタッフロールが終わりに近づく。",
+          "visualCue": "クレジットの末尾が表示されている",
+          "tone": "",
+          "uncertainty": "",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "unknown",
+          "audioSummary": "楽曲の終盤部分が流れる",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 4200,
+          "endSec": 4210,
+          "reasons": [
+            "model_uncertainty",
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 4210,
+          "endSec": 4220,
+          "reasons": [
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 4220,
+          "endSec": 4230,
+          "reasons": [
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 4230,
+          "endSec": 4240,
+          "reasons": [
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 4240,
+          "endSec": 4250,
+          "reasons": [
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 4250,
+          "endSec": 4260,
+          "reasons": [
+            "speaker_unconfirmed"
+          ]
+        }
+      ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T06:45:05+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "4260": {
+      "startSec": 4260,
+      "endSec": 4299,
+      "clipStartSec": 4257,
+      "clipEndSec": 4299,
+      "coverage": [
+        {
+          "startSec": 4260,
+          "endSec": 4270,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 4270,
+          "endSec": 4280,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 4280,
+          "endSec": 4290,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 4290,
+          "endSec": 4299,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 4290,
+          "endSec": 4293,
+          "speaker": "篠生栗夢",
+          "target": "",
+          "mentioned": "",
+          "scene": "イラストや思い出のフォトアルバムがコラージュ風に次々表示される場面",
+          "location": "不明",
+          "storyTime": "不明",
+          "paraphrase": "主様を信じてついてまいるという誓いを述べる",
+          "visualCue": "微笑みながら柔らかい表情でたたずむ",
+          "tone": "真摯で忠実な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "audioSummary": "主様を信じてついていくという誓いの言葉",
+          "audioCue": "落ち着いた丁寧な口調で堂々と歌い上げる",
+          "phraseKind": "other",
+          "phrase": "あなた様を信じてついてまいります",
+          "phraseScope": "sentence",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 4260,
+          "endSec": 4270,
+          "reasons": [
+            "dialogue_without_evidence"
+          ]
+        },
+        {
+          "startSec": 4270,
+          "endSec": 4280,
+          "reasons": [
+            "dialogue_without_evidence"
+          ]
+        },
+        {
+          "startSec": 4280,
+          "endSec": 4290,
+          "reasons": [
+            "dialogue_without_evidence"
+          ]
+        },
+        {
+          "startSec": 4290,
+          "endSec": 4293,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T06:46:24+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
     }
   },
   "status": "partial",
-  "updatedAt": "2026-12-28T00:29:20+00:00",
+  "updatedAt": "2026-12-28T06:46:28+00:00",
   "gaps": [
     {
       "startSec": 0,
@@ -17706,82 +20617,244 @@
       ]
     },
     {
-      "startSec": 3660,
-      "endSec": 3720,
+      "startSec": 3685,
+      "endSec": 3690,
       "reasons": [
-        "not_processed"
+        "unresolved_speaker"
       ]
     },
     {
-      "startSec": 3720,
-      "endSec": 3780,
+      "startSec": 3703,
+      "endSec": 3712,
       "reasons": [
-        "not_processed"
+        "unresolved_speaker"
       ]
     },
     {
-      "startSec": 3780,
-      "endSec": 3840,
+      "startSec": 3723,
+      "endSec": 3727,
       "reasons": [
-        "not_processed"
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 3731,
+      "endSec": 3735,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 3739,
+      "endSec": 3743,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 3743,
+      "endSec": 3750,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 3755,
+      "endSec": 3762,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 3792,
+      "endSec": 3795,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 3795,
+      "endSec": 3801,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 3801,
+      "endSec": 3806,
+      "reasons": [
+        "unresolved_speaker"
       ]
     },
     {
       "startSec": 3840,
+      "endSec": 3842,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 3850,
+      "endSec": 3854,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 3854,
+      "endSec": 3862,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 3867,
+      "endSec": 3871,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 3872,
+      "endSec": 3883,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 3885,
+      "endSec": 3891,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 3892,
       "endSec": 3900,
       "reasons": [
-        "not_processed"
-      ]
-    },
-    {
-      "startSec": 3900,
-      "endSec": 3960,
-      "reasons": [
-        "not_processed"
-      ]
-    },
-    {
-      "startSec": 3960,
-      "endSec": 4020,
-      "reasons": [
-        "not_processed"
+        "unresolved_speaker"
       ]
     },
     {
       "startSec": 4020,
       "endSec": 4080,
       "reasons": [
-        "not_processed"
+        "wording_sample_missing"
       ]
     },
     {
       "startSec": 4080,
       "endSec": 4140,
       "reasons": [
-        "not_processed"
+        "temporary_unavailable"
       ]
     },
     {
       "startSec": 4140,
+      "endSec": 4146,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 4159,
+      "endSec": 4161,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 4170,
+      "endSec": 4180,
+      "reasons": [
+        "dialogue_without_evidence"
+      ]
+    },
+    {
+      "startSec": 4180,
+      "endSec": 4185,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 4190,
       "endSec": 4200,
       "reasons": [
-        "not_processed"
+        "dialogue_without_evidence"
       ]
     },
     {
       "startSec": 4200,
+      "endSec": 4210,
+      "reasons": [
+        "model_uncertainty",
+        "speaker_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 4210,
+      "endSec": 4220,
+      "reasons": [
+        "speaker_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 4220,
+      "endSec": 4230,
+      "reasons": [
+        "speaker_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 4230,
+      "endSec": 4240,
+      "reasons": [
+        "speaker_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 4240,
+      "endSec": 4250,
+      "reasons": [
+        "speaker_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 4250,
       "endSec": 4260,
       "reasons": [
-        "not_processed"
+        "speaker_unconfirmed"
       ]
     },
     {
       "startSec": 4260,
-      "endSec": 4299,
+      "endSec": 4270,
       "reasons": [
-        "not_processed"
+        "dialogue_without_evidence"
+      ]
+    },
+    {
+      "startSec": 4270,
+      "endSec": 4280,
+      "reasons": [
+        "dialogue_without_evidence"
+      ]
+    },
+    {
+      "startSec": 4280,
+      "endSec": 4290,
+      "reasons": [
+        "dialogue_without_evidence"
+      ]
+    },
+    {
+      "startSec": 4290,
+      "endSec": 4293,
+      "reasons": [
+        "unresolved_speaker"
       ]
     }
   ],
-  "processedSeconds": 3660
+  "processedSeconds": 4239
 }

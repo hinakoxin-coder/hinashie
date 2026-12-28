@@ -6,7 +6,7 @@
   "category": "hatsuboshi",
   "url": "https://www.youtube.com/watch?v=T5i_EWtQZjM",
   "model": "gemini-3.5-flash-lite",
-  "parserVersion": "2026-12-28-v4",
+  "parserVersion": "2026-12-28-v6",
   "windows": {
     "0": {
       "startSec": 0,
@@ -6281,13 +6281,14 @@
           "speakerBasis": "screen_label",
           "wordingBasis": "screen_audio_agree",
           "speechKind": "speech",
-          "phraseKind": "none",
-          "phrase": "",
-          "verification": "model_candidate"
+          "phraseKind": "self",
+          "phrase": "あたしたちRe;IRISの中から、たったひとり。",
+          "verification": "model_candidate",
+          "phraseScope": "sentence"
         }
       ],
       "gaps": [],
-      "wordingVersion": 2,
+      "wordingVersion": 3,
       "status": "model_reviewed",
       "attempts": [
         {
@@ -6297,6 +6298,15 @@
           "model": "gemini-3.5-flash-lite",
           "transport": "interactions",
           "fps": 2,
+          "status": "model_reviewed"
+        },
+        {
+          "at": "2026-12-28T06:37:49+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v6",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
           "status": "model_reviewed"
         }
       ],
@@ -7576,7 +7586,7 @@
     }
   },
   "status": "partial",
-  "updatedAt": "2026-12-28T00:10:18+00:00",
+  "updatedAt": "2026-12-28T06:39:16+00:00",
   "gaps": [
     {
       "startSec": 0,
