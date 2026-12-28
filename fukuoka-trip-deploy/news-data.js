@@ -1,5 +1,6 @@
 /* Shared news and schedules. Linked application rounds use registrationId/registrationIds. Each ticket round stores verified endpoints; never infer missing dates. */
 window.HATSUBOSHI_INFO = [
+  {"date":"2026-12-29","category":"サイト更新","title":"LIVE ARCHIVEのタイムスタンプ・公演映像を更新しました","source":"初星学園プロデューサー手帳","url":"updates/live-archive-chapters-20261229.html","eventDetail":"初陣・初恋・公開録音・初星大運動会のチャプター時刻を追加。公開録音第1部の映像追加と時間未登録バッジに対応。"},
   {"date":"2026-12-28","category":"サイト更新","title":"「ストーリー研究室」を追加しました","source":"初星学園プロデューサー手帳","url":"updates/story-lab-20261228.html","eventDetail":"コミュ本編の自動解析・人物事典・出典付き横断検索を公開。切り抜きは対象外。"},
   {"date":"2026-12-27","category":"サイト更新","title":"LIVE ARCHIVEに20公演の映像を追加しました","source":"初星学園プロデューサー手帳","url":"updates/live-archive-videos-20261227.html","eventDetail":"初陣・初星学園大運動会・The 1st／2nd Period・LIVE TOUR -標- など計20公演の映像を新規追加"},
   {"date":"2026-12-27","category":"サイト更新","title":"INFORMATION・SCHEDULEを大幅アップデートしました","source":"初星学園プロデューサー手帳","url":"updates/information-schedule-renewal-20261227.html","eventDetail":"全16名の出演キャストのイベント・ラジオ・配信・チケットなどの予定を追加・拡充"},
