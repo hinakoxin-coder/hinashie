@@ -287,13 +287,13 @@ test("mutual perspectives show both directional summaries and source context",as
   assert.equal(cls(app,"story-select").length,2);
   assert.doesNotMatch(app.textContent,/世界線/);
 });
-test("address matrix uses provenance and filter, never invents empty cells",async()=>{
+test("address matrix uses provenance, all people and no filters",async()=>{
   const {app}=await render("?view=addresses&from=kanae&to=china");
   assert.equal(cls(app,"story-address-table").length,1);
   assert.match(app.textContent,/お嬢様/);
   assert.match(app.textContent,/要旨由来・原文未確認/);
-  const filter=cls(app,"story-select")[0];filter.value="saki";filter.listeners.change();
-  assert.ok(!app.textContent.includes("お嬢様"));
+  assert.equal(cls(app,"story-select").length,0);
+  assert.match(app.textContent,/未確認/);
 });
 
 test("community outline is sourced, rejects stale fingerprints and shows separate character analysis",async()=>{
@@ -306,4 +306,12 @@ test("community outline is sourced, rejects stale fingerprints and shows separat
   entry.evidenceRefs[0].fingerprint="stale";
   const invalid=(await render("?commu=music-misuzu-kaisou-lullaby",{"commu/knowledge-notes.json":data})).app;
   assert.doesNotMatch(invalid.textContent,/眠りに寄り添う曲を作りたい/);
+});
+
+test("chronological records and unfiltered pair directory retain multiple sources",async()=>{
+  const {app}=await render("?view=relationships");
+  assert.ok(cls(app,"wiki-pair-card").length>5);
+  const person=(await render("?character=misuzu")).app;
+  assert.ok(cls(person,"wiki-timeline-event").length>2);
+  assert.doesNotMatch(person.textContent,/本人が呼ぶ名前/);
 });

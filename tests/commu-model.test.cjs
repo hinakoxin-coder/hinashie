@@ -43,3 +43,15 @@ test("unknown story time and place are retained; inference remains separate",()=
   assert.ok(episodes[0].claims.some(c=>c.kind==="inference"&&c.reviewStatus==="candidate"));
   assert.ok(episodes[0].evidence.some(e=>e.speakerId==="misuzu"&&e.targetIds.includes("shuka")));
 });
+
+test("source-specific correction leaves other videos alone and does not claim verification",()=>{
+ const e={speakerName:"莉波",targetName:"手毬",startSec:190,text:"相談",speakerBasis:"screen_label",phrase:"候補"},rule={videoId:"YN9CA0t0X4g",startSec:180,endSec:240,replacements:{"莉波":"雨夜燕"},reason:"要照合"};
+ const a=M.correctObservation(e,"YN9CA0t0X4g",[rule]);
+ assert.equal(a.speakerName,"雨夜燕");assert.equal(a.speakerBasis,"unclear");assert.equal(a.phrase,"");assert.equal(M.correctObservation(e,"other",[rule]).speakerName,"莉波");
+});
+test("release dates and explicit steps are distinct from upload dates",()=>{
+ const a=M.chronology({sourceVideoId:"x",title:"親愛度 STEP3",category:"affection",publishedDate:"2026-12-10"});
+ assert.equal(a.stage,"夏のHIF");assert.equal(a.releaseDate,null);assert.equal(a.dateBasis,"upload");
+ const b=M.chronology({sourceVideoId:"x",category:"event",publishedDate:"2026-12-10"},{x:{releaseDate:"2026-12-01"}});
+ assert.equal(b.date,"2026-12-01");assert.equal(b.dateBasis,"release");
+});

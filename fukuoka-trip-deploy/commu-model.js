@@ -138,13 +138,67 @@
     const m=(b.title||"").normalize("NFKC").match(/(\d+)\s*章\s*(\d+)?/);
     return m?Number(m[1])*1000+Number(m[2]||1):99999;
   }
-  function organize(catalog,people,index,analysis,drafts,eligibleIds){
+  // Release date is authoritative when explicitly registered; uploads are a labelled approximation.
+  function chronology(b, metadata={}){
+    const m=metadata[b.sourceVideoId]||{}, title=(b.title||"").normalize("NFKC");
+    const step=b.category==="affection"?Number(title.match(/STEP\s*([1-4])\b/i)?.[1]||m.step||0):0;
+    const stage=step?["","初公演","NIA","夏のHIF","冬のHIF"][step]:m.stage||null;
+    return {releaseDate:m.releaseDate||b.releaseDate||null,publishedDate:b.publishedDate||null,step:step||null,stage,
+      date:m.releaseDate||b.releaseDate||b.publishedDate||null,dateBasis:m.releaseDate||b.releaseDate?"release":b.publishedDate?"upload":"unknown"};
+  }
+  function chronological(a,b){
+    const x=a.chronology||chronology(a),y=b.chronology||chronology(b);
+    if(x.date===y.date&&a.category==="hatsuboshi"&&b.category==="hatsuboshi"&&chapterOrder(a)!==chapterOrder(b))return chapterOrder(a)-chapterOrder(b);
+    if(x.date===y.date&&a.category==="affection"&&b.category==="affection"&&x.step&&y.step&&x.step!==y.step)return x.step-y.step;
+    return (x.date||"9999").localeCompare(y.date||"9999")||String(a.sourceVideoId).localeCompare(String(b.sourceVideoId));
+  }
+  function correctObservation(e,videoId,rules=[]){
+    if(e.identityCorrection)return e;
+    const out={...e}, raw={};
+    for(const rule of rules){
+      if(rule.videoId!==videoId||e.startSec<rule.startSec||e.startSec>=rule.endSec)continue;
+      for(const key of ["speaker","target","mentioned"]){
+        const field=Object.hasOwn(out,key+"Name")?key+"Name":key, old=out[field];
+        if(old&&Object.hasOwn(rule.replacements,old)){raw[key]=old;out[field]=rule.replacements[old];}
+      }
+      if(!Object.keys(raw).length)continue;
+      out.identityCorrection={original:raw,reason:rule.reason,status:"user_context_needs_recheck"};
+      if(raw.speaker)out.speakerBasis="unclear";
+      out.ambiguity="high";out.phrase="";out.phraseKind="none";delete out.phraseScope;
+      for(const old of Object.values(raw))if(rule.replacements[old]&&rule.replacements[old]!==old)
+        for(const field of ["text","paraphrase"])if(typeof out[field]==="string")out[field]=out[field].split(old).join(rule.replacements[old]);
+      break;
+    }
+    return out;
+  }
+  function conversationRows(rows){
+    // Retain every observation. Adjacent records form navigation groups, not synthetic summaries.
+    const groups=[];
+    for(const r of [...rows].sort(byTime)){
+      const last=groups[groups.length-1], place=r.location||"";
+      if(!last||r.startSec-last.endSec>25||(last.location&&place&&last.location!==place)){
+        groups.push({startSec:r.startSec,endSec:r.endSec,location:place,rows:[r]});
+      }else{last.rows.push(r);last.endSec=Math.max(last.endSec,r.endSec);if(!last.location)last.location=place;}
+    }
+    return groups;
+  }
+  function organize(catalog,people,index,analysis,drafts,eligibleIds,rules=[],releaseMetadata={}){
     const all=byId(people.characters), books=new Map(), rowMap=new Map(), rows=[];
     const register=(meta,manual)=>books.set(meta.sourceVideoId,{...meta,manual,rows:[],notes:[],article:[],cast:new Set([...(meta.characterIds||[]),...(meta.mentionedIds||[])])});
     for(const ep of catalog.episodes)register(ep,true);
     const sources=new Map(drafts.map(d=>[d.videoId,d]));
     for(const source of index?.rows??[]){
-      const r=index.otherKinds&&!source.episodeId?{...source,speechKind:index.otherKinds[source.id]||"speech"}:{...source};
+      let r=index.otherKinds&&!source.episodeId?{...source,speechKind:index.otherKinds[source.id]||"speech"}:{...source};
+      if(!r.episodeId){
+        r=correctObservation(r,r.videoId,rules);
+        if(r.identityCorrection&&!source.identityCorrection){
+          const idFor=n=>[...all.values()].find(p=>[p.name,...(p.aliases||[])].some(a=>normalize(a)===normalize(n)&&!!n))?.id||null;
+          if(r.identityCorrection.original.speaker)r.speakerId=idFor(r.speakerName);
+          if(r.identityCorrection.original.target)r.targetIds=[idFor(r.targetName)].filter(Boolean);
+          if(r.identityCorrection.original.mentioned)r.mentionedIds=[idFor(r.mentionedName)].filter(Boolean);
+          r.fingerprint+=":identity-recheck";
+        }
+      }
       if(r.reviewHold||!categories.has(r.category)||!r.id||!r.videoId||rowMap.has(r.id))continue;
       const v=r.videoId,d=sources.get(v);
       if(!books.has(v)){
@@ -177,7 +231,7 @@
     }
     for(const [id,b] of books){
       if(!b.manual&&!b.rows.length){books.delete(id);continue;}
-      b.rows.sort(byTime);b.article.sort((a,b)=>a.startSec-b.startSec);
+      b.chronology=chronology(b,releaseMetadata);b.rows.sort(byTime);b.article.sort((a,b)=>a.startSec-b.startSec);
       b.cast=[...b.cast].sort((x,y)=>b.rows.filter(r=>r.speakerId===y).length-b.rows.filter(r=>r.speakerId===x).length);
       b.processedSeconds=sources.get(id)?.processedSeconds||0;
       b.keyIds=new Set(b.notes.flatMap(n=>n.refs.map(r=>r.id)));
@@ -217,6 +271,7 @@
         }
       }
     }
+    sources.sort((a,b)=>chronological(a.book,b.book));
     return {notes,sources,spoken:sources.flatMap(x=>x.spoken),pairs:[...pairs.values()].sort((a,b)=>b.videos.size-a.videos.size||b.out.length+b.in.length-a.out.length-a.in.length)};
   }
   // Direction is explicit; speaking to someone is not itself an impression of them.
@@ -225,6 +280,19 @@
     if(!Array.isArray(refs)||!refs.length)return [];
     const found=refs.map(ref=>note.refs.find(r=>r.id===ref.id&&r.fingerprint===ref.fingerprint&&r.speakerId===subject&&reliable(r)));
     return found.every(Boolean)?found:[];
+  }
+  function pairDirectory(lib){
+    const map=new Map();
+    for(const r of lib.rows){
+      if(!reliable(r)||!r.speakerId||!(r.episodeId||isSpeech(r)))continue;
+      for(const target of new Set([...(r.targetIds||[]),...(r.mentionedIds||[])])){
+        if(target===r.speakerId)continue;
+        const ids=[r.speakerId,target].sort(),key=ids.join("|");
+        if(!map.has(key))map.set(key,{ids,videos:new Set(),count:0});
+        const entry=map.get(key);entry.videos.add(r.videoId);entry.count++;
+      }
+    }
+    return [...map.values()].sort((a,b)=>b.videos.size-a.videos.size||b.count-a.count);
   }
   function pairPerspective(lib,a,b,selected="all"){
     const inWorld=r=>selected==="all"||world(r.category)===selected;
@@ -238,7 +306,11 @@
       const rows=lib.rows.filter(r=>reliable(r)&&inWorld(r)&&r.speakerId===from&&(r.episodeId||isSpeech(r)));
       return {from,to,summaries,about:rows.filter(r=>r.mentionedIds?.includes(to)),direct:rows.filter(r=>r.targetIds?.includes(to)&&!r.mentionedIds?.includes(to))};
     });
-    return {directions,notes:notes.filter(n=>selected==="all"||n.world===selected)};
+    const sources=Array.from(new Set(directions.flatMap(d=>[...d.about,...d.direct].map(r=>r.videoId)))).map(id=>{
+      const book=lib.books.get(id), out=directions.map(d=>({from:d.from,to:d.to,about:d.about.filter(r=>r.videoId===id),direct:d.direct.filter(r=>r.videoId===id)}));
+      return {book,directions:out};
+    }).filter(x=>x.book).sort((a,b)=>chronological(a.book,b.book));
+    return {directions,sources,notes:notes.filter(n=>selected==="all"||n.world===selected)};
   }
   function addressEntries(lib,people,selected="all"){
     const all=byId(people.characters), forms=new Map();
@@ -270,5 +342,5 @@
     }
     return [...forms.values()].sort((a,b)=>a.from.localeCompare(b.from)||a.to.localeCompare(b.to)||a.form.localeCompare(b.form));
   }
-  return Object.freeze({pairPerspective,addressEntries,world,worldLabel,chapterOrder,isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
+  return Object.freeze({chronology,chronological,conversationRows,correctObservation,pairDirectory,pairPerspective,addressEntries,world,worldLabel,chapterOrder,isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
 });

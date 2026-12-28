@@ -24,7 +24,7 @@ def result(w,frame="readable",speaker="screen_label",wording="screen_audio_agree
     off=w["clipStartSec"]
     a=w["startSec"]-off;b=w["endSec"]-off
     return {"coverage":[{"startSec":s-off,"endSec":t-off,"frames":frame,"audio":"clear","dialogue":"present","note":""} for s,t in m.bins(w)],
-            "evidence":[{"startSec":a,"endSec":b,"speaker":"架空テスト人物","speakerBasis":speaker,"target":"","mentioned":"","scene":"テスト用場面","location":"","storyTime":"","paraphrase":"架空のテスト要旨","wordingBasis":wording,"visualCue":"テスト動作","tone":"","speechKind":"speech","phrase":"テスト","phraseKind":"other","uncertainty":""}]}
+            "evidence":[{"startSec":a,"endSec":b,"speaker":"架空テスト人物","speakerScreenLabel":"架空テスト人物" if speaker=="screen_label" else "","speakerBasis":speaker,"target":"","mentioned":"","scene":"テスト用場面","location":"","storyTime":"","paraphrase":"架空のテスト要旨","wordingBasis":wording,"visualCue":"テスト動作","tone":"","speechKind":"speech","phrase":"テスト","phraseKind":"other","uncertainty":""}]}
 class FakeGemini:
     model=m.MODEL
     def __init__(self,fail=False): self.fail=fail
@@ -43,6 +43,14 @@ class TestPipeline(unittest.TestCase):
         self.assertIn("文字数超過",out["evidence"][0]["uncertainty"])
         self.assertTrue(any("model_uncertainty" in g["reasons"] for g in out["gaps"]))
         self.assertFalse(out["evidence"][0]["phrase"])
+
+    def test_screen_label_requires_actual_name_field(self):
+        w=m.windows(645)[0]
+        raw=result(w)
+        raw["evidence"][0].pop("speakerScreenLabel")
+        evidence=m.validate_result(raw,w)["evidence"][0]
+        self.assertEqual(evidence["speakerBasis"],"unclear")
+        self.assertFalse(evidence["phrase"])
 
     def test_full_and_failed_inventory(self):
         old={"videos":[video("oldvideo123")]}

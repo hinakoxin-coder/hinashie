@@ -26,7 +26,7 @@ PILOT = "-RXnJy-lTLQ"
 MODEL = "gemini-helium"
 FALLBACK_MODEL = "gemini-3.8-flash"
 LITE_MODEL = "gemini-3.5-flash-lite"
-VERSION = "2026-12-28-v8"
+VERSION = "2026-12-28-v9"
 VIDEO_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
 CATEGORIES = {
     "hatsuboshi": r"初星コミュ|初星編|初星学園コミュ",
@@ -290,7 +290,7 @@ def build_prompt(video, w, recheck=False):
     hint=f"以前の発言区間（相対秒）{hints}。実際の音声と画面に合う範囲だけ時刻を再利用。異なる場合は映像を優先。" if hints else ""
     return f"""学園アイドルマスターのコミュの根拠を抽出する。これは {w['clipStartSec']}〜{w['clipEndSec']} 秒の映像と音声。
 対象はクリップ内相対秒 {w['startSec']-off}〜{w['endSec']-off}、周辺3秒は話の文脈だけ。{hint}
-前提（ユーザー提供の整理方針）：初星コミュと親愛度コミュは別世界線。初星学園の入学から翌冬までの1年間には夏・冬のHIFがある。イベント・サポートは同年の出来事として扱うが、特定の世界線・季節・順番は描写が裏付ける場合のみ記載。楽曲も所属する世界線は推定しない。動画投稿日は作中時間ではない。回想・劇中劇・内心と現時点の出来事を分離。要旨には解析状況、字幕、読み取り方法や確度を書かず、それらは専用項目へ。
+前提（ユーザー提供の整理方針）：初星コミュと親愛度コミュは別世界線。初星学園の入学から翌冬までの1年間には夏・冬のHIFがある。イベント・サポートは同年の出来事として扱うが、特定の世界線・季節・順番は描写が裏付ける場合のみ記載。楽曲も所属する世界線は推定しない。実装日は通常の時系列の目安だが動画投稿日は実装日と区別。親愛度STEP1は初公演、STEP2はNIA、STEP3は夏のHIF、STEP4は冬のHIF。イベント・サポートは会話の季節や大会への言及から時期を判断できる場合のみ記録。回想・劇中劇・内心と現時点の出来事を分離。要旨には解析状況、字幕、読み取り方法や確度を書かず、それらは専用項目へ。
 自由記述は全て日本語。paraphraseは発言内容の短い要旨とし、台詞の原文を引用しない。coverage.missingDetailとuncertaintyは実際の欠落・読めない文字・矛盾だけを記入し、問題がなければ必ず空文字。場面の説明や要約はここに書かない。
 必ず相対秒（クリップ冒頭0秒）で記録。coverageは正確に次の区間を全て返す: {expected}。
 最優先は考察や人物像の編集ではなく、後から他の視点でも使える観察記録を蓄積すること。重要そうな発言だけを選ばず、画面の台詞欄が切り替わるたび、発言・反応・独白・選択肢・ナレーションを時刻順に別々の根拠として残す。同じ話者の連続した異なる発言もまとめない。音声のみの発言も別に記録する。映像の名前表示・セリフ欄・表情・動作と音声を照合。
@@ -528,7 +528,7 @@ def validate_result(raw,w):
              ("wordingBasis",EVIDENCE_SCHEMA["properties"]["wordingBasis"]["enum"]),
              ("speechKind",EVIDENCE_SCHEMA["properties"]["speechKind"]["enum"])):
             out[field]=e.get(field) if e.get(field) in enum else enum[-1]
-        if "speakerScreenLabel" in e:
+        if "speakerScreenLabel" in e or out["speakerBasis"]=="screen_label":
             raw_label=clean_text(e.get("speakerScreenLabel"),50)
             if raw_label:out["speakerScreenLabel"]=raw_label
             if out["speakerBasis"]=="screen_label" and (not raw_label or "".join(raw_label.split())!="".join(out["speaker"].split())):
@@ -646,14 +646,17 @@ def check_speakers(extracted,people):
         gap={"startSec":e["startSec"],"endSec":e["endSec"],"reasons":["unresolved_speaker"]}
         if gap not in extracted["gaps"]: extracted["gaps"].append(gap)
 
-def prefer_retry(prior,new):
+def prefer_retry(prior,new,people=()):
     if not prior.get("coverage"):return True
     # Preserve prior evidence when a retry is empty, less complete, or loses an excerpt.
     before=prior.get("evidence",[])
     after=new.get("evidence",[])
     if before and not after:return False
+    def same(a,b):
+        if a==b:return True
+        return bool(a and b and any(a in [p["name"],*p.get("aliases",[])] and b in [p["name"],*p.get("aliases",[])] for p in people))
     for e in before:
-        if e.get("identityCorrection") and not any(x.get("speaker")==e.get("speaker") and x.get("target")==e.get("target") and x["startSec"]<e["endSec"] and x["endSec"]>e["startSec"] and (x.get("identityCorrection") or x.get("speakerBasis")=="screen_label") for x in after):
+        if e.get("identityCorrection") and not any(same(x.get("speaker"),e.get("speaker")) and (not e.get("target") or same(x.get("target"),e.get("target"))) and x["startSec"]<e["endSec"] and x["endSec"]>e["startSec"] and (x.get("identityCorrection") or (x.get("speakerBasis")=="screen_label" and x.get("speakerScreenLabel"))) for x in after):
             return False
     def samples(events):return sum(bool(e.get("phrase")) and not e.get("reviewHold") for e in events)
     if samples(after)<samples(before):return False
@@ -716,6 +719,16 @@ def run(root, youtube, gemini, *, max_requests=None, max_seconds=MAX_DAY_SECONDS
             write(inv_path,inv); report["inventoryStatus"]=inv["scan"]["status"]; report["videoCount"]=len(inv["videos"])
         else:
             inv=old; report["inventoryStatus"]="missing_youtube_key"
+        # Apply source-scoped corrections to saved observations before queue selection.
+        rules=read(root/"identity-corrections.json",{}).get("rules",[])
+        for p in sorted((root/"drafts").glob("*.json")):
+            d=read(p,{})
+            if not any(r["videoId"]==d.get("videoId") for r in rules):continue
+            before=json.dumps(d,sort_keys=True,ensure_ascii=False)
+            for w in d.get("windows",{}).values():
+                if "evidence" in w and "gaps" in w:apply_identity_corrections(w,d["videoId"],rules)
+            if json.dumps(d,sort_keys=True,ensure_ascii=False)!=before:
+                draft_status(d);write(p,d)
         if not gemini:
             report["analysisStatus"]="not_enabled_or_key_missing"; return report
         if report["inventoryStatus"]!="complete":
@@ -728,7 +741,8 @@ def run(root, youtube, gemini, *, max_requests=None, max_seconds=MAX_DAY_SECONDS
         report["mainStoryActive"]=active_main
         rows.sort(key=lambda v:progress_key(root,v))
         tasks=[]; deferred=[]; upgrades=[]; recoveries=[]
-        protected={ref["id"] for n in read(root/"knowledge-notes.json",{}).get("entries",[]) for ref in n["evidenceRefs"]}
+        knowledge=read(root/"knowledge-notes.json",{})
+        protected={ref["id"] for n in knowledge.get("entries",[])+knowledge.get("episodeEntries",[]) for ref in n["evidenceRefs"]}
         for v in rows:
             if not smoke and v["category"]=="hatsuboshi" and active_main!="" and v["videoId"]!=active_main:
                 deferred.append({"videoId":v["videoId"],"reason":"earlier_main_story_pending"});continue
@@ -777,9 +791,9 @@ def run(root, youtube, gemini, *, max_requests=None, max_seconds=MAX_DAY_SECONDS
             tasks=fair_order(tasks,min(max_requests or 6,6))
             # Fill provider holes from the first slot; leave room for ordinary
             # work so a persistently failing source cannot block every batch.
-            recoveries.sort(key=lambda t:read(t[2],{})["windows"][str(t[3]["startSec"])]["attempts"][-1].get("at",""))
+            recoveries.sort(key=lambda t:read(t[2],{})["windows"][str(t[3]["startSec"])] .get("attempts",[{}])[-1].get("at",""))
             tasks=interleave(tasks,recoveries,4,first=0)
-            tasks=interleave(tasks,upgrades,6,first=1 if tasks else 0)
+            tasks=interleave(tasks,upgrades,12,first=1 if tasks else 0)
             report["recoveryWindows"]=len(recoveries)
         report["queuedWindows"]=len(tasks); report["deferred"]=deferred
         if smoke: tasks=tasks[:1]
@@ -821,7 +835,7 @@ def run(root, youtube, gemini, *, max_requests=None, max_seconds=MAX_DAY_SECONDS
                 if upgrade:
                     extracted=supplement(prior,extracted,v["videoId"],protected)
                     improved=extracted["evidence"]!=prior["evidence"]
-                else:improved=prefer_retry(prior,extracted)
+                else:improved=prefer_retry(prior,extracted,people)
                 if not improved:
                     attempt["status"]="retry_not_improved"
                     merged=dict(prior)
