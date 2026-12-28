@@ -423,4 +423,26 @@ class TestPipeline(unittest.TestCase):
             for key in ["status","evidence","gaps","wordingVersion"]:
                 self.assertEqual(out[key],old[key])
 
+    def test_main_story_priority_and_supplemental_metadata(self):
+        class Sources(FakeYT):
+            def get(self,resource,**params):
+                if resource=="videos" and params.get("id")==",".join(m.MAIN_SOURCES):
+                    return {"items":[{"id":vid,"snippet":{"title":title,"channelId":"other-public-channel"},
+                        "contentDetails":{"duration":"PT2M"},"status":{"privacyStatus":"public"}} for vid,title in
+                        [("Jf60QjzKNMM","初星コミュ 第1章～第3章 一挙配信"),("CTPvlF7ZhZU","初星コミュ ４章１～５話")]]}
+                return super().get(resource,**params)
+        rows=m.inventory_scan(Sources(),{"videos":[]})["videos"]
+        first,second=list(m.MAIN_SOURCES)
+        self.assertTrue(all(m.commu_candidate(v) for v in rows if v["videoId"] in m.MAIN_SOURCES))
+        late={**video("12345678901",120),"title":"初星コミュ 第４章１６～２０話","category":"hatsuboshi"}
+        self.assertEqual(m.main_order(late),(4,16))
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            self.assertIsNone(m.main_gate(root,[late]))
+            self.assertEqual(m.main_gate(root,[v for v in rows if v["videoId"]!=second]+[late]),first)
+            m.write(root/"drafts"/(first+".json"),{"windows":{str(w["startSec"]):{"coverage":[1]} for w in m.windows(120)}})
+            self.assertEqual(m.main_gate(root,rows+[late]),second)
+            m.write(root/"drafts"/(second+".json"),{"windows":{str(w["startSec"]):{"coverage":[1]} for w in m.windows(120)}})
+            self.assertEqual(m.main_gate(root,rows+[late]),late["videoId"])
+
 if __name__=="__main__":unittest.main()

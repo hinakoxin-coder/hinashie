@@ -16,6 +16,7 @@ import re
 import sys
 import urllib.error
 import urllib.parse
+import unicodedata
 import urllib.request
 from zoneinfo import ZoneInfo
 
@@ -35,6 +36,30 @@ CATEGORIES = {
     "support": r"サポートコミュ|サポートカード|サポカ.*コミュ",
 }
 PRIORITY = ("event","affection","music","support","hatsuboshi")
+# Explicit public full-story sources supplement the usual uploads channel.
+MAIN_SOURCES = {
+    "Jf60QjzKNMM": (1, 1, r"第1章.*第3章"),
+    "CTPvlF7ZhZU": (4, 1, r"4章\s*1\s*[~～〜-]\s*5話"),
+}
+def main_order(v):
+    if v.get("category")!="hatsuboshi":return (999,999)
+    if v["videoId"] in MAIN_SOURCES:return MAIN_SOURCES[v["videoId"]][:2]
+    title=unicodedata.normalize("NFKC",v.get("title",""))
+    m=re.search(r"(\d+)\s*章\s*(\d+)?",title)
+    return (int(m[1]),int(m[2] or 1)) if m else (998,998)
+
+def main_gate(root,rows):
+    # Keep later chapters already collected, but advance new main-story work in order.
+    available={v["videoId"]:v for v in rows}
+    ordered={v["videoId"]:v for v in rows if v["category"]=="hatsuboshi"}
+    for vid in MAIN_SOURCES:ordered.setdefault(vid,{"videoId":vid,"category":"hatsuboshi"})
+    for v in sorted(ordered.values(),key=main_order):
+        if v["videoId"] not in available:return None
+        d=read(root/"drafts"/(v["videoId"]+".json"),{})
+        if any(not d.get("windows",{}).get(str(w["startSec"]),{}).get("coverage") for w in windows(v["durationSeconds"])):
+            return v["videoId"]
+    return ""
+
 CLIP_PATTERN = re.compile(r"切り抜き|shorts|ショート(?:動画|切り抜き)?|パロディ|名場面|反応集|ボイスまとめ|ホーム会話|カワイイところ|かわいいところ",re.I)
 MAX_DAY_SECONDS = 28800
 WINDOW = 60
@@ -164,6 +189,7 @@ def interleave(primary,secondary,stride,first=None):
     return combined
 
 def progress_key(root,v):
+    if v["category"]=="hatsuboshi":return (PRIORITY.index(v["category"]),*main_order(v))
     d=read(root/"drafts"/(v["videoId"]+".json"),{})
     missing=v["durationSeconds"]-(d.get("processedSeconds") or 0)
     # Finish short tails of started videos before starting more in that category.
@@ -217,6 +243,19 @@ def inventory_scan(api, previous):
             scan["playlistMatched"]=playlist_categories(api,records)
             scan["playlistStatus"]="complete"
         except (ApiFailure,KeyError,IndexError,TypeError):scan["playlistStatus"]="unavailable"
+        try:
+            details=api.get("videos",part="snippet,contentDetails,status",id=",".join(MAIN_SOURCES))
+            for item in details["items"]:
+                vid=item["id"]
+                if vid not in MAIN_SOURCES:continue
+                sn=item["snippet"]; title=sn["title"]; duration=seconds(item["contentDetails"].get("duration"))
+                if not re.search(MAIN_SOURCES[vid][2],unicodedata.normalize("NFKC",title)) or item["status"].get("privacyStatus")!="public" or not duration:continue
+                records[vid]={**records.get(vid,{}),"videoId":vid,"url":"https://www.youtube.com/watch?v="+vid,
+                    "title":title,"category":"hatsuboshi","publishedAt":sn.get("publishedAt"),"durationSeconds":duration,
+                    "availability":"public","metadataStatus":"youtube_api","possibleClip":False,"sourceChannelId":sn.get("channelId"),
+                    "lastSeenAt":scan["scannedAt"]}
+            scan["mainStorySources"]=sum(records.get(vid,{}).get("availability")=="public" for vid in MAIN_SOURCES)
+        except (ApiFailure,KeyError,IndexError,TypeError):scan["mainStorySources"]=0
         for row in records.values():row["commuEligible"]=bool(commu_candidate(row))
     except (ApiFailure, KeyError, IndexError, TypeError) as exc:
         scan["reason"] = str(exc) if isinstance(exc,ApiFailure) else "unexpected_youtube_response"
@@ -251,6 +290,7 @@ def build_prompt(video, w, recheck=False):
     hint=f"以前の発言区間（相対秒）{hints}。実際の音声と画面に合う範囲だけ時刻を再利用。異なる場合は映像を優先。" if hints else ""
     return f"""学園アイドルマスターのコミュの根拠を抽出する。これは {w['clipStartSec']}〜{w['clipEndSec']} 秒の映像と音声。
 対象はクリップ内相対秒 {w['startSec']-off}〜{w['endSec']-off}、周辺3秒は話の文脈だけ。{hint}
+前提（ユーザー提供の整理方針）：初星コミュと親愛度コミュは別世界線。初星学園の入学から翌冬までの1年間には夏・冬のHIFがある。イベント・サポートは同年の出来事として扱うが、特定の世界線・季節・順番は描写が裏付ける場合のみ記載。楽曲も所属する世界線は推定しない。動画投稿日は作中時間ではない。回想・劇中劇・内心と現時点の出来事を分離。要旨には解析状況、字幕、読み取り方法や確度を書かず、それらは専用項目へ。
 自由記述は全て日本語。paraphraseは発言内容の短い要旨とし、台詞の原文を引用しない。coverage.missingDetailとuncertaintyは実際の欠落・読めない文字・矛盾だけを記入し、問題がなければ必ず空文字。場面の説明や要約はここに書かない。
 必ず相対秒（クリップ冒頭0秒）で記録。coverageは正確に次の区間を全て返す: {expected}。
 映像の名前表示・セリフ欄・表情・動作と音声を照合。各発言や描写の要旨を細かく分ける。
@@ -619,7 +659,7 @@ def run(root, youtube, gemini, *, max_requests=None, max_seconds=MAX_DAY_SECONDS
             "inventoryStatus":"not_run","analysisStatus":"not_run","attempted":0,"saved":0,"errors":[]}
     if gemini: report["model"]=gemini.model
     try:
-        if not refresh and old.get("scan",{}).get("status")=="complete" and old["scan"].get("quotaDate")==quota_day:
+        if not refresh and old.get("scan",{}).get("status")=="complete" and old["scan"].get("quotaDate")==quota_day and (not youtube or "mainStorySources" in old["scan"]):
             inv=old; report["inventoryStatus"]="complete"; report["videoCount"]=len(inv["videos"])
         elif youtube:
             inv=inventory_scan(youtube,old)
@@ -635,10 +675,14 @@ def run(root, youtube, gemini, *, max_requests=None, max_seconds=MAX_DAY_SECONDS
         report["eligibleVideoCount"]=len(rows)
         report["excludedVideoCount"]=len(inv["videos"])-len(rows)
         if smoke: rows=[v for v in rows if v["videoId"]==PILOT]
+        active_main=main_gate(root,rows) if not smoke else ""
+        report["mainStoryActive"]=active_main
         rows.sort(key=lambda v:progress_key(root,v))
         tasks=[]; deferred=[]; upgrades=[]; recoveries=[]
         protected={ref["id"] for n in read(root/"knowledge-notes.json",{}).get("entries",[]) for ref in n["evidenceRefs"]}
         for v in rows:
+            if not smoke and v["category"]=="hatsuboshi" and active_main!="" and v["videoId"]!=active_main:
+                deferred.append({"videoId":v["videoId"],"reason":"earlier_main_story_pending"});continue
             p=root/"drafts"/(v["videoId"]+".json")
             d=read(p,empty_draft(v))
             if d["durationSeconds"]!=v["durationSeconds"]:

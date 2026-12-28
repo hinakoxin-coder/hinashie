@@ -131,6 +131,13 @@
   const usable=r=>!r.reviewHold&&r.verification!=="disputed"&&!["conflict","unclear"].includes(r.wordingBasis);
   const byTime=(a,b)=>a.startSec-b.startSec||a.endSec-b.endSec;
   const shortTitle=title=>title.replace(/【学マス】|【初星コミュ】/g,"").replace(/(?:楽曲)?コミュまとめ\s*$|全話まとめ\s*$/,"").trim()||title;
+  const world=category=>category==="hatsuboshi"?"main":category==="affection"?"affection":"other";
+  const worldLabel=key=>({main:"初星の世界線",affection:"親愛度の世界線",other:"関連コミュ・世界線未確定",mixed:"複数の世界線・関連コミュ"})[key];
+  function chapterOrder(b){
+    if(b.sourceVideoId==="Jf60QjzKNMM")return 1000;
+    const m=(b.title||"").normalize("NFKC").match(/(\d+)\s*章\s*(\d+)?/);
+    return m?Number(m[1])*1000+Number(m[2]||1):99999;
+  }
   function organize(catalog,people,index,analysis,drafts,eligibleIds){
     const all=byId(people.characters), books=new Map(), rowMap=new Map(), rows=[];
     const register=(meta,manual)=>books.set(meta.sourceVideoId,{...meta,manual,rows:[],notes:[],cast:new Set([...(meta.characterIds||[]),...(meta.mentionedIds||[])])});
@@ -155,7 +162,8 @@
     for(const n of analysis?.entries??[]){
       if(!n.evidenceRefs?.length||!n.evidenceRefs.every(ref=>ref.fingerprint&&rowMap.get(ref.id)?.fingerprint===ref.fingerprint&&usable(rowMap.get(ref.id))))continue;
       const refs=n.evidenceRefs.map(ref=>rowMap.get(ref.id));
-      const item={...n,refs};
+      const worlds=[...new Set(refs.map(r=>world(r.category)))];
+      const item={...n,refs,world:worlds.length===1?worlds[0]:"mixed"};
       notes.push(item);
       for(const v of new Set(refs.map(r=>r.videoId)))books.get(v).notes.push(item);
     }
@@ -182,10 +190,10 @@
     }
     return slots.flatMap((slot,i)=>slot.length?[{part:i,row:slot.sort((a,b)=>score(b)-score(a))[0]}]:[]);
   }
-  function perspective(lib,id){
-    const notes=lib.notes.filter(n=>n.characterIds.includes(id)), sources=[], pairs=new Map();
+  function perspective(lib,id,selected="all"){
+    const notes=lib.notes.filter(n=>n.characterIds.includes(id)&&(selected==="all"||n.world===selected)), sources=[], pairs=new Map();
     for(const b of lib.books.values()){
-      if(!b.cast.includes(id))continue;
+      if(!b.cast.includes(id)||(selected!=="all"&&world(b.category)!==selected))continue;
       const rows=b.rows.filter(r=>rowPeople(r).includes(id));
       const spoken=rows.filter(r=>isSpeech(r)&&r.speakerId===id);
       sources.push({book:b,rows,spoken});
@@ -203,5 +211,5 @@
     }
     return {notes,sources,spoken:sources.flatMap(x=>x.spoken),pairs:[...pairs.values()].sort((a,b)=>b.videos.size-a.videos.size||b.out.length+b.in.length-a.out.length-a.in.length)};
   }
-  return Object.freeze({isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
+  return Object.freeze({world,worldLabel,chapterOrder,isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
 });

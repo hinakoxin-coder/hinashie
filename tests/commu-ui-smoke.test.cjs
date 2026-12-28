@@ -22,6 +22,7 @@ async function render(query="",fixtures={}){
   const app=new Element("main");app.id="commu-app";
   const document={title:"",createElement:t=>new Element(t),getElementById:id=>app.walk().find(el=>el.id===id)};
   const context={document,window:{CommuModel:M},URLSearchParams,location:{search:query,hash:""},fetch:async raw=>{const p=raw.split("?")[0];return {ok:true,json:async()=>Object.hasOwn(fixtures,p)?fixtures[p]:JSON.parse(fs.readFileSync(path.join(dir,p),"utf8"))}},requestAnimationFrame:fn=>fn()};
+  vm.runInNewContext(fs.readFileSync(path.join(dir,"cast-directory.js"),"utf8"),context);
   vm.runInNewContext(source,context);
   for(let i=0;i<5;i++)await new Promise(resolve=>setImmediate(resolve));
   return {app,document};
@@ -240,4 +241,25 @@ test("a person can compare works by role and open later excerpts within the same
   assert.ok(person.textContent.includes("この条件の記録はまだありません"));
   pick("本人のセリフ");
   assert.ok(person.textContent.includes("このコミュの該当箇所 · 3件"));
+});
+
+test("world filters, icon-based speakers and grouped first reference",async()=>{
+  const {app}=await render("?character=temari");
+  const tabs=cls(app,"story-pick");
+  assert.ok(tabs.some(x=>x.href?.endsWith("&world=main")));
+  assert.ok(tabs.some(x=>x.href?.endsWith("&world=affection")));
+  const cards=cls(app,"story-insight");
+  assert.ok(cards.some(c=>cls(c,"story-source").length>0));
+  for(const c of cards){
+    const refs=cls(c,"story-source");
+    const urls=refs.map(r=>r.walk().find(x=>x.className==="story-source-link").href.split("#")[0]);
+    assert.equal(new Set(urls).size,urls.length);
+  }
+  const {app:search}=await render("?view=knowledge&person=temari");
+  assert.ok(cls(search,"commu-person-chip").some(x=>x.walk().some(i=>i.tagName==="img"&&i.src.includes("tier-assets/"))));
+  const lib=M.organize({episodes:[]},{characters:[{id:"a"}]},{
+    rows:["hatsuboshi","affection"].map((category,i)=>({id:"r"+i,videoId:"v"+i,title:category,startSec:0,endSec:4,speakerId:"a",targetIds:[],mentionedIds:[],category,text:"確認",fingerprint:"1"}))
+  },{entries:[]},["hatsuboshi","affection"].map((category,i)=>({videoId:"v"+i,title:category,category,processedSeconds:60,durationSeconds:100})),new Set(["v0","v1"]));
+  assert.equal(M.perspective(lib,"a","main").sources.length,1);
+  assert.equal(M.perspective(lib,"a","affection").sources.length,1);
 });
