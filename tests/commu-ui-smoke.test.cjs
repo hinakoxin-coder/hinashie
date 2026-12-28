@@ -245,11 +245,10 @@ test("a person can compare works by role and open later excerpts within the same
   assert.ok(person.textContent.includes("このコミュの該当箇所 · 3件"));
 });
 
-test("world filters, icon-based speakers and grouped first reference",async()=>{
+test("encyclopedia navigation, icon-based speakers and grouped first reference",async()=>{
   const {app}=await render("?character=temari");
-  const tabs=cls(app,"story-pick");
-  assert.ok(tabs.some(x=>x.href?.endsWith("&world=main")));
-  assert.ok(tabs.some(x=>x.href?.endsWith("&world=affection")));
+  assert.equal(cls(app,"wiki-toc").length,1);
+  assert.ok(!app.walk().some(x=>x.href?.includes("&world=")));
   const cards=cls(app,"story-insight");
   assert.ok(cards.some(c=>cls(c,"story-source").length>0));
   for(const c of cards){
@@ -278,15 +277,15 @@ test("corrected Shuka profile and old URL use the tier icon; erroneous character
   assert.ok(!app.textContent.includes("詩花"));
 });
 
-test("mutual perspectives show both directional summaries, context and world filter",async()=>{
+test("mutual perspectives show both directional summaries and source context",async()=>{
   const {app}=await render("?view=relationships&from=saki&to=misuzu");
   const cards=cls(app,"story-direction");
   assert.equal(cards.length,2);
   assert.match(cards[0].textContent,/睡眠前/);
   assert.match(cards[1].textContent,/昼寝/);
   assert.match(app.textContent,/海奏ララバイの制作相談/);
-  const world=cls(app,"story-select")[2];world.value="main";world.listeners.change();
-  assert.doesNotMatch(app.textContent,/睡眠前に聴き/);
+  assert.equal(cls(app,"story-select").length,2);
+  assert.doesNotMatch(app.textContent,/世界線/);
 });
 test("address matrix uses provenance and filter, never invents empty cells",async()=>{
   const {app}=await render("?view=addresses&from=kanae&to=china");
@@ -295,4 +294,16 @@ test("address matrix uses provenance and filter, never invents empty cells",asyn
   assert.match(app.textContent,/要旨由来・原文未確認/);
   const filter=cls(app,"story-select")[0];filter.value="saki";filter.listeners.change();
   assert.ok(!app.textContent.includes("お嬢様"));
+});
+
+test("community outline is sourced, rejects stale fingerprints and shows separate character analysis",async()=>{
+  const data=JSON.parse(fs.readFileSync(path.join(dir,"commu","knowledge-notes.json")));
+  const {app}=await render("?commu=music-misuzu-kaisou-lullaby");
+  assert.ok(cls(app,"wiki-scene").length>=2);
+  assert.match(app.textContent,/眠りに寄り添う曲を作りたい/);
+  assert.match(app.textContent,/整理済みの場面のみ/);
+  const entry=data.episodeEntries.find(n=>n.id==="lullaby-purpose");
+  entry.evidenceRefs[0].fingerprint="stale";
+  const invalid=(await render("?commu=music-misuzu-kaisou-lullaby",{"commu/knowledge-notes.json":data})).app;
+  assert.doesNotMatch(invalid.textContent,/眠りに寄り添う曲を作りたい/);
 });

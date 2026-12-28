@@ -140,7 +140,7 @@
   }
   function organize(catalog,people,index,analysis,drafts,eligibleIds){
     const all=byId(people.characters), books=new Map(), rowMap=new Map(), rows=[];
-    const register=(meta,manual)=>books.set(meta.sourceVideoId,{...meta,manual,rows:[],notes:[],cast:new Set([...(meta.characterIds||[]),...(meta.mentionedIds||[])])});
+    const register=(meta,manual)=>books.set(meta.sourceVideoId,{...meta,manual,rows:[],notes:[],article:[],cast:new Set([...(meta.characterIds||[]),...(meta.mentionedIds||[])])});
     for(const ep of catalog.episodes)register(ep,true);
     const sources=new Map(drafts.map(d=>[d.videoId,d]));
     for(const source of index?.rows??[]){
@@ -167,9 +167,17 @@
       notes.push(item);
       for(const v of new Set(refs.map(r=>r.videoId)))books.get(v).notes.push(item);
     }
+    // A community article is grounded exclusively in its own video. Never infer
+    // complete coverage from a short synopsis or a related character note.
+    for(const n of analysis?.episodeEntries??[]){
+      if(!nonempty(n.title)||!nonempty(n.summary)||!books.has(n.videoId)||!n.evidenceRefs?.length)continue;
+      const refs=n.evidenceRefs.map(ref=>rowMap.get(ref.id));
+      if(!refs.every((r,i)=>r&&r.videoId===n.videoId&&r.fingerprint===n.evidenceRefs[i].fingerprint&&usable(r)&&r.ambiguity!=="high"&&!r.identityCorrection))continue;
+      books.get(n.videoId).article.push({...n,refs,startSec:Math.min(...refs.map(r=>r.startSec))});
+    }
     for(const [id,b] of books){
       if(!b.manual&&!b.rows.length){books.delete(id);continue;}
-      b.rows.sort(byTime);
+      b.rows.sort(byTime);b.article.sort((a,b)=>a.startSec-b.startSec);
       b.cast=[...b.cast].sort((x,y)=>b.rows.filter(r=>r.speakerId===y).length-b.rows.filter(r=>r.speakerId===x).length);
       b.processedSeconds=sources.get(id)?.processedSeconds||0;
       b.keyIds=new Set(b.notes.flatMap(n=>n.refs.map(r=>r.id)));
@@ -239,9 +247,11 @@
       for(const r of refs){
         if(selected!=="all"&&world(r.category)!==selected)continue;
         const key=[from,to,form].join("|");
-        if(!forms.has(key))forms.set(key,{from,to,form,basis,refs:[]});
+        if(!forms.has(key))forms.set(key,{from,to,form,basis,refs:[],evidence:[]});
         const item=forms.get(key);if(basis==="screen")item.basis=basis;
         if(!item.refs.some(x=>x.id===r.id))item.refs.push(r);
+        const old=item.evidence.find(x=>x.row.id===r.id);
+        if(!old)item.evidence.push({row:r,basis});else if(basis==="screen")old.basis="screen";
       }
     };
     for(const n of lib.notes)for(const a of n.addressForms||[]){

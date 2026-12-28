@@ -1775,5 +1775,299 @@
       "reviewStatus": "candidate",
       "context": "以前一緒に過ごした思い出と、再び遊ぶ予定についての会話。"
     }
+  ],
+  "episodeEntries": [
+    {
+      "id": "lullaby-purpose",
+      "videoId": "-RXnJy-lTLQ",
+      "title": "眠りに寄り添う曲を作りたい",
+      "summary": "次の段階に向けた新曲の相談で、美鈴は咲季やファンが既存曲を眠る前に聴くことを話し、聴く人の眠りに寄り添う曲を望む。",
+      "evidenceRefs": [
+        {
+          "id": "episode:music-misuzu-kaisou-lullaby:e01",
+          "fingerprint": "046eea4262eb08f7"
+        },
+        {
+          "id": "episode:music-misuzu-kaisou-lullaby:e02",
+          "fingerprint": "090cb0ae86b5dba8"
+        },
+        {
+          "id": "episode:music-misuzu-kaisou-lullaby:e03",
+          "fingerprint": "9cd58935244a44e6"
+        },
+        {
+          "id": "episode:music-misuzu-kaisou-lullaby:e04",
+          "fingerprint": "298083c436753b1f"
+        }
+      ],
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "lullaby-finish",
+      "videoId": "-RXnJy-lTLQ",
+      "title": "完成した曲への思い",
+      "summary": "新曲に手応えを感じ、これまでの代表曲に並ぶ特別な曲と受け止める。ファンを安らかな眠りへ導く意思を語る。",
+      "evidenceRefs": [
+        {
+          "id": "episode:music-misuzu-kaisou-lullaby:e09",
+          "fingerprint": "aa46460891716ace"
+        },
+        {
+          "id": "episode:music-misuzu-kaisou-lullaby:e10",
+          "fingerprint": "8dbb1afd219ec735"
+        },
+        {
+          "id": "episode:music-misuzu-kaisou-lullaby:e11",
+          "fingerprint": "e548a5e313903523"
+        }
+      ],
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "kanae-address",
+      "videoId": "mi8mQI31Xi0",
+      "title": "学園での呼び方",
+      "summary": "千奈は学園では名前で呼んで構わないと伝える。香名江は長年の習慣から呼び捨てに抵抗があり、これまでの呼称を使う許可を求める。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:600:0",
+          "fingerprint": "c63a3a901e6b9ed5"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:600:1",
+          "fingerprint": "dab44ca2191e21ab"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:600:2",
+          "fingerprint": "c6876ee0207da5f5"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:600:3",
+          "fingerprint": "930366c84d492b1c"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:600:4",
+          "fingerprint": "cf9b9c79dbf6f2d5"
+        }
+      ],
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "kanae-interests",
+      "videoId": "mi8mQI31Xi0",
+      "title": "自分自身の好みを問われて",
+      "summary": "香名江は自身の好みや趣味をすぐには挙げられず、休日の活動や学んだことも多くが千奈に関わると説明する。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:1020:0",
+          "fingerprint": "8fb4768c84e1000e"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1020:1",
+          "fingerprint": "38f8310f2911bd23"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1020:3",
+          "fingerprint": "a7ed7fb4af438d02"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1020:4",
+          "fingerprint": "f261d561e0eb6ec8"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1020:5",
+          "fingerprint": "a2aebfb1b41c4f53"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1020:6",
+          "fingerprint": "2be528bbdbccdcd6"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1020:8",
+          "fingerprint": "9c41e31c7bdb8e9b"
+        }
+      ],
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "kanae-stage",
+      "videoId": "mi8mQI31Xi0",
+      "title": "千奈と同じ舞台への憧れ",
+      "summary": "香名江は千奈と同じ景色を見たいと願う一方、その願いを自分で戒める。同じステージに立つ夢に動揺する場面もある。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:2040:0",
+          "fingerprint": "f10d82c6403c3ae1"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2040:4",
+          "fingerprint": "d9ea78b744965508"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2460:3",
+          "fingerprint": "1c2201c5570bcfbe"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2520:0",
+          "fingerprint": "5b881bd2fe8180a9"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2520:1",
+          "fingerprint": "0fff499f6330f91b"
+        }
+      ],
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "kanae-success",
+      "videoId": "mi8mQI31Xi0",
+      "title": "合格の報告と次の目標",
+      "summary": "合格を報告した香名江はステージが楽しかったと千奈に伝え、より大きな会場でライブを披露したいと誓う。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:3600:0",
+          "fingerprint": "913aed79ba2600cf"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:1",
+          "fingerprint": "2b15859381c9f7b5"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:2",
+          "fingerprint": "3bb351abcb5c1f13"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:4",
+          "fingerprint": "915bff1ebba5ba56"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:6",
+          "fingerprint": "646f190cbed76203"
+        }
+      ],
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "perfume-offer",
+      "videoId": "qaJrhLL_dro",
+      "title": "香水コラボの提案",
+      "summary": "三人で香水のコラボ企画を行う話が持ち上がる。共演に対するためらいが語られ、競い合う関係もその理由として挙げられる。",
+      "evidenceRefs": [
+        {
+          "id": "draft:qaJrhLL_dro:300:1",
+          "fingerprint": "9beb27dad4ec5c6c"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:300:3",
+          "fingerprint": "902fb43e0b61a440"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:300:9",
+          "fingerprint": "ea2bb2b515c67c4f"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:300:11",
+          "fingerprint": "635ae06dfa73b1be"
+        }
+      ],
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "perfume-concept",
+      "videoId": "qaJrhLL_dro",
+      "title": "香りを伝える表現を考える",
+      "summary": "映像だけでは伝わらない香りを想像してもらう方法が議論される。咲季は相談を促し、リーダーも一人で考え込まずに香水の印象を共有する。",
+      "evidenceRefs": [
+        {
+          "id": "draft:qaJrhLL_dro:600:5",
+          "fingerprint": "10c8cab294ebb643"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:600:6",
+          "fingerprint": "3a3a42ac403e87b5"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:660:3",
+          "fingerprint": "b3fbbb473b889bc7"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:660:4",
+          "fingerprint": "506471cd16b6bd8f"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:660:5",
+          "fingerprint": "8423e4d410c6d9aa"
+        }
+      ],
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "yearend-kotone",
+      "videoId": "YN9CA0t0X4g",
+      "title": "ことねが星南の提案を断った理由",
+      "summary": "ことねは星南への憧れから入学した経緯と、星南の大切な時期を妨げたくない思いを語る。自力でH.I.F.に出られる実力を求めるが、星南はその思い込みを否定する。",
+      "evidenceRefs": [
+        {
+          "id": "draft:YN9CA0t0X4g:720:2",
+          "fingerprint": "ccbd9e7e1849a282"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:720:3",
+          "fingerprint": "cb7880d62fa9df7e"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:720:5",
+          "fingerprint": "db9036e205134b3a"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:780:2",
+          "fingerprint": "984a5cad5c8f2469"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:780:5",
+          "fingerprint": "26cbb58d4549893e"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:1",
+          "fingerprint": "3ee830ad420e6617"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:4",
+          "fingerprint": "2c44048333012352"
+        }
+      ],
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "yearend-graduation",
+      "videoId": "YN9CA0t0X4g",
+      "title": "卒業を前にした交流",
+      "summary": "副会長の卒業が近づくことに触れ、もっと一緒にレッスンしたかったという思いが語られる。対バンの提案も交わされる。",
+      "evidenceRefs": [
+        {
+          "id": "draft:YN9CA0t0X4g:1140:8",
+          "fingerprint": "e0de33ef3be57626"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:9",
+          "fingerprint": "8cd11997a95157ac"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:10",
+          "fingerprint": "a9bf9e11442e3455"
+        }
+      ],
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-28"
+    }
   ]
 }
