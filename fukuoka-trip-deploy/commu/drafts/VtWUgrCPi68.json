@@ -1,0 +1,1611 @@
+{
+  "schemaVersion": 1,
+  "videoId": "VtWUgrCPi68",
+  "title": "【学マス】SSRサポカ『みんなも読んでみてっ！』コミュまとめ",
+  "durationSeconds": 315,
+  "category": "support",
+  "url": "https://www.youtube.com/watch?v=VtWUgrCPi68",
+  "model": "gemini-3.5-flash-lite",
+  "parserVersion": "2026-12-28-v4",
+  "windows": {
+    "0": {
+      "startSec": 0,
+      "endSec": 60,
+      "clipStartSec": 0,
+      "clipEndSec": 63,
+      "coverage": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 1,
+          "endSec": 5,
+          "speaker": "花海咲季",
+          "target": "千奈、広、美鈴",
+          "mentioned": "千奈ちゃん、広ちゃん、美鈴ちゃん",
+          "scene": "寮の談話室",
+          "location": "寮",
+          "storyTime": "日中",
+          "paraphrase": "千奈、広、美鈴の三人の名前を笑いながら呼び上げる",
+          "visualCue": "笑顔で軽く身を乗り出す",
+          "tone": "機嫌良さそうに笑いを含んで話す",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "ふっふっふ……！",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 6,
+          "endSec": 12,
+          "speaker": "千奈",
+          "target": "花海咲季",
+          "mentioned": "花海さん",
+          "scene": "寮の談話室",
+          "location": "寮",
+          "storyTime": "日中",
+          "paraphrase": "花海が楽しそうな理由を尋ねる",
+          "visualCue": "首をかしげ、穏やかに微笑む",
+          "tone": "丁寧で親しげな尋ね口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 13,
+          "endSec": 19,
+          "speaker": "花海咲季",
+          "target": "全員",
+          "mentioned": "みんな",
+          "scene": "寮の談話室",
+          "location": "寮",
+          "storyTime": "日中",
+          "paraphrase": "みんなにおすすめの恋愛漫画を紹介しようと思うと伝える",
+          "visualCue": "胸元で両手を合わせ、誇らしげな表情",
+          "tone": "元気よく自信満々に語る",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 20,
+          "endSec": 24,
+          "speaker": "花海咲季",
+          "target": "全員",
+          "mentioned": "寮の部屋",
+          "scene": "寮の談話室",
+          "location": "寮",
+          "storyTime": "日中",
+          "paraphrase": "寮の部屋から単行本をたくさん持ってきたと自慢する",
+          "visualCue": "片手を高々と上げて見せる",
+          "tone": "得意げではしゃいだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 25,
+          "endSec": 26,
+          "speaker": "広",
+          "target": "花海咲季",
+          "mentioned": "花海",
+          "scene": "寮の談話室",
+          "location": "寮",
+          "storyTime": "日中",
+          "paraphrase": "花海がエっちな漫画を持ってきたと指摘する",
+          "visualCue": "腕組みをして少し呆れたような表情",
+          "tone": "落ち着いた冷静な語り口",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 27,
+          "endSec": 31,
+          "speaker": "花海咲季",
+          "target": "広",
+          "mentioned": "今日",
+          "scene": "寮の談話室",
+          "location": "寮",
+          "storyTime": "日中",
+          "paraphrase": "今日はセーフだと必死に弁解する",
+          "visualCue": "両手を振って慌てて否定する動作",
+          "tone": "焦って早口で弁明する",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 32,
+          "endSec": 38,
+          "speaker": "花海咲季",
+          "target": "全員",
+          "mentioned": "作品",
+          "scene": "寮の談話室",
+          "location": "寮",
+          "storyTime": "日中",
+          "paraphrase": "周囲に隠れて恋愛するドキドキする作品が多いと説明する",
+          "visualCue": "指先を合わせて少し恥ずかしそうにする",
+          "tone": "熱心に解説する口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 39,
+          "endSec": 42,
+          "speaker": "千奈",
+          "target": "花海咲季、篠澤さん",
+          "mentioned": "花海さん、篠澤さん",
+          "scene": "寮の談話室",
+          "location": "寮",
+          "storyTime": "日中",
+          "paraphrase": "花海と篠澤の名前を呼ぶ",
+          "visualCue": "真剣な表情で相手を見つめる",
+          "tone": "穏やかで丁寧な呼びかけ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 44,
+          "endSec": 51,
+          "speaker": "千奈",
+          "target": "広、花海咲季",
+          "mentioned": "秦谷さん、花海さんの漫画",
+          "scene": "寮の談話室",
+          "location": "寮",
+          "storyTime": "日中",
+          "paraphrase": "秦谷さんが花海さんの漫画を熟読していたと嬉しそうに告げる",
+          "visualCue": "両手を頬に当てて満面の笑みを浮かべる",
+          "tone": "ワクワクした興奮気味の声",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 52,
+          "endSec": 53,
+          "speaker": "美鈴",
+          "target": "",
+          "mentioned": "",
+          "scene": "寮の談話室",
+          "location": "寮",
+          "storyTime": "日中",
+          "paraphrase": "言葉を詰まらせて無言で気まずそうにする",
+          "visualCue": "目を伏せて気まずそうな表情",
+          "tone": "気のない低い声で言葉を濁す",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 54,
+          "endSec": 58,
+          "speaker": "広",
+          "target": "美鈴",
+          "mentioned": "お嬢様と執事、禁断の恋",
+          "scene": "寮の談話室",
+          "location": "寮",
+          "storyTime": "日中",
+          "paraphrase": "漫画のタイトルが「お嬢様と執事、禁断の恋！」であると言及する",
+          "visualCue": "本を持ちながら少し恥ずかしそうに視線をそらす",
+          "tone": "冷静だが少し動揺した様子",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:24:15+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "60": {
+      "startSec": 60,
+      "endSec": 120,
+      "clipStartSec": 57,
+      "clipEndSec": 123,
+      "coverage": [
+        {
+          "startSec": 60,
+          "endSec": 70,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 70,
+          "endSec": 80,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 80,
+          "endSec": 90,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 90,
+          "endSec": 100,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 100,
+          "endSec": 110,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 110,
+          "endSec": 120,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 60,
+          "endSec": 65,
+          "speaker": "広",
+          "target": "美鈴",
+          "mentioned": "漫画のタイトル",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "日中",
+          "paraphrase": "漫画のタイトルを読み上げる",
+          "visualCue": "腕組みをして微笑む",
+          "tone": "落ち着いた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "お嬢様と執事、禁断の恋",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 65,
+          "endSec": 69,
+          "speaker": "広",
+          "target": "美鈴",
+          "mentioned": "美鈴の好み",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "日中",
+          "paraphrase": "美鈴が恋愛漫画が好きか尋ねる",
+          "visualCue": "真剣な表情",
+          "tone": "尋ねるような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 70,
+          "endSec": 72,
+          "speaker": "佐奈",
+          "target": "広・美鈴",
+          "mentioned": "恋愛漫画",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "日中",
+          "paraphrase": "恋愛漫画に賛同する",
+          "visualCue": "嬉しそうに手を握る",
+          "tone": "興奮した口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 72,
+          "endSec": 79,
+          "speaker": "美鈴",
+          "target": "広・佐奈",
+          "mentioned": "漫画を読んでいるわけではないこと",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "日中",
+          "paraphrase": "恋愛漫画を読んでいるわけではないと否定する",
+          "visualCue": "困ったように目を伏せる",
+          "tone": "丁寧で恐縮した口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 79,
+          "endSec": 81,
+          "speaker": "佐奈",
+          "target": "美鈴",
+          "mentioned": "否定に対する落胆",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "日中",
+          "paraphrase": "ショックを受けた様子をあらわす",
+          "visualCue": "ショックで手を胸に当てる",
+          "tone": "落ち込んだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 81,
+          "endSec": 89,
+          "speaker": "美鈴",
+          "target": "佐奈",
+          "mentioned": "登場人物が倉本に似ていること",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "日中",
+          "paraphrase": "漫画の主人公が倉本に似ていると思ったと説明する",
+          "visualCue": "穏やかに微笑む",
+          "tone": "説明口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 89,
+          "endSec": 92,
+          "speaker": "佐奈",
+          "target": "美鈴",
+          "mentioned": "美鈴の意見への同意",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "日中",
+          "paraphrase": "自分も同じように思っていたと同意する",
+          "visualCue": "嬉しそうに頷く",
+          "tone": "納得した口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 92,
+          "endSec": 102,
+          "speaker": "広",
+          "target": "千奈",
+          "mentioned": "作中のセリフ",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "日中",
+          "paraphrase": "千奈に特定のセリフを読んでみるよう促す",
+          "visualCue": "真剣な表情で話す",
+          "tone": "指示する口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 102,
+          "endSec": 110,
+          "speaker": "千奈",
+          "target": "広",
+          "mentioned": "過激なセリフへの戸惑い",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "日中",
+          "paraphrase": "そんな過激なセリフは言えないと照れながら拒む",
+          "visualCue": "顔を手で覆い恥ずかしがる",
+          "tone": "動揺した口調で声を震わせる",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 110,
+          "endSec": 114,
+          "speaker": "広",
+          "target": "千奈",
+          "mentioned": "必殺技",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "日中",
+          "paraphrase": "ハイパー広スラッシュという必殺技名を告げる",
+          "visualCue": "目を閉じて腕を胸元に当てる",
+          "tone": "決め台詞の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 114,
+          "endSec": 120,
+          "speaker": "佐奈",
+          "target": "広・千奈",
+          "mentioned": "広の様子がおかしいこと",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "日中",
+          "paraphrase": "広の様子がおかしいと動揺して千奈に伝える",
+          "visualCue": "困惑して両手を胸に当てる",
+          "tone": "動揺した口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 70,
+          "endSec": 72,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 79,
+          "endSec": 81,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 89,
+          "endSec": 92,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 114,
+          "endSec": 120,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:24:51+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "120": {
+      "startSec": 120,
+      "endSec": 180,
+      "clipStartSec": 117,
+      "clipEndSec": 183,
+      "coverage": [
+        {
+          "startSec": 120,
+          "endSec": 130,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 130,
+          "endSec": 140,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 140,
+          "endSec": 150,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 150,
+          "endSec": 160,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 160,
+          "endSec": 170,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 170,
+          "endSec": 180,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 120,
+          "endSec": 124,
+          "speaker": "花海咲季",
+          "target": "千奈、広",
+          "mentioned": "広の様子",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "広の様子がおかしいと戸惑う",
+          "visualCue": "両手を胸元で組んで困惑した表情",
+          "tone": "動揺した様子、ためらいがち",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "address",
+          "phrase": "ど、どうしよう……千奈ちゃん。広ちゃんが変だよ！",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 125,
+          "endSec": 130,
+          "speaker": "千奈",
+          "target": "花海咲季",
+          "mentioned": "原因",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "何か原因があるはずだと返す",
+          "visualCue": "真剣な表情で語りかける",
+          "tone": "丁寧語、落ち着いた様子",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 130,
+          "endSec": 134,
+          "speaker": "花海咲季",
+          "target": "千奈、広",
+          "mentioned": "広とリーリヤの会話",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "さっき廊下で広とリーリヤが話していたと伝える",
+          "visualCue": "思い出すように指を立てる",
+          "tone": "思い出しながら話す",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 134,
+          "endSec": 141,
+          "speaker": "千奈",
+          "target": "花海咲季、篠澤さん",
+          "mentioned": "篠澤さんの机の上の漫画",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "篠澤さんの机の上に大量の少年漫画が積まれていると指摘する",
+          "visualCue": "驚いた表情で指し示す",
+          "tone": "驚きを含んだ声",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 141,
+          "endSec": 144,
+          "speaker": "広",
+          "target": "花海咲季、千奈",
+          "mentioned": "リーリヤ",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "リーリヤが貸してくれたと説明する",
+          "visualCue": "穏やかな表情で佇む",
+          "tone": "淡々とした口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 144,
+          "endSec": 149,
+          "speaker": "花海咲季",
+          "target": "",
+          "mentioned": "元の状態",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "元の状態に戻ったと安堵する",
+          "visualCue": "胸元に手をあててホッとする",
+          "tone": "安堵の表現",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 149,
+          "endSec": 157,
+          "speaker": "広",
+          "target": "花海咲季、千奈",
+          "mentioned": "少年漫画の感想",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "少年漫画は初めてだが主人公にピンチが訪れて楽しそうだと感想を述べる",
+          "visualCue": "目を閉じながら読んだ感想を語る",
+          "tone": "興味深そうな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 157,
+          "endSec": 162,
+          "speaker": "千奈",
+          "target": "広",
+          "mentioned": "篠澤さんの感想",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "篠澤さんらしい感想だと微笑む",
+          "visualCue": "手を組んで穏やかに微笑む",
+          "tone": "楽しげな笑い声混じり",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 162,
+          "endSec": 170,
+          "speaker": "広",
+          "target": "花海咲季、千奈",
+          "mentioned": "オリジナルの必殺技",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "自分もオリジナルの必殺技で困難を乗り越えてみたいと語る",
+          "visualCue": "まっすぐ前を見据えて話す",
+          "tone": "前向きな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 170,
+          "endSec": 178,
+          "speaker": "広",
+          "target": "花海咲季、千奈",
+          "mentioned": "スペシャル広パンチ",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "だから練習しているとして必殺技名を叫ぶ",
+          "visualCue": "目を閉じて必殺技名を叫ぶポーズ",
+          "tone": "勢いのある声",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 178,
+          "endSec": 180,
+          "speaker": "花海咲季",
+          "target": "広",
+          "mentioned": "広の手が通り過ぎたこと",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "広の手が通り過ぎて驚く",
+          "visualCue": "目を見開いて驚愕する表情",
+          "tone": "叫び声、焦り",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 2,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:25:27+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "180": {
+      "startSec": 180,
+      "endSec": 240,
+      "clipStartSec": 177,
+      "clipEndSec": 243,
+      "coverage": [
+        {
+          "startSec": 180,
+          "endSec": 190,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 190,
+          "endSec": 200,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 200,
+          "endSec": 210,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 210,
+          "endSec": 220,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 220,
+          "endSec": 230,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 230,
+          "endSec": 240,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 180,
+          "endSec": 185,
+          "speaker": "美鈴",
+          "target": "",
+          "mentioned": "冗談",
+          "scene": "学校の屋上",
+          "location": "屋上",
+          "storyTime": "昼休み",
+          "paraphrase": "冗談だから痛くなかったと笑顔で語る",
+          "visualCue": "微笑みながら話す",
+          "tone": "丁寧で少し茶化すような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "今のは冗談です。",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 190,
+          "endSec": 197,
+          "speaker": "千奈",
+          "target": "篠澤さん",
+          "mentioned": "篠澤さん",
+          "scene": "学校の屋上",
+          "location": "屋上",
+          "storyTime": "昼休み",
+          "paraphrase": "美鈴が逆に弾かれて倒れていると驚いて報告する",
+          "visualCue": "両手を合わせて慌てた表情",
+          "tone": "焦りと心配が混じった丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 197,
+          "endSec": 207,
+          "speaker": "広",
+          "target": "美鈴",
+          "mentioned": "美鈴の強さ",
+          "scene": "学校の屋上",
+          "location": "屋上",
+          "storyTime": "昼休み",
+          "paraphrase": "美鈴の強さに改めて感心して倒れている",
+          "visualCue": "目が回った状態で地面に突っ伏している",
+          "tone": "気だるげで感心するような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 208,
+          "endSec": 213,
+          "speaker": "莉央",
+          "target": "一同",
+          "mentioned": "お弁当のおかず交換会",
+          "scene": "学校の屋上",
+          "location": "屋上",
+          "storyTime": "昼休み",
+          "paraphrase": "お弁当のおかず交換会の開催を元気よく宣言する",
+          "visualCue": "両手を握りしめて嬉しそうにする",
+          "tone": "明るく元気な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 215,
+          "endSec": 220,
+          "speaker": "美鈴",
+          "target": "一同",
+          "mentioned": "おかずの紹介",
+          "scene": "学校の屋上",
+          "location": "屋上",
+          "storyTime": "昼休み",
+          "paraphrase": "自分からおかずの紹介をすると切り出す",
+          "visualCue": "穏やかな表情で佇む",
+          "tone": "落ち着いた丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 220,
+          "endSec": 224,
+          "speaker": "広",
+          "target": "美鈴",
+          "mentioned": "美鈴のおかず",
+          "scene": "学校の屋上",
+          "location": "屋上",
+          "storyTime": "昼休み",
+          "paraphrase": "美鈴が自分から進んで珍しいと驚く",
+          "visualCue": "少し驚いたような表情で見上げる",
+          "tone": "親しみのある砕けた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 230,
+          "endSec": 240,
+          "reasons": [
+            "dialogue_without_evidence"
+          ]
+        },
+        {
+          "startSec": 208,
+          "endSec": 213,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:25:57+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "240": {
+      "startSec": 240,
+      "endSec": 300,
+      "clipStartSec": 237,
+      "clipEndSec": 303,
+      "coverage": [
+        {
+          "startSec": 240,
+          "endSec": 250,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 250,
+          "endSec": 260,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 260,
+          "endSec": 270,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 270,
+          "endSec": 280,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 280,
+          "endSec": 290,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 290,
+          "endSec": 300,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 240,
+          "endSec": 246,
+          "speaker": "美鈴",
+          "target": "まりちゃん",
+          "mentioned": "まりちゃんの大好物のたまご焼き",
+          "scene": "おかず交換会",
+          "location": "校庭のベンチ付近",
+          "storyTime": "昼休み",
+          "paraphrase": "自分が作っているまりちゃんの大好物のたまご焼きを見てほしいと話す。",
+          "visualCue": "穏やかな笑顔で胸元に手を当てる",
+          "tone": "丁寧で親しげ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "このたまご焼き、",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 248,
+          "endSec": 253,
+          "speaker": "佐季",
+          "target": "全員",
+          "mentioned": "お姉ちゃんの手作りのお弁当",
+          "scene": "おかず交換会",
+          "location": "校庭のベンチ付近",
+          "storyTime": "昼休み",
+          "paraphrase": "お姉ちゃんの手作りのお弁当を食べてもらいたい、おかず交換の許可をもらっていると説明する。",
+          "visualCue": "両手を握りしめて嬉しそうにする",
+          "tone": "元気で明るい",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 256,
+          "endSec": 265,
+          "speaker": "千奈",
+          "target": "全員",
+          "mentioned": "家で作ってもらったきんぴらごぼう",
+          "scene": "おかず交換会",
+          "location": "校庭のベンチ付近",
+          "storyTime": "昼休み",
+          "paraphrase": "家の人に作ってもらった自慢のきんぴらごぼうをみんなに味わってほしいと勧める。",
+          "visualCue": "両手を頬に添えて嬉しそうな表情をする",
+          "tone": "丁寧で上品",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 271,
+          "endSec": 283,
+          "speaker": "広",
+          "target": "全員",
+          "mentioned": "コンビニで買ったロールパン",
+          "scene": "おかず交換会",
+          "location": "校庭のベンチ付近",
+          "storyTime": "昼休み",
+          "paraphrase": "みんなに配れるようにたくさん入っているロールパンを買ってきたと説明する。",
+          "visualCue": "腕組みをして落ち着いた様子で話す",
+          "tone": "淡々として冷静",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 284,
+          "endSec": 287,
+          "speaker": "千奈",
+          "target": "広",
+          "mentioned": "ハムとコールスロー",
+          "scene": "おかず交換会",
+          "location": "校庭のベンチ付近",
+          "storyTime": "昼休み",
+          "paraphrase": "広のお弁当がハムとコールスローの組み合わせか尋ねる。",
+          "visualCue": "軽く手を広げて質問する",
+          "tone": "疑問を投げかける丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 288,
+          "endSec": 297,
+          "speaker": "広",
+          "target": "全員",
+          "mentioned": "ロールパンの切れ目に挟むおかず",
+          "scene": "おかず交換会",
+          "location": "校庭のベンチ付近",
+          "storyTime": "昼休み",
+          "paraphrase": "交換したみんなのおかずをロールパンの切れ目に挟めば、色々な味のパンが作れると提案する。",
+          "visualCue": "あごに手を当てて説明する",
+          "tone": "落ち着いた提案口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 248,
+          "endSec": 253,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:26:31+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "300": {
+      "startSec": 300,
+      "endSec": 315,
+      "clipStartSec": 297,
+      "clipEndSec": 315,
+      "coverage": [
+        {
+          "startSec": 300,
+          "endSec": 310,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 310,
+          "endSec": 315,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 300,
+          "endSec": 305,
+          "speaker": "広",
+          "target": "みんな",
+          "mentioned": "おかず交換会で作れる色々な味のパン",
+          "scene": "おかず交換会",
+          "location": "屋上",
+          "storyTime": "昼",
+          "paraphrase": "交換したみんなのおかずを使えば、色々な味のパンを作れるよと説明している。",
+          "visualCue": "穏やかな笑顔で前を向いて話している",
+          "tone": "優しく楽しげな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "色々な味のパンを作るの、よ。",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 305,
+          "endSec": 310,
+          "speaker": "美鈴",
+          "target": "広",
+          "mentioned": "おかず交換会",
+          "scene": "おかず交換会",
+          "location": "屋上",
+          "storyTime": "昼",
+          "paraphrase": "おかず交換会にぴったりですねと相槌を打っている。",
+          "visualCue": "微笑みながら話している",
+          "tone": "感心したような丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 310,
+          "endSec": 313,
+          "speaker": "佑芽",
+          "target": "みんな",
+          "mentioned": "声を合わせて食べ始めること",
+          "scene": "おかず交換会",
+          "location": "屋上",
+          "storyTime": "昼",
+          "paraphrase": "それじゃあみんなで声を合わせてと言っている。",
+          "visualCue": "笑顔で両手を胸の前で合わせている",
+          "tone": "元気ではしゃいだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 313,
+          "endSec": 315,
+          "speaker": "一同",
+          "target": "食べ物",
+          "mentioned": "いただきます",
+          "scene": "おかず交換会",
+          "location": "屋上",
+          "storyTime": "昼",
+          "paraphrase": "一同でいただきますと声を揃えている。",
+          "visualCue": "手を合わせて目を閉じている",
+          "tone": "合唱するような元気な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 313,
+          "endSec": 315,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:27:06+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    }
+  },
+  "status": "partial",
+  "updatedAt": "2026-12-28T00:27:09+00:00",
+  "gaps": [
+    {
+      "startSec": 0,
+      "endSec": 10,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 10,
+      "endSec": 20,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 20,
+      "endSec": 30,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 30,
+      "endSec": 40,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 40,
+      "endSec": 50,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 50,
+      "endSec": 60,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 70,
+      "endSec": 72,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 79,
+      "endSec": 81,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 89,
+      "endSec": 92,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 114,
+      "endSec": 120,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 208,
+      "endSec": 213,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 230,
+      "endSec": 240,
+      "reasons": [
+        "dialogue_without_evidence"
+      ]
+    },
+    {
+      "startSec": 248,
+      "endSec": 253,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 313,
+      "endSec": 315,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    }
+  ],
+  "processedSeconds": 315
+}

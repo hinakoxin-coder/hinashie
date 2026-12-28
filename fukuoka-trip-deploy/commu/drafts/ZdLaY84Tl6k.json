@@ -894,10 +894,568 @@
         }
       ],
       "lastAttemptDay": "2026-12-27"
+    },
+    "180": {
+      "startSec": 180,
+      "endSec": 240,
+      "clipStartSec": 177,
+      "clipEndSec": 243,
+      "coverage": [
+        {
+          "startSec": 180,
+          "endSec": 190,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 190,
+          "endSec": 200,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 200,
+          "endSec": 210,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 210,
+          "endSec": 220,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 220,
+          "endSec": 230,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 230,
+          "endSec": 240,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 180,
+          "endSec": 184,
+          "speaker": "リーリャ",
+          "target": "ことね",
+          "mentioned": "三つ編み",
+          "scene": "学食",
+          "location": "学食",
+          "storyTime": "昼",
+          "paraphrase": "ことねとお揃いの三つ編み姿を褒めて写真をリリィアの部屋に飾ろうと喜ぶ",
+          "visualCue": "笑顔で両手を合わせる",
+          "tone": "高揚した可愛い様子",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 185,
+          "endSec": 187,
+          "speaker": "清夏",
+          "target": "リーリャ",
+          "mentioned": "写真",
+          "scene": "学食",
+          "location": "学食",
+          "storyTime": "昼",
+          "paraphrase": "自分の写真を勝手に送ろうとするなと拒絶する",
+          "visualCue": "腕組みをして呆れた表情",
+          "tone": "拒絶する慌てた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "絶対やめて！？",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 190,
+          "endSec": 195,
+          "speaker": "手毬",
+          "target": "",
+          "mentioned": "学食",
+          "scene": "学食",
+          "location": "学食",
+          "storyTime": "昼",
+          "paraphrase": "自分がどこで何をしているのか分からないと独り言をつぶやく",
+          "visualCue": "腕を組んで思案顔",
+          "tone": "不審がる様子",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 196,
+          "endSec": 201,
+          "speaker": "咲季",
+          "target": "手毬",
+          "mentioned": "デザート試食会",
+          "scene": "学食",
+          "location": "学食",
+          "storyTime": "昼",
+          "paraphrase": "手毬に学食の新作デザート試食会に来たのかと声をかける",
+          "visualCue": "笑顔で手を軽く振る",
+          "tone": "明るく親しげな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 202,
+          "endSec": 206,
+          "speaker": "咲季",
+          "target": "手毬",
+          "mentioned": "アイドル向け",
+          "scene": "学食",
+          "location": "学食",
+          "storyTime": "昼",
+          "paraphrase": "今日試食できるのはアイドル向けの低カロリーな新作だと説明する",
+          "visualCue": "目を閉じて得意げな表情",
+          "tone": "説明的で嬉しそう",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 207,
+          "endSec": 212,
+          "speaker": "手毬",
+          "target": "咲季",
+          "mentioned": "デザート",
+          "scene": "学食",
+          "location": "学食",
+          "storyTime": "昼",
+          "paraphrase": "気にせずデザートが食べられるなんて夢のようだと同調する",
+          "visualCue": "胸に手を当てて微笑む",
+          "tone": "関心を示しつつ夢見がちな様子",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 213,
+          "endSec": 219,
+          "speaker": "咲季",
+          "target": "手毬",
+          "mentioned": "研究",
+          "scene": "学食",
+          "location": "学食",
+          "storyTime": "昼",
+          "paraphrase": "低カロリーなデザートを研究して自分の料理に役立てたいと熱く語る",
+          "visualCue": "両手を腰に当てて胸を張る",
+          "tone": "自信満々で熱意のある口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 220,
+          "endSec": 230,
+          "reasons": [
+            "dialogue_without_evidence"
+          ]
+        },
+        {
+          "startSec": 230,
+          "endSec": 240,
+          "reasons": [
+            "dialogue_without_evidence"
+          ]
+        },
+        {
+          "startSec": 180,
+          "endSec": 184,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-27T23:54:40+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "240": {
+      "startSec": 240,
+      "endSec": 300,
+      "clipStartSec": 237,
+      "clipEndSec": 303,
+      "coverage": [
+        {
+          "startSec": 240,
+          "endSec": 250,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 250,
+          "endSec": 260,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 260,
+          "endSec": 270,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 270,
+          "endSec": 280,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 280,
+          "endSec": 290,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 290,
+          "endSec": 300,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 240,
+          "endSec": 245,
+          "speaker": "咲季",
+          "target": "手毬",
+          "mentioned": "低カロリーなデザート",
+          "scene": "学食",
+          "location": "学園の食堂",
+          "storyTime": "昼食時",
+          "paraphrase": "低カロリーなデザートの研究をして自身の料理に役立てたいと語る",
+          "visualCue": "腰に手を当てて笑顔で話す",
+          "tone": "元気な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 245,
+          "endSec": 249,
+          "speaker": "手毬",
+          "target": "咲季",
+          "mentioned": "研究",
+          "scene": "学食",
+          "location": "学園の食堂",
+          "storyTime": "昼食時",
+          "paraphrase": "研究という言葉に気だるげに相槌を打つ",
+          "visualCue": "不機嫌そうな表情からため息をつく",
+          "tone": "面倒くさそうな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 251,
+          "endSec": 255,
+          "speaker": "手毬",
+          "target": "咲季のデザート",
+          "mentioned": "プリン",
+          "scene": "学食",
+          "location": "学園の食堂",
+          "storyTime": "昼食時",
+          "paraphrase": "相手が選んだデザートがホイップ付きのプリンでありながら低カロリーな点を褒める",
+          "visualCue": "両手で顔を覆い照れ笑いする",
+          "tone": "感心したような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 257,
+          "endSec": 263,
+          "speaker": "手毬",
+          "target": "咲季",
+          "mentioned": "あんみつ",
+          "scene": "学食",
+          "location": "学園の食堂",
+          "storyTime": "昼食時",
+          "paraphrase": "相手が選んだあんみつが寒天多めでバランスを取っていることに言及する",
+          "visualCue": "腕組みをして感心した様子で話す",
+          "tone": "落ち着いた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 264,
+          "endSec": 269,
+          "speaker": "咲季",
+          "target": "手毬",
+          "mentioned": "デザート",
+          "scene": "学食",
+          "location": "学園の食堂",
+          "storyTime": "昼食時",
+          "paraphrase": "さっそく味を確かめようとデザートを口に運ぶ",
+          "visualCue": "スプーンを持って笑顔で食べる仕草",
+          "tone": "楽しげな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 269,
+          "endSec": 278,
+          "speaker": "手毬",
+          "target": "咲季のデザート",
+          "mentioned": "味",
+          "scene": "学食",
+          "location": "学園の食堂",
+          "storyTime": "昼食時",
+          "paraphrase": "相手のデザートがあまりにも美味しいことに感動し、自分のも美味しそうだと心で思う",
+          "visualCue": "頬に手を当てて幸せそうに目を細める",
+          "tone": "興奮した口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 278,
+          "endSec": 286,
+          "speaker": "咲季",
+          "target": "手毬",
+          "mentioned": "あんみつ",
+          "scene": "学食",
+          "location": "学園の食堂",
+          "storyTime": "昼食時",
+          "paraphrase": "自分のあんみつを気にする相手に、あーんをしようと提案する",
+          "visualCue": "腕組みをして微笑みながら見つめる",
+          "tone": "からかうような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 287,
+          "endSec": 300,
+          "speaker": "手毬",
+          "target": "咲季",
+          "mentioned": "あーん",
+          "scene": "学食",
+          "location": "学園の食堂",
+          "storyTime": "昼食時",
+          "paraphrase": "相手からあーんしてもらうのが恥ずかしがりつつも、受け入れる",
+          "visualCue": "顔を赤らめながら俯いたり照れ笑いする",
+          "tone": "照れくさそうな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 240,
+          "endSec": 300,
+          "reasons": [
+            "wording_sample_missing"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-27T23:55:12+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "300": {
+      "startSec": 300,
+      "endSec": 313,
+      "clipStartSec": 297,
+      "clipEndSec": 313,
+      "coverage": [
+        {
+          "startSec": 300,
+          "endSec": 310,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 310,
+          "endSec": 313,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 300,
+          "endSec": 310,
+          "speaker": "手毬",
+          "target": "麻央",
+          "mentioned": "麻央",
+          "scene": "学食の席",
+          "location": "学食",
+          "storyTime": "昼食時",
+          "paraphrase": "恥ずかしいと言いつつも、見学者は全く気にしていないと心の中で呟いている。",
+          "visualCue": "眉を下げて恥ずかしそうに目を伏せる表情から、目を大きく見開いて決心するような表情へ変わる",
+          "tone": "照れながらも意を決するような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 310,
+          "endSec": 313,
+          "speaker": "麻央",
+          "target": "手毬",
+          "mentioned": "あんみつ",
+          "scene": "学食の席",
+          "location": "学食",
+          "storyTime": "昼食時",
+          "paraphrase": "あんみつも良いでしょと手毬に尋ねている。",
+          "visualCue": "両手を腰に当てて笑顔で話す",
+          "tone": "明るく親しげな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "どう？あんみつも良いでしょ？",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 2,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-27T23:55:49+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
     }
   },
   "status": "partial",
-  "updatedAt": "2026-12-27T20:04:30+00:00",
+  "updatedAt": "2026-12-27T23:55:51+00:00",
   "gaps": [
     {
       "startSec": 0,
@@ -950,25 +1508,32 @@
     },
     {
       "startSec": 180,
+      "endSec": 184,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 220,
+      "endSec": 230,
+      "reasons": [
+        "dialogue_without_evidence"
+      ]
+    },
+    {
+      "startSec": 230,
       "endSec": 240,
       "reasons": [
-        "not_processed"
+        "dialogue_without_evidence"
       ]
     },
     {
       "startSec": 240,
       "endSec": 300,
       "reasons": [
-        "not_processed"
-      ]
-    },
-    {
-      "startSec": 300,
-      "endSec": 313,
-      "reasons": [
-        "not_processed"
+        "wording_sample_missing"
       ]
     }
   ],
-  "processedSeconds": 180
+  "processedSeconds": 313
 }

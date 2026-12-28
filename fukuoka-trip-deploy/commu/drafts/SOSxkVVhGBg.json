@@ -1,0 +1,962 @@
+{
+  "schemaVersion": 1,
+  "videoId": "SOSxkVVhGBg",
+  "title": "【学マス】SRサポカ『威風堂々・お昼寝タイム』コミュまとめ",
+  "durationSeconds": 191,
+  "category": "support",
+  "url": "https://www.youtube.com/watch?v=SOSxkVVhGBg",
+  "model": "gemini-3.5-flash-lite",
+  "parserVersion": "2026-12-28-v4",
+  "windows": {
+    "0": {
+      "startSec": 0,
+      "endSec": 60,
+      "clipStartSec": 0,
+      "clipEndSec": 63,
+      "coverage": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 1,
+          "endSec": 3,
+          "speaker": "紫蘭",
+          "target": "美鈴",
+          "mentioned": "美鈴",
+          "scene": "生徒会室",
+          "location": "生徒会室",
+          "storyTime": "昼",
+          "paraphrase": "机で居眠りしている美鈴に驚いて話しかける",
+          "visualCue": "腕を組んで驚いた表情",
+          "tone": "驚きを交えた優しい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "address",
+          "phrase": "あら、美鈴。",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 3,
+          "endSec": 7,
+          "speaker": "美鈴",
+          "target": "紫蘭",
+          "mentioned": "",
+          "scene": "生徒会室",
+          "location": "生徒会室",
+          "storyTime": "昼",
+          "paraphrase": "眠そうに寝言を呟く",
+          "visualCue": "目を閉じて居眠りしている",
+          "tone": "眠そうな話し方",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 7,
+          "endSec": 12,
+          "speaker": "紫蘭",
+          "target": "美鈴",
+          "mentioned": "美鈴",
+          "scene": "生徒会室",
+          "location": "生徒会室",
+          "storyTime": "昼",
+          "paraphrase": "こんなところで寝たら風邪を引くと呆れつつ心配する",
+          "visualCue": "少し困ったような表情で佇む",
+          "tone": "呆れつつも優しい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 12,
+          "endSec": 20,
+          "speaker": "紫蘭",
+          "target": "美鈴",
+          "mentioned": "生徒会",
+          "scene": "生徒会室",
+          "location": "生徒会室",
+          "storyTime": "昼",
+          "paraphrase": "初星学園の生徒会は他校に比べて仕事が多く疲れて当然だと思う",
+          "visualCue": "考え込むように手を添える",
+          "tone": "回想するような語り口",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "recollection",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 20,
+          "endSec": 26,
+          "speaker": "紫蘭",
+          "target": "担当者",
+          "mentioned": "担当者",
+          "scene": "生徒会室",
+          "location": "生徒会室",
+          "storyTime": "昼",
+          "paraphrase": "それぞれの担当者の得意不得意や作業ペースを見極めてフォローする",
+          "visualCue": "顎に手をあてて見つめる",
+          "tone": "落ち着いた内省的な語り口",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "recollection",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 27,
+          "endSec": 34,
+          "speaker": "紫蘭",
+          "target": "美鈴",
+          "mentioned": "美鈴",
+          "scene": "生徒会室",
+          "location": "生徒会室",
+          "storyTime": "昼",
+          "paraphrase": "生徒会長としての当然の務めとして美鈴の分も見直した方がいいかもしれないと思う",
+          "visualCue": "真剣な表情で考え込む",
+          "tone": "思案するような語り口",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "recollection",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 34,
+          "endSec": 45,
+          "speaker": "紫蘭",
+          "target": "アイドル達",
+          "mentioned": "アイドル達",
+          "scene": "生徒会室",
+          "location": "生徒会室",
+          "storyTime": "昼",
+          "paraphrase": "自分は輝くアイドル達を導くプロデューサーになるのだからもっと気を遣ってあげないとと思う",
+          "visualCue": "胸元に手を当てて思いにふける",
+          "tone": "決意を込めた語り口",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "recollection",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 51,
+          "endSec": 55,
+          "speaker": "美鈴",
+          "target": "紫蘭",
+          "mentioned": "紫蘭",
+          "scene": "生徒会室",
+          "location": "生徒会室",
+          "storyTime": "昼",
+          "paraphrase": "会長にコーヒーなら自分が淹れると伝える",
+          "visualCue": "両手を合わせて微笑む",
+          "tone": "丁寧で親しげな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 55,
+          "endSec": 59,
+          "speaker": "紫蘭",
+          "target": "美鈴",
+          "mentioned": "美鈴",
+          "scene": "生徒会室",
+          "location": "生徒会室",
+          "storyTime": "昼",
+          "paraphrase": "気が付かなかったがいつ起きたのかと尋ねる",
+          "visualCue": "驚いたように少し身を乗り出す",
+          "tone": "優しく問いかける口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 1,
+          "endSec": 3,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 7,
+          "endSec": 12,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 55,
+          "endSec": 59,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:27:39+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "60": {
+      "startSec": 60,
+      "endSec": 120,
+      "clipStartSec": 57,
+      "clipEndSec": 123,
+      "coverage": [
+        {
+          "startSec": 60,
+          "endSec": 70,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 70,
+          "endSec": 80,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 80,
+          "endSec": 90,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 90,
+          "endSec": 100,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 100,
+          "endSec": 110,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 110,
+          "endSec": 120,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 60,
+          "endSec": 62,
+          "speaker": "星南",
+          "target": "美鈴",
+          "mentioned": "美鈴の起床",
+          "scene": "生徒会室",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "美鈴が起きていないことに気づいて声をかける",
+          "visualCue": "微笑みながら腕を組む",
+          "tone": "穏やかで優しい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "あら、気が付かなかったわ。起きたの？",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 62,
+          "endSec": 67,
+          "speaker": "美鈴",
+          "target": "星南",
+          "mentioned": "自身の起床",
+          "scene": "生徒会室",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "今目覚めたところだと返答する",
+          "visualCue": "目を伏せて微笑む",
+          "tone": "丁寧で少し照れた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 67,
+          "endSec": 73,
+          "speaker": "星南",
+          "target": "美鈴",
+          "mentioned": "美鈴の疲労",
+          "scene": "生徒会室",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "美鈴が疲れているのではないかと気遣う",
+          "visualCue": "手を広げて話す",
+          "tone": "心配そうな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 73,
+          "endSec": 80,
+          "speaker": "美鈴",
+          "target": "星南",
+          "mentioned": "仮眠の理由",
+          "scene": "生徒会室",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "気遣いへの感謝と、ただ仮眠を取っていただけだと説明する",
+          "visualCue": "胸に手を当てて話す",
+          "tone": "丁寧で恐縮した口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 80,
+          "endSec": 88,
+          "speaker": "星南",
+          "target": "美鈴",
+          "mentioned": "美鈴の淹れたコーヒー",
+          "scene": "生徒会室",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "美鈴が淹れてくれたコーヒーのおかげで助かったと振り返る",
+          "visualCue": "目を閉じて胸に手を当てる",
+          "tone": "安堵した柔らかい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 88,
+          "endSec": 93,
+          "speaker": "美鈴",
+          "target": "星南",
+          "mentioned": "睡眠の様子",
+          "scene": "生徒会室",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "居眠りをしている様子",
+          "visualCue": "目を閉じて居眠りしている",
+          "tone": "寝息を立てている",
+          "uncertainty": "テキスト欄は擬音のみ",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "audio_only",
+          "speechKind": "action",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 93,
+          "endSec": 103,
+          "speaker": "星南",
+          "target": "美鈴",
+          "mentioned": "美鈴の居眠り癖",
+          "scene": "生徒会室",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "また眠っている美鈴を見て微笑み、居眠りが好きだと呆れつつ感心する",
+          "visualCue": "口に手を当てて微笑む",
+          "tone": "楽しげで優しい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 103,
+          "endSec": 109,
+          "speaker": "星南",
+          "target": "",
+          "mentioned": "書類の置き場所",
+          "scene": "生徒会室",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "探している写真や書類の保管場所を思い出そうとする",
+          "visualCue": "顎に手を当てて考え込む",
+          "tone": "思案する口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 109,
+          "endSec": 113,
+          "speaker": "美鈴",
+          "target": "星南",
+          "mentioned": "会長の様子",
+          "scene": "生徒会室",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "会長がどうしたのか尋ねる",
+          "visualCue": "振り返って見つめる",
+          "tone": "気遣う丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 113,
+          "endSec": 120,
+          "speaker": "星南",
+          "target": "美鈴",
+          "mentioned": "探している写真のフォルダ",
+          "scene": "生徒会室",
+          "location": "教室",
+          "storyTime": "昼",
+          "paraphrase": "探している写真があるがどのフォルダか迷っていると伝える",
+          "visualCue": "腕を組んで考え込む",
+          "tone": "困惑交じりの口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 80,
+          "endSec": 90,
+          "reasons": [
+            "model_uncertainty"
+          ]
+        },
+        {
+          "startSec": 90,
+          "endSec": 100,
+          "reasons": [
+            "model_uncertainty"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:28:20+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "120": {
+      "startSec": 120,
+      "endSec": 180,
+      "clipStartSec": 117,
+      "clipEndSec": 183,
+      "coverage": [
+        {
+          "startSec": 120,
+          "endSec": 130,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 130,
+          "endSec": 140,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 140,
+          "endSec": 150,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 150,
+          "endSec": 160,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 160,
+          "endSec": 170,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 170,
+          "endSec": 180,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 120,
+          "endSec": 125,
+          "speaker": "美鈴",
+          "target": "星南",
+          "mentioned": "資料のフォルダ",
+          "scene": "部室の会話",
+          "location": "生徒会室または部室",
+          "storyTime": "日中",
+          "paraphrase": "探している資料が入っていそうなフォルダの場所を案内している",
+          "visualCue": "少し困ったような、気まずそうな表情で話す",
+          "tone": "丁寧かつ少し言い淀みながら伝える口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 126,
+          "endSec": 129,
+          "speaker": "星南",
+          "target": "美鈴",
+          "mentioned": "探し物",
+          "scene": "部室の会話",
+          "location": "生徒会室または部室",
+          "storyTime": "日中",
+          "paraphrase": "探していたものが見つかったと嬉しそうに声を上げる",
+          "visualCue": "明るい表情で驚きつつ、見つかったことを喜ぶ",
+          "tone": "感嘆の声を上げてから嬉しさを表す口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "self",
+          "phrase": "あ、これよ！これだわ！",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 130,
+          "endSec": 137,
+          "speaker": "星南",
+          "target": "美鈴",
+          "mentioned": "美鈴の記憶力",
+          "scene": "部室の会話",
+          "location": "生徒会室または部室",
+          "storyTime": "日中",
+          "paraphrase": "美鈴の記憶力の良さを称賛し、生徒会発足当時のことを振り返り始める",
+          "visualCue": "穏やかな笑顔で感心している様子を見せる",
+          "tone": "相手を褒めつつ、過去の話題へスムーズに移行する口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 138,
+          "endSec": 144,
+          "speaker": "星南",
+          "target": "美鈴",
+          "mentioned": "昨日の部活動資料",
+          "scene": "部室の会話",
+          "location": "生徒会室または部室",
+          "storyTime": "日中",
+          "paraphrase": "昨日渡した各部活動の資料について確認を求めている",
+          "visualCue": "手を軽く胸元にあてて話している",
+          "tone": "落ち着いたトーンで質問する口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 144,
+          "endSec": 147,
+          "speaker": "美鈴",
+          "target": "星南",
+          "mentioned": "資料の確認",
+          "scene": "部室の会話",
+          "location": "生徒会室または部室",
+          "storyTime": "日中",
+          "paraphrase": "資料のことについて問題ないと返答する",
+          "visualCue": "目を閉じ穏やかに微笑みながら答える",
+          "tone": "簡潔に肯定する丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 147,
+          "endSec": 155,
+          "speaker": "星南",
+          "target": "美鈴",
+          "mentioned": "要点まとめと予備の資料",
+          "scene": "部室の会話",
+          "location": "生徒会室または部室",
+          "storyTime": "日中",
+          "paraphrase": "要点だけをまとめた予備の資料もあると付け加える",
+          "visualCue": "少し驚きながら、さらに別の資料の存在を説明する",
+          "tone": "少し言い淀みや思案を交えた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 155,
+          "endSec": 162,
+          "speaker": "美鈴",
+          "target": "星南",
+          "mentioned": "予備の資料と内容の記憶",
+          "scene": "部室の会話",
+          "location": "生徒会室または部室",
+          "storyTime": "日中",
+          "paraphrase": "予備の資料も大丈夫だと言い、すでに内容をすべて覚えたと伝える",
+          "visualCue": "真面目な表情で自分の胸に手を当てて話す",
+          "tone": "きっぱりとした自信のある丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 163,
+          "endSec": 173,
+          "speaker": "星南",
+          "target": "美鈴",
+          "mentioned": "大量のページ数の資料を一日で覚えたこと",
+          "scene": "部室の会話",
+          "location": "生徒会室または部室",
+          "storyTime": "日中",
+          "paraphrase": "かなりのページ数がある資料を1日で覚えた美鈴に驚きと感心を抱いている",
+          "visualCue": "人差し指を口元にあてて驚きつつ感心している表情",
+          "tone": "驚きを隠せないような、探るような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 174,
+          "endSec": 180,
+          "speaker": "美鈴",
+          "target": "星南",
+          "mentioned": "睡眠",
+          "scene": "部室の会話",
+          "location": "生徒会室または部室",
+          "storyTime": "日中",
+          "paraphrase": "話の途中で小さく息をつき、眠そうにしている",
+          "visualCue": "目を閉じて眠そうな息遣いをもらす",
+          "tone": "眠気混じりの小さな相槌のような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 2,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:28:56+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    }
+  },
+  "status": "partial",
+  "updatedAt": "2026-12-28T00:29:03+00:00",
+  "gaps": [
+    {
+      "startSec": 0,
+      "endSec": 10,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 1,
+      "endSec": 3,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 7,
+      "endSec": 12,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 10,
+      "endSec": 20,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 20,
+      "endSec": 30,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 30,
+      "endSec": 40,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 40,
+      "endSec": 50,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 50,
+      "endSec": 60,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 55,
+      "endSec": 59,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 80,
+      "endSec": 90,
+      "reasons": [
+        "model_uncertainty"
+      ]
+    },
+    {
+      "startSec": 90,
+      "endSec": 100,
+      "reasons": [
+        "model_uncertainty"
+      ]
+    },
+    {
+      "startSec": 180,
+      "endSec": 191,
+      "reasons": [
+        "not_processed"
+      ]
+    }
+  ],
+  "processedSeconds": 180
+}

@@ -1,0 +1,1506 @@
+{
+  "schemaVersion": 1,
+  "videoId": "wAmF0JuSM8I",
+  "title": "【学マス】SSRサポカ『こんな写真もありますわ』コミュまとめ",
+  "durationSeconds": 328,
+  "category": "support",
+  "url": "https://www.youtube.com/watch?v=wAmF0JuSM8I",
+  "model": "gemini-3.5-flash-lite",
+  "parserVersion": "2026-12-28-v4",
+  "windows": {
+    "0": {
+      "startSec": 0,
+      "endSec": 60,
+      "clipStartSec": 0,
+      "clipEndSec": 63,
+      "status": "failed",
+      "gaps": [
+        {
+          "startSec": 0,
+          "endSec": 60,
+          "reasons": [
+            "temporary_unavailable"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "at": "2026-12-28T00:19:56+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "failed",
+          "reason": "temporary_unavailable (503)"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "60": {
+      "startSec": 60,
+      "endSec": 120,
+      "clipStartSec": 57,
+      "clipEndSec": 123,
+      "coverage": [
+        {
+          "startSec": 60,
+          "endSec": 70,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 70,
+          "endSec": 80,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 80,
+          "endSec": 90,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 90,
+          "endSec": 100,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 100,
+          "endSec": 110,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 110,
+          "endSec": 120,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 60,
+          "endSec": 70,
+          "speaker": "千春",
+          "target": "",
+          "mentioned": "過去の思い出",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "千春が会話の中で過去の思い出が心に浮かぶと語る",
+          "visualCue": "微笑みながら話す",
+          "tone": "穏やかで親しみやすい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 70,
+          "endSec": 80,
+          "speaker": "千春",
+          "target": "香名江",
+          "mentioned": "アルバム",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "千春が香名江にアルバムを見たいと伝える",
+          "visualCue": "嬉しそうな表情で手を軽く握る",
+          "tone": "明るく親しい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "address",
+          "phrase": "ねぇ、香名江！久しぶりにアルバムを見たいわ！",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 80,
+          "endSec": 90,
+          "speaker": "香名江",
+          "target": "千春",
+          "mentioned": "アルバム",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "香名江がアルバムをすぐに持参すると了承する",
+          "visualCue": "お辞儀をするように身体を少し傾ける",
+          "tone": "丁寧で従順な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 90,
+          "endSec": 100,
+          "speaker": "千春",
+          "target": "",
+          "mentioned": "写真",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "千春が二人で写っている写真がたくさんあると微笑む",
+          "visualCue": "笑顔で語りかける",
+          "tone": "嬉しそうに感慨深げな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 90,
+          "endSec": 100,
+          "speaker": "香名江",
+          "target": "千春",
+          "mentioned": "写真撮影時のエピソード",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "香名江が千春は昔から写真を撮るたびに近くに呼んでくれたと振り返る",
+          "visualCue": "手を胸のあたりに添えて話す",
+          "tone": "丁寧で回想するような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "recollection",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 100,
+          "endSec": 110,
+          "speaker": "千春",
+          "target": "",
+          "mentioned": "写真の整理",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "千春が写真を撮りすぎて整理できていないと話す",
+          "visualCue": "アルバムを手に持って困ったように微笑む",
+          "tone": "少し照れくさそうな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 110,
+          "endSec": 120,
+          "speaker": "香名江",
+          "target": "千春",
+          "mentioned": "写真の数",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "香名江がそんなにたくさんの写真を撮ったのかと驚きつつ嬉しさを伝える",
+          "visualCue": "胸元に手を当てて優しい笑みを浮かべる",
+          "tone": "穏やかで好意的な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 60,
+          "endSec": 70,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 70,
+          "endSec": 80,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 90,
+          "endSec": 100,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 100,
+          "endSec": 110,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:20:36+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "120": {
+      "startSec": 120,
+      "endSec": 180,
+      "clipStartSec": 117,
+      "clipEndSec": 183,
+      "coverage": [
+        {
+          "startSec": 120,
+          "endSec": 130,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 130,
+          "endSec": 140,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 140,
+          "endSec": 150,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 150,
+          "endSec": 160,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 160,
+          "endSec": 170,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 170,
+          "endSec": 180,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 120,
+          "endSec": 125,
+          "speaker": "香名江",
+          "target": "千春",
+          "mentioned": "お嬢様の写真",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "昼",
+          "paraphrase": "お嬢様の写真がそんなにたくさん撮れたのかと尋ねる。",
+          "visualCue": "腕を組んで微笑む",
+          "tone": "丁寧で驚きを含んだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "そんなにたくさん撮られたのですか？",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 125,
+          "endSec": 130,
+          "speaker": "千春",
+          "target": "香名江",
+          "mentioned": "花や小鳥の写真",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "昼",
+          "paraphrase": "通学路やロケ先で見つけた花や小鳥の写真を香名江に撮ってもらったと話す。",
+          "visualCue": "スマートフォンを見て微笑む",
+          "tone": "穏やかで回想するような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 130,
+          "endSec": 135,
+          "speaker": "千春",
+          "target": "香名江",
+          "mentioned": "思い出の写真",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "昼",
+          "paraphrase": "どれも素敵な思い出で消せないと語る。",
+          "visualCue": "スマートフォンを両手で持つ",
+          "tone": "大切に思うような優しい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 135,
+          "endSec": 140,
+          "speaker": "香名江",
+          "target": "千春",
+          "mentioned": "アイドル活動の写真",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "昼",
+          "paraphrase": "アイドル活動が広がれば写真も増えそうだと感心する。",
+          "visualCue": "手を胸元に当てて話す",
+          "tone": "感心したような丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 140,
+          "endSec": 145,
+          "speaker": "千春",
+          "target": "香名江",
+          "mentioned": "香名江の撮影する写真",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "昼",
+          "paraphrase": "香名江は普段どんな写真を撮るのかと質問する。",
+          "visualCue": "スマートフォンを見つめる",
+          "tone": "興味を持ったような穏やかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 145,
+          "endSec": 152,
+          "speaker": "香名江",
+          "target": "千春",
+          "mentioned": "お嬢様のオフショット",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "昼",
+          "paraphrase": "自分はもっぱらお嬢様のオフショットばかりだと答える。",
+          "visualCue": "少し照れたように胸元に手を当てる",
+          "tone": "少し恐縮しつつも嬉しそうな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 152,
+          "endSec": 160,
+          "speaker": "香名江",
+          "target": "千春",
+          "mentioned": "様々な表情のお嬢様",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "昼",
+          "paraphrase": "食事中や練習中の真剣な眼差し、笑顔などストレージがお嬢様でいっぱいだと語る。",
+          "visualCue": "指を立てて説明する動作",
+          "tone": "愛情を込めた熱心な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 160,
+          "endSec": 167,
+          "speaker": "千春",
+          "target": "香名江",
+          "mentioned": "大量の写真",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "昼",
+          "paraphrase": "そんなにたくさんあるのかと驚く。",
+          "visualCue": "驚いた表情でスマホを持つ",
+          "tone": "驚きと照れが混じった口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 167,
+          "endSec": 175,
+          "speaker": "香名江",
+          "target": "千春",
+          "mentioned": "お嬢様の写真集",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "昼",
+          "paraphrase": "いつかお嬢様の半生を振り返る写真集が出版されるかもしれないとその備えだと説明する。",
+          "visualCue": "真面目な表情で手を胸に当てる",
+          "tone": "真剣で熱意のある口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 175,
+          "endSec": 180,
+          "speaker": "香名江",
+          "target": "千春",
+          "mentioned": "外部カメラマンに撮れない写真",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "昼",
+          "paraphrase": "外部のカメラマンには絶対に撮れない貴重なお写真だと自負する。",
+          "visualCue": "自信を持って指を立てる",
+          "tone": "誇らしげな丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 125,
+          "endSec": 130,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 130,
+          "endSec": 135,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 140,
+          "endSec": 145,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 160,
+          "endSec": 167,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:21:16+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "180": {
+      "startSec": 180,
+      "endSec": 240,
+      "clipStartSec": 177,
+      "clipEndSec": 243,
+      "coverage": [
+        {
+          "startSec": 180,
+          "endSec": 190,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 190,
+          "endSec": 200,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 200,
+          "endSec": 210,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 210,
+          "endSec": 220,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 220,
+          "endSec": 230,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 230,
+          "endSec": 240,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 180,
+          "endSec": 185,
+          "speaker": "番名江",
+          "target": "千奈",
+          "mentioned": "お嬢様",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "昼",
+          "paraphrase": "お嬢様の半生の写真集がいつか出版されるかもしれないとその備えだと語る。",
+          "visualCue": "腕を組んで真剣な表情で話す",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 185,
+          "endSec": 191,
+          "speaker": "番名江",
+          "target": "外部のカメラマン",
+          "mentioned": "お写真",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "昼",
+          "paraphrase": "外部のカメラマンには絶対に撮れない貴重なお写真だと説明する。",
+          "visualCue": "指を立てて話す",
+          "tone": "真面目",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "外部のカメラマンには、絶対に撮れない",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 191,
+          "endSec": 197,
+          "speaker": "千奈",
+          "target": "番名江",
+          "mentioned": "オフショット",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "昼",
+          "paraphrase": "頼もしいことだと受け止め、アイドルになったときのためのあなたのオフショットも必要かしらと返す。",
+          "visualCue": "アルバムを持って微笑む",
+          "tone": "明るく親しげ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 197,
+          "endSec": 202,
+          "speaker": "番名江",
+          "target": "千奈",
+          "mentioned": "アイドル",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "昼",
+          "paraphrase": "自分がアイドル、ですかと驚きつつ問いかける。",
+          "visualCue": "目を丸くして戸惑う表情",
+          "tone": "驚き",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 202,
+          "endSec": 209,
+          "speaker": "千奈",
+          "target": "番名江",
+          "mentioned": "ポーズ",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "昼",
+          "paraphrase": "さっそく撮りますわよとカメラを構えてポーズを促す。",
+          "visualCue": "スマートフォンを向け構える",
+          "tone": "楽しげ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 209,
+          "endSec": 215,
+          "speaker": "番名江",
+          "target": "千奈",
+          "mentioned": "心の準備",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "昼",
+          "paraphrase": "お嬢様、心の準備がと慌てて動揺する。",
+          "visualCue": "顔に手をあて焦る様子",
+          "tone": "動揺",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 215,
+          "endSec": 221,
+          "speaker": "千奈",
+          "target": "番名江",
+          "mentioned": "アルバム",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "昼",
+          "paraphrase": "冗談だと笑い、アルバムをたまに見返すと胸が温かくなると語る。",
+          "visualCue": "スマホを見ながら穏やかに笑う",
+          "tone": "茶目っ気",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 221,
+          "endSec": 227,
+          "speaker": "番名江",
+          "target": "千奈",
+          "mentioned": "宝物",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "昼",
+          "paraphrase": "お嬢様との日々を振り返る宝物だと真摯に伝える。",
+          "visualCue": "胸に手を当てて嬉しそうな表情",
+          "tone": "感慨深げ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 227,
+          "endSec": 234,
+          "speaker": "千奈",
+          "target": "番名江",
+          "mentioned": "おばあちゃん",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "昼",
+          "paraphrase": "おばあちゃんになっても番名江と一緒に眺めていたいと願う。",
+          "visualCue": "手を組んで優しくほほえむ",
+          "tone": "優しい",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 234,
+          "endSec": 240,
+          "speaker": "番名江",
+          "target": "千奈",
+          "mentioned": "お言葉",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "昼",
+          "paraphrase": "そのお言葉に感激し感謝していると述べつつ、ふと思ったことがあると千奈が切り出す。",
+          "visualCue": "手を合わせて感激する",
+          "tone": "感激",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 180,
+          "endSec": 185,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 185,
+          "endSec": 191,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 197,
+          "endSec": 202,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 209,
+          "endSec": 215,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 221,
+          "endSec": 227,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 234,
+          "endSec": 240,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:21:43+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "240": {
+      "startSec": 240,
+      "endSec": 300,
+      "clipStartSec": 237,
+      "clipEndSec": 303,
+      "coverage": [
+        {
+          "startSec": 240,
+          "endSec": 250,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 250,
+          "endSec": 260,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 260,
+          "endSec": 270,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 270,
+          "endSec": 280,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 280,
+          "endSec": 290,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 290,
+          "endSec": 300,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 240,
+          "endSec": 250,
+          "speaker": "千春",
+          "target": "春名江",
+          "mentioned": "アイドル",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "昼",
+          "paraphrase": "アイドルはいつまで続けられるのかと疑問を口にする。",
+          "visualCue": "首をかしげ真剣な表情で見つめる",
+          "tone": "疑問を投げかける真面目な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "アイドルって、いくつまで続けられるのでしょう？",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 250,
+          "endSec": 260,
+          "speaker": "春名江",
+          "target": "千春",
+          "mentioned": "お嬢様",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "昼",
+          "paraphrase": "何十年経って年老いても、お嬢様はいつまでも自分のアイドルだと優しく微笑みながら伝える。",
+          "visualCue": "胸に手を当て微笑む",
+          "tone": "穏やかで丁寧な敬語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 260,
+          "endSec": 270,
+          "speaker": "千春",
+          "target": "春名江",
+          "mentioned": "おばあちゃん、アイドル",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "昼",
+          "paraphrase": "春名江がそう言ってくれるなら、おばあちゃんになっても永遠にアイドルでいると照れながら誓う。",
+          "visualCue": "両手を頬にあてて照れる",
+          "tone": "照れながらも嬉しそうな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 270,
+          "endSec": 280,
+          "speaker": "春名江",
+          "target": "千春",
+          "mentioned": "お嬢様",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "昼",
+          "paraphrase": "春名江は一番近くで見守らせてもらうと約束する。",
+          "visualCue": "落ち着いた表情でまっすぐ前を見る",
+          "tone": "丁寧で誠実な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 280,
+          "endSec": 290,
+          "speaker": "千春",
+          "target": "春名江",
+          "mentioned": "アルバム",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "昼",
+          "paraphrase": "何十年経てばアルバムも何十冊にもなっているだろうと想像して笑う。",
+          "visualCue": "嬉しそうに微笑む",
+          "tone": "明るく弾んだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 290,
+          "endSec": 300,
+          "speaker": "春名江",
+          "target": "千春",
+          "mentioned": "写真集",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "昼",
+          "paraphrase": "写真は自分が責任を持って整理し、いつか写真集を出しましょうと提案する。",
+          "visualCue": "胸元に手を当てて優しく微笑む",
+          "tone": "自信と優しさに満ちた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 240,
+          "endSec": 250,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 250,
+          "endSec": 260,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 260,
+          "endSec": 270,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 270,
+          "endSec": 280,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 280,
+          "endSec": 290,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 290,
+          "endSec": 300,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:22:15+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "300": {
+      "startSec": 300,
+      "endSec": 328,
+      "clipStartSec": 297,
+      "clipEndSec": 328,
+      "coverage": [
+        {
+          "startSec": 300,
+          "endSec": 310,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 310,
+          "endSec": 320,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 320,
+          "endSec": 328,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 300,
+          "endSec": 310,
+          "speaker": "篠名江",
+          "target": "",
+          "mentioned": "",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "",
+          "paraphrase": "いつかこんな写真集を出しましょうと切り出し、アルバムのタイトルを「永遠のトップアイドル、倉本千奈の全記録」と告げる。",
+          "visualCue": "少し微笑みながら見せる",
+          "tone": "丁寧で朗らかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "永遠のトップアイドル、",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 310,
+          "endSec": 320,
+          "speaker": "千春",
+          "target": "",
+          "mentioned": "篠名江",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "",
+          "paraphrase": "立派な題名だと感心しつつ、それに似合うお嬢様になると返す。",
+          "visualCue": "微笑む",
+          "tone": "嬉しそうな丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 320,
+          "endSec": 328,
+          "speaker": "篠名江",
+          "target": "千春",
+          "mentioned": "千春",
+          "scene": "室内",
+          "location": "部屋",
+          "storyTime": "",
+          "paraphrase": "自分もお嬢様にふさわしく精進すると応じる。",
+          "visualCue": "手を胸元に当てて話す",
+          "tone": "落ち着いた丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 300,
+          "endSec": 310,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 310,
+          "endSec": 320,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 320,
+          "endSec": 328,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 300,
+          "endSec": 310,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 310,
+          "endSec": 320,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 320,
+          "endSec": 328,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:22:52+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    }
+  },
+  "status": "partial",
+  "updatedAt": "2026-12-28T00:22:56+00:00",
+  "gaps": [
+    {
+      "startSec": 0,
+      "endSec": 60,
+      "reasons": [
+        "temporary_unavailable"
+      ]
+    },
+    {
+      "startSec": 60,
+      "endSec": 70,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 70,
+      "endSec": 80,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 90,
+      "endSec": 100,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 100,
+      "endSec": 110,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 125,
+      "endSec": 130,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 130,
+      "endSec": 135,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 140,
+      "endSec": 145,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 160,
+      "endSec": 167,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 180,
+      "endSec": 185,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 185,
+      "endSec": 191,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 197,
+      "endSec": 202,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 209,
+      "endSec": 215,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 221,
+      "endSec": 227,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 234,
+      "endSec": 240,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 240,
+      "endSec": 250,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 250,
+      "endSec": 260,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 260,
+      "endSec": 270,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 270,
+      "endSec": 280,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 280,
+      "endSec": 290,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 290,
+      "endSec": 300,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 300,
+      "endSec": 310,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 300,
+      "endSec": 310,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 310,
+      "endSec": 320,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 310,
+      "endSec": 320,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 320,
+      "endSec": 328,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 320,
+      "endSec": 328,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    }
+  ],
+  "processedSeconds": 268
+}

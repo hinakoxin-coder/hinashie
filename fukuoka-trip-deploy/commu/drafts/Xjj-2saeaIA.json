@@ -1,0 +1,2950 @@
+{
+  "schemaVersion": 1,
+  "videoId": "Xjj-2saeaIA",
+  "title": "【標】姫崎莉波  楽曲コミュまとめ【学マス】",
+  "durationSeconds": 543,
+  "category": "music",
+  "url": "https://www.youtube.com/watch?v=Xjj-2saeaIA",
+  "model": "gemini-3.5-flash-lite",
+  "parserVersion": "2026-12-28-v4",
+  "windows": {
+    "0": {
+      "startSec": 0,
+      "endSec": 60,
+      "clipStartSec": 0,
+      "clipEndSec": 63,
+      "coverage": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 2,
+          "endSec": 5,
+          "speaker": "生徒A",
+          "target": "姫崎先輩",
+          "mentioned": "一番星の姫崎先輩",
+          "scene": "学校の廊下",
+          "location": "校内",
+          "storyTime": "朝",
+          "paraphrase": "一番星と呼ばれる姫崎先輩を見かけて驚き喜んでいる",
+          "visualCue": "青いリボンの制服姿",
+          "tone": "驚きと興奮を込めた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "address",
+          "phrase": "わぁ、一番星の姫崎先輩だ……！",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 5,
+          "endSec": 8,
+          "speaker": "生徒B",
+          "target": "姫崎先輩",
+          "mentioned": "姫崎先輩",
+          "scene": "学校の廊下",
+          "location": "校内",
+          "storyTime": "朝",
+          "paraphrase": "姫崎先輩に朝の挨拶をしている",
+          "visualCue": "廊下を歩く生徒",
+          "tone": "丁寧な挨拶の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 8,
+          "endSec": 11,
+          "speaker": "莉波",
+          "target": "生徒B",
+          "mentioned": "自分",
+          "scene": "学校の廊下",
+          "location": "校内",
+          "storyTime": "朝",
+          "paraphrase": "自分が声をかけられたことに戸惑っている",
+          "visualCue": "困惑した表情",
+          "tone": "戸惑いと驚きを含んだ言い方",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 11,
+          "endSec": 14,
+          "speaker": "莉波",
+          "target": "生徒B",
+          "mentioned": "相手",
+          "scene": "学校の廊下",
+          "location": "校内",
+          "storyTime": "朝",
+          "paraphrase": "落ち着いて挨拶を返している",
+          "visualCue": "笑顔で手を振る",
+          "tone": "穏やかな返事",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 14,
+          "endSec": 17,
+          "speaker": "生徒B",
+          "target": "莉波",
+          "mentioned": "一番星",
+          "scene": "学校の廊下",
+          "location": "校内",
+          "storyTime": "朝",
+          "paraphrase": "一番星は雰囲気が違うと感心している",
+          "visualCue": "嬉しそうな表情",
+          "tone": "感嘆を含んだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 19,
+          "endSec": 21,
+          "speaker": "莉波",
+          "target": "麻央",
+          "mentioned": "麻央",
+          "scene": "学校の教室",
+          "location": "校内",
+          "storyTime": "朝",
+          "paraphrase": "麻央に朝の挨拶をしている",
+          "visualCue": "教室で振り返る",
+          "tone": "明るく親しげな挨拶",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 22,
+          "endSec": 24,
+          "speaker": "麻央",
+          "target": "莉波",
+          "mentioned": "莉波",
+          "scene": "学校の教室",
+          "location": "校内",
+          "storyTime": "朝",
+          "paraphrase": "莉波に朝の挨拶を返している",
+          "visualCue": "短いピンク髪の生徒が話す",
+          "tone": "落ち着いた挨拶",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 24,
+          "endSec": 31,
+          "speaker": "麻央",
+          "target": "莉波",
+          "mentioned": "一番星",
+          "scene": "学校の教室",
+          "location": "校内",
+          "storyTime": "朝",
+          "paraphrase": "一番星になったことを改めて祝福し感想を尋ねている",
+          "visualCue": "手を組んで微笑む",
+          "tone": "祝福する丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 31,
+          "endSec": 45,
+          "speaker": "莉波",
+          "target": "麻央",
+          "mentioned": "自分",
+          "scene": "学校の教室",
+          "location": "校内",
+          "storyTime": "朝",
+          "paraphrase": "幸せな夢の中にいるようなふわふわした気分だと答えている",
+          "visualCue": "胸元に手を当てて話す",
+          "tone": "感極まったような柔らかい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 45,
+          "endSec": 49,
+          "speaker": "麻央",
+          "target": "莉波",
+          "mentioned": "莉波",
+          "scene": "学校の教室",
+          "location": "校内",
+          "storyTime": "朝",
+          "paraphrase": "莉波らしい様子に微笑んでいる",
+          "visualCue": "目を細めて笑う",
+          "tone": "笑いを含んだ和やかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 49,
+          "endSec": 59,
+          "speaker": "莉波",
+          "target": "麻央",
+          "mentioned": "生徒会長",
+          "scene": "学校の教室",
+          "location": "校内",
+          "storyTime": "朝",
+          "paraphrase": "生徒会長のようにみんなの憧れのプリマステラになりたいと語っている",
+          "visualCue": "前を向いて決意を込めた表情",
+          "tone": "真剣で前向きな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 2,
+          "endSec": 5,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 5,
+          "endSec": 8,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 14,
+          "endSec": 17,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:16:08+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "60": {
+      "startSec": 60,
+      "endSec": 120,
+      "clipStartSec": 57,
+      "clipEndSec": 123,
+      "coverage": [
+        {
+          "startSec": 60,
+          "endSec": 70,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 70,
+          "endSec": 80,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 80,
+          "endSec": 90,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 90,
+          "endSec": 100,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 100,
+          "endSec": 110,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 110,
+          "endSec": 120,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 60,
+          "endSec": 64,
+          "speaker": "莉波",
+          "target": "",
+          "mentioned": "生徒会長",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "憧れの生徒会長のような一番星になれるかという疑問",
+          "visualCue": "穏やかな笑顔で前を見つめる",
+          "tone": "柔らかく少し不安げな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "みんなの憧れの「一番星」になれるかなぁ……",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 64,
+          "endSec": 67,
+          "speaker": "莉波",
+          "target": "",
+          "mentioned": "ステラ",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "ステラになれるかどうかを考えている",
+          "visualCue": "考え込むような表情",
+          "tone": "ためらいのある口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 67,
+          "endSec": 72,
+          "speaker": "莉波",
+          "target": "",
+          "mentioned": "",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "自分もステラになれるだろうかという思い",
+          "visualCue": "目線を少し伏せる",
+          "tone": "疑問を投げかけるような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 73,
+          "endSec": 76,
+          "speaker": "真",
+          "target": "莉波",
+          "mentioned": "星南",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "星南のようになる必要はないという意見",
+          "visualCue": "腕組みをして凛とした姿勢で立つ",
+          "tone": "断定的で冷静な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 76,
+          "endSec": 79,
+          "speaker": "莉波",
+          "target": "真",
+          "mentioned": "真",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "真に対して呼びかける",
+          "visualCue": "驚いたように相手を見つめる",
+          "tone": "驚きを含んだ呼びかけ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 79,
+          "endSec": 84,
+          "speaker": "真",
+          "target": "莉波",
+          "mentioned": "星南、姫崎",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "星南と姫崎にはそれぞれ異なるアイドルとしての魅力があると説明する",
+          "visualCue": "目を閉じ落ち着いた表情で話す",
+          "tone": "説得力のある真面目な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 84,
+          "endSec": 89,
+          "speaker": "真",
+          "target": "莉波",
+          "mentioned": "アイドル",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "それぞれの魅力があることを続ける",
+          "visualCue": "真剣な表情を保つ",
+          "tone": "諭すような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 89,
+          "endSec": 94,
+          "speaker": "真",
+          "target": "莉波",
+          "mentioned": "プリマステラ",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "中等部の頃から歴代の一番星を見てきたと語る",
+          "visualCue": "胸元に手を当てて話す",
+          "tone": "回想的で落ち着いた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 94,
+          "endSec": 98,
+          "speaker": "真",
+          "target": "莉波",
+          "mentioned": "",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "スタンスはそれぞれであると述べる",
+          "visualCue": "あごに手を当てて考えるポーズをとる",
+          "tone": "冷静で納得のいく口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 98,
+          "endSec": 103,
+          "speaker": "麻央",
+          "target": "",
+          "mentioned": "トップスター",
+          "scene": "学校のカフェテリア",
+          "location": "カフェテリア",
+          "storyTime": "日中",
+          "paraphrase": "歌劇の世界でも数多くのトップスターが輩出されてきたと語る",
+          "visualCue": "穏やかな笑顔で説明する",
+          "tone": "明るく語る口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 103,
+          "endSec": 109,
+          "speaker": "麻央",
+          "target": "",
+          "mentioned": "トップスター",
+          "scene": "学校のカフェテリア",
+          "location": "カフェテリア",
+          "storyTime": "日中",
+          "paraphrase": "歴代のトップスターはみんな違う輝きを放っていたと述べる",
+          "visualCue": "両手を軽く合わせる仕草",
+          "tone": "感心したような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 109,
+          "endSec": 114,
+          "speaker": "真",
+          "target": "莉波",
+          "mentioned": "姫崎",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "姫崎は姫崎らしい一番星になればいいと助言する",
+          "visualCue": "堂々とした姿勢で前を見る",
+          "tone": "力強く励ます口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 114,
+          "endSec": 120,
+          "speaker": "莉波",
+          "target": "",
+          "mentioned": "一番星",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "自分らしい一番星について考える",
+          "visualCue": "頬に手を当てて考え込む",
+          "tone": "感慨深げな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 73,
+          "endSec": 76,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 79,
+          "endSec": 84,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 84,
+          "endSec": 89,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 89,
+          "endSec": 94,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 94,
+          "endSec": 98,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 109,
+          "endSec": 114,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:16:39+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "120": {
+      "startSec": 120,
+      "endSec": 180,
+      "clipStartSec": 117,
+      "clipEndSec": 183,
+      "coverage": [
+        {
+          "startSec": 120,
+          "endSec": 130,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 130,
+          "endSec": 140,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 140,
+          "endSec": 150,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 150,
+          "endSec": 160,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 160,
+          "endSec": 170,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 170,
+          "endSec": 180,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 120,
+          "endSec": 122,
+          "speaker": "プロデューサー",
+          "target": "莉波",
+          "mentioned": "あの場所",
+          "scene": "教室",
+          "location": "学校",
+          "storyTime": "過去の回想",
+          "paraphrase": "あの場所に再び莉波の歌声を響かせようと提案する。",
+          "visualCue": "莉波の立ち絵が教室で微笑んでいる",
+          "tone": "穏やかで丁寧な提案の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 122,
+          "endSec": 128,
+          "speaker": "莉波",
+          "target": "プロデューサー",
+          "mentioned": "場所",
+          "scene": "教室",
+          "location": "学校",
+          "storyTime": "過去の回想",
+          "paraphrase": "不便な場所だがみんな来てくれるか不安だとこぼす。",
+          "visualCue": "莉波が困ったような表情で首を傾げる",
+          "tone": "柔らかく心配そうな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 128,
+          "endSec": 131,
+          "speaker": "プロデューサー",
+          "target": "莉波",
+          "mentioned": "ライブ",
+          "scene": "教室",
+          "location": "学校",
+          "storyTime": "過去の回想",
+          "paraphrase": "初星の一番星のライブだから心配いらないと励ます。",
+          "visualCue": "莉波が少し驚いた表情から笑顔になる",
+          "tone": "安心させるような穏やかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 131,
+          "endSec": 143,
+          "speaker": "莉波",
+          "target": "プロデューサー",
+          "mentioned": "生徒会長",
+          "scene": "教室",
+          "location": "学校",
+          "storyTime": "過去の回想",
+          "paraphrase": "歌のお姉さんに憧れて入学し上級生のライブに感動して会長に憧れたと回想する。",
+          "visualCue": "莉波が両手を胸元に当てて感慨深そうに話す",
+          "tone": "懐かしむようなしっとりとした口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "recollection",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 143,
+          "endSec": 147,
+          "speaker": "莉波",
+          "target": "プロデューサー",
+          "mentioned": "一番星",
+          "scene": "教室",
+          "location": "学校",
+          "storyTime": "過去の回想",
+          "paraphrase": "自分が一番星になったんだと喜びを語る。",
+          "visualCue": "莉波が満面の笑みで手を胸元に添える",
+          "tone": "嬉しさと誇らしさを含んだ明るい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "self",
+          "phrase": "私、「一番星」になったんだ。",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 147,
+          "endSec": 154,
+          "speaker": "莉波の妹",
+          "target": "莉波",
+          "mentioned": "ライブ",
+          "scene": "教室",
+          "location": "学校",
+          "storyTime": "現在",
+          "paraphrase": "電話の向こうから妹がお姉ちゃんの凱旋ライブを楽しみにしていると伝える。",
+          "visualCue": "莉波がピンク色のスマートフォンを耳に当てて微笑む",
+          "tone": "明るく弾んだ電話越しの口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 154,
+          "endSec": 161,
+          "speaker": "莉波",
+          "target": "妹",
+          "mentioned": "プロデューサー",
+          "scene": "教室",
+          "location": "学校",
+          "storyTime": "現在",
+          "paraphrase": "自分も楽しみでありプロデューサーも頑張ってくれていると妹に話す。",
+          "visualCue": "莉波が電話をしながら嬉しそうに目元を和らげる",
+          "tone": "優しく親しげな電話越しの口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 161,
+          "endSec": 173,
+          "speaker": "莉波の妹",
+          "target": "莉波",
+          "mentioned": "スケジュール",
+          "scene": "教室",
+          "location": "学校",
+          "storyTime": "現在",
+          "paraphrase": "スケジュールがいっぱいで少ししかいられないかもしれないと妹が気にする。",
+          "visualCue": "莉波が片手で電話を持ち、聞き入るような表情をする",
+          "tone": "少し申し訳なさそうな電話越しの口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 173,
+          "endSec": 180,
+          "speaker": "莉波",
+          "target": "妹",
+          "mentioned": "大スター",
+          "scene": "教室",
+          "location": "学校",
+          "storyTime": "現在",
+          "paraphrase": "そんなことないと言いつつも、せっかくだからゆっくりしたいと答える。",
+          "visualCue": "莉波がスマートフォンを手に持ちながら柔らかく微笑む",
+          "tone": "優しく穏やかな電話の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 147,
+          "endSec": 154,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 161,
+          "endSec": 173,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:17:19+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "180": {
+      "startSec": 180,
+      "endSec": 240,
+      "clipStartSec": 177,
+      "clipEndSec": 243,
+      "coverage": [
+        {
+          "startSec": 180,
+          "endSec": 190,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 190,
+          "endSec": 200,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 200,
+          "endSec": 210,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 210,
+          "endSec": 220,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 220,
+          "endSec": 230,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 230,
+          "endSec": 240,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 180,
+          "endSec": 184,
+          "speaker": "莉波",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサーの労いとライブに向けた努力",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "ライブ準備のために頑張ってくれているプロデューサーの疲れを少しでも癒やしたいと電話で話している。",
+          "visualCue": "電話を耳にあてて微笑む",
+          "tone": "柔らかく気遣う口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "address",
+          "phrase": "プロデューサーくん",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 184,
+          "endSec": 190,
+          "speaker": "莉波",
+          "target": "プロデューサー",
+          "mentioned": "二日間の休息や温泉、神社への提案",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "連休に地元で温泉施設や神社などへ足を伸ばしてリフレッシュすることを提案している。",
+          "visualCue": "腕を組んで考え込む表情",
+          "tone": "楽しそうに提案する口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 190,
+          "endSec": 197,
+          "speaker": "星南",
+          "target": "莉波",
+          "mentioned": "電話の相手である莉波の名前",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "莉波の背後に回り込み、電話相手の名前を呼んで驚かせている。",
+          "visualCue": "背後から声をかける",
+          "tone": "茶目っ気のある声",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 197,
+          "endSec": 203,
+          "speaker": "莉波",
+          "target": "星南",
+          "mentioned": "突然現れた星南",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "背後から話しかけられたため、驚いて星南の名前を叫んでいる。",
+          "visualCue": "驚いて口を押さえる",
+          "tone": "動揺した声",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 203,
+          "endSec": 209,
+          "speaker": "星南",
+          "target": "莉波",
+          "mentioned": "驚かせたことへの謝罪と電話の用件",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "驚かせたことを謝罪しつつ、何の話をしていたのか尋ねている。",
+          "visualCue": "腕組みをして微笑む",
+          "tone": "楽しげな問いかけ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 209,
+          "endSec": 214,
+          "speaker": "莉波",
+          "target": "星南",
+          "mentioned": "今後の凱旋ライブの構想",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "今度の凱旋ライブの演出について考えていたと答えている。",
+          "visualCue": "考え込むような手つき",
+          "tone": "少ししどろもどろな説明",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 214,
+          "endSec": 220,
+          "speaker": "星南",
+          "target": "莉波",
+          "mentioned": "凱旋ライブへの感想と期待",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "「一番星」になって地元で凱旋ライブをするのは最高の親孝行だと称賛している。",
+          "visualCue": "頷きながら話す",
+          "tone": "優しく肯定的な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 220,
+          "endSec": 230,
+          "reasons": [
+            "dialogue_without_evidence"
+          ]
+        },
+        {
+          "startSec": 230,
+          "endSec": 240,
+          "reasons": [
+            "dialogue_without_evidence"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:17:54+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "240": {
+      "startSec": 240,
+      "endSec": 300,
+      "clipStartSec": 237,
+      "clipEndSec": 303,
+      "coverage": [
+        {
+          "startSec": 240,
+          "endSec": 250,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 250,
+          "endSec": 260,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 260,
+          "endSec": 270,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 270,
+          "endSec": 280,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 280,
+          "endSec": 290,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 290,
+          "endSec": 300,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 240,
+          "endSec": 245,
+          "speaker": "星南",
+          "target": "莉波",
+          "mentioned": "",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "放課後",
+          "paraphrase": "一番星になって地元で凱旋ライブをするのは最高の恩返しという話",
+          "visualCue": "穏やかな笑顔で話す",
+          "tone": "優しい口調、丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "ふふ、素敵ね。",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 245,
+          "endSec": 250,
+          "speaker": "星南",
+          "target": "莉波",
+          "mentioned": "",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "放課後",
+          "paraphrase": "現地には行けないが配信でしっかり応援するという話",
+          "visualCue": "優しい表情から手を胸に当てる",
+          "tone": "親しげな励ましの口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 250,
+          "endSec": 253,
+          "speaker": "莉波",
+          "target": "星南",
+          "mentioned": "",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "放課後",
+          "paraphrase": "応援の言葉に対してお礼を言う",
+          "visualCue": "少し照れくさそうに笑う",
+          "tone": "丁寧で感謝を伝える口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 253,
+          "endSec": 257,
+          "speaker": "莉波",
+          "target": "星南",
+          "mentioned": "星南会長",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "放課後",
+          "paraphrase": "星南が考え込んでいる様子を見てどうしたのか尋ねる",
+          "visualCue": "腕組みをして少し心配そうに見つめる",
+          "tone": "心配するような尋ねる口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 257,
+          "endSec": 263,
+          "speaker": "星南",
+          "target": "莉波",
+          "mentioned": "",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "放課後",
+          "paraphrase": "一番星になったら歌謡は辞めるという約束について言及する",
+          "visualCue": "少し切なそうな真剣な表情",
+          "tone": "静かで少し重みのある口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 263,
+          "endSec": 269,
+          "speaker": "莉波",
+          "target": "星南",
+          "mentioned": "星南ちゃん",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "放課後",
+          "paraphrase": "約束のことを思い出しつつ言葉を詰まらせる",
+          "visualCue": "言い淀みながら困惑した表情を見せる",
+          "tone": "戸惑いと言い淀みを含む口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 269,
+          "endSec": 273,
+          "speaker": "星南",
+          "target": "莉波",
+          "mentioned": "",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "放課後",
+          "paraphrase": "莉波の様子がおかしいことに気づいて声をかける",
+          "visualCue": "首をかしげて微笑む",
+          "tone": "不思議そうな柔らかい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 273,
+          "endSec": 280,
+          "speaker": "莉波",
+          "target": "星南",
+          "mentioned": "",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "放課後",
+          "paraphrase": "自分がどんな一番星になればいいのかずっと考えていたと打ち明ける",
+          "visualCue": "考え込むように手を顎に当てる",
+          "tone": "真剣に打ち明ける口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 280,
+          "endSec": 284,
+          "speaker": "星南",
+          "target": "莉波",
+          "mentioned": "莉波",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "放課後",
+          "paraphrase": "莉波がどんな一番星になりたいのかを問い返す",
+          "visualCue": "真剣な眼差しで莉波を見つめる",
+          "tone": "穏やかだが真剣な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 284,
+          "endSec": 292,
+          "speaker": "莉波",
+          "target": "星南",
+          "mentioned": "星南ちゃん",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "放課後",
+          "paraphrase": "自分が憧れた一番星は星南であり、ずっとその背中を追いかけてきたと告げる",
+          "visualCue": "胸の前で手を組み切なげに微笑む",
+          "tone": "強い想いを込めた丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 2,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:18:39+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "300": {
+      "startSec": 300,
+      "endSec": 360,
+      "clipStartSec": 297,
+      "clipEndSec": 363,
+      "coverage": [
+        {
+          "startSec": 300,
+          "endSec": 310,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 310,
+          "endSec": 320,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 320,
+          "endSec": 330,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 330,
+          "endSec": 340,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 340,
+          "endSec": 350,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 350,
+          "endSec": 360,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 300,
+          "endSec": 306,
+          "speaker": "莉波",
+          "target": "星南",
+          "mentioned": "星南",
+          "scene": "教室",
+          "location": "学校",
+          "storyTime": "日中",
+          "paraphrase": "憧れの星南のようにはなれないと悩む",
+          "visualCue": "制服姿で少し困った表情をする",
+          "tone": "敬語で寂しそうに話す",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "私らしい「一番星」って、",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 311,
+          "endSec": 322,
+          "speaker": "星南",
+          "target": "莉波",
+          "mentioned": "ファン",
+          "scene": "教室",
+          "location": "学校",
+          "storyTime": "日中",
+          "paraphrase": "元一番星として、ファンの声に向き合ってみることを勧める",
+          "visualCue": "制服姿で指を軽く立てながら話す",
+          "tone": "落ち着いた丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 322,
+          "endSec": 324,
+          "speaker": "莉波",
+          "target": "星南",
+          "mentioned": "自分のファン",
+          "scene": "教室",
+          "location": "学校",
+          "storyTime": "日中",
+          "paraphrase": "自分のファンについて驚き戸惑う",
+          "visualCue": "制服姿で戸惑った様子",
+          "tone": "疑問を投げかけるような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 324,
+          "endSec": 338,
+          "speaker": "星南",
+          "target": "莉波",
+          "mentioned": "ファン、アイドル",
+          "scene": "教室",
+          "location": "学校",
+          "storyTime": "日中",
+          "paraphrase": "ファンはアイドルの姿を映す鏡であり、ライブに来たファンの姿を見れば自分のなりたい姿がわかるかもしれないと伝える",
+          "visualCue": "制服姿で腕を組んで語る",
+          "tone": "諭すような丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 341,
+          "endSec": 344,
+          "speaker": "莉波",
+          "target": "星南",
+          "mentioned": "星南",
+          "scene": "教室",
+          "location": "学校",
+          "storyTime": "日中",
+          "paraphrase": "星南に感謝を伝える",
+          "visualCue": "制服姿で手を合わせて微笑む",
+          "tone": "嬉しそうに丁寧にお礼を言う",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 345,
+          "endSec": 349,
+          "speaker": "星南",
+          "target": "莉波",
+          "mentioned": "敬語",
+          "scene": "教室",
+          "location": "学校",
+          "storyTime": "日中",
+          "paraphrase": "また敬語に戻っていると軽く指摘する",
+          "visualCue": "制服姿で少し呆れたような表情をする",
+          "tone": "少しからかうような親しげな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 354,
+          "endSec": 359,
+          "speaker": "莉波",
+          "target": "通行人",
+          "mentioned": "人出",
+          "scene": "屋外",
+          "location": "街頭",
+          "storyTime": "日中",
+          "paraphrase": "人の多さや今日が何か特別な日なのかと驚く",
+          "visualCue": "屋外の通路で戸惑う様子",
+          "tone": "驚きを含んだ独り言のような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 2,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:19:11+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "360": {
+      "startSec": 360,
+      "endSec": 420,
+      "clipStartSec": 357,
+      "clipEndSec": 423,
+      "coverage": [
+        {
+          "startSec": 360,
+          "endSec": 370,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 370,
+          "endSec": 380,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 380,
+          "endSec": 390,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 390,
+          "endSec": 400,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 400,
+          "endSec": 410,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 410,
+          "endSec": 420,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 360,
+          "endSec": 364,
+          "speaker": "莉波",
+          "target": "プロデューサー",
+          "mentioned": "ライブの観客",
+          "scene": "屋外のステージ前",
+          "location": "広場",
+          "storyTime": "ライブ当日",
+          "paraphrase": "観客の多さに驚き、今日何かのお祭りなのかと尋ねる",
+          "visualCue": "制服姿で少し驚いたような表情",
+          "tone": "驚きを含んだ、戸惑いのある口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "……わ、すごい人出だね。",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 364,
+          "endSec": 370,
+          "speaker": "プロデューサー",
+          "target": "莉波",
+          "mentioned": "姫崎莉波の凱旋ライブに集まったファン",
+          "scene": "屋外のステージ前",
+          "location": "広場",
+          "storyTime": "ライブ当日",
+          "paraphrase": "ここにいる人々は全員莉波の凱旋ライブのファンだと説明する",
+          "visualCue": "テキスト表示のみ",
+          "tone": "落ち着いた丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 370,
+          "endSec": 376,
+          "speaker": "莉波",
+          "target": "プロデューサー",
+          "mentioned": "多くのファン",
+          "scene": "屋外のステージ前",
+          "location": "広場",
+          "storyTime": "ライブ当日",
+          "paraphrase": "こんなにたくさんの人が集まっていることに驚愕する",
+          "visualCue": "手で口を押さえて驚く表情",
+          "tone": "大声で非常に驚いた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 376,
+          "endSec": 382,
+          "speaker": "プロデューサー",
+          "target": "莉波",
+          "mentioned": "遠方から来たファン",
+          "scene": "屋外のステージ前",
+          "location": "広場",
+          "storyTime": "ライブ当日",
+          "paraphrase": "遠方から来たファンも大勢いると伝える",
+          "visualCue": "テキスト表示のみ",
+          "tone": "丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 382,
+          "endSec": 388,
+          "speaker": "莉波",
+          "target": "プロデューサー",
+          "mentioned": "遠くから来てくれたファンたち",
+          "scene": "屋外のステージ前",
+          "location": "広場",
+          "storyTime": "ライブ当日",
+          "paraphrase": "こんなに遠くから来てくれたことを嬉しく思う",
+          "visualCue": "両手を胸の前で合わせる",
+          "tone": "感動して感慨深そうな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 388,
+          "endSec": 394,
+          "speaker": "プロデューサー",
+          "target": "莉波",
+          "mentioned": "フェスの規模",
+          "scene": "屋外のステージ前",
+          "location": "広場",
+          "storyTime": "ライブ当日",
+          "paraphrase": "この規模ならちょっとしたフェスだと評価する",
+          "visualCue": "テキスト表示のみ",
+          "tone": "穏やかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 394,
+          "endSec": 400,
+          "speaker": "莉波",
+          "target": "プロデューサーくん",
+          "mentioned": "ライブの準備の苦労",
+          "scene": "屋外のステージ前",
+          "location": "広場",
+          "storyTime": "ライブ当日",
+          "paraphrase": "プロデューサーの準備が大変だったのではないかと気遣う",
+          "visualCue": "柔らかい微笑み、目を細める",
+          "tone": "優しくねぎらうような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 400,
+          "endSec": 406,
+          "speaker": "プロデューサー",
+          "target": "莉波",
+          "mentioned": "H.O.F.の企画経験や地元の商店街の人々",
+          "scene": "屋外のステージ前",
+          "location": "広場",
+          "storyTime": "ライブ当日",
+          "paraphrase": "以前の企画経験や地元の人々の協力に助けられたと語る",
+          "visualCue": "テキスト表示のみ",
+          "tone": "回想を交えた丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 406,
+          "endSec": 412,
+          "speaker": "莉波",
+          "target": "プロデューサー",
+          "mentioned": "焼きトウモロコシ",
+          "scene": "屋外のステージ前",
+          "location": "広場",
+          "storyTime": "ライブ当日",
+          "paraphrase": "屋台の焼きトウモロコシを食べてみたいとはしゃぐ",
+          "visualCue": "明るい笑顔で両手を組む",
+          "tone": "楽しげで弾んだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 412,
+          "endSec": 420,
+          "speaker": "プロデューサー",
+          "target": "莉波",
+          "mentioned": "ライブ後の食事とお寿司",
+          "scene": "屋外のステージ前",
+          "location": "広場",
+          "storyTime": "ライブ当日",
+          "paraphrase": "ライブの後にしようと提案し、お寿司もあると伝える",
+          "visualCue": "テキスト表示のみ",
+          "tone": "なだめるような優しい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 2,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:19:49+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "420": {
+      "startSec": 420,
+      "endSec": 480,
+      "clipStartSec": 417,
+      "clipEndSec": 483,
+      "coverage": [
+        {
+          "startSec": 420,
+          "endSec": 430,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 430,
+          "endSec": 440,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 440,
+          "endSec": 450,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 450,
+          "endSec": 460,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 460,
+          "endSec": 470,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 470,
+          "endSec": 480,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 420,
+          "endSec": 423,
+          "speaker": "莉波",
+          "target": "プロデューサー",
+          "mentioned": "焼きトウモロコシ",
+          "scene": "屋外のインタビュー場面",
+          "location": "学園のテント前",
+          "storyTime": "ライブ直前",
+          "paraphrase": "焼きトウモロコシを食べに行こうと誘う",
+          "visualCue": "両手を合わせて笑顔で話す",
+          "tone": "気軽な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "焼きトウモロコシ、食べちゃおっか？",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 423,
+          "endSec": 428,
+          "speaker": "プロデューサー",
+          "target": "莉波",
+          "mentioned": "ライブ、お寿司",
+          "scene": "屋外のインタビュー場面",
+          "location": "学園のテント前",
+          "storyTime": "ライブ直前",
+          "paraphrase": "ライブの後にしようとお寿司を提案する",
+          "visualCue": "テキスト表示のみ",
+          "tone": "落ち着いた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 428,
+          "endSec": 432,
+          "speaker": "莉波",
+          "target": "プロデューサー",
+          "mentioned": "お寿司",
+          "scene": "屋外のインタビュー場面",
+          "location": "学園のテント前",
+          "storyTime": "ライブ直前",
+          "paraphrase": "お寿司という言葉に喜ぶ",
+          "visualCue": "嬉しそうな表情で髪に手をやる",
+          "tone": "興奮した口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 432,
+          "endSec": 435,
+          "speaker": "プロデューサー",
+          "target": "莉波",
+          "mentioned": "中学校の新聞部インタビュー",
+          "scene": "屋外のインタビュー場面",
+          "location": "学園のテント前",
+          "storyTime": "ライブ直前",
+          "paraphrase": "その前に中学校の新聞部のインタビューがあると告げる",
+          "visualCue": "テキスト表示のみ",
+          "tone": "真面目な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 435,
+          "endSec": 439,
+          "speaker": "莉波",
+          "target": "プロデューサー",
+          "mentioned": "インタビュー",
+          "scene": "屋外のインタビュー場面",
+          "location": "学園のテント前",
+          "storyTime": "ライブ直前",
+          "paraphrase": "緊張すると言い淀む",
+          "visualCue": "目を閉じ困惑した表情で髪に触れる",
+          "tone": "弱気な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 441,
+          "endSec": 444,
+          "speaker": "中学生",
+          "target": "莉波",
+          "mentioned": "挨拶",
+          "scene": "屋外のインタビュー場面",
+          "location": "学園のテント前",
+          "storyTime": "ライブ直前",
+          "paraphrase": "インタビューの開始にあたり挨拶する",
+          "visualCue": "直立して台本を持つ",
+          "tone": "丁寧で緊張した口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 444,
+          "endSec": 448,
+          "speaker": "莉波",
+          "target": "中学生",
+          "mentioned": "挨拶",
+          "scene": "屋外のインタビュー場面",
+          "location": "学園のテント前",
+          "storyTime": "ライブ直前",
+          "paraphrase": "笑顔で挨拶を返す",
+          "visualCue": "軽くお辞儀をして微笑む",
+          "tone": "穏やかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 450,
+          "endSec": 452,
+          "speaker": "中学生",
+          "target": "莉波",
+          "mentioned": "レッスン",
+          "scene": "屋外のインタビュー場面",
+          "location": "学園のテント前",
+          "storyTime": "ライブ直前",
+          "paraphrase": "普段のレッスン内容について尋ねる",
+          "visualCue": "テキスト表示のみ",
+          "tone": "質問の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 452,
+          "endSec": 458,
+          "speaker": "莉波",
+          "target": "中学生",
+          "mentioned": "ダンス、ボーカル、ビジュアルレッスン",
+          "scene": "屋外のインタビュー場面",
+          "location": "学園のテント前",
+          "storyTime": "ライブ直前",
+          "paraphrase": "ダンスやボーカルだけでなくビジュアルを磨くレッスンもあると答える",
+          "visualCue": "軽く手を添えて微笑む",
+          "tone": "親切な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 458,
+          "endSec": 459,
+          "speaker": "中学生",
+          "target": "莉波",
+          "mentioned": "レッスン",
+          "scene": "屋外のインタビュー場面",
+          "location": "学園のテント前",
+          "storyTime": "ライブ直前",
+          "paraphrase": "楽しそうだと感想を述べる",
+          "visualCue": "テキスト表示のみ",
+          "tone": "感嘆の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 460,
+          "endSec": 462,
+          "speaker": "中学生",
+          "target": "莉波",
+          "mentioned": "初星学園の受験動機",
+          "scene": "屋外のインタビュー場面",
+          "location": "学園のテント前",
+          "storyTime": "ライブ直前",
+          "paraphrase": "どうして初星学園を受験したのか尋ねる",
+          "visualCue": "テキスト表示のみ",
+          "tone": "質問の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 462,
+          "endSec": 468,
+          "speaker": "莉波",
+          "target": "中学生",
+          "mentioned": "歌のお姉さん",
+          "scene": "屋外のインタビュー場面",
+          "location": "学園のテント前",
+          "storyTime": "ライブ直前",
+          "paraphrase": "子供の頃に見た歌のお姉さんに憧れたからだと答える",
+          "visualCue": "胸元に手を当てて話す",
+          "tone": "回想するような優しい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 468,
+          "endSec": 471,
+          "speaker": "中学生",
+          "target": "莉波",
+          "mentioned": "一番星",
+          "scene": "屋外のインタビュー場面",
+          "location": "学園のテント前",
+          "storyTime": "ライブ直前",
+          "paraphrase": "最後の質問としてどんな一番星になりたいか尋ねる",
+          "visualCue": "テキスト表示のみ",
+          "tone": "真剣な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 475,
+          "endSec": 479,
+          "speaker": "プロデューサー",
+          "target": "莉波の父",
+          "mentioned": "莉波のファン",
+          "scene": "屋外のインタビュー場面",
+          "location": "学園のテント前",
+          "storyTime": "ライブ直前",
+          "paraphrase": "ここにいるのは莉波の晴れ舞台を応援しに遠くから集まったファンだと説明する",
+          "visualCue": "テキスト表示のみ",
+          "tone": "説明する口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 441,
+          "endSec": 444,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 450,
+          "endSec": 452,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 458,
+          "endSec": 459,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 460,
+          "endSec": 462,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 468,
+          "endSec": 471,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:20:26+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "480": {
+      "startSec": 480,
+      "endSec": 540,
+      "clipStartSec": 477,
+      "clipEndSec": 543,
+      "coverage": [
+        {
+          "startSec": 480,
+          "endSec": 490,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 490,
+          "endSec": 500,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 500,
+          "endSec": 510,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 510,
+          "endSec": 520,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 520,
+          "endSec": 530,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 530,
+          "endSec": 540,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 480,
+          "endSec": 486,
+          "speaker": "プロデューサー",
+          "target": "父親",
+          "mentioned": "ファン",
+          "scene": "テントの前",
+          "location": "屋外",
+          "storyTime": "日中",
+          "paraphrase": "遠くから集まったファンについて話す",
+          "visualCue": "テキスト表示と音声の進行",
+          "tone": "落ち着いた丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 486,
+          "endSec": 490,
+          "speaker": "父",
+          "target": "プロデューサー",
+          "mentioned": "莉波",
+          "scene": "テントの前",
+          "location": "屋外",
+          "storyTime": "日中",
+          "paraphrase": "娘がこれほど愛されていることへの驚き",
+          "visualCue": "テキスト表示と音声の進行",
+          "tone": "感心したような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 490,
+          "endSec": 494,
+          "speaker": "父",
+          "target": "プロデューサー",
+          "mentioned": "莉波",
+          "scene": "テントの前",
+          "location": "屋外",
+          "storyTime": "日中",
+          "paraphrase": "自分の娘は本当に幸せ者だと語る",
+          "visualCue": "テキスト表示と音声の進行",
+          "tone": "噛み締めるような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 494,
+          "endSec": 499,
+          "speaker": "父",
+          "target": "プロデューサー",
+          "mentioned": "莉波",
+          "scene": "テントの前",
+          "location": "屋外",
+          "storyTime": "日中",
+          "paraphrase": "プロデューサーに娘の今後を頼む",
+          "visualCue": "テキスト表示と音声の進行",
+          "tone": "真剣で頼み込むような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 499,
+          "endSec": 501,
+          "speaker": "プロデューサー",
+          "target": "父",
+          "mentioned": "",
+          "scene": "テントの前",
+          "location": "屋外",
+          "storyTime": "日中",
+          "paraphrase": "依頼を承諾する",
+          "visualCue": "テキスト表示と音声の進行",
+          "tone": "真面目な返答",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 503,
+          "endSec": 509,
+          "speaker": "莉波",
+          "target": "ファン",
+          "mentioned": "みんな",
+          "scene": "公園の道",
+          "location": "屋外",
+          "storyTime": "日中",
+          "paraphrase": "みんなに挨拶し呼びかける",
+          "visualCue": "手を振る動作",
+          "tone": "明るく元気な声",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "address",
+          "phrase": "みんなーーっ！",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 509,
+          "endSec": 517,
+          "speaker": "莉波",
+          "target": "ファン",
+          "mentioned": "場所",
+          "scene": "公園の道",
+          "location": "屋外",
+          "storyTime": "日中",
+          "paraphrase": "生まれ育った場所でライブができた喜び",
+          "visualCue": "両手を広げる動作",
+          "tone": "感情が高ぶった様子",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 517,
+          "endSec": 522,
+          "speaker": "莉波",
+          "target": "ファン",
+          "mentioned": "今日",
+          "scene": "公園の道",
+          "location": "屋外",
+          "storyTime": "日中",
+          "paraphrase": "今日をいっぱい楽しんでほしいと伝える",
+          "visualCue": "手を組む動作",
+          "tone": "優しく呼びかけるような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 522,
+          "endSec": 531,
+          "speaker": "莉波",
+          "target": "ファン",
+          "mentioned": "思い出の場所",
+          "scene": "夕方の公園",
+          "location": "屋外",
+          "storyTime": "夕方",
+          "paraphrase": "出会った場所での思い出と感謝",
+          "visualCue": "背景が夕方に変わり微笑む表情",
+          "tone": "回想するような語り口",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 531,
+          "endSec": 540,
+          "speaker": "莉波",
+          "target": "ファン",
+          "mentioned": "ファン",
+          "scene": "夕方の公園",
+          "location": "屋外",
+          "storyTime": "夕方",
+          "paraphrase": "今度は自分がファンを笑顔にしたいと誓う",
+          "visualCue": "胸元に手を当てる動作",
+          "tone": "決意を込めた優しい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 486,
+          "endSec": 490,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 490,
+          "endSec": 494,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 494,
+          "endSec": 499,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:21:08+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "540": {
+      "startSec": 540,
+      "endSec": 543,
+      "clipStartSec": 537,
+      "clipEndSec": 543,
+      "coverage": [
+        {
+          "startSec": 540,
+          "endSec": 543,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 540,
+          "endSec": 543,
+          "speaker": "莉波",
+          "target": "",
+          "mentioned": "",
+          "scene": "アイドル活動への意気込みを語る場面",
+          "location": "不明",
+          "storyTime": "不明",
+          "paraphrase": "世界で一番幸せな一番星になりたいという目標を語る。",
+          "visualCue": "穏やかな笑顔で微笑む",
+          "tone": "明るく前向きな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "世界で一番幸せな、“一番星”になるんだ！",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 2,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:21:41+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    }
+  },
+  "status": "partial",
+  "updatedAt": "2026-12-28T00:21:43+00:00",
+  "gaps": [
+    {
+      "startSec": 0,
+      "endSec": 10,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 2,
+      "endSec": 5,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 5,
+      "endSec": 8,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 10,
+      "endSec": 20,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 14,
+      "endSec": 17,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 20,
+      "endSec": 30,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 30,
+      "endSec": 40,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 40,
+      "endSec": 50,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 50,
+      "endSec": 60,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 73,
+      "endSec": 76,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 79,
+      "endSec": 84,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 84,
+      "endSec": 89,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 89,
+      "endSec": 94,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 94,
+      "endSec": 98,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 109,
+      "endSec": 114,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 147,
+      "endSec": 154,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 161,
+      "endSec": 173,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 220,
+      "endSec": 230,
+      "reasons": [
+        "dialogue_without_evidence"
+      ]
+    },
+    {
+      "startSec": 230,
+      "endSec": 240,
+      "reasons": [
+        "dialogue_without_evidence"
+      ]
+    },
+    {
+      "startSec": 441,
+      "endSec": 444,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 450,
+      "endSec": 452,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 458,
+      "endSec": 459,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 460,
+      "endSec": 462,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 468,
+      "endSec": 471,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 486,
+      "endSec": 490,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 490,
+      "endSec": 494,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 494,
+      "endSec": 499,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    }
+  ],
+  "processedSeconds": 543
+}

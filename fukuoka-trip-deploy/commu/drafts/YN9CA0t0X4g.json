@@ -1043,130 +1043,4733 @@
         }
       ],
       "lastAttemptDay": "2026-12-27"
+    },
+    "240": {
+      "startSec": 240,
+      "endSec": 300,
+      "clipStartSec": 237,
+      "clipEndSec": 303,
+      "coverage": [
+        {
+          "startSec": 240,
+          "endSec": 250,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 250,
+          "endSec": 260,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 260,
+          "endSec": 270,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 270,
+          "endSec": 280,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 280,
+          "endSec": 290,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 290,
+          "endSec": 300,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 240,
+          "endSec": 245,
+          "speaker": "莉波",
+          "target": "手毬",
+          "mentioned": "目撃情報",
+          "scene": "学内の廊下",
+          "location": "廊下",
+          "storyTime": "昼",
+          "paraphrase": "屋上で目撃されたという噂について話す",
+          "visualCue": "スマホを手に持ち困惑した表情",
+          "tone": "真剣",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 245,
+          "endSec": 250,
+          "speaker": "手毬",
+          "target": "莉波",
+          "mentioned": "莉波",
+          "scene": "学内の廊下",
+          "location": "廊下",
+          "storyTime": "昼",
+          "paraphrase": "莉波の様子を尋ねる",
+          "visualCue": "少し驚いた表情でスマホを見る",
+          "tone": "心配そう",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 250,
+          "endSec": 257,
+          "speaker": "莉波",
+          "target": "手毬",
+          "mentioned": "目撃情報",
+          "scene": "学内の廊下",
+          "location": "廊下",
+          "storyTime": "昼",
+          "paraphrase": "屋上で叫んでいるという目撃情報を読み上げる",
+          "visualCue": "スマホを操作しながら真剣な表情",
+          "tone": "読み上げ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "屋上で何か叫んでいるという",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 257,
+          "endSec": 263,
+          "speaker": "星南",
+          "target": "ことね",
+          "mentioned": "ことね",
+          "scene": "回想またはイメージ",
+          "location": "不明",
+          "storyTime": "昼",
+          "paraphrase": "ことねへの愛を叫ぶ",
+          "visualCue": "嬉しそうに微笑みながら叫ぶ",
+          "tone": "熱烈",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "quotation",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 263,
+          "endSec": 269,
+          "speaker": "手毬",
+          "target": "莉波",
+          "mentioned": "噂",
+          "scene": "学内の廊下",
+          "location": "廊下",
+          "storyTime": "昼",
+          "paraphrase": "さすがにそんなことはないと否定する",
+          "visualCue": "呆れたような表情で歩く",
+          "tone": "否定気味",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 269,
+          "endSec": 275,
+          "speaker": "莉波",
+          "target": "手毬",
+          "mentioned": "噂",
+          "scene": "学内の廊下",
+          "location": "廊下",
+          "storyTime": "昼",
+          "paraphrase": "そうだといいんだがと言いつつ次の情報を確認する",
+          "visualCue": "スマホ画面を見て困惑する",
+          "tone": "疲れた様子",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 275,
+          "endSec": 282,
+          "speaker": "莉波",
+          "target": "手毬",
+          "mentioned": "グッズ",
+          "scene": "学内の廊下",
+          "location": "廊下",
+          "storyTime": "昼",
+          "paraphrase": "今度は藤田のグッズを運ぶ姿を見たという目撃情報を読む",
+          "visualCue": "スマホを持ちながら驚きを隠せない表情",
+          "tone": "驚き",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 282,
+          "endSec": 289,
+          "speaker": "星南",
+          "target": "ことね",
+          "mentioned": "ことね",
+          "scene": "回想またはイメージ",
+          "location": "不明",
+          "storyTime": "昼",
+          "paraphrase": "ことねの動画や名前を叫ぶ",
+          "visualCue": "両手を握りしめて喜んでいる",
+          "tone": "熱狂的",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "quotation",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 289,
+          "endSec": 295,
+          "speaker": "莉波",
+          "target": "手毬",
+          "mentioned": "噂",
+          "scene": "学内の廊下",
+          "location": "廊下",
+          "storyTime": "昼",
+          "paraphrase": "さすがにないと思いたいと腕組みをする",
+          "visualCue": "腕組みをしてため息をつく",
+          "tone": "やれやれといった様子",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 295,
+          "endSec": 300,
+          "speaker": "手毬",
+          "target": "莉波",
+          "mentioned": "十王会長",
+          "scene": "学内の廊下",
+          "location": "廊下",
+          "storyTime": "昼",
+          "paraphrase": "十王会長が愛を伝える修行をしていることになると推測する",
+          "visualCue": "真面目な顔で説明する",
+          "tone": "冷静な分析",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 2,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-27T23:54:19+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "300": {
+      "startSec": 300,
+      "endSec": 360,
+      "clipStartSec": 297,
+      "clipEndSec": 363,
+      "coverage": [
+        {
+          "startSec": 300,
+          "endSec": 310,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 310,
+          "endSec": 320,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 320,
+          "endSec": 330,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 330,
+          "endSec": 340,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 340,
+          "endSec": 350,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 350,
+          "endSec": 360,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 300,
+          "endSec": 305,
+          "speaker": "篠",
+          "target": "ことね",
+          "mentioned": "ことね",
+          "scene": "廊下での会話",
+          "location": "校舎の廊下",
+          "storyTime": "昼",
+          "paraphrase": "ことねが何かおかしなことをしているはずだと思っていたが、予想以上の行動だと思い至る",
+          "visualCue": "腕組みをして呆れたような表情で話す",
+          "tone": "冷ややかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "どうせアホなことをしているだろう",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 307,
+          "endSec": 310,
+          "speaker": "手毬",
+          "target": "篠",
+          "mentioned": "ことね",
+          "scene": "廊下での会話",
+          "location": "校舎の廊下",
+          "storyTime": "昼",
+          "paraphrase": "ことねの行動が妙なところに感心すると言う",
+          "visualCue": "手を軽く添えて落ち着いた表情で話す",
+          "tone": "感心するような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 310,
+          "endSec": 314,
+          "speaker": "篠",
+          "target": "手毬",
+          "mentioned": "ことね",
+          "scene": "廊下での会話",
+          "location": "校舎の廊下",
+          "storyTime": "昼",
+          "paraphrase": "ことねの行動について何かを言いかけ、驚いて言葉を詰まらせる",
+          "visualCue": "驚いたように目を見開き、少し身を引く",
+          "tone": "言い淀む口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 315,
+          "endSec": 317,
+          "speaker": "手毬",
+          "target": "篠",
+          "mentioned": "篠",
+          "scene": "廊下での会話",
+          "location": "校舎の廊下",
+          "storyTime": "昼",
+          "paraphrase": "どこへ行くのかと篠を問い詰める",
+          "visualCue": "慌てた様子で身を乗り出す",
+          "tone": "問い詰めるような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 324,
+          "endSec": 332,
+          "speaker": "紫南",
+          "target": "ことね",
+          "mentioned": "ことね",
+          "scene": "廊下の教室前での会話",
+          "location": "校舎の教室前",
+          "storyTime": "昼",
+          "paraphrase": "どうして自分を拒絶したのか、自分のことが嫌いなのかと問う",
+          "visualCue": "背中を向けて立ち、切なそうな表情で胸元に手を当てる",
+          "tone": "悲しげで切なそうな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 337,
+          "endSec": 341,
+          "speaker": "ことね",
+          "target": "紫南",
+          "mentioned": "紫南",
+          "scene": "廊下の教室前での会話",
+          "location": "校舎の教室前",
+          "storyTime": "昼",
+          "paraphrase": "そんなことはないと否定する",
+          "visualCue": "後ろを向いたまま否定する",
+          "tone": "慌てて否定する明るい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 341,
+          "endSec": 348,
+          "speaker": "ことね",
+          "target": "手毬",
+          "mentioned": "紫南",
+          "scene": "廊下の教室前での会話",
+          "location": "校舎の教室前",
+          "storyTime": "昼",
+          "paraphrase": "紫南会長のことが大好きだと発言する",
+          "visualCue": "笑顔で両手を胸の前で合わせる",
+          "tone": "熱心で好意的な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 348,
+          "endSec": 356,
+          "speaker": "手毬",
+          "target": "ことね",
+          "mentioned": "紫南",
+          "scene": "廊下の教室前での会話",
+          "location": "校舎の教室前",
+          "storyTime": "昼",
+          "paraphrase": "会長がことねのモノマネまで始めたことに戸惑う",
+          "visualCue": "呆れたような困惑した表情で腕を組む",
+          "tone": "戸惑いを含んだ冷静な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 356,
+          "endSec": 359,
+          "speaker": "篠",
+          "target": "手毬",
+          "mentioned": "ことね",
+          "scene": "廊下の教室前での会話",
+          "location": "校舎の教室前",
+          "storyTime": "昼",
+          "paraphrase": "ことねの様子を重症だと評する",
+          "visualCue": "目を伏せてため息をつく",
+          "tone": "あきれ返った口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 300,
+          "endSec": 305,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 310,
+          "endSec": 314,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 324,
+          "endSec": 332,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 356,
+          "endSec": 359,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-27T23:54:53+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "360": {
+      "startSec": 360,
+      "endSec": 420,
+      "clipStartSec": 357,
+      "clipEndSec": 423,
+      "coverage": [
+        {
+          "startSec": 360,
+          "endSec": 370,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 370,
+          "endSec": 380,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 380,
+          "endSec": 390,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 390,
+          "endSec": 400,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 400,
+          "endSec": 410,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 410,
+          "endSec": 420,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 360,
+          "endSec": 362,
+          "speaker": "手話",
+          "target": "会長",
+          "mentioned": "会長",
+          "scene": "学校の廊下または教室前",
+          "location": "校内",
+          "storyTime": "昼または放課後",
+          "paraphrase": "会長がことねのモノマネまで始めている件についてどういうことか尋ねている",
+          "visualCue": "困惑した表情で手を胸のあたりに当てる",
+          "tone": "困惑と疑問を込めた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "え、会長がことねのモノマネまで",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 362,
+          "endSec": 366,
+          "speaker": "莉波",
+          "target": "手話",
+          "mentioned": "十王星南",
+          "scene": "学校の廊下または教室前",
+          "location": "校内",
+          "storyTime": "昼または放課後",
+          "paraphrase": "十王星南も人間なのだと、重症な様子について語る",
+          "visualCue": "目を伏せて少し冷めたような表情をする",
+          "tone": "淡々と呆れたような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 366,
+          "endSec": 370,
+          "speaker": "手話",
+          "target": "莉波",
+          "mentioned": "プリマステラ",
+          "scene": "学校の廊下または教室前",
+          "location": "校内",
+          "storyTime": "昼または放課後",
+          "paraphrase": "これがプリマステラのなれの果てだと振り返る",
+          "visualCue": "真剣な表情で歩きながら話す",
+          "tone": "厳粛でためらいがちな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 370,
+          "endSec": 375,
+          "speaker": "莉波",
+          "target": "手話",
+          "mentioned": "水着グラビア",
+          "scene": "学校の廊下または教室前",
+          "location": "校内",
+          "storyTime": "昼または放課後",
+          "paraphrase": "水着グラビアで共演したときは別人のように大人しかったと明かす",
+          "visualCue": "教室前で腕を組んで語る",
+          "tone": "回想を交えた説明口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 375,
+          "endSec": 380,
+          "speaker": "莉波",
+          "target": "手話",
+          "mentioned": "十王星南",
+          "scene": "学校の廊下または教室前",
+          "location": "校内",
+          "storyTime": "昼または放課後",
+          "paraphrase": "十王星南も人間なのだからここまで落ち込むこともあると推測する",
+          "visualCue": "腕を組んで冷静に分析する表情",
+          "tone": "納得したような落ち着いた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 380,
+          "endSec": 386,
+          "speaker": "莉波",
+          "target": "手話",
+          "mentioned": "ことね",
+          "scene": "学校の廊下または教室前",
+          "location": "校内",
+          "storyTime": "昼または放課後",
+          "paraphrase": "小学生並みかもしれないと冗談まじりに落ち込み具合を語る",
+          "visualCue": "腕を組んで思案する表情",
+          "tone": "からかうような軽い口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 386,
+          "endSec": 392,
+          "speaker": "莉波",
+          "target": "星南",
+          "mentioned": "星南",
+          "scene": "学校の廊下または教室前",
+          "location": "校内",
+          "storyTime": "昼または放課後",
+          "paraphrase": "何を恥じているのかと迎えに来たことを告げる",
+          "visualCue": "部屋の中の相手に話しかけるように体を向ける",
+          "tone": "お世話を焼くような面倒見の良い口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 392,
+          "endSec": 398,
+          "speaker": "星南",
+          "target": "莉波",
+          "mentioned": "つばめ",
+          "scene": "学校の廊下または教室前",
+          "location": "校内",
+          "storyTime": "昼または放課後",
+          "paraphrase": "突然のことに驚き、つばめと名前を呼んで恥ずかしがる",
+          "visualCue": "顔を赤らめて大慌てで抱きつく",
+          "tone": "動揺して恥ずかしがる裏返った声",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 398,
+          "endSec": 403,
+          "speaker": "莉波",
+          "target": "星南",
+          "mentioned": "月村、星南",
+          "scene": "学校の廊下または教室前",
+          "location": "校内",
+          "storyTime": "昼または放課後",
+          "paraphrase": "引っ付かないように言い、星南に事情を説明するよう促す",
+          "visualCue": "抱きつかれて困惑しながら腕を押さえる",
+          "tone": "慌ててたしなめるようなきつめの口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 403,
+          "endSec": 410,
+          "speaker": "手話",
+          "target": "莉波",
+          "mentioned": "本人",
+          "scene": "学校の廊下または教室前",
+          "location": "校内",
+          "storyTime": "昼または放課後",
+          "paraphrase": "本人がいない場で言うべきではないと思いつつ、言及する",
+          "visualCue": "真面目な顔つきで丁寧に話す",
+          "tone": "遠慮がちで慎重な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 410,
+          "endSec": 417,
+          "speaker": "手話",
+          "target": "莉波",
+          "mentioned": "プロデュース",
+          "scene": "学校の廊下または教室前",
+          "location": "校内",
+          "storyTime": "昼または放課後",
+          "paraphrase": "自分に自信を持てたらプロデュースを受けるつもりだったと語る",
+          "visualCue": "両手を前で組んで説明を続ける",
+          "tone": "回想を語るような真面目な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 417,
+          "endSec": 420,
+          "speaker": "手話",
+          "target": "莉波",
+          "mentioned": "ことね",
+          "scene": "学校の廊下または教室前",
+          "location": "校内",
+          "storyTime": "昼または放課後",
+          "paraphrase": "そう言っていたと話を締めくくる",
+          "visualCue": "少し微笑みながら言葉をまとめる",
+          "tone": "穏やかで落ち着いた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 360,
+          "endSec": 362,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 366,
+          "endSec": 370,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 403,
+          "endSec": 410,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 410,
+          "endSec": 417,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 417,
+          "endSec": 420,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-27T23:55:28+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "420": {
+      "startSec": 420,
+      "endSec": 480,
+      "clipStartSec": 417,
+      "clipEndSec": 483,
+      "coverage": [
+        {
+          "startSec": 420,
+          "endSec": 430,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 430,
+          "endSec": 440,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 440,
+          "endSec": 450,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 450,
+          "endSec": 460,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 460,
+          "endSec": 470,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 470,
+          "endSec": 480,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 420,
+          "endSec": 422,
+          "speaker": "手毬",
+          "target": "未確定",
+          "mentioned": "藤田ことね",
+          "scene": "学内での会話",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "藤田ことねは自分に自信があればプロデュースを受けるつもりだったと話していたと伝える。",
+          "visualCue": "腕を組んで真剣な表情で話す",
+          "tone": "落ち着いた丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 422,
+          "endSec": 423,
+          "speaker": "莉南",
+          "target": "手毬",
+          "mentioned": "未確定",
+          "scene": "学内での会話",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "驚いた様子で「そうなの…？」と聞き返す。",
+          "visualCue": "指を口に当てて少し驚いた表情",
+          "tone": "疑問を投げかける柔らかい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "address",
+          "phrase": "そうなの……？",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 423,
+          "endSec": 428,
+          "speaker": "莉南",
+          "target": "藤田ことね",
+          "mentioned": "藤田ことね",
+          "scene": "学内での会話",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "わけの分からない行動はやめて、まずはちゃんと藤田と話してこいと促す。",
+          "visualCue": "腕を組んで少し呆れたような厳しい表情",
+          "tone": "毅然とした指導的な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 428,
+          "endSec": 435,
+          "speaker": "手毬",
+          "target": "莉南",
+          "mentioned": "未確定",
+          "scene": "学内での会話",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "自分もそう思う、時間が経つと切り出せなくなると懸念を示す。",
+          "visualCue": "真剣な表情でうなずきながら話す",
+          "tone": "真面目で共感を示す口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 435,
+          "endSec": 437,
+          "speaker": "莉南",
+          "target": "手毬",
+          "mentioned": "未確定",
+          "scene": "学内での会話",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "「ふたりとも……」と言い淀む。",
+          "visualCue": "少し困惑したような表情",
+          "tone": "言い淀むような静かな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 437,
+          "endSec": 446,
+          "speaker": "手毬",
+          "target": "莉南",
+          "mentioned": "藤田ことね",
+          "scene": "学内での会話",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "ことねの件は自分にも責任があり、会長がことねと話し合うつもりなら協力すると申し出る。",
+          "visualCue": "真面目な顔つきでまっすぐ前を見る",
+          "tone": "協力を申し出る真剣な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 446,
+          "endSec": 454,
+          "speaker": "莉南",
+          "target": "手毬",
+          "mentioned": "星南",
+          "scene": "学内での会話",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "自分は手伝わない、そもそも星南がアイドルをプロデュースすることには反対なのだと突っぱねる。",
+          "visualCue": "腕組みを解いて少しそっぽを向くような姿勢",
+          "tone": "突っぱねるような冷ややかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 454,
+          "endSec": 461,
+          "speaker": "手毬",
+          "target": "莉南",
+          "mentioned": "星南",
+          "scene": "学内での会話",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "雨夜副会長はこのままでいいのか、初星学園の由々しき事態だと指摘する。",
+          "visualCue": "身を乗り出すようにして強く訴える",
+          "tone": "問い詰めるような緊迫した口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 461,
+          "endSec": 467,
+          "speaker": "手毬",
+          "target": "莉南",
+          "mentioned": "会長",
+          "scene": "学内での会話",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "一般生徒が会長の奇行を何度も目撃したらどうなると思うかと問いかける。",
+          "visualCue": "真剣な表情で相手を見つめる",
+          "tone": "心配と追及が入り混じった口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 467,
+          "endSec": 472,
+          "speaker": "莉南",
+          "target": "手毬",
+          "mentioned": "生徒会",
+          "scene": "学内での会話",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "生徒会とプリマステラの権威が……と言葉を詰まらせる。",
+          "visualCue": "驚いたように目を見開き、両手を軽く握る",
+          "tone": "動揺を隠せない口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 472,
+          "endSec": 480,
+          "speaker": "莉南",
+          "target": "手毬",
+          "mentioned": "月村さん",
+          "scene": "学内での会話",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "月村さん、いいの、自分は嫌がっていたものねと納得しかけて翻意するような様子を見せる。",
+          "visualCue": "胸に手を当てて優しげに微笑む",
+          "tone": "落ち着いた柔らかい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 422,
+          "endSec": 423,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 423,
+          "endSec": 428,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 435,
+          "endSec": 437,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 446,
+          "endSec": 454,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 467,
+          "endSec": 472,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 472,
+          "endSec": 480,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-27T23:55:59+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "480": {
+      "startSec": 480,
+      "endSec": 540,
+      "clipStartSec": 477,
+      "clipEndSec": 543,
+      "coverage": [
+        {
+          "startSec": 480,
+          "endSec": 490,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 490,
+          "endSec": 500,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 500,
+          "endSec": 510,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 510,
+          "endSec": 520,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 520,
+          "endSec": 530,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 530,
+          "endSec": 540,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 480,
+          "endSec": 487,
+          "speaker": "手毬",
+          "target": "雨夜副会長",
+          "mentioned": "雨夜副会長",
+          "scene": "学園の校舎内",
+          "location": "校舎",
+          "storyTime": "日中",
+          "paraphrase": "雨夜副会長が動かないなら自分が作戦を立てると宣言する。",
+          "visualCue": "真剣な表情で胸に手を当てる",
+          "tone": "真剣な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "self",
+          "phrase": "雨夜副会長がやらないなら、私が作戦を立てます。",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 487,
+          "endSec": 494,
+          "speaker": "手毬",
+          "target": "会長、ことね",
+          "mentioned": "会長、ことね",
+          "scene": "学園の校舎内",
+          "location": "校舎",
+          "storyTime": "日中",
+          "paraphrase": "会長とことねのキューピッドになると伝える。",
+          "visualCue": "自信ありげな笑み",
+          "tone": "自信満々な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 494,
+          "endSec": 501,
+          "speaker": "莉央",
+          "target": "手毬",
+          "mentioned": "キューピッド",
+          "scene": "学園の校舎内",
+          "location": "校舎",
+          "storyTime": "日中",
+          "paraphrase": "キューピッドという言葉に驚き、自分も手伝わせてほしいと焦る。",
+          "visualCue": "驚いた表情から拳を握る",
+          "tone": "動揺した口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 511,
+          "endSec": 521,
+          "speaker": "手毬",
+          "target": "藤田",
+          "mentioned": "月村、藤田",
+          "scene": "商店街",
+          "location": "商店街",
+          "storyTime": "日中",
+          "paraphrase": "事前の計画通り月村と藤田に気付かれないよう見守ると語る。",
+          "visualCue": "落ち着いた表情で説明する",
+          "tone": "冷静な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 521,
+          "endSec": 533,
+          "speaker": "手毬",
+          "target": "ことね",
+          "mentioned": "福引き券、雨夜副会長",
+          "scene": "商店街",
+          "location": "商店街",
+          "storyTime": "日中",
+          "paraphrase": "福引き券を使ってことねを福引き抽選会に誘う計画を説明する。",
+          "visualCue": "微笑みながら話す",
+          "tone": "得意げな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 533,
+          "endSec": 540,
+          "speaker": "手毬",
+          "target": "自分",
+          "mentioned": "雨夜副会長",
+          "scene": "商店街",
+          "location": "商店街",
+          "storyTime": "日中",
+          "paraphrase": "自分の気持ちを押し付けず相手の話を聞くよう助言する。",
+          "visualCue": "思案するようなポーズ",
+          "tone": "真面目な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 494,
+          "endSec": 501,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-27T23:56:37+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "540": {
+      "startSec": 540,
+      "endSec": 600,
+      "clipStartSec": 537,
+      "clipEndSec": 603,
+      "coverage": [
+        {
+          "startSec": 540,
+          "endSec": 550,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 550,
+          "endSec": 560,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 560,
+          "endSec": 570,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 570,
+          "endSec": 580,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 580,
+          "endSec": 590,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 590,
+          "endSec": 600,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 540,
+          "endSec": 544,
+          "speaker": "莉波",
+          "target": "千奈",
+          "mentioned": "千奈",
+          "scene": "商店街での会話",
+          "location": "商店街",
+          "storyTime": "昼",
+          "paraphrase": "自分の気持ちを押し付けず相手の話を聞くことについての助言",
+          "visualCue": "腕を組んで説明するポーズ",
+          "tone": "落ち着いた諭すような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "自分の気持ちを押し付けず、",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 544,
+          "endSec": 548,
+          "speaker": "手毬",
+          "target": "莉波",
+          "mentioned": "星南",
+          "scene": "商店街での会話",
+          "location": "商店街",
+          "storyTime": "昼",
+          "paraphrase": "それを守れば空回りしないはずだという同意",
+          "visualCue": "腕を組んで真剣な表情",
+          "tone": "淡々とした肯定",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 551,
+          "endSec": 554,
+          "speaker": "莉波",
+          "target": "手毬",
+          "mentioned": "星南",
+          "scene": "商店街での会話",
+          "location": "商店街",
+          "storyTime": "昼",
+          "paraphrase": "星南は昔から変わらず立派であるという評価",
+          "visualCue": "少し困ったような微笑み",
+          "tone": "回想するような親しげな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 554,
+          "endSec": 559,
+          "speaker": "手毬",
+          "target": "莉波",
+          "mentioned": "十王会長",
+          "scene": "商店街での会話",
+          "location": "商店街",
+          "storyTime": "昼",
+          "paraphrase": "十王会長とは幼馴染だったのかという確認",
+          "visualCue": "手を胸元に当てて尋ねるポーズ",
+          "tone": "疑問を投げかける真面目な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 559,
+          "endSec": 562,
+          "speaker": "莉波",
+          "target": "手毬",
+          "mentioned": "星南",
+          "scene": "商店街での会話",
+          "location": "商店街",
+          "storyTime": "昼",
+          "paraphrase": "星南は色々と不器用であるという説明",
+          "visualCue": "少し目を伏せて説明する様子",
+          "tone": "呆れたような優しい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 562,
+          "endSec": 567,
+          "speaker": "莉波",
+          "target": "手毬",
+          "mentioned": "月村、千奈",
+          "scene": "商店街での会話",
+          "location": "商店街",
+          "storyTime": "昼",
+          "paraphrase": "千奈から福引券をもらったことについての言及",
+          "visualCue": "手のひらを上に向けて話すポーズ",
+          "tone": "思い出したような軽い口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 567,
+          "endSec": 570,
+          "speaker": "手毬",
+          "target": "莉波",
+          "mentioned": "千奈",
+          "scene": "商店街での会話",
+          "location": "商店街",
+          "storyTime": "昼",
+          "paraphrase": "千奈からお目当ての賞品のもらったからと譲り受けたという説明",
+          "visualCue": "手を軽く組んで話すポーズ",
+          "tone": "淡々とした報告",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 570,
+          "endSec": 573,
+          "speaker": "莉波",
+          "target": "手毬",
+          "mentioned": "倉本",
+          "scene": "商店街での会話",
+          "location": "商店街",
+          "storyTime": "昼",
+          "paraphrase": "倉本のお目当てが何だったのかという疑問",
+          "visualCue": "腰に手を当てて驚くようなポーズ",
+          "tone": "茶化すような好奇心の混じった口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 573,
+          "endSec": 576,
+          "speaker": "手毬",
+          "target": "莉波",
+          "mentioned": "",
+          "scene": "商店街での会話",
+          "location": "商店街",
+          "storyTime": "昼",
+          "paraphrase": "目当てのものはポケットティッシュであるという返答",
+          "visualCue": "指先で服の襟元に触れるポーズ",
+          "tone": "真顔で淡々と答える口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 576,
+          "endSec": 579,
+          "speaker": "莉波",
+          "target": "手毬",
+          "mentioned": "倉本",
+          "scene": "商店街での会話",
+          "location": "商店街",
+          "storyTime": "昼",
+          "paraphrase": "倉本らしいと納得する様子",
+          "visualCue": "目を閉じて微笑む表情",
+          "tone": "呆れと納得が入り混じった優しい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 579,
+          "endSec": 584,
+          "speaker": "莉波",
+          "target": "ことね、千奈",
+          "mentioned": "",
+          "scene": "商店街での会話",
+          "location": "商店街",
+          "storyTime": "昼",
+          "paraphrase": "それじゃあと抽選会の列に並ぼうと提案する言葉",
+          "visualCue": "両手を合わせて微笑むポーズ",
+          "tone": "明るく誘うような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 584,
+          "endSec": 588,
+          "speaker": "ことね",
+          "target": "莉波",
+          "mentioned": "",
+          "scene": "商店街での会話",
+          "location": "商店街",
+          "storyTime": "昼",
+          "paraphrase": "了解したと快く返事をする言葉",
+          "visualCue": "両手を胸の前で組んで微笑むポーズ",
+          "tone": "明るく元気な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 590,
+          "endSec": 600,
+          "reasons": [
+            "dialogue_without_evidence"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-27T23:57:13+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "600": {
+      "startSec": 600,
+      "endSec": 660,
+      "clipStartSec": 597,
+      "clipEndSec": 663,
+      "coverage": [
+        {
+          "startSec": 600,
+          "endSec": 610,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 610,
+          "endSec": 620,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 620,
+          "endSec": 630,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 630,
+          "endSec": 640,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 640,
+          "endSec": 650,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 650,
+          "endSec": 660,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 600,
+          "endSec": 602,
+          "speaker": "莉央",
+          "target": "ことね",
+          "mentioned": "抽選会の列",
+          "scene": "街頭",
+          "location": "商店街",
+          "storyTime": "日中",
+          "paraphrase": "抽選会の列に並ぼうと提案する",
+          "visualCue": "微笑みながら話す",
+          "tone": "落ち着いた丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "address",
+          "phrase": "それじゃあ、抽選会の列に並びましょうか！",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 602,
+          "endSec": 605,
+          "speaker": "ことね",
+          "target": "莉央",
+          "mentioned": "福引",
+          "scene": "街頭",
+          "location": "商店街",
+          "storyTime": "日中",
+          "paraphrase": "なぜ福引に誘ってくれたのか尋ねる",
+          "visualCue": "少し照れたように両手を組む",
+          "tone": "疑問を含んだ砕けた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 609,
+          "endSec": 617,
+          "speaker": "莉央",
+          "target": "ことね",
+          "mentioned": "福引券のラインナップ",
+          "scene": "街頭",
+          "location": "商店街",
+          "storyTime": "日中",
+          "paraphrase": "福引券をくれた人が上位賞のラインナップにことねが興味を持っていたと言っていたからだと説明する",
+          "visualCue": "説明するような手の動き",
+          "tone": "穏やかで説明的な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 617,
+          "endSec": 625,
+          "speaker": "ことね",
+          "target": "莉央",
+          "mentioned": "商品券",
+          "scene": "街頭",
+          "location": "商店街",
+          "storyTime": "日中",
+          "paraphrase": "商品券が使える範囲を確認して驚く",
+          "visualCue": "目を輝かせて驚く",
+          "tone": "興奮した元気な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 625,
+          "endSec": 635,
+          "speaker": "ことね",
+          "target": "莉央",
+          "mentioned": "1万円分",
+          "scene": "街頭",
+          "location": "商店街",
+          "storyTime": "日中",
+          "paraphrase": "1万円分が10口も出ることに感激してはしゃぐ",
+          "visualCue": "両手を頬に当てて喜ぶ",
+          "tone": "非常にハイテンションな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 635,
+          "endSec": 642,
+          "speaker": "ことね",
+          "target": "莉央",
+          "mentioned": "その人",
+          "scene": "街頭",
+          "location": "商店街",
+          "storyTime": "日中",
+          "paraphrase": "自分のことをすごくわかってくれていると感心する",
+          "visualCue": "両手で耳をふさぐようにして笑顔を見せる",
+          "tone": "甘えるような嬉しそうな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 644,
+          "endSec": 645,
+          "speaker": "手毬",
+          "target": "",
+          "mentioned": "",
+          "scene": "街頭",
+          "location": "商店街",
+          "storyTime": "日中",
+          "paraphrase": "小さく笑う",
+          "visualCue": "腕組みをして微笑む",
+          "tone": "含みのある短い笑い声",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 645,
+          "endSec": 649,
+          "speaker": "薦",
+          "target": "藤田",
+          "mentioned": "藤田の喜ぶ姿",
+          "scene": "街頭",
+          "location": "商店街",
+          "storyTime": "日中",
+          "paraphrase": "藤田がああいう意味で喜ぶとは思わなかったと納得する",
+          "visualCue": "腕組みをして考え込む姿勢",
+          "tone": "冷静で納得したような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 649,
+          "endSec": 657,
+          "speaker": "手毬",
+          "target": "ことね",
+          "mentioned": "ことねのファン",
+          "scene": "街頭",
+          "location": "商店街",
+          "storyTime": "日中",
+          "paraphrase": "欲深くて現金なところもことねのファンは好きなのだろうと語る",
+          "visualCue": "片手を軽く振る仕草",
+          "tone": "呆れたような皮肉めいた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 657,
+          "endSec": 660,
+          "speaker": "薦",
+          "target": "",
+          "mentioned": "選抜試験の奮闘",
+          "scene": "街頭",
+          "location": "商店街",
+          "storyTime": "日中",
+          "paraphrase": "選抜試験での奮闘を見たかと尋ねる",
+          "visualCue": "真剣な表情で前を向く",
+          "tone": "問いかけるような落ち着いた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 600,
+          "endSec": 602,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 609,
+          "endSec": 617,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 645,
+          "endSec": 649,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 657,
+          "endSec": 660,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-27T23:57:56+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "660": {
+      "startSec": 660,
+      "endSec": 720,
+      "clipStartSec": 657,
+      "clipEndSec": 723,
+      "coverage": [
+        {
+          "startSec": 660,
+          "endSec": 670,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 670,
+          "endSec": 680,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 680,
+          "endSec": 690,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 690,
+          "endSec": 700,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 700,
+          "endSec": 710,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 710,
+          "endSec": 720,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 660,
+          "endSec": 667,
+          "speaker": "手毬",
+          "target": "ことね",
+          "mentioned": "ことねのファン",
+          "scene": "屋外の商店街での会話",
+          "location": "商店街",
+          "storyTime": "昼",
+          "paraphrase": "ことねのファン層や彼女の性質について語っている",
+          "visualCue": "真剣な表情で前を向いている",
+          "tone": "落ち着いた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 667,
+          "endSec": 674,
+          "speaker": "莉波",
+          "target": "手毬",
+          "mentioned": "選抜試験での奮闘",
+          "scene": "屋外の商店街での会話",
+          "location": "商店街",
+          "storyTime": "昼",
+          "paraphrase": "選抜試験での奮闘を見れば、きっかけ一つで化けると語る",
+          "visualCue": "腕組みをして微笑んでいる",
+          "tone": "自信を含んだ明るい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "『選抜試験』での奮闘を見たか？",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 674,
+          "endSec": 678,
+          "speaker": "手毬",
+          "target": "莉波",
+          "mentioned": "クラスメイト",
+          "scene": "屋外の商店街での会話",
+          "location": "商店街",
+          "storyTime": "昼",
+          "paraphrase": "クラスメイトだからとっくに知っていると答える",
+          "visualCue": "穏やかな笑顔を見せている",
+          "tone": "淡々とした口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 678,
+          "endSec": 681,
+          "speaker": "手毬",
+          "target": "会長",
+          "mentioned": "会長への期待",
+          "scene": "屋外の商店街での会話",
+          "location": "商店街",
+          "storyTime": "昼",
+          "paraphrase": "だからこそ会長に期待していると述べる",
+          "visualCue": "ペンを持ちながらまっすぐ見つめる",
+          "tone": "真面目な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 681,
+          "endSec": 685,
+          "speaker": "莉波",
+          "target": "手毬",
+          "mentioned": "相手の様子",
+          "scene": "屋外の商店街での会話",
+          "location": "商店街",
+          "storyTime": "昼",
+          "paraphrase": "フッ……まあ見ていると返す",
+          "visualCue": "目を閉じて笑みを浮かべる",
+          "tone": "余裕のある口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 685,
+          "endSec": 692,
+          "speaker": "ことね",
+          "target": "星南会長",
+          "mentioned": "誘ってもらったことへの戸惑い",
+          "scene": "屋外の商店街での会話",
+          "location": "商店街",
+          "storyTime": "昼",
+          "paraphrase": "星南会長に誘ってもらえて嬉しいが、自分なんかで大丈夫かと遠慮する",
+          "visualCue": "両手を胸の前で合わせ、困惑した表情をする",
+          "tone": "恐縮しつつも嬉しそうな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 692,
+          "endSec": 700,
+          "speaker": "ことね",
+          "target": "星南会長",
+          "mentioned": "H.I.F.に向けた練習の忙しさ",
+          "scene": "屋外の商店街での会話",
+          "location": "商店街",
+          "storyTime": "昼",
+          "paraphrase": "もうすぐH.I.F.だから会長も練習で忙しいはずだと気遣う",
+          "visualCue": "少し焦ったような表情で手を動かす",
+          "tone": "気遣うような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 700,
+          "endSec": 706,
+          "speaker": "星南",
+          "target": "ことね",
+          "mentioned": "ことねのためのスケジュール調整",
+          "scene": "屋外の商店街での会話",
+          "location": "商店街",
+          "storyTime": "昼",
+          "paraphrase": "ことねのために全てのスケジュールを調整しておいたから安心してと伝える",
+          "visualCue": "優しく微笑みながら話す",
+          "tone": "頼もしく優しい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 706,
+          "endSec": 715,
+          "speaker": "ことね",
+          "target": "会長",
+          "mentioned": "会長が自分のためにしてくれることへの疑問",
+          "scene": "屋外の商店街での会話",
+          "location": "商店街",
+          "storyTime": "昼",
+          "paraphrase": "どうして自分のためにそこまでしてくれるのか尋ねる",
+          "visualCue": "驚いたように目を見開き、胸元に手をやる",
+          "tone": "戸惑いと疑問を含んだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 715,
+          "endSec": 720,
+          "speaker": "星南",
+          "target": "ことね",
+          "mentioned": "ことねの持つ大きな潜在能力",
+          "scene": "屋外の商店街での会話",
+          "location": "商店街",
+          "storyTime": "昼",
+          "paraphrase": "ことねにとても大きな潜在能力があるからだと理由を告げる",
+          "visualCue": "指を口元に添えて微笑む",
+          "tone": "確信に満ちた優しい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 2,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-27T23:58:32+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "720": {
+      "startSec": 720,
+      "endSec": 780,
+      "clipStartSec": 717,
+      "clipEndSec": 783,
+      "coverage": [
+        {
+          "startSec": 720,
+          "endSec": 730,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 730,
+          "endSec": 740,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 740,
+          "endSec": 750,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 750,
+          "endSec": 760,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 760,
+          "endSec": 770,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 770,
+          "endSec": 780,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 720,
+          "endSec": 730,
+          "speaker": "星南",
+          "target": "ことね",
+          "mentioned": "ことね",
+          "scene": "会話",
+          "location": "屋外の街路",
+          "storyTime": "日中",
+          "paraphrase": "会長である自分がことねに目をかけるのは、彼女に大きな潜在能力があるからだと告げ、直後にそれを否定して別の例えに言い換える",
+          "visualCue": "真剣な表情から言い直す動作",
+          "tone": "真面目な口調から一転して言い淀み、考え直す様子",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 730,
+          "endSec": 740,
+          "speaker": "星南",
+          "target": "ことね",
+          "mentioned": "キューピッド",
+          "scene": "会話",
+          "location": "屋外の街路",
+          "storyTime": "日中",
+          "paraphrase": "愛しいキューピッドたちの忠告を思い出したと話し、落ち着いて話すよう促す",
+          "visualCue": "胸元に手を当てて目を閉じる",
+          "tone": "落ち着いた諭すような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "落ち着いて、話をしましょう。",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 740,
+          "endSec": 750,
+          "speaker": "星南",
+          "target": "ことね",
+          "mentioned": "ことね",
+          "scene": "会話",
+          "location": "屋外の街路",
+          "storyTime": "日中",
+          "paraphrase": "どうして自分を拒絶したのかと、ことねに問いかける",
+          "visualCue": "まっすぐ見つめて疑問を投げかける表情",
+          "tone": "静かに理由を問う切なげな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 750,
+          "endSec": 760,
+          "speaker": "ことね",
+          "target": "星南",
+          "mentioned": "星南",
+          "scene": "会話",
+          "location": "屋外の街路",
+          "storyTime": "日中",
+          "paraphrase": "最初から全部話すと前置きし、自分がアイドルを目指したきっかけがテレビで見た星南だったと明かす",
+          "visualCue": "両手を胸の前で合わせる戸惑ったような表情",
+          "tone": "緊張しながらも打ち明けるように話し出す口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 760,
+          "endSec": 770,
+          "speaker": "ことね",
+          "target": "星南",
+          "mentioned": "星南",
+          "scene": "会話",
+          "location": "屋外の街路",
+          "storyTime": "日中",
+          "paraphrase": "その頃からずっと応援しており、星南がアイドルになってからさらにファンになったと伝える",
+          "visualCue": "真剣なまなざしでまっすぐ見つめる",
+          "tone": "憧れを込めて丁寧に思いを伝える口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 770,
+          "endSec": 780,
+          "speaker": "ことね",
+          "target": "星南",
+          "mentioned": "星南",
+          "scene": "会話",
+          "location": "屋外の街路",
+          "storyTime": "日中",
+          "paraphrase": "星南に憧れて初星学園に入ったと語る",
+          "visualCue": "少し照れたように表情を引き締める",
+          "tone": "実感を込めて自分の動機を告白する口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 2,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-27T23:59:12+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "780": {
+      "startSec": 780,
+      "endSec": 840,
+      "clipStartSec": 777,
+      "clipEndSec": 843,
+      "coverage": [
+        {
+          "startSec": 780,
+          "endSec": 790,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 790,
+          "endSec": 800,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 800,
+          "endSec": 810,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 810,
+          "endSec": 820,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 820,
+          "endSec": 830,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 830,
+          "endSec": 840,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 780,
+          "endSec": 790,
+          "speaker": "ことね",
+          "target": "",
+          "mentioned": "",
+          "scene": "屋外で話す場面",
+          "location": "屋外",
+          "storyTime": "日中",
+          "paraphrase": "初星学園に入ったきっかけを振り返る",
+          "visualCue": "真剣な表情で話す",
+          "tone": "落ち着いた語り口",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "self",
+          "phrase": "あたしはあなたに憧れて、",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 790,
+          "endSec": 797,
+          "speaker": "星南",
+          "target": "",
+          "mentioned": "",
+          "scene": "屋外で話す場面",
+          "location": "屋外",
+          "storyTime": "日中",
+          "paraphrase": "驚いた様子で相槌を打つ",
+          "visualCue": "目を見開き驚いた表情を見せる",
+          "tone": "戸惑いを含んだ声",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 797,
+          "endSec": 806,
+          "speaker": "ことね",
+          "target": "",
+          "mentioned": "",
+          "scene": "屋外で話す場面",
+          "location": "屋外",
+          "storyTime": "日中",
+          "paraphrase": "声をかけてもらえて嬉しかったと語る",
+          "visualCue": "両手を軽く握り締める",
+          "tone": "嬉しさと緊張が混じった口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 806,
+          "endSec": 818,
+          "speaker": "ことね",
+          "target": "",
+          "mentioned": "",
+          "scene": "屋外で話す場面",
+          "location": "屋外",
+          "storyTime": "日中",
+          "paraphrase": "プロデュースしたいと言われたもののすぐには信じられなかったと述べる",
+          "visualCue": "考え込むような表情",
+          "tone": "疑問や戸惑いを表す",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 818,
+          "endSec": 831,
+          "speaker": "ことね",
+          "target": "",
+          "mentioned": "",
+          "scene": "屋外で話す場面",
+          "location": "屋外",
+          "storyTime": "日中",
+          "paraphrase": "自分が納得できていなかったためすぐに提案を受け入れられなかったと説明する",
+          "visualCue": "胸の前で手を組む",
+          "tone": "真面目な説明口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 831,
+          "endSec": 840,
+          "speaker": "ことね",
+          "target": "",
+          "mentioned": "",
+          "scene": "屋外で話す場面",
+          "location": "屋外",
+          "storyTime": "日中",
+          "paraphrase": "大切な時期に自分のプロデュースに時間を割いてもらうわけにはいかないと思ったと語る",
+          "visualCue": "拳を軽く握って話す",
+          "tone": "熱心で少し切羽詰まった口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 2,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-27T23:59:48+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "840": {
+      "startSec": 840,
+      "endSec": 900,
+      "clipStartSec": 837,
+      "clipEndSec": 903,
+      "coverage": [
+        {
+          "startSec": 840,
+          "endSec": 850,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 850,
+          "endSec": 860,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 860,
+          "endSec": 870,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 870,
+          "endSec": 880,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 880,
+          "endSec": 890,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 890,
+          "endSec": 900,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 840,
+          "endSec": 848,
+          "speaker": "ことね",
+          "target": "十王星南",
+          "mentioned": "H.I.F",
+          "scene": "街頭",
+          "location": "商店街",
+          "storyTime": "日中",
+          "paraphrase": "十王星南にプロデュースされると自力でH.I.Fに出られないため、今の自分では嫌だと主張する。",
+          "visualCue": "拳を握り、真剣な表情で話す",
+          "tone": "真剣、強い否定",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "self",
+          "phrase": "いまのあたしじゃダメなんです！",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 848,
+          "endSec": 858,
+          "speaker": "ことね",
+          "target": "十王星南",
+          "mentioned": "H.I.F",
+          "scene": "街頭",
+          "location": "商店街",
+          "storyTime": "日中",
+          "paraphrase": "自力でH.I.Fに出られるくらいすごいアイドルにならないといけないと語る。",
+          "visualCue": "少し困ったような、悩ましい表情を見せる",
+          "tone": "真剣、語気強め",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 859,
+          "endSec": 861,
+          "speaker": "星南",
+          "target": "ことね",
+          "mentioned": "ことね",
+          "scene": "街頭",
+          "location": "商店街",
+          "storyTime": "日中",
+          "paraphrase": "驚いた表情でことねの名前を呼ぶ。",
+          "visualCue": "驚いた表情を見せる",
+          "tone": "驚き、呼びかけ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 861,
+          "endSec": 866,
+          "speaker": "ことね",
+          "target": "星南",
+          "mentioned": "星南",
+          "scene": "街頭",
+          "location": "商店街",
+          "storyTime": "日中",
+          "paraphrase": "星南に突然抱きつかれ、驚いて言葉につまる。",
+          "visualCue": "星南に抱きつかれ、驚いて目を丸くする",
+          "tone": "動揺、混乱",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 866,
+          "endSec": 874,
+          "speaker": "星南",
+          "target": "ことね",
+          "mentioned": "ことね",
+          "scene": "街頭",
+          "location": "商店街",
+          "storyTime": "日中",
+          "paraphrase": "大事な時期だから邪魔をしたくないという思い込みを否定する。",
+          "visualCue": "優しく抱きしめながら微笑む",
+          "tone": "穏やか、諭すような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 874,
+          "endSec": 884,
+          "speaker": "星南",
+          "target": "ことね",
+          "mentioned": "ことね",
+          "scene": "街頭",
+          "location": "商店街",
+          "storyTime": "日中",
+          "paraphrase": "あなたには今すぐプロデューサーが必要であり、たくさん叱ってあげると宣言する。",
+          "visualCue": "腕を組んで自信ありげに微笑む",
+          "tone": "断定的、自信に満ちた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 884,
+          "endSec": 886,
+          "speaker": "ことね",
+          "target": "星南",
+          "mentioned": "星南",
+          "scene": "街頭",
+          "location": "商店街",
+          "storyTime": "日中",
+          "paraphrase": "星南の突然の宣言に戸惑い声を漏らす。",
+          "visualCue": "戸惑いながら見つめる",
+          "tone": "動揺、困惑",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 886,
+          "endSec": 894,
+          "speaker": "星南",
+          "target": "ことね",
+          "mentioned": "ことね",
+          "scene": "街頭",
+          "location": "商店街",
+          "storyTime": "日中",
+          "paraphrase": "今この瞬間からプロデュースするという決定事項であり、拒否権はないと伝える。",
+          "visualCue": "穏やかな笑顔でしっかりと見据える",
+          "tone": "決定的、優しいが強い口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 894,
+          "endSec": 900,
+          "speaker": "星南",
+          "target": "ことね",
+          "mentioned": "H.I.F",
+          "scene": "街頭",
+          "location": "商店街",
+          "storyTime": "日中",
+          "paraphrase": "その代わりH.I.Fに向けて約束しようと提案する。",
+          "visualCue": "優しく微笑んで話す",
+          "tone": "提案、優しい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 2,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:00:23+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "900": {
+      "startSec": 900,
+      "endSec": 960,
+      "clipStartSec": 897,
+      "clipEndSec": 963,
+      "coverage": [
+        {
+          "startSec": 900,
+          "endSec": 910,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 910,
+          "endSec": 920,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 920,
+          "endSec": 930,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 930,
+          "endSec": 940,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 940,
+          "endSec": 950,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 950,
+          "endSec": 960,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 900,
+          "endSec": 905,
+          "speaker": "星南",
+          "target": "ことね",
+          "mentioned": "",
+          "scene": "街頭での対話",
+          "location": "ストリート",
+          "storyTime": "日中",
+          "paraphrase": "私からプロデュースされるのは決定事項であり拒否はさせないと告げ、4週間のレッスン達成を条件に約束を迫る",
+          "visualCue": "穏やかな笑顔で手を差し出しながら話す",
+          "tone": "落ち着いて断定する口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "私から、あなたを、たったいま、この瞬間からー",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 911,
+          "endSec": 913,
+          "speaker": "星南",
+          "target": "ことね",
+          "mentioned": "",
+          "scene": "街頭での対話",
+          "location": "ストリート",
+          "storyTime": "日中",
+          "paraphrase": "手を取るように促す",
+          "visualCue": "優しい笑顔で手を出す動作",
+          "tone": "促すような丁寧で強い口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 913,
+          "endSec": 918,
+          "speaker": "ことね",
+          "target": "星南",
+          "mentioned": "",
+          "scene": "街頭での対話",
+          "location": "ストリート",
+          "storyTime": "日中",
+          "paraphrase": "驚いた様子で息を呑んだ後、笑顔で頷く",
+          "visualCue": "胸元に手を当ててから目を閉じ笑顔になる",
+          "tone": "息を呑む声から明るく肯定する返答",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 919,
+          "endSec": 920,
+          "speaker": "星南",
+          "target": "ことね",
+          "mentioned": "",
+          "scene": "街頭での対話",
+          "location": "ストリート",
+          "storyTime": "日中",
+          "paraphrase": "決まりだねと満足げに告げる",
+          "visualCue": "微笑みながら軽く頷く",
+          "tone": "満足そうな穏やかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 921,
+          "endSec": 929,
+          "speaker": "星南",
+          "target": "ことね",
+          "mentioned": "",
+          "scene": "街頭での対話",
+          "location": "ストリート",
+          "storyTime": "日中",
+          "paraphrase": "見つめ合うふたりという状況描写",
+          "visualCue": "目を閉じて微笑みつつ見つめる",
+          "tone": "無言",
+          "uncertainty": "音声はなく状況説明のテキストのみ",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_only",
+          "speechKind": "action",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 929,
+          "endSec": 933,
+          "speaker": "手毬",
+          "target": "",
+          "mentioned": "ふたり",
+          "scene": "物陰からの観察",
+          "location": "通りの陰",
+          "storyTime": "日中",
+          "paraphrase": "様子を見守るふたりという状況描写",
+          "visualCue": "冷めた目で様子を観察する",
+          "tone": "息を吐く音",
+          "uncertainty": "音声は吐息のみでセリフなし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_only",
+          "speechKind": "action",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 934,
+          "endSec": 938,
+          "speaker": "莉波",
+          "target": "",
+          "mentioned": "",
+          "scene": "物陰からの観察",
+          "location": "通りの陰",
+          "storyTime": "日中",
+          "paraphrase": "これ以上眺めている必要はないとしてその場を去ろうとする",
+          "visualCue": "腕組みをして呆れたような表情",
+          "tone": "冷めた呆れた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 939,
+          "endSec": 944,
+          "speaker": "手毬",
+          "target": "莉波",
+          "mentioned": "一番星",
+          "scene": "物陰からの観察",
+          "location": "通りの陰",
+          "storyTime": "日中",
+          "paraphrase": "手強い相手になったと感心しつつ、これからレッスンする相手を確認する",
+          "visualCue": "軽く微笑みながら話す",
+          "tone": "皮肉交じりで楽しげな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 945,
+          "endSec": 949,
+          "speaker": "手毬",
+          "target": "莉波",
+          "mentioned": "",
+          "scene": "物陰からの観察",
+          "location": "通りの陰",
+          "storyTime": "日中",
+          "paraphrase": "これからレッスンをするなら一緒にしてもいいかと尋ねる",
+          "visualCue": "手を胸元に当てて提案する動作",
+          "tone": "落ち着いた問いかける口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 949,
+          "endSec": 954,
+          "speaker": "莉波",
+          "target": "手毬",
+          "mentioned": "",
+          "scene": "物陰からの観察",
+          "location": "通りの陰",
+          "storyTime": "日中",
+          "paraphrase": "勝手にしろと呆れつつも受け入れる",
+          "visualCue": "目を細めて冷淡な表情を作る",
+          "tone": "呆れたような冷たい口調と笑い声",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 955,
+          "endSec": 960,
+          "speaker": "星南",
+          "target": "",
+          "mentioned": "",
+          "scene": "街頭での呼び込み",
+          "location": "ストリート",
+          "storyTime": "日中",
+          "paraphrase": "福引の呼び込みをして奇遇だと微笑む",
+          "visualCue": "福引の呼び込みをしてから口元に手をあて微笑む",
+          "tone": "明るい呼び込みの声から楽しげな笑い声",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 920,
+          "endSec": 930,
+          "reasons": [
+            "model_uncertainty"
+          ]
+        },
+        {
+          "startSec": 930,
+          "endSec": 940,
+          "reasons": [
+            "model_uncertainty"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:01:00+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "960": {
+      "startSec": 960,
+      "endSec": 1020,
+      "clipStartSec": 957,
+      "clipEndSec": 1023,
+      "coverage": [
+        {
+          "startSec": 960,
+          "endSec": 970,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 970,
+          "endSec": 980,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 980,
+          "endSec": 990,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 990,
+          "endSec": 1000,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1000,
+          "endSec": 1010,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1010,
+          "endSec": 1020,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 960,
+          "endSec": 963,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー",
+          "scene": "街頭の福引き所",
+          "location": "商店街",
+          "storyTime": "昼",
+          "paraphrase": "自分の担当アイドルが福引きの景品として当たってほしいと期待を込めて話す",
+          "visualCue": "恥ずかしそうに口元に手をやる",
+          "tone": "期待に満ちた弾んだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "self",
+          "phrase": "ふふっ……いまななら奇跡だって起こせそうな気分。",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 963,
+          "endSec": 968,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "担当アイドル",
+          "scene": "街頭の福引き所",
+          "location": "商店街",
+          "storyTime": "昼",
+          "paraphrase": "私の担当アイドルさん、お望みの景品は何かと問いかける",
+          "visualCue": "微笑みながら前を向く",
+          "tone": "楽しげで少し期待を含んだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 971,
+          "endSec": 977,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "1等賞",
+          "scene": "街頭の福引き所",
+          "location": "商店街",
+          "storyTime": "昼",
+          "paraphrase": "福引きの結果に驚きつつも身構える",
+          "visualCue": "目を閉じて驚いた表情から見据える表情に変わる",
+          "tone": "驚愕した大きな息遣いから真剣な声",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "action",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 981,
+          "endSec": 987,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサーの力",
+          "scene": "街頭の福引き所",
+          "location": "商店街",
+          "storyTime": "昼",
+          "paraphrase": "スカウトに成功したプロデューサーの力だと称え、自分は必ず四連覇を果たすと宣言する",
+          "visualCue": "腰に手を当てて誇らしげにポーズをとる",
+          "tone": "自信満々ではつらつとした口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 993,
+          "endSec": 997,
+          "speaker": "星南",
+          "target": "ことね",
+          "mentioned": "ことねとペア旅行",
+          "scene": "街頭の福引き所",
+          "location": "商店街",
+          "storyTime": "昼",
+          "paraphrase": "四連覇を果たしたらことねとペア旅行に出かけると嬉しそうに語る",
+          "visualCue": "嬉しそうに手を胸元で組んで微笑む",
+          "tone": "浮き立つような明るい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1012,
+          "endSec": 1014,
+          "speaker": "ことね",
+          "target": "月村",
+          "mentioned": "月村",
+          "scene": "学校の屋上",
+          "location": "屋上",
+          "storyTime": "昼",
+          "paraphrase": "月村にどうしたのかと尋ねる",
+          "visualCue": "腕組みをして真剣な表情で見つめる",
+          "tone": "落ち着いた低めの口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1014,
+          "endSec": 1020,
+          "speaker": "ことね",
+          "target": "月村",
+          "mentioned": "H.I.F",
+          "scene": "学校の屋上",
+          "location": "屋上",
+          "storyTime": "昼",
+          "paraphrase": "冬のH.I.Fは十一王会長の四連覇で幕を閉じたがと話し始める",
+          "visualCue": "真剣な眼差しで語りかける",
+          "tone": "淡々と状況を説明する口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 1000,
+          "endSec": 1010,
+          "reasons": [
+            "dialogue_without_evidence"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:01:38+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "1020": {
+      "startSec": 1020,
+      "endSec": 1080,
+      "clipStartSec": 1017,
+      "clipEndSec": 1083,
+      "coverage": [
+        {
+          "startSec": 1020,
+          "endSec": 1030,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1030,
+          "endSec": 1040,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1040,
+          "endSec": 1050,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1050,
+          "endSec": 1060,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1060,
+          "endSec": 1070,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1070,
+          "endSec": 1080,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 1020,
+          "endSec": 1030,
+          "speaker": "手毬",
+          "target": "雨夜",
+          "mentioned": "冬のH.I.F.と雨夜副会長のパフォーマンス",
+          "scene": "屋外のフェンス沿い",
+          "location": "学園内",
+          "storyTime": "昼",
+          "paraphrase": "冬のH.I.F.で雨夜副会長のパフォーマンスが一番だったと語っている",
+          "visualCue": "腕を組んで真剣な表情で話す",
+          "tone": "真面目、丁寧",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "self",
+          "phrase": "私は「H.I.F.」のパフォーマンス",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1030,
+          "endSec": 1040,
+          "speaker": "莉波",
+          "target": "月村",
+          "mentioned": "明日雨が降ることへの言及と月村の気遣い",
+          "scene": "屋外のフェンス沿い",
+          "location": "学園内",
+          "storyTime": "昼",
+          "paraphrase": "月村に気を遣われると明日は雪が降るなどと冗談交じりに茶化す",
+          "visualCue": "腕を組んで不敵な笑みを浮かべる",
+          "tone": "皮肉めいた冗談口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1040,
+          "endSec": 1050,
+          "speaker": "莉波",
+          "target": "手毬",
+          "mentioned": "なぜ自分が一番だと思ったかという問いかけ",
+          "scene": "屋外のフェンス沿い",
+          "location": "学園内",
+          "storyTime": "昼",
+          "paraphrase": "自分が一番だと思った理由について手毬に問い質す",
+          "visualCue": "手を胸に当てて相手を見据える",
+          "tone": "問い詰めるような真剣な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1050,
+          "endSec": 1060,
+          "speaker": "手毬",
+          "target": "莉波",
+          "mentioned": "自分が星南に勝っているとしたら何か",
+          "scene": "屋外のフェンス沿い",
+          "location": "学園内",
+          "storyTime": "昼",
+          "paraphrase": "自分が星南に勝っている要素について、歌だと答える",
+          "visualCue": "驚いた表情から真剣な表情に戻る",
+          "tone": "戸惑いから納得へ変わる口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1060,
+          "endSec": 1070,
+          "speaker": "莉波",
+          "target": "手毬",
+          "mentioned": "ダンスとボーカルの評価の差",
+          "scene": "屋外のフェンス沿い",
+          "location": "学園内",
+          "storyTime": "昼",
+          "paraphrase": "ダンスは互角だがボーカルは自分が上なのに何故負けたのかと尋ねる",
+          "visualCue": "真剣な表情で胸に手を当てる",
+          "tone": "分析的で論理的な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 1070,
+          "endSec": 1080,
+          "reasons": [
+            "dialogue_without_evidence"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:02:16+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "1080": {
+      "startSec": 1080,
+      "endSec": 1140,
+      "clipStartSec": 1077,
+      "clipEndSec": 1143,
+      "coverage": [
+        {
+          "startSec": 1080,
+          "endSec": 1090,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1090,
+          "endSec": 1100,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1100,
+          "endSec": 1110,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1110,
+          "endSec": 1120,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1120,
+          "endSec": 1130,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1130,
+          "endSec": 1140,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 1080,
+          "endSec": 1084,
+          "speaker": "莉央",
+          "target": "手毬",
+          "mentioned": "ダンス、ボーカル",
+          "scene": "会話場面",
+          "location": "屋外の校庭付近",
+          "storyTime": "昼",
+          "paraphrase": "ダンスは互角だがボーカルは自分が上で、なぜ負けたのかと問う。",
+          "visualCue": "真剣な表情で話す",
+          "tone": "真剣な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "self",
+          "phrase": "ダンスは互角、ボーカルは私が上。",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 1084,
+          "endSec": 1088,
+          "speaker": "手毬",
+          "target": "莉央",
+          "mentioned": "ビジュアル",
+          "scene": "会話場面",
+          "location": "屋外の校庭付近",
+          "storyTime": "昼",
+          "paraphrase": "ビジュアルということかと疑問を投げかける。",
+          "visualCue": "落ち着いた表情",
+          "tone": "問いかけるような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1088,
+          "endSec": 1095,
+          "speaker": "莉央",
+          "target": "手毬",
+          "mentioned": "言語化、人目を引きつけること",
+          "scene": "会話場面",
+          "location": "屋外の校庭付近",
+          "storyTime": "昼",
+          "paraphrase": "言語化は難しいが、より人の目を引いた方が勝ったということだと説明する。",
+          "visualCue": "腕を組んで説明する",
+          "tone": "理路整然とした口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 1095,
+          "endSec": 1098,
+          "speaker": "手毬",
+          "target": "莉央",
+          "mentioned": "抽象的な話",
+          "scene": "会話場面",
+          "location": "屋外の校庭付近",
+          "storyTime": "昼",
+          "paraphrase": "抽象的な話だと受け止める。",
+          "visualCue": "穏やかな表情で向き合う",
+          "tone": "感心するような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1098,
+          "endSec": 1103,
+          "speaker": "莉央",
+          "target": "手毬",
+          "mentioned": "アイドルの本質",
+          "scene": "会話場面",
+          "location": "屋外の校庭付近",
+          "storyTime": "昼",
+          "paraphrase": "それがアイドルの本質なのだろうと語る。",
+          "visualCue": "少し身を乗り出す",
+          "tone": "確信を持った口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 1103,
+          "endSec": 1109,
+          "speaker": "手毬",
+          "target": "莉央",
+          "mentioned": "雨夜副会長",
+          "scene": "会話場面",
+          "location": "屋外の校庭付近",
+          "storyTime": "昼",
+          "paraphrase": "自分も雨夜副会長の方が目を引きつけられたと述べる。",
+          "visualCue": "まっすぐ見つめる",
+          "tone": "冷静な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1109,
+          "endSec": 1114,
+          "speaker": "莉央",
+          "target": "手毬",
+          "mentioned": "似ていること",
+          "scene": "会話場面",
+          "location": "屋外の校庭付近",
+          "storyTime": "昼",
+          "paraphrase": "それは二人が似ているからかもしれないと推測する。",
+          "visualCue": "考え込むような表情",
+          "tone": "穏やかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 1114,
+          "endSec": 1115,
+          "speaker": "手毬",
+          "target": "莉央",
+          "mentioned": "驚き",
+          "scene": "会話場面",
+          "location": "屋外の校庭付近",
+          "storyTime": "昼",
+          "paraphrase": "突然の言葉に驚く。",
+          "visualCue": "驚いた表情",
+          "tone": "驚きの口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1115,
+          "endSec": 1122,
+          "speaker": "莉央",
+          "target": "手毬",
+          "mentioned": "アイドル観の共有",
+          "scene": "会話場面",
+          "location": "屋外の校庭付近",
+          "storyTime": "昼",
+          "paraphrase": "短い間だが共に励み、アイドル観を共有してきたと振り返る。",
+          "visualCue": "胸元に手をあてて話す",
+          "tone": "回想的な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "recollection",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1122,
+          "endSec": 1132,
+          "speaker": "莉央",
+          "target": "手毬",
+          "mentioned": "お互いの評価",
+          "scene": "会話場面",
+          "location": "屋外の校庭付近",
+          "storyTime": "昼",
+          "paraphrase": "自分が月村を手高く評価しているように、月村も自分を高評価しているということだと語る。",
+          "visualCue": "腕を組んで説明する",
+          "tone": "納得した口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 1132,
+          "endSec": 1140,
+          "speaker": "莉央",
+          "target": "審査員・手毬",
+          "mentioned": "審査員の選択",
+          "scene": "会話場面",
+          "location": "屋外の校庭付近",
+          "storyTime": "昼",
+          "paraphrase": "審査員が選んだのは星南であり、大多数の者はその結果に納得していたと述べる。",
+          "visualCue": "腕を組んで視線を向ける",
+          "tone": "冷静な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 1080,
+          "endSec": 1084,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 1088,
+          "endSec": 1095,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 1098,
+          "endSec": 1103,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 1109,
+          "endSec": 1114,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 1122,
+          "endSec": 1132,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 1132,
+          "endSec": 1140,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:02:54+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "1140": {
+      "startSec": 1140,
+      "endSec": 1200,
+      "clipStartSec": 1137,
+      "clipEndSec": 1203,
+      "coverage": [
+        {
+          "startSec": 1140,
+          "endSec": 1150,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1150,
+          "endSec": 1160,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1160,
+          "endSec": 1170,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1170,
+          "endSec": 1180,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1180,
+          "endSec": 1190,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 1190,
+          "endSec": 1200,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 1140,
+          "endSec": 1143,
+          "speaker": "手毬",
+          "target": "莉波",
+          "mentioned": "莉波",
+          "scene": "屋外のフェンス越し",
+          "location": "校庭",
+          "storyTime": "昼",
+          "paraphrase": "自分がトップアイドルに追いついて証明すると宣言する",
+          "visualCue": "腕組みを解いて真剣な表情で話す",
+          "tone": "真剣で強い口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "self",
+          "phrase": "私が覆します。",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1145,
+          "endSec": 1149,
+          "speaker": "手毬",
+          "target": "莉波",
+          "mentioned": "自身の理想",
+          "scene": "屋外のフェンス越し",
+          "location": "校庭",
+          "storyTime": "昼",
+          "paraphrase": "自分の理想こそが最高のアイドルだと語る",
+          "visualCue": "真剣な視線でまっすぐ見つめる",
+          "tone": "自信に満ちた強い口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1149,
+          "endSec": 1152,
+          "speaker": "燕",
+          "target": "手毬",
+          "mentioned": "手毬",
+          "scene": "屋外のフェンス越し",
+          "location": "校庭",
+          "storyTime": "昼",
+          "paraphrase": "手毬の様子をからかうように似ていると指摘する",
+          "visualCue": "頬に手を当てて微笑む",
+          "tone": "余裕のある軽い口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1152,
+          "endSec": 1155,
+          "speaker": "燕",
+          "target": "手毬",
+          "mentioned": "手毬",
+          "scene": "屋外のフェンス越し",
+          "location": "校庭",
+          "storyTime": "昼",
+          "paraphrase": "自分のセリフを先に言わないように注意する",
+          "visualCue": "腕組みをして目を細める",
+          "tone": "呆れたような非難の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1155,
+          "endSec": 1165,
+          "speaker": "手毬",
+          "target": "燕",
+          "mentioned": "燕",
+          "scene": "屋外のフェンス越し",
+          "location": "校庭",
+          "storyTime": "昼",
+          "paraphrase": "副会長も負けず嫌いだと笑って指摘する",
+          "visualCue": "腕組みをして軽く笑う仕草",
+          "tone": "楽しげでからかうような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1165,
+          "endSec": 1172,
+          "speaker": "燕",
+          "target": "莉波",
+          "mentioned": "藤田",
+          "scene": "屋外のフェンス越し",
+          "location": "校庭",
+          "storyTime": "昼",
+          "paraphrase": "藤田が星南のプロデュースを承諾したと伝える",
+          "visualCue": "腕組みをしたまま落ち着いた表情で話す",
+          "tone": "冷静で淡々とした口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1172,
+          "endSec": 1178,
+          "speaker": "手毬",
+          "target": "燕",
+          "mentioned": "燕",
+          "scene": "屋外のフェンス越し",
+          "location": "校庭",
+          "storyTime": "昼",
+          "paraphrase": "毎日楽しそうで羨ましいと述べる",
+          "visualCue": "腕を組んで相手を見つめる",
+          "tone": "感心したような穏やかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1178,
+          "endSec": 1181,
+          "speaker": "燕",
+          "target": "手毬",
+          "mentioned": "来年の夏",
+          "scene": "屋外のフェンス越し",
+          "location": "校庭",
+          "storyTime": "昼",
+          "paraphrase": "来年の夏が楽しみだと語る",
+          "visualCue": "腕組みをして満足げな表情をする",
+          "tone": "期待に満ちた明るい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1181,
+          "endSec": 1187,
+          "speaker": "手毬",
+          "target": "燕",
+          "mentioned": "副会長",
+          "scene": "屋外のフェンス越し",
+          "location": "校庭",
+          "storyTime": "昼",
+          "paraphrase": "副会長がまもなく初星学園を卒業してしまうことに言及する",
+          "visualCue": "少し寂しげな表情で話す",
+          "tone": "名残惜しそうな切ない口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1187,
+          "endSec": 1193,
+          "speaker": "手毬",
+          "target": "燕",
+          "mentioned": "副会長",
+          "scene": "屋外のフェンス越し",
+          "location": "校庭",
+          "storyTime": "昼",
+          "paraphrase": "仲良くなるのが遅かったもっと一緒にレッスンしたかったと伝える",
+          "visualCue": "真剣かつ名残惜しそうに腕を組む",
+          "tone": "寂しさと後悔の混じる口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1193,
+          "endSec": 1197,
+          "speaker": "燕",
+          "target": "手毬",
+          "mentioned": "手毬",
+          "scene": "屋外のフェンス越し",
+          "location": "校庭",
+          "storyTime": "昼",
+          "paraphrase": "寂しいなら対バンでも企画するかと提案する",
+          "visualCue": "不敵な笑みを浮かべて自信ありげなポーズをとる",
+          "tone": "からかうような提案の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1197,
+          "endSec": 1200,
+          "speaker": "手毬",
+          "target": "燕",
+          "mentioned": "燕",
+          "scene": "屋外のフェンス越し",
+          "location": "校庭",
+          "storyTime": "昼",
+          "paraphrase": "提案に同意し楽しみにしていると応じる",
+          "visualCue": "明るい笑みを浮かべてうなずく",
+          "tone": "前向きで楽しげな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 2,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:03:28+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "1200": {
+      "startSec": 1200,
+      "endSec": 1210,
+      "clipStartSec": 1197,
+      "clipEndSec": 1210,
+      "coverage": [
+        {
+          "startSec": 1200,
+          "endSec": 1210,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 1200,
+          "endSec": 1201,
+          "speaker": "篠",
+          "target": "",
+          "mentioned": "",
+          "scene": "屋外のフェンス沿い",
+          "location": "屋外",
+          "storyTime": "日中",
+          "paraphrase": "寂しいなら対バンでも企画するかと提案する",
+          "visualCue": "腕を組んで考える表情",
+          "tone": "落ち着いたトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 1201,
+          "endSec": 1202,
+          "speaker": "篠",
+          "target": "",
+          "mentioned": "",
+          "scene": "屋外のフェンス沿い",
+          "location": "屋外",
+          "storyTime": "日中",
+          "paraphrase": "すぐに帰国するのかと冗談交じりに尋ねる",
+          "visualCue": "指を立てて話す",
+          "tone": "からかうようなトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "もう帰国するか。",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 1202,
+          "endSec": 1207,
+          "speaker": "手毬",
+          "target": "篠",
+          "mentioned": "",
+          "scene": "屋外のフェンス沿い",
+          "location": "屋外",
+          "storyTime": "日中",
+          "paraphrase": "対バンの提案に賛成し、楽しみにしておくと返答する",
+          "visualCue": "胸元で手を合わせて微笑む",
+          "tone": "前向きで柔らかなトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 1207,
+          "endSec": 1210,
+          "speaker": "手毬",
+          "target": "篠",
+          "mentioned": "篠",
+          "scene": "屋外のフェンス沿い",
+          "location": "屋外",
+          "storyTime": "日中",
+          "paraphrase": "雨夜先輩と相手の苗字を呼ぶ",
+          "visualCue": "少し目を見開いて相手を見つめる",
+          "tone": "丁寧な呼びかけのトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 1200,
+          "endSec": 1201,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 1201,
+          "endSec": 1202,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:03:57+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
     }
   },
   "status": "partial",
-  "updatedAt": "2026-12-27T20:04:10+00:00",
+  "updatedAt": "2026-12-28T00:04:00+00:00",
   "gaps": [
     {
-      "startSec": 240,
-      "endSec": 300,
+      "startSec": 300,
+      "endSec": 305,
       "reasons": [
-        "not_processed"
+        "unresolved_speaker"
       ]
     },
     {
-      "startSec": 300,
-      "endSec": 360,
+      "startSec": 310,
+      "endSec": 314,
       "reasons": [
-        "not_processed"
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 324,
+      "endSec": 332,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 356,
+      "endSec": 359,
+      "reasons": [
+        "unresolved_speaker"
       ]
     },
     {
       "startSec": 360,
+      "endSec": 362,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 366,
+      "endSec": 370,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 403,
+      "endSec": 410,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 410,
+      "endSec": 417,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 417,
       "endSec": 420,
       "reasons": [
-        "not_processed"
+        "unresolved_speaker"
       ]
     },
     {
-      "startSec": 420,
+      "startSec": 422,
+      "endSec": 423,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 423,
+      "endSec": 428,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 435,
+      "endSec": 437,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 446,
+      "endSec": 454,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 467,
+      "endSec": 472,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 472,
       "endSec": 480,
       "reasons": [
-        "not_processed"
+        "unresolved_speaker"
       ]
     },
     {
-      "startSec": 480,
-      "endSec": 540,
+      "startSec": 494,
+      "endSec": 501,
       "reasons": [
-        "not_processed"
+        "unresolved_speaker"
       ]
     },
     {
-      "startSec": 540,
+      "startSec": 590,
       "endSec": 600,
       "reasons": [
-        "not_processed"
+        "dialogue_without_evidence"
       ]
     },
     {
       "startSec": 600,
+      "endSec": 602,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 609,
+      "endSec": 617,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 645,
+      "endSec": 649,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 657,
       "endSec": 660,
       "reasons": [
-        "not_processed"
+        "unresolved_speaker"
       ]
     },
     {
-      "startSec": 660,
-      "endSec": 720,
+      "startSec": 920,
+      "endSec": 930,
       "reasons": [
-        "not_processed"
+        "model_uncertainty"
       ]
     },
     {
-      "startSec": 720,
-      "endSec": 780,
+      "startSec": 930,
+      "endSec": 940,
       "reasons": [
-        "not_processed"
+        "model_uncertainty"
       ]
     },
     {
-      "startSec": 780,
-      "endSec": 840,
+      "startSec": 1000,
+      "endSec": 1010,
       "reasons": [
-        "not_processed"
+        "dialogue_without_evidence"
       ]
     },
     {
-      "startSec": 840,
-      "endSec": 900,
-      "reasons": [
-        "not_processed"
-      ]
-    },
-    {
-      "startSec": 900,
-      "endSec": 960,
-      "reasons": [
-        "not_processed"
-      ]
-    },
-    {
-      "startSec": 960,
-      "endSec": 1020,
-      "reasons": [
-        "not_processed"
-      ]
-    },
-    {
-      "startSec": 1020,
+      "startSec": 1070,
       "endSec": 1080,
       "reasons": [
-        "not_processed"
+        "dialogue_without_evidence"
       ]
     },
     {
       "startSec": 1080,
-      "endSec": 1140,
+      "endSec": 1084,
       "reasons": [
-        "not_processed"
+        "unresolved_speaker"
       ]
     },
     {
-      "startSec": 1140,
-      "endSec": 1200,
+      "startSec": 1088,
+      "endSec": 1095,
       "reasons": [
-        "not_processed"
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 1098,
+      "endSec": 1103,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 1109,
+      "endSec": 1114,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 1122,
+      "endSec": 1132,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 1132,
+      "endSec": 1140,
+      "reasons": [
+        "unresolved_speaker"
       ]
     },
     {
       "startSec": 1200,
-      "endSec": 1210,
+      "endSec": 1201,
       "reasons": [
-        "not_processed"
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 1201,
+      "endSec": 1202,
+      "reasons": [
+        "unresolved_speaker"
       ]
     }
   ],
-  "processedSeconds": 240
+  "processedSeconds": 1210
 }

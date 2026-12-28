@@ -1,0 +1,1131 @@
+{
+  "schemaVersion": 1,
+  "videoId": "4vij8KwORi0",
+  "title": "【学マス】SRサポカ『どたばた、おそうじ』コミュまとめ",
+  "durationSeconds": 251,
+  "category": "support",
+  "url": "https://www.youtube.com/watch?v=4vij8KwORi0",
+  "model": "gemini-3.5-flash-lite",
+  "parserVersion": "2026-12-28-v4",
+  "windows": {
+    "0": {
+      "startSec": 0,
+      "endSec": 60,
+      "clipStartSec": 0,
+      "clipEndSec": 63,
+      "coverage": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 1,
+          "endSec": 4,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "勤労感謝の日",
+          "scene": "室内",
+          "location": "書斎",
+          "storyTime": "昼",
+          "paraphrase": "勤労感謝の日であるため日頃の感謝を込めると述べる",
+          "visualCue": "笑顔で手を動かす",
+          "tone": "丁寧で朗らかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "address",
+          "phrase": "香名江、今日は勤労感謝の日ですわっ！",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 4,
+          "endSec": 11,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "自分",
+          "scene": "室内",
+          "location": "書斎",
+          "storyTime": "昼",
+          "paraphrase": "労いとして相手に従事すると申し出る",
+          "visualCue": "胸に手をあててまっすぐ見つめる",
+          "tone": "丁寧で真面目な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 12,
+          "endSec": 18,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "お嬢様",
+          "scene": "室内",
+          "location": "書斎",
+          "storyTime": "昼",
+          "paraphrase": "お気持ちだけで十分でありお嬢様を働かせるわけにいかないと遠慮する",
+          "visualCue": "口元に手を当てて驚いた表情をする",
+          "tone": "恐縮した丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 19,
+          "endSec": 21,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "自分",
+          "scene": "室内",
+          "location": "書斎",
+          "storyTime": "昼",
+          "paraphrase": "今日自分が掃除を行うと強く主張する",
+          "visualCue": "自信ありげに微笑む",
+          "tone": "誇らしげな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 22,
+          "endSec": 27,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "千奈",
+          "scene": "室内",
+          "location": "書斎",
+          "storyTime": "昼",
+          "paraphrase": "それならばとお掃除をお願いすると折れる",
+          "visualCue": "両手を組んで少し困りつつ微笑む",
+          "tone": "譲歩する丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 28,
+          "endSec": 34,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "掃除",
+          "scene": "室内",
+          "location": "書斎",
+          "storyTime": "昼",
+          "paraphrase": "掃除は上から下へ行うものだと意気込む",
+          "visualCue": "腰に手を当てて胸を張る",
+          "tone": "得意げな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 36,
+          "endSec": 44,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "掃除",
+          "scene": "室内",
+          "location": "書斎",
+          "storyTime": "昼",
+          "paraphrase": "まずははたきがけ最後に掃除機でほこりを取ると手順を説明する",
+          "visualCue": "指を立てて説明する表情",
+          "tone": "解説するような得意げな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 45,
+          "endSec": 55,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "棚の上",
+          "scene": "室内",
+          "location": "廊下",
+          "storyTime": "昼",
+          "paraphrase": "棚の上まで手が届かないと不満を漏らす",
+          "visualCue": "両手を伸ばして背伸びをする",
+          "tone": "困惑して不満げな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 56,
+          "endSec": 60,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "千奈",
+          "scene": "室内",
+          "location": "廊下",
+          "storyTime": "昼",
+          "paraphrase": "そんな無理に背伸びをしてはいけないと心の中で呆れる",
+          "visualCue": "目を細めて呆れたように見つめる",
+          "tone": "呆れたような内心の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "recollection",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 2,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:13:59+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "60": {
+      "startSec": 60,
+      "endSec": 120,
+      "clipStartSec": 57,
+      "clipEndSec": 123,
+      "coverage": [
+        {
+          "startSec": 60,
+          "endSec": 70,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 70,
+          "endSec": 80,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 80,
+          "endSec": 90,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 90,
+          "endSec": 100,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 100,
+          "endSec": 110,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 110,
+          "endSec": 120,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 63,
+          "endSec": 67,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "脚立",
+          "scene": "掃除中の一幕",
+          "location": "室内",
+          "storyTime": "昼",
+          "paraphrase": "脚立を用意したことで上にも届くようになったと喜ぶ",
+          "visualCue": "胸元で手を合わせて嬉しそうに微笑む",
+          "tone": "明るく弾んだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 67,
+          "endSec": 71,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "作業の確認",
+          "scene": "掃除中の一幕",
+          "location": "室内",
+          "storyTime": "昼",
+          "paraphrase": "これで大丈夫かと心の中で確認する",
+          "visualCue": "胸に手を当てて少し安心した表情を見せる",
+          "tone": "控えめで丁寧なトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 73,
+          "endSec": 86,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "下の掃除",
+          "scene": "掃除中の一幕",
+          "location": "室内",
+          "storyTime": "昼",
+          "paraphrase": "次は下を掃除機やソファの下まで綺麗にすると張り切る",
+          "visualCue": "嬉しそうに目を閉じて歌うように話す",
+          "tone": "楽しげで歌うような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 86,
+          "endSec": 96,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "指ぬき",
+          "scene": "掃除中の一幕",
+          "location": "室内",
+          "storyTime": "昼",
+          "paraphrase": "驚いた様子で香名江を呼びつける",
+          "visualCue": "片手を挙げて驚きながら笑顔で呼ぶ",
+          "tone": "驚き交じりの元気な呼びかけ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "address",
+          "phrase": "香名江、香名江！ちょっと来てちょうだい！",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 96,
+          "endSec": 99,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "お嬢様",
+          "scene": "掃除中の一幕",
+          "location": "室内",
+          "storyTime": "昼",
+          "paraphrase": "どうされたのかとお嬢様に尋ねる",
+          "visualCue": "驚いた表情で目を見開く",
+          "tone": "慌てた様子の上品な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 99,
+          "endSec": 104,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "指ぬき",
+          "scene": "掃除中の一幕",
+          "location": "室内",
+          "storyTime": "昼",
+          "paraphrase": "ソファの下から香名江が探していた指ぬきが見つかったと伝える",
+          "visualCue": "腰に手を当てて得意げに微笑む",
+          "tone": "嬉しそうに報告する口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 104,
+          "endSec": 111,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "お裁縫の後",
+          "scene": "掃除中の一幕",
+          "location": "室内",
+          "storyTime": "昼",
+          "paraphrase": "お裁縫の後どこを探しても見つからなかったと驚く",
+          "visualCue": "両手を下ろして感心したように目を丸くする",
+          "tone": "驚きと安堵が混じった口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 112,
+          "endSec": 119,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "見つかったことへの感謝",
+          "scene": "掃除中の一幕",
+          "location": "室内",
+          "storyTime": "昼",
+          "paraphrase": "こんなところにあったとお礼を伝える",
+          "visualCue": "目を閉じて優しく微笑みながら感謝を示す",
+          "tone": "丁寧で感謝に満ちた柔らかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 60,
+          "endSec": 70,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 70,
+          "endSec": 80,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 80,
+          "endSec": 90,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 90,
+          "endSec": 100,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 100,
+          "endSec": 110,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 110,
+          "endSec": 120,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:14:26+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "120": {
+      "startSec": 120,
+      "endSec": 180,
+      "clipStartSec": 117,
+      "clipEndSec": 183,
+      "coverage": [
+        {
+          "startSec": 120,
+          "endSec": 130,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 130,
+          "endSec": 140,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 140,
+          "endSec": 150,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 150,
+          "endSec": 160,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 160,
+          "endSec": 170,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 170,
+          "endSec": 180,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 120,
+          "endSec": 128,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "自分の掃除",
+          "scene": "室内での会話",
+          "location": "書斎",
+          "storyTime": "昼",
+          "paraphrase": "自分の掃除もなかなかのものだと自賛する。",
+          "visualCue": "穏やかな笑顔で話す",
+          "tone": "自慢げな様子",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "self",
+          "phrase": "わたくしのお掃除も、",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 130,
+          "endSec": 137,
+          "speaker": "千奈",
+          "target": "ファンの皆さま",
+          "mentioned": "ファンへのアプローチ",
+          "scene": "室内での会話",
+          "location": "書斎",
+          "storyTime": "昼",
+          "paraphrase": "ファンがもっと喜んでくれる方法について考えている。",
+          "visualCue": "首を傾げて悩む表情",
+          "tone": "思い悩む口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 140,
+          "endSec": 147,
+          "speaker": "香名江",
+          "target": "お嬢様",
+          "mentioned": "おやつのケーキ",
+          "scene": "室内での会話",
+          "location": "書斎",
+          "storyTime": "昼",
+          "paraphrase": "お嬢様に少し休憩してケーキを食べるよう勧める。",
+          "visualCue": "メイド服を着て穏やかに微笑む",
+          "tone": "気遣う丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 147,
+          "endSec": 155,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "香名江の登場タイミング",
+          "scene": "室内での会話",
+          "location": "書斎",
+          "storyTime": "昼",
+          "paraphrase": "香名江の現れたタイミングの良さに驚き感心する。",
+          "visualCue": "驚いた顔から照れ笑いに変わる",
+          "tone": "驚きと感心",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 156,
+          "endSec": 162,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "香名江の気配り",
+          "scene": "室内での会話",
+          "location": "書斎",
+          "storyTime": "昼",
+          "paraphrase": "香名江が自分のことを見通していると語る。",
+          "visualCue": "納得したような表情",
+          "tone": "感心した口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 162,
+          "endSec": 169,
+          "speaker": "香名江",
+          "target": "お嬢様",
+          "mentioned": "お嬢様のそばにいること",
+          "scene": "室内での会話",
+          "location": "書斎",
+          "storyTime": "昼",
+          "paraphrase": "いつもお嬢様のそばにいると自然と気持ちが分かるようになると説明する。",
+          "visualCue": "優しく微笑む",
+          "tone": "丁寧で穏やかな語り",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 170,
+          "endSec": 175,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "自分の気の緩み",
+          "scene": "室内での会話",
+          "location": "書斎",
+          "storyTime": "昼",
+          "paraphrase": "つい気が緩んでしまったことに気づいて恥ずかしがる。",
+          "visualCue": "胸に手を当てて照れる",
+          "tone": "動揺気味の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 176,
+          "endSec": 180,
+          "speaker": "香名江",
+          "target": "お嬢様",
+          "mentioned": "何に気づいたか",
+          "scene": "室内での会話",
+          "location": "書斎",
+          "storyTime": "昼",
+          "paraphrase": "何に気づいたのかとお嬢様に問いかける。",
+          "visualCue": "少し首を傾げる",
+          "tone": "尋ねるような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 2,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:15:05+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "180": {
+      "startSec": 180,
+      "endSec": 240,
+      "clipStartSec": 177,
+      "clipEndSec": 243,
+      "coverage": [
+        {
+          "startSec": 180,
+          "endSec": 190,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 190,
+          "endSec": 200,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 200,
+          "endSec": 210,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 210,
+          "endSec": 220,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 220,
+          "endSec": 230,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 230,
+          "endSec": 240,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 180,
+          "endSec": 190,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "メイドの極意",
+          "scene": "学園の部屋",
+          "location": "室内",
+          "storyTime": "昼",
+          "paraphrase": "誰かのために全力を尽くして笑顔にさせるという点で、メイドとアイドルは似ているのではないかと千奈が語る。",
+          "visualCue": "両手を胸の前で組む、微笑み",
+          "tone": "真剣かつ嬉しそう",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "メイドとアイドルって、",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 190,
+          "endSec": 197,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "お嬢様のおっしゃること",
+          "scene": "学園の部屋",
+          "location": "室内",
+          "storyTime": "昼",
+          "paraphrase": "お嬢様のおっしゃるとおりかもしれないと香名江が相槌を打つ。",
+          "visualCue": "手を胸元に当てて微笑む",
+          "tone": "穏やかで丁寧",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 197,
+          "endSec": 203,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "メイドの極意",
+          "scene": "学園の部屋",
+          "location": "室内",
+          "storyTime": "昼",
+          "paraphrase": "香名江にメイドの極意を教えてほしいと千奈が頼む。",
+          "visualCue": "体を少し乗り出して見つめる",
+          "tone": "興味津々で明るい",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 203,
+          "endSec": 213,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "メイドの心構え",
+          "scene": "学園の部屋",
+          "location": "室内",
+          "storyTime": "昼",
+          "paraphrase": "極意と言えるほどではないが、いつもお嬢様のこと第一に考えていると香名江が答える。",
+          "visualCue": "手を添えて落ち着いた表情で話す",
+          "tone": "謙遜しつつ真面目",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 213,
+          "endSec": 221,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "アイドルの極意",
+          "scene": "学園の部屋",
+          "location": "室内",
+          "storyTime": "昼",
+          "paraphrase": "今の話をアイドルに置き換えると、ファンの求めるものを敏感に感じ取ればいいのかと千奈が納得する。",
+          "visualCue": "指を立てて考え込む表情",
+          "tone": "閃いたような明るい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 221,
+          "endSec": 230,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "期待や気持ちへの対応",
+          "scene": "学園の部屋",
+          "location": "室内",
+          "storyTime": "昼",
+          "paraphrase": "お嬢様なら期待や気持ちを受け止めて何倍にもして返すはずだと香名江が語る。",
+          "visualCue": "胸に手を当てて優しく微笑む",
+          "tone": "称賛と優しさを込めた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 230,
+          "endSec": 237,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "ヒント",
+          "scene": "学園の部屋",
+          "location": "室内",
+          "storyTime": "昼",
+          "paraphrase": "とても素敵なヒントをもらったと千奈が笑顔で感謝する。",
+          "visualCue": "両手を合わせて嬉しそうに目を細める",
+          "tone": "満足げで喜んでいる様子",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 2,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:15:41+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "240": {
+      "startSec": 240,
+      "endSec": 251,
+      "clipStartSec": 237,
+      "clipEndSec": 251,
+      "coverage": [
+        {
+          "startSec": 240,
+          "endSec": 250,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 250,
+          "endSec": 251,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 240,
+          "endSec": 245,
+          "speaker": "千奈",
+          "target": "春名江",
+          "mentioned": "ヒント",
+          "scene": "アイドル活動についてのアドバイスに対する返答",
+          "location": "不明",
+          "storyTime": "日中",
+          "paraphrase": "素晴らしいヒントを参考にするという感謝の感想",
+          "visualCue": "嬉しそうに微笑む表情",
+          "tone": "丁寧で感謝を伝える穏やかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "とっても素敵なヒントね。参考にしますわ。",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 250,
+          "endSec": 251,
+          "speaker": "春名江",
+          "target": "千奈",
+          "mentioned": "自分",
+          "scene": "千奈の言葉に対する返答の始まり",
+          "location": "不明",
+          "storyTime": "日中",
+          "paraphrase": "恐縮しつつ自身の立場について話そうとする",
+          "visualCue": "穏やかに微笑む表情",
+          "tone": "丁寧で恭しい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 250,
+          "endSec": 251,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:16:15+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    }
+  },
+  "status": "partial",
+  "updatedAt": "2026-12-28T00:16:18+00:00",
+  "gaps": [
+    {
+      "startSec": 60,
+      "endSec": 70,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 70,
+      "endSec": 80,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 80,
+      "endSec": 90,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 90,
+      "endSec": 100,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 100,
+      "endSec": 110,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 110,
+      "endSec": 120,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 250,
+      "endSec": 251,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    }
+  ],
+  "processedSeconds": 251
+}

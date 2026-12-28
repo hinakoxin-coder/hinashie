@@ -1,0 +1,1414 @@
+{
+  "schemaVersion": 1,
+  "videoId": "f1Vp4qkSoHE",
+  "title": "【学マス】SSRサポカ『足を引っ張るなよ』コミュまとめ",
+  "durationSeconds": 272,
+  "category": "support",
+  "url": "https://www.youtube.com/watch?v=f1Vp4qkSoHE",
+  "model": "gemini-3.5-flash-lite",
+  "parserVersion": "2026-12-28-v4",
+  "windows": {
+    "0": {
+      "startSec": 0,
+      "endSec": 60,
+      "clipStartSec": 0,
+      "clipEndSec": 63,
+      "status": "failed",
+      "gaps": [
+        {
+          "startSec": 0,
+          "endSec": 60,
+          "reasons": [
+            "temporary_unavailable"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "at": "2026-12-28T00:08:11+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "failed",
+          "reason": "temporary_unavailable (503)"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "60": {
+      "startSec": 60,
+      "endSec": 120,
+      "clipStartSec": 57,
+      "clipEndSec": 123,
+      "coverage": [
+        {
+          "startSec": 60,
+          "endSec": 70,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 70,
+          "endSec": 80,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 80,
+          "endSec": 90,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 90,
+          "endSec": 100,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 100,
+          "endSec": 110,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 110,
+          "endSec": 120,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 60,
+          "endSec": 62,
+          "speaker": "麻央",
+          "target": "燕",
+          "mentioned": "二人での協力プレイ",
+          "scene": "ゲームセンター",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "二人で一緒に協力プレイをしようと提案している。",
+          "visualCue": "微笑みながら話す",
+          "tone": "明るく友好的な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "じゃあ、やってみようか。",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 62,
+          "endSec": 68,
+          "speaker": "燕",
+          "target": "麻央",
+          "mentioned": "足手まといにならないこと",
+          "scene": "ゲームセンター",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "誘いを受け入れつつ、足手まといにならないよう釘を刺している。",
+          "visualCue": "腕を組んで真剣な表情",
+          "tone": "冷静で毅然とした口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 68,
+          "endSec": 71,
+          "speaker": "麻央",
+          "target": "燕",
+          "mentioned": "相手のプレイスタイル",
+          "scene": "ゲームセンター",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "相手をゾンビを寄せ付けないようだと例えて感心している。",
+          "visualCue": "困り笑いのような表情",
+          "tone": "感心したような軽い口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 72,
+          "endSec": 75,
+          "speaker": "燕",
+          "target": "麻央",
+          "mentioned": "自分の狙撃技術と対処の順序",
+          "scene": "ゲームセンター",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "狙撃技術はないが対処の順番は分かっていると説明する。",
+          "visualCue": "真面目な顔で腕を組む",
+          "tone": "落ち着いた説明口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 75,
+          "endSec": 79,
+          "speaker": "麻央",
+          "target": "燕",
+          "mentioned": "燕の武道のたしなみ",
+          "scene": "ゲームセンター",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "燕も武道をたしなんだのだと納得している。",
+          "visualCue": "納得したような表情",
+          "tone": "柔らかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 79,
+          "endSec": 83,
+          "speaker": "麻央",
+          "target": "燕",
+          "mentioned": "二人で最高スコアを狙うこと",
+          "scene": "ゲームセンター",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "二人で最高スコアを狙おうと再度誘っている。",
+          "visualCue": "笑顔で語りかける",
+          "tone": "前向きで楽しげな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 87,
+          "endSec": 92,
+          "speaker": "燕",
+          "target": "麻央",
+          "mentioned": "レースゲームのハンドル操作",
+          "scene": "ゲームセンター",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "ハンドルを使った車の操作ゲームに関心を持っている。",
+          "visualCue": "腕組みをして画面を見つめる",
+          "tone": "興味深そうな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 92,
+          "endSec": 97,
+          "speaker": "麻央",
+          "target": "燕",
+          "mentioned": "自分の華麗なドライビングテクニック",
+          "scene": "ゲームセンター",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "自分のドライビングテクニックを見せると自慢している。",
+          "visualCue": "自信満々な笑み",
+          "tone": "得意げな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 100,
+          "endSec": 104,
+          "speaker": "燕",
+          "target": "麻央",
+          "mentioned": "麻央のゲームの腕前",
+          "scene": "ゲームセンター",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "素人目にも麻央の運転技術が高いと評価している。",
+          "visualCue": "考え込むような仕草",
+          "tone": "感心したような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 104,
+          "endSec": 110,
+          "speaker": "麻央",
+          "target": "燕",
+          "mentioned": "将来の運転の予習のための練習",
+          "scene": "ゲームセンター",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "運転の予習としてこのゲームを練習していると答えている。",
+          "visualCue": "少し照れたような笑顔",
+          "tone": "明るく説明する口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 110,
+          "endSec": 120,
+          "reasons": [
+            "dialogue_without_evidence"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:08:51+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "120": {
+      "startSec": 120,
+      "endSec": 180,
+      "clipStartSec": 117,
+      "clipEndSec": 183,
+      "coverage": [
+        {
+          "startSec": 120,
+          "endSec": 130,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 130,
+          "endSec": 140,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 140,
+          "endSec": 150,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 150,
+          "endSec": 160,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 160,
+          "endSec": 170,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 170,
+          "endSec": 180,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 120,
+          "endSec": 125,
+          "speaker": "麻央",
+          "target": "有村",
+          "mentioned": "ゲーム",
+          "scene": "ゲームセンターでの会話",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "このゲームはけっこう練習したと語る",
+          "visualCue": "腕組みをして微笑む",
+          "tone": "得意げ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "このゲームはけっこう練習したからね。",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 125,
+          "endSec": 130,
+          "speaker": "有村",
+          "target": "麻央",
+          "mentioned": "ゲーム",
+          "scene": "ゲームセンターでの会話",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "そんなに好きなゲームなのかと尋ねる",
+          "visualCue": "腕を組んで見上げる",
+          "tone": "疑問",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 130,
+          "endSec": 137,
+          "speaker": "麻央",
+          "target": "有村",
+          "mentioned": "運転",
+          "scene": "ゲームセンターでの会話",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "将来のための練習として運転できた方がカッコいいと主張する",
+          "visualCue": "片手を頬に当てる",
+          "tone": "自信ありげ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 137,
+          "endSec": 145,
+          "speaker": "有村",
+          "target": "麻央",
+          "mentioned": "勝負",
+          "scene": "ゲームセンターでの会話",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "せっかくなので自分と勝負してみないかと持ちかける",
+          "visualCue": "腰に手を当てて真剣な表情",
+          "tone": "挑戦的",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 145,
+          "endSec": 152,
+          "speaker": "麻央",
+          "target": "有村",
+          "mentioned": "勝負",
+          "scene": "ゲームセンターでの会話",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "やったことがないのにボクに勝てるとでも思うのかと笑う",
+          "visualCue": "余裕のある笑み",
+          "tone": "皮肉交じり",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 152,
+          "endSec": 159,
+          "speaker": "有村",
+          "target": "麻央",
+          "mentioned": "プレイ",
+          "scene": "ゲームセンターでの会話",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "貴様のプレイを見て要領は掴んだ、やってみると返す",
+          "visualCue": "腕組みを解いてまっすぐ立つ",
+          "tone": "勝ち気",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 159,
+          "endSec": 167,
+          "speaker": "有村",
+          "target": "麻央",
+          "mentioned": "勝負",
+          "scene": "ゲームセンターでのゲーム中",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "プレイの最中に苦悶の声を漏らす",
+          "visualCue": "歯を食いしばる",
+          "tone": "苦しげ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "action",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 167,
+          "endSec": 174,
+          "speaker": "麻央",
+          "target": "有村",
+          "mentioned": "初心者",
+          "scene": "ゲームセンターでの会話",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "さすがに初心者に負けるわけにはいかないと余裕を見せる",
+          "visualCue": "片手を軽く振る",
+          "tone": "呆れ混じり",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 174,
+          "endSec": 180,
+          "speaker": "有村",
+          "target": "麻央",
+          "mentioned": "勝負",
+          "scene": "ゲームセンターでの会話",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "もう一度だ、自分が勝つまでやると闘志を燃やす",
+          "visualCue": "両手を下ろし強い視線を送る",
+          "tone": "勝気",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 125,
+          "endSec": 130,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 137,
+          "endSec": 145,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 152,
+          "endSec": 159,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 174,
+          "endSec": 180,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:09:30+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "180": {
+      "startSec": 180,
+      "endSec": 240,
+      "clipStartSec": 177,
+      "clipEndSec": 243,
+      "coverage": [
+        {
+          "startSec": 180,
+          "endSec": 190,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 190,
+          "endSec": 200,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 200,
+          "endSec": 210,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 210,
+          "endSec": 220,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 220,
+          "endSec": 230,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 230,
+          "endSec": 240,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 180,
+          "endSec": 183,
+          "speaker": "莉央",
+          "target": "麻央",
+          "mentioned": "ゲーム",
+          "scene": "ゲームセンター内での会話",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "莉央が目の前のゲームが何であるか麻央に尋ねる",
+          "visualCue": "腕組みをして真剣な表情で見つめる",
+          "tone": "落ち着いた調子で疑問を投げかける",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "address",
+          "phrase": "有村、このゲームはなんだ？",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 183,
+          "endSec": 187,
+          "speaker": "麻央",
+          "target": "莉央",
+          "mentioned": "格闘ゲーム",
+          "scene": "ゲームセンター内での会話",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "麻央がそれは格闘ゲームだと説明しやってみるか誘う",
+          "visualCue": "穏やかな笑顔で微笑む",
+          "tone": "親しみやすく明るい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 187,
+          "endSec": 191,
+          "speaker": "莉央",
+          "target": "麻央",
+          "mentioned": "格闘ゲームの経験",
+          "scene": "ゲームセンター内での会話",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "莉央が格闘ゲームなら自身の経験が活かせそうだと語る",
+          "visualCue": "胸元に手を当てて自信ありげに微笑む",
+          "tone": "自信を含んだ強気な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 191,
+          "endSec": 199,
+          "speaker": "麻央",
+          "target": "莉央",
+          "mentioned": "ゲームと現実の違い、ありさんランク",
+          "scene": "ゲームセンター内での会話",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "麻央がゲームと現実の戦いは別物だと話し自身のランクを伝える",
+          "visualCue": "少し困ったような笑みから説明の手ぶりをする",
+          "tone": "柔らかく教え諭すような口調、一人称はボク",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 199,
+          "endSec": 202,
+          "speaker": "莉央",
+          "target": "麻央",
+          "mentioned": "ランクの基準",
+          "scene": "ゲームセンター内での会話",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "莉央がいきなりランクを言われても基準が分からないと戸惑う",
+          "visualCue": "腕組みを解いて少し不満げな表情をする",
+          "tone": "少し不審がるような率直な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 202,
+          "endSec": 207,
+          "speaker": "麻央",
+          "target": "莉央",
+          "mentioned": "初心者帯",
+          "scene": "ゲームセンター内での会話",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "麻央が要するに初心者帯のことだと補足して一戦誘う",
+          "visualCue": "軽く手を広げて説明する",
+          "tone": "気さくで軽い調子",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 207,
+          "endSec": 213,
+          "speaker": "莉央",
+          "target": "麻央",
+          "mentioned": "勝負",
+          "scene": "ゲームセンター内での会話",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "莉央が受けて立つと答えて勝負を挑む",
+          "visualCue": "拳を握りしめて闘志を燃やす",
+          "tone": "力強く気合の入った口調",
+          "uncertainty": "商売の商の字に似た誤字が含まれているが画面原文を尊重",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 213,
+          "endSec": 220,
+          "speaker": "莉央",
+          "target": "麻央",
+          "mentioned": "負け、現実の戦い",
+          "scene": "ゲームセンター内での会話",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "莉央が敗北し現実の戦いとは違うと悔しがる",
+          "visualCue": "腕組みをして悔しげに目を伏せる",
+          "tone": "悔しさと驚きが入り混じった口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 220,
+          "endSec": 225,
+          "speaker": "麻央",
+          "target": "莉央",
+          "mentioned": "間合いの感覚",
+          "scene": "ゲームセンター内での会話",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "麻央が間合いの感覚などが役立つこともあるとフォローする",
+          "visualCue": "柔らかい笑みで手招きするように話す",
+          "tone": "なだめるような優しい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 225,
+          "endSec": 231,
+          "speaker": "莉央",
+          "target": "麻央",
+          "mentioned": "勝つまでの決意、帰宅時間",
+          "scene": "ゲームセンター内での会話",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "莉央が勝つまでやると言おうとして帰る時間だと気づく",
+          "visualCue": "顎に手を当てて思案顔になる",
+          "tone": "負けず嫌いな調子から一転して冷静になる口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 231,
+          "endSec": 235,
+          "speaker": "莉央",
+          "target": "麻央",
+          "mentioned": "次の戦いまでの精進",
+          "scene": "ゲームセンター内での会話",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "莉央が次の戦いまでに精進しておくと宣言する",
+          "visualCue": "凛とした表情で軽く手を胸に当てる",
+          "tone": "前向きに闘志を新たにする口調",
+          "uncertainty": "原文の「わは」は音声の「には」との軽微な違いがあるが画面テキストに従う",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 235,
+          "endSec": 240,
+          "speaker": "麻央",
+          "target": "莉央",
+          "mentioned": "そうさんランク",
+          "scene": "ゲームセンター内での会話",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "麻央が莉央はこのゲームが上手いと「そうさんランク」だと褒める",
+          "visualCue": "片手を頬にあてて楽しそうに微笑む",
+          "tone": "褒め称えるような明るい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 200,
+          "endSec": 210,
+          "reasons": [
+            "model_uncertainty"
+          ]
+        },
+        {
+          "startSec": 210,
+          "endSec": 220,
+          "reasons": [
+            "model_uncertainty"
+          ]
+        },
+        {
+          "startSec": 230,
+          "endSec": 240,
+          "reasons": [
+            "model_uncertainty"
+          ]
+        },
+        {
+          "startSec": 180,
+          "endSec": 183,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 187,
+          "endSec": 191,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 199,
+          "endSec": 202,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 207,
+          "endSec": 213,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 213,
+          "endSec": 220,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 225,
+          "endSec": 231,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 231,
+          "endSec": 235,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:10:06+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "240": {
+      "startSec": 240,
+      "endSec": 272,
+      "clipStartSec": 237,
+      "clipEndSec": 272,
+      "coverage": [
+        {
+          "startSec": 240,
+          "endSec": 250,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 250,
+          "endSec": 260,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 260,
+          "endSec": 270,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 270,
+          "endSec": 272,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 240,
+          "endSec": 242,
+          "speaker": "莉央",
+          "target": "",
+          "mentioned": "",
+          "scene": "ゲームセンター",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "次の戦いまでに精進しておこうと話す。",
+          "visualCue": "真剣な表情で話す",
+          "tone": "落ち着いたトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "次の戦inまでは、もっと精進しておこう。",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 242,
+          "endSec": 247,
+          "speaker": "麻央",
+          "target": "莉央",
+          "mentioned": "咲季",
+          "scene": "ゲームセンター",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "咲季はこのゲームがうまいと言及し、ぞうさんランクであると話す。",
+          "visualCue": "笑顔でジェスチャーを交えて話す",
+          "tone": "明るく親しげなトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 247,
+          "endSec": 250,
+          "speaker": "莉央",
+          "target": "",
+          "mentioned": "",
+          "scene": "ゲームセンター",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "どれくらいすごいのか分からないと疑問を呈す。",
+          "visualCue": "腕組みをして少し驚いた表情をする",
+          "tone": "疑問を含むトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 250,
+          "endSec": 254,
+          "speaker": "麻央",
+          "target": "莉央",
+          "mentioned": "初星学園",
+          "scene": "ゲームセンター",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "それだけでなく初星学園にはと話し始める。",
+          "visualCue": "笑顔を崩さず話す",
+          "tone": "話題を広げるようなトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 254,
+          "endSec": 258,
+          "speaker": "麻央",
+          "target": "莉央",
+          "mentioned": "伝説のマンモスさん",
+          "scene": "ゲームセンター",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "伝説のマンモスさんランクがいるという噂があると伝える。",
+          "visualCue": "意味ありげに笑顔を見せる",
+          "tone": "噂を語るような楽しげなトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 258,
+          "endSec": 261,
+          "speaker": "莉央",
+          "target": "",
+          "mentioned": "",
+          "scene": "ゲームセンター",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "よく分からないがすごそうだと感想を述べる。",
+          "visualCue": "少し困惑しながら腕を組む",
+          "tone": "感心したようなトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 261,
+          "endSec": 266,
+          "speaker": "麻央",
+          "target": "莉央",
+          "mentioned": "",
+          "scene": "ゲームセンター",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "正体を隠しているらしいので教えを乞いたいと語る。",
+          "visualCue": "両手を合わせて興味津々な様子を示す",
+          "tone": "期待に満ちたトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 266,
+          "endSec": 269,
+          "speaker": "莉央",
+          "target": "",
+          "mentioned": "",
+          "scene": "ゲームセンター",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "凄腕の格ゲーマーとはどんな奴なのだろうと思う。",
+          "visualCue": "腕組みを解いて考え込むようなポーズをする",
+          "tone": "思案するトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 269,
+          "endSec": 272,
+          "speaker": "麻央",
+          "target": "莉央",
+          "mentioned": "",
+          "scene": "ゲームセンター",
+          "location": "ゲームセンター",
+          "storyTime": "日中",
+          "paraphrase": "気になるから二人で探してみようと提案する。",
+          "visualCue": "穏やかな笑顔で微笑む",
+          "tone": "誘いかけるような明るいトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 240,
+          "endSec": 242,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 247,
+          "endSec": 250,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 258,
+          "endSec": 261,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 266,
+          "endSec": 269,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:10:45+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    }
+  },
+  "status": "partial",
+  "updatedAt": "2026-12-28T00:10:50+00:00",
+  "gaps": [
+    {
+      "startSec": 0,
+      "endSec": 60,
+      "reasons": [
+        "temporary_unavailable"
+      ]
+    },
+    {
+      "startSec": 110,
+      "endSec": 120,
+      "reasons": [
+        "dialogue_without_evidence"
+      ]
+    },
+    {
+      "startSec": 125,
+      "endSec": 130,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 137,
+      "endSec": 145,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 152,
+      "endSec": 159,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 174,
+      "endSec": 180,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 180,
+      "endSec": 183,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 187,
+      "endSec": 191,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 199,
+      "endSec": 202,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 200,
+      "endSec": 210,
+      "reasons": [
+        "model_uncertainty"
+      ]
+    },
+    {
+      "startSec": 207,
+      "endSec": 213,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 210,
+      "endSec": 220,
+      "reasons": [
+        "model_uncertainty"
+      ]
+    },
+    {
+      "startSec": 213,
+      "endSec": 220,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 225,
+      "endSec": 231,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 230,
+      "endSec": 240,
+      "reasons": [
+        "model_uncertainty"
+      ]
+    },
+    {
+      "startSec": 231,
+      "endSec": 235,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 240,
+      "endSec": 242,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 247,
+      "endSec": 250,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 258,
+      "endSec": 261,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 266,
+      "endSec": 269,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    }
+  ],
+  "processedSeconds": 212
+}

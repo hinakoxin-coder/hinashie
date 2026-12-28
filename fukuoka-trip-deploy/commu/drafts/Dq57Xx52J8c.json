@@ -1,0 +1,1748 @@
+{
+  "schemaVersion": 1,
+  "videoId": "Dq57Xx52J8c",
+  "title": "【学マス】SSRサポカ『いらっしゃい、りんちゃん』コミュまとめ",
+  "durationSeconds": 288,
+  "category": "support",
+  "url": "https://www.youtube.com/watch?v=Dq57Xx52J8c",
+  "model": "gemini-3.5-flash-lite",
+  "parserVersion": "2026-12-28-v4",
+  "windows": {
+    "0": {
+      "startSec": 0,
+      "endSec": 60,
+      "clipStartSec": 0,
+      "clipEndSec": 63,
+      "coverage": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 0,
+          "endSec": 3,
+          "speaker": "美鈴",
+          "target": "莉央ちゃん",
+          "mentioned": "莉央ちゃん",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "莉央の到着を待っていたと歓迎する",
+          "visualCue": "微笑みながら話す",
+          "tone": "穏やか、歓迎する口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "address",
+          "phrase": "いらっしゃい、りんちゃん。待っていましたよ。",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 3,
+          "endSec": 7,
+          "speaker": "手毬",
+          "target": "莉央",
+          "mentioned": "莉央",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "早く中に入るよう促す",
+          "visualCue": "腰に手を当てて笑う",
+          "tone": "元気な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 7,
+          "endSec": 10,
+          "speaker": "璃羽",
+          "target": "美鈴",
+          "mentioned": "美鈴",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "お邪魔すると答える",
+          "visualCue": "少し微笑んで立つ",
+          "tone": "丁寧で少し照れくさそう",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 10,
+          "endSec": 16,
+          "speaker": "璃羽",
+          "target": "美鈴",
+          "mentioned": "美鈴",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "引っ越し祝いの遅れたお土産を渡す",
+          "visualCue": "真剣な表情で見つめる",
+          "tone": "落ち着いた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 16,
+          "endSec": 22,
+          "speaker": "美鈴",
+          "target": "璃羽",
+          "mentioned": "お土産",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "お礼を言い、お茶を淹れると伝える",
+          "visualCue": "目をつむり優しく微笑む",
+          "tone": "感謝と温かみのある口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 23,
+          "endSec": 27,
+          "speaker": "手毬",
+          "target": "璃羽",
+          "mentioned": "ドーナツ",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "流行りの期間限定ドーナツか尋ねる",
+          "visualCue": "自信ありげに目を細める",
+          "tone": "からかうような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 28,
+          "endSec": 32,
+          "speaker": "璃羽",
+          "target": "手毬",
+          "mentioned": "手毬",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "流行っていることを知らなかったと答える",
+          "visualCue": "腕組みをして少し呆れた表情",
+          "tone": "淡々とした口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 32,
+          "endSec": 40,
+          "speaker": "手毬",
+          "target": "璃羽",
+          "mentioned": "璃羽",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "知っているくせにと指摘し、璃羽が欲しいものをくれると語る",
+          "visualCue": "手を胸の前で軽く合わせる",
+          "tone": "皮肉交じりで楽しそう",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 40,
+          "endSec": 45,
+          "speaker": "璃羽",
+          "target": "手毬",
+          "mentioned": "手毬",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "どうでもいいと否定し、偶然だと返す",
+          "visualCue": "目をそらして冷めた表情",
+          "tone": "そっけない口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 46,
+          "endSec": 58,
+          "speaker": "璃羽",
+          "target": "美鈴と手毬",
+          "mentioned": "美鈴と手毬",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "仲直りまでに時間がかかったこと、別居しても同じ部屋に戻ると思っていたと皮肉る",
+          "visualCue": "口に手を当ててから、冷ややかに話す",
+          "tone": "呆れたような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 59,
+          "endSec": 60,
+          "speaker": "美鈴",
+          "target": "璃羽",
+          "mentioned": "璃羽",
+          "scene": "室内での会話",
+          "location": "部屋",
+          "storyTime": "日中",
+          "paraphrase": "驚いたように言葉を濁す",
+          "visualCue": "困惑した表情",
+          "tone": "戸惑いの口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 7,
+          "endSec": 10,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 10,
+          "endSec": 16,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 28,
+          "endSec": 32,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 40,
+          "endSec": 45,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 46,
+          "endSec": 58,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-27T23:59:33+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "60": {
+      "startSec": 60,
+      "endSec": 120,
+      "clipStartSec": 57,
+      "clipEndSec": 123,
+      "coverage": [
+        {
+          "startSec": 60,
+          "endSec": 70,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 70,
+          "endSec": 80,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 80,
+          "endSec": 90,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 90,
+          "endSec": 100,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 100,
+          "endSec": 110,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 110,
+          "endSec": 120,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 60,
+          "endSec": 68,
+          "speaker": "篠羽",
+          "target": "",
+          "mentioned": "",
+          "scene": "会話",
+          "location": "室内",
+          "storyTime": "過去",
+          "paraphrase": "別居から再び同じ部屋に戻ったのはN.I.A.の後くらいだけだったかと回想する",
+          "visualCue": "微かに微笑みながら話す",
+          "tone": "落ち着いた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "recollection",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 68,
+          "endSec": 73,
+          "speaker": "手毬",
+          "target": "篠羽",
+          "mentioned": "",
+          "scene": "会話",
+          "location": "室内",
+          "storyTime": "過去",
+          "paraphrase": "もっと後、手続を自ら引き取ったと語る",
+          "visualCue": "腕を組んで振り返る",
+          "tone": "やや呆れたような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 73,
+          "endSec": 82,
+          "speaker": "美鈴",
+          "target": "",
+          "mentioned": "皆さん",
+          "scene": "会話",
+          "location": "室内",
+          "storyTime": "過去",
+          "paraphrase": "引っ越しを手伝ってくれた皆さんに感謝していると述べる",
+          "visualCue": "両手を胸の前で軽く組む",
+          "tone": "丁寧で感謝を込めた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 82,
+          "endSec": 87,
+          "speaker": "手毬",
+          "target": "",
+          "mentioned": "プロデューサー",
+          "scene": "会話",
+          "location": "室内",
+          "storyTime": "過去",
+          "paraphrase": "もしプロデューサーがいたらもっとスムーズだったのかと推測する",
+          "visualCue": "あごに手をあてる",
+          "tone": "思案するような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 87,
+          "endSec": 97,
+          "speaker": "篠羽",
+          "target": "アイドルたち",
+          "mentioned": "プロデューサー",
+          "scene": "会話",
+          "location": "室内",
+          "storyTime": "現在",
+          "paraphrase": "自分たちの面倒を見られるプロデューサーなどいるわけない、すぐに逃げ出してしまうと否定する",
+          "visualCue": "腕を組んで不敵に微笑む",
+          "tone": "皮肉交じりの口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "ending",
+          "phrase": "いるわけないじゃん",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 98,
+          "endSec": 103,
+          "speaker": "手毬",
+          "target": "",
+          "mentioned": "篠羽",
+          "scene": "会話",
+          "location": "室内",
+          "storyTime": "過去",
+          "paraphrase": "美味しかったと食事の感想を伝え、篠羽にごちそうさまと言う",
+          "visualCue": "笑顔で手を軽く振る",
+          "tone": "明るく満足そうな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 103,
+          "endSec": 109,
+          "speaker": "篠羽",
+          "target": "手毬",
+          "mentioned": "体重",
+          "scene": "会話",
+          "location": "室内",
+          "storyTime": "現在",
+          "paraphrase": "相変わらずの食べっぷりだと指摘し、体重に気をつけるよう促す",
+          "visualCue": "人差し指を立てて注意する仕草",
+          "tone": "からかうような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 109,
+          "endSec": 113,
+          "speaker": "手毬",
+          "target": "篠羽",
+          "mentioned": "",
+          "scene": "会話",
+          "location": "室内",
+          "storyTime": "現在",
+          "paraphrase": "失礼だ、ちゃんと計算して食べていると反論する",
+          "visualCue": "腰に手を当てて少しムッとした表情",
+          "tone": "不満そうな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 113,
+          "endSec": 116,
+          "speaker": "篠羽",
+          "target": "美鈴",
+          "mentioned": "美鈴",
+          "scene": "会話",
+          "location": "室内",
+          "storyTime": "現在",
+          "paraphrase": "美鈴がどうかと話を振る",
+          "visualCue": "目を細めて微笑む",
+          "tone": "含みのある口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 116,
+          "endSec": 120,
+          "speaker": "手毬",
+          "target": "美鈴",
+          "mentioned": "美鈴",
+          "scene": "会話",
+          "location": "室内",
+          "storyTime": "現在",
+          "paraphrase": "美鈴がどうかと同意を求める",
+          "visualCue": "自信ありげに微笑む",
+          "tone": "からかうような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 87,
+          "endSec": 97,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 103,
+          "endSec": 109,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 113,
+          "endSec": 116,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:00:07+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "120": {
+      "startSec": 120,
+      "endSec": 180,
+      "clipStartSec": 117,
+      "clipEndSec": 183,
+      "coverage": [
+        {
+          "startSec": 120,
+          "endSec": 130,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 130,
+          "endSec": 140,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 140,
+          "endSec": 150,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 150,
+          "endSec": 160,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 160,
+          "endSec": 170,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 170,
+          "endSec": 180,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 121,
+          "endSec": 123,
+          "speaker": "篠羽",
+          "target": "美鈴",
+          "mentioned": "美鈴",
+          "scene": "会話",
+          "location": "室内",
+          "storyTime": "過去",
+          "paraphrase": "美鈴の名前を呼んで話しかける",
+          "visualCue": "首をかしげている",
+          "tone": "疑問形",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "address",
+          "phrase": "美鈴が？",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 123,
+          "endSec": 126,
+          "speaker": "手毬",
+          "target": "美鈴",
+          "mentioned": "美鈴",
+          "scene": "会話",
+          "location": "室内",
+          "storyTime": "過去",
+          "paraphrase": "美鈴についての話題を振る",
+          "visualCue": "微笑んでいる",
+          "tone": "日常的",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 126,
+          "endSec": 132,
+          "speaker": "美鈴",
+          "target": "手毬たち",
+          "mentioned": "",
+          "scene": "会話",
+          "location": "室内",
+          "storyTime": "過去",
+          "paraphrase": "計算していたと余裕そうな態度で返す",
+          "visualCue": "笑みを浮かべ、口元に手を当てる",
+          "tone": "からかうような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 132,
+          "endSec": 138,
+          "speaker": "篠羽",
+          "target": "手毬たち",
+          "mentioned": "あなたたち",
+          "scene": "会話",
+          "location": "室内",
+          "storyTime": "過去",
+          "paraphrase": "相変わらず変わっていないと呆れたように言う",
+          "visualCue": "腕組みをして呆れた表情",
+          "tone": "あきれた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 138,
+          "endSec": 139,
+          "speaker": "美鈴",
+          "target": "篠羽",
+          "mentioned": "",
+          "scene": "会話",
+          "location": "室内",
+          "storyTime": "過去",
+          "paraphrase": "安心したと返す",
+          "visualCue": "胸に手を当てて微笑む",
+          "tone": "穏やか",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 139,
+          "endSec": 142,
+          "speaker": "篠羽",
+          "target": "美鈴",
+          "mentioned": "私",
+          "scene": "会話",
+          "location": "室内",
+          "storyTime": "過去",
+          "paraphrase": "自分が話題にされたことに対して戸惑う",
+          "visualCue": "困惑した表情",
+          "tone": "戸惑い",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 142,
+          "endSec": 147,
+          "speaker": "手毬",
+          "target": "篠羽",
+          "mentioned": "私",
+          "scene": "回想",
+          "location": "美鈴の部屋",
+          "storyTime": "過去",
+          "paraphrase": "過去に美鈴の部屋で過ごした思い出を語る",
+          "visualCue": "手を胸に当てて思い出すように話す",
+          "tone": "回想するような語り口",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "recollection",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 147,
+          "endSec": 160,
+          "speaker": "手毬",
+          "target": "篠羽",
+          "mentioned": "莉羽",
+          "scene": "回想",
+          "location": "美鈴の部屋",
+          "storyTime": "過去",
+          "paraphrase": "美鈴の部屋に莉羽が遊びに来て他愛ない話で盛り上がり翌日の相談をしていたと語る",
+          "visualCue": "軽く首をかしげながら説明する動作",
+          "tone": "懐かしむような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "recollection",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 160,
+          "endSec": 164,
+          "speaker": "篠羽",
+          "target": "手毬たち",
+          "mentioned": "",
+          "scene": "会話",
+          "location": "室内",
+          "storyTime": "過去",
+          "paraphrase": "話を聞いて相槌を打つ",
+          "visualCue": "目を伏せて聞いている",
+          "tone": "ぶっきらぼう",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 164,
+          "endSec": 168,
+          "speaker": "美鈴",
+          "target": "莉羽",
+          "mentioned": "りんちゃん",
+          "scene": "会話",
+          "location": "室内",
+          "storyTime": "過去",
+          "paraphrase": "翌日の予定について莉羽に尋ねる",
+          "visualCue": "手を組んで微笑む",
+          "tone": "柔らかい問いかけ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 168,
+          "endSec": 176,
+          "speaker": "篠羽",
+          "target": "手毬たち",
+          "mentioned": "あなたたち",
+          "scene": "会話",
+          "location": "室内",
+          "storyTime": "過去",
+          "paraphrase": "ミーティングへの同席とその後どこかに出かける計画を伝える",
+          "visualCue": "腕組みをして少し見上げる",
+          "tone": "淡々とした説明",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 176,
+          "endSec": 180,
+          "speaker": "手毬",
+          "target": "莉羽",
+          "mentioned": "",
+          "scene": "会話",
+          "location": "室内",
+          "storyTime": "過去",
+          "paraphrase": "どうせなら天川に泊まっていけばいいと提案する",
+          "visualCue": "両手を合わせて笑顔で提案する",
+          "tone": "明るく前向きな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 121,
+          "endSec": 123,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 132,
+          "endSec": 138,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 139,
+          "endSec": 142,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 160,
+          "endSec": 164,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 168,
+          "endSec": 176,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:00:43+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "180": {
+      "startSec": 180,
+      "endSec": 240,
+      "clipStartSec": 177,
+      "clipEndSec": 243,
+      "coverage": [
+        {
+          "startSec": 180,
+          "endSec": 190,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 190,
+          "endSec": 200,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 200,
+          "endSec": 210,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 210,
+          "endSec": 220,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 220,
+          "endSec": 230,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 230,
+          "endSec": 240,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 180,
+          "endSec": 188,
+          "speaker": "篠羽",
+          "target": "手毬",
+          "mentioned": "ショッピング",
+          "scene": "ショッピングモール",
+          "location": "モール内",
+          "storyTime": "日中",
+          "paraphrase": "久しぶりに思い切り買い物をしたと満足げに語る",
+          "visualCue": "胸元に手を当てて微笑む",
+          "tone": "穏やか",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "久しぶりに思い切り買い物をした……",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 188,
+          "endSec": 199,
+          "speaker": "美鈴",
+          "target": "りん、まり",
+          "mentioned": "服選び",
+          "scene": "ショッピングモール",
+          "location": "モール内",
+          "storyTime": "日中",
+          "paraphrase": "疲れ切って、着せ替え人形の気分だったと回想する",
+          "visualCue": "目を閉じてうつむき加減で話す",
+          "tone": "疲労感",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 199,
+          "endSec": 204,
+          "speaker": "手毬",
+          "target": "美鈴",
+          "mentioned": "美鈴の服選び",
+          "scene": "ショッピングモール",
+          "location": "モール内",
+          "storyTime": "日中",
+          "paraphrase": "今日は美鈴の服を選んだから次は篠羽の番だと告げる",
+          "visualCue": "不敵な笑みを浮かべる",
+          "tone": "勝ち誇るような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 204,
+          "endSec": 207,
+          "speaker": "篠羽",
+          "target": "手毬",
+          "mentioned": "次回の服選び",
+          "scene": "ショッピングモール",
+          "location": "モール内",
+          "storyTime": "日中",
+          "paraphrase": "次なんかないと驚きと戸惑いを示す",
+          "visualCue": "目を丸くして不満そうな表情",
+          "tone": "戸惑い",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 207,
+          "endSec": 211,
+          "speaker": "美鈴",
+          "target": "篠羽",
+          "mentioned": "不公平さ",
+          "scene": "ショッピングモール",
+          "location": "モール内",
+          "storyTime": "日中",
+          "paraphrase": "そうしなければ不公平だと微笑みながら説明する",
+          "visualCue": "両手を合わせて穏やかに微笑む",
+          "tone": "理路整然とした口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 211,
+          "endSec": 217,
+          "speaker": "篠羽",
+          "target": "美鈴",
+          "mentioned": "センス",
+          "scene": "ショッピングモール",
+          "location": "モール内",
+          "storyTime": "日中",
+          "paraphrase": "センスの悪い服を選んだら怒ると抗議する",
+          "visualCue": "呆れたように片手を挙げる",
+          "tone": "不服そう",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 217,
+          "endSec": 226,
+          "speaker": "美鈴",
+          "target": "篠羽",
+          "mentioned": "ジャケット",
+          "scene": "ショッピングモール",
+          "location": "モール内",
+          "storyTime": "日中",
+          "paraphrase": "りんが選んだジャケットが似合うかどうか尋ねる",
+          "visualCue": "控えめに胸元に手を当てる",
+          "tone": "丁寧で少し心配そう",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 226,
+          "endSec": 229,
+          "speaker": "篠羽",
+          "target": "手毬",
+          "mentioned": "ジャケットの似合い具合",
+          "scene": "ショッピングモール",
+          "location": "モール内",
+          "storyTime": "日中",
+          "paraphrase": "似合っていたじゃないかと手毬に問いかける",
+          "visualCue": "腕組みをして少し呆れた表情",
+          "tone": "あきれたような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 230,
+          "endSec": 240,
+          "reasons": [
+            "dialogue_without_evidence"
+          ]
+        },
+        {
+          "startSec": 180,
+          "endSec": 188,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 204,
+          "endSec": 207,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 211,
+          "endSec": 217,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 226,
+          "endSec": 229,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:01:25+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "240": {
+      "startSec": 240,
+      "endSec": 288,
+      "clipStartSec": 237,
+      "clipEndSec": 288,
+      "coverage": [
+        {
+          "startSec": 240,
+          "endSec": 250,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 250,
+          "endSec": 260,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 260,
+          "endSec": 270,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 270,
+          "endSec": 280,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 280,
+          "endSec": 288,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 240,
+          "endSec": 244,
+          "speaker": "美鈴",
+          "target": "りん",
+          "mentioned": "ジャケット",
+          "scene": "会話",
+          "location": "ショップ前",
+          "storyTime": "昼",
+          "paraphrase": "美鈴はりんから選んでもらったジャケットが似合うか尋ねる",
+          "visualCue": "少し照れた表情で両手を合わせる",
+          "tone": "丁寧で少し自信のない口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 244,
+          "endSec": 247,
+          "speaker": "篠羽",
+          "target": "手毬",
+          "mentioned": "ジャケット",
+          "scene": "会話",
+          "location": "ショップ前",
+          "storyTime": "昼",
+          "paraphrase": "篠羽がりんのジャケット姿を褒め、手毬に意見を振る",
+          "visualCue": "笑顔で手を軽く振る",
+          "tone": "明るく気さくな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "address",
+          "phrase": "似合ってたじゃない。ねえ、手毬？",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 247,
+          "endSec": 249,
+          "speaker": "手毬",
+          "target": "りん",
+          "mentioned": "ジャケット",
+          "scene": "会話",
+          "location": "ショップ前",
+          "storyTime": "昼",
+          "paraphrase": "手毬はりんのジャケット姿がかっこよかったと肯定する",
+          "visualCue": "腕を組んで真っ直ぐ見つめる",
+          "tone": "クールで率直な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 249,
+          "endSec": 254,
+          "speaker": "美鈴",
+          "target": "手毬・篠羽",
+          "mentioned": "ジャケット",
+          "scene": "会話",
+          "location": "ショップ前",
+          "storyTime": "昼",
+          "paraphrase": "美鈴は褒められたことに対して何度も本当かと驚き尋ねる",
+          "visualCue": "目を大きく見開き動揺する",
+          "tone": "驚き戸惑う口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 254,
+          "endSec": 260,
+          "speaker": "篠羽",
+          "target": "美鈴",
+          "mentioned": "SNS",
+          "scene": "会話",
+          "location": "ショップ前",
+          "storyTime": "昼",
+          "paraphrase": "篠羽は嘘だと思うならSNSでファンに聞いてみればと冗談めかして返す",
+          "visualCue": "自信ありげに微笑む",
+          "tone": "からかうような軽い口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 260,
+          "endSec": 266,
+          "speaker": "美鈴",
+          "target": "篠羽",
+          "mentioned": "SNS",
+          "scene": "会話",
+          "location": "ショップ前",
+          "storyTime": "昼",
+          "paraphrase": "美鈴は面倒なものはやっていないくせにと篠羽にツッコミを入れる",
+          "visualCue": "少し不満そうな表情で腕を組む",
+          "tone": "呆れたような不満げな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 266,
+          "endSec": 269,
+          "speaker": "手毬",
+          "target": "篠羽",
+          "mentioned": "住まい",
+          "scene": "会話",
+          "location": "街中",
+          "storyTime": "夕方",
+          "paraphrase": "手毬は話題を変えて篠羽の現在の居住地を尋ね、遊びに行きたいと伝える",
+          "visualCue": "歩きながら相手に視線を向ける",
+          "tone": "興味津々な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 269,
+          "endSec": 272,
+          "speaker": "篠羽",
+          "target": "手毬",
+          "mentioned": "極月学園",
+          "scene": "会話",
+          "location": "街中",
+          "storyTime": "夕方",
+          "paraphrase": "篠羽は極月学園の寮だから遊びに来なくていいと返す",
+          "visualCue": "少し面倒そうに目を伏せる",
+          "tone": "素っ気ない口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 272,
+          "endSec": 278,
+          "speaker": "美鈴",
+          "target": "篠羽・まりちゃん",
+          "mentioned": "来週の予定",
+          "scene": "会話",
+          "location": "街中",
+          "storyTime": "夕方",
+          "paraphrase": "美鈴はなら来週にまりちゃんと遊ぶ予定を調整しようと提案する",
+          "visualCue": "穏やかに微笑んで頷く",
+          "tone": "前向きで柔らかい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 278,
+          "endSec": 281,
+          "speaker": "手毬",
+          "target": "美鈴・篠羽",
+          "mentioned": "お鍋",
+          "scene": "会話",
+          "location": "街中",
+          "storyTime": "夕方",
+          "paraphrase": "手毬はそれに賛成し、久しぶりにお鍋を食べに行かないかと誘う",
+          "visualCue": "手を腰に当てて自信ありげに笑う",
+          "tone": "積極的で楽しげな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 281,
+          "endSec": 284,
+          "speaker": "篠羽",
+          "target": "手毬",
+          "mentioned": "来るな",
+          "scene": "会話",
+          "location": "街中",
+          "storyTime": "夕方",
+          "paraphrase": "篠羽は来るなと言っただろうと突っ込む",
+          "visualCue": "不満そうに眉をひそめる",
+          "tone": "呆れ混じりの強い口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 244,
+          "endSec": 247,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 254,
+          "endSec": 260,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 269,
+          "endSec": 272,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 281,
+          "endSec": 284,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:02:02+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    }
+  },
+  "status": "partial",
+  "updatedAt": "2026-12-28T00:02:08+00:00",
+  "gaps": [
+    {
+      "startSec": 7,
+      "endSec": 10,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 10,
+      "endSec": 16,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 28,
+      "endSec": 32,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 40,
+      "endSec": 45,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 46,
+      "endSec": 58,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 87,
+      "endSec": 97,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 103,
+      "endSec": 109,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 113,
+      "endSec": 116,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 121,
+      "endSec": 123,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 132,
+      "endSec": 138,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 139,
+      "endSec": 142,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 160,
+      "endSec": 164,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 168,
+      "endSec": 176,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 180,
+      "endSec": 188,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 204,
+      "endSec": 207,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 211,
+      "endSec": 217,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 226,
+      "endSec": 229,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 230,
+      "endSec": 240,
+      "reasons": [
+        "dialogue_without_evidence"
+      ]
+    },
+    {
+      "startSec": 244,
+      "endSec": 247,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 254,
+      "endSec": 260,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 269,
+      "endSec": 272,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 281,
+      "endSec": 284,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    }
+  ],
+  "processedSeconds": 288
+}

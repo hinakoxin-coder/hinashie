@@ -1,0 +1,1567 @@
+{
+  "schemaVersion": 1,
+  "videoId": "9eARTHL0yAM",
+  "title": "【学マス】SSRサポカ『我々に不可能はないッ！』コミュまとめ",
+  "durationSeconds": 297,
+  "category": "support",
+  "url": "https://www.youtube.com/watch?v=9eARTHL0yAM",
+  "model": "gemini-3.5-flash-lite",
+  "parserVersion": "2026-12-28-v4",
+  "windows": {
+    "0": {
+      "startSec": 0,
+      "endSec": 60,
+      "clipStartSec": 0,
+      "clipEndSec": 63,
+      "coverage": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 1,
+          "endSec": 8,
+          "speaker": "手毬",
+          "target": "雨夜先輩",
+          "mentioned": "雨夜先輩",
+          "scene": "屋外",
+          "location": "校庭",
+          "storyTime": "日中",
+          "paraphrase": "雨夜先輩を労うためにH.I.F.を楽しんでもらおうと計画していると話す",
+          "visualCue": "真剣な表情で話す",
+          "tone": "真面目な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "よし、今日は「H.I.F.」",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 8,
+          "endSec": 11,
+          "speaker": "雨",
+          "target": "月村",
+          "mentioned": "月村",
+          "scene": "屋外",
+          "location": "校庭",
+          "storyTime": "日中",
+          "paraphrase": "月村が早く来たことに言及する",
+          "visualCue": "腕組みをして話す",
+          "tone": "落ち着いた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 11,
+          "endSec": 18,
+          "speaker": "手毬",
+          "target": "雨夜先輩",
+          "mentioned": "雨夜先輩",
+          "scene": "屋外",
+          "location": "校庭",
+          "storyTime": "日中",
+          "paraphrase": "雨夜先輩が迎えに来てくれたことにお礼を言う",
+          "visualCue": "少しうつむいてお礼をする",
+          "tone": "丁寧で礼儀正しい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 18,
+          "endSec": 21,
+          "speaker": "雨",
+          "target": "後輩",
+          "mentioned": "後輩",
+          "scene": "屋外",
+          "location": "校庭",
+          "storyTime": "日中",
+          "paraphrase": "後輩を危険な目に合わせられないと返す",
+          "visualCue": "胸元に手を当てて真剣に話す",
+          "tone": "強い責任感を感じさせる口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 21,
+          "endSec": 23,
+          "speaker": "手毬",
+          "target": "雨夜先輩",
+          "mentioned": "雨夜先輩",
+          "scene": "屋外",
+          "location": "校庭",
+          "storyTime": "日中",
+          "paraphrase": "雨夜先輩が優しいと評価する",
+          "visualCue": "穏やかな笑顔を浮かべる",
+          "tone": "感心したような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 23,
+          "endSec": 27,
+          "speaker": "雨",
+          "target": "手毬",
+          "mentioned": "手毬",
+          "scene": "屋外",
+          "location": "校庭",
+          "storyTime": "日中",
+          "paraphrase": "当然だと答えつつ少し照れ隠しをする",
+          "visualCue": "目を伏せてそっぽを向く",
+          "tone": "強がりを含んだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 27,
+          "endSec": 33,
+          "speaker": "雨",
+          "target": "月村",
+          "mentioned": "月村",
+          "scene": "屋外",
+          "location": "校庭",
+          "storyTime": "日中",
+          "paraphrase": "月村がカラオケに誘ってきたことが意外だと話す",
+          "visualCue": "咳払いをしながら話題を変える",
+          "tone": "驚きを含んだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 33,
+          "endSec": 41,
+          "speaker": "手毬",
+          "target": "雨夜先輩",
+          "mentioned": "雨夜先輩",
+          "scene": "屋外",
+          "location": "校庭",
+          "storyTime": "日中",
+          "paraphrase": "卒業までに色々と話したくて誘ったと説明する",
+          "visualCue": "胸に手をあてて恥ずかしそうにする",
+          "tone": "少し遠慮がちな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 41,
+          "endSec": 47,
+          "speaker": "雨",
+          "target": "手毬",
+          "mentioned": "星南",
+          "scene": "屋外",
+          "location": "校庭",
+          "storyTime": "日中",
+          "paraphrase": "自分もカラオケ嫌いではなく星南ともよく行っていたと語る",
+          "visualCue": "優しく微笑んで話す",
+          "tone": "穏やかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 48,
+          "endSec": 52,
+          "speaker": "手毬",
+          "target": "雨夜先輩",
+          "mentioned": "幼なじみ",
+          "scene": "屋外",
+          "location": "校庭",
+          "storyTime": "日中",
+          "paraphrase": "自分も幼なじみとよくカラオケに行っていたと明かす",
+          "visualCue": "少し明るい表情で話す",
+          "tone": "親しみを感じさせる口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 52,
+          "endSec": 58,
+          "speaker": "雨",
+          "target": "手毬",
+          "mentioned": "歌姫",
+          "scene": "屋外",
+          "location": "校庭",
+          "storyTime": "日中",
+          "paraphrase": "中等部ナンバーワンアイドルと呼ばれた歌姫もカラオケに行くのかと驚く",
+          "visualCue": "少しからかうような仕草をする",
+          "tone": "面白がるような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 8,
+          "endSec": 11,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 18,
+          "endSec": 21,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 23,
+          "endSec": 27,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 27,
+          "endSec": 33,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 41,
+          "endSec": 47,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 52,
+          "endSec": 58,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-27T23:56:17+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "60": {
+      "startSec": 60,
+      "endSec": 120,
+      "clipStartSec": 57,
+      "clipEndSec": 123,
+      "coverage": [
+        {
+          "startSec": 60,
+          "endSec": 70,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 70,
+          "endSec": 80,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 80,
+          "endSec": 90,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 90,
+          "endSec": 100,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 100,
+          "endSec": 110,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 110,
+          "endSec": 120,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 61,
+          "endSec": 62,
+          "speaker": "莉央",
+          "target": "",
+          "mentioned": "手毬",
+          "scene": "学校の通路",
+          "location": "校舎内",
+          "storyTime": "昼",
+          "paraphrase": "手毬が中等部ナンバーワンアイドルと呼ばれ、歌唱力もあるのにカラオケに行くことについて語っている",
+          "visualCue": "腕組みをして感心したような表情",
+          "tone": "落ち着いたトーン、ややからかうような含みがある",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 65,
+          "endSec": 67,
+          "speaker": "手毬",
+          "target": "莉央",
+          "mentioned": "",
+          "scene": "学校の通路",
+          "location": "校舎内",
+          "storyTime": "昼",
+          "paraphrase": "莉央に対してからかわないでほしいと真面目なトーンで抗議している",
+          "visualCue": "真剣な表情で両手を軽く合わせる",
+          "tone": "真面目、少し困惑したような響き",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "address",
+          "phrase": "からかわないでください。",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 67,
+          "endSec": 71,
+          "speaker": "手毬",
+          "target": "莉央",
+          "mentioned": "自分たち",
+          "scene": "学校の通路",
+          "location": "校舎内",
+          "storyTime": "昼",
+          "paraphrase": "自分たちが似た者同士かもしれないと考えている",
+          "visualCue": "やや伏し目がちに考え込むような仕草",
+          "tone": "思案げなトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 72,
+          "endSec": 74,
+          "speaker": "莉央",
+          "target": "手毬",
+          "mentioned": "",
+          "scene": "学校の通路",
+          "location": "校舎内",
+          "storyTime": "昼",
+          "paraphrase": "手毬の言葉に納得したような反応をしている",
+          "visualCue": "腕組みをしてわずかに驚いた表情",
+          "tone": "納得したようなトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 76,
+          "endSec": 80,
+          "speaker": "手毬",
+          "target": "莉央",
+          "mentioned": "会長,ことね",
+          "scene": "学校の通路",
+          "location": "校舎内",
+          "storyTime": "昼",
+          "paraphrase": "自分が会長とことねのキューピッドになると宣言している",
+          "visualCue": "自信ありげに微笑みながら胸に手を当てる",
+          "tone": "誇らしげ、少し芝居がかったトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 81,
+          "endSec": 85,
+          "speaker": "莉央",
+          "target": "手毬",
+          "mentioned": "自分",
+          "scene": "学校の通路",
+          "location": "校舎内",
+          "storyTime": "昼",
+          "paraphrase": "手毬の突拍子もない発想を強く否定している",
+          "visualCue": "慌てた様子で腕を振り、後から手を腰に当てて否定する",
+          "tone": "強く否定するような慌てたトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 86,
+          "endSec": 90,
+          "speaker": "手毬",
+          "target": "莉央",
+          "mentioned": "",
+          "scene": "学校の通路",
+          "location": "校舎内",
+          "storyTime": "昼",
+          "paraphrase": "自分が周囲からリアリストだと言われることが多いと述べている",
+          "visualCue": "顎に手を添えて澄ました表情",
+          "tone": "淡々としたトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 91,
+          "endSec": 97,
+          "speaker": "手毬",
+          "target": "莉央",
+          "mentioned": "雨夜先輩",
+          "scene": "店舗の客席",
+          "location": "ドリンクバー付近",
+          "storyTime": "夜",
+          "paraphrase": "雨夜先輩にドリンクバーを持ってきたことを告げ、何が良いか尋ねている",
+          "visualCue": "店内でドリンクバーの話題を出しながら落ち着いた様子で話す",
+          "tone": "親しげで丁寧なトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 97,
+          "endSec": 100,
+          "speaker": "莉央",
+          "target": "手毬",
+          "mentioned": "月村",
+          "scene": "店舗の客席",
+          "location": "ドリンクバー付近",
+          "storyTime": "夜",
+          "paraphrase": "月村と同じものでいいと頼んでいる",
+          "visualCue": "腕組みをして手毬の提案を受け入れている",
+          "tone": "落ち着いたトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 100,
+          "endSec": 104,
+          "speaker": "手毬",
+          "target": "莉央",
+          "mentioned": "",
+          "scene": "店舗の客席",
+          "location": "ドリンクバー付近",
+          "storyTime": "夜",
+          "paraphrase": "了解したと答えてその場を立ち去ろうとしている",
+          "visualCue": "軽く会釈して振り返り、移動する動作",
+          "tone": "明るく従順なトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 109,
+          "endSec": 114,
+          "speaker": "莉央",
+          "target": "",
+          "mentioned": "秦谷",
+          "scene": "教室",
+          "location": "校舎内",
+          "storyTime": "昼",
+          "paraphrase": "秦谷が会議中であると声をかけて急かしている",
+          "visualCue": "少し焦った様子で教室に入り込む",
+          "tone": "慌ただしく声を張るトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 116,
+          "endSec": 120,
+          "speaker": "莉央",
+          "target": "",
+          "mentioned": "秦谷",
+          "scene": "教室",
+          "location": "校舎内",
+          "storyTime": "昼",
+          "paraphrase": "秦谷の方が問題児だったのではないかと内心で驚きながら疑問に思っている",
+          "visualCue": "真剣な面持ちで考え込んでいる",
+          "tone": "戸惑いを含んだ内省的なトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 61,
+          "endSec": 62,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 72,
+          "endSec": 74,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 81,
+          "endSec": 85,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 97,
+          "endSec": 100,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 109,
+          "endSec": 114,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 116,
+          "endSec": 120,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-27T23:56:56+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "120": {
+      "startSec": 120,
+      "endSec": 180,
+      "clipStartSec": 117,
+      "clipEndSec": 183,
+      "status": "failed",
+      "gaps": [
+        {
+          "startSec": 120,
+          "endSec": 180,
+          "reasons": [
+            "temporary_unavailable"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "at": "2026-12-27T23:57:36+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "failed",
+          "reason": "temporary_unavailable (503)"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "180": {
+      "startSec": 180,
+      "endSec": 240,
+      "clipStartSec": 177,
+      "clipEndSec": 243,
+      "coverage": [
+        {
+          "startSec": 180,
+          "endSec": 190,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 190,
+          "endSec": 200,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 200,
+          "endSec": 210,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 210,
+          "endSec": 220,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 220,
+          "endSec": 230,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 230,
+          "endSec": 240,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 183,
+          "endSec": 189,
+          "speaker": "手話",
+          "target": "雨夜",
+          "mentioned": "雨夜",
+          "scene": "ゲームセンター前",
+          "location": "ゲームセンター前",
+          "storyTime": "夕方",
+          "paraphrase": "雨夜と自分は味覚が似ていると嬉しそうに語る",
+          "visualCue": "両手を頬に当てて微笑む",
+          "tone": "嬉しそう、敬語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 190,
+          "endSec": 196,
+          "speaker": "莉",
+          "target": "手話",
+          "mentioned": "手話",
+          "scene": "ゲームセンター前",
+          "location": "ゲームセンター前",
+          "storyTime": "夕方",
+          "paraphrase": "美味しいことは認めるが、地獄を生み出すような発想力は自分にはないと返す",
+          "visualCue": "真剣な表情で腕を組む、または手を胸に当てる",
+          "tone": "少し呆れたような調子",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 197,
+          "endSec": 199,
+          "speaker": "莉",
+          "target": "手話",
+          "mentioned": "手話",
+          "scene": "ゲームセンター前",
+          "location": "ゲームセンター前",
+          "storyTime": "夕方",
+          "paraphrase": "ゲームセンターに寄りたいなんて意外だと言葉を続ける",
+          "visualCue": "腕組みをして少し見下ろすような姿勢",
+          "tone": "意外がる様子",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 200,
+          "endSec": 212,
+          "speaker": "手話",
+          "target": "莉、璃羽",
+          "mentioned": "ハリネズミ、美鈴、璃羽",
+          "scene": "ゲームセンター前",
+          "location": "ゲームセンター前",
+          "storyTime": "夕方",
+          "paraphrase": "欲しい景品のハリネズミが美鈴と璃羽を含めた3人でお揃いなため手に入れたいと説明する",
+          "visualCue": "身ぶり手ぶりを交えて説明する",
+          "tone": "丁寧で熱心な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 213,
+          "endSec": 215,
+          "speaker": "莉",
+          "target": "手話",
+          "mentioned": "手話",
+          "scene": "ゲームセンター前",
+          "location": "ゲームセンター前",
+          "storyTime": "夕方",
+          "paraphrase": "自分も手伝おうと申し出る",
+          "visualCue": "真剣な表情から少し柔らかい表情になる",
+          "tone": "協力的で落ち着いた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 219,
+          "endSec": 223,
+          "speaker": "手話",
+          "target": "クレーンゲーム機",
+          "mentioned": "クレーン",
+          "scene": "ゲームセンター内",
+          "location": "ゲームセンター内",
+          "storyTime": "夕方",
+          "paraphrase": "クレーンゲームの操作に戸惑いながら悪戦苦闘する",
+          "visualCue": "困ったように頬に手を当てて操作を試みる",
+          "tone": "言い淀む、困惑した声",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "hesitation",
+          "phrase": "えっと、こうして……",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 224,
+          "endSec": 227,
+          "speaker": "莉",
+          "target": "手話",
+          "mentioned": "クレーン",
+          "scene": "ゲームセンター内",
+          "location": "ゲームセンター内",
+          "storyTime": "夕方",
+          "paraphrase": "もっと奥だと手話の操作に指示やツッコミを入れる",
+          "visualCue": "一歩踏み出して身を乗り出す",
+          "tone": "焦ったような鋭い口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 230,
+          "endSec": 234,
+          "speaker": "莉",
+          "target": "手話",
+          "mentioned": "クレーン",
+          "scene": "ゲームセンター内",
+          "location": "ゲームセンター内",
+          "storyTime": "夕方",
+          "paraphrase": "降下ボタンを押すタイミングや重心の意識について細かく指示を飛ばす",
+          "visualCue": "手を握りしめて熱心に指導する",
+          "tone": "熱が入った厳しい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 235,
+          "endSec": 239,
+          "speaker": "手話",
+          "target": "莉",
+          "mentioned": "雨夜",
+          "scene": "ゲームセンター内",
+          "location": "ゲームセンター内",
+          "storyTime": "夕方",
+          "paraphrase": "雨夜の熱心すぎる指導に圧倒され頭を抱えて混乱する",
+          "visualCue": "頭を抱えて困惑した表情をする",
+          "tone": "泣き言混じりの戸惑った声",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 183,
+          "endSec": 189,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 190,
+          "endSec": 196,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 197,
+          "endSec": 199,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 200,
+          "endSec": 212,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 213,
+          "endSec": 215,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 219,
+          "endSec": 223,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 224,
+          "endSec": 227,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 230,
+          "endSec": 234,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 235,
+          "endSec": 239,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-27T23:58:19+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "240": {
+      "startSec": 240,
+      "endSec": 297,
+      "clipStartSec": 237,
+      "clipEndSec": 297,
+      "coverage": [
+        {
+          "startSec": 240,
+          "endSec": 250,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 250,
+          "endSec": 260,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 260,
+          "endSec": 270,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 270,
+          "endSec": 280,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 280,
+          "endSec": 290,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 290,
+          "endSec": 297,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 242,
+          "endSec": 247,
+          "speaker": "莉波",
+          "target": "手毬",
+          "mentioned": "順番",
+          "scene": "ゲームセンター",
+          "location": "クレーンゲームの前",
+          "storyTime": "夕方",
+          "paraphrase": "次は自分の番だと言って手毬に任せる",
+          "visualCue": "腕組みをして自信ありげな笑みを浮かべる",
+          "tone": "余裕のある口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "次は私の番だな。フッ任せる。",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 247,
+          "endSec": 253,
+          "speaker": "手毬",
+          "target": "莉波",
+          "mentioned": "クレーンゲームのアームの位置",
+          "scene": "ゲームセンター",
+          "location": "クレーンゲームの前",
+          "storyTime": "夕方",
+          "paraphrase": "アームを右に動かすよう焦りながら指示する",
+          "visualCue": "手を動かしながら焦った表情をする",
+          "tone": "焦燥感のある口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 253,
+          "endSec": 259,
+          "speaker": "莉波",
+          "target": "手毬",
+          "mentioned": "手毬の騒がしさ",
+          "scene": "ゲームセンター",
+          "location": "クレーンゲームの前",
+          "storyTime": "夕方",
+          "paraphrase": "手毬のせいで集中が切れたと文句を言う",
+          "visualCue": "目を細めて真剣かつ怒った表情をする",
+          "tone": "咎めるような強い口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 259,
+          "endSec": 261,
+          "speaker": "手毬",
+          "target": "莉波",
+          "mentioned": "莉波の様子",
+          "scene": "ゲームセンター",
+          "location": "クレーンゲームの前",
+          "storyTime": "夕方",
+          "paraphrase": "莉波も同じような失敗をしたと指摘する",
+          "visualCue": "不敵な微笑みを浮かべる",
+          "tone": "呆れたような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 262,
+          "endSec": 270,
+          "speaker": "莉波",
+          "target": "手毬",
+          "mentioned": "協力プレイの提案",
+          "scene": "ゲームセンター",
+          "location": "クレーンゲームの前",
+          "storyTime": "夕方",
+          "paraphrase": "二方向から見れば成功率が上がると言って協力を持ちかける",
+          "visualCue": "少し照れながらも堂々とした姿勢をとる",
+          "tone": "持ちかけるような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 271,
+          "endSec": 277,
+          "speaker": "手毬",
+          "target": "莉波",
+          "mentioned": "莉波の提案への同意",
+          "scene": "ゲームセンター",
+          "location": "クレーンゲームの前",
+          "storyTime": "夕方",
+          "paraphrase": "莉波の提案を褒めて協力をお願いする",
+          "visualCue": "胸元に手を当てて納得した表情をする",
+          "tone": "感心したような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 279,
+          "endSec": 284,
+          "speaker": "莉波",
+          "target": "手毬",
+          "mentioned": "景品の獲得",
+          "scene": "ゲームセンター",
+          "location": "クレーンゲームの前",
+          "storyTime": "夕方",
+          "paraphrase": "時間はかかったがやっと景品が取れたと安堵する",
+          "visualCue": "胸に手を当てて目を閉じ、安堵した表情をする",
+          "tone": "ほっとした口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 284,
+          "endSec": 289,
+          "speaker": "手毬",
+          "target": "莉波",
+          "mentioned": "残りの景品",
+          "scene": "ゲームセンター",
+          "location": "クレーンゲームの前",
+          "storyTime": "夕方",
+          "paraphrase": "お礼を伝えてあと2種類もお願いすると意気込む",
+          "visualCue": "嬉しそうに両手を握りしめる",
+          "tone": "明るく前向きな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 289,
+          "endSec": 293,
+          "speaker": "莉波",
+          "target": "手毬",
+          "mentioned": "まだ続けること",
+          "scene": "ゲームセンター",
+          "location": "クレーンゲームの前",
+          "storyTime": "夕方",
+          "paraphrase": "まだ続けるつもりなのかと驚きつつ呆れる",
+          "visualCue": "驚いて目を見開く",
+          "tone": "戸惑いを含んだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 2,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-27T23:58:59+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    }
+  },
+  "status": "partial",
+  "updatedAt": "2026-12-27T23:59:05+00:00",
+  "gaps": [
+    {
+      "startSec": 0,
+      "endSec": 10,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 8,
+      "endSec": 11,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 10,
+      "endSec": 20,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 18,
+      "endSec": 21,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 20,
+      "endSec": 30,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 23,
+      "endSec": 27,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 27,
+      "endSec": 33,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 30,
+      "endSec": 40,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 40,
+      "endSec": 50,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 41,
+      "endSec": 47,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 50,
+      "endSec": 60,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 52,
+      "endSec": 58,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 61,
+      "endSec": 62,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 72,
+      "endSec": 74,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 81,
+      "endSec": 85,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 97,
+      "endSec": 100,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 109,
+      "endSec": 114,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 116,
+      "endSec": 120,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 120,
+      "endSec": 180,
+      "reasons": [
+        "temporary_unavailable"
+      ]
+    },
+    {
+      "startSec": 183,
+      "endSec": 189,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 190,
+      "endSec": 196,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 197,
+      "endSec": 199,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 200,
+      "endSec": 212,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 213,
+      "endSec": 215,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 219,
+      "endSec": 223,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 224,
+      "endSec": 227,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 230,
+      "endSec": 234,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 235,
+      "endSec": 239,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    }
+  ],
+  "processedSeconds": 237
+}

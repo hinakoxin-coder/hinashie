@@ -851,6 +851,1360 @@
         }
       ],
       "lastAttemptDay": "2026-12-27"
+    },
+    "300": {
+      "startSec": 300,
+      "endSec": 360,
+      "clipStartSec": 297,
+      "clipEndSec": 363,
+      "coverage": [
+        {
+          "startSec": 300,
+          "endSec": 310,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 310,
+          "endSec": 320,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 320,
+          "endSec": 330,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 330,
+          "endSec": 340,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 340,
+          "endSec": 350,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 350,
+          "endSec": 360,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 300,
+          "endSec": 305,
+          "speaker": "都",
+          "target": "主人公",
+          "mentioned": "SyngUp!",
+          "scene": "会話",
+          "location": "カフェ",
+          "storyTime": "日中",
+          "paraphrase": "主人公をパシッ（お使い役）扱いしてちゃっかりしていると呆れる",
+          "visualCue": "目を閉じ困り笑い",
+          "tone": "呆れを含んだフランクな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "「SyngUp!」のパシじゃ",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 305,
+          "endSec": 310,
+          "speaker": "美鈴",
+          "target": "主人公",
+          "mentioned": "主人公",
+          "scene": "会話",
+          "location": "カフェ",
+          "storyTime": "日中",
+          "paraphrase": "それなら自分と主人公は同じ境遇だと微笑む",
+          "visualCue": "穏やかな笑顔で手を合わせる",
+          "tone": "柔らかく丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 310,
+          "endSec": 316,
+          "speaker": "都",
+          "target": "主人公",
+          "mentioned": "主人公",
+          "scene": "会話",
+          "location": "カフェ",
+          "storyTime": "日中",
+          "paraphrase": "新曲とMV制作のためにアドバイスが欲しいと頼む",
+          "visualCue": "真剣な表情で両手を胸の前で組む",
+          "tone": "改まった真面目な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 316,
+          "endSec": 322,
+          "speaker": "都",
+          "target": "主人公",
+          "mentioned": "主人公",
+          "scene": "会話",
+          "location": "カフェ",
+          "storyTime": "日中",
+          "paraphrase": "遊びの相談ではないのかと拍子抜けしつつ、相談が終わったら友達も呼ぼうと提案する",
+          "visualCue": "頬に指を当てて考える表情",
+          "tone": "気楽で親しみやすい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 322,
+          "endSec": 336,
+          "speaker": "都",
+          "target": "主人公",
+          "mentioned": "主人公, 3人",
+          "scene": "会話",
+          "location": "カフェ",
+          "storyTime": "日中",
+          "paraphrase": "3人揃うとプレッシャーがあるが、一人ひとりなら慣れてきたと内心で語る",
+          "visualCue": "少し照れたように胸元を触る動作",
+          "tone": "独白調のフランクな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 336,
+          "endSec": 348,
+          "speaker": "都",
+          "target": "主人公",
+          "mentioned": "主人公",
+          "scene": "会話",
+          "location": "カフェ",
+          "storyTime": "日中",
+          "paraphrase": "自分をプロデュースしてくれるプロデューサーをもっと信じるべきだと言われる",
+          "visualCue": "腕組みをして少し思案顔",
+          "tone": "納得しつつ少し気恥ずかしそうな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 348,
+          "endSec": 360,
+          "speaker": "美鈴",
+          "target": "主人公",
+          "mentioned": "主人公",
+          "scene": "会話",
+          "location": "カフェ",
+          "storyTime": "日中",
+          "paraphrase": "プロデューサーを信用しているが、今回は自分が主体的に動きたいと伝える",
+          "visualCue": "真剣な眼差しで微笑む",
+          "tone": "丁寧で意志の強い口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 300,
+          "endSec": 305,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 310,
+          "endSec": 316,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 316,
+          "endSec": 322,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 322,
+          "endSec": 336,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 336,
+          "endSec": 348,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-27T23:54:33+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "360": {
+      "startSec": 360,
+      "endSec": 420,
+      "clipStartSec": 357,
+      "clipEndSec": 423,
+      "coverage": [
+        {
+          "startSec": 360,
+          "endSec": 370,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 370,
+          "endSec": 380,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 380,
+          "endSec": 390,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 390,
+          "endSec": 400,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 400,
+          "endSec": 410,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 410,
+          "endSec": 420,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 361,
+          "endSec": 364,
+          "speaker": "美鈴",
+          "target": "プロデューサー",
+          "mentioned": "自分",
+          "scene": "カフェ店内での会話",
+          "location": "カフェ",
+          "storyTime": "日中",
+          "paraphrase": "いつも通り全てお任せしているが、今回は自分もできることを探したいと語る",
+          "visualCue": "真剣な表情で胸元に手を当てる",
+          "tone": "丁寧語、真面目",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "self",
+          "phrase": "今回は、わたしも……",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 367,
+          "endSec": 372,
+          "speaker": "美鈴",
+          "target": "プロデューサー",
+          "mentioned": "欲しいもの",
+          "scene": "カフェ店内での会話",
+          "location": "カフェ",
+          "storyTime": "日中",
+          "paraphrase": "欲しいものを手に入れるにはそうした方がいいという予感があると述べる",
+          "visualCue": "少し伏し目がちに説明する",
+          "tone": "丁寧語、思案気",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 372,
+          "endSec": 377,
+          "speaker": "紫雲",
+          "target": "美鈴",
+          "mentioned": "美鈴の話",
+          "scene": "カフェ店内での会話",
+          "location": "カフェ",
+          "storyTime": "日中",
+          "paraphrase": "感心した様子で詳しい話を聞かせてほしいと促す",
+          "visualCue": "腕組みをして頷く",
+          "tone": "砕けた口調、感心",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 379,
+          "endSec": 387,
+          "speaker": "紫雲",
+          "target": "美鈴",
+          "mentioned": "美鈴の悩み",
+          "scene": "カフェ店内での会話",
+          "location": "カフェ",
+          "storyTime": "日中",
+          "paraphrase": "話が分かったとした上で、美鈴が何に悩んでいるのかを尋ねる",
+          "visualCue": "腕を組んで納得した表情",
+          "tone": "からかうような口調、砕けた敬語混じり",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 387,
+          "endSec": 393,
+          "speaker": "美鈴",
+          "target": "紫雲",
+          "mentioned": "自分",
+          "scene": "カフェ店内での会話",
+          "location": "カフェ",
+          "storyTime": "日中",
+          "paraphrase": "本当にそうかと問い返し、自分で呼び出しておきながら疑わしそうにしないでと返す",
+          "visualCue": "少し不満げに目を細める",
+          "tone": "丁寧語、不満げ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 393,
+          "endSec": 401,
+          "speaker": "美鈴",
+          "target": "紫雲",
+          "mentioned": "トップアイドル",
+          "scene": "カフェ店内での会話",
+          "location": "カフェ",
+          "storyTime": "日中",
+          "paraphrase": "ダメ元で連絡が取れる中で一番暇そうなトップアイドルに声をかけたと説明する",
+          "visualCue": "笑顔を見せる",
+          "tone": "丁寧語、やや皮肉混じり",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 401,
+          "endSec": 406,
+          "speaker": "紫雲",
+          "target": "美鈴",
+          "mentioned": "美鈴の言い訳",
+          "scene": "カフェ店内での会話",
+          "location": "カフェ",
+          "storyTime": "日中",
+          "paraphrase": "事実だから言い返しにくいと言い淀みながら声を漏らす",
+          "visualCue": "困惑した表情で言い淀む",
+          "tone": "気まずそうな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 406,
+          "endSec": 415,
+          "speaker": "紫雲",
+          "target": "美鈴",
+          "mentioned": "プロデューサーのリクエスト",
+          "scene": "カフェ店内での会話",
+          "location": "カフェ",
+          "storyTime": "日中",
+          "paraphrase": "プロデューサーからリクエストをしてほしいと頼まれたのにうまく応えられなかったことを気にしているのではないかと指摘する",
+          "visualCue": "腕を組んで相手を見つめる",
+          "tone": "分析するような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 415,
+          "endSec": 420,
+          "speaker": "紫雲",
+          "target": "美鈴",
+          "mentioned": "説明",
+          "scene": "カフェ店内での会話",
+          "location": "カフェ",
+          "storyTime": "日中",
+          "paraphrase": "言葉では説明したもののそれだけでは不十分だと感じているのではないかと続ける",
+          "visualCue": "真剣に推察する表情",
+          "tone": "落ち着いた口調、推量",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 372,
+          "endSec": 377,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 379,
+          "endSec": 387,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 401,
+          "endSec": 406,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 406,
+          "endSec": 415,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 415,
+          "endSec": 420,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-27T23:55:05+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "420": {
+      "startSec": 420,
+      "endSec": 480,
+      "clipStartSec": 417,
+      "clipEndSec": 483,
+      "coverage": [
+        {
+          "startSec": 420,
+          "endSec": 430,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 430,
+          "endSec": 440,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 440,
+          "endSec": 450,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 450,
+          "endSec": 460,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 460,
+          "endSec": 470,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 470,
+          "endSec": 480,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 420,
+          "endSec": 427,
+          "speaker": "影佳",
+          "target": "美鈴",
+          "mentioned": "美鈴の気持ちや伝え方",
+          "scene": "カフェ店内での会話",
+          "location": "カフェ",
+          "storyTime": "昼",
+          "paraphrase": "言葉では説明したものの、それだけでは不十分だと美鈴が感じているのではないかと指摘する。",
+          "visualCue": "真剣な表情",
+          "tone": "落ち着いた諭すような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 427,
+          "endSec": 434,
+          "speaker": "美鈴",
+          "target": "影佳",
+          "mentioned": "自分の気持ちと言葉の不足",
+          "scene": "カフェ店内での会話",
+          "location": "カフェ",
+          "storyTime": "昼",
+          "paraphrase": "そうかもしれないと認めつつ、どんなに言葉で伝えても足りない気がすると自分の感覚を語る。",
+          "visualCue": "指を軽く合わせる動作、伏し目がち",
+          "tone": "少し迷いのある丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "そうかもしれません。",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 434,
+          "endSec": 443,
+          "speaker": "影佳",
+          "target": "美鈴",
+          "mentioned": "同じ状況ならどうするか",
+          "scene": "カフェ店内での会話",
+          "location": "カフェ",
+          "storyTime": "昼",
+          "paraphrase": "自分も同じ状況なら伝えたい人に歌を聴かせると提案し、意見を伝える。",
+          "visualCue": "軽く手を合わせる姿勢",
+          "tone": "提案するような優しい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 443,
+          "endSec": 452,
+          "speaker": "美鈴",
+          "target": "影佳",
+          "mentioned": "影佳の提案についての感想",
+          "scene": "カフェ店内での会話",
+          "location": "カフェ",
+          "storyTime": "昼",
+          "paraphrase": "とても参考になったのですぐやってみると答え、感謝を示す。",
+          "visualCue": "柔らかい微笑み、手を胸元に当てる",
+          "tone": "感謝と前向きな意欲を示す丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 452,
+          "endSec": 458,
+          "speaker": "影佳",
+          "target": "美鈴",
+          "mentioned": "歌う曲のテーマ",
+          "scene": "カフェ店内での会話",
+          "location": "カフェ",
+          "storyTime": "昼",
+          "paraphrase": "それなら歌う曲は美鈴が的確にかけるときのテーマが良いと勧める。",
+          "visualCue": "軽く身を乗り出すような姿勢",
+          "tone": "アドバイスをするような明るい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 458,
+          "endSec": 463,
+          "speaker": "美鈴",
+          "target": "影佳",
+          "mentioned": "VEILという曲",
+          "scene": "カフェ店内での会話",
+          "location": "カフェ",
+          "storyTime": "昼",
+          "paraphrase": "もしかしてVEILのことかと確認する。",
+          "visualCue": "考え込むようにあごに手を当てる",
+          "tone": "確認するような疑問口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 463,
+          "endSec": 467,
+          "speaker": "影佳",
+          "target": "美鈴",
+          "mentioned": "VEILの曲の由来",
+          "scene": "カフェ店内での会話",
+          "location": "カフェ",
+          "storyTime": "昼",
+          "paraphrase": "その通りだと肯定し、その曲が生まれた発端について触れる。",
+          "visualCue": "うなずく動作",
+          "tone": "肯定する弾んだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 467,
+          "endSec": 474,
+          "speaker": "影佳",
+          "target": "美鈴",
+          "mentioned": "新曲とMV制作の提案",
+          "scene": "カフェ店内での会話",
+          "location": "カフェ",
+          "storyTime": "昼",
+          "paraphrase": "新曲を作ってMVを作り、ファンに聴かせるだけでなく作中の復讐をしようと提案する。",
+          "visualCue": "説明するように手を動かす",
+          "tone": "意欲を促す前向きな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 474,
+          "endSec": 480,
+          "speaker": "美鈴",
+          "target": "影佳",
+          "mentioned": "VEILでの復讐についての冗談",
+          "scene": "カフェ店内での会話",
+          "location": "カフェ",
+          "storyTime": "昼",
+          "paraphrase": "VEILで復讐をしなければと笑いを含んで応じる。",
+          "visualCue": "小さく微笑んで手を合わせる",
+          "tone": "冗談めかした楽しげな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 420,
+          "endSec": 427,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 434,
+          "endSec": 443,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 452,
+          "endSec": 458,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 463,
+          "endSec": 467,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 467,
+          "endSec": 474,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-27T23:55:43+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "480": {
+      "startSec": 480,
+      "endSec": 540,
+      "clipStartSec": 477,
+      "clipEndSec": 543,
+      "coverage": [
+        {
+          "startSec": 480,
+          "endSec": 490,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 490,
+          "endSec": 500,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 500,
+          "endSec": 510,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 510,
+          "endSec": 520,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 520,
+          "endSec": 530,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 530,
+          "endSec": 540,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 481,
+          "endSec": 488,
+          "speaker": "美鈴",
+          "target": "",
+          "mentioned": "",
+          "scene": "レッスンルームの会話",
+          "location": "レッスンルーム",
+          "storyTime": "日中",
+          "paraphrase": "新曲のコンセプトを即興で表現する難しさを語る",
+          "visualCue": "微笑みから真剣な表情になる",
+          "tone": "丁寧語、落ち着いた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 492,
+          "endSec": 500,
+          "speaker": "美鈴",
+          "target": "",
+          "mentioned": "",
+          "scene": "レッスンルームの会話",
+          "location": "レッスンルーム",
+          "storyTime": "日中",
+          "paraphrase": "気持ちを整理してすっきりしたと述べる",
+          "visualCue": "穏やかな笑顔を見せる",
+          "tone": "丁寧語、安堵した口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 500,
+          "endSec": 504,
+          "speaker": "美鈴",
+          "target": "先輩",
+          "mentioned": "",
+          "scene": "レッスンルームの会話",
+          "location": "レッスンルーム",
+          "storyTime": "日中",
+          "paraphrase": "先輩に対して改めて感謝を伝える",
+          "visualCue": "両手を合わせてお辞儀するように微笑む",
+          "tone": "丁寧語、敬意を表す口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "address",
+          "phrase": "先輩",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 510,
+          "endSec": 517,
+          "speaker": "美鈴",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "レッスンルームの会話",
+          "location": "レッスンルーム",
+          "storyTime": "日中",
+          "paraphrase": "歌の出来栄えについてプロデューサーに感想を尋ねる",
+          "visualCue": "少し照れくさそうに胸に手を当てて話す",
+          "tone": "丁寧語、少しはにかんだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 517,
+          "endSec": 524,
+          "speaker": "プロデューサー",
+          "target": "美鈴",
+          "mentioned": "海葵ラライ",
+          "scene": "レッスンルームの会話",
+          "location": "レッスンルーム",
+          "storyTime": "日中",
+          "paraphrase": "新曲の完成度や雰囲気を褒める",
+          "visualCue": "立ち姿で美鈴を見つめる",
+          "tone": "丁寧語、温かみのある口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 524,
+          "endSec": 533,
+          "speaker": "美鈴",
+          "target": "",
+          "mentioned": "",
+          "scene": "レッスンルームの会話",
+          "location": "レッスンルーム",
+          "storyTime": "日中",
+          "paraphrase": "その楽曲を歌うと自分も心が惑う感覚について話す",
+          "visualCue": "目を伏せがちに考えながら話す",
+          "tone": "丁寧語、内省的な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 533,
+          "endSec": 538,
+          "speaker": "美鈴",
+          "target": "",
+          "mentioned": "",
+          "scene": "レッスンルームの会話",
+          "location": "レッスンルーム",
+          "storyTime": "日中",
+          "paraphrase": "お気に入りの歌ができて嬉しいと笑顔で伝える",
+          "visualCue": "嬉しそうに目を細めて微笑む",
+          "tone": "丁寧語、明るい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 2,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-27T23:56:11+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "540": {
+      "startSec": 540,
+      "endSec": 600,
+      "clipStartSec": 537,
+      "clipEndSec": 603,
+      "coverage": [
+        {
+          "startSec": 540,
+          "endSec": 550,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 550,
+          "endSec": 560,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 560,
+          "endSec": 570,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 570,
+          "endSec": 580,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 580,
+          "endSec": 590,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 590,
+          "endSec": 600,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 540,
+          "endSec": 546,
+          "speaker": "美鈴",
+          "target": "プロデューサー",
+          "mentioned": "お気に入りの歌",
+          "scene": "レッスンルーム",
+          "location": "レッスンルーム",
+          "storyTime": "日中",
+          "paraphrase": "お気に入りの歌ができてうれしいと語る",
+          "visualCue": "笑顔で両手を少し広げる",
+          "tone": "明るく弾んだ声、丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "お気に入りの歌ができて、",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 547,
+          "endSec": 554,
+          "speaker": "プロデューサー",
+          "target": "美鈴",
+          "mentioned": "美鈴の即興の歌",
+          "scene": "レッスンルーム",
+          "location": "レッスンルーム",
+          "storyTime": "日中",
+          "paraphrase": "美鈴の即興の歌がコンセプトを伝えてくれたことを褒める",
+          "visualCue": "立ち姿で頷く",
+          "tone": "落ち着いた声、丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 554,
+          "endSec": 561,
+          "speaker": "美鈴",
+          "target": "プロデューサー",
+          "mentioned": "新曲VEIL",
+          "scene": "レッスンルーム",
+          "location": "レッスンルーム",
+          "storyTime": "日中",
+          "paraphrase": "新曲を得る過程で気付きがあったと振り返る",
+          "visualCue": "あごに手をあて微笑む",
+          "tone": "穏やかな声、丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 561,
+          "endSec": 568,
+          "speaker": "美鈴",
+          "target": "プロデューサー",
+          "mentioned": "VEILという楽曲",
+          "scene": "レッスンルーム",
+          "location": "レッスンルーム",
+          "storyTime": "日中",
+          "paraphrase": "VEILが自身の代名詞でありどんな望みも叶えてくれる歌だと語る",
+          "visualCue": "胸元で手を組む",
+          "tone": "真剣かつ誇らしげな声、丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 568,
+          "endSec": 575,
+          "speaker": "美鈴",
+          "target": "プロデューサー",
+          "mentioned": "今後の新曲と決意の歌",
+          "scene": "レッスンルーム",
+          "location": "レッスンルーム",
+          "storyTime": "日中",
+          "paraphrase": "今後の新曲が自身の決意の歌と比較されることになると語る",
+          "visualCue": "少し真剣な表情になる",
+          "tone": "思案気な声、丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 575,
+          "endSec": 582,
+          "speaker": "美鈴",
+          "target": "プロデューサー",
+          "mentioned": "海葵ララバイ",
+          "scene": "レッスンルーム",
+          "location": "レッスンルーム",
+          "storyTime": "日中",
+          "paraphrase": "海葵ララバイがVEILに負けないとっておきの歌になったと述べる",
+          "visualCue": "微笑みながら胸に手をあてる",
+          "tone": "自信を持った声、丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 582,
+          "endSec": 589,
+          "speaker": "プロデューサー",
+          "target": "美鈴",
+          "mentioned": "ファンや応援友達の反応",
+          "scene": "レッスンルーム",
+          "location": "レッスンルーム",
+          "storyTime": "日中",
+          "paraphrase": "ファンや応援友達も喜んでくれそうだと同意する",
+          "visualCue": "小さく頷く",
+          "tone": "穏やかな声、丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 589,
+          "endSec": 596,
+          "speaker": "莉季",
+          "target": "美鈴",
+          "mentioned": "リラックスできる楽曲",
+          "scene": "レッスンルーム",
+          "location": "レッスンルーム",
+          "storyTime": "日中",
+          "paraphrase": "こんなにリラックスできる楽曲があるなんて驚いたと話す",
+          "visualCue": "目を閉じて胸元で両手を合わせる",
+          "tone": "柔らかい声、丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 596,
+          "endSec": 600,
+          "speaker": "莉季",
+          "target": "美鈴",
+          "mentioned": "美鈴の歌",
+          "scene": "レッスンルーム",
+          "location": "レッスンルーム",
+          "storyTime": "日中",
+          "paraphrase": "美鈴に感謝し毎晩歌を聴くと伝える",
+          "visualCue": "笑顔で目を開ける",
+          "tone": "親しげで優しい声、丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 589,
+          "endSec": 596,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 596,
+          "endSec": 600,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-27T23:56:50+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "600": {
+      "startSec": 600,
+      "endSec": 645,
+      "clipStartSec": 597,
+      "clipEndSec": 645,
+      "status": "failed",
+      "gaps": [
+        {
+          "startSec": 600,
+          "endSec": 645,
+          "reasons": [
+            "temporary_unavailable"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "at": "2026-12-27T23:57:28+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "failed",
+          "reason": "temporary_unavailable (503)"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
     }
   },
   "status": "partial",
@@ -997,47 +2351,131 @@
     },
     {
       "startSec": 300,
-      "endSec": 360,
+      "endSec": 305,
       "reasons": [
-        "not_processed"
+        "unresolved_speaker"
       ]
     },
     {
-      "startSec": 360,
+      "startSec": 310,
+      "endSec": 316,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 316,
+      "endSec": 322,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 322,
+      "endSec": 336,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 336,
+      "endSec": 348,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 372,
+      "endSec": 377,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 379,
+      "endSec": 387,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 401,
+      "endSec": 406,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 406,
+      "endSec": 415,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 415,
       "endSec": 420,
       "reasons": [
-        "not_processed"
+        "unresolved_speaker"
       ]
     },
     {
       "startSec": 420,
-      "endSec": 480,
+      "endSec": 427,
       "reasons": [
-        "not_processed"
+        "unresolved_speaker"
       ]
     },
     {
-      "startSec": 480,
-      "endSec": 540,
+      "startSec": 434,
+      "endSec": 443,
       "reasons": [
-        "not_processed"
+        "unresolved_speaker"
       ]
     },
     {
-      "startSec": 540,
+      "startSec": 452,
+      "endSec": 458,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 463,
+      "endSec": 467,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 467,
+      "endSec": 474,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 589,
+      "endSec": 596,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 596,
       "endSec": 600,
       "reasons": [
-        "not_processed"
+        "unresolved_speaker"
       ]
     },
     {
       "startSec": 600,
       "endSec": 645,
       "reasons": [
-        "not_processed"
+        "temporary_unavailable"
       ]
     }
   ],
-  "processedSeconds": 180,
-  "updatedAt": "2026-12-27T20:04:22+00:00"
+  "processedSeconds": 480,
+  "updatedAt": "2026-12-27T23:57:31+00:00"
 }

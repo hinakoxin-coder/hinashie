@@ -1,0 +1,1715 @@
+{
+  "schemaVersion": 1,
+  "videoId": "iNqsXx-e9dM",
+  "title": "【学マス】SSRサポカ『次はボクの番や！』コミュまとめ",
+  "durationSeconds": 313,
+  "category": "support",
+  "url": "https://www.youtube.com/watch?v=iNqsXx-e9dM",
+  "model": "gemini-3.5-flash-lite",
+  "parserVersion": "2026-12-28-v4",
+  "windows": {
+    "0": {
+      "startSec": 0,
+      "endSec": 60,
+      "clipStartSec": 0,
+      "clipEndSec": 63,
+      "coverage": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 1,
+          "endSec": 7,
+          "speaker": "莉季",
+          "target": "審査員",
+          "mentioned": "アイドルの素",
+          "scene": "学食の新メニューコンペ",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "アイドルの素を使った栄養満点のチャーハンを紹介する",
+          "visualCue": "真剣な表情で両手を動かす",
+          "tone": "自信満々でハキハキとした口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "self",
+          "phrase": "わたしのひと品目は",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 7,
+          "endSec": 14,
+          "speaker": "莉季",
+          "target": "審査員",
+          "mentioned": "アンケート",
+          "scene": "学食の新メニューコンペ",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "アンケートの要望通りに改善したメニューを審査員に勧める",
+          "visualCue": "腕組みを解いて微笑む",
+          "tone": "丁寧でアピールするような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 15,
+          "endSec": 28,
+          "speaker": "莉愛",
+          "target": "莉季",
+          "mentioned": "チャーハン",
+          "scene": "学食の新メニューコンペ",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "お米がパラパラしていてすごく美味しいと感想を言う",
+          "visualCue": "目を閉じて味わうような表情",
+          "tone": "感嘆しながら嬉しそうな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 29,
+          "endSec": 30,
+          "speaker": "莉季",
+          "target": "莉愛",
+          "mentioned": "感想",
+          "scene": "学食の新メニューコンペ",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "莉愛に他の感想を尋ねる",
+          "visualCue": "片手を頬にあてて尋ねる",
+          "tone": "少し気にするような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 31,
+          "endSec": 34,
+          "speaker": "莉愛",
+          "target": "莉季",
+          "mentioned": "お姉ちゃんの作るご飯",
+          "scene": "学食の新メニューコンペ",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "お姉ちゃんが作ってくれるご飯は何でも美味しいと答える",
+          "visualCue": "両手を胸の前で組んで微笑む",
+          "tone": "甘えるような優しい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 35,
+          "endSec": 44,
+          "speaker": "莉季",
+          "target": "有村先輩",
+          "mentioned": "学食の新メニューのコンペ",
+          "scene": "学食の新メニューコンペ",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "コンペの勝利を有村先輩に宣言する",
+          "visualCue": "少し慌てた様子から勝ち誇った表情になる",
+          "tone": "強がりを含んだ勝ち気な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 44,
+          "endSec": 56,
+          "speaker": "麻央",
+          "target": "莉季",
+          "mentioned": "初星焼き",
+          "scene": "学食の新メニューコンペ",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "次は自分の番だと言い、スーパー完全食の初星焼きを紹介する",
+          "visualCue": "腕組みをして自信ありげに微笑む",
+          "tone": "余裕のある落ち着いた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 1,
+          "endSec": 7,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 7,
+          "endSec": 14,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 15,
+          "endSec": 28,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 29,
+          "endSec": 30,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 31,
+          "endSec": 34,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 35,
+          "endSec": 44,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:04:44+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "60": {
+      "startSec": 60,
+      "endSec": 120,
+      "clipStartSec": 57,
+      "clipEndSec": 123,
+      "coverage": [
+        {
+          "startSec": 60,
+          "endSec": 70,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 70,
+          "endSec": 80,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 80,
+          "endSec": 90,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 90,
+          "endSec": 100,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 100,
+          "endSec": 110,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 110,
+          "endSec": 120,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 60,
+          "endSec": 62,
+          "speaker": "莉央",
+          "target": "",
+          "mentioned": "お好み焼き",
+          "scene": "新メニューコンペ",
+          "location": "調理実習室",
+          "storyTime": "昼",
+          "paraphrase": "お好み焼きのカロリーについて考え込む",
+          "visualCue": "首をかしげ考え込む表情",
+          "tone": "疑問形、やや迷っている口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "お好み焼き？",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 67,
+          "endSec": 70,
+          "speaker": "麻央",
+          "target": "莉央",
+          "mentioned": "メニュー",
+          "scene": "新メニューコンペ",
+          "location": "調理実習室",
+          "storyTime": "昼",
+          "paraphrase": "まずは食べてみてほしいと促す",
+          "visualCue": "微笑みながら手を広げる",
+          "tone": "自信ありげ、落ち着いた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 71,
+          "endSec": 74,
+          "speaker": "莉央",
+          "target": "麻央",
+          "mentioned": "小麦粉",
+          "scene": "新メニューコンペ",
+          "location": "調理実習室",
+          "storyTime": "昼",
+          "paraphrase": "食べた料理に小麦粉が使われていないことに驚く",
+          "visualCue": "驚いた表情で目を丸くする",
+          "tone": "驚き、疑問の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 77,
+          "endSec": 82,
+          "speaker": "麻央",
+          "target": "莉央",
+          "mentioned": "オートミール",
+          "scene": "新メニューコンペ",
+          "location": "調理実習室",
+          "storyTime": "昼",
+          "paraphrase": "ヘルシーで栄養満点のオートミールを生地に使っていると説明する",
+          "visualCue": "得意げに微笑む",
+          "tone": "得意げ、笑い声混じり",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 83,
+          "endSec": 89,
+          "speaker": "莉央",
+          "target": "麻央",
+          "mentioned": "メニュー",
+          "scene": "新メニューコンペ",
+          "location": "調理実習室",
+          "storyTime": "昼",
+          "paraphrase": "ふわふわしていて美味しいと感嘆する",
+          "visualCue": "両手を合わせて喜ぶ",
+          "tone": "興奮、喜びの口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 89,
+          "endSec": 95,
+          "speaker": "莉央",
+          "target": "麻央",
+          "mentioned": "メニュー",
+          "scene": "新メニューコンペ",
+          "location": "調理実習室",
+          "storyTime": "昼",
+          "paraphrase": "どちらも甲乙つけがたいと評価する",
+          "visualCue": "腕組みして考え込む",
+          "tone": "真剣、悩ましげな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 99,
+          "endSec": 106,
+          "speaker": "咲季",
+          "target": "有村先輩",
+          "mentioned": "麺メニュー",
+          "scene": "新メニューコンペ",
+          "location": "調理実習室",
+          "storyTime": "昼",
+          "paraphrase": "次回の麺メニューでの勝負を宣言する",
+          "visualCue": "悔しそうにしつつも闘志を燃やす",
+          "tone": "挑発的、力強い口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 107,
+          "endSec": 113,
+          "speaker": "麻央",
+          "target": "咲季",
+          "mentioned": "メニュー",
+          "scene": "新メニューコンペ",
+          "location": "調理実習室",
+          "storyTime": "昼",
+          "paraphrase": "挑戦を受けて立ち、次は自分が勝たせてもらうと返す",
+          "visualCue": "不敵に微笑む",
+          "tone": "余裕のある、自信満々な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 114,
+          "endSec": 120,
+          "speaker": "莉央",
+          "target": "麻央",
+          "mentioned": "関西弁",
+          "scene": "新メニューコンペ",
+          "location": "調理実習室",
+          "storyTime": "昼",
+          "paraphrase": "なぜコテコテの関西弁なのかと疑問に思う",
+          "visualCue": "不思議そうに首をかしげる",
+          "tone": "疑問、戸惑いの口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 60,
+          "endSec": 62,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 71,
+          "endSec": 74,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 83,
+          "endSec": 89,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 89,
+          "endSec": 95,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 114,
+          "endSec": 120,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:05:19+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "120": {
+      "startSec": 120,
+      "endSec": 180,
+      "clipStartSec": 117,
+      "clipEndSec": 183,
+      "coverage": [
+        {
+          "startSec": 120,
+          "endSec": 130,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 130,
+          "endSec": 140,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 140,
+          "endSec": 150,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 150,
+          "endSec": 160,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 160,
+          "endSec": 170,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 170,
+          "endSec": 180,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 121,
+          "endSec": 127,
+          "speaker": "双季",
+          "target": "有村先輩",
+          "mentioned": "学食の塩分と食物繊維",
+          "scene": "学食か部室",
+          "location": "校内",
+          "storyTime": "日中",
+          "paraphrase": "塩分を減らして食物繊維を増やしたほうがいいかと考えている",
+          "visualCue": "腕組みして考えている表情",
+          "tone": "思案げな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 130,
+          "endSec": 133,
+          "speaker": "麻央",
+          "target": "双季",
+          "mentioned": "双季の様子",
+          "scene": "学食か部室",
+          "location": "校内",
+          "storyTime": "日中",
+          "paraphrase": "朝の挨拶と何をしているのか尋ねる",
+          "visualCue": "微笑んで話す",
+          "tone": "気さくな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "address",
+          "phrase": "おはよう、咲季。なににしてるの？",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 133,
+          "endSec": 139,
+          "speaker": "双季",
+          "target": "有村先輩",
+          "mentioned": "学食メニューのアドバイザー",
+          "scene": "学食か部室",
+          "location": "校内",
+          "storyTime": "日中",
+          "paraphrase": "生徒会を通じて学食メニューの栄養を考えるアドバイザーを頼まれたと説明する",
+          "visualCue": "手を軽く挙げて説明する",
+          "tone": "真面目な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 141,
+          "endSec": 145,
+          "speaker": "有村",
+          "target": "花海さん",
+          "mentioned": "生徒会からの依頼",
+          "scene": "学食か部室",
+          "location": "校内",
+          "storyTime": "日中",
+          "paraphrase": "生徒会としての依頼であることを確認する",
+          "visualCue": "指を立てて目を細める",
+          "tone": "茶化すような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 146,
+          "endSec": 148,
+          "speaker": "双季",
+          "target": "有村先輩",
+          "mentioned": "他人行儀な態度",
+          "scene": "学食か部室",
+          "location": "校内",
+          "storyTime": "日中",
+          "paraphrase": "他人行儀だと言って突っ込む",
+          "visualCue": "不満そうな表情で指を指す",
+          "tone": "呆れた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 149,
+          "endSec": 153,
+          "speaker": "有村",
+          "target": "花海さん",
+          "mentioned": "初星のアイドル育成のための新メニュー",
+          "scene": "学食か部室",
+          "location": "校内",
+          "storyTime": "日中",
+          "paraphrase": "初星のアイドル育成のために最高の新メニューを考えるように伝える",
+          "visualCue": "手を胸に当てて説明する",
+          "tone": "真面目な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 155,
+          "endSec": 160,
+          "speaker": "麻央",
+          "target": "双季",
+          "mentioned": "咲季が適任であること",
+          "scene": "学食か部室",
+          "location": "校内",
+          "storyTime": "日中",
+          "paraphrase": "咲季が適任だと納得する",
+          "visualCue": "頷きながら微笑む",
+          "tone": "納得した口調",
+          "uncertainty": "原文のたかにの部分の正確な文字は画面表記に依存",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 160,
+          "endSec": 169,
+          "speaker": "双季",
+          "target": "有村先輩",
+          "mentioned": "プロテイン入り豆腐や蛇のパウダー等のスタミナメニュー",
+          "scene": "学食か部室",
+          "location": "校内",
+          "storyTime": "日中",
+          "paraphrase": "プロテイン入り豆腐や蛇のパウダーを使ったスタミナメニューを考案していたと話す",
+          "visualCue": "考え込む仕草をする",
+          "tone": "熱心な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 170,
+          "endSec": 173,
+          "speaker": "麻央",
+          "target": "双季",
+          "mentioned": "蛇のメニュー",
+          "scene": "学食か部室",
+          "location": "校内",
+          "storyTime": "日中",
+          "paraphrase": "蛇はやめたほうがいいかもしれないと提案する",
+          "visualCue": "腕組みをして少し困った表情をする",
+          "tone": "やんわりとした否定の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 174,
+          "endSec": 178,
+          "speaker": "双季",
+          "target": "有村先輩",
+          "mentioned": "栄養の考え方",
+          "scene": "学食か部室",
+          "location": "校内",
+          "storyTime": "日中",
+          "paraphrase": "栄養のことはバッチリ考えられると返す",
+          "visualCue": "目を閉じて少し不満そうな表情をする",
+          "tone": "納得しつつも主張する口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 150,
+          "endSec": 160,
+          "reasons": [
+            "model_uncertainty"
+          ]
+        },
+        {
+          "startSec": 121,
+          "endSec": 127,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 133,
+          "endSec": 139,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 141,
+          "endSec": 145,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 146,
+          "endSec": 148,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 149,
+          "endSec": 153,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 160,
+          "endSec": 169,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 174,
+          "endSec": 178,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:05:56+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "180": {
+      "startSec": 180,
+      "endSec": 240,
+      "clipStartSec": 177,
+      "clipEndSec": 243,
+      "coverage": [
+        {
+          "startSec": 180,
+          "endSec": 190,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 190,
+          "endSec": 200,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 200,
+          "endSec": 210,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 210,
+          "endSec": 220,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 220,
+          "endSec": 230,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 230,
+          "endSec": 240,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 180,
+          "endSec": 190,
+          "speaker": "篠澤広",
+          "target": "",
+          "mentioned": "メニュー選びの基準",
+          "scene": "寮の食堂または休憩スペース",
+          "location": "寮",
+          "storyTime": "昼",
+          "paraphrase": "みんなの好みを考えてメニューを選ぶ難しさについて話している。",
+          "visualCue": "腕組みをして目を閉じている",
+          "tone": "落ち着いた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 190,
+          "endSec": 200,
+          "speaker": "麻央",
+          "target": "篠澤広",
+          "mentioned": "特定のたった一人のアイドルを思い浮かべること",
+          "scene": "寮の食堂または休憩スペース",
+          "location": "寮",
+          "storyTime": "昼",
+          "paraphrase": "全員ではなく、たった一人のアイドルを具体的に思い浮かべてメニューを考えてみたらどうかと提案している。",
+          "visualCue": "人差し指を立てて説明している",
+          "tone": "穏やかで説得力のある口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "address",
+          "phrase": "みんなじゃなくて",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 200,
+          "endSec": 210,
+          "speaker": "麻央",
+          "target": "篠澤広",
+          "mentioned": "演劇の練習方法と客のイメージ",
+          "scene": "寮の食堂または休憩スペース",
+          "location": "寮",
+          "storyTime": "昼",
+          "paraphrase": "演劇でも一人のお客さんをイメージして練習すると良い結果につながることが多いと語っている。",
+          "visualCue": "胸元に手を当てている",
+          "tone": "優しい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 210,
+          "endSec": 220,
+          "speaker": "篠澤広",
+          "target": "麻央",
+          "mentioned": "アドバイスへの感謝",
+          "scene": "寮の食堂または休憩スペース",
+          "location": "寮",
+          "storyTime": "昼",
+          "paraphrase": "有村先輩のアドバイスに感謝の気持ちを伝えている。",
+          "visualCue": "微笑みながらお辞儀をしている",
+          "tone": "丁寧で感謝に満ちた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 220,
+          "endSec": 230,
+          "speaker": "麻央",
+          "target": "篠澤広",
+          "mentioned": "子供の頃の遊び",
+          "scene": "ダンススタジオ",
+          "location": "学校内",
+          "storyTime": "昼",
+          "paraphrase": "子供の頃にどんな遊びをしていたか尋ねている。",
+          "visualCue": "ジャージ姿で両手を組んでいる",
+          "tone": "興味深そうな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 230,
+          "endSec": 240,
+          "speaker": "篠澤広",
+          "target": "麻央",
+          "mentioned": "おままごとや泥のお団子作り",
+          "scene": "ダンススタジオ",
+          "location": "学校内",
+          "storyTime": "昼",
+          "paraphrase": "子供の頃におままごとや泥のお団子作りをしていたと思い出を語っている。",
+          "visualCue": "頬に手を当てて回想している",
+          "tone": "懐かしむような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 2,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:06:23+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "240": {
+      "startSec": 240,
+      "endSec": 300,
+      "clipStartSec": 237,
+      "clipEndSec": 303,
+      "coverage": [
+        {
+          "startSec": 240,
+          "endSec": 250,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 250,
+          "endSec": 260,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 260,
+          "endSec": 270,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 270,
+          "endSec": 280,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 280,
+          "endSec": 290,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 290,
+          "endSec": 300,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 240,
+          "endSec": 244,
+          "speaker": "麻央",
+          "target": "莉琴",
+          "mentioned": "おとなしい遊び",
+          "scene": "学園の教室、回想の会話",
+          "location": "学園",
+          "storyTime": "回想",
+          "paraphrase": "他人の子ども時代の遊びを真似て感心する",
+          "visualCue": "微笑みながら腕を組む",
+          "tone": "穏やか",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "self",
+          "phrase": "ふふ、ボクと同じだね。",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 244,
+          "endSec": 254,
+          "speaker": "莉琴",
+          "target": "麻央",
+          "mentioned": "おままごとや泥団子作り",
+          "scene": "学園の教室、回想の会話",
+          "location": "学園",
+          "storyTime": "回想",
+          "paraphrase": "幼い頃におままごとをして泥団子を作って遊んでいたと振り返る",
+          "visualCue": "嬉しそうに語る表情",
+          "tone": "回想的で楽しげ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "recollection",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 254,
+          "endSec": 262,
+          "speaker": "莉琴",
+          "target": "麻央",
+          "mentioned": "泥団子を投げ合う喧嘩",
+          "scene": "学園の教室、回想の会話",
+          "location": "学園",
+          "storyTime": "回想",
+          "paraphrase": "泥団子の大きさで揉めて最後は泥の投げ合いになったと話す",
+          "visualCue": "少し照れ笑い",
+          "tone": "回想の続きを淡々と語る",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "recollection",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 262,
+          "endSec": 267,
+          "speaker": "麻央",
+          "target": "莉琴",
+          "mentioned": "姉妹喧嘩の様子",
+          "scene": "学園の教室、会話",
+          "location": "学園",
+          "storyTime": "現在",
+          "paraphrase": "微笑ましがりつつ現在も喧嘩するのか尋ねる",
+          "visualCue": "軽い笑みから真面目な顔へ",
+          "tone": "からかうような親しみ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 267,
+          "endSec": 272,
+          "speaker": "莉琴",
+          "target": "麻央",
+          "mentioned": "最近の姉妹喧嘩",
+          "scene": "学園の教室、会話",
+          "location": "学園",
+          "storyTime": "現在",
+          "paraphrase": "今は喧嘩してもすぐに勝負になるのですぐ終わると答える",
+          "visualCue": "笑顔で手振り",
+          "tone": "明るく否定する",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 272,
+          "endSec": 277,
+          "speaker": "莉琴",
+          "target": "麻央",
+          "mentioned": "ドロップキック",
+          "scene": "学園の教室、回想",
+          "location": "学園",
+          "storyTime": "回想の技",
+          "paraphrase": "技名を叫んで突撃する",
+          "visualCue": "勢いのあるアクション描写",
+          "tone": "大声で叫ぶ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "action",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 277,
+          "endSec": 281,
+          "speaker": "麻央",
+          "target": "莉琴ら",
+          "mentioned": "喧嘩の制止",
+          "scene": "学園の廊下、回想中断",
+          "location": "学園",
+          "storyTime": "現在",
+          "paraphrase": "二人の行動を慌てて止める",
+          "visualCue": "驚いた表情で制止する動作",
+          "tone": "慌ただしい",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 281,
+          "endSec": 289,
+          "speaker": "莉琴",
+          "target": "麻央",
+          "mentioned": "喧嘩ではない言い訳",
+          "scene": "学園の廊下",
+          "location": "学園",
+          "storyTime": "現在",
+          "paraphrase": "喧嘩ではないと言い繕おうとする",
+          "visualCue": "慌てて胸を押さえる",
+          "tone": "動揺しながら弁解",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 289,
+          "endSec": 299,
+          "speaker": "莉琴",
+          "target": "麻央",
+          "mentioned": "アイドル固め",
+          "scene": "学園の廊下",
+          "location": "学園",
+          "storyTime": "現在",
+          "paraphrase": "技を掛け続ける宣言をする",
+          "visualCue": "強気なポーズ",
+          "tone": "負けじと張り切る",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 267,
+          "endSec": 272,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 281,
+          "endSec": 289,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 289,
+          "endSec": 299,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:06:56+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "300": {
+      "startSec": 300,
+      "endSec": 313,
+      "clipStartSec": 297,
+      "clipEndSec": 313,
+      "coverage": [
+        {
+          "startSec": 300,
+          "endSec": 310,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 310,
+          "endSec": 313,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 300,
+          "endSec": 302,
+          "speaker": "篠澤広",
+          "target": "アイドル鍋",
+          "mentioned": "アイドル鍋",
+          "scene": "cooking room",
+          "location": "cooking room",
+          "storyTime": "daytime",
+          "paraphrase": "アイドル鍋に混ぜてほしいと頼む",
+          "visualCue": "neutral expression",
+          "tone": "calm",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "self",
+          "phrase": "ボクも混ぜるよ。",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 305,
+          "endSec": 308,
+          "speaker": "莉波",
+          "target": "篠澤広",
+          "mentioned": "有村先輩",
+          "scene": "cooking room",
+          "location": "cooking room",
+          "storyTime": "daytime",
+          "paraphrase": "有村先輩が突然現れたことに驚き声を上げる",
+          "visualCue": "surprised expression",
+          "tone": "surprised",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 310,
+          "endSec": 313,
+          "reasons": [
+            "dialogue_without_evidence"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:07:36+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    }
+  },
+  "status": "partial",
+  "updatedAt": "2026-12-28T00:07:38+00:00",
+  "gaps": [
+    {
+      "startSec": 0,
+      "endSec": 10,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 1,
+      "endSec": 7,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 7,
+      "endSec": 14,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 10,
+      "endSec": 20,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 15,
+      "endSec": 28,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 20,
+      "endSec": 30,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 29,
+      "endSec": 30,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 30,
+      "endSec": 40,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 31,
+      "endSec": 34,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 35,
+      "endSec": 44,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 40,
+      "endSec": 50,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 50,
+      "endSec": 60,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 60,
+      "endSec": 62,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 71,
+      "endSec": 74,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 83,
+      "endSec": 89,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 89,
+      "endSec": 95,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 114,
+      "endSec": 120,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 121,
+      "endSec": 127,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 133,
+      "endSec": 139,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 141,
+      "endSec": 145,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 146,
+      "endSec": 148,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 149,
+      "endSec": 153,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 150,
+      "endSec": 160,
+      "reasons": [
+        "model_uncertainty"
+      ]
+    },
+    {
+      "startSec": 160,
+      "endSec": 169,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 174,
+      "endSec": 178,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 267,
+      "endSec": 272,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 281,
+      "endSec": 289,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 289,
+      "endSec": 299,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 310,
+      "endSec": 313,
+      "reasons": [
+        "dialogue_without_evidence"
+      ]
+    }
+  ],
+  "processedSeconds": 313
+}

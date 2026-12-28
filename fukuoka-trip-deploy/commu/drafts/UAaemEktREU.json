@@ -1,0 +1,3425 @@
+{
+  "schemaVersion": 1,
+  "videoId": "UAaemEktREU",
+  "title": "【アンバランス】有村麻央  楽曲コミュまとめ【学マス】",
+  "durationSeconds": 647,
+  "category": "music",
+  "url": "https://www.youtube.com/watch?v=UAaemEktREU",
+  "model": "gemini-3.5-flash-lite",
+  "parserVersion": "2026-12-28-v4",
+  "windows": {
+    "0": {
+      "startSec": 0,
+      "endSec": 60,
+      "clipStartSec": 0,
+      "clipEndSec": 63,
+      "coverage": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 0,
+          "endSec": 4,
+          "speaker": "麻央",
+          "target": "雨夜",
+          "mentioned": "雨夜",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "日中",
+          "paraphrase": "雨夜とユニットを組んだら大喧嘩になると主張する。",
+          "visualCue": "眉をひそめ、不満そうな表情で拳を握る",
+          "tone": "不満げで強く否定するような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 5,
+          "endSec": 11,
+          "speaker": "麻央",
+          "target": "プロデューサー",
+          "mentioned": "雨夜",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "日中",
+          "paraphrase": "2年生のときの「獄卒ソフトクリーム事件」を知らないかと尋ねる。",
+          "visualCue": "困惑した表情で手を胸の前に当てる",
+          "tone": "驚きと呆れが混じった口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 11,
+          "endSec": 16,
+          "speaker": "麻央",
+          "target": "プロデューサー",
+          "mentioned": "雨夜",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "日中",
+          "paraphrase": "自分も雨夜も一日中保健室で苦しんだと語る。",
+          "visualCue": "目を閉じ、回想するように身体を少し動かす",
+          "tone": "苦い思い出を語るような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 16,
+          "endSec": 25,
+          "speaker": "プロデューサー",
+          "target": "麻央",
+          "mentioned": "麻央と雨夜",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "日中",
+          "paraphrase": "仲が良くてな、麻央と雨夜のユニットでこそポテンシャルを引き出せると評価する。",
+          "visualCue": "テキスト表示と音声のみ",
+          "tone": "穏やかで前向きな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 25,
+          "endSec": 31,
+          "speaker": "麻央",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "日中",
+          "paraphrase": "そこまで言うならそうなんだろうと納得しかける。",
+          "visualCue": "目を伏せて考え込むような仕草",
+          "tone": "気だるげで折れたような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 32,
+          "endSec": 37,
+          "speaker": "麻央",
+          "target": "プロデューサー",
+          "mentioned": "雨夜",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "日中",
+          "paraphrase": "雨夜の実力はすごいと認める。",
+          "visualCue": "真剣な表情で胸に手を当てる",
+          "tone": "納得しつつも少し渋々といった口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 37,
+          "endSec": 42,
+          "speaker": "プロデューサー",
+          "target": "麻央",
+          "mentioned": "麻央",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "日中",
+          "paraphrase": "麻央の実力なら最高のパフォーマンスを引き出せると思うと伝える。",
+          "visualCue": "テキスト表示と音声のみ",
+          "tone": "真摯で期待を込めた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 42,
+          "endSec": 50,
+          "speaker": "麻央",
+          "target": "プロデューサー",
+          "mentioned": "雨夜",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "日中",
+          "paraphrase": "分かったと了承し、雨夜のほうはOKなのか尋ねる。",
+          "visualCue": "頬に手を当てて考え込む",
+          "tone": "戸惑いを含んだ確認の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 51,
+          "endSec": 55,
+          "speaker": "プロデューサー",
+          "target": "麻央",
+          "mentioned": "麻央",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "日中",
+          "paraphrase": "二つ返事だったが、私と組むからには容赦はしないと答えたと伝える。",
+          "visualCue": "テキスト表示と音声のみ",
+          "tone": "落ち着いた説明口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 55,
+          "endSec": 60,
+          "speaker": "麻央",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "日中",
+          "paraphrase": "それを聞いて逆に燃えてきたと微笑む。",
+          "visualCue": "微笑みを浮かべて目を閉じる",
+          "tone": "闘志を燃やすような嬉しそうな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "ふふっ、そうですか……。当然、燃えてきましたよ。",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 2,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:22:08+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "60": {
+      "startSec": 60,
+      "endSec": 120,
+      "clipStartSec": 57,
+      "clipEndSec": 123,
+      "coverage": [
+        {
+          "startSec": 60,
+          "endSec": 70,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 70,
+          "endSec": 80,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 80,
+          "endSec": 90,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 90,
+          "endSec": 100,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 100,
+          "endSec": 110,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 110,
+          "endSec": 120,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 60,
+          "endSec": 65,
+          "speaker": "麻央",
+          "target": "プロデューサー",
+          "mentioned": "ライブの燃えるような意気込み",
+          "scene": "レッスンルームでの会話",
+          "location": "学校の教室・レッスンルーム",
+          "storyTime": "昼",
+          "paraphrase": "ライブへ向けて自然と闘志が燃えてきたと語る",
+          "visualCue": "穏やかな笑顔で話す",
+          "tone": "落ち着いた丁寧語、少し笑みを含んだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 65,
+          "endSec": 71,
+          "speaker": "プロデューサー",
+          "target": "麻央",
+          "mentioned": "楽曲の始めに入れるMV風の短い演技（ショートアクト）のレッスン",
+          "scene": "レッスンルームでの会話",
+          "location": "学校の教室・レッスンルーム",
+          "storyTime": "昼",
+          "paraphrase": "その意気だとして、今回の曲の初めにショートアクトを入れると伝える",
+          "visualCue": "テキストウィンドウが表示されている",
+          "tone": "指導するような落ち着いた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 71,
+          "endSec": 75,
+          "speaker": "麻央",
+          "target": "プロデューサー",
+          "mentioned": "ショートアクト",
+          "scene": "レッスンルームでの会話",
+          "location": "学校の教室・レッスンルーム",
+          "storyTime": "昼",
+          "paraphrase": "ショートアクトは自分の得意分野だと応じる",
+          "visualCue": "少し驚いた表情から胸に手を当てる",
+          "tone": "自信を覗かせる丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "self",
+          "phrase": "ボクの得意分野ですね。",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 75,
+          "endSec": 79,
+          "speaker": "プロデューサー",
+          "target": "麻央",
+          "mentioned": "フィルム・ノワール、退廃的な悪の美学",
+          "scene": "レッスンルームでの会話",
+          "location": "学校の教室・レッスンルーム",
+          "storyTime": "昼",
+          "paraphrase": "イメージはフィルム・ノワールで、退廃的な悪の美学を演出したいと説明する",
+          "visualCue": "テキストウィンドウが表示されている",
+          "tone": "的確にイメージを伝える口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 79,
+          "endSec": 83,
+          "speaker": "麻央",
+          "target": "プロデューサー",
+          "mentioned": "悪の美学",
+          "scene": "レッスンルームでの会話",
+          "location": "学校の教室・レッスンルーム",
+          "storyTime": "昼",
+          "paraphrase": "悪の美学かと言い返す",
+          "visualCue": "少し首をかしげて考え込む表情",
+          "tone": "確認するような言い淀みのある口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 83,
+          "endSec": 87,
+          "speaker": "プロデューサー",
+          "target": "麻央",
+          "mentioned": "雨夜のライブでのエッジの効いたかっこよさ",
+          "scene": "レッスンルームでの会話",
+          "location": "学校の教室・レッスンルーム",
+          "storyTime": "昼",
+          "paraphrase": "雨夜のライブで見せるエッジの効いたかっこよさを話題にする",
+          "visualCue": "テキストウィンドウが表示されている",
+          "tone": "褒めるような穏やかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 87,
+          "endSec": 94,
+          "speaker": "麻央",
+          "target": "プロデューサー",
+          "mentioned": "前のライブの方向性",
+          "scene": "レッスンルームでの会話",
+          "location": "学校の教室・レッスンルーム",
+          "storyTime": "昼",
+          "paraphrase": "この前のライブも地団駄を踏むような方向ですごくかっこよかったと振り返る",
+          "visualCue": "目を閉じ少し照れたように考え込む動作",
+          "tone": "謙遜と賛辞が混じった丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 94,
+          "endSec": 101,
+          "speaker": "プロデューサー",
+          "target": "麻央",
+          "mentioned": "スタイリッシュな悪の魅力の表現、麻央の経験",
+          "scene": "レッスンルームでの会話",
+          "location": "学校の教室・レッスンルーム",
+          "storyTime": "昼",
+          "paraphrase": "スタイリッシュな悪の魅力も表現できると思うが、麻央が悪役を演じた経験がないことを心配している",
+          "visualCue": "テキストウィンドウが表示されている",
+          "tone": "気遣うような真剣な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 101,
+          "endSec": 112,
+          "speaker": "麻央",
+          "target": "プロデューサー",
+          "mentioned": "練習での演技経験、本格的なステージでの演技",
+          "scene": "レッスンルームでの会話",
+          "location": "学校の教室・レッスンルーム",
+          "storyTime": "昼",
+          "paraphrase": "練習などで演じたことはあるが、ちゃんとしたステージで悪役を演じたことは一度もないと認める",
+          "visualCue": "目を伏せて少し申し訳なさそうな表情をする",
+          "tone": "率直に打ち明ける丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 112,
+          "endSec": 119,
+          "speaker": "プロデューサー",
+          "target": "麻央",
+          "mentioned": "今回のライブでの新たな一面をファンに見せること",
+          "scene": "レッスンルームでの会話",
+          "location": "学校の教室・レッスンルーム",
+          "storyTime": "昼",
+          "paraphrase": "だからこそ今回のライブで麻央の新たなかっこよさをファンに見せたいと考えていると伝える",
+          "visualCue": "テキストウィンドウが表示されている",
+          "tone": "前向きで期待を込めた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 119,
+          "endSec": 120,
+          "speaker": "麻央",
+          "target": "プロデューサー",
+          "mentioned": "難しい挑戦",
+          "scene": "レッスンルームでの会話",
+          "location": "学校の教室・レッスンルーム",
+          "storyTime": "昼",
+          "paraphrase": "難しい挑戦だが表現してみせると返事をする",
+          "visualCue": "決意を込めた真剣な表情",
+          "tone": "前向きに引き受ける丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 2,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:22:45+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "120": {
+      "startSec": 120,
+      "endSec": 180,
+      "clipStartSec": 117,
+      "clipEndSec": 183,
+      "coverage": [
+        {
+          "startSec": 120,
+          "endSec": 130,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 130,
+          "endSec": 140,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 140,
+          "endSec": 150,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 150,
+          "endSec": 160,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 160,
+          "endSec": 170,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 170,
+          "endSec": 180,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 120,
+          "endSec": 126,
+          "speaker": "麻央",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "寮の廊下",
+          "location": "寮",
+          "storyTime": "朝",
+          "paraphrase": "悪役アイドルの格好良さを表現したと語る",
+          "visualCue": "サングラスをかけ腕を組む",
+          "tone": "芝居がかった口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "self",
+          "phrase": "悪のカッコよさを表現したボク",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 131,
+          "endSec": 138,
+          "speaker": "手毬",
+          "target": "有村先輩",
+          "mentioned": "有村先輩",
+          "scene": "寮の廊下",
+          "location": "寮",
+          "storyTime": "朝",
+          "paraphrase": "有村先輩の奇抜な格好に驚き声を上げる",
+          "visualCue": "驚きで口に手を当て目を見開く",
+          "tone": "驚愕、動揺",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 138,
+          "endSec": 148,
+          "speaker": "麻央",
+          "target": "手毬",
+          "mentioned": "手毬",
+          "scene": "寮の廊下",
+          "location": "寮",
+          "storyTime": "朝",
+          "paraphrase": "気軽に話しかけないよう手毬を咎める",
+          "visualCue": "腕組みをして冷ややかな表情を見せる",
+          "tone": "威圧的、強がり",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 148,
+          "endSec": 154,
+          "speaker": "手毬",
+          "target": "有村先輩",
+          "mentioned": "有村先輩",
+          "scene": "寮の廊下",
+          "location": "寮",
+          "storyTime": "朝",
+          "paraphrase": "有村先輩の豹変ぶりに戸惑い質問する",
+          "visualCue": "両手を胸元で組んで戸惑う",
+          "tone": "混乱、おずおずとした口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 154,
+          "endSec": 162,
+          "speaker": "麻央",
+          "target": "手毬",
+          "mentioned": "ボク",
+          "scene": "寮の廊下",
+          "location": "寮",
+          "storyTime": "朝",
+          "paraphrase": "悪のアイドルになったのでボクに関わるなと告げる",
+          "visualCue": "サングラスをかけ不敵に微笑む",
+          "tone": "芝居がかった口調、余裕ぶる",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 162,
+          "endSec": 167,
+          "speaker": "手毬",
+          "target": "有村先輩",
+          "mentioned": "有村先輩",
+          "scene": "寮の廊下",
+          "location": "寮",
+          "storyTime": "朝",
+          "paraphrase": "真面目な有村先輩の変貌に頭を抱えて驚く",
+          "visualCue": "頭を抱えてうろたえる",
+          "tone": "パニック状態、動揺",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 167,
+          "endSec": 176,
+          "speaker": "麻央",
+          "target": "手毬",
+          "mentioned": "手毬",
+          "scene": "寮の廊下",
+          "location": "寮",
+          "storyTime": "朝",
+          "paraphrase": "演技とはいえ心が痛むと心の中で手毬に謝罪する",
+          "visualCue": "胸元に手を当て申し訳なそうな表情をする",
+          "tone": "内省的、申し訳なさそう",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 176,
+          "endSec": 180,
+          "speaker": "ことね",
+          "target": "麻央委員",
+          "mentioned": "麻央委員",
+          "scene": "学食",
+          "location": "食堂",
+          "storyTime": "朝",
+          "paraphrase": "麻央の奇抜な格好に気付いて挨拶しながら突っ込む",
+          "visualCue": "振り返りながら不思議そうな顔をする",
+          "tone": "気さく、驚き交じり",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 2,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:23:49+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "180": {
+      "startSec": 180,
+      "endSec": 240,
+      "clipStartSec": 177,
+      "clipEndSec": 243,
+      "coverage": [
+        {
+          "startSec": 180,
+          "endSec": 190,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 190,
+          "endSec": 200,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 200,
+          "endSec": 210,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 210,
+          "endSec": 220,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 220,
+          "endSec": 230,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 230,
+          "endSec": 240,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 180,
+          "endSec": 187,
+          "speaker": "ことね",
+          "target": "麻央委員",
+          "mentioned": "麻央委員",
+          "scene": "学校のカフェテリア",
+          "location": "校内",
+          "storyTime": "朝",
+          "paraphrase": "麻央の奇抜な服装について驚きつつ挨拶する",
+          "visualCue": "首をかしげて笑顔で話す",
+          "tone": "フレンドリーで驚きを含んだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "address",
+          "phrase": "麻央委員、おはようさいマース…",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 187,
+          "endSec": 196,
+          "speaker": "麻央",
+          "target": "ことね",
+          "mentioned": "自分",
+          "scene": "学校のカフェテリア",
+          "location": "校内",
+          "storyTime": "朝",
+          "paraphrase": "自分が悪のアイドルになり、夜食にお菓子やジュースを食べると語る",
+          "visualCue": "腕組みをしてサングラスをかけている",
+          "tone": "芝居がかった気取った口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 196,
+          "endSec": 205,
+          "speaker": "ことね",
+          "target": "麻央ちゃん先輩",
+          "mentioned": "麻央ちゃん先輩",
+          "scene": "ステージ",
+          "location": "不明",
+          "storyTime": "朝",
+          "paraphrase": "麻央が悪いの何か変なものを食べたのかと疑問に思う",
+          "visualCue": "悩むような仕草で首に手を当てる",
+          "tone": "怪訝そうな呆れた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 205,
+          "endSec": 216,
+          "speaker": "莉波",
+          "target": "麻央",
+          "mentioned": "麻央",
+          "scene": "廊下",
+          "location": "校内",
+          "storyTime": "朝",
+          "paraphrase": "麻央の格好について驚いて尋ねる",
+          "visualCue": "両手を胸に当てて驚いた表情をする",
+          "tone": "戸惑いと驚きを含んだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 216,
+          "endSec": 226,
+          "speaker": "プロデューサー",
+          "target": "麻央委員",
+          "mentioned": "麻央委員",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "自分の説明が下手で悪のかっこよさが伝わらなかったと謝罪する",
+          "visualCue": "目を伏せて申し訳なそうな表情をする",
+          "tone": "反省しきりの丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 226,
+          "endSec": 239,
+          "speaker": "麻央",
+          "target": "プロデューサー",
+          "mentioned": "莉波、燕",
+          "scene": "教室",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "莉波には怒られ燕には笑われるなど散々だったと回想する",
+          "visualCue": "腕組みをして目を閉じ、不満そうな表情をする",
+          "tone": "やれやれといった様子の不満げな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "recollection",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 2,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:24:45+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "240": {
+      "startSec": 240,
+      "endSec": 300,
+      "clipStartSec": 237,
+      "clipEndSec": 303,
+      "coverage": [
+        {
+          "startSec": 240,
+          "endSec": 250,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 250,
+          "endSec": 260,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 260,
+          "endSec": 270,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 270,
+          "endSec": 280,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 280,
+          "endSec": 290,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 290,
+          "endSec": 300,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 240,
+          "endSec": 242,
+          "speaker": "麻央",
+          "target": "プロデューサー",
+          "mentioned": "雨夜",
+          "scene": "学校の教室・ダンスレッスン後",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "雨夜には怒られ、酒には笑われると愚痴をこぼす",
+          "visualCue": "腕組みをして目を伏せ、不満げに話す",
+          "tone": "困惑気味にぼそぼそと話す",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 242,
+          "endSec": 245,
+          "speaker": "プロデューサー",
+          "target": "麻央",
+          "mentioned": "雨夜",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "ヒールなカッコよさは雨夜本人に直接教えてもらおうと提案する",
+          "visualCue": "立ち姿で会話",
+          "tone": "落ち着いたトーンで提案する",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 245,
+          "endSec": 248,
+          "speaker": "麻央",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "プロデューサーの提案に渋々同意する",
+          "visualCue": "目を閉じ、観念したような表情",
+          "tone": "小さく肯定する",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "……はい。そうします。",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 249,
+          "endSec": 252,
+          "speaker": "麻央",
+          "target": "莉波",
+          "mentioned": "莉波",
+          "scene": "学校の教室・ジャージ姿",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "莉波に対してわざとぶつかったと非難する",
+          "visualCue": "ジャージ姿で不機嫌そうに詰め寄る",
+          "tone": "怒気を含んだ強い口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 252,
+          "endSec": 255,
+          "speaker": "莉波",
+          "target": "麻央",
+          "mentioned": "麻央",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "麻央こそ足をふんだだろうと怒りを返す",
+          "visualCue": "キャミソール姿で鋭い眼差しを向ける",
+          "tone": "言い返すような強い口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 255,
+          "endSec": 258,
+          "speaker": "麻央",
+          "target": "莉波",
+          "mentioned": "",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "言い合いに怒りの声を漏らす",
+          "visualCue": "歯ぎしりして怒りを露わにする",
+          "tone": "悔しげに声を震わせる",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 258,
+          "endSec": 260,
+          "speaker": "プロデューサー",
+          "target": "麻央",
+          "mentioned": "",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "楽しそうだと二人の様子に感想を言う",
+          "visualCue": "立ち姿で微笑む",
+          "tone": "余裕のある穏やかな声",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 260,
+          "endSec": 261,
+          "speaker": "麻央",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "どこが楽しそうなのかと聞き返す",
+          "visualCue": "腰に手を当てて不満そうにする",
+          "tone": "怪訝な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 261,
+          "endSec": 265,
+          "speaker": "莉波",
+          "target": "麻央",
+          "mentioned": "",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "このままでは埒が明かないため頭を冷やしに行くと告げる",
+          "visualCue": "教室の外へ歩き出す",
+          "tone": "呆れたような、あしらう口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 265,
+          "endSec": 269,
+          "speaker": "麻央",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "自分もクールダウンすると宣言する",
+          "visualCue": "目を閉じ、やれやれといった表情",
+          "tone": "淡々と語る",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 270,
+          "endSec": 273,
+          "speaker": "プロデューサー",
+          "target": "麻央",
+          "mentioned": "莉波",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "莉波とのレッスンはどうだったかと尋ねる",
+          "visualCue": "立ち姿で問いかける",
+          "tone": "穏やかに尋ねる",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 273,
+          "endSec": 278,
+          "speaker": "麻央",
+          "target": "プロデューサー",
+          "mentioned": "莉波",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "朝から喧嘩ばかりだとため息をつく",
+          "visualCue": "目を伏せて疲れた様子を見せる",
+          "tone": "呆れと疲労の滲む声",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 278,
+          "endSec": 280,
+          "speaker": "プロデューサー",
+          "target": "麻央",
+          "mentioned": "",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "ユニットとしての手応えを尋ねる",
+          "visualCue": "立ち姿で聞き返す",
+          "tone": "興味深そうなトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 280,
+          "endSec": 290,
+          "speaker": "麻央",
+          "target": "プロデューサー",
+          "mentioned": "莉波",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "莉波のパフォーマンスは圧倒的だと絶賛する",
+          "visualCue": "少し照れくさそうに、真剣な表情で語る",
+          "tone": "感嘆と熱意のこもった口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 290,
+          "endSec": 295,
+          "speaker": "麻央",
+          "target": "プロデューサー",
+          "mentioned": "莉波",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "アイドルとして自分が欲しかったものを莉波が全部持っていると語る",
+          "visualCue": "胸元に手を当てて真剣に話す",
+          "tone": "少し切なさを帯びたトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 295,
+          "endSec": 300,
+          "speaker": "麻央",
+          "target": "プロデューサー",
+          "mentioned": "莉波",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "莉波に追い付ければ最強のユニットになると意気込む",
+          "visualCue": "胸に手を当てて前を真っ直ぐ見据える",
+          "tone": "決意を込めた強い口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 2,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:25:18+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "300": {
+      "startSec": 300,
+      "endSec": 360,
+      "clipStartSec": 297,
+      "clipEndSec": 363,
+      "coverage": [
+        {
+          "startSec": 300,
+          "endSec": 310,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 310,
+          "endSec": 320,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 320,
+          "endSec": 330,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 330,
+          "endSec": 340,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 340,
+          "endSec": 350,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 350,
+          "endSec": 360,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 300,
+          "endSec": 306,
+          "speaker": "麻央",
+          "target": "プロデューサー",
+          "mentioned": "ツバメ、最強のユニット",
+          "scene": "アイドル活動の回想",
+          "location": "レッスンルーム",
+          "storyTime": "2年前",
+          "paraphrase": "ツバメと追いつけば最強のユニットになれると語る",
+          "visualCue": "腕を組んで自信ありげな表情から微笑む",
+          "tone": "落ち着いたトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 306,
+          "endSec": 309,
+          "speaker": "プロデューサー",
+          "target": "麻央",
+          "mentioned": "麻央の言葉",
+          "scene": "アイドル活動の回想",
+          "location": "レッスンルーム",
+          "storyTime": "2年前",
+          "paraphrase": "麻央の意見に同意する",
+          "visualCue": "立ち姿のまま台詞が表示される",
+          "tone": "真面目なトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "self",
+          "phrase": "俺もそう思います。",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 309,
+          "endSec": 317,
+          "speaker": "麻央",
+          "target": "プロデューサー",
+          "mentioned": "ツバメとステージに立つこと",
+          "scene": "アイドル活動の回想",
+          "location": "レッスンルーム",
+          "storyTime": "2年前",
+          "paraphrase": "ツバメとステージに並ぶことは思っていなかったと振り返る",
+          "visualCue": "頬に手を当てて少し照れくさそうにする",
+          "tone": "回想するようなトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "recollection",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 317,
+          "endSec": 324,
+          "speaker": "邦画",
+          "target": "お兄ちゃん",
+          "mentioned": "お兄ちゃんへの愛情",
+          "scene": "過去のレッスン風景",
+          "location": "レッスンルーム",
+          "storyTime": "2年前",
+          "paraphrase": "お兄ちゃんへの強い好意を歌詞に乗せて歌う",
+          "visualCue": "ステップを踏みながら元気よく踊る",
+          "tone": "アイドルソングの明るい歌声",
+          "uncertainty": "歌詞部分は会話内容の対象外",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 324,
+          "endSec": 330,
+          "speaker": "カナ",
+          "target": "お兄ちゃん",
+          "mentioned": "ラストのお兄ちゃん大好きコール",
+          "scene": "過去のレッスン風景",
+          "location": "レッスンルーム",
+          "storyTime": "2年前",
+          "paraphrase": "もっと腕を大きく振るよう指示する",
+          "visualCue": "腕を広げてポーズをとる",
+          "tone": "元気な指導のトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 330,
+          "endSec": 336,
+          "speaker": "邦画",
+          "target": "カナ",
+          "mentioned": "立ち位置の調整",
+          "scene": "過去のレッスン風景",
+          "location": "レッスンルーム",
+          "storyTime": "2年前",
+          "paraphrase": "立ち位置の調整を提案する",
+          "visualCue": "軽く微笑んでうなずく",
+          "tone": "穏やかなトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 336,
+          "endSec": 340,
+          "speaker": "3年生A",
+          "target": "邦画たち",
+          "mentioned": "レッスン室の予約",
+          "scene": "過去のレッスン風景",
+          "location": "レッスンルーム",
+          "storyTime": "2年前",
+          "paraphrase": "1年生がレッスン室を使っていることに気づく",
+          "visualCue": "驚いたような表情で立ち尽くす",
+          "tone": "軽い驚きのトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 340,
+          "endSec": 342,
+          "speaker": "3年生B",
+          "target": "3年生A",
+          "mentioned": "6時までの予約",
+          "scene": "過去のレッスン風景",
+          "location": "レッスンルーム",
+          "storyTime": "2年前",
+          "paraphrase": "6時まで予約済みであることを確認する",
+          "visualCue": "困ったように目を伏せる",
+          "tone": "確認するトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 342,
+          "endSec": 348,
+          "speaker": "3年生A",
+          "target": "邦画たち",
+          "mentioned": "自主レッスン",
+          "scene": "過去のレッスン風景",
+          "location": "レッスンルーム",
+          "storyTime": "2年前",
+          "paraphrase": "自主レッスンをしたいのでレッスン室を譲ってほしいと頼む",
+          "visualCue": "手を胸元に当ててお願いするポーズ",
+          "tone": "軽い調子のお願いのトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 348,
+          "endSec": 355,
+          "speaker": "カナ",
+          "target": "3年生Aたち",
+          "mentioned": "明後日のライブ",
+          "scene": "過去のレッスン風景",
+          "location": "レッスンルーム",
+          "storyTime": "2年前",
+          "paraphrase": "明後日がライブで、ユニット全員で合わせる最後のレッスンだと説明する",
+          "visualCue": "申し訳なさそうに両手を前で組む",
+          "tone": "恐縮したトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 355,
+          "endSec": 360,
+          "speaker": "3年生B",
+          "target": "邦画たち",
+          "mentioned": "1年生のライブ",
+          "scene": "過去のレッスン風景",
+          "location": "レッスンルーム",
+          "storyTime": "2年前",
+          "paraphrase": "1年生のライブなどお遊戯みたいなものだと言い放つ",
+          "visualCue": "冷めた目で腕を組む",
+          "tone": "見下すような冷たいトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 310,
+          "endSec": 320,
+          "reasons": [
+            "model_uncertainty"
+          ]
+        },
+        {
+          "startSec": 320,
+          "endSec": 330,
+          "reasons": [
+            "model_uncertainty"
+          ]
+        },
+        {
+          "startSec": 317,
+          "endSec": 324,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 324,
+          "endSec": 330,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 330,
+          "endSec": 336,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 336,
+          "endSec": 340,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 340,
+          "endSec": 342,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 342,
+          "endSec": 348,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 348,
+          "endSec": 355,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 355,
+          "endSec": 360,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:25:50+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "360": {
+      "startSec": 360,
+      "endSec": 420,
+      "clipStartSec": 357,
+      "clipEndSec": 423,
+      "coverage": [
+        {
+          "startSec": 360,
+          "endSec": 370,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 370,
+          "endSec": 380,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 380,
+          "endSec": 390,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 390,
+          "endSec": 400,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 400,
+          "endSec": 410,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 410,
+          "endSec": 420,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 360,
+          "endSec": 365,
+          "speaker": "莉波",
+          "target": "",
+          "mentioned": "1年生のライブ",
+          "scene": "学校の廊下/レッスン室前",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "1年生のライブなんてお遊びのようなものだと語る。",
+          "visualCue": "眉を下げて困惑気味に話す",
+          "tone": "諦めや蔑むようなニュアンスを含んだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 365,
+          "endSec": 371,
+          "speaker": "莉波",
+          "target": "",
+          "mentioned": "自分たち",
+          "scene": "学校の廊下/レッスン室前",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "遊びではない、自分たちはと否定しつつ言葉を詰まらせる。",
+          "visualCue": "俯き加減で胸元に手を当てる",
+          "tone": "言い淀みを含み、不満や反発を抑えるような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "hesitation",
+          "phrase": "……遊びじゃないです。私たちは—",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 371,
+          "endSec": 377,
+          "speaker": "麻央",
+          "target": "莉波たち先輩",
+          "mentioned": "レッスン室",
+          "scene": "学校の廊下/レッスン室前",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "1年生でも3年生でもレッスン室を使う権利は平等だと指摘する。",
+          "visualCue": "腕を組んで真っ直ぐ前を見据える",
+          "tone": "落ち着いた丁寧語で堂々と述べる口調",
+          "uncertainty": "一人称がボクであること",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 377,
+          "endSec": 382,
+          "speaker": "莉波",
+          "target": "麻央",
+          "mentioned": "麻央",
+          "scene": "学校の廊下/レッスン室前",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "麻央の名前を驚いた様子で呼ぶ。",
+          "visualCue": "驚いて目を見開く",
+          "tone": "動揺した高い声",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 382,
+          "endSec": 387,
+          "speaker": "麻央",
+          "target": "莉波たち先輩",
+          "mentioned": "先輩たちの声",
+          "scene": "学校の廊下/レッスン室前",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "先輩たちの声が廊下まで聞こえてきたと説明する。",
+          "visualCue": "微笑みを浮かべて話す",
+          "tone": "丁寧で少し皮肉めいた落ち着いた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 387,
+          "endSec": 390,
+          "speaker": "3年生A",
+          "target": "麻央",
+          "mentioned": "関係ない話",
+          "scene": "学校の廊下/レッスン室前",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "関係ないでしょ、口を挟まないでくれると突っぱねる。",
+          "visualCue": "目を細めて不快感を示す",
+          "tone": "冷たく突き放すような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 390,
+          "endSec": 397,
+          "speaker": "麻央",
+          "target": "3年生A",
+          "mentioned": "アイドル、ライブ、ファン",
+          "scene": "学校の廊下/レッスン室前",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "アイドルにとってライブは一期一会であり、ファンのために全力を尽くす場だと主張する。",
+          "visualCue": "真剣な表情で胸に手を当てる",
+          "tone": "信念を込めた強い口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 397,
+          "endSec": 401,
+          "speaker": "麻央",
+          "target": "3年生A",
+          "mentioned": "レッスンする機会",
+          "scene": "学校の廊下/レッスン室前",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "その機会を奪う権利は誰にもないと非難する。",
+          "visualCue": "真面目な視線を向ける",
+          "tone": "毅然とした説教口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 401,
+          "endSec": 404,
+          "speaker": "3年生A",
+          "target": "麻央",
+          "mentioned": "1年生",
+          "scene": "学校の廊下/レッスン室前",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "1年生のくせに生意気だと言い放つ。",
+          "visualCue": "不機嫌そうな顔つき",
+          "tone": "見下すような冷たい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 404,
+          "endSec": 410,
+          "speaker": "莉央",
+          "target": "3年生A",
+          "mentioned": "有村の言うこと",
+          "scene": "学校の廊下/レッスン室前",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "有村の言う通りルールは守るべきだと同調する。",
+          "visualCue": "腕を組んで凛とした表情で立つ",
+          "tone": "冷静で毅然とした口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 410,
+          "endSec": 412,
+          "speaker": "麻央",
+          "target": "莉央",
+          "mentioned": "莉央",
+          "scene": "学校の廊下/レッスン室前",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "莉央の名前を呼んで驚きを示す。",
+          "visualCue": "少し驚いたような表情になる",
+          "tone": "戸惑いを含んだ声",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 412,
+          "endSec": 420,
+          "speaker": "莉央",
+          "target": "3年生A",
+          "mentioned": "レッスン室、グラウンド、嵐",
+          "scene": "学校の廊下/レッスン室前",
+          "location": "校内",
+          "storyTime": "昼",
+          "paraphrase": "レッスン室が使えないならグラウンドでもいい、自分なら嵐の中でもレッスンできると豪語する。",
+          "visualCue": "自信に満ちた笑みを浮かべて腕を組む",
+          "tone": "尊大で挑発的な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 370,
+          "endSec": 380,
+          "reasons": [
+            "model_uncertainty"
+          ]
+        },
+        {
+          "startSec": 387,
+          "endSec": 390,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 401,
+          "endSec": 404,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 404,
+          "endSec": 410,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 412,
+          "endSec": 420,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:26:22+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "420": {
+      "startSec": 420,
+      "endSec": 480,
+      "clipStartSec": 417,
+      "clipEndSec": 483,
+      "coverage": [
+        {
+          "startSec": 420,
+          "endSec": 430,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 430,
+          "endSec": 440,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 440,
+          "endSec": 450,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 450,
+          "endSec": 460,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 460,
+          "endSec": 470,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 470,
+          "endSec": 480,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 421,
+          "endSec": 429,
+          "speaker": "篠克",
+          "target": "",
+          "mentioned": "",
+          "scene": "レッスンルーム",
+          "location": "レッスンルーム",
+          "storyTime": "レッスン前",
+          "paraphrase": "冷水を浴びて準備ができているか問う。",
+          "visualCue": "腕を組んで佇む",
+          "tone": "真剣な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 429,
+          "endSec": 434,
+          "speaker": "麻央",
+          "target": "篠克",
+          "mentioned": "自分",
+          "scene": "レッスンルーム",
+          "location": "レッスンルーム",
+          "storyTime": "レッスン前",
+          "paraphrase": "自分もクールダウンはバッチリだと答える。",
+          "visualCue": "笑顔で話す",
+          "tone": "明るく肯定する口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "self",
+          "phrase": "ボクも、クールダウンは",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 434,
+          "endSec": 438,
+          "speaker": "篠克",
+          "target": "麻央",
+          "mentioned": "レッスン",
+          "scene": "レッスンルーム",
+          "location": "レッスンルーム",
+          "storyTime": "レッスン前",
+          "paraphrase": "さあレッスンを始めようと促す。",
+          "visualCue": "右手を軽く握り締める",
+          "tone": "力強く前向きな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 438,
+          "endSec": 449,
+          "speaker": "麻央",
+          "target": "篠克",
+          "mentioned": "ステージの真ん中",
+          "scene": "レッスンルーム",
+          "location": "レッスンルーム",
+          "storyTime": "レッスン前",
+          "paraphrase": "ステージの真ん中で背中合わせに立つ演出を提案する。",
+          "visualCue": "思案顔で少し恥ずかしそうにする",
+          "tone": "落ち着いてアイデアを出す口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 449,
+          "endSec": 453,
+          "speaker": "篠克",
+          "target": "麻央",
+          "mentioned": "演出",
+          "scene": "レッスンルーム",
+          "location": "レッスンルーム",
+          "storyTime": "レッスン前",
+          "paraphrase": "面白い演出じゃないかと評価する。",
+          "visualCue": "腕を組んで感心した表情をする",
+          "tone": "納得しつつ楽しそうな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 453,
+          "endSec": 463,
+          "speaker": "麻央",
+          "target": "スタッフ",
+          "mentioned": "スポットライト",
+          "scene": "レッスンルーム",
+          "location": "レッスンルーム",
+          "storyTime": "レッスン前",
+          "paraphrase": "スポットライトを縦横無尽に照らせるかスタッフに尋ねる。",
+          "visualCue": "胸元に手を添えて質問する",
+          "tone": "丁寧で控えめな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 463,
+          "endSec": 467,
+          "speaker": "スタッフ",
+          "target": "麻央",
+          "mentioned": "",
+          "scene": "レッスンルーム",
+          "location": "レッスンルーム",
+          "storyTime": "レッスン前",
+          "paraphrase": "できると思うと答える。",
+          "visualCue": "立ち姿で返答",
+          "tone": "淡々と肯定する口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 467,
+          "endSec": 471,
+          "speaker": "麻央",
+          "target": "スタッフ",
+          "mentioned": "別の案",
+          "scene": "レッスンルーム",
+          "location": "レッスンルーム",
+          "storyTime": "レッスン前",
+          "paraphrase": "無理なら別の案を出そうとする。",
+          "visualCue": "少し恐縮した表情",
+          "tone": "恐縮しながら謝る口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 471,
+          "endSec": 475,
+          "speaker": "スタッフ",
+          "target": "麻央",
+          "mentioned": "アイデア",
+          "scene": "レッスンルーム",
+          "location": "レッスンルーム",
+          "storyTime": "レッスン前",
+          "paraphrase": "遠慮せずにどんどんアイデアを出してほしいと促す。",
+          "visualCue": "特になし",
+          "tone": "寛大で協力を促す口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 476,
+          "endSec": 480,
+          "speaker": "プロデューサー",
+          "target": "麻央",
+          "mentioned": "ステージ",
+          "scene": "レッスンルーム",
+          "location": "レッスンルーム",
+          "storyTime": "レッスン後",
+          "paraphrase": "本日はお疲れ様でしたと伝える。",
+          "visualCue": "会議机に座る姿",
+          "tone": "丁寧で感謝を伝える口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 421,
+          "endSec": 429,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 434,
+          "endSec": 438,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 449,
+          "endSec": 453,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 463,
+          "endSec": 467,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 471,
+          "endSec": 475,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:26:59+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "480": {
+      "startSec": 480,
+      "endSec": 540,
+      "clipStartSec": 477,
+      "clipEndSec": 543,
+      "coverage": [
+        {
+          "startSec": 480,
+          "endSec": 490,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 490,
+          "endSec": 500,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 500,
+          "endSec": 510,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 510,
+          "endSec": 520,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 520,
+          "endSec": 530,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 530,
+          "endSec": 540,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 480,
+          "endSec": 482,
+          "speaker": "プロデューサー",
+          "target": "有村麻央",
+          "mentioned": "有村麻央",
+          "scene": "オフィスの打ち合わせ",
+          "location": "オフィス",
+          "storyTime": "日中",
+          "paraphrase": "本番前の挨拶と最高のステージにしようと声をかける",
+          "visualCue": "正面を向き落ち着いた表情",
+          "tone": "丁寧で真摯な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "本日はありがとうございました。最高",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 484,
+          "endSec": 488,
+          "speaker": "スタッフ",
+          "target": "有村麻央",
+          "mentioned": "有村麻央",
+          "scene": "オフィスの打ち合わせ",
+          "location": "オフィス",
+          "storyTime": "日中",
+          "paraphrase": "任せてほしいと応じた上で、かつて子役をしていたか尋ねる",
+          "visualCue": "真剣に話を聞く姿勢",
+          "tone": "穏やかだが探るような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 488,
+          "endSec": 495,
+          "speaker": "麻央",
+          "target": "スタッフ",
+          "mentioned": "関西のCM",
+          "scene": "オフィスの打ち合わせ",
+          "location": "オフィス",
+          "storyTime": "日中",
+          "paraphrase": "動揺しつつ、関西でカステラのCMに出ていたことを認める",
+          "visualCue": "驚いたように少し目を伏せる",
+          "tone": "言い淀みながらも素直に認める口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 496,
+          "endSec": 502,
+          "speaker": "スタッフ",
+          "target": "麻央",
+          "mentioned": "麻央の過去の映像畑での経験",
+          "scene": "オフィスの打ち合わせ",
+          "location": "オフィス",
+          "storyTime": "日中",
+          "paraphrase": "納得し、映像畑からアイドルに転向したことに驚きを伝える",
+          "visualCue": "納得した表情でうなずく",
+          "tone": "感心したような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 503,
+          "endSec": 506,
+          "speaker": "スタッフ",
+          "target": "麻央",
+          "mentioned": "役者を目指すこと",
+          "scene": "オフィスの打ち合わせ",
+          "location": "オフィス",
+          "storyTime": "日中",
+          "paraphrase": "アイドル活動をしながら役者を目指すことを応援する",
+          "visualCue": "真面目な表情で激励する",
+          "tone": "励ますような温かい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 507,
+          "endSec": 514,
+          "speaker": "麻央",
+          "target": "スタッフ",
+          "mentioned": "有村麻央",
+          "scene": "オフィスの打ち合わせ",
+          "location": "オフィス",
+          "storyTime": "日中",
+          "paraphrase": "感謝を述べ、アイドルとして改めて自己紹介をする",
+          "visualCue": "胸元に手を当てて丁寧に頭を下げる",
+          "tone": "少し照れつつも真摯で礼儀正しい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 516,
+          "endSec": 519,
+          "speaker": "プロデューサー",
+          "target": "麻央",
+          "mentioned": "街出たこと",
+          "scene": "街の通り",
+          "location": "街頭",
+          "storyTime": "日中",
+          "paraphrase": "せっかく街に出たので少し羽を伸ばそうと提案する",
+          "visualCue": "屋外での立ち姿",
+          "tone": "気さくで軽い口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 519,
+          "endSec": 523,
+          "speaker": "麻央",
+          "target": "プロデューサー",
+          "mentioned": "時間の中途半端さ",
+          "scene": "街の通り",
+          "location": "街頭",
+          "storyTime": "日中",
+          "paraphrase": "時間が中途半端だと同意する",
+          "visualCue": "首をかしげて考え込むポーズ",
+          "tone": "日常的で自然な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 523,
+          "endSec": 528,
+          "speaker": "麻央",
+          "target": "プロデューサー",
+          "mentioned": "映画鑑賞",
+          "scene": "街の通り",
+          "location": "街頭",
+          "storyTime": "日中",
+          "paraphrase": "楽曲の参考になりそうな映画をチェックしていたと語る",
+          "visualCue": "腕を組んで前を向く",
+          "tone": "熱心で前向きな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 529,
+          "endSec": 533,
+          "speaker": "麻央",
+          "target": "プロデューサー",
+          "mentioned": "映画の選択",
+          "scene": "街の通り",
+          "location": "街頭",
+          "storyTime": "日中",
+          "paraphrase": "プロデューサーのお勧めなら間違いないと賛成する",
+          "visualCue": "笑顔でうなずく",
+          "tone": "信頼を寄せる穏やかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 535,
+          "endSec": 538,
+          "speaker": "麻央",
+          "target": "プロデューサー",
+          "mentioned": "任侠映画",
+          "scene": "街の通り",
+          "location": "街頭",
+          "storyTime": "日中",
+          "paraphrase": "提示された映画が任侠映画であることに気づき驚く",
+          "visualCue": "戸惑い、困惑した表情に変わる",
+          "tone": "驚きと呆れが入り混じった口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 484,
+          "endSec": 488,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 496,
+          "endSec": 502,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 503,
+          "endSec": 506,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:27:30+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "540": {
+      "startSec": 540,
+      "endSec": 600,
+      "clipStartSec": 537,
+      "clipEndSec": 603,
+      "coverage": [
+        {
+          "startSec": 540,
+          "endSec": 550,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 550,
+          "endSec": 560,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 560,
+          "endSec": 570,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 570,
+          "endSec": 580,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 580,
+          "endSec": 590,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 590,
+          "endSec": 600,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 541,
+          "endSec": 546,
+          "speaker": "篠央",
+          "target": "プロデューサー",
+          "mentioned": "任侠映画",
+          "scene": "映画館内",
+          "location": "映画館",
+          "storyTime": "夕方",
+          "paraphrase": "見ている映画が任侠映画ではないかと尋ねる",
+          "visualCue": "首をかしげ少し困惑した表情",
+          "tone": "疑問を投げかけるような落ち着いた声",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "self",
+          "phrase": "……燕、これ、任侠映画じゃない？",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 548,
+          "endSec": 551,
+          "speaker": "燕",
+          "target": "篠央",
+          "mentioned": "パンフレット",
+          "scene": "映画館内",
+          "location": "映画館",
+          "storyTime": "夕方",
+          "paraphrase": "似たようなものだと答えパンフレットの面白さを語る",
+          "visualCue": "微笑みながら前を向く",
+          "tone": "自信ありげに勧める口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 552,
+          "endSec": 559,
+          "speaker": "篠央",
+          "target": "燕",
+          "mentioned": "有名な役者",
+          "scene": "映画館内",
+          "location": "映画館",
+          "storyTime": "夕方",
+          "paraphrase": "確かに有名な役者が出ていると同意する",
+          "visualCue": "目を伏せて考え込む表情",
+          "tone": "言い淀みを含んだ納得の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 561,
+          "endSec": 567,
+          "speaker": "燕",
+          "target": "篠央",
+          "mentioned": "ラストの抗争のシーン",
+          "scene": "映画館内",
+          "location": "映画館",
+          "storyTime": "夕方",
+          "paraphrase": "ラストの抗争シーンが感動的だったと感想を言う",
+          "visualCue": "目を閉じて感慨深げに微笑む",
+          "tone": "熱心に感動を伝える口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 568,
+          "endSec": 573,
+          "speaker": "篠央",
+          "target": "燕",
+          "mentioned": "任侠映画",
+          "scene": "屋外の街並み",
+          "location": "街中",
+          "storyTime": "夕方",
+          "paraphrase": "コテコテの任侠映画だったが良かったと振り返る",
+          "visualCue": "腕組みをして穏やかな表情で佇む",
+          "tone": "リラックスした肯定的な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 576,
+          "endSec": 581,
+          "speaker": "燕",
+          "target": "篠央",
+          "mentioned": "自分たちの楽曲",
+          "scene": "屋外の街並み",
+          "location": "街中",
+          "storyTime": "夕方",
+          "paraphrase": "自分たちの楽曲にも通じるところがあったと語る",
+          "visualCue": "腕を組んで納得した表情",
+          "tone": "真面目で誇らしげな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 584,
+          "endSec": 589,
+          "speaker": "燕",
+          "target": "篠央",
+          "mentioned": "子役の役者",
+          "scene": "屋外の街並み",
+          "location": "街中",
+          "storyTime": "夕方",
+          "paraphrase": "スタッフロールを熱心に見入っていた理由を問う",
+          "visualCue": "少し首を傾げて疑問を向ける表情",
+          "tone": "相手の様子を気に掛ける口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 595,
+          "endSec": 599,
+          "speaker": "篠央",
+          "target": "燕",
+          "mentioned": "昔の劇団",
+          "scene": "屋外の街並み",
+          "location": "街中",
+          "storyTime": "夕方",
+          "paraphrase": "昔同じ劇団で子役をしていた子が出演していたと明かす",
+          "visualCue": "少し言い淀みながら考え込む仕草",
+          "tone": "気恥ずかしさと懐かしさを混じえた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 541,
+          "endSec": 546,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 552,
+          "endSec": 559,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 568,
+          "endSec": 573,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 595,
+          "endSec": 599,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:28:14+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "600": {
+      "startSec": 600,
+      "endSec": 647,
+      "clipStartSec": 597,
+      "clipEndSec": 647,
+      "coverage": [
+        {
+          "startSec": 600,
+          "endSec": 610,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 610,
+          "endSec": 620,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 620,
+          "endSec": 630,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 630,
+          "endSec": 640,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 640,
+          "endSec": 647,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 600,
+          "endSec": 610,
+          "speaker": "篠央",
+          "target": "",
+          "mentioned": "かつて同じ劇団で子役をしていたライバル",
+          "scene": "屋外の街並みで立ち話をしている場面",
+          "location": "街頭",
+          "storyTime": "日中",
+          "paraphrase": "昔、自分と同じ劇団で子役をしており、子供心に意識していたライバルがいたと話す。",
+          "visualCue": "腕組みをして目を閉じ、やや照れくさそうな表情をする",
+          "tone": "回想するようにゆっくりとした口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "recollection",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 610,
+          "endSec": 620,
+          "speaker": "篠央",
+          "target": "プロデューサー",
+          "mentioned": "別の世界で頑張るかつてのライバル",
+          "scene": "屋外の街並みで会話を続ける場面",
+          "location": "街頭",
+          "storyTime": "日中",
+          "paraphrase": "気にならないといえば嘘になるが、違う世界で頑張る彼女から勇気をもらったと語る。",
+          "visualCue": "腕組みを解き、手を胸元に添えて話す",
+          "tone": "少し含みを持たせつつ、前向きに語る口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 620,
+          "endSec": 630,
+          "speaker": "篠央",
+          "target": "プロデューサー",
+          "mentioned": "自分が今立っている場所",
+          "scene": "屋外の街並みで自分の気持ちを伝える場面",
+          "location": "街頭",
+          "storyTime": "日中",
+          "paraphrase": "今自分が立っている輝きたい場所はここにあるのだと伝える。",
+          "visualCue": "目を閉じて落ち着いた表情でまっすぐ話す",
+          "tone": "決意を込めた真剣な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "self",
+          "phrase": "今、ボクが立っている場所は、",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 630,
+          "endSec": 640,
+          "speaker": "プロデューサー",
+          "target": "有村",
+          "mentioned": "最高のステージ",
+          "scene": "屋外の街並みでプロデューサーが返答する場面",
+          "location": "街頭",
+          "storyTime": "日中",
+          "paraphrase": "有村に最高のステージを見せようと力強く声をかける。",
+          "visualCue": "目を閉じ、穏やかに微笑みながら話す",
+          "tone": "力強く、相手を導くような温かい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 640,
+          "endSec": 647,
+          "speaker": "篠央",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサーの言葉",
+          "scene": "屋外の街並みでプロデューサーの言葉に相槌を打つ場面",
+          "location": "街頭",
+          "storyTime": "日中",
+          "paraphrase": "プロデューサーの言葉に短く同意の返事をする。",
+          "visualCue": "穏やかな笑みを浮かべて小さく頷く",
+          "tone": "落ち着いた納得の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 610,
+          "endSec": 620,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 620,
+          "endSec": 630,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 640,
+          "endSec": 647,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:28:50+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    }
+  },
+  "status": "partial",
+  "updatedAt": "2026-12-28T00:28:56+00:00",
+  "gaps": [
+    {
+      "startSec": 310,
+      "endSec": 320,
+      "reasons": [
+        "model_uncertainty"
+      ]
+    },
+    {
+      "startSec": 317,
+      "endSec": 324,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 320,
+      "endSec": 330,
+      "reasons": [
+        "model_uncertainty"
+      ]
+    },
+    {
+      "startSec": 324,
+      "endSec": 330,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 330,
+      "endSec": 336,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 336,
+      "endSec": 340,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 340,
+      "endSec": 342,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 342,
+      "endSec": 348,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 348,
+      "endSec": 355,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 355,
+      "endSec": 360,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 370,
+      "endSec": 380,
+      "reasons": [
+        "model_uncertainty"
+      ]
+    },
+    {
+      "startSec": 387,
+      "endSec": 390,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 401,
+      "endSec": 404,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 404,
+      "endSec": 410,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 412,
+      "endSec": 420,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 421,
+      "endSec": 429,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 434,
+      "endSec": 438,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 449,
+      "endSec": 453,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 463,
+      "endSec": 467,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 471,
+      "endSec": 475,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 484,
+      "endSec": 488,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 496,
+      "endSec": 502,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 503,
+      "endSec": 506,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 541,
+      "endSec": 546,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 552,
+      "endSec": 559,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 568,
+      "endSec": 573,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 595,
+      "endSec": 599,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 610,
+      "endSec": 620,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 620,
+      "endSec": 630,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 640,
+      "endSec": 647,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    }
+  ],
+  "processedSeconds": 647
+}

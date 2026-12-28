@@ -1,0 +1,2423 @@
+{
+  "schemaVersion": 1,
+  "videoId": "qQsCOxLRG8I",
+  "title": "【標】月村手毬  楽曲コミュまとめ【学マス】",
+  "durationSeconds": 522,
+  "category": "music",
+  "url": "https://www.youtube.com/watch?v=qQsCOxLRG8I",
+  "model": "gemini-3.5-flash-lite",
+  "parserVersion": "2026-12-28-v4",
+  "windows": {
+    "0": {
+      "startSec": 0,
+      "endSec": 60,
+      "clipStartSec": 0,
+      "clipEndSec": 63,
+      "coverage": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 5,
+          "endSec": 10,
+          "speaker": "手紙",
+          "target": "プロデューサー",
+          "mentioned": "月村手紙",
+          "scene": "教室",
+          "location": "学校の教室",
+          "storyTime": "日中",
+          "paraphrase": "プロデューサーへ一番星の月村手紙が来たと告げる。",
+          "visualCue": "制服姿の生徒が明るい表情で話している",
+          "tone": "明るく親しげな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "address",
+          "phrase": "プロデューサー！一番星、月村手紙が来ましたよ！",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 12,
+          "endSec": 16,
+          "speaker": "プロデューサー",
+          "target": "月村手紙",
+          "mentioned": "月村手紙",
+          "scene": "教室",
+          "location": "学校の教室",
+          "storyTime": "日中",
+          "paraphrase": "最近調子に乗っているようだと月村に伝える。",
+          "visualCue": "教室の背景にテキストウィンドウが表示されている",
+          "tone": "落ち着いた諭すような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 16,
+          "endSec": 22,
+          "speaker": "手紙",
+          "target": "プロデューサー",
+          "mentioned": "一番星",
+          "scene": "教室",
+          "location": "学校の教室",
+          "storyTime": "日中",
+          "paraphrase": "なぜ不機嫌なのか、自分は一番星のはずだと疑問を呈する。",
+          "visualCue": "指をあてて考え込むような表情を見せる",
+          "tone": "不満げで少し探るような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 22,
+          "endSec": 28,
+          "speaker": "プロデューサー",
+          "target": "月村手紙",
+          "mentioned": "月村手紙",
+          "scene": "教室",
+          "location": "学校の教室",
+          "storyTime": "日中",
+          "paraphrase": "それは分かっているがだからこそ振る舞いに気を付けるべきだと返す。",
+          "visualCue": "テキストウィンドウに会話が表示されている",
+          "tone": "指導するような落ち着いた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 28,
+          "endSec": 47,
+          "speaker": "手紙",
+          "target": "プロデューサー",
+          "mentioned": "月村手紙",
+          "scene": "教室",
+          "location": "学校の教室",
+          "storyTime": "日中",
+          "paraphrase": "そんなことは分かっており、一番星らしく道中も歩いてきたしみんなも自分に注目していたと主張する。",
+          "visualCue": "両手を合わせて誇らしげな仕草をする",
+          "tone": "自信満々で主張する口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 47,
+          "endSec": 56,
+          "speaker": "手紙",
+          "target": "プロデューサー",
+          "mentioned": "一番星",
+          "scene": "教室",
+          "location": "学校の教室",
+          "storyTime": "日中",
+          "paraphrase": "一番星ともなるとスーパースターの光が出ちゃうのかなと想像する。",
+          "visualCue": "目を閉じてにこやかな表情をする",
+          "tone": "得意げでおどけた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 56,
+          "endSec": 60,
+          "speaker": "手紙",
+          "target": "プロデューサー",
+          "mentioned": "一番星",
+          "scene": "教室",
+          "location": "学校の教室",
+          "storyTime": "日中",
+          "paraphrase": "一番星のおでこをつつき返されたことに言及する。",
+          "visualCue": "驚いたように目を見開く",
+          "tone": "不意を突かれたような驚きの口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 5,
+          "endSec": 10,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 16,
+          "endSec": 22,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 28,
+          "endSec": 47,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 47,
+          "endSec": 56,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 56,
+          "endSec": 60,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:10:35+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "60": {
+      "startSec": 60,
+      "endSec": 120,
+      "clipStartSec": 57,
+      "clipEndSec": 123,
+      "coverage": [
+        {
+          "startSec": 60,
+          "endSec": 70,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 70,
+          "endSec": 80,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 80,
+          "endSec": 90,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 90,
+          "endSec": 100,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 100,
+          "endSec": 110,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 110,
+          "endSec": 120,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 60,
+          "endSec": 65,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "日中",
+          "paraphrase": "相手に額をつつかれたことへの不満を述べている",
+          "visualCue": "眉をひそめて不満そうな表情",
+          "tone": "不満げで少しトゲのある口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "ーいたっ。ぶ、「一番星」",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 65,
+          "endSec": 72,
+          "speaker": "プロデューサー",
+          "target": "手毬",
+          "mentioned": "",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "日中",
+          "paraphrase": "手毬が何度も「一番星」と言及していることを指摘している",
+          "visualCue": "立ち姿で台詞を進める",
+          "tone": "落ち着いた丁寧なトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 72,
+          "endSec": 79,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "日中",
+          "paraphrase": "自慢ではなく事実であると主張している",
+          "visualCue": "腕組みをして自信ありげなポーズ",
+          "tone": "やや強気で誇らしげな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 79,
+          "endSec": 86,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "日中",
+          "paraphrase": "自分が学園一のトップアイドルであると語る",
+          "visualCue": "手を組んで真面目な顔立ち",
+          "tone": "自信に満ちた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 86,
+          "endSec": 92,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "日中",
+          "paraphrase": "相手に突っつかれて慌てる様子を見せている",
+          "visualCue": "驚いた表情で身を引く",
+          "tone": "慌てて焦った声",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 92,
+          "endSec": 98,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "日中",
+          "paraphrase": "何をするのかと戸惑いと怒り混じりに問い詰めている",
+          "visualCue": "両手を握りしめて怒ったようなポーズ",
+          "tone": "動揺と不満が混ざった口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 98,
+          "endSec": 102,
+          "speaker": "プロデューサー",
+          "target": "手毬",
+          "mentioned": "",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "日中",
+          "paraphrase": "手毬の最近の評判について切り出そうとしている",
+          "visualCue": "真剣な表情",
+          "tone": "冷静で淡々とした口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 102,
+          "endSec": 109,
+          "speaker": "匿名希望のアイドル",
+          "target": "ことね",
+          "mentioned": "手毬",
+          "scene": "別の場所での噂話",
+          "location": "不明",
+          "storyTime": "不明",
+          "paraphrase": "新しい一番星の話題にウットリしている様子",
+          "visualCue": "髪を三つ編みにした人物のアップ",
+          "tone": "感心したような浮かれた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 109,
+          "endSec": 113,
+          "speaker": "匿名希望のアイドル",
+          "target": "ことね",
+          "mentioned": "ことね",
+          "scene": "別の場所での噂話",
+          "location": "不明",
+          "storyTime": "不明",
+          "paraphrase": "ことねに対して軽率な発言を制止している",
+          "visualCue": "制服姿の人物が胸元を押さえるポーズ",
+          "tone": "たしなめるような慌てた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 113,
+          "endSec": 120,
+          "speaker": "匿名希望のアイドル",
+          "target": "ことね",
+          "mentioned": "ことね",
+          "scene": "別の場所での噂話",
+          "location": "不明",
+          "storyTime": "不明",
+          "paraphrase": "ことねがライブの時に一番感動して泣いていたと暴露している",
+          "visualCue": "白いブラウス姿の人物が腕を組む",
+          "tone": "暴露するような楽しげな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 102,
+          "endSec": 109,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 109,
+          "endSec": 113,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 113,
+          "endSec": 120,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:11:13+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "120": {
+      "startSec": 120,
+      "endSec": 180,
+      "clipStartSec": 117,
+      "clipEndSec": 183,
+      "coverage": [
+        {
+          "startSec": 120,
+          "endSec": 130,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 130,
+          "endSec": 140,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 140,
+          "endSec": 150,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 150,
+          "endSec": 160,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 160,
+          "endSec": 170,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 170,
+          "endSec": 180,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 122,
+          "endSec": 127,
+          "speaker": "篠澤広",
+          "target": "プロデューサー",
+          "mentioned": "手毬",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "手毬が一番星になったことについて不満を述べている",
+          "visualCue": "腕組みをして不機嫌そうに立つ",
+          "tone": "不満げで拗ねた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "ぜんぜん匿名希望じゃない……！",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 127,
+          "endSec": 129,
+          "speaker": "プロデューサー",
+          "target": "篠澤広",
+          "mentioned": "篠澤広の声",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "手毬の様子について言及している",
+          "visualCue": "画面にプロデューサーの文字",
+          "tone": "落ち着いた語りかけ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 132,
+          "endSec": 137,
+          "speaker": "佑芽",
+          "target": "プロデューサー",
+          "mentioned": "手毬ちゃん",
+          "scene": "カフェテリア",
+          "location": "学内カフェ",
+          "storyTime": "日中",
+          "paraphrase": "最近の手毬ちゃんが可愛いと話題にしている",
+          "visualCue": "体を揺らしながら嬉しそうに話す",
+          "tone": "明るく弾んだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 137,
+          "endSec": 144,
+          "speaker": "広",
+          "target": "プロデューサー",
+          "mentioned": "手毬",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "手毬が一番星になったことが嬉しいのだろうと述べる",
+          "visualCue": "少し照れたような表情で話す",
+          "tone": "落ち着いたトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 145,
+          "endSec": 149,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "会話の様子",
+          "scene": "学内ラウンジ",
+          "location": "ラウンジ",
+          "storyTime": "日中",
+          "paraphrase": "微笑ましい様子を見守っている",
+          "visualCue": "手を合わせて微笑む",
+          "tone": "穏やかで甘い口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 150,
+          "endSec": 156,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "自分への評価",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "自分の噂をされていたことに驚き照れている",
+          "visualCue": "頭を抱えて動揺している",
+          "tone": "パニック気味の大きな声",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 156,
+          "endSec": 161,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサーの行動",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "プロデューサーがなぜそんなことを知っているのか問いただす",
+          "visualCue": "両手で髪を押さえながら少し怒った表情",
+          "tone": "問い詰めるような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 162,
+          "endSec": 170,
+          "speaker": "美鈴",
+          "target": "プロデューサー",
+          "mentioned": "まりちゃん",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "まりちゃんのお話をしていたのかと尋ねている",
+          "visualCue": "手を組んで穏やかに微笑む",
+          "tone": "丁寧で穏やかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 170,
+          "endSec": 180,
+          "reasons": [
+            "dialogue_without_evidence"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:11:57+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "180": {
+      "startSec": 180,
+      "endSec": 240,
+      "clipStartSec": 177,
+      "clipEndSec": 243,
+      "coverage": [
+        {
+          "startSec": 180,
+          "endSec": 190,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 190,
+          "endSec": 200,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 200,
+          "endSec": 210,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 210,
+          "endSec": 220,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 220,
+          "endSec": 230,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 230,
+          "endSec": 240,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 180,
+          "endSec": 185,
+          "speaker": "美鈴",
+          "target": "まりちゃん",
+          "mentioned": "まりちゃん",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "まりちゃんについての話をしていたのか尋ね、自分にも話してほしいと微笑む",
+          "visualCue": "笑顔で両手を組む",
+          "tone": "親しげで柔らかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "まぁ……まりちゃんのお話を",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 185,
+          "endSec": 192,
+          "speaker": "美鈴",
+          "target": "まりちゃん",
+          "mentioned": "まりちゃん",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "最近のまりちゃんについて、含みを持たせた笑い声混じりで話し始める",
+          "visualCue": "目を細めて笑う",
+          "tone": "からかうような笑い声混じり",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 193,
+          "endSec": 197,
+          "speaker": "プロデューサー",
+          "target": "美鈴",
+          "mentioned": "一番星",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "噂をして話を広げている者がいると告げる",
+          "visualCue": "真剣な表情で腕を組む",
+          "tone": "落ち着いた真面目な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 197,
+          "endSec": 200,
+          "speaker": "プロデューサー",
+          "target": "美鈴",
+          "mentioned": "一番星",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "さらに「一番星」の評判を調べてくれる協力者がいると続ける",
+          "visualCue": "腕を組んで佇む",
+          "tone": "淡々とした説明口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 200,
+          "endSec": 204,
+          "speaker": "手毬",
+          "target": "美鈴",
+          "mentioned": "美鈴",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "どちらも美鈴であると不満げに指摘し声を荒げる",
+          "visualCue": "腰に手を当てて怒った表情をする",
+          "tone": "不満げで感情的な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 204,
+          "endSec": 209,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "一番星",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "「一番星」月村手毬のイメージについて言及する",
+          "visualCue": "腕を組んで少し視線を落とす",
+          "tone": "困惑交じりの苦い口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 209,
+          "endSec": 213,
+          "speaker": "プロデューサー",
+          "target": "手毬",
+          "mentioned": "一番星",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "「一番星」になったものの問題が山積みだと語る",
+          "visualCue": "立ち姿で話す",
+          "tone": "冷静で諭すような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 213,
+          "endSec": 216,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "一番星",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "自分の失態でその価値を下げることは許されないと力強く語る",
+          "visualCue": "両手を握りしめて決意を示す表情をする",
+          "tone": "真剣で強い決意を示す口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 217,
+          "endSec": 222,
+          "speaker": "プロデューサー",
+          "target": "手毬",
+          "mentioned": "一番星",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "新「一番星」月村手毬のイメージアップをしようと提案する",
+          "visualCue": "真面目な表情で話す",
+          "tone": "穏やかだが確固たる提案の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 222,
+          "endSec": 228,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "初星学園",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "「一番星」は初星学園の顔であり全アイドルの憧れであると語る",
+          "visualCue": "両手を胸の前で組んで真剣に話す",
+          "tone": "誇らしさと緊張感のある口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 228,
+          "endSec": 233,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "自分",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "自分のせいで「一番星」の価値を落とすことは絶対に許されないと決意を述べる",
+          "visualCue": "厳しい表情で目を伏せる",
+          "tone": "厳しく自分を律する口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 233,
+          "endSec": 239,
+          "speaker": "プロデューサー",
+          "target": "手毬",
+          "mentioned": "一番星",
+          "scene": "教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "手毬が重い責任をよく分かっていると認め、一番星として対処していこうと促す",
+          "visualCue": "落ち着いた面持ちで頷く",
+          "tone": "納得と信頼を込めた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 2,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:12:41+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "240": {
+      "startSec": 240,
+      "endSec": 300,
+      "clipStartSec": 237,
+      "clipEndSec": 303,
+      "coverage": [
+        {
+          "startSec": 240,
+          "endSec": 250,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 250,
+          "endSec": 260,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 260,
+          "endSec": 270,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 270,
+          "endSec": 280,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 280,
+          "endSec": 290,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 290,
+          "endSec": 300,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 240,
+          "endSec": 244,
+          "speaker": "プロデューサー",
+          "target": "手毬",
+          "mentioned": "責任",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "昼",
+          "paraphrase": "プロデューサーが手毬に対し、重い責任があることについて言及している。",
+          "visualCue": "真剣な表情のプロデューサーと話し合う手毬の立ち絵",
+          "tone": "真面目な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "その通り。我々には重い責任がある。",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 244,
+          "endSec": 247,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "一番星",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "昼",
+          "paraphrase": "手毬が自分が一番星なのだから当然であると自信ありげに述べている。",
+          "visualCue": "腕組みをして微笑む手毬",
+          "tone": "自信満々な口調",
+          "uncertainty": "一番星の表記についてルビやゲーム内固有の固有名詞のニュアンスが含まれる",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 247,
+          "endSec": 250,
+          "speaker": "プロデューサー",
+          "target": "手毬",
+          "mentioned": "一番星の証",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "昼",
+          "paraphrase": "プロデューサーが手毬に「一番星の証」はどうしたのかと尋ねている。",
+          "visualCue": "腕組みを解いて考え込むような仕草の手毬",
+          "tone": "問いかけるような落ち着いた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 250,
+          "endSec": 255,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "一番星の証",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "昼",
+          "paraphrase": "手毬がプロデューサーの質問に対して胸元をまさぐりつつ応じようとしている。",
+          "visualCue": "胸元に手をやりながら困惑気味の表情を見せる手毬",
+          "tone": "焦りを含んだ言い淀みのある口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 255,
+          "endSec": 260,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "一番星の証",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "昼",
+          "paraphrase": "手毬が一番星の証が無くなっていることに気づき、パニックになってプロデューサーにどうしようと縋っている。",
+          "visualCue": "青ざめて目をうるませ、両手を握りしめて狼狽する手毬",
+          "tone": "慌てふためく叫び声のような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 260,
+          "endSec": 265,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "一番星の証",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "昼",
+          "paraphrase": "手毬が一番星の証をなくしたと頭を抱えて取り乱している。",
+          "visualCue": "両手で頭を抱え、涙を浮かべて取り乱す手毬",
+          "tone": "泣き叫ぶような焦燥感のある口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 265,
+          "endSec": 269,
+          "speaker": "プロデューサー",
+          "target": "手毬",
+          "mentioned": "一番星の証",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "昼",
+          "paraphrase": "プロデューサーが「ここにある」と冷静に手毬に告げている。",
+          "visualCue": "慌てる手毬を見守りつつ話す立ち絵",
+          "tone": "落ち着いた諭すような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 269,
+          "endSec": 274,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "一番星の証",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "昼",
+          "paraphrase": "手毬が本当にあることに安堵して息をついている。",
+          "visualCue": "ホッとした表情で目を閉じ、脱力する手毬",
+          "tone": "安堵のため息交じりの口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 274,
+          "endSec": 279,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "一番星の証",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "昼",
+          "paraphrase": "手毬が、なぜプロデューサーがそれを自分が持っているのかと不審に思って尋ねている。",
+          "visualCue": "怪訝そうな表情でじっと見つめる手毬",
+          "tone": "疑問を投げかける少し不満げな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 279,
+          "endSec": 282,
+          "speaker": "プロデューサー",
+          "target": "手毬",
+          "mentioned": "一番星の証",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "昼",
+          "paraphrase": "プロデューサーが、手毬が部屋に忘れていたので預かったと説明している。",
+          "visualCue": "冷静な表情の立ち絵",
+          "tone": "淡々と事実を告げる口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 282,
+          "endSec": 288,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "注目",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "昼",
+          "paraphrase": "手毬が、今日みんなが自分に注目していたのはこれのせいかと推測している。",
+          "visualCue": "人差し指を口元にあてて考え込む手毬",
+          "tone": "合点がいったような探るような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 288,
+          "endSec": 294,
+          "speaker": "プロデューサー",
+          "target": "手毬",
+          "mentioned": "一番星の証",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "昼",
+          "paraphrase": "プロデューサーが、証をつけずに学内を歩いていればいい宣伝になったと茶化すように語っている。",
+          "visualCue": "優しく微笑むような立ち絵",
+          "tone": "皮肉混じりの落ち着いた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 294,
+          "endSec": 300,
+          "speaker": "プロデューサー",
+          "target": "手毬",
+          "mentioned": "心構え",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "昼",
+          "paraphrase": "プロデューサーがいい気になっていないで気を引き締めるよう注意している。",
+          "visualCue": "真面目な表情で手毬を見つめる立ち絵",
+          "tone": "諭すような指導的な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 240,
+          "endSec": 250,
+          "reasons": [
+            "model_uncertainty"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:13:19+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "300": {
+      "startSec": 300,
+      "endSec": 360,
+      "clipStartSec": 297,
+      "clipEndSec": 363,
+      "coverage": [
+        {
+          "startSec": 300,
+          "endSec": 310,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 310,
+          "endSec": 320,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 320,
+          "endSec": 330,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 330,
+          "endSec": 340,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 340,
+          "endSec": 350,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 350,
+          "endSec": 360,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 301,
+          "endSec": 305,
+          "speaker": "プロデューサー",
+          "target": "手毬",
+          "mentioned": "",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "昼",
+          "paraphrase": "首席を狙う立場になったのだから気が緩んでいると指摘する",
+          "visualCue": "目を閉じている",
+          "tone": "落ち着いた丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "いい気になったようですね",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 305,
+          "endSec": 308,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "昼",
+          "paraphrase": "もし本当になくしていたら大変なことになると返答する",
+          "visualCue": "真剣な表情",
+          "tone": "真面目な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 308,
+          "endSec": 310,
+          "speaker": "プロデューサー",
+          "target": "手毬",
+          "mentioned": "",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "昼",
+          "paraphrase": "改めて巻き返していこうと促す",
+          "visualCue": "腕組み",
+          "tone": "諭すような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 310,
+          "endSec": 314,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "昼",
+          "paraphrase": "どうするのか尋ねる",
+          "visualCue": "マイクのようなものを手に持っている",
+          "tone": "疑問を投げかける口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 314,
+          "endSec": 318,
+          "speaker": "プロデューサー",
+          "target": "手毬",
+          "mentioned": "月村手毬",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "昼",
+          "paraphrase": "月村手毬のプロデューサーとして、どれだけ防衛策を講じても完璧には防げないと伝える",
+          "visualCue": "腕組み",
+          "tone": "厳しい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 318,
+          "endSec": 321,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "昼",
+          "paraphrase": "驚いた様子でどうするのかと問い返す",
+          "visualCue": "両手を握りしめる",
+          "tone": "動揺した口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 321,
+          "endSec": 325,
+          "speaker": "プロデューサー",
+          "target": "手毬",
+          "mentioned": "一番星",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "昼",
+          "paraphrase": "全校生徒の記憶を定期的にリセットし新しい一番星への歌を維持すると述べる",
+          "visualCue": "真剣な表情",
+          "tone": "淡々とした口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 325,
+          "endSec": 330,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "昼",
+          "paraphrase": "わけのわからないことを言い出したと具体的に説明を求める",
+          "visualCue": "少し困惑した表情",
+          "tone": "不審がる口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 330,
+          "endSec": 334,
+          "speaker": "プロデューサー",
+          "target": "手毬",
+          "mentioned": "",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "昼",
+          "paraphrase": "みんなの前で素晴らしいライブをして悪評を吹き飛ばそうと提案する",
+          "visualCue": "腕組み",
+          "tone": "前向きな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 334,
+          "endSec": 338,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "昼",
+          "paraphrase": "いつも通りではないかと問いかける",
+          "visualCue": "胸に手を当てている",
+          "tone": "疑問を交えた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 338,
+          "endSec": 344,
+          "speaker": "プロデューサー",
+          "target": "手毬",
+          "mentioned": "月村手毬",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "昼",
+          "paraphrase": "月村手毬のファンもプロデューサーもそれを期待していると話す",
+          "visualCue": "腕組み",
+          "tone": "期待を込めた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 344,
+          "endSec": 348,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "昼",
+          "paraphrase": "みんなに改めてどうして自分が一番星と呼ばれるのか思い出してもらうと返す",
+          "visualCue": "真剣な表情",
+          "tone": "決意を持った口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 348,
+          "endSec": 353,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "昼",
+          "paraphrase": "どうして自分が一番星と呼ばれるのかを思い出させると宣言する",
+          "visualCue": "真剣な表情",
+          "tone": "強い意志を持った口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 353,
+          "endSec": 360,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "教室での会話",
+          "location": "学校の教室",
+          "storyTime": "昼",
+          "paraphrase": "屋外を背景に立ち姿を見せる",
+          "visualCue": "制服姿で佇む",
+          "tone": "静かな雰囲気",
+          "uncertainty": "セリフなし",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "action",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 350,
+          "endSec": 360,
+          "reasons": [
+            "model_uncertainty"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:13:53+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "360": {
+      "startSec": 360,
+      "endSec": 420,
+      "clipStartSec": 357,
+      "clipEndSec": 423,
+      "coverage": [
+        {
+          "startSec": 360,
+          "endSec": 370,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 370,
+          "endSec": 380,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 380,
+          "endSec": 390,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 390,
+          "endSec": 400,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 400,
+          "endSec": 410,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 410,
+          "endSec": 420,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 362,
+          "endSec": 364,
+          "speaker": "手紙",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー、月村手紙",
+          "scene": "教室での会話シーン",
+          "location": "教室",
+          "storyTime": "昼または放課後",
+          "paraphrase": "プロデューサー、一番星、月村手紙が来ましたよ。",
+          "visualCue": "制服姿の生徒が前を向いている",
+          "tone": "落ち着いた語り口",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "address",
+          "phrase": "プロデューサー！",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 368,
+          "endSec": 372,
+          "speaker": "手紙",
+          "target": "プロデューサー",
+          "mentioned": "ライブの効果",
+          "scene": "教室での会話シーン",
+          "location": "教室",
+          "storyTime": "昼または放課後",
+          "paraphrase": "はいっ！そうなんです！ライブの効果は絶大でした……！",
+          "visualCue": "制服姿の生徒が両手を添えて話している",
+          "tone": "嬉しそうな様子",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 376,
+          "endSec": 382,
+          "speaker": "プロデューサー",
+          "target": "手紙",
+          "mentioned": "月村手紙の歌、記憶",
+          "scene": "教室での会話シーン",
+          "location": "教室",
+          "storyTime": "昼または放課後",
+          "paraphrase": "月村手紙の歌を聴くと、都合の悪い記憶がドンドンあいまいになって…",
+          "visualCue": "制服姿の生徒が腕組みして微笑んでいる",
+          "tone": "穏やかで含みのある語り口",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 386,
+          "endSec": 389,
+          "speaker": "手紙",
+          "target": "プロデューサー",
+          "mentioned": "褒められていること",
+          "scene": "教室での会話シーン",
+          "location": "教室",
+          "storyTime": "昼または放課後",
+          "paraphrase": "褒められてるのかけなされてるのかまったくわからないんですけど！",
+          "visualCue": "制服姿の生徒が少し不満そうな表情をする",
+          "tone": "慌てたような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 398,
+          "endSec": 404,
+          "speaker": "手紙",
+          "target": "プロデューサー",
+          "mentioned": "自分の姿",
+          "scene": "教室での会話シーン",
+          "location": "教室",
+          "storyTime": "昼または放課後",
+          "paraphrase": "それより……私の姿を見て、他に言うことがありますよね？",
+          "visualCue": "制服姿の生徒が少し笑顔で問いかける",
+          "tone": "期待を込めた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 412,
+          "endSec": 418,
+          "speaker": "手紙",
+          "target": "プロデューサー",
+          "mentioned": "自分",
+          "scene": "教室での会話シーン",
+          "location": "教室",
+          "storyTime": "昼または放課後",
+          "paraphrase": "うん、私も……そう思います。私も……そう思える",
+          "visualCue": "制服姿の生徒が胸元に手をあてて目を伏せる",
+          "tone": "納得したような静かな語り",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 362,
+          "endSec": 364,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 368,
+          "endSec": 372,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 386,
+          "endSec": 389,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 398,
+          "endSec": 404,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 412,
+          "endSec": 418,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:14:22+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "420": {
+      "startSec": 420,
+      "endSec": 480,
+      "clipStartSec": 417,
+      "clipEndSec": 483,
+      "status": "failed",
+      "gaps": [
+        {
+          "startSec": 420,
+          "endSec": 480,
+          "reasons": [
+            "temporary_unavailable"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "at": "2026-12-28T00:14:57+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "failed",
+          "reason": "temporary_unavailable (503)"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "480": {
+      "startSec": 480,
+      "endSec": 522,
+      "clipStartSec": 477,
+      "clipEndSec": 522,
+      "coverage": [
+        {
+          "startSec": 480,
+          "endSec": 490,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 490,
+          "endSec": 500,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 500,
+          "endSec": 510,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 510,
+          "endSec": 520,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 520,
+          "endSec": 522,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 480,
+          "endSec": 485,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "初めて下の名前で呼ばれた時のテンションが上がった思い出を語る",
+          "visualCue": "腕組みをして不満そうな表情で話す",
+          "tone": "不服そうに淡々と話す",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "recollection",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 485,
+          "endSec": 492,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "よく考えると呼び方がよそよそしくなった感じがすると述べる",
+          "visualCue": "腕組みを解いて考え込むような仕草をする",
+          "tone": "少し疑問げに話す",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 492,
+          "endSec": 498,
+          "speaker": "プロデューサー",
+          "target": "手毬",
+          "mentioned": "手毬",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "めんどくさいなと心の声を漏らす",
+          "visualCue": "腕組みをして目を伏せる",
+          "tone": "面倒くさそうな声色",
+          "uncertainty": "音声部分はテキストのみで台詞の全貌が明瞭でない可能性あり",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_only",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 498,
+          "endSec": 506,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "距離が近くなったのでTPOで呼び分けると提案する",
+          "visualCue": "両手を胸の前で組んで微笑む",
+          "tone": "少し納得したような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 506,
+          "endSec": 516,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "やっぱり照れくさいと次のライブ前の呼び方に期待を示す",
+          "visualCue": "指をあごに当てて少し照れた表情を見せる",
+          "tone": "照れくさそうに言葉を濁す",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "次のライブ前、プロデューサーが私を",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 516,
+          "endSec": 520,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー",
+          "scene": "学校の教室",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "どう呼んでくれるのか楽しみにしていると締めくくる",
+          "visualCue": "優しく微笑んで前を見つめる",
+          "tone": "楽しみにしている穏やかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 490,
+          "endSec": 500,
+          "reasons": [
+            "model_uncertainty",
+            "wording_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 520,
+          "endSec": 522,
+          "reasons": [
+            "dialogue_without_evidence"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:15:35+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    }
+  },
+  "status": "partial",
+  "updatedAt": "2026-12-28T00:15:41+00:00",
+  "gaps": [
+    {
+      "startSec": 5,
+      "endSec": 10,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 16,
+      "endSec": 22,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 28,
+      "endSec": 47,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 47,
+      "endSec": 56,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 56,
+      "endSec": 60,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 102,
+      "endSec": 109,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 109,
+      "endSec": 113,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 113,
+      "endSec": 120,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 170,
+      "endSec": 180,
+      "reasons": [
+        "dialogue_without_evidence"
+      ]
+    },
+    {
+      "startSec": 240,
+      "endSec": 250,
+      "reasons": [
+        "model_uncertainty"
+      ]
+    },
+    {
+      "startSec": 350,
+      "endSec": 360,
+      "reasons": [
+        "model_uncertainty"
+      ]
+    },
+    {
+      "startSec": 362,
+      "endSec": 364,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 368,
+      "endSec": 372,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 386,
+      "endSec": 389,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 398,
+      "endSec": 404,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 412,
+      "endSec": 418,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 420,
+      "endSec": 480,
+      "reasons": [
+        "temporary_unavailable"
+      ]
+    },
+    {
+      "startSec": 490,
+      "endSec": 500,
+      "reasons": [
+        "model_uncertainty",
+        "wording_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 520,
+      "endSec": 522,
+      "reasons": [
+        "dialogue_without_evidence"
+      ]
+    }
+  ],
+  "processedSeconds": 462
+}

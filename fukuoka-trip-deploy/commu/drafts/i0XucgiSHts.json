@@ -1,0 +1,976 @@
+{
+  "schemaVersion": 1,
+  "videoId": "i0XucgiSHts",
+  "title": "【学マス】SRサポカ『楽しく悩もう』コミュまとめ",
+  "durationSeconds": 187,
+  "category": "support",
+  "url": "https://www.youtube.com/watch?v=i0XucgiSHts",
+  "model": "gemini-3.5-flash-lite",
+  "parserVersion": "2026-12-28-v4",
+  "windows": {
+    "0": {
+      "startSec": 0,
+      "endSec": 60,
+      "clipStartSec": 0,
+      "clipEndSec": 63,
+      "coverage": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 1,
+          "endSec": 3,
+          "speaker": "ことね",
+          "target": "みすずちゃん",
+          "mentioned": "みすずちゃん",
+          "scene": "スーパーマーケットの陳列棚の前",
+          "location": "スーパー",
+          "storyTime": "日中",
+          "paraphrase": "ことねが、偶然見かけた美鈴に嬉しそうに声をかける",
+          "visualCue": "笑顔で手を振る",
+          "tone": "明るく親しげな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "address",
+          "phrase": "みすずちゃん♪",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 4,
+          "endSec": 10,
+          "speaker": "美鈴",
+          "target": "ことね",
+          "mentioned": "藤田さん",
+          "scene": "スーパーマーケットの陳列棚の前",
+          "location": "スーパー",
+          "storyTime": "日中",
+          "paraphrase": "美鈴が藤田さんとの奇遇な出会いに驚きつつ買い物について尋ねる",
+          "visualCue": "穏やかな表情で向き合う",
+          "tone": "丁寧で少し驚いたような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 10,
+          "endSec": 14,
+          "speaker": "ことね",
+          "target": "美鈴",
+          "mentioned": "サブスク弁当",
+          "scene": "スーパーマーケットの陳列棚の前",
+          "location": "スーパー",
+          "storyTime": "日中",
+          "paraphrase": "ことねがサブスク弁当の材料調達のために買い物に来たと答える",
+          "visualCue": "指を立てて説明するしぐさ",
+          "tone": "元気よく説明する口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 15,
+          "endSec": 17,
+          "speaker": "美鈴",
+          "target": "ことね",
+          "mentioned": "ことね",
+          "scene": "スーパーマーケットの陳列棚の前",
+          "location": "スーパー",
+          "storyTime": "日中",
+          "paraphrase": "美鈴がことねの様子を見てとても緊張していると指摘する",
+          "visualCue": "顎に手を当てて観察する表情",
+          "tone": "落ち着いた思いやるような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 18,
+          "endSec": 25,
+          "speaker": "ことね",
+          "target": "美鈴",
+          "mentioned": "元お得意様",
+          "scene": "スーパーマーケットの陳列棚の前",
+          "location": "スーパー",
+          "storyTime": "日中",
+          "paraphrase": "ことねが、毎日美味しそうに食べてくれた元お得意様のおかげだと話す",
+          "visualCue": "目を閉じて誇らしげに話す",
+          "tone": "得意げで大げさな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 25,
+          "endSec": 29,
+          "speaker": "ことね",
+          "target": "美鈴",
+          "mentioned": "美鈴",
+          "scene": "スーパーマーケットの陳列棚の前",
+          "location": "スーパー",
+          "storyTime": "日中",
+          "paraphrase": "ことねが自分が発案者のくせにと美鈴にツッコミを入れる",
+          "visualCue": "不満そうな表情で身を乗り出す",
+          "tone": "呆れたようなツッコミ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 30,
+          "endSec": 34,
+          "speaker": "美鈴",
+          "target": "ことね",
+          "mentioned": "企画",
+          "scene": "スーパーマーケットの陳列棚の前",
+          "location": "スーパー",
+          "storyTime": "日中",
+          "paraphrase": "美鈴がすっかり忘れていたことと既に用済みの企画であることを述べる",
+          "visualCue": "少し気まずそうな表情",
+          "tone": "真面目で淡々とした口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 35,
+          "endSec": 41,
+          "speaker": "ことね",
+          "target": "美鈴",
+          "mentioned": "手毬と仲直り",
+          "scene": "スーパーマーケットの陳列棚の前",
+          "location": "スーパー",
+          "storyTime": "日中",
+          "paraphrase": "ことねが手毬と仲直りできてよかったと振り返る",
+          "visualCue": "頬に手を当てて懐かしむ表情",
+          "tone": "親しみやすく明るい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 41,
+          "endSec": 48,
+          "speaker": "美鈴",
+          "target": "ことね",
+          "mentioned": "ことね",
+          "scene": "スーパーマーケットの陳列棚の前",
+          "location": "スーパー",
+          "storyTime": "日中",
+          "paraphrase": "美鈴がことねのおかげでもあると感謝して頭を下げる",
+          "visualCue": "丁寧に深くお辞儀をする",
+          "tone": "礼儀正しく感謝を込めた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 48,
+          "endSec": 52,
+          "speaker": "ことね",
+          "target": "美鈴",
+          "mentioned": "ことね",
+          "scene": "スーパーマーケットの陳列棚の前",
+          "location": "スーパー",
+          "storyTime": "日中",
+          "paraphrase": "ことねが大したことはしていないと照れくさそうに否定する",
+          "visualCue": "手を胸の前で振って謙遜する",
+          "tone": "照れ隠しの軽い口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 52,
+          "endSec": 58,
+          "speaker": "美鈴",
+          "target": "ことね",
+          "mentioned": "お弁当作り",
+          "scene": "スーパーマーケットの陳列棚の前",
+          "location": "スーパー",
+          "storyTime": "日中",
+          "paraphrase": "美鈴がよければお弁当作りを手伝わせてほしいと申し出る",
+          "visualCue": "手を胸に当てて控えめに提案する",
+          "tone": "真摯で控えめな口調",
+          "uncertainty": "末尾の「さい」まで発声されているが区間内に収めるため切れている",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "reasons": [
+            "invalid_evidence_range_or_shape",
+            "model_uncertainty"
+          ]
+        }
+      ],
+      "wordingVersion": 2,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:02:38+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "60": {
+      "startSec": 60,
+      "endSec": 120,
+      "clipStartSec": 57,
+      "clipEndSec": 123,
+      "coverage": [
+        {
+          "startSec": 60,
+          "endSec": 70,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 70,
+          "endSec": 80,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 80,
+          "endSec": 90,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 90,
+          "endSec": 100,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 100,
+          "endSec": 110,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 110,
+          "endSec": 120,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 60,
+          "endSec": 62,
+          "speaker": "美鈴",
+          "target": "ことね",
+          "mentioned": "ことね",
+          "scene": "スーパーの通路",
+          "location": "スーパー",
+          "storyTime": "昼",
+          "paraphrase": "お弁当作りを手伝ってほしいと申し出る",
+          "visualCue": "笑顔で両手を胸の前に添える",
+          "tone": "丁寧で柔らかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 65,
+          "endSec": 68,
+          "speaker": "ことね",
+          "target": "美鈴",
+          "mentioned": "美鈴",
+          "scene": "スーパーの通路",
+          "location": "スーパー",
+          "storyTime": "昼",
+          "paraphrase": "手伝ってもらえると聞いて大喜びする",
+          "visualCue": "両手を握りしめて喜ぶ表情",
+          "tone": "驚きと喜びに満ちたハイテンション",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "ending",
+          "phrase": "助かる～っ！",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 69,
+          "endSec": 77,
+          "speaker": "ことね",
+          "target": "美鈴",
+          "mentioned": "献立",
+          "scene": "スーパーの通路",
+          "location": "スーパー",
+          "storyTime": "昼",
+          "paraphrase": "最近献立のバリエーションが尽きて困っていたと打ち明ける",
+          "visualCue": "困ったような表情で頭に手を当てる",
+          "tone": "悩ましげな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 78,
+          "endSec": 82,
+          "speaker": "美鈴",
+          "target": "ことね",
+          "mentioned": "献立",
+          "scene": "スーパーの通路",
+          "location": "スーパー",
+          "storyTime": "昼",
+          "paraphrase": "味と栄養バランスを考えながら日替わりで献立を考えるのは大変だと共感する",
+          "visualCue": "腕組みをして真剣な表情で頷く",
+          "tone": "穏やかで理解を示す口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 83,
+          "endSec": 89,
+          "speaker": "ことね",
+          "target": "美鈴",
+          "mentioned": "美鈴",
+          "scene": "スーパーの通路",
+          "location": "スーパー",
+          "storyTime": "昼",
+          "paraphrase": "悩む時間も楽しくて好きだと語りつつ、今日は一緒に悩もうと提案する",
+          "visualCue": "頬に手を当てて嬉しそうに微笑む",
+          "tone": "明るく弾んだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 93,
+          "endSec": 98,
+          "speaker": "美鈴",
+          "target": "藤田さん",
+          "mentioned": "藤田さん",
+          "scene": "部屋",
+          "location": "家",
+          "storyTime": "昼",
+          "paraphrase": "部屋に招いた藤田さんを歓迎する",
+          "visualCue": "軽く手を添えて微笑む",
+          "tone": "丁寧で歓迎する口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 98,
+          "endSec": 100,
+          "speaker": "手毬",
+          "target": "ことね",
+          "mentioned": "ことね",
+          "scene": "部屋",
+          "location": "家",
+          "storyTime": "昼",
+          "paraphrase": "部屋に入ってきたことねに挨拶する",
+          "visualCue": "軽く手を挙げて迎える",
+          "tone": "落ち着いた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 100,
+          "endSec": 105,
+          "speaker": "ことね",
+          "target": "手毬",
+          "mentioned": "手毬",
+          "scene": "部屋",
+          "location": "家",
+          "storyTime": "昼",
+          "paraphrase": "お邪魔すると言い、すでに良い匂いがすると喜ぶ",
+          "visualCue": "両手を胸の前で合わせる",
+          "tone": "はしゃいだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 105,
+          "endSec": 110,
+          "speaker": "美鈴",
+          "target": "ことね",
+          "mentioned": "湯豆腐",
+          "scene": "部屋",
+          "location": "家",
+          "storyTime": "昼",
+          "paraphrase": "湯豆腐を作ったので口に合えばいいと勧める",
+          "visualCue": "お腹の前で手を組んで微笑む",
+          "tone": "控えめで丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 110,
+          "endSec": 114,
+          "speaker": "手毬",
+          "target": "ことね",
+          "mentioned": "湯豆腐",
+          "scene": "部屋",
+          "location": "家",
+          "storyTime": "昼",
+          "paraphrase": "ものすごく美味しいから覚悟しておきなと自信満々に言う",
+          "visualCue": "腰に手を当てて得意げなポーズをとる",
+          "tone": "自信たっぷりで少し上から目線の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 114,
+          "endSec": 117,
+          "speaker": "ことね",
+          "target": "手毬",
+          "mentioned": "手毬",
+          "scene": "部屋",
+          "location": "家",
+          "storyTime": "昼",
+          "paraphrase": "なぜ手毬が得意げなのかと疑問に思う",
+          "visualCue": "怪訝そうな表情で眉をひそめる",
+          "tone": "不満げで不思議がる口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 117,
+          "endSec": 120,
+          "speaker": "手毬",
+          "target": "ことね",
+          "mentioned": "手毬",
+          "scene": "部屋",
+          "location": "家",
+          "storyTime": "昼",
+          "paraphrase": "自分が味見をしたからだと得意そうに答える",
+          "visualCue": "目を閉じて誇らしげに微笑む",
+          "tone": "得意げで自信に満ちた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 2,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:03:13+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "120": {
+      "startSec": 120,
+      "endSec": 180,
+      "clipStartSec": 117,
+      "clipEndSec": 183,
+      "coverage": [
+        {
+          "startSec": 120,
+          "endSec": 130,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 130,
+          "endSec": 140,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 140,
+          "endSec": 150,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 150,
+          "endSec": 160,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 160,
+          "endSec": 170,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 170,
+          "endSec": 180,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 120,
+          "endSec": 130,
+          "speaker": "美鈴",
+          "target": "",
+          "mentioned": "お野菜",
+          "scene": "寮の一室での鍋会議",
+          "location": "寮",
+          "storyTime": "夕方",
+          "paraphrase": "最近良質な野菜が手に入るようになったので使いこなす練習をしていると話し、藤田の感想を求める",
+          "visualCue": "真剣な表情で話す",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "最近、良質な野菜が",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 130,
+          "endSec": 140,
+          "speaker": "ことね",
+          "target": "美鈴",
+          "mentioned": "咲季",
+          "scene": "寮の一室での鍋会議",
+          "location": "寮",
+          "storyTime": "夕方",
+          "paraphrase": "任せてと自信を見せつつ、その良質な野菜は咲季のものなのかと問い掛ける",
+          "visualCue": "腰に手を当てて得意げな表情",
+          "tone": "フランクな語り口",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 140,
+          "endSec": 150,
+          "speaker": "美鈴",
+          "target": "藤田",
+          "mentioned": "藤田",
+          "scene": "寮の一室での鍋会議",
+          "location": "寮",
+          "storyTime": "夕方",
+          "paraphrase": "藤田がお弁当作りにお弁当用の野菜を使っていないのではないかと尋ねる",
+          "visualCue": "思案顔で指を顎に当てる",
+          "tone": "丁寧語、言い淀み",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 150,
+          "endSec": 160,
+          "speaker": "ことね",
+          "target": "",
+          "mentioned": "咲季",
+          "scene": "寮の一室での鍋会議",
+          "location": "寮",
+          "storyTime": "夕方",
+          "paraphrase": "咲季はいつも快く野菜を分けてくれるが、自分で値段を調べたらうかつにもらえない気がすると話す",
+          "visualCue": "困ったような恥ずかしそうな表情",
+          "tone": "くだけた語り口、言い淀み",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 160,
+          "endSec": 170,
+          "speaker": "美鈴",
+          "target": "ことね",
+          "mentioned": "",
+          "scene": "寮の一室での鍋会議",
+          "location": "寮",
+          "storyTime": "夕方",
+          "paraphrase": "気にしすぎだと指摘しつつ、今度みんなでお返しをするのはどうかと提案する",
+          "visualCue": "優しい笑顔で提案する",
+          "tone": "丁寧語、提案の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 170,
+          "endSec": 180,
+          "speaker": "美鈴",
+          "target": "",
+          "mentioned": "お鍋",
+          "scene": "寮の一室での鍋会議",
+          "location": "寮",
+          "storyTime": "夕方",
+          "paraphrase": "そろそろお鍋ができるので、食べながら相談しようと呼びかける",
+          "visualCue": "両手を合わせて微笑む",
+          "tone": "穏やかで優しい丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 2,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:03:45+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    },
+    "180": {
+      "startSec": 180,
+      "endSec": 187,
+      "clipStartSec": 177,
+      "clipEndSec": 187,
+      "coverage": [
+        {
+          "startSec": 180,
+          "endSec": 187,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 180,
+          "endSec": 183,
+          "speaker": "美鈴",
+          "target": "全員または相手",
+          "mentioned": "お鍋",
+          "scene": "寮か教室",
+          "location": "室内",
+          "storyTime": "夕方か食事時",
+          "paraphrase": "もうすぐお鍋ができるので食べながら相談しようと提案している",
+          "visualCue": "微笑みながら胸元で手を組む",
+          "tone": "穏やかで丁寧",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "other",
+          "phrase": "そろそろ お鍋ができますよ。",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 183,
+          "endSec": 187,
+          "speaker": "ことね",
+          "target": "美鈴",
+          "mentioned": "お腹",
+          "scene": "寮か教室",
+          "location": "室内",
+          "storyTime": "夕方か食事時",
+          "paraphrase": "お腹が空いたのでいただきますと喜んでいる",
+          "visualCue": "目を閉じ両手を握り締めて喜ぶポーズをする",
+          "tone": "明るく弾んだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 2,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-28T00:04:15+00:00",
+          "quotaDate": "2026-12-27",
+          "parserVersion": "2026-12-28-v4",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-27"
+    }
+  },
+  "status": "partial",
+  "updatedAt": "2026-12-28T00:04:17+00:00",
+  "gaps": [
+    {
+      "startSec": 0,
+      "endSec": 10,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 10,
+      "endSec": 20,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 20,
+      "endSec": 30,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 30,
+      "endSec": 40,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 40,
+      "endSec": 50,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 50,
+      "endSec": 60,
+      "reasons": [
+        "invalid_evidence_range_or_shape",
+        "model_uncertainty"
+      ]
+    }
+  ],
+  "processedSeconds": 187
+}
