@@ -39,6 +39,22 @@ class PilotTests(unittest.TestCase):
         self.assertEqual(p.parse_tesseract_tsv(data),{"text":'"word end',"confidence":80})
         self.assertEqual(p.parse_tesseract_tsv(b'blank'),{"text":"","confidence":None})
 
+    @unittest.skipUnless(shutil.which("tesseract"),"local OCR not installed")
+    def test_tsv_with_isolated_tessdata(self):
+        output=subprocess.check_output(["tesseract","--list-langs"],text=True)
+        import re
+        match=re.search(r' in "([^"]+)"',output)
+        if not match:self.skipTest("Tessdata directory not reported")
+        model=Path(match.group(1))/"eng.traineddata"
+        if not model.exists():self.skipTest("English OCR data missing")
+        with tempfile.TemporaryDirectory() as tmp:
+            shutil.copyfile(model,Path(tmp)/model.name)
+            im=Image.new("L",(640,80),255)
+            ImageDraw.Draw(im).text((15,10),"Hello",font=ImageFont.truetype("DejaVuSans.ttf",36),fill=0)
+            result=p.tesseract_reader("eng",tmp)(np.array(im),"name")
+            self.assertEqual(result["text"],"Hello")
+            self.assertIsNotNone(result["confidence"])
+
     def test_fast_turns_and_blank_and_repeat(self):
         result=detect([(40,40,0),(40,40,0),(80,80,0),(40,40,0),(0,0,0),(40,40,0)])
         self.assertEqual([t["textRaw"] for t in result["turns"]],["First","Second","First","First"])
