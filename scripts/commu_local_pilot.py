@@ -1,7 +1,6 @@
 """Offline dialogue detection pilot for user-supplied recordings. No network/API calls."""
 from __future__ import annotations
 import argparse
-import csv
 from collections import deque
 import os
 import difflib
@@ -71,6 +70,25 @@ def exact_names(doc):
     return names
 
 
+def parse_tesseract_tsv(raw):
+    groups={}
+    conf=[]
+    # OCR can include quote marks, tabs or malformed TSV lines. Do not let
+    # CSV quoting combine unrelated records; require the expected columns.
+    for line in raw.decode("utf-8",errors="replace").splitlines():
+        cols=line.split("\t",11)
+        if len(cols)!=12 or cols[0]!="5" or not cols[11].strip():
+            continue
+        try: confidence=float(cols[10])
+        except ValueError:continue
+        key=tuple(cols[2:5])
+        groups.setdefault(key,[]).append(cols[11])
+        conf.append(confidence)
+    # Tesseract's inserted word separators remain in the raw candidate.
+    return {"text":"\n".join(" ".join(v) for v in groups.values()),
+            "confidence": round(min(conf),2) if conf else None}
+
+
 def tesseract_reader(lang, tessdata_dir=None):
     options=["--tessdata-dir",str(tessdata_dir)] if tessdata_dir else []
     langs = subprocess.check_output(["tesseract", *options, "--list-langs"], text=True).splitlines()
@@ -87,17 +105,7 @@ def tesseract_reader(lang, tessdata_dir=None):
                             "7" if kind=="name" else "6","tsv"],
                            input=buf.getvalue(), capture_output=True, check=True,
                            env={**os.environ,"OMP_THREAD_LIMIT":"1"})
-        rows=list(csv.DictReader(io.StringIO(out.stdout.decode("utf-8")),delimiter="\t"))
-        groups={}
-        conf=[]
-        for row in rows:
-            if row["level"]=="5" and row["text"].strip():
-                key=tuple(row[k] for k in ("block_num","par_num","line_num"))
-                groups.setdefault(key,[]).append(row["text"])
-                conf.append(float(row["conf"]))
-        # Tesseract's inserted word separators remain in the raw candidate.
-        return {"text":"\n".join(" ".join(v) for v in groups.values()),
-                "confidence": round(min(conf),2) if conf else None}
+        return parse_tesseract_tsv(out.stdout)
     return read
 
 
