@@ -24,6 +24,7 @@ async function render(query="",fixtures={}){
   const context={document,window:{CommuModel:M},URLSearchParams,location:{search:query,hash:""},fetch:async raw=>{const p=raw.split("?")[0];return {ok:true,json:async()=>Object.hasOwn(fixtures,p)?fixtures[p]:JSON.parse(fs.readFileSync(path.join(dir,p),"utf8"))}},requestAnimationFrame:fn=>fn()};
   vm.runInNewContext(fs.readFileSync(path.join(dir,"cast-directory.js"),"utf8"),context);
   vm.runInNewContext(fs.readFileSync(path.join(dir,"idol-icon-data.js"),"utf8"),context);
+  vm.runInNewContext(fs.readFileSync(path.join(dir,"idol-extra-icon-data.js"),"utf8"),context);
   vm.runInNewContext(source,context);
   for(let i=0;i<5;i++)await new Promise(resolve=>setImmediate(resolve));
   return {app,document};
