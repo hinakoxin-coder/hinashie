@@ -1313,54 +1313,84 @@
       "processedSeconds": 288,
       "status": "partial",
       "updatedAt": "2026-12-28T00:02:08+00:00",
-      "gapCount": 22,
+      "gapCount": 68,
       "participantRefs": [
         {
           "startSec": 0,
           "speaker": "美鈴",
-          "target": "莉央ちゃん",
-          "mentioned": "莉央ちゃん"
+          "target": "賀陽燐羽",
+          "mentioned": "賀陽燐羽"
         },
         {
           "startSec": 3,
           "speaker": "手毬",
-          "target": "莉央",
-          "mentioned": "莉央"
+          "target": "賀陽燐羽",
+          "mentioned": "賀陽燐羽"
+        },
+        {
+          "startSec": 7,
+          "speaker": "賀陽燐羽",
+          "target": "美鈴",
+          "mentioned": "美鈴"
+        },
+        {
+          "startSec": 10,
+          "speaker": "賀陽燐羽",
+          "target": "美鈴",
+          "mentioned": "美鈴"
         },
         {
           "startSec": 16,
           "speaker": "美鈴",
-          "target": "璃羽",
+          "target": "賀陽燐羽",
           "mentioned": "お土産"
         },
         {
           "startSec": 23,
           "speaker": "手毬",
-          "target": "璃羽",
+          "target": "賀陽燐羽",
           "mentioned": "ドーナツ"
+        },
+        {
+          "startSec": 28,
+          "speaker": "賀陽燐羽",
+          "target": "手毬",
+          "mentioned": "手毬"
         },
         {
           "startSec": 32,
           "speaker": "手毬",
-          "target": "璃羽",
-          "mentioned": "璃羽"
+          "target": "賀陽燐羽",
+          "mentioned": "賀陽燐羽"
+        },
+        {
+          "startSec": 40,
+          "speaker": "賀陽燐羽",
+          "target": "手毬",
+          "mentioned": "手毬"
+        },
+        {
+          "startSec": 46,
+          "speaker": "賀陽燐羽",
+          "target": "美鈴と手毬",
+          "mentioned": "美鈴と手毬"
         },
         {
           "startSec": 59,
           "speaker": "美鈴",
-          "target": "璃羽",
-          "mentioned": "璃羽"
+          "target": "賀陽燐羽",
+          "mentioned": "賀陽燐羽"
         },
         {
           "startSec": 60,
-          "speaker": "篠羽",
+          "speaker": "賀陽燐羽",
           "target": "",
           "mentioned": ""
         },
         {
           "startSec": 68,
           "speaker": "手毬",
-          "target": "篠羽",
+          "target": "賀陽燐羽",
           "mentioned": ""
         },
         {
@@ -1376,20 +1406,44 @@
           "mentioned": "プロデューサー"
         },
         {
+          "startSec": 87,
+          "speaker": "賀陽燐羽",
+          "target": "アイドルたち",
+          "mentioned": "プロデューサー"
+        },
+        {
           "startSec": 98,
           "speaker": "手毬",
           "target": "",
-          "mentioned": "篠羽"
+          "mentioned": "賀陽燐羽"
+        },
+        {
+          "startSec": 103,
+          "speaker": "賀陽燐羽",
+          "target": "手毬",
+          "mentioned": "体重"
         },
         {
           "startSec": 109,
           "speaker": "手毬",
-          "target": "篠羽",
+          "target": "賀陽燐羽",
           "mentioned": ""
+        },
+        {
+          "startSec": 113,
+          "speaker": "賀陽燐羽",
+          "target": "美鈴",
+          "mentioned": "美鈴"
         },
         {
           "startSec": 116,
           "speaker": "手毬",
+          "target": "美鈴",
+          "mentioned": "美鈴"
+        },
+        {
+          "startSec": 121,
+          "speaker": "賀陽燐羽",
           "target": "美鈴",
           "mentioned": "美鈴"
         },
@@ -1406,39 +1460,69 @@
           "mentioned": ""
         },
         {
+          "startSec": 132,
+          "speaker": "賀陽燐羽",
+          "target": "手毬たち",
+          "mentioned": "あなたたち"
+        },
+        {
           "startSec": 138,
           "speaker": "美鈴",
-          "target": "篠羽",
+          "target": "賀陽燐羽",
           "mentioned": ""
+        },
+        {
+          "startSec": 139,
+          "speaker": "賀陽燐羽",
+          "target": "美鈴",
+          "mentioned": "私"
         },
         {
           "startSec": 142,
           "speaker": "手毬",
-          "target": "篠羽",
+          "target": "賀陽燐羽",
           "mentioned": "私"
         },
         {
           "startSec": 147,
           "speaker": "手毬",
-          "target": "篠羽",
-          "mentioned": "莉羽"
+          "target": "賀陽燐羽",
+          "mentioned": "賀陽燐羽"
+        },
+        {
+          "startSec": 160,
+          "speaker": "賀陽燐羽",
+          "target": "手毬たち",
+          "mentioned": ""
         },
         {
           "startSec": 164,
           "speaker": "美鈴",
-          "target": "莉羽",
-          "mentioned": "りんちゃん"
+          "target": "賀陽燐羽",
+          "mentioned": "賀陽燐羽"
+        },
+        {
+          "startSec": 168,
+          "speaker": "賀陽燐羽",
+          "target": "手毬たち",
+          "mentioned": "あなたたち"
         },
         {
           "startSec": 176,
           "speaker": "手毬",
-          "target": "莉羽",
+          "target": "賀陽燐羽",
           "mentioned": ""
+        },
+        {
+          "startSec": 180,
+          "speaker": "賀陽燐羽",
+          "target": "手毬",
+          "mentioned": "ショッピング"
         },
         {
           "startSec": 188,
           "speaker": "美鈴",
-          "target": "りん、まり",
+          "target": "賀陽燐羽・まり",
           "mentioned": "服選び"
         },
         {
@@ -1448,58 +1532,100 @@
           "mentioned": "美鈴の服選び"
         },
         {
+          "startSec": 204,
+          "speaker": "賀陽燐羽",
+          "target": "手毬",
+          "mentioned": "次回の服選び"
+        },
+        {
           "startSec": 207,
           "speaker": "美鈴",
-          "target": "篠羽",
+          "target": "賀陽燐羽",
           "mentioned": "不公平さ"
+        },
+        {
+          "startSec": 211,
+          "speaker": "賀陽燐羽",
+          "target": "美鈴",
+          "mentioned": "センス"
         },
         {
           "startSec": 217,
           "speaker": "美鈴",
-          "target": "篠羽",
+          "target": "賀陽燐羽",
           "mentioned": "ジャケット"
+        },
+        {
+          "startSec": 226,
+          "speaker": "賀陽燐羽",
+          "target": "手毬",
+          "mentioned": "ジャケットの似合い具合"
         },
         {
           "startSec": 240,
           "speaker": "美鈴",
-          "target": "りん",
+          "target": "賀陽燐羽",
+          "mentioned": "ジャケット"
+        },
+        {
+          "startSec": 244,
+          "speaker": "賀陽燐羽",
+          "target": "手毬",
           "mentioned": "ジャケット"
         },
         {
           "startSec": 247,
           "speaker": "手毬",
-          "target": "りん",
+          "target": "賀陽燐羽",
           "mentioned": "ジャケット"
         },
         {
           "startSec": 249,
           "speaker": "美鈴",
-          "target": "手毬・篠羽",
+          "target": "手毬・賀陽燐羽",
           "mentioned": "ジャケット"
+        },
+        {
+          "startSec": 254,
+          "speaker": "賀陽燐羽",
+          "target": "美鈴",
+          "mentioned": "SNS"
         },
         {
           "startSec": 260,
           "speaker": "美鈴",
-          "target": "篠羽",
+          "target": "賀陽燐羽",
           "mentioned": "SNS"
         },
         {
           "startSec": 266,
           "speaker": "手毬",
-          "target": "篠羽",
+          "target": "賀陽燐羽",
           "mentioned": "住まい"
+        },
+        {
+          "startSec": 269,
+          "speaker": "賀陽燐羽",
+          "target": "手毬",
+          "mentioned": "極月学園"
         },
         {
           "startSec": 272,
           "speaker": "美鈴",
-          "target": "篠羽・まりちゃん",
+          "target": "賀陽燐羽・まりちゃん",
           "mentioned": "来週の予定"
         },
         {
           "startSec": 278,
           "speaker": "手毬",
-          "target": "美鈴・篠羽",
+          "target": "美鈴・賀陽燐羽",
           "mentioned": "お鍋"
+        },
+        {
+          "startSec": 281,
+          "speaker": "賀陽燐羽",
+          "target": "手毬",
+          "mentioned": "来るな"
         }
       ]
     },
@@ -8825,7 +8951,7 @@
       "processedSeconds": 4239,
       "status": "partial",
       "updatedAt": "2026-12-28T06:46:28+00:00",
-      "gapCount": 215,
+      "gapCount": 222,
       "participantRefs": [
         {
           "startSec": 60,
@@ -10168,36 +10294,36 @@
         {
           "startSec": 2162,
           "speaker": "美鈴",
-          "target": "花海咲季",
-          "mentioned": "花海咲季"
+          "target": "氷渡香名江",
+          "mentioned": "氷渡香名江"
         },
         {
           "startSec": 2170,
           "speaker": "美鈴",
-          "target": "花海咲季",
+          "target": "氷渡香名江",
           "mentioned": "倉本千奈"
         },
         {
           "startSec": 2182,
           "speaker": "広",
-          "target": "花海咲季",
+          "target": "氷渡香名江",
           "mentioned": "プロデューサー"
         },
         {
           "startSec": 2193,
-          "speaker": "花海咲季",
+          "speaker": "氷渡香名江",
           "target": "プロデューサー",
           "mentioned": "プロデューサー"
         },
         {
           "startSec": 2205,
-          "speaker": "花海咲季",
-          "target": "プロデューサー",
-          "mentioned": "プロデューサー"
+          "speaker": "",
+          "target": "",
+          "mentioned": ""
         },
         {
           "startSec": 2209,
-          "speaker": "花海咲季",
+          "speaker": "氷渡香名江",
           "target": "プロデューサー",
           "mentioned": "プロデューサー"
         },

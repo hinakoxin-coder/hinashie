@@ -211,5 +211,54 @@
     }
     return {notes,sources,spoken:sources.flatMap(x=>x.spoken),pairs:[...pairs.values()].sort((a,b)=>b.videos.size-a.videos.size||b.out.length+b.in.length-a.out.length-a.in.length)};
   }
-  return Object.freeze({world,worldLabel,chapterOrder,isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
+  // Direction is explicit; speaking to someone is not itself an impression of them.
+  const reliable=r=>usable(r)&&r.ambiguity!=="high"&&!r.identityCorrection;
+  function scopedRefs(note,refs,subject){
+    if(!Array.isArray(refs)||!refs.length)return [];
+    const found=refs.map(ref=>note.refs.find(r=>r.id===ref.id&&r.fingerprint===ref.fingerprint&&r.speakerId===subject&&reliable(r)));
+    return found.every(Boolean)?found:[];
+  }
+  function pairPerspective(lib,a,b,selected="all"){
+    const inWorld=r=>selected==="all"||world(r.category)===selected;
+    const notes=lib.notes.filter(n=>n.characterIds.includes(a)&&n.characterIds.includes(b)&&n.refs.some(inWorld));
+    const directions=[[a,b],[b,a]].map(([from,to])=>{
+      const summaries=notes.flatMap(n=>(n.directions||[]).flatMap(d=>{
+        if(d.subjectId!==from||d.objectId!==to||!nonempty(d.summary))return [];
+        const refs=scopedRefs(n,d.evidenceRefs,from);
+        return refs.length&&refs.every(inWorld)?[{...d,refs,note:n}]:[];
+      }));
+      const rows=lib.rows.filter(r=>reliable(r)&&inWorld(r)&&r.speakerId===from&&(r.episodeId||isSpeech(r)));
+      return {from,to,summaries,about:rows.filter(r=>r.mentionedIds?.includes(to)),direct:rows.filter(r=>r.targetIds?.includes(to)&&!r.mentionedIds?.includes(to))};
+    });
+    return {directions,notes:notes.filter(n=>selected==="all"||n.world===selected)};
+  }
+  function addressEntries(lib,people,selected="all"){
+    const all=byId(people.characters), forms=new Map();
+    const add=(from,to,form,basis,refs)=>{
+      if(!all.has(from)||!all.has(to)||from===to||!nonempty(form)||form.length>16||!refs.length)return;
+      for(const r of refs){
+        if(selected!=="all"&&world(r.category)!==selected)continue;
+        const key=[from,to,form].join("|");
+        if(!forms.has(key))forms.set(key,{from,to,form,basis,refs:[]});
+        const item=forms.get(key);if(basis==="screen")item.basis=basis;
+        if(!item.refs.some(x=>x.id===r.id))item.refs.push(r);
+      }
+    };
+    for(const n of lib.notes)for(const a of n.addressForms||[]){
+      if(!n.characterIds.includes(a.speakerId)||!n.characterIds.includes(a.targetId)||!["screen","summary"].includes(a.basis))continue;
+      const refs=scopedRefs(n,a.evidenceRefs,a.speakerId);
+      if(a.basis==="screen"&&!refs.every(r=>r.speakerBasis==="screen_label"&&["screen_only","screen_audio_agree"].includes(r.wordingBasis)&&r.phrase?.includes(a.form)))continue;
+      add(a.speakerId,a.targetId,a.form,a.basis,refs);
+    }
+    for(const r of lib.rows){
+      if(!reliable(r)||r.phraseKind!=="address"||r.speakerBasis!=="screen_label"||!["screen_only","screen_audio_agree"].includes(r.wordingBasis)||r.targetIds?.length!==1||!r.phrase)continue;
+      const to=r.targetIds[0],p=all.get(to);if(!p)continue;
+      // Only isolated, registered name + honorific, never infer nicknames from sentences.
+      const form=r.phrase.trim().replace(/^[、。！？!?…・\s]+|[、。！？!?…・\s]+$/g,"");
+      const names=[p.name,...(p.aliases||[])].filter(x=>x.length>=2);
+      if(names.some(x=>["","ちゃん","さん","くん","先輩","様","さま"].some(s=>form===x+s)))add(r.speakerId,to,form,"screen",[r]);
+    }
+    return [...forms.values()].sort((a,b)=>a.from.localeCompare(b.from)||a.to.localeCompare(b.to)||a.form.localeCompare(b.form));
+  }
+  return Object.freeze({pairPerspective,addressEntries,world,worldLabel,chapterOrder,isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
 });

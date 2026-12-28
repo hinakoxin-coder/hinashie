@@ -30,7 +30,40 @@
       ],
       "updatedAt": "2026-12-28",
       "reviewStatus": "candidate",
-      "reviewNote": "就寝前の歌に関する発言は字幕由来で、映像による話者再照合が必要。"
+      "reviewNote": "就寝前の歌に関する発言は字幕由来で、映像による話者再照合が必要。",
+      "context": "海奏ララバイの制作相談。美鈴の昼寝仲間である咲季や、就寝前に楽曲を聴く人の話題。",
+      "directions": [
+        {
+          "subjectId": "misuzu",
+          "objectId": "saki",
+          "summary": "日頃の勤勉さと休日に徹底して休む姿勢を好意的に評価し、昼寝の情報を交換する友人と捉えている。",
+          "evidenceRefs": [
+            {
+              "id": "episode:music-misuzu-kaisou-lullaby:e02",
+              "fingerprint": "090cb0ae86b5dba8"
+            },
+            {
+              "id": "draft:-RXnJy-lTLQ:60:4",
+              "fingerprint": "511dbbc9a454fa0c"
+            },
+            {
+              "id": "draft:-RXnJy-lTLQ:60:5",
+              "fingerprint": "07822aece6fbc39c"
+            }
+          ]
+        },
+        {
+          "subjectId": "saki",
+          "objectId": "misuzu",
+          "summary": "美鈴の歌を睡眠前に聴き、悩みから一時的に離れて眠れると感謝を伝える。",
+          "evidenceRefs": [
+            {
+              "id": "episode:music-misuzu-kaisou-lullaby:e03",
+              "fingerprint": "9cd58935244a44e6"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "misuzu-intent",
@@ -65,7 +98,8 @@
       ],
       "updatedAt": "2026-12-28",
       "reviewStatus": "candidate",
-      "reviewNote": "就寝前の歌に関する場面は字幕由来。制作への申し出は画面と音声の照合候補。"
+      "reviewNote": "就寝前の歌に関する場面は字幕由来。制作への申し出は画面と音声の照合候補。",
+      "context": "美鈴の歌が就寝前に聴かれていると知り、新曲の方向性と制作への関わり方を相談する。"
     },
     {
       "id": "saki-ume-sister-hif",
@@ -108,7 +142,58 @@
       ],
       "updatedAt": "2026-12-28",
       "reviewStatus": "candidate",
-      "reviewNote": "抱きつく際の呼び名の伸ばし方は読み取りに不確かさが残る。"
+      "reviewNote": "抱きつく際の呼び名の伸ばし方は読み取りに不確かさが残る。",
+      "context": "H.I.F.での姉妹の勝負、廊下での宣戦布告と控室での会話。",
+      "directions": [
+        {
+          "subjectId": "ume",
+          "objectId": "saki",
+          "summary": "姉の競争心も含めて好意的に受け止め、勝負の誘いに応じる。",
+          "evidenceRefs": [
+            {
+              "id": "draft:wS0nQ3LRFLM:780:7",
+              "fingerprint": "674e8ed4fe24d3ae"
+            },
+            {
+              "id": "draft:wS0nQ3LRFLM:900:5",
+              "fingerprint": "b422f67d1f323165"
+            }
+          ]
+        },
+        {
+          "subjectId": "saki",
+          "objectId": "ume",
+          "summary": "身体能力では追い越されたと認め、姉としての意地で並び続けてきたと語る。",
+          "evidenceRefs": [
+            {
+              "id": "draft:T5i_EWtQZjM:60:7",
+              "fingerprint": "3a08d7c2f88f17d0"
+            },
+            {
+              "id": "draft:T5i_EWtQZjM:60:11",
+              "fingerprint": "e1910c30daf06dee"
+            }
+          ]
+        }
+      ],
+      "addressForms": [
+        {
+          "speakerId": "ume",
+          "targetId": "saki",
+          "form": "お姉ちゃん",
+          "basis": "summary",
+          "evidenceRefs": [
+            {
+              "id": "draft:wS0nQ3LRFLM:780:7",
+              "fingerprint": "674e8ed4fe24d3ae"
+            },
+            {
+              "id": "draft:wS0nQ3LRFLM:900:5",
+              "fingerprint": "b422f67d1f323165"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "kotone-sena-offer",
@@ -158,7 +243,70 @@
         }
       ],
       "updatedAt": "2026-12-28",
-      "reviewStatus": "candidate"
+      "reviewStatus": "candidate",
+      "context": "星南からのプロデュースの誘いをことねが断った理由と、初星コミュでの過去の誘いの確認（世界線別）。",
+      "directions": [
+        {
+          "subjectId": "kotone",
+          "objectId": "sena",
+          "summary": "憧れて入学した相手。誘いは嬉しいが、相手の負担を避け、自力でH.I.F.に出たいと考える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:YN9CA0t0X4g:720:5",
+              "fingerprint": "db9036e205134b3a"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:780:2",
+              "fingerprint": "984a5cad5c8f2469"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:780:5",
+              "fingerprint": "26cbb58d4549893e"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:840:1",
+              "fingerprint": "3ee830ad420e6617"
+            }
+          ]
+        },
+        {
+          "subjectId": "sena",
+          "objectId": "kotone",
+          "summary": "ことねが負担になるという思い込みを否定する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:YN9CA0t0X4g:840:4",
+              "fingerprint": "2c44048333012352"
+            }
+          ]
+        },
+        {
+          "subjectId": "sena",
+          "objectId": "kotone",
+          "summary": "過去のスカウトが本心だったと伝える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:T5i_EWtQZjM:360:4",
+              "fingerprint": "aef5a8d7e94494a5"
+            }
+          ]
+        },
+        {
+          "subjectId": "kotone",
+          "objectId": "sena",
+          "summary": "過去のスカウトの意図を確認し、本気だと知って喜びと謝罪を伝える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:T5i_EWtQZjM:360:3",
+              "fingerprint": "d40f2309fb384d53"
+            },
+            {
+              "id": "draft:T5i_EWtQZjM:360:8",
+              "fingerprint": "97617fa93b567d9e"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "kotone-credit",
@@ -197,7 +345,8 @@
         }
       ],
       "updatedAt": "2026-12-28",
-      "reviewStatus": "candidate"
+      "reviewStatus": "candidate",
+      "context": "H.I.F.を自力で目指すことと、プロデューサーの貢献をどう受け止めるか。"
     },
     {
       "id": "mao-tsubame-dream",
@@ -235,7 +384,43 @@
         }
       ],
       "updatedAt": "2026-12-28",
-      "reviewStatus": "candidate"
+      "reviewStatus": "candidate",
+      "context": "共同生活最後の夜、これから組む相手の理想のアイドル像について話す。",
+      "directions": [
+        {
+          "subjectId": "mao",
+          "objectId": "tsubame",
+          "summary": "ユニットを組む相手としてもっと知りたいと考え、燕の夢を笑わず応援する姿勢を示す。",
+          "evidenceRefs": [
+            {
+              "id": "draft:dWSYuaOiKxk:600:3",
+              "fingerprint": "9356cabeeb519974"
+            },
+            {
+              "id": "draft:dWSYuaOiKxk:600:5",
+              "fingerprint": "c4fe92665044ca31"
+            },
+            {
+              "id": "draft:dWSYuaOiKxk:600:10",
+              "fingerprint": "b28f05813ee4dd03"
+            }
+          ]
+        }
+      ],
+      "addressForms": [
+        {
+          "speakerId": "mao",
+          "targetId": "tsubame",
+          "form": "燕",
+          "basis": "screen",
+          "evidenceRefs": [
+            {
+              "id": "draft:dWSYuaOiKxk:600:3",
+              "fingerprint": "9356cabeeb519974"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "mao-tsubame-game",
@@ -269,7 +454,44 @@
         }
       ],
       "updatedAt": "2026-12-28",
-      "reviewStatus": "candidate"
+      "reviewStatus": "candidate",
+      "context": "ゲームセンターで協力型ゲームに挑戦し、二人で高得点を狙う場面。",
+      "directions": [
+        {
+          "subjectId": "mao",
+          "objectId": "tsubame",
+          "summary": "協力ゲームでの動きに感心し、二人で最高得点を目指そうと誘う。",
+          "evidenceRefs": [
+            {
+              "id": "draft:f1Vp4qkSoHE:60:0",
+              "fingerprint": "f0aafcbe80b29bcd"
+            },
+            {
+              "id": "draft:f1Vp4qkSoHE:60:2",
+              "fingerprint": "8d32ef7c90c4a51a"
+            },
+            {
+              "id": "draft:f1Vp4qkSoHE:60:5",
+              "fingerprint": "fdac1c05343938a3"
+            }
+          ]
+        },
+        {
+          "subjectId": "tsubame",
+          "objectId": "mao",
+          "summary": "協力の誘いを受け入れつつ、足を引っ張らないよう釘を刺し、自身の得意な判断について説明する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:f1Vp4qkSoHE:60:1",
+              "fingerprint": "bbba2d7a883c1446"
+            },
+            {
+              "id": "draft:f1Vp4qkSoHE:60:3",
+              "fingerprint": "45105ac64cac1c4f"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "lilja-address",
@@ -305,7 +527,34 @@
       ],
       "updatedAt": "2026-12-28",
       "reviewStatus": "candidate",
-      "reviewNote": "呼びかけは画面と音声が一致したAI候補。"
+      "reviewNote": "呼びかけは画面と音声が一致したAI候補。",
+      "context": "香水コラボへの誘いと、教室でのいたずらを止める場面の比較。",
+      "addressForms": [
+        {
+          "speakerId": "lilja",
+          "targetId": "saki",
+          "form": "咲季ちゃん",
+          "basis": "screen",
+          "evidenceRefs": [
+            {
+              "id": "draft:qaJrhLL_dro:300:1",
+              "fingerprint": "9beb27dad4ec5c6c"
+            }
+          ]
+        },
+        {
+          "speakerId": "lilja",
+          "targetId": "sumika",
+          "form": "清夏ちゃん",
+          "basis": "screen",
+          "evidenceRefs": [
+            {
+              "id": "draft:ZdLaY84Tl6k:60:0",
+              "fingerprint": "8b218a2fd5a4d2f0"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "lilja-lead",
@@ -339,7 +588,40 @@
         }
       ],
       "updatedAt": "2026-12-28",
-      "reviewStatus": "candidate"
+      "reviewStatus": "candidate",
+      "context": "香水コラボで、映像を通じて香りを伝える方法を相談する。",
+      "directions": [
+        {
+          "subjectId": "saki",
+          "objectId": "lilja",
+          "summary": "企画の難しさを説明し、考え込むリーリヤに相談を促す。",
+          "evidenceRefs": [
+            {
+              "id": "draft:qaJrhLL_dro:600:5",
+              "fingerprint": "10c8cab294ebb643"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:600:6",
+              "fingerprint": "3a3a42ac403e87b5"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:660:3",
+              "fingerprint": "b3fbbb473b889bc7"
+            }
+          ]
+        },
+        {
+          "subjectId": "lilja",
+          "objectId": "saki",
+          "summary": "咲季の働きかけを受け、一人で決めなくてよいと思い直す。",
+          "evidenceRefs": [
+            {
+              "id": "draft:qaJrhLL_dro:660:4",
+              "fingerprint": "506471cd16b6bd8f"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "temari-tsubame-graduation",
@@ -369,7 +651,36 @@
         }
       ],
       "updatedAt": "2026-12-28",
-      "reviewStatus": "candidate"
+      "reviewStatus": "candidate",
+      "context": "冬のH.I.F.のパフォーマンスと燕の卒業を前にした会話。",
+      "directions": [
+        {
+          "subjectId": "temari",
+          "objectId": "tsubame",
+          "summary": "燕の卒業を惜しみ、もっと一緒に練習したかったと伝える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:YN9CA0t0X4g:1140:8",
+              "fingerprint": "e0de33ef3be57626"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:1140:9",
+              "fingerprint": "8cd11997a95157ac"
+            }
+          ]
+        },
+        {
+          "subjectId": "tsubame",
+          "objectId": "temari",
+          "summary": "手毬の寂しさを受けて対バンを提案する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:YN9CA0t0X4g:1140:10",
+              "fingerprint": "a9bf9e11442e3455"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "kanae-china-address",
@@ -411,7 +722,66 @@
         }
       ],
       "updatedAt": "2026-12-28",
-      "reviewStatus": "candidate"
+      "reviewStatus": "candidate",
+      "context": "学園での呼び方を相談する場面と、掃除・食事の会話。",
+      "directions": [
+        {
+          "subjectId": "kanae",
+          "objectId": "china",
+          "summary": "長年の習慣から呼び捨てに抵抗があり、今までの敬称を使いたいと頼む。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:600:1",
+              "fingerprint": "dab44ca2191e21ab"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:600:3",
+              "fingerprint": "930366c84d492b1c"
+            }
+          ]
+        },
+        {
+          "subjectId": "china",
+          "objectId": "kanae",
+          "summary": "名前で呼んでよいと伝え、香名江が希望する呼び方も受け入れる。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:600:2",
+              "fingerprint": "c6876ee0207da5f5"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:600:4",
+              "fingerprint": "cf9b9c79dbf6f2d5"
+            }
+          ]
+        }
+      ],
+      "addressForms": [
+        {
+          "speakerId": "kanae",
+          "targetId": "china",
+          "form": "お嬢様",
+          "basis": "summary",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:600:3",
+              "fingerprint": "930366c84d492b1c"
+            }
+          ]
+        },
+        {
+          "speakerId": "china",
+          "targetId": "kanae",
+          "form": "香名江",
+          "basis": "screen",
+          "evidenceRefs": [
+            {
+              "id": "draft:4vij8KwORi0:0:0",
+              "fingerprint": "03b236c290c9c8c1"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "kanae-stage",
@@ -461,7 +831,52 @@
         }
       ],
       "updatedAt": "2026-12-28",
-      "reviewStatus": "candidate"
+      "reviewStatus": "candidate",
+      "context": "千奈と同じ舞台に立つ夢、オーディションの合格報告と将来のライブについて。",
+      "directions": [
+        {
+          "subjectId": "kanae",
+          "objectId": "china",
+          "summary": "千奈と並びたい願いを抱きながら、自分の舞台を楽しみ、より大きな会場でライブを見せたいと誓う。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:2040:4",
+              "fingerprint": "d9ea78b744965508"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:2460:3",
+              "fingerprint": "1c2201c5570bcfbe"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:2520:0",
+              "fingerprint": "5b881bd2fe8180a9"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:3600:2",
+              "fingerprint": "3bb351abcb5c1f13"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:3600:6",
+              "fingerprint": "646f190cbed76203"
+            }
+          ]
+        },
+        {
+          "subjectId": "china",
+          "objectId": "kanae",
+          "summary": "合格を祝い、香名江にとって笑顔になれる場所が見つかったことを喜ぶ。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:3600:1",
+              "fingerprint": "2b15859381c9f7b5"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:3600:4",
+              "fingerprint": "915bff1ebba5ba56"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "kanae-choice",
@@ -508,7 +923,8 @@
         }
       ],
       "updatedAt": "2026-12-28",
-      "reviewStatus": "candidate"
+      "reviewStatus": "candidate",
+      "context": "香名江自身の趣味や好みを尋ねる面談と、二人で食事を選ぶ場面。"
     },
     {
       "id": "ume-rivalry",
@@ -550,7 +966,8 @@
         }
       ],
       "updatedAt": "2026-12-28",
-      "reviewStatus": "candidate"
+      "reviewStatus": "candidate",
+      "context": "入学当初からの目標の変化を佑芽が振り返る場面と、姉妹で同じ夢を語る場面。"
     },
     {
       "id": "shirube-rinami-temari",
@@ -597,7 +1014,8 @@
         }
       ],
       "updatedAt": "2026-12-28",
-      "reviewStatus": "candidate"
+      "reviewStatus": "candidate",
+      "context": "一番星の称号を背負う二人それぞれの楽曲コミュでの悩み・決意。"
     },
     {
       "id": "rinami-sena-polite",
@@ -631,7 +1049,44 @@
         }
       ],
       "updatedAt": "2026-12-28",
-      "reviewStatus": "candidate"
+      "reviewStatus": "candidate",
+      "context": "莉波が自分らしい一番星になれるか星南に相談し、助言を受ける。",
+      "directions": [
+        {
+          "subjectId": "rinami",
+          "objectId": "sena",
+          "summary": "星南を憧れの一番星として追ってきたため、自分らしい姿に悩み、助言に感謝する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:Xjj-2saeaIA:240:9",
+              "fingerprint": "09fffbf2594377af"
+            },
+            {
+              "id": "draft:Xjj-2saeaIA:300:0",
+              "fingerprint": "0adc258f20531940"
+            },
+            {
+              "id": "draft:Xjj-2saeaIA:300:4",
+              "fingerprint": "1f6231cfd4d3dc5f"
+            }
+          ]
+        },
+        {
+          "subjectId": "sena",
+          "objectId": "rinami",
+          "summary": "ファンの姿から目標を見つけるよう助言し、莉波の敬語への変化にも気づく。",
+          "evidenceRefs": [
+            {
+              "id": "draft:Xjj-2saeaIA:300:1",
+              "fingerprint": "bfc9d23615535a59"
+            },
+            {
+              "id": "draft:Xjj-2saeaIA:300:5",
+              "fingerprint": "17279b14a699c6c1"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "temari-name",
@@ -654,7 +1109,8 @@
       ],
       "updatedAt": "2026-12-28",
       "reviewStatus": "candidate",
-      "reviewNote": "最終的な呼び方までの根拠はない。"
+      "reviewNote": "最終的な呼び方までの根拠はない。",
+      "context": "プロデューサーに初めて下の名前で呼ばれた思い出と次のライブ前の呼び方。"
     },
     {
       "id": "mao-acting",
@@ -689,7 +1145,22 @@
         }
       ],
       "updatedAt": "2026-12-28",
-      "reviewStatus": "candidate"
+      "reviewStatus": "candidate",
+      "context": "ショートアクトの練習で悪役を演じ、寮の廊下で手毬を驚かせる。",
+      "addressForms": [
+        {
+          "speakerId": "temari",
+          "targetId": "mao",
+          "form": "有村先輩",
+          "basis": "summary",
+          "evidenceRefs": [
+            {
+              "id": "draft:UAaemEktREU:120:5",
+              "fingerprint": "7b2c776833de3a27"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "mao-hiro-menu",
@@ -719,7 +1190,50 @@
         }
       ],
       "updatedAt": "2026-12-28",
-      "reviewStatus": "candidate"
+      "reviewStatus": "candidate",
+      "context": "皆の好みに合わせた献立作りを広が相談する。",
+      "directions": [
+        {
+          "subjectId": "mao",
+          "objectId": "hiro",
+          "summary": "一人を具体的に思い浮かべる方法を、演劇の経験を交えて勧める。",
+          "evidenceRefs": [
+            {
+              "id": "draft:iNqsXx-e9dM:180:1",
+              "fingerprint": "bc5df1cd71147cb5"
+            },
+            {
+              "id": "draft:iNqsXx-e9dM:180:2",
+              "fingerprint": "fa991a89bf247693"
+            }
+          ]
+        },
+        {
+          "subjectId": "hiro",
+          "objectId": "mao",
+          "summary": "献立への助言に感謝を伝える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:iNqsXx-e9dM:180:3",
+              "fingerprint": "82f7208e0e02e883"
+            }
+          ]
+        }
+      ],
+      "addressForms": [
+        {
+          "speakerId": "hiro",
+          "targetId": "mao",
+          "form": "有村先輩",
+          "basis": "summary",
+          "evidenceRefs": [
+            {
+              "id": "draft:iNqsXx-e9dM:180:3",
+              "fingerprint": "82f7208e0e02e883"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "kotone-misuzu-menu",
@@ -749,7 +1263,40 @@
         }
       ],
       "updatedAt": "2026-12-28",
-      "reviewStatus": "candidate"
+      "reviewStatus": "candidate",
+      "context": "スーパーで日替わりの献立を考えながら、二人で相談する。",
+      "directions": [
+        {
+          "subjectId": "kotone",
+          "objectId": "misuzu",
+          "summary": "献立の悩みを打ち明け、手伝いを喜び、共に考えようと誘う。",
+          "evidenceRefs": [
+            {
+              "id": "draft:i0XucgiSHts:60:1",
+              "fingerprint": "410362e84c2faaa8"
+            },
+            {
+              "id": "draft:i0XucgiSHts:60:2",
+              "fingerprint": "b4a0acd068273c61"
+            },
+            {
+              "id": "draft:i0XucgiSHts:60:4",
+              "fingerprint": "0c84f755a40a0ef7"
+            }
+          ]
+        },
+        {
+          "subjectId": "misuzu",
+          "objectId": "kotone",
+          "summary": "味と栄養を両立する献立作りの難しさに共感する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:i0XucgiSHts:60:3",
+              "fingerprint": "135d509ed760a2b0"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "temari-reiris",
@@ -793,7 +1340,8 @@
       ],
       "updatedAt": "2026-12-28",
       "reviewStatus": "candidate",
-      "reviewNote": "内心の描写は画面のみで取得した候補。二人への実際の発言と区別する。"
+      "reviewNote": "内心の描写は画面のみで取得した候補。二人への実際の発言と区別する。",
+      "context": "ライブ直後の手毬の内心と、控室で仲間に感謝を伝える場面。"
     },
     {
       "id": "tsubame-family",
@@ -819,7 +1367,8 @@
         }
       ],
       "updatedAt": "2026-12-28",
-      "reviewStatus": "candidate"
+      "reviewStatus": "candidate",
+      "context": "道場で燕がアイドルを目指す進路を選んだ際の家族の反応を語る。"
     },
     {
       "id": "kanae-china-album",
@@ -861,7 +1410,52 @@
         }
       ],
       "updatedAt": "2026-12-28",
-      "reviewStatus": "candidate"
+      "reviewStatus": "candidate",
+      "context": "日頃撮りためた写真と、互いのオフショットを残すことについて話す。",
+      "directions": [
+        {
+          "subjectId": "kanae",
+          "objectId": "china",
+          "summary": "千奈の日常や努力の姿を写真に残すことに価値を置き、将来に備える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:wAmF0JuSM8I:120:5",
+              "fingerprint": "6717251563214600"
+            },
+            {
+              "id": "draft:wAmF0JuSM8I:120:6",
+              "fingerprint": "693422bb2322db5c"
+            },
+            {
+              "id": "draft:wAmF0JuSM8I:120:8",
+              "fingerprint": "e0da11839c2b2786"
+            },
+            {
+              "id": "draft:wAmF0JuSM8I:120:9",
+              "fingerprint": "774047aca86dec03"
+            }
+          ]
+        },
+        {
+          "subjectId": "china",
+          "objectId": "kanae",
+          "summary": "香名江自身の写真も残そうとカメラを向け、アルバムの思い出を温かく受け止める。",
+          "evidenceRefs": [
+            {
+              "id": "draft:wAmF0JuSM8I:180:2",
+              "fingerprint": "589b5e4897a79564"
+            },
+            {
+              "id": "draft:wAmF0JuSM8I:180:4",
+              "fingerprint": "47b02f94b8fd1cb7"
+            },
+            {
+              "id": "draft:wAmF0JuSM8I:180:6",
+              "fingerprint": "3d58bd51accc7f72"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "sena-misuzu-memory",
@@ -903,7 +1497,40 @@
         }
       ],
       "updatedAt": "2026-12-28",
-      "reviewStatus": "candidate"
+      "reviewStatus": "candidate",
+      "context": "生徒会室で写真の保存先を探し、生徒会発足当時の資料を思い出す。",
+      "directions": [
+        {
+          "subjectId": "sena",
+          "objectId": "misuzu",
+          "summary": "短時間で資料を記憶した美鈴の記憶力を高く評価する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:SOSxkVVhGBg:120:2",
+              "fingerprint": "11456369fd7c73d2"
+            },
+            {
+              "id": "draft:SOSxkVVhGBg:120:7",
+              "fingerprint": "5c8e2ec7d98bbe17"
+            }
+          ]
+        },
+        {
+          "subjectId": "misuzu",
+          "objectId": "sena",
+          "summary": "探し物の場所を案内し、資料の把握状況を伝えて生徒会の作業を支える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:SOSxkVVhGBg:120:0",
+              "fingerprint": "b9288b07c91c2fed"
+            },
+            {
+              "id": "draft:SOSxkVVhGBg:120:6",
+              "fingerprint": "68d15da140ebfc27"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "hiro-manga",
@@ -942,7 +1569,22 @@
         }
       ],
       "updatedAt": "2026-12-28",
-      "reviewStatus": "candidate"
+      "reviewStatus": "candidate",
+      "context": "教室で借りた少年漫画を読み、主人公のピンチや必殺技について話す。",
+      "addressForms": [
+        {
+          "speakerId": "china",
+          "targetId": "hiro",
+          "form": "篠澤さん",
+          "basis": "summary",
+          "evidenceRefs": [
+            {
+              "id": "draft:VtWUgrCPi68:120:7",
+              "fingerprint": "d8c1640abdce9645"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "rinami-temari-coop",
@@ -988,7 +1630,52 @@
         }
       ],
       "updatedAt": "2026-12-28",
-      "reviewStatus": "candidate"
+      "reviewStatus": "candidate",
+      "context": "ゲームセンターでクレーンゲームの景品を取るため試行錯誤する。",
+      "directions": [
+        {
+          "subjectId": "rinami",
+          "objectId": "temari",
+          "summary": "失敗をめぐって文句を言うが、二方向から確認する協力方法を提案する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:9eARTHL0yAM:240:2",
+              "fingerprint": "422e2397e79b4370"
+            },
+            {
+              "id": "draft:9eARTHL0yAM:240:4",
+              "fingerprint": "15a1d12602596d64"
+            },
+            {
+              "id": "draft:9eARTHL0yAM:240:6",
+              "fingerprint": "b9a56288dfb38bc4"
+            },
+            {
+              "id": "draft:9eARTHL0yAM:240:8",
+              "fingerprint": "75f15db5de599e69"
+            }
+          ]
+        },
+        {
+          "subjectId": "temari",
+          "objectId": "rinami",
+          "summary": "互いの失敗を指摘した後、提案を評価し協力と追加の挑戦を依頼する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:9eARTHL0yAM:240:3",
+              "fingerprint": "57e1d954fc7c4f78"
+            },
+            {
+              "id": "draft:9eARTHL0yAM:240:5",
+              "fingerprint": "57a085a9880e0574"
+            },
+            {
+              "id": "draft:9eARTHL0yAM:240:7",
+              "fingerprint": "808fea8221f37a80"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "mao-rinami-rehearsal",
@@ -1026,7 +1713,40 @@
         }
       ],
       "updatedAt": "2026-12-28",
-      "reviewStatus": "candidate"
+      "reviewStatus": "candidate",
+      "context": "子ども向けのヒーローイベントに向けた演技の練習。",
+      "directions": [
+        {
+          "subjectId": "mao",
+          "objectId": "rinami",
+          "summary": "ポーズを評価しながら戦い方を指導し、練習相手になることを提案する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:Fw9R5sE6TsY:0:4",
+              "fingerprint": "547bb12390347ca7"
+            },
+            {
+              "id": "draft:Fw9R5sE6TsY:0:7",
+              "fingerprint": "e90753f5893a60b7"
+            },
+            {
+              "id": "draft:Fw9R5sE6TsY:0:8",
+              "fingerprint": "c8b84db8fb6a1eb8"
+            }
+          ]
+        },
+        {
+          "subjectId": "rinami",
+          "objectId": "mao",
+          "summary": "ヒーロー演技の指導を前向きに頼む。",
+          "evidenceRefs": [
+            {
+              "id": "draft:Fw9R5sE6TsY:0:5",
+              "fingerprint": "cd92e0f15a0a06fd"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "misuzu-temari-reunion",
@@ -1052,7 +1772,8 @@
         }
       ],
       "updatedAt": "2026-12-28",
-      "reviewStatus": "candidate"
+      "reviewStatus": "candidate",
+      "context": "以前一緒に過ごした思い出と、再び遊ぶ予定についての会話。"
     }
   ]
 }

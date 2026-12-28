@@ -28,6 +28,13 @@ def generate(root=ROOT):
  def exact(s):
   found=names.get(norm(s),set())
   return next(iter(found)) if len(found)==1 else None
+ def targets(s,corrected=False):
+  one=exact(s)
+  if one:return [one]
+  if corrected:
+   parts=re.split(r"[・、,]|と",str(s or "")); ids=[exact(x) for x in parts]
+   if len(ids)>1 and all(ids):return list(dict.fromkeys(ids))
+  return []
  def mentions(s):
   # Full canonical names can be detected in a longer mention field; only unique exact aliases otherwise.
   normalized=norm(s)
@@ -55,7 +62,7 @@ def generate(root=ROOT):
     # Secondary display index, independent of the original observation fingerprints.
     if e.get("speechKind")!="speech":otherKinds[f"draft:{vid}:{k}:{i}"]=e.get("speechKind") or "unknown"
     ambiguous="high" if e.get("uncertainty") or e.get("wordingBasis") in ("unclear","conflict") or e.get("speakerBasis")=="unclear" or any(g["startSec"]<e["endSec"] and g["endSec"]>e["startSec"] for g in w.get("gaps",[])) else "low" if e.get("wordingBasis")=="screen_audio_agree" and e.get("speakerBasis")=="screen_label" else "medium"
-    rows.append(row({"id":f"draft:{vid}:{k}:{i}","videoId":vid,"title":d["title"],"category":d.get("category"),"publishedDate":inventory.get(vid,{}).get("publishedAt","")[:10],"startSec":e["startSec"],"endSec":e["endSec"],"speakerId":exact(e.get("speaker")),"targetIds":list(filter(None,[exact(e.get("target"))])),"mentionedIds":mentions(e.get("mentioned")),"speakerName":e.get("speaker"),"targetName":e.get("target"),"mentionedName":e.get("mentioned"),"text":e["paraphrase"],"scene":e.get("scene"),"storyTime":e.get("storyTime"),"location":e.get("location"),"phrase":e.get("phrase"),"phraseKind":e.get("phraseKind"),"wordingBasis":e.get("wordingBasis"),"speakerBasis":e.get("speakerBasis"),"tone":e.get("tone"),**{k:e[k] for k in ("audioCue","audioSummary","phraseScope") if e.get(k)},"verification":"candidate","ambiguity":ambiguous,"tags":[]}))
+    rows.append(row({"id":f"draft:{vid}:{k}:{i}","videoId":vid,"title":d["title"],"category":d.get("category"),"publishedDate":inventory.get(vid,{}).get("publishedAt","")[:10],"startSec":e["startSec"],"endSec":e["endSec"],"speakerId":exact(e.get("speaker")),"targetIds":targets(e.get("target"),bool(e.get("identityCorrection"))),"mentionedIds":mentions(e.get("mentioned")),"speakerName":e.get("speaker"),"targetName":e.get("target"),"mentionedName":e.get("mentioned"),"text":e["paraphrase"],"scene":e.get("scene"),"storyTime":e.get("storyTime"),"location":e.get("location"),"phrase":e.get("phrase"),"phraseKind":e.get("phraseKind"),"wordingBasis":e.get("wordingBasis"),"speakerBasis":e.get("speakerBasis"),"tone":e.get("tone"),**{k:e[k] for k in ("audioCue","audioSummary","phraseScope","identityCorrection","speakerScreenLabel") if e.get(k)},"verification":"candidate","ambiguity":ambiguous,"tags":[]}))
  return {"schemaVersion":1,"otherKinds":otherKinds,"topics":[{"id":k,"label":v[0]} for k,v in TOPICS.items()],"rows":rows}
 if __name__=="__main__":
  (ROOT/"knowledge-index.json").write_text(json.dumps(generate(),ensure_ascii=False,separators=(",",":"))+"\n")

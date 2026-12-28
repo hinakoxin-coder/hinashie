@@ -26,7 +26,7 @@ PILOT = "-RXnJy-lTLQ"
 MODEL = "gemini-helium"
 FALLBACK_MODEL = "gemini-3.8-flash"
 LITE_MODEL = "gemini-3.5-flash-lite"
-VERSION = "2026-12-28-v7"
+VERSION = "2026-12-28-v8"
 VIDEO_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
 CATEGORIES = {
     "hatsuboshi": r"初星コミュ|初星編|初星学園コミュ",
@@ -276,7 +276,7 @@ S={"type":"string"}; I={"type":"integer"}
 COVERAGE_SCHEMA = obj({"startSec":I,"endSec":I,"frames":string_enum("readable","unclear","unavailable"),
     "audio":string_enum("clear","unclear","unavailable"),"dialogue":string_enum("present","none","uncertain"),
     "missingDetail":S})
-EVIDENCE_SCHEMA = obj({"startSec":I,"endSec":I,"speaker":S,"speakerBasis":string_enum("screen_label","visual_audio","audio_only","unclear"),
+EVIDENCE_SCHEMA = obj({"startSec":I,"endSec":I,"speaker":S,"speakerScreenLabel":S,"speakerBasis":string_enum("screen_label","visual_audio","audio_only","unclear"),
     "target":S,"mentioned":S,"scene":S,"location":S,"storyTime":S,"paraphrase":S,
     "wordingBasis":string_enum("screen_audio_agree","screen_only","audio_only","conflict","unclear","not_applicable"),
     "visualCue":S,"audioSummary":S,"audioCue":S,"tone":S,"speechKind":string_enum("speech","action","recollection","quotation","hearsay","unknown"),
@@ -296,9 +296,9 @@ def build_prompt(video, w, recheck=False):
 最優先は考察や人物像の編集ではなく、後から他の視点でも使える観察記録を蓄積すること。重要そうな発言だけを選ばず、画面の台詞欄が切り替わるたび、発言・反応・独白・選択肢・ナレーションを時刻順に別々の根拠として残す。同じ話者の連続した異なる発言もまとめない。音声のみの発言も別に記録する。映像の名前表示・セリフ欄・表情・動作と音声を照合。
 paraphraseは原文の転載ではなく、発言ごとの具体的な独自要旨を220文字以内で記録する。誰が何を認めたか、理由、条件、固有名詞、対象、否定、程度、時制、問いと返答、話の順序を落とさない。挨拶や相づちも意味・反応がある場合は残す。人物評・関係性の推論・話の総括より観察自体を優先する。分からない部分を補完しない。抜粋を採用しなかった発言も要旨・話者・時刻・言い方を保持する。
 coverage.missingDetailは各10秒の末尾まで、発言や描写の抜けがないか点検し、飛ばした箇所や部分的にしか読めなかった箇所はその時間範囲と欠けた要素を記録する。映像が読み取れたことと、すべての発言を記録できたことを混同しない。
-話者名は画面表示を優先、外見だけで確定しない。表示された名前が判読できない場合は話者を不明とし、推測で既知人物に寄せない。話者名を勝手にフルネームに補わず、毎回、現在のゲーム画面の話者ラベルをそのまま読む。別の発言者や言及先を混同しない。相手・言及欄は可能なら表示名そのものを記載し、呼称や一人称は発言要旨に残す。相手、言及、場所、作中時点、否定、推量、程度、冗談、口調、誰の認識かを保持。
+話者名は画面表示を優先、外見だけで確定しない。表示された名前が判読できない場合は話者を不明とし、推測で既知人物に寄せない。speakerScreenLabelには実際に画面の名前欄で読めた表記だけを記録し、画面に表示がない場合は空欄にする。speakerと混同しない。文字が読めない場合は音だけで漢字を当てず未確認にする。既知の人物名であっても外見・タイトル・音声の推測を根拠に画面名を捏造しない。選択肢はaction、話者なしとして、直前の人物に帰属させない。話者名を勝手にフルネームに補わず、毎回、現在のゲーム画面の話者ラベルをそのまま読む。別の発言者や言及先を混同しない。相手・言及欄は可能なら表示名そのものを記載し、呼称や一人称は発言要旨に残す。相手、言及、場所、作中時点、否定、推量、程度、冗談、口調、誰の認識かを保持。
 各発言で、画面の文字と実際に聞こえた音声を別々に観察してから照合する。audioSummaryには実際に聞き取れた発話の意味だけを画面から補わず40文字以内の独自要旨で記録する。逐語の書き起こし・歌詞・推測は不可。音声がない・聞き取れない場合は空文字。音声と画面で否定や主体、内容が異なる場合は両者を混ぜず、paraphraseに画面の要旨、audioSummaryに音声の要旨を残す。audioCueは声だけから分かる間・強調・語尾・言い直し・笑い、画面との違い等を40文字以内で要約。台詞・歌詞は書かない。声のない選択肢や内心、判別不能は空文字。文字を音声の代わりに使わない。一致を確認できたときだけscreen_audio_agree、音声のみはaudio_only、相違はconflictとしてuncertaintyに相違点を短く記す。音声のみの発話も独立した時刻と要旨を残し、画面の話者と同一とは推定しない。
-visualCueは実際に見える動作/表情のみ、toneは観測された言い方のみ。内心を捏造しない。不明な内容は空文字、根拠の不確かさをuncertaintyへ。
+sceneには場所だけでなく、その時何の件を話し合っているのか・きっかけや共有している課題を、直前の描写で分かる範囲で具体的に記す。別場面の内容は補わない。visualCueは実際に見える動作/表情のみ、toneは観測された言い方のみ。内心を捏造しない。不明な内容は空文字、根拠の不確かさをuncertaintyへ。
 画面の文言・話者・音声が確認できなければunclear等を明示。発言があるのに要旨が欠けた場合はcoverage.missingDetailに明記。言い回しの詳細（丁寧語、愛称・皮肉、言い淀み、呼び方の揺れ）はtoneやuncertaintyに記録する。正確な語が聞き取れない・読めない部分はその理由・該当範囲をuncertainty/coverage.missingDetailで明示し、推測で補完しない。
 発言ごとに、画面の台詞欄と名前欄を読み、音声と区別して確認する。toneには実際の自称・呼称（誰が誰をどう呼ぶか）、語尾、敬語の切替、言い直し、間、笑い等の観察を簡潔に残す。複数回の証拠なしに口癖と断定しない。
 対象の最後まで全発言の要旨・口調・相手を記録した上で、対象開始から20秒ごと（最後の端数を含む）に最大1件、計3件まで離れた場面のphraseを選ぶ。各枠の最初の発言や名前だけで済ませず、返答・考え直し・言い切る語尾など、相手や場面による違いを優先。該当なしでもよい。
@@ -528,6 +528,12 @@ def validate_result(raw,w):
              ("wordingBasis",EVIDENCE_SCHEMA["properties"]["wordingBasis"]["enum"]),
              ("speechKind",EVIDENCE_SCHEMA["properties"]["speechKind"]["enum"])):
             out[field]=e.get(field) if e.get(field) in enum else enum[-1]
+        if "speakerScreenLabel" in e:
+            raw_label=clean_text(e.get("speakerScreenLabel"),50)
+            if raw_label:out["speakerScreenLabel"]=raw_label
+            if out["speakerBasis"]=="screen_label" and (not raw_label or "".join(raw_label.split())!="".join(out["speaker"].split())):
+                out["speakerBasis"]="unclear"
+                out["uncertainty"]=out["uncertainty"] or "画面の名前欄と話者名の照合未完了"
         if not out["paraphrase"]: invalid=True; continue
         if out["speechKind"]!="action" and out["wordingBasis"] in ("screen_audio_agree","audio_only","conflict"):
             for field in ("audioSummary","audioCue"):
@@ -593,12 +599,47 @@ def validate_result(raw,w):
         gaps.append({"startSec":a,"endSec":b,"reasons":["wording_sample_missing"]})
     return {"coverage":coverage,"evidence":evidence,"gaps":gaps,"wordingVersion":3,"status":"needs_recheck" if gaps else "model_reviewed"}
 
+def apply_identity_corrections(extracted,video_id,rules):
+    """Apply only user-indicated source-specific identity corrections; retain the uncertainty."""
+    for rule in rules:
+        if rule["videoId"]!=video_id:continue
+        aliases=rule["replacements"]
+        for e in extracted.get("evidence",[]):
+            if not rule["startSec"]<=e["startSec"]<rule["endSec"]:continue
+            raw={}
+            for key in ("speaker","target","mentioned"):
+                old=e.get(key,"")
+                if old in aliases:
+                    raw[key]=old;e[key]=aliases[old]
+                elif key=="target" and old:
+                    parts=re.split(r"[・、,]|と",old)
+                    if len(parts)>1 and any(x in aliases for x in parts):
+                        raw[key]=old;e[key]="・".join(aliases.get(x,x) for x in parts)
+            if e["startSec"] in rule.get("selectionStarts",[]) and e.get("speechKind")=="action":
+                for key in ("speaker","target","mentioned"):
+                    if e.get(key):raw.setdefault(key,e[key]);e[key]=""
+            if not raw:continue
+            e["identityCorrection"]={"original":raw,"reason":rule["reason"],"status":"user_context_needs_recheck"}
+            if "speaker" in raw:
+                e["speakerBasis"]="unclear"
+                if e.get("reviewHold")=="unresolved_speaker" and e.get("speaker"):
+                    e.pop("reviewHold",None)
+            # Preserve independent scene meaning, but remove the incorrect identifying words
+            # from the paraphrase only when those names were actually changed in this row.
+            for old in sorted(set(raw.values()) & aliases.keys(),key=len,reverse=True):
+                if old not in ("りん","りんちゃん"):e["paraphrase"]=e["paraphrase"].replace(old,aliases[old])
+            e["phrase"]="";e["phraseKind"]="none";e.pop("phraseScope",None)
+            e["uncertainty"]=e.get("uncertainty") or "人物同定訂正・原映像再照合待ち"
+            gap={"startSec":e["startSec"],"endSec":e["endSec"],"reasons":["identity_recheck"]}
+            if gap not in extracted["gaps"]:extracted["gaps"].append(gap)
+            extracted["status"]="needs_recheck"
+
 def check_speakers(extracted,people):
     if not people: return
     known={"".join(x.split()) for c in people for x in [c["name"],*c.get("aliases",[])]}
     for e in extracted.get("evidence",[]):
         if e["speechKind"]!="speech":continue
-        if "".join(e["speaker"].split()) in known:continue
+        if "".join(e["speaker"].split()) in known and (e.get("speakerBasis")!="unclear" or e.get("identityCorrection")):continue
         # Keep ambiguous OCR, including possible unregistered characters, for later review.
         e["reviewHold"]="unresolved_speaker"
         extracted["status"]="needs_recheck"
@@ -611,6 +652,9 @@ def prefer_retry(prior,new):
     before=prior.get("evidence",[])
     after=new.get("evidence",[])
     if before and not after:return False
+    for e in before:
+        if e.get("identityCorrection") and not any(x.get("speaker")==e.get("speaker") and x.get("target")==e.get("target") and x["startSec"]<e["endSec"] and x["endSec"]>e["startSec"] and (x.get("identityCorrection") or x.get("speakerBasis")=="screen_label") for x in after):
+            return False
     def samples(events):return sum(bool(e.get("phrase")) and not e.get("reviewHold") for e in events)
     if samples(after)<samples(before):return False
     if any(e.get("audioCue") or e.get("audioSummary") for e in before) and not any(e.get("audioCue") or e.get("audioSummary") for e in after):
@@ -707,6 +751,9 @@ def run(root, youtube, gemini, *, max_requests=None, max_seconds=MAX_DAY_SECONDS
                                 (not is_temporary_attempt(a) or a.get("quotaDate")==quota_day) for a in attempts)):
                     upgrades.append((True,v,p,w))
                     continue
+                if not smoke and any(e.get("identityCorrection") for e in prior.get("evidence",[])) and not any(a.get("parserVersion")==VERSION for a in attempts):
+                    recoveries.append((True,v,p,w))
+                    continue
                 if prior.get("status")=="model_reviewed": continue
                 # Provider outages/rate limits are not failures of the source material.
                 # Keep these windows eligible on another quota day, even after many 5xxs.
@@ -743,6 +790,7 @@ def run(root, youtube, gemini, *, max_requests=None, max_seconds=MAX_DAY_SECONDS
         if active.get("quotaDate")==quota_day and active.get("providerDailyLimit"):
             report["analysisStatus"]="provider_daily_limit";return report
         people=read(root/"characters.json",{}).get("characters",[])
+        identity_rules=read(root/"identity-corrections.json",{}).get("rules",[])
         touched=set()
         for retry,v,p,w in tasks:
             if day()!=quota_day or (max_runtime is not None and time.monotonic()-started>=max_runtime):
@@ -765,6 +813,7 @@ def run(root, youtube, gemini, *, max_requests=None, max_seconds=MAX_DAY_SECONDS
                     request={**w,"sampleTimes":[(e["startSec"]-off,e["endSec"]-off) for e in prior["evidence"]
                                                  if e.get("speechKind")=="speech" and not e.get("reviewHold")]}
                 extracted=validate_result(gemini.analyze(v,request,retry),w)
+                apply_identity_corrections(extracted,v["videoId"],identity_rules)
                 check_speakers(extracted,people)
                 attempt["status"]=extracted["status"]
                 # Do not replace a prior observation with a worse retry; retain attempt summaries.

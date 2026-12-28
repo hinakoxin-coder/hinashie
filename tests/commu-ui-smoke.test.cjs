@@ -113,7 +113,7 @@ test("inventory category and state checkboxes filter actual candidate rows",asyn
 test("overview, people directory and unprocessed video detail have distinct routes",async()=>{
   const fixtures={"commu/inventory.json":{scan:{status:"complete"},videos:[{videoId:"abcdefghijk",title:"未処理の動画",category:"support",availability:"public",durationSeconds:300}]}};
   const home=await render("",fixtures);
-  assert.equal(cls(home.app,"commu-tab").length,5);
+  assert.equal(cls(home.app,"commu-tab").length,7);
   assert.equal(cls(home.app,"commu-category-card").length,5);
   assert.equal(cls(home.app,"commu-queue-item").length,0);
   const people=await render("?view=people",fixtures);
@@ -276,4 +276,23 @@ test("corrected Shuka profile and old URL use the tier icon; erroneous character
   assert.ok(!app.walk().some(e=>e.href==="story-lab.html?character=shika"));
   assert.ok(app.walk().some(e=>e.href==="story-lab.html?character=shuka"));
   assert.ok(!app.textContent.includes("詩花"));
+});
+
+test("mutual perspectives show both directional summaries, context and world filter",async()=>{
+  const {app}=await render("?view=relationships&from=saki&to=misuzu");
+  const cards=cls(app,"story-direction");
+  assert.equal(cards.length,2);
+  assert.match(cards[0].textContent,/睡眠前/);
+  assert.match(cards[1].textContent,/昼寝/);
+  assert.match(app.textContent,/海奏ララバイの制作相談/);
+  const world=cls(app,"story-select")[2];world.value="main";world.listeners.change();
+  assert.doesNotMatch(app.textContent,/睡眠前に聴き/);
+});
+test("address matrix uses provenance and filter, never invents empty cells",async()=>{
+  const {app}=await render("?view=addresses&from=kanae&to=china");
+  assert.equal(cls(app,"story-address-table").length,1);
+  assert.match(app.textContent,/お嬢様/);
+  assert.match(app.textContent,/要旨由来・原文未確認/);
+  const filter=cls(app,"story-select")[0];filter.value="saki";filter.listeners.change();
+  assert.ok(!app.textContent.includes("お嬢様"));
 });

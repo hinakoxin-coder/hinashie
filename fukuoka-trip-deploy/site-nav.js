@@ -23,7 +23,7 @@
     'music-directory.html': ['楽曲一覧','charts'],
     'tier-maker.html': ['ティア表スタジオ','play'],
     'music-lab.html': ['楽曲研究室','play'],
-    'story-lab.html': ['ストーリー研究室','play'],
+    'story-lab.html': ['ストーリー研究室','story'],
     'feature-ainoshima.html': ['聖地巡礼','feature']
   };
 
@@ -313,6 +313,7 @@
       <details class="ph-global-live" data-active="${active('archive')}"><summary><b>LIVE</b><span>⌄</span><small>ライブ</small></summary><div class="ph-global-live-menu">
         <a href="${internal('live-archive.html')}"><span>◫</span><div><b>過去公演アーカイブ・視聴</b></div><i>›</i></a>
       </div></details>
+      <a data-active="${active('story')}" href="${internal('story-lab.html')}"><b>STORY</b><small>コミュ研究</small></a>
       <details class="ph-global-play" data-active="${['play','setlist'].includes(pageKey)}"><summary><b>PLAY</b><span>⌄</span><small>遊ぶ</small></summary><div class="ph-global-live-menu">
         <a href="${internal('setlist-predict.html')}"><span>♫</span><div><b>セットリスト予想</b></div><i>›</i></a>
         <a href="${internal('tier-maker.html')}"><span>▦</span><div><b>ティア表スタジオ</b></div><i>›</i></a>
@@ -342,7 +343,7 @@
   } else {
     const relation=root.querySelector('.ph-nav-performer-group a[href*="cast-relations"]'); if(relation)relation.remove();
     const top=root.querySelector('.ph-nav-group');
-    for(const [path,label,icon] of [['information.html','お知らせ','✦'],['events.html','スケジュール','📅']]){const a=document.createElement('a');a.className='ph-nav-item';a.href=internal(path);a.innerHTML=`<span class="ph-nav-icon">${icon}</span><span class="ph-nav-copy"><b>${label}</b></span><span class="ph-nav-arrow">›</span>`;top.append(a)}
+    for(const [path,label,icon] of [['information.html','お知らせ','✦'],['events.html','スケジュール','📅'],['story-lab.html','ストーリー研究室','✦']]){const a=document.createElement('a');a.className='ph-nav-item';a.href=internal(path);a.innerHTML=`<span class="ph-nav-icon">${icon}</span><span class="ph-nav-copy"><b>${label}</b></span><span class="ph-nav-arrow">›</span>`;top.append(a)}
     const ticket=document.createElement('a');ticket.className='ph-nav-item';ticket.href='https://asobiticket2.asobistore.jp/mypage/tickets';ticket.target='_blank';ticket.rel='noopener noreferrer';ticket.innerHTML='<span class="ph-nav-icon">🎫</span><span class="ph-nav-copy"><b>ASOBI TICKET</b></span><span class="ph-nav-arrow">↗</span>';top.append(ticket);
   }
   document.body.insertBefore(root, document.body.firstChild);

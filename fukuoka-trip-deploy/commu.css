@@ -219,3 +219,20 @@
 .commu-avatar img{max-width:100%;max-height:100%;object-fit:cover}
 .story-pick{ text-decoration:none }
 .story-timeline{margin:0 0 14px}
+
+/* Shared wide reading layout and directional knowledge views */
+.commu-shell,.commu-footer{width:min(100%,1800px);max-width:none;margin-inline:auto;padding-inline:clamp(16px,3vw,56px);box-sizing:border-box}
+.story-context{padding:12px 16px;background:#f1f7fa;border-left:3px solid #83bccd;border-radius:0 8px 8px 0}
+.story-context small{color:#54748b;font-weight:700}.story-context p{margin:4px 0 0}
+.story-select-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.story-select-label{display:grid;gap:6px;font-size:.9rem;font-weight:700;color:#446175}
+.story-select{width:100%;min-width:0;border:1px solid #c7dce6;border-radius:10px;background:#fff;padding:12px;color:#263f51;font:inherit}
+.story-pair-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.story-direction-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.story-direction-head>span{font-weight:800;color:#76aabb}
+.story-direction-note{border-top:1px solid #dce9ef;padding:14px 0}.story-direction-note p{margin:8px 0}
+.story-table-scroll{overflow:auto;max-width:100%;background:white;border:1px solid #d7e6ec;border-radius:12px}
+.story-address-table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:.9rem;text-align:left}
+.story-address-table th,.story-address-table td{padding:12px;min-width:140px;max-width:280px;border-bottom:1px solid #e0ebef;border-right:1px solid #e0ebef;vertical-align:top}
+.story-address-table th{background:#edf6fa;position:sticky;left:0;z-index:1}.story-address-table thead th{position:sticky;top:0;z-index:2}.story-address-table thead th:first-child{z-index:3}
+.story-address-form{display:grid;gap:4px;padding-bottom:8px}.story-address-form strong{color:#234b68;font-size:1.05rem}.story-address-blank{color:#8295a4;font-size:.8rem}
+@media(max-width:760px){.commu-shell,.commu-footer{padding-inline:15px}.story-pair-grid{grid-template-columns:1fr}.story-select-row{grid-template-columns:repeat(2,minmax(0,1fr))}.story-select-row>:last-child{grid-column:1/-1}.story-address-table th,.story-address-table td{min-width:110px;padding:8px}}
