@@ -581,5 +581,5 @@ body.sl-drag-active *{-webkit-user-select:none!important;user-select:none!import
 .sl-member-avatar .sl-member-avatar-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--avatar-color,#58769a);color:white;font-size:12px;font-weight:700}
 .sl-member-avatar .sl-member-avatar-fallback[hidden]{display:none!important}
 .sl-member-avatar>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
-.sl-member-choice .sl-member-avatar{width:100%;height:100%;border-radius:inherit}
+.sl-member-choice .sl-member-avatar{display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:12px;flex:none}
 .sl-selected-member .sl-member-avatar{width:28px;height:28px}
