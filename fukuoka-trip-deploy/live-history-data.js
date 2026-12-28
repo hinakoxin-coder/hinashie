@@ -95,6 +95,88 @@ window.LIVE_HISTORY = {
   ],
   "events": [
     {
+      "id": "hosobu_public_recording_2025_part1",
+      "series": "学園アイドルマスター 初星学園放送部 公開録音2025 ～放送部の優雅で軽やかで大騒ぎな一日～",
+      "day": "第1部：放送部の優雅で大騒ぎな一日",
+      "date": "2025-06-15",
+      "dateLabel": "2025.06.15 SUN",
+      "venue": "森のホール21（松戸市文化会館）大ホール",
+      "sourceUrl": "https://music765plus.com/学園アイドルマスター_初星学園放送部_公開録音",
+      "participants": [
+        "村田綾香",
+        "七瀬つむぎ",
+        "花岩香奈",
+        "湊みや"
+      ],
+      "setlist": [
+        {
+          "order": 1,
+          "title": "Ride on Beat",
+          "performers": "湊みや",
+          "encore": false
+        },
+        {
+          "order": 2,
+          "title": "極光",
+          "performers": "花岩香奈, 七瀬つむぎ",
+          "encore": false
+        },
+        {
+          "order": 3,
+          "title": "Howling over the World",
+          "performers": "七瀬つむぎ, 花岩香奈, 湊みや",
+          "encore": false
+        },
+        {
+          "order": 4,
+          "title": "標",
+          "performers": "村田綾香, 七瀬つむぎ, 花岩香奈, 湊みや",
+          "encore": false
+        }
+      ]
+    },
+    {
+      "id": "hosobu_public_recording_2025_part2",
+      "series": "学園アイドルマスター 初星学園放送部 公開録音2025 ～放送部の優雅で軽やかで大騒ぎな一日～",
+      "day": "第2部：放送部の軽やかで大騒ぎな一日",
+      "date": "2025-06-15",
+      "dateLabel": "2025.06.15 SUN",
+      "venue": "森のホール21（松戸市文化会館）大ホール",
+      "sourceUrl": "https://www.famitsu.com/article/202506/44879",
+      "participants": [
+        "村田綾香",
+        "伊藤舞音",
+        "川村玲奈",
+        "薄井友里"
+      ],
+      "setlist": [
+        {
+          "order": 1,
+          "title": "L.U.V",
+          "performers": "薄井友里",
+          "encore": false
+        },
+        {
+          "order": 2,
+          "title": "日々、発見的ステップ！",
+          "performers": "伊藤舞音, 川村玲奈",
+          "encore": false
+        },
+        {
+          "order": 3,
+          "title": "がむしゃらに行こう！",
+          "performers": "伊藤舞音, 川村玲奈, 薄井友里",
+          "encore": false
+        },
+        {
+          "order": 4,
+          "title": "標",
+          "performers": "村田綾香, 伊藤舞音, 川村玲奈, 薄井友里",
+          "encore": false
+        }
+      ]
+    },
+    {
       "id": "shirube_fukuoka_day1_2026_09_05",
       "series": "学園アイドルマスター LIVE TOUR -標-",
       "day": "DAY1",
