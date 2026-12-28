@@ -1,0 +1,115 @@
+import importlib.util
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+spec=importlib.util.spec_from_file_location("pilot",Path(__file__).resolve().parents[1]/"scripts/commu_local_pilot.py")
+p=importlib.util.module_from_spec(spec);spec.loader.exec_module(p)
+REGIONS={"name":[0,0,10,10],"text":[0,10,10,10],"motion":[10,0,10,10]}
+NAMES={"A":{"a"},"B":{"b"},"AMB":{"a","b"}}
+
+
+def frames(items):
+    for name,body,motion in items:
+        f=np.zeros((20,20), dtype=np.uint8)
+        f[:10,:10]=name;f[10:,:10]=body;f[:10,10:]=motion
+        yield f
+
+
+def reader(roi,kind):
+    code=int(roi[0,0])
+    text={0:"",40:"A",80:"B",120:"AMB",160:"unknown"}[code] if kind=="name" else {
+        0:"",40:"First",80:"Second",120:"A sentence much longer than twenty-four characters",160:"Other"}[code]
+    return {"text":text,"confidence":99 if text else None}
+
+
+def detect(items):
+    return p.detect(frames(items),[i*.04 for i in range(len(items))],len(items)*.04,REGIONS,reader,NAMES)
+
+
+class PilotTests(unittest.TestCase):
+    def test_fast_turns_and_blank_and_repeat(self):
+        result=detect([(40,40,0),(40,40,0),(80,80,0),(40,40,0),(0,0,0),(40,40,0)])
+        self.assertEqual([t["textRaw"] for t in result["turns"]],["First","Second","First","First"])
+        self.assertEqual([t["speakerId"] for t in result["turns"]],["a","b","a","a"])
+        self.assertEqual(result["frameCount"],6)
+        self.assertIsNone(result["dialogueCompleteness"])
+        self.assertIn("short_visual_span",result["turns"][1]["reviewFlags"])
+        self.assertEqual(result["visualSpans"][3]["status"],"blank_or_unreadable")
+
+    def test_long_text_preserved_unknown_and_ambiguous_not_guessed(self):
+        r=detect([(120,120,0),(160,160,0)])
+        self.assertGreater(len(r["turns"][0]["textRaw"]),24)
+        self.assertTrue(all(t["speakerId"] is None for t in r["turns"]))
+        self.assertTrue(all("speaker_unresolved" in t["reviewFlags"] for t in r["turns"]))
+
+    def test_typewriter_keeps_every_raw_variant(self):
+        def progressive(roi,kind):
+            code=int(roi[0,0])
+            return {"text":"A" if kind=="name" else {40:"H",80:"Hello",120:"Hello there"}[code],"confidence":99}
+        r=p.detect(frames([(40,40,0),(40,80,0),(40,120,0)]),
+                   [0,.04,.08],.12,REGIONS,progressive,NAMES)
+        self.assertEqual(len(r["turns"]),1)
+        self.assertEqual(r["turns"][0]["textRaw"],"Hello there")
+        self.assertEqual([s["textOCR"]["text"] for s in r["visualSpans"]],["H","Hello","Hello there"])
+        self.assertIn("prefix_growth_needs_review",r["turns"][0]["reviewFlags"])
+
+    def test_motion_independent(self):
+        r=detect([(40,40,0),(40,40,80),(40,40,160),(40,40,160)])
+        self.assertEqual(len(r["turns"]),1)
+        self.assertEqual(len(r["visualChangeCandidates"]),1)
+        self.assertIsNone(r["visualChangeCandidates"][0]["description"])
+        self.assertEqual(r["actions"],[])
+    def test_audio_disagreement_and_unmatched(self):
+        r=detect([(40,40,0),(40,40,0),(0,0,0),(0,0,0)])
+        p.attach_audio(r,[{"start":0,"end":.05,"text":"Wrong"},{"start":.09,"end":.15,"text":"Other"}])
+        self.assertEqual(r["turns"][0]["textRaw"],"First")
+        self.assertEqual(r["turns"][0]["audioComparison"]["status"],"needs_review")
+        self.assertEqual(len(r["audioReview"]["unmatched"]),1)
+    def test_audit_counts_missing_and_mismatch(self):
+        r=detect([(40,40,0),(40,40,0),(0,0,0),(0,0,0),(80,80,0),(80,80,0)])
+        ref=[{"startSec":0,"endSec":.08,"textRaw":"First","speakerId":"b"},
+             {"startSec":.08,"endSec":.16,"textRaw":"Missing","speakerId":"a"},
+             {"startSec":.16,"endSec":.24,"textRaw":"Other","speakerId":"b"}]
+        a=p.audit(r,ref)
+        self.assertEqual(a["missingReferenceIndices"],[1])
+        self.assertEqual(a["speakerMismatchTurnIds"],["turn-000001"])
+        self.assertEqual(a["textMismatchTurnIds"],["turn-000002"])
+        self.assertAlmostEqual(a["detectionRecall"],2/3,places=3)
+    def test_count_mismatch_fails(self):
+        with self.assertRaises(ValueError):p.detect(frames([(40,40,0)]),[0,.04],.08,REGIONS,reader,NAMES)
+
+    @unittest.skipUnless(all(shutil.which(x) for x in ("ffmpeg","ffprobe","tesseract")),"local tooling not installed")
+    def test_real_video_ocr(self):
+        if "eng" not in subprocess.check_output(["tesseract","--list-langs"],text=True).splitlines():
+            self.skipTest("English OCR data missing")
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp=Path(tmp);v=tmp/"fixture.mp4"
+            font=ImageFont.truetype("DejaVuSans.ttf",36)
+            values=[("ALICE","Hello there"),("BOB","How are you today"),("ALICE","Hello there")]
+            for i in range(12):
+                im=Image.new("L",(640,240),255);d=ImageDraw.Draw(im)
+                name,line=values[i//4]
+                d.text((15,10),name,font=font,fill=0)
+                d.text((15,100),line,font=font,fill=0)
+                im.save(tmp/f"{i:03}.png")
+            subprocess.run(["ffmpeg","-v","error","-framerate","25","-i",str(tmp/"%03d.png"),
+                            "-c:v","libx264","-pix_fmt","yuv420p",str(v)],check=True)
+            cfg=tmp/"config.json";out=tmp/"out.json";chars=tmp/"characters.json"
+            cfg.write_text(json.dumps({"regions":{"name":[0,0,640,65],"text":[0,80,640,100]}}))
+            chars.write_text(json.dumps({"characters":[{"name":"ALICE","id":"a"},{"name":"BOB","id":"b"}]}))
+            subprocess.run(["python",str(Path(p.__file__)),"--config",str(cfg),"--out",str(out),
+                            "--characters",str(chars),"--lang","eng",str(v)],check=True)
+            r=json.loads(out.read_text())
+            self.assertEqual(r["frameCount"],12)
+            self.assertEqual([t["speakerId"] for t in r["turns"]],["a","b","a"])
+            self.assertEqual([t["textRaw"] for t in r["turns"]],[v[1] for v in values])
+
+
+if __name__=="__main__": unittest.main()
