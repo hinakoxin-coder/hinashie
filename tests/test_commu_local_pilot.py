@@ -34,6 +34,11 @@ def detect(items):
 
 
 class PilotTests(unittest.TestCase):
+    def test_ocr_tsv_literal_quote_and_no_header(self):
+        data=b'noise\n5\t1\t2\t3\t4\t1\t0\t0\t10\t10\t90\t"word\n5\t1\t2\t3\t4\t2\t0\t0\t10\t10\t80\tend\n'
+        self.assertEqual(p.parse_tesseract_tsv(data),{"text":'"word end',"confidence":80})
+        self.assertEqual(p.parse_tesseract_tsv(b'blank'),{"text":"","confidence":None})
+
     def test_fast_turns_and_blank_and_repeat(self):
         result=detect([(40,40,0),(40,40,0),(80,80,0),(40,40,0),(0,0,0),(40,40,0)])
         self.assertEqual([t["textRaw"] for t in result["turns"]],["First","Second","First","First"])
