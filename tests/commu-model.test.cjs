@@ -55,3 +55,8 @@ test("release dates and explicit steps are distinct from upload dates",()=>{
  const b=M.chronology({sourceVideoId:"x",category:"event",publishedDate:"2026-12-10"},{x:{releaseDate:"2026-12-01"}});
  assert.equal(b.date,"2026-12-01");assert.equal(b.dateBasis,"release");
 });
+
+test("conversation context does not split merely because location labels differ",()=>{
+ const groups=M.conversationRows([{startSec:1,endSec:4,location:"校内"},{startSec:5,endSec:8,location:"中庭"},{startSec:9,endSec:12,location:"学園敷地内"},{startSec:70,endSec:75,location:"校内"}]);
+ assert.equal(groups.length,2);assert.equal(groups[0].rows.length,3);
+});

@@ -2069,5 +2069,329 @@
       "reviewStatus": "candidate",
       "updatedAt": "2026-12-28"
     }
+  ],
+  "conversationEntries": [
+    {
+      "id": "misuzu-kotone-rivalry",
+      "videoId": "wS0nQ3LRFLM",
+      "title": "敵同士という立場と、仲直りをめぐる認識の違い",
+      "summary": "美鈴の挨拶から始まる会話は、競争相手という立場と、手紙や以前の交友関係をめぐる議論へ進む。ことねは対立と友情が両立し得ると指摘し、ユニット内でも仲が悪くなることがあると自身の経験を示す。美鈴は当初反発するが、最後にはことねへの認識に誤りがあったと認める。一方、勝負への姿勢は変えない。",
+      "characterIds": [
+        "misuzu",
+        "kotone"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:wS0nQ3LRFLM:360:5",
+          "fingerprint": "2e78f1b1e71db3af"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:360:6",
+          "fingerprint": "6fbc70bf9e7b0000"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:360:7",
+          "fingerprint": "31408d3ae7d1f5e8"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:360:8",
+          "fingerprint": "fe08afc5f96327f4"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:360:9",
+          "fingerprint": "af2f2434e003725b"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:360:10",
+          "fingerprint": "3f86453052bd03a9"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:360:11",
+          "fingerprint": "f00d6bab0170c2f1"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:420:0",
+          "fingerprint": "493a52d936e6fecd"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:420:1",
+          "fingerprint": "3e3971d2980971f4"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:420:2",
+          "fingerprint": "423d57602b8345cc"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:420:3",
+          "fingerprint": "1fc0cdb2ec6d5e87"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:420:4",
+          "fingerprint": "59ea8461fa23c829"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:420:5",
+          "fingerprint": "1239b847a9da57fc"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:420:6",
+          "fingerprint": "72a5943393041026"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:420:7",
+          "fingerprint": "f6b9dd94d41eb64e"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:420:8",
+          "fingerprint": "7eb079fdb13cf9ca"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:420:9",
+          "fingerprint": "f42cda7df61a5338"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:480:0",
+          "fingerprint": "d289c68fab834ae9"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:480:1",
+          "fingerprint": "0d33e02aa72b31a9"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:480:2",
+          "fingerprint": "c4e77a98233c8739"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:480:3",
+          "fingerprint": "6a3adfb0371de260"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:480:4",
+          "fingerprint": "4f0cdf38efeedb84"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:480:5",
+          "fingerprint": "857f4cad89b096bd"
+        }
+      ],
+      "directions": [
+        {
+          "subjectId": "misuzu",
+          "objectId": "kotone",
+          "summary": "当初は競争相手として距離を取り、事情を知ったように話すことねに反発する。話を聞いた末にはことねを誤解していたと伝え、勝つ意志も改めて示す。",
+          "evidenceRefs": [
+            {
+              "id": "draft:wS0nQ3LRFLM:360:10",
+              "fingerprint": "3f86453052bd03a9"
+            },
+            {
+              "id": "draft:wS0nQ3LRFLM:420:0",
+              "fingerprint": "493a52d936e6fecd"
+            },
+            {
+              "id": "draft:wS0nQ3LRFLM:420:2",
+              "fingerprint": "423d57602b8345cc"
+            },
+            {
+              "id": "draft:wS0nQ3LRFLM:420:5",
+              "fingerprint": "1239b847a9da57fc"
+            },
+            {
+              "id": "draft:wS0nQ3LRFLM:480:4",
+              "fingerprint": "4f0cdf38efeedb84"
+            },
+            {
+              "id": "draft:wS0nQ3LRFLM:480:5",
+              "fingerprint": "857f4cad89b096bd"
+            }
+          ]
+        },
+        {
+          "subjectId": "kotone",
+          "objectId": "misuzu",
+          "summary": "美鈴のとげのある言い方には反発するが、敵対と友情を単純に同一視せず、仲直りの可能性を提示する。自分のユニット経験を根拠として、美鈴の考えに反論する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:wS0nQ3LRFLM:360:9",
+              "fingerprint": "af2f2434e003725b"
+            },
+            {
+              "id": "draft:wS0nQ3LRFLM:420:1",
+              "fingerprint": "3e3971d2980971f4"
+            },
+            {
+              "id": "draft:wS0nQ3LRFLM:420:3",
+              "fingerprint": "1fc0cdb2ec6d5e87"
+            },
+            {
+              "id": "draft:wS0nQ3LRFLM:420:4",
+              "fingerprint": "59ea8461fa23c829"
+            },
+            {
+              "id": "draft:wS0nQ3LRFLM:420:6",
+              "fingerprint": "72a5943393041026"
+            },
+            {
+              "id": "draft:wS0nQ3LRFLM:420:8",
+              "fingerprint": "7eb079fdb13cf9ca"
+            },
+            {
+              "id": "draft:wS0nQ3LRFLM:480:0",
+              "fingerprint": "d289c68fab834ae9"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "この場面では、競争上の対立は継続する一方、美鈴がことねへの見方を修正したと読める。ことねが美鈴そのものを嫌っているとまでは判断できない。",
+      "reviewNote": "会話の途中で言及される第三者や手紙の詳細は、前後の本編で再照合する。",
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "misuzu-kotone-menu-dialogue",
+      "videoId": "i0XucgiSHts",
+      "title": "献立を一緒に考える相手",
+      "summary": "お弁当作りの相談から、ことねは献立の選択肢が減った悩みを打ち明ける。美鈴が味と栄養の両立に共感すると、ことねは献立を悩むこと自体も楽しいと述べ、一緒に考えることを提案する。",
+      "characterIds": [
+        "misuzu",
+        "kotone"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:i0XucgiSHts:60:0",
+          "fingerprint": "b053690a24c83267"
+        },
+        {
+          "id": "draft:i0XucgiSHts:60:1",
+          "fingerprint": "410362e84c2faaa8"
+        },
+        {
+          "id": "draft:i0XucgiSHts:60:2",
+          "fingerprint": "b4a0acd068273c61"
+        },
+        {
+          "id": "draft:i0XucgiSHts:60:3",
+          "fingerprint": "135d509ed760a2b0"
+        },
+        {
+          "id": "draft:i0XucgiSHts:60:4",
+          "fingerprint": "0c84f755a40a0ef7"
+        },
+        {
+          "id": "draft:i0XucgiSHts:60:5",
+          "fingerprint": "a95b259df8036832"
+        },
+        {
+          "id": "draft:i0XucgiSHts:60:7",
+          "fingerprint": "6f17b7751b83ba5a"
+        }
+      ],
+      "directions": [
+        {
+          "subjectId": "misuzu",
+          "objectId": "kotone",
+          "summary": "ことねが毎日献立を考える難しさを理解し、味と栄養を両立する負担に共感している。",
+          "evidenceRefs": [
+            {
+              "id": "draft:i0XucgiSHts:60:3",
+              "fingerprint": "135d509ed760a2b0"
+            }
+          ]
+        },
+        {
+          "subjectId": "kotone",
+          "objectId": "misuzu",
+          "summary": "喜んで協力を受け入れ、困りごとを率直に話し、悩む時間自体を共有しようと誘っている。",
+          "evidenceRefs": [
+            {
+              "id": "draft:i0XucgiSHts:60:1",
+              "fingerprint": "410362e84c2faaa8"
+            },
+            {
+              "id": "draft:i0XucgiSHts:60:2",
+              "fingerprint": "b4a0acd068273c61"
+            },
+            {
+              "id": "draft:i0XucgiSHts:60:4",
+              "fingerprint": "0c84f755a40a0ef7"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "生活上の悩みを共有し、協力できる関係が表れている。この場面だけから普段の関係全体を断定しない。",
+      "reviewNote": "冒頭の申し出の主語・具体的な役割は映像で再確認する。",
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-28"
+    }
+  ],
+  "manualConversations": [
+    {
+      "id": "saki-sena-user-episode4",
+      "title": "成長限界を見据える星南と、反発する咲季",
+      "summary": "星南は咲季に近い将来越え難い壁が来ると告げる。咲季は星南の言い方を無礼だと受け止め、同じ立場ならどうするのかと問い返す。星南は成長が止まったアイドルには先がないという厳しい考えを示す。咲季は学園のパンフレットにあった星南の言葉を持ち出す。",
+      "characterIds": [
+        "saki",
+        "sena"
+      ],
+      "source": {
+        "type": "user_screenshot",
+        "label": "ユーザー提供のゲーム会話ログ・第4話（コミュ名・動画時刻未確認）"
+      },
+      "turns": [
+        {
+          "id": "t1",
+          "speakerId": "sena",
+          "summary": "咲季が近い将来、大きな限界に直面するだろうと予測する。",
+          "phrase": "絶対に越えられない大きな壁にぶつかるわ。"
+        },
+        {
+          "id": "t2",
+          "speakerId": "saki",
+          "summary": "一番星という立場の星南に対し、その言い方を失礼だと感じて反発する。",
+          "phrase": "無礼なやつだった"
+        },
+        {
+          "id": "t3",
+          "speakerId": "saki",
+          "summary": "星南自身が同じ状況に置かれたらどうするか、問い返す。",
+          "phrase": "あなただったらどうするの？"
+        },
+        {
+          "id": "t4",
+          "speakerId": "sena",
+          "summary": "成長に限界が来たアイドルの将来を否定し、夢を果たせなかった者には厳しい見通しを示す。"
+        },
+        {
+          "id": "t5",
+          "speakerId": "saki",
+          "summary": "学園パンフレットに掲載されていた星南の言葉を引き合いに出す。"
+        }
+      ],
+      "directions": [
+        {
+          "subjectId": "sena",
+          "objectId": "saki",
+          "summary": "咲季の将来性に厳しい見通しを示している。今すでに成長限界を迎えたと断言しているのではなく、近い将来の壁を予測している。",
+          "turnIds": [
+            "t1",
+            "t4"
+          ]
+        },
+        {
+          "subjectId": "saki",
+          "objectId": "sena",
+          "summary": "星南の伝え方に反発し、自分の立場で考えたらどうするのかを問い返す。一方で、星南が過去に発した言葉にも注意を払っている。",
+          "turnIds": [
+            "t2",
+            "t3",
+            "t5"
+          ]
+        }
+      ],
+      "relationshipChange": "両者のアイドルとしての価値観がぶつかる緊張した場面。咲季は星南の権威に従うだけではなく、相手の見方に異議を唱える。星南が咲季を嫌っているかや、以降の関係の変化はここだけでは断定できない。",
+      "reviewNote": "添付画面の読める会話ログを根拠とする。音声・前後の流れ・コミュの正式名称は未確認。左側の台詞は右側のログとの前後が未確定のため別途照合する。",
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-28"
+    }
   ]
 }

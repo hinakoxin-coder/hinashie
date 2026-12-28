@@ -133,3 +133,10 @@ YouTube Data APIで743投稿（743件の詳細解決）を取得。短編やコ�
 - 人物事典は呼称を重複掲載せず専用表へリンク。呼称表は全員の行列で複数の呼称を表示し、絞り込みを設けない。相互関係は全観察の話者・相手・言及先から人物ペアと出典を機械集計し、コミュごとの両方向の全根拠を時系列に開けるようにする。発言の相手であることだけで好意・印象を断定しない。知識ノートの方向別の考察と自動集計の発言・言及を区別。
 - 動画解析以外の分類・人物索引・会話グループ・ペア集計・日付順序・根拠参照の照合はコードで実行する。knowledge-manifest.json と knowledge-batches/<videoId>.json を既存の索引生成時に出力し、動画ごとの現行fingerprintのdigestを記録。ChatGPTは小さいmanifestと knowledge-notes.json の processedSources（videoId→実際に全現行観察を確認したdigest）を比較し、変更/未処理の動画だけ読み、意味的分析とコミュ記事に集中。中途半端な確認ではdigestを更新しない。既存の entries, episodeEntries を保持。無料枠の映像解析は今までの上限を維持し、古い抜粋の再取得より未処理区間を優先。
 - 年末の初星学園事件簿（YN9CA0t0X4g）では旧解析が画面ラベルの原表記を保存せずscreen_labelと記録し、雨夜副会長・つばめという会話内の根拠との不整合を取り込んだ。動画・場面限定の候補訂正を適用し、人手または映像の再照合までは人物評価や呼称の根拠から除外する。今後の抽出は画面名の実値が空または話者と不一致ならscreen_labelを認めない。
+
+## 会話単位の根拠と相互考察（v11）
+- 場所によるグループ分けを廃止。話題・争点・問いと返答・認識変化を一続きの会話として読む。相互関係ページで話者順を分解しない。未整理の観察は時刻順に表示し、意味的整理済みと扱わない。短い画面抜粋と独自要旨を明確に区分する。
+- knowledge-notes.json の conversationEntries: id, videoId, title, summary（何について話すか、きっかけと応答の流れ）, characterIds, evidenceRefs（同一動画の現行 id/fingerprint、会話に必要な発言順の全根拠）, directions[{subjectId,objectId,summary,evidenceRefs}]（当該話者の根拠のみ）, relationshipChange（その場面の変化と断定できない点）, reviewNote, reviewStatus:'candidate', updatedAt。場所で分けず、話題が変わった場合のみ別項目とする。動画全体の解析率と考察の有無は別。
+- 毎回の横断整理で会話項目を優先し、既存 entries/episodeEntries と連携する。意味が繋がる会話の範囲は区間境界をまたいでも統合する。現行fingerprintが異なれば古い項目を非表示にし再整理。方向別の考察は会話の後に示す。会話内容に解析方法の説明を混ぜない。
+- manualConversations は利用者提供の画面根拠専用。動画・時刻・実装日を推測しない。source.type:user_screenshot と label, turns[{id,speakerId,summary,phrase?}], directions の turnIds で根拠を分離。自動更新時は保持し、正式な動画と照合できるまで別扱い。
+- 動画の取得・解析は既存無料枠の制限を維持。動画未取得・欠落した原文の創作はしない。原文は短い根拠抜粋のみ、残りは具体的独自要旨と出典の時刻で辿れるようにする。

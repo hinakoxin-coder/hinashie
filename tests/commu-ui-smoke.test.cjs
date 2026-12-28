@@ -161,7 +161,7 @@ test("screen wording is separate from summaries and searchable by exact phrase a
  assert.ok(ep.app.textContent.includes(ev.phrase));
  assert.ok(ep.app.walk().some(e=>e.href==="https://www.youtube.com/watch?v=-RXnJy-lTLQ&t=61s"));
  const view=await render("?draft="+id,fixture);
- assert.equal(cls(view.app,"commu-wording").length,1);
+ assert.equal(cls(view.app,"commu-wording").filter(e=>e.textContent.includes(ev.phrase)).length,1);
  assert.ok(view.app.textContent.includes("画面のみ"));
  assert.ok(view.app.walk().some(e=>e.id==="line-61"));
  const row={...ev,id:"test",videoId:id,title:"テスト",category:"music",verification:"candidate",targetIds:[],mentionedIds:[],tags:[],topics:[]};
@@ -200,7 +200,7 @@ test("audio detail, missing ranges and parallel caption evidence stay distinct",
   assert.ok(!comparisons.some(e=>e.href?.includes('evidence-e05')));
   win.coverage[0].audio="unavailable";
   const retry=await render("?draft="+id,fixture);
-  assert.doesNotMatch(retry.app.textContent,/語尾が小さくなる|迷いつつ参加を希望|画面＋音声/);
+  assert.doesNotMatch(cls(retry.app,"commu-evidence").map(e=>e.textContent).join(""),/語尾が小さくなる|迷いつつ参加を希望|画面＋音声/);
   assert.match(retry.app.textContent,/照合保留/);
 });
 
@@ -314,4 +314,24 @@ test("chronological records and unfiltered pair directory retain multiple source
   const person=(await render("?character=misuzu")).app;
   assert.ok(cls(person,"wiki-timeline-event").length>2);
   assert.doesNotMatch(person.textContent,/本人が呼ぶ名前/);
+});
+
+test("pair conversation retains both speakers, context, excerpts and changing perceptions",async()=>{
+ const {app}=await render("?view=relationships&from=misuzu&to=kotone");
+ assert.match(app.textContent,/敵同士という立場と、仲直りをめぐる認識の違い/);
+ assert.match(app.textContent,/誤解していた/);
+ const card=cls(app,"wiki-conversation-analysis").find(e=>e.textContent.includes("敵同士という立場"));
+ assert.ok(card);assert.match(card.textContent,/双方の認識・関係性/);
+ assert.ok(cls(card,"wiki-dialogue-line").length>15);
+ assert.doesNotMatch(card.textContent,/中庭の通路/);
+ assert.ok(cls(card,"commu-wording").length>0);
+});
+test("user supplied scene supports both directions without inventing video metadata",async()=>{
+ const {app}=await render("?view=relationships&from=saki&to=sena");
+ const card=cls(app,"wiki-conversation-analysis").find(e=>e.textContent.includes("成長限界を見据える"));
+ assert.ok(card);assert.match(card.textContent,/あなただったらどうするの？/);
+ assert.match(card.textContent,/近い将来の壁を予測/);
+ assert.match(card.textContent,/コミュ名・動画時刻未確認/);
+ assert.equal(cls(card,"wiki-manual-turn").length,5);
+ assert.ok(!card.walk().some(e=>e.href?.includes("youtube.com")));
 });

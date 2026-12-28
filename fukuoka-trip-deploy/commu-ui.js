@@ -109,13 +109,30 @@
   let library,identityRules=[];
   const allBooks=()=>[...library.books.values()].sort(M.chronological);
   function timelineMeta(b){const c=b.chronology||M.chronology(b);return meta(c.stage?badge(c.stage):null,$("span","",c.releaseDate?"実装 "+c.releaseDate:c.publishedDate?"動画公開 "+c.publishedDate+"（順序の目安）":"日付未確認"));}
+  function dialogueLine(r){
+    return add($("div","wiki-dialogue-line"),link(M.time(r.startSec),M.videoUrl(r.videoId,r.startSec),"commu-timestamp",true),speakerChip(r.speakerId,r.speakerName),add($("div"),r.targetIds?.length?meta($("span","","→"),...r.targetIds.map(personChip)):null,r.identityCorrection?badge("人物要照合","partial"):null,
+      hasPhrase(r)?wording(r):null,add($("div","wiki-turn-summary"),$("small","",M.isSpeech(r)?"発言の要旨":r.episodeId?"記録の要旨":"描写の要旨"),para(r.text)),!hasPhrase(r)&&r.tone?note(r.tone):null));
+  }
   function dialogueTimeline(rows){
-    return add($("div","wiki-conversations"),...M.conversationRows(rows).map(g=>{
+    return add($("div","wiki-conversations"),...M.conversationRows(rows).map((g,i)=>{
       const people=[...new Set(g.rows.flatMap(r=>[r.speakerId,...(r.targetIds||[])]).filter(Boolean))];
-      const details=add($("details","wiki-dialogue-group"),add($("summary"),$("strong","",M.time(g.startSec)+" – "+M.time(g.endSec)),g.location?$("span","",g.location):null,$("small","",g.rows.length+"件"),add($("span","commu-avatars"),...people.slice(0,6).map(charIcon))));
-      for(const r of g.rows)details.append(add($("div","wiki-dialogue-line"),link(M.time(r.startSec),rowUrl(r),"commu-timestamp"),speakerChip(r.speakerId,r.speakerName),add($("div"),r.targetIds?.length?meta($("span","","→"),...r.targetIds.map(personChip)):null,r.identityCorrection?badge("人物要照合","partial"):null,para(r.text),r.tone?note(r.tone):null)));
+      const details=add($("details","wiki-dialogue-group"),add($("summary"),$("strong","",M.time(g.startSec)+" からの会話・描写"),add($("span","commu-avatars"),...people.slice(0,6).map(charIcon))),...g.rows.map(dialogueLine));
+      details.open=i===0||rows.length<=24;
       return details;
     }));
+  }
+  function conversationAnalysis(n){
+    const manual=n.source?.type==="user_screenshot";
+    const evidence=manual?add($("div","wiki-conversations"),...n.turns.map(t=>
+      add($("div","wiki-manual-turn"),personChip(t.speakerId),add($("div"),t.phrase?add($("div","commu-wording"),$("span","","添付画面の抜粋"),$("strong","",t.phrase)):null,add($("div","wiki-turn-summary"),$("small","","発言の要旨"),para(t.summary)))))):
+      add($("div","wiki-conversations"),...n.refs.map(dialogueLine));
+    return add($("article","wiki-scene wiki-conversation-analysis"),
+      meta(badge(manual?"提供画面":"AI考察候補"),manual?note(n.source.label):link(M.time(n.startSec)+" から",M.videoUrl(n.videoId,n.startSec),"commu-timestamp",true)),
+      $("h3","",n.title),para(n.summary),
+      add($("div","wiki-conversation-evidence"),$("h4","","会話の流れ"),evidence),
+      n.directions?.length?add($("div","wiki-conversation-directions"),$("h4","","双方の認識・関係性"),...n.directions.map(d=>add($("div","wiki-direction-analysis"),meta(personChip(d.subjectId),$("span","","→"),personChip(d.objectId)),para(d.summary)))):null,
+      n.relationshipChange?add($("div","wiki-conversation-conclusion"),$("h4","","この場面での関係"),para(n.relationshipChange)):null,
+      n.reviewNote?add($("details","story-refs"),$("summary","","確認事項"),note(n.reviewNote)):null);
   }
   const bookUrl=b=>b.manual?M.detailUrl(b.id):"story-lab.html?draft="+encodeURIComponent(b.sourceVideoId);
   const rowUrl=r=>r.episodeId?M.detailUrl(r.episodeId)+"#"+r.anchor:"story-lab.html?draft="+encodeURIComponent(r.videoId)+"#line-"+r.startSec;
@@ -158,6 +175,8 @@
 
     if(!b)return null;
     const beats=M.moments(b);
+    const covered=new Set((b.conversations||[]).flatMap(n=>n.refs.map(r=>r.id)));
+    const remaining=b.rows.filter(r=>!covered.has(r.id));
     const related=b.notes.filter(n=>b.article?.length||!n.refs.every(r=>r.videoId===b.sourceVideoId));
     const local=b.notes.filter(n=>n.refs.every(r=>r.videoId===b.sourceVideoId));
     const articles=b.article?.length?b.article:local.map(n=>({...n,startSec:Math.min(...n.refs.map(r=>r.startSec))})).sort((a,b)=>a.startSec-b.startSec);
@@ -165,7 +184,8 @@
     return add($("div","story-overview"),
       meta(rateBadge(b),badge("整理済みの場面のみ"),...b.cast.map(personChip)),
       timelineMeta(b),outline,
-      b.rows.length?section("会話の流れ",dialogueTimeline(b.rows)):null,
+      b.conversations?.length?section("会話と関係性の考察",...b.conversations.map(conversationAnalysis)):null,
+      remaining.length?section(b.conversations?.length?"その他の会話記録":"会話の記録",dialogueTimeline(remaining)):null,
       beats.length?section("場面の抜粋",add($("div","commu-panel story-beats"),...beats.map(momentLine))):null,
       related.length?section("人物・テーマの考察",add($("div","wiki-entries"),...related.map(insight))):null);
   }
@@ -408,7 +428,9 @@
       return refs.length?[add($("article","commu-panel"),badge("AI候補"),link(d.title,"story-lab.html?draft="+encodeURIComponent(d.videoId)),note(refs.length+"件の人物関連観察。人物設定や関係性の事実には集計しません。"),...refs.map(r=>link(M.time(r.startSec),M.videoUrl(d.videoId,r.startSec),"commu-link",true)))]:[];
     });
     if(legacy.length)put("legacy","その他の観察記録",section("その他の観察記録",...legacy));
-    const pairLinks=[...new Set([...view.pairs.map(x=>x.id),...view.notes.flatMap(n=>n.characterIds.filter(x=>x!==id))])].filter(x=>personMap.has(x));
+    const personalConversations=[...(library.conversations||[]).filter(n=>n.characterIds.includes(id)),...(library.manualConversations||[]).filter(n=>n.characterIds.includes(id))];
+    if(personalConversations.length)put("conversations","会話から分かる関係",section("会話から分かる関係",...personalConversations.map(n=>add($("div"),n.videoId?link(library.books.get(n.videoId).title,bookUrl(library.books.get(n.videoId))):null,conversationAnalysis(n)))));
+    const pairLinks=[...new Set([...view.pairs.map(x=>x.id),...view.notes.flatMap(n=>n.characterIds.filter(x=>x!==id)),...personalConversations.flatMap(n=>n.characterIds.filter(x=>x!==id))])].filter(x=>personMap.has(x));
     const aside=add($("aside","wiki-sidebar"),add($("nav","wiki-toc"),$("h3","","目次"),...blocks.map(b=>link(b.title,"#wiki-"+b.key,"wiki-toc-link"))),
       pairLinks.length?add($("div","wiki-related"),$("h3","","関連人物"),...pairLinks.map(other=>add(link("",viewUrl("relationships")+"&from="+id+"&to="+other,"wiki-related-person"),charIcon(other),$("span","",name(other)),$("span","","›")))):null);
     const body=add($("div","wiki-article"),...blocks.map(b=>b.node),!view.sources.length?empty("まだ根拠付きの人物情報は登録されていません。"):null,
@@ -484,17 +506,19 @@
     const body=$("div","story-pair-body");
     if(!params.has("from")&&!params.has("to")){
       const pairs=M.pairDirectory(library);
-      add(app,section("根拠がある人物ペア",add($("div","wiki-pair-directory"),...pairs.map(x=>add(link("",viewUrl("relationships")+"&from="+x.ids[0]+"&to="+x.ids[1],"wiki-pair-card"),meta(...x.ids.map(id=>add($("span","commu-person-chip"),charIcon(id),$("span","",name(id))))),note(x.videos.size+"本・"+x.count+"件の発言／言及"))))));
+      add(app,section("根拠がある人物ペア",add($("div","wiki-pair-directory"),...pairs.map(x=>add(link("",viewUrl("relationships")+"&from="+x.ids[0]+"&to="+x.ids[1],"wiki-pair-card"),meta(...x.ids.map(id=>add($("span","commu-person-chip"),charIcon(id),$("span","",name(id))))),note((x.videos.size?x.videos.size+"本・":"提供画面・")+x.count+"件の発言／言及"))))));
     }
     function paint(){
       if(a.el.value===b.el.value){body.replaceChildren(empty("異なる二人を選択してください。"));return;}
       const result=M.pairPerspective(library,a.el.value,b.el.value);
       const cards=result.directions.map(d=>add($("article","story-insight story-direction"),add($("div","story-direction-head"),personChip(d.from),$("span","","→"),personChip(d.to)),
         $("h3","","相手への見方・関わり方"),
-        ...(d.summaries.length?d.summaries.map(x=>add($("div","story-direction-note"),meta(badge("AI候補")),x.note.context?note(x.note.context):null,para(x.summary),referenceList(x.refs))):[empty("この方向の整理はまだありません。")]),
+        ...((d.summaries.length||result.sources.some(s=>s.scenes.some(n=>n.directions.some(x=>x.subjectId===d.from&&x.objectId===d.to)))||result.manual.some(n=>n.directions.some(x=>x.subjectId===d.from&&x.objectId===d.to)))?[...d.summaries.map(x=>add($("div","story-direction-note"),meta(badge("AI候補")),x.note.context?note(x.note.context):null,para(x.summary),referenceList(x.refs))),...result.sources.flatMap(s=>s.scenes.flatMap(n=>n.directions.filter(x=>x.subjectId===d.from&&x.objectId===d.to).map(x=>add($("div","story-direction-note"),para(x.summary),referenceList(x.refs))))),...result.manual.flatMap(n=>n.directions.filter(x=>x.subjectId===d.from&&x.objectId===d.to).map(x=>add($("div","story-direction-note"),para(x.summary),note(n.source.label))))]:[empty("この方向の整理はまだありません。")]),
         meta($("span","",d.about.length+"件の言及"),$("span","",d.direct.length+"件の対話"))));
-      body.replaceChildren(add($("div","story-pair-grid"),...cards),
-        section("コミュ別の関係・会話の変遷",...(result.sources.length?result.sources.map(({book,directions})=>add($("article","wiki-timeline-event"),timelineMeta(book),add($("h3"),link(book.title,bookUrl(book))),...directions.map(d=>add($("div","wiki-pair-evidence"),meta(personChip(d.from),$("span","","→"),personChip(d.to)),d.about.length?add($("div"),$("strong","","相手についての言及"),dialogueTimeline(d.about)):null,d.direct.length?add($("div"),$("strong","","相手への発言"),dialogueTimeline(d.direct)):null)))):[empty("この二人の確認できた発言はまだありません。")])),
+      body.replaceChildren(
+        section("コミュ別の会話と関係性",...(result.sources.length?result.sources.map(({book,scenes,rows})=>add($("article","wiki-timeline-event"),timelineMeta(book),add($("h3"),link(book.title,bookUrl(book))),...scenes.map(conversationAnalysis),rows.length?add($("div"),$("h4","","その他の会話記録"),dialogueTimeline(rows)):null)):result.manual.length?[]:[empty("この二人の確認できた発言はまだありません。")])),
+        result.manual.length?section("提供されたゲーム画面の根拠",...result.manual.map(conversationAnalysis)):$("div"),
+        add($("div","story-pair-grid"),...cards),
         link("呼称表を見る →",viewUrl("addresses"),"commu-more-link"),
         result.notes.length?section("二人に関連する考察",add($("div","story-grid"),...result.notes.map(insight))):null||$("div"));
     }

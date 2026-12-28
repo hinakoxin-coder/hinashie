@@ -281,3 +281,19 @@
 .story-address-table th:first-child{left:0;z-index:2}.story-address-table thead th:first-child{z-index:3}
 .story-address-table td{min-width:105px}.wiki-profile{background:linear-gradient(115deg,#e3f3f8 0,#fff 70%);border-color:#b9dce4}.wiki-profile>.commu-avatar{box-shadow:0 3px 18px #337c9b20}
 @media(max-width:600px){.wiki-dialogue-line{grid-template-columns:52px minmax(0,1fr);gap:7px;padding:11px}.wiki-dialogue-line>div:last-child{grid-column:2}.wiki-timeline-event{padding:12px}.wiki-dialogue-group>summary{padding:10px}.wiki-pair-directory{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}}
+
+/* Conversation-led reading: evidence and reciprocal interpretation, same scene. */
+.wiki-conversation-analysis{margin:12px 0 22px;padding:clamp(14px,2vw,24px);background:#fff;border:1px solid #d9e5ee;border-radius:16px}
+.wiki-conversation-analysis h3{margin:10px 0;font-size:clamp(18px,2vw,23px);line-height:1.5}
+.wiki-conversation-analysis h4{margin:18px 0 8px;font-size:15px;color:var(--blue)}
+.wiki-conversation-evidence{margin-top:15px;border-top:1px solid var(--line)}
+.wiki-dialogue-line .commu-wording,.wiki-manual-turn .commu-wording{margin:0 0 7px;padding:10px 12px}
+.wiki-turn-summary small{font-size:11px;color:var(--muted)}
+.wiki-turn-summary p{margin:3px 0 0;line-height:1.75}
+.wiki-manual-turn{display:grid;grid-template-columns:minmax(100px,145px) minmax(0,1fr);gap:12px;align-items:start;border-top:1px solid var(--line);padding:12px 0}
+.wiki-direction-analysis{background:#f0f7fa;border-radius:10px;padding:12px 14px;margin:8px 0}
+.wiki-direction-analysis p,.wiki-conversation-conclusion p{margin:8px 0 0;line-height:1.8}
+.wiki-conversation-conclusion{border-left:3px solid #67a9c9;padding:2px 13px;margin-top:16px}
+.wiki-conversation-conclusion h4{margin:4px 0}
+@media(min-width:850px){.wiki-conversation-directions{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.wiki-conversation-directions h4{grid-column:1/-1}}
+@media(max-width:600px){.wiki-manual-turn{grid-template-columns:1fr;gap:6px}}

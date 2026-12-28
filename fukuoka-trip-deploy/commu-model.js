@@ -175,16 +175,16 @@
     // Retain every observation. Adjacent records form navigation groups, not synthetic summaries.
     const groups=[];
     for(const r of [...rows].sort(byTime)){
-      const last=groups[groups.length-1], place=r.location||"";
-      if(!last||r.startSec-last.endSec>25||(last.location&&place&&last.location!==place)){
-        groups.push({startSec:r.startSec,endSec:r.endSec,location:place,rows:[r]});
-      }else{last.rows.push(r);last.endSec=Math.max(last.endSec,r.endSec);if(!last.location)last.location=place;}
+      const last=groups[groups.length-1];
+      if(!last||r.startSec-last.endSec>45){
+        groups.push({startSec:r.startSec,endSec:r.endSec,rows:[r]});
+      }else{last.rows.push(r);last.endSec=Math.max(last.endSec,r.endSec);}
     }
     return groups;
   }
   function organize(catalog,people,index,analysis,drafts,eligibleIds,rules=[],releaseMetadata={}){
     const all=byId(people.characters), books=new Map(), rowMap=new Map(), rows=[];
-    const register=(meta,manual)=>books.set(meta.sourceVideoId,{...meta,manual,rows:[],notes:[],article:[],cast:new Set([...(meta.characterIds||[]),...(meta.mentionedIds||[])])});
+    const register=(meta,manual)=>books.set(meta.sourceVideoId,{...meta,manual,rows:[],notes:[],article:[],conversations:[],cast:new Set([...(meta.characterIds||[]),...(meta.mentionedIds||[])])});
     for(const ep of catalog.episodes)register(ep,true);
     const sources=new Map(drafts.map(d=>[d.videoId,d]));
     for(const source of index?.rows??[]){
@@ -229,14 +229,35 @@
       if(!refs.every((r,i)=>r&&r.videoId===n.videoId&&r.fingerprint===n.evidenceRefs[i].fingerprint&&usable(r)&&r.ambiguity!=="high"&&!r.identityCorrection))continue;
       books.get(n.videoId).article.push({...n,refs,startSec:Math.min(...refs.map(r=>r.startSec))});
     }
+    // An analyzed conversation is a single continuous argument or exchange, not a place.
+    const conversations=[];
+    for(const n of analysis?.conversationEntries??[]){
+      if(!nonempty(n.title)||!nonempty(n.summary)||!books.has(n.videoId)||!n.evidenceRefs?.length||
+        !Array.isArray(n.characterIds)||n.characterIds.length<2||!n.characterIds.every(id=>all.has(id)))continue;
+      const refs=n.evidenceRefs.map(ref=>rowMap.get(ref.id));
+      if(!refs.every((r,i)=>r&&r.videoId===n.videoId&&r.fingerprint===n.evidenceRefs[i].fingerprint&&reliable(r)))continue;
+      const directions=(n.directions||[]).flatMap(d=>{
+        if(!n.characterIds.includes(d.subjectId)||!n.characterIds.includes(d.objectId)||d.subjectId===d.objectId||!nonempty(d.summary))return [];
+        const evidence=scopedRefs({refs},d.evidenceRefs,d.subjectId);
+        return evidence.length?[{...d,refs:evidence}]:[];
+      });
+      const item={...n,refs:refs.sort(byTime),directions,startSec:Math.min(...refs.map(r=>r.startSec))};
+      books.get(n.videoId).conversations.push(item);conversations.push(item);
+    }
+    // User-supplied screen evidence remains separate from video analysis; no fake time or video link.
+    const manualConversations=(analysis?.manualConversations||[]).filter(n=>
+      n.source?.type==="user_screenshot"&&nonempty(n.source.label)&&nonempty(n.title)&&nonempty(n.summary)&&
+      n.characterIds?.length>=2&&n.characterIds.every(id=>all.has(id))&&n.turns?.length&&
+      n.turns.every(t=>n.characterIds.includes(t.speakerId)&&nonempty(t.summary))&&
+      (n.directions||[]).every(d=>n.characterIds.includes(d.subjectId)&&n.characterIds.includes(d.objectId)&&d.subjectId!==d.objectId&&nonempty(d.summary)&&d.turnIds?.length&&d.turnIds.every(id=>n.turns.some(t=>t.id===id&&t.speakerId===d.subjectId))));
     for(const [id,b] of books){
       if(!b.manual&&!b.rows.length){books.delete(id);continue;}
-      b.chronology=chronology(b,releaseMetadata);b.rows.sort(byTime);b.article.sort((a,b)=>a.startSec-b.startSec);
+      b.chronology=chronology(b,releaseMetadata);b.rows.sort(byTime);b.article.sort((a,b)=>a.startSec-b.startSec);b.conversations.sort((a,b)=>a.startSec-b.startSec);
       b.cast=[...b.cast].sort((x,y)=>b.rows.filter(r=>r.speakerId===y).length-b.rows.filter(r=>r.speakerId===x).length);
       b.processedSeconds=sources.get(id)?.processedSeconds||0;
       b.keyIds=new Set(b.notes.flatMap(n=>n.refs.map(r=>r.id)));
     }
-    return {books,rows,notes,rowMap,topics:index?.topics||[]};
+    return {books,rows,notes,rowMap,conversations,manualConversations,topics:index?.topics||[]};
   }
   // Use the original running time, not the number of observed rows. Never fill an unseen third.
   function moments(book,rows=book.rows){
@@ -292,6 +313,12 @@
         const entry=map.get(key);entry.videos.add(r.videoId);entry.count++;
       }
     }
+    for(const n of lib.manualConversations||[]){
+      const ids=[...n.characterIds].sort(),key=ids.join("|");
+      if(ids.length!==2)continue;
+      if(!map.has(key))map.set(key,{ids,videos:new Set(),count:0});
+      map.get(key).count+=n.turns.length;
+    }
     return [...map.values()].sort((a,b)=>b.videos.size-a.videos.size||b.count-a.count);
   }
   function pairPerspective(lib,a,b,selected="all"){
@@ -306,11 +333,20 @@
       const rows=lib.rows.filter(r=>reliable(r)&&inWorld(r)&&r.speakerId===from&&(r.episodeId||isSpeech(r)));
       return {from,to,summaries,about:rows.filter(r=>r.mentionedIds?.includes(to)),direct:rows.filter(r=>r.targetIds?.includes(to)&&!r.mentionedIds?.includes(to))};
     });
-    const sources=Array.from(new Set(directions.flatMap(d=>[...d.about,...d.direct].map(r=>r.videoId)))).map(id=>{
+    const semantic=(lib.conversations||[]).filter(n=>n.characterIds.includes(a)&&n.characterIds.includes(b)&&n.refs.every(inWorld));
+    const manual=(lib.manualConversations||[]).filter(n=>selected==="all"&&n.characterIds.includes(a)&&n.characterIds.includes(b));
+    const sources=Array.from(new Set([...directions.flatMap(d=>[...d.about,...d.direct].map(r=>r.videoId)),...semantic.map(n=>n.videoId)])).map(id=>{
       const book=lib.books.get(id), out=directions.map(d=>({from:d.from,to:d.to,about:d.about.filter(r=>r.videoId===id),direct:d.direct.filter(r=>r.videoId===id)}));
-      return {book,directions:out};
+      const scenes=semantic.filter(n=>n.videoId===id).sort((x,y)=>x.startSec-y.startSec);
+      const seed=[...new Map(out.flatMap(d=>[...d.about,...d.direct]).map(r=>[r.id,r])).values()];
+      // Reunite both directions, including short intervening context; don't attach unrelated scenes.
+      const ranges=conversationRows(seed);
+      const rows=(book?.rows||[]).filter(r=>reliable(r)&&ranges.some(g=>r.startSec<=g.endSec&&r.endSec>=g.startSec)
+        &&(rowPeople(r).includes(a)||rowPeople(r).includes(b)||ranges.some(g=>g.rows.some(x=>x.id===r.id))));
+      const covered=scenes.map(n=>[n.startSec,Math.max(...n.refs.map(r=>r.endSec))]);
+      return {book,directions:out,scenes,rows:rows.filter(r=>!covered.some(([s,e])=>r.startSec>=s&&r.endSec<=e))};
     }).filter(x=>x.book).sort((a,b)=>chronological(a.book,b.book));
-    return {directions,sources,notes:notes.filter(n=>selected==="all"||n.world===selected)};
+    return {directions,sources,manual,notes:notes.filter(n=>selected==="all"||n.world===selected)};
   }
   function addressEntries(lib,people,selected="all"){
     const all=byId(people.characters), forms=new Map();
