@@ -5,6 +5,7 @@ window.LIVE_VIEWING_VIDEOS=Object.freeze({
  gakuen_debut_hatukoi_umeda_night:'Un6nyqBTk-Y',
  gakuen_debut_hatukoi_hiroshima_day:'SeSGXE1j_bQ',
  gakuen_debut_hatukoi_hiroshima_night:'zRjQZDWOwIA',
+ hosobu_public_recording_2025_part1:'ddswLbOmdpY',
  hosobu_public_recording_2025_part2:'SHu_t11fBGQ',
  shirube_iwate_day1_2026_09_22:'tV1hYedxUNE',
  shirube_iwate_day2_2026_09_23:'dbdiT1cNjZs',
@@ -87,6 +88,10 @@ window.LIVE_VIEWING_SONG_TIME=(eventId,rowIndex)=>{const chapters=timed[eventId]
 /* Verified non-song program segments; keyed by number of songs already performed.
    Times are intentionally omitted until video chapters are available. */
 window.LIVE_VIEWING_PROGRAM=Object.freeze({
+ hosobu_public_recording_2025_part1:{
+  0:['OP・ボイスドラマ','オープニング・出演者紹介','The 1st Period 振り返りトーク','オリジナルジングルを作ろう！','お便りコーナー','ドラマパート','初星学園のウワサ 公録Ver','みんなの声で作ろうオリジナルSSD','朗読劇「優雅で大騒ぎな一日」','ライブパート'],
+  4:['エンディングMC・最後の挨拶','ED・ボイスドラマ']
+ },
  gakuen_gkmas_undokai_day1:{
   0:['開演前アナウンス'],
   1:['MC・挨拶／朗読劇','運動会：綱引き','運動会：パン食い競争','運動会：玉入れ','朗読劇・MC','告知情報／ライブパートへ'],
