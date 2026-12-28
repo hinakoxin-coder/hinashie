@@ -312,6 +312,55 @@ class TestPipeline(unittest.TestCase):
             root=Path(d);r=m.run_media_diagnostic(root,None)
             self.assertEqual(r["reason"],"free_mode_or_key_missing")
             self.assertFalse((root/"quota.json").exists())
+    def test_recover_same_day_hole_first_and_bound_retries(self):
+        class ServiceOutage(FakeGemini):
+            def analyze(self,*args):
+                raise m.ApiFailure(503,"temporary_unavailable")
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            for n in (1,2):
+                r=m.run(root,FakeYT(),ServiceOutage(),max_requests=n)
+                self.assertEqual(r["errors"][0]["startSec"],0)
+                self.assertEqual(r["recoveryWindows"],n-1)
+            r=m.run(root,FakeYT(),FakeGemini(),max_requests=3)
+            self.assertEqual(r["recoveryWindows"],0)
+            draft=m.read(root/"drafts"/(V+".json"),{})
+            self.assertEqual(len(draft["windows"]["0"]["attempts"]),2)
+            self.assertTrue(draft["windows"]["60"]["coverage"])
+
+    def test_short_tail_advanced_before_new_video(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            v=video(V2,191)
+            draft=m.empty_draft(v)
+            for w in m.windows(191)[:3]:
+                draft["windows"][str(w["startSec"])]=w|m.validate_result(result(w),w)
+            m.draft_status(draft)
+            path=root/"drafts"/(V2+".json")
+            m.write(path,draft)
+            m.write(root/"inventory.json",{"videos":[video(),v],"scan":{"status":"complete","quotaDate":m.day()}})
+            report=m.run(root,None,FakeGemini(),max_requests=1,refresh=False)
+            self.assertEqual(report["saved"],1)
+            self.assertEqual(m.read(path,{})["processedSeconds"],191)
+            self.assertEqual(report["quota"]["reservedVideoSeconds"],14)
+
+    def test_audio_observation_not_substituted_for_screen_text(self):
+        w=m.windows(240)[2]
+        for basis in ("screen_audio_agree","screen_only","audio_only","conflict"):
+            raw=result(w,wording=basis)
+            raw["evidence"][0].update(audioCue="言い直す前に短い間",audioSummary="迷いながら参加を希望する")
+            e=m.validate_result(raw,w)["evidence"][0]
+            self.assertEqual(bool(e.get("audioCue")),basis!="screen_only")
+            self.assertEqual(bool(e.get("audioSummary")),basis!="screen_only")
+            self.assertEqual(bool(e["phrase"]),basis in ("screen_audio_agree","screen_only"))
+        raw=result(w)
+        raw["evidence"][0]["audioCue"]="大きな声"
+        raw["coverage"][1]["audio"]="unavailable"
+        window=m.validate_result(raw,w)
+        e=window["evidence"][0]
+        self.assertEqual((e["wordingBasis"],e["phrase"],e.get("audioCue")),("unclear","",None))
+        self.assertEqual(window["status"],"needs_recheck")
+
     def test_request_contract(self):
         w=m.windows(645)[1];raw=result(w)
         with patch.object(m,"request_json",return_value={"status":"completed","steps":[{"type":"model_output","content":[{"type":"text","text":m.json.dumps(raw)}]}]}) as req:

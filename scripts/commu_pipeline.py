@@ -25,7 +25,7 @@ PILOT = "-RXnJy-lTLQ"
 MODEL = "gemini-helium"
 FALLBACK_MODEL = "gemini-3.8-flash"
 LITE_MODEL = "gemini-3.5-flash-lite"
-VERSION = "2026-12-28-v4"
+VERSION = "2026-12-28-v5"
 VIDEO_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
 CATEGORIES = {
     "hatsuboshi": r"初星コミュ|初星編|初星学園コミュ",
@@ -137,8 +137,7 @@ def playlist_categories(api,records):
     return sum(bool(v.get("commuPlaylists")) for v in records.values())
 
 def fair_order(tasks,max_requests):
-    """Interleave prioritized categories; advance existing videos before starting later ones.
-    Give a retry one reserved slot but do not let a retry block all new work at the start."""
+    """Advance each category, reserving regular slots for unresolved observations."""
     pending={cat:[] for cat in PRIORITY}
     retries=[]
     for task in tasks:
@@ -149,12 +148,27 @@ def fair_order(tasks,max_requests):
         for cat in PRIORITY:
             if pending[cat]:ordered.append(pending[cat].pop(0))
     retries.sort(key=lambda t:read(t[2],{}).get("windows",{}).get(str(t[3]["startSec"]),{}).get("lastAttemptDay",""))
-    if retries:
-        # With one request, preserve oldest unresolved interval; with more, reserve a late slot.
-        pos=min(len(ordered),max(0,max_requests-1))
-        ordered[pos:pos]=retries[:1]
-        ordered.extend(retries[1:])
-    return ordered
+    return interleave(ordered,retries,max(1,max_requests))
+
+def interleave(primary,secondary,stride,first=None):
+    # Once either queue is exhausted, take all remaining work from the other.
+    combined=[]
+    index=0
+    for item in secondary:
+        n=first if first is not None else stride-1
+        first=None
+        combined.extend(primary[index:index+n])
+        index+=n
+        combined.append(item)
+    combined.extend(primary[index:])
+    return combined
+
+def progress_key(root,v):
+    d=read(root/"drafts"/(v["videoId"]+".json"),{})
+    missing=v["durationSeconds"]-(d.get("processedSeconds") or 0)
+    # Finish short tails of started videos before starting more in that category.
+    return (PRIORITY.index(v["category"]),not bool(d.get("windows")),
+            missing if d.get("windows") else 0,v["videoId"]!=PILOT)
 
 def inventory_scan(api, previous):
     records = {x["videoId"]: dict(x) for x in previous.get("videos", [])}
@@ -226,7 +240,7 @@ COVERAGE_SCHEMA = obj({"startSec":I,"endSec":I,"frames":string_enum("readable","
 EVIDENCE_SCHEMA = obj({"startSec":I,"endSec":I,"speaker":S,"speakerBasis":string_enum("screen_label","visual_audio","audio_only","unclear"),
     "target":S,"mentioned":S,"scene":S,"location":S,"storyTime":S,"paraphrase":S,
     "wordingBasis":string_enum("screen_audio_agree","screen_only","audio_only","conflict","unclear","not_applicable"),
-    "visualCue":S,"tone":S,"speechKind":string_enum("speech","action","recollection","quotation","hearsay","unknown"),
+    "visualCue":S,"audioSummary":S,"audioCue":S,"tone":S,"speechKind":string_enum("speech","action","recollection","quotation","hearsay","unknown"),
     "phrase":S,"phraseKind":string_enum("self","address","ending","habit","hesitation","other","none"),"uncertainty":S})
 SCHEMA = obj({"coverage":{"type":"array","items":COVERAGE_SCHEMA},"evidence":{"type":"array","items":EVIDENCE_SCHEMA}})
 
@@ -239,11 +253,12 @@ def build_prompt(video, w, recheck=False):
 必ず相対秒（クリップ冒頭0秒）で記録。coverageは正確に次の区間を全て返す: {expected}。
 映像の名前表示・セリフ欄・表情・動作と音声を照合。各発言や描写の要旨を細かく分ける。
 話者名は画面表示を優先、外見だけで確定しない。表示された名前が判読できない場合は話者を不明とし、推測で既知人物に寄せない。話者名を勝手にフルネームに補わず、毎回、現在のゲーム画面の話者ラベルをそのまま読む。別の発言者や言及先を混同しない。相手・言及欄は可能なら表示名そのものを記載し、呼称や一人称は発言要旨に残す。相手、言及、場所、作中時点、否定、推量、程度、冗談、口調、誰の認識かを保持。
+各発言で、画面の文字と実際に聞こえた音声を別々に観察してから照合する。audioSummaryには実際に聞き取れた発話の意味だけを画面から補わず40文字以内の独自要旨で記録する。逐語の書き起こし・歌詞・推測は不可。音声がない・聞き取れない場合は空文字。音声と画面で否定や主体、内容が異なる場合は両者を混ぜず、paraphraseに画面の要旨、audioSummaryに音声の要旨を残す。audioCueは声だけから分かる間・強調・語尾・言い直し・笑い、画面との違い等を40文字以内で要約。台詞・歌詞は書かない。声のない選択肢や内心、判別不能は空文字。文字を音声の代わりに使わない。一致を確認できたときだけscreen_audio_agree、音声のみはaudio_only、相違はconflictとしてuncertaintyに相違点を短く記す。音声のみの発話も独立した時刻と要旨を残し、画面の話者と同一とは推定しない。
 visualCueは実際に見える動作/表情のみ、toneは観測された言い方のみ。内心を捏造しない。不明な内容は空文字、根拠の不確かさをuncertaintyへ。
 画面の文言・話者・音声が確認できなければunclear等を明示。発言があるのに要旨が欠けた場合はcoverage.missingDetailに明記。言い回しの詳細（丁寧語、愛称・皮肉、言い淀み、呼び方の揺れ）はtoneやuncertaintyに記録する。正確な語が聞き取れない・読めない部分はその理由・該当範囲をuncertainty/coverage.missingDetailで明示し、推測で補完しない。
 発言ごとに、画面の台詞欄と名前欄を読み、音声と区別して確認する。toneには実際の自称・呼称（誰が誰をどう呼ぶか）、語尾、敬語の切替、言い直し、間、笑い等の観察を簡潔に残す。複数回の証拠なしに口癖と断定しない。
 この区間で最も人物理解につながる一箇所を選び、phraseに画面から正確に読めた短いセリフまたは連続した原文の一部を24文字以内で抜き出す。句読点・表記・語尾・伸ばし・ためらいもそのまま、引用符を足さない。phraseKindは自称self、呼びかけaddress、語尾ending、特徴語habit、言い淀みhesitation、その他other。画面と音声が一致ならscreen_audio_agree、声のない台詞で表示だけ明瞭ならscreen_only。読めない、音声のみ、食い違い、話者不明ならphraseは空、phraseKindはnone、uncertaintyに理由と時刻。推測や要旨を原文にしない。引用対象に選ばなかった他の発言はphraseを空、phraseKindをnoneとし、要旨・口調を個別に残す。連続した台本は作らない。歌・歌詞・音楽は抽出しない。
-phraseは絶対に創作しない。判読できる場合は特に自分や相手をどう呼んだかがわかる短い原文を選ぶ。再生時刻は指定の範囲内に限定し、境界をまたぐ発言は範囲内だけを記録。JSONのみ。{"再確認: 話者や文言が前回判定できなかった可能性に特に注目。" if recheck else ""}"""
+phraseは絶対に創作しない。特定の呼称に偏らず、感情や価値観、相手による言い方の変化が伝わる箇所を選ぶ。再生時刻は指定の範囲内に限定し、境界をまたぐ発言は範囲内だけを記録。JSONのみ。{"再確認: 話者や文言が前回判定できなかった可能性に特に注目。" if recheck else ""}"""
 
 class Gemini:
     def __init__(self, key, model=MODEL):
@@ -425,6 +440,11 @@ def validate_result(raw,w):
              ("speechKind",EVIDENCE_SCHEMA["properties"]["speechKind"]["enum"])):
             out[field]=e.get(field) if e.get(field) in enum else enum[-1]
         if not out["paraphrase"]: invalid=True; continue
+        if out["speechKind"]!="action" and out["wordingBasis"] in ("screen_audio_agree","audio_only","conflict"):
+            for field in ("audioSummary","audioCue"):
+                audio=optional_note(e.get(field),60)
+                if audio and audio!=out["paraphrase"]:
+                    out[field]=audio
         p=e.get("phrase","")
         kind=e.get("phraseKind","none")
         out["phraseKind"]="none"
@@ -460,8 +480,18 @@ def validate_result(raw,w):
         if reasons: gaps.append({"startSec":s,"endSec":t,"reasons":sorted(set(reasons))})
     selected=False
     for e in evidence:
-        if not e["phrase"]: continue
         bins_seen=[c for c in coverage if c["startSec"]<e["endSec"] and c["endSec"]>e["startSec"]]
+        audible=bool(bins_seen) and all(c["audio"]=="clear" and c["dialogue"]=="present" for c in bins_seen)
+        visible=bool(bins_seen) and all(c["frames"]=="readable" for c in bins_seen)
+        if not audible:
+            e.pop("audioCue",None)
+            e.pop("audioSummary",None)
+        if ((e["wordingBasis"]=="screen_audio_agree" and not (visible and audible)) or
+            (e["wordingBasis"]=="audio_only" and not audible) or
+            (e["wordingBasis"]=="screen_only" and not visible)):
+            e["wordingBasis"]="unclear"
+            e["phrase"]=""; e["phraseKind"]="none"
+        if not e["phrase"]: continue
         if selected or not all(c["frames"]=="readable" and c["dialogue"]=="present" and not c["note"] and
                               (e["wordingBasis"]=="screen_only" or c["audio"]=="clear") for c in bins_seen):
             e["phrase"]=""; e["phraseKind"]="none"
@@ -489,9 +519,15 @@ def prefer_retry(prior,new):
     after=new.get("evidence",[])
     if before and not after:return False
     if any(e.get("phrase") and not e.get("reviewHold") for e in before) and not any(e.get("phrase") and not e.get("reviewHold") for e in after):return False
+    if any(e.get("audioCue") or e.get("audioSummary") for e in before) and not any(e.get("audioCue") or e.get("audioSummary") for e in after):
+        return False
     def issues(w):
         return sum(len([r for r in g["reasons"] if r!="wording_sample_missing"]) for g in w.get("gaps",[]))
-    return (issues(new),not any(e.get("phrase") for e in after),-len(after)) < (issues(prior),not any(e.get("phrase") for e in before),-len(before))
+    def quality(w):
+        evidence=w.get("evidence",[])
+        return (issues(w),not any(e.get("phrase") for e in evidence),-len(evidence),
+                -sum(bool(e.get("audioCue") or e.get("audioSummary")) for e in evidence))
+    return quality(new)<quality(prior)
 
 def draft_summary(d):
     # Keep only structured participant references for the people index; do not infer relationships.
@@ -550,9 +586,8 @@ def run(root, youtube, gemini, *, max_requests=None, max_seconds=MAX_DAY_SECONDS
         report["eligibleVideoCount"]=len(rows)
         report["excludedVideoCount"]=len(inv["videos"])-len(rows)
         if smoke: rows=[v for v in rows if v["videoId"]==PILOT]
-        # One active title per category is preferred, rather than abandoning started titles.
-        rows.sort(key=lambda v:(PRIORITY.index(v["category"]),not bool(read(root/"drafts"/(v["videoId"]+".json"),{}).get("windows")),v["videoId"]!=PILOT if v["category"]=="music" else False))
-        tasks=[]; deferred=[]; upgrades=[]
+        rows.sort(key=lambda v:progress_key(root,v))
+        tasks=[]; deferred=[]; upgrades=[]; recoveries=[]
         for v in rows:
             p=root/"drafts"/(v["videoId"]+".json")
             d=read(p,empty_draft(v))
@@ -578,14 +613,25 @@ def run(root, youtube, gemini, *, max_requests=None, max_seconds=MAX_DAY_SECONDS
                 # Keep these windows eligible on another quota day, even after many 5xxs.
                 if sum(not is_temporary_attempt(a) for a in attempts)>=MAX_ATTEMPTS:
                     deferred.append({"videoId":v["videoId"],"startSec":w["startSec"],"reason":"recheck_limit_needs_review"}); continue
-                if prior.get("lastAttemptDay")==day() and not retry_smoke: continue
+                # A failed first pass has no observations. Retry it on the next
+                # run, not after the entire inventory. Leave throttling to the quota gates.
+                recover=(not smoke and not prior.get("coverage") and is_temporary_attempt(last)
+                         and not last.get("reason","").endswith("(429)"))
+                if prior.get("lastAttemptDay")==quota_day and not retry_smoke:
+                    if not recover or sum(a.get("quotaDate")==quota_day and a.get("parserVersion")==VERSION for a in attempts)>=2:
+                        continue
+                if recover:
+                    recoveries.append((True,v,p,w))
+                    continue
                 tasks.append((bool(attempts) and not retry_smoke,v,p,w))
         if not smoke:
             tasks=fair_order(tasks,min(max_requests or 6,6))
-            # Backfill existing observations once, without losing earlier evidence.
-            upgrades.sort(key=lambda t:(t[1]["videoId"]!=PILOT,
-                not any("お姉ちゃん" in e.get("paraphrase","") for e in read(t[2],{})["windows"][str(t[3]["startSec"])].get("evidence",[]))))
-            tasks[0:0]=upgrades
+            # Fill provider holes from the first slot; leave room for ordinary
+            # work so a persistently failing source cannot block every batch.
+            recoveries.sort(key=lambda t:read(t[2],{})["windows"][str(t[3]["startSec"])]["attempts"][-1].get("at",""))
+            tasks=interleave(tasks,recoveries,4,first=0)
+            tasks=interleave(tasks,upgrades,6,first=1 if tasks else 0)
+            report["recoveryWindows"]=len(recoveries)
         report["queuedWindows"]=len(tasks); report["deferred"]=deferred
         if smoke: tasks=tasks[:1]
         report["analysisStatus"]="no_pending_windows" if not tasks else "running"
@@ -599,7 +645,6 @@ def run(root, youtube, gemini, *, max_requests=None, max_seconds=MAX_DAY_SECONDS
         for retry,v,p,w in tasks:
             if day()!=quota_day or (max_runtime is not None and time.monotonic()-started>=max_runtime):
                 report["analysisStatus"]="resume_next_run";break
-            d=read(p,empty_draft(v)); key=str(w["startSec"]); prior=d["windows"].get(key,{})
             # Count requested intervals, including overlap and retries. Provider limits take precedence.
             clip=w["clipEndSec"]-w["clipStartSec"]
             if not reserve(ledger_path,clip,clip,max_requests,max_seconds):
@@ -608,6 +653,7 @@ def run(root, youtube, gemini, *, max_requests=None, max_seconds=MAX_DAY_SECONDS
                     report["analysisStatus"]="local_budget_reached"; break
                 report["analysisStatus"]="local_budget_reached"
                 continue
+            d=read(p,empty_draft(v)); key=str(w["startSec"]); prior=d["windows"].get(key,{})
             report["attempted"]+=1
             attempt={"at":now(),"quotaDate":day(),"parserVersion":VERSION,"model":gemini.model,"transport":getattr(gemini,"transport","interactions"),"fps":3 if retry else 2}
             try:

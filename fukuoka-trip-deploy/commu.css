@@ -155,3 +155,11 @@
 .commu-speech-detail summary{cursor:pointer;width:fit-content;padding:3px 0}
 .commu-evidence[id^="line-"]{scroll-margin-top:105px}
 .commu-evidence[id^="line-"]:target{outline:2px solid #58a6ce;background:#f5fbff}
+
+.commu-track{display:flex;overflow:hidden;height:9px;border-radius:10px;background:#e0eaf0;margin:4px 0}
+.commu-segment{flex:0 0 0;min-width:2px}
+.commu-segment.processed{background:#4199ba}
+.commu-segment.failed{background:repeating-linear-gradient(125deg,#da9266 0 3px,#f4bf98 3px 6px)}
+.commu-signal{display:inline-flex;align-items:center;gap:5px;font-size:13px}
+.commu-caption-links summary{cursor:pointer;color:var(--blue);font-weight:700}
+.commu-caption-links .commu-gap{display:grid;gap:6px}

@@ -169,3 +169,34 @@ test("screen wording is separate from summaries and searchable by exact phrase a
    assert.equal(cls(result.app,"commu-evidence").length,1);
  }
 });
+
+test("coverage distinguishes holes, pending tail and cumulative seconds",()=>{
+  const d={durationSeconds:311,processedSeconds:180,windows:{
+    60:{startSec:60,endSec:120,coverage:[{}]},
+    120:{startSec:120,endSec:180,status:"failed"},
+    180:{startSec:180,endSec:240,coverage:[{}]},
+    240:{startSec:240,endSec:300,coverage:[{}]}}};
+  assert.deepEqual(M.coverageRanges(d),[
+    {start:0,end:60,kind:"pending"},{start:60,end:120,kind:"processed"},
+    {start:120,end:180,kind:"failed"},{start:180,end:300,kind:"processed"},
+    {start:300,end:311,kind:"pending"}]);
+});
+test("audio detail, missing ranges and parallel caption evidence stay distinct",async()=>{
+  const id="-RXnJy-lTLQ";
+  const evidence={startSec:93,endSec:99,speaker:"テスト",paraphrase:"短い要旨",wordingBasis:"screen_audio_agree",speakerBasis:"screen_label",audioCue:"語尾が小さくなる",audioSummary:"迷いつつ参加を希望"};
+  const win={startSec:60,endSec:120,coverage:[{startSec:90,endSec:100,audio:"clear",frames:"readable",dialogue:"present"}],evidence:[evidence]};
+  const draft={title:"動画",durationSeconds:645,processedSeconds:60,windows:{0:{startSec:0,endSec:60,status:"failed"},60:win}};
+  const fixture={["commu/drafts/"+id+".json"]:draft};
+  const {app}=await render("?draft="+id,fixture);
+  assert.match(app.textContent,/画面＋音声1件/);
+  assert.match(app.textContent,/語尾が小さくなる/);
+  assert.match(app.textContent,/迷いつつ参加を希望/);
+  assert.match(app.textContent,/02:00 〜 10:45/);
+  const comparisons=cls(app,"commu-caption-links")[0].walk();
+  assert.ok(comparisons.some(e=>e.href==="#line-93"));
+  assert.ok(!comparisons.some(e=>e.href?.includes('evidence-e05')));
+  win.coverage[0].audio="unavailable";
+  const retry=await render("?draft="+id,fixture);
+  assert.doesNotMatch(retry.app.textContent,/語尾が小さくなる|迷いつつ参加を希望|画面＋音声/);
+  assert.match(retry.app.textContent,/照合保留/);
+});

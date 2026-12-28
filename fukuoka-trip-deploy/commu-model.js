@@ -98,5 +98,32 @@
   function characterClaims(details, id){
     return details.flatMap(ep=>ep.claims.filter(c=>c.subjectId===id||c.objectId===id).map(c=>({episodeId:ep.id,claim:c})));
   }
-  return Object.freeze({normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
+  // A sum of completed seconds is not the position of the playback head.
+  function coverageRanges(draft){
+    const duration=draft.durationSeconds, ranges=[];
+    let cursor=0;
+    function push(start,end,kind){
+      if(end<=start)return;
+      const last=ranges.at(-1);
+      if(last?.kind===kind && last.end===start)last.end=end;
+      else ranges.push({start,end,kind});
+    }
+    for(const w of Object.values(draft.windows??{}).sort((a,b)=>a.startSec-b.startSec)){
+      if(!integer(w.startSec)||!integer(w.endSec)||w.endSec<=w.startSec||w.startSec>=duration)continue;
+      const start=Math.max(cursor,w.startSec),end=Math.min(duration,w.endSec);
+      push(cursor,start,"pending");
+      push(start,end,w.coverage?.length?"processed":w.status==="failed"?"failed":"pending");
+      cursor=Math.max(cursor,end);
+    }
+    push(cursor,duration,"pending");
+    return ranges;
+  }
+  function voiceBasis(e,w){
+    const basis=e.wordingBasis;
+    if(!w?.coverage?.length||!["audio_only","screen_audio_agree"].includes(basis))return basis;
+    const bins=w.coverage.filter(c=>c.startSec<e.endSec&&c.endSec>e.startSec);
+    return bins.length&&bins.every(c=>c.audio==="clear"&&c.dialogue==="present"&&
+      (basis==="audio_only"||c.frames==="readable"))?basis:"unclear";
+  }
+  return Object.freeze({coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
 });
