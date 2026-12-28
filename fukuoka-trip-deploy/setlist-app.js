@@ -53,7 +53,7 @@ function memberImageTag(name,alt='',size=320){
  const color=data.color||'#58769a';
  const fallback='<span class="sl-member-avatar-fallback" style="--avatar-color:'+esc(color)+'" aria-hidden="true">'+esc(Array.from(name)[0]||'?')+'</span>';
  if(!src)return fallback;
- return '<span class="sl-member-avatar">'+fallback+'<img src="'+esc(src)+'" data-remote="'+esc(remote)+'" data-proxy="'+esc(proxy)+'" alt="" loading="lazy" onload="this.previousElementSibling.hidden=true" onerror="if(!this.dataset.slRemoteTried&&this.dataset.remote){this.dataset.slRemoteTried=\'1\';this.src=this.dataset.remote;return;}if(!this.dataset.slProxyTried&&this.dataset.proxy){this.dataset.slProxyTried=\'1\';this.src=this.dataset.proxy;return;}this.remove()"></span>';
+ return '<span class="sl-member-avatar">'+fallback+'<img src="'+esc(src)+'" data-remote="'+esc(remote)+'" data-proxy="'+esc(proxy)+'" alt="" loading="lazy" onload="this.parentElement.classList.add('has-image');this.previousElementSibling.hidden=true" onerror="if(!this.dataset.slRemoteTried&&this.dataset.remote){this.dataset.slRemoteTried=\'1\';this.src=this.dataset.remote;return;}if(!this.dataset.slProxyTried&&this.dataset.proxy){this.dataset.slProxyTried=\'1\';this.src=this.dataset.proxy;return;}this.remove()"></span>';
 }
 function memberShort(name=''){return MEMBER_SHORT[name]||name}
 function posterSpec(fmt){return fmt==='a4'?{w:2480,h:3508,pad:120,label:'A4縦'}:{w:2160,h:4500,pad:110,label:'スマホ縦'}}
