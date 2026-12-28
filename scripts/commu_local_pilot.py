@@ -2,6 +2,8 @@
 from __future__ import annotations
 import argparse
 import csv
+from collections import deque
+import os
 import difflib
 import hashlib
 import io
@@ -69,8 +71,9 @@ def exact_names(doc):
     return names
 
 
-def tesseract_reader(lang):
-    langs = subprocess.check_output(["tesseract", "--list-langs"], text=True).splitlines()
+def tesseract_reader(lang, tessdata_dir=None):
+    options=["--tessdata-dir",str(tessdata_dir)] if tessdata_dir else []
+    langs = subprocess.check_output(["tesseract", *options, "--list-langs"], text=True).splitlines()
     if any(part not in langs for part in lang.split("+")):
         raise ValueError("Install local Tesseract language data: "+lang)
 
@@ -80,9 +83,10 @@ def tesseract_reader(lang):
             pic = pic.resize((pic.width*2,pic.height*2), Image.Resampling.LANCZOS)
         buf=io.BytesIO()
         pic.save(buf, format="PNG")
-        out=subprocess.run(["tesseract","stdin","stdout","-l",lang,"--psm",
+        out=subprocess.run(["tesseract","stdin","stdout",*options,"-l",lang,"--psm",
                             "7" if kind=="name" else "6","tsv"],
-                           input=buf.getvalue(), capture_output=True, check=True)
+                           input=buf.getvalue(), capture_output=True, check=True,
+                           env={**os.environ,"OMP_THREAD_LIMIT":"1"})
         rows=list(csv.DictReader(io.StringIO(out.stdout.decode("utf-8")),delimiter="\t"))
         groups={}
         conf=[]
@@ -185,6 +189,113 @@ def detect(frames, pts, end, regions, reader, names, change_fraction=.003,
             "verification":"unverified","dialogueCompleteness":None}
 
 
+def subtitle_runs(frames, pts, end, layout, reader, names):
+    """Observe all frames, OCR a representative of each visible text run.
+
+    Thresholds calibrated for a translucent dialogue panel with white speaker
+    text and dark body text. Short/blank spans remain in the audit trail.
+    A run with no clearing of the text cannot be assumed to be a single turn.
+    """
+    body=layout["body"]
+    name=layout["name"]
+    low,high=layout.get("inkCountRange",[96,15999])
+    threshold=layout.get("inkThreshold",107)
+    sample_every=layout.get("sampleEveryFrames",30)
+    min_frames=layout.get("minVisibleFrames",12)
+    if not (0<low<=high and 1<=sample_every and 1<=min_frames):
+        raise ValueError("Invalid subtitle profile thresholds")
+    spans,turns=[],[]
+    recent=deque(maxlen=5)
+    run_start=None
+    previous_sample=None
+    previous_count=None
+    absent_start=0
+
+    def absent(stop):
+        nonlocal absent_start
+        if stop>absent_start:
+            spans.append({"id":f"span-{len(spans)+1:06}","startFrame":absent_start,
+                          "endFrameExclusive":stop,"startSec":pts[absent_start],
+                          "endSec":pts[stop] if stop<len(pts) else end,
+                          "status":"blank_or_transition","reviewFlags":["unverified_coverage"]})
+
+    def finish(stop, boundary):
+        nonlocal run_start,absent_start
+        if run_start is None:return
+        # Prefer maximum revealed ink near the end, ties use the first sample.
+        frame_idx,_,image=max(recent,key=lambda x:x[1])
+        flags=["unverified_coverage"]
+        if stop-run_start<min_frames:flags.append("short_visual_span")
+        if boundary=="body_reset":flags.append("possible_body_reset")
+        name_pixels=crop(image,name)
+        n=reader(np.where(name_pixels>215,0,255).astype(np.uint8),"name")
+        variants=[n]
+        if len(names.get(normal(n["text"]),set()))!=1:
+            # Retry alternate contrast on the same frame. Exact dictionary
+            # candidates only; preserve all alternatives and flag for review.
+            variants.extend(reader(np.where(name_pixels>q,0,255).astype(np.uint8),"name")
+                            for q in (195,235))
+        candidate_ids=set().union(*(names.get(normal(v["text"]),set()) for v in variants))
+        sid=next(iter(candidate_ids)) if len(candidate_ids)==1 else None
+        if len(variants)>1:flags.append("speaker_ocr_retry")
+        if sid and not names.get(normal(n["text"]),set()):flags.append("speaker_alternate_candidate")
+        t=reader(np.where(crop(image,layout.get("ocrBody",body))<122,0,255).astype(np.uint8),"text")
+        if sid is None:flags.append("speaker_unresolved")
+        if n["confidence"] is None or n["confidence"]<75:flags.append("name_low_confidence")
+        if t["confidence"] is None or t["confidence"]<75:flags.append("text_low_confidence")
+        span={"id":f"span-{len(spans)+1:06}","startFrame":run_start,
+              "endFrameExclusive":stop,"sourceFrame":frame_idx,"startSec":pts[run_start],
+              "endSec":pts[stop] if stop<len(pts) else end,"status":"text_candidate" if t["text"] else "unreadable",
+              "speakerOCR":n,"speakerOCRAlternatives":variants[1:],"textOCR":t,"speakerId":sid,"reviewFlags":flags}
+        spans.append(span)
+        if t["text"]:
+            turns.append({"id":f"turn-{len(turns)+1:06}","type":"dialogue_candidate",
+                          "startSec":span["startSec"],"endSec":span["endSec"],
+                          "sourceFrame":frame_idx,"speakerRaw":n["text"],"speakerId":sid,
+                          "textRaw":t["text"],"spanIds":[span["id"]],"reviewFlags":flags.copy(),
+                          "verification":"unverified"})
+        run_start=None
+        recent.clear()
+        absent_start=stop
+
+    count=0
+    for i,frame in enumerate(frames):
+        if i>=len(pts):raise ValueError("More decoded frames than timestamps")
+        count+=1
+        ink=crop(frame,body)<threshold
+        amount=int(ink.sum())
+        eligible=low<=amount<=high
+        # Observe all frames for clearing. Periodic refreshes are only used to
+        # pick a readable OCR representative, never to skip input frames.
+        if not eligible:
+            finish(i,"clear")
+            previous_sample=None
+            continue
+        if run_start is None:
+            absent(i)
+            run_start=i
+        # A large drop/replacement in body ink with the same non-blank panel
+        # is kept as a separate candidate even if the panel did not clear.
+        if previous_sample is not None:
+            removed=int(np.count_nonzero(previous_sample & ~ink))
+            if (removed>max(180,int(previous_count*.55)) and amount<previous_count*.7):
+                finish(i,"body_reset")
+                run_start=i
+                previous_sample=None
+        changed=(previous_sample is None or abs(amount-previous_count)>35 or
+                 np.count_nonzero(ink^previous_sample)>95 or i%sample_every==0)
+        if changed:
+            recent.append((i,amount,frame.copy()))
+            previous_sample=ink
+            previous_count=amount
+    if count!=len(pts):raise ValueError(f"Decoded frames {count} != timestamps {len(pts)}")
+    finish(count,"end")
+    absent(count)
+    return {"frameCount":count,"durationSeconds":end,"visualSpans":spans,"turns":turns,
+            "visualChangeCandidates":[],"actions":[],"verification":"unverified",
+            "dialogueCompleteness":None,"detector":"subtitle_ink_runs"}
+
+
 def attach_audio(result, segments):
     """Independent speech-only timed segments, in the same video timebase.
     Never replace screen text or guess a speaker. Preserve disagreement/absence.
@@ -276,6 +387,7 @@ def main():
     ap.add_argument("video",type=Path);ap.add_argument("--config",required=True,type=Path)
     ap.add_argument("--out",required=True,type=Path)
     ap.add_argument("--lang",default="jpn")
+    ap.add_argument("--tessdata-dir",type=Path)
     ap.add_argument("--characters",type=Path,default=Path(__file__).resolve().parents[1]/"fukuoka-trip-deploy/commu/characters.json")
     ap.add_argument("--audio-json",type=Path,help="Independent speech-only timestamp segments")
     ap.add_argument("--speech-audio",type=Path,help="Speech-only local audio, same timebase as video")
@@ -295,22 +407,37 @@ def main():
     if set(regions)-{"name","text","motion"} or not {"name","text"}<=set(regions): ap.error("name and text regions required")
     width,height,pts,end=probe(args.video)
     for r in regions.values(): validate_rect(r,width,height)
-    reader=tesseract_reader(args.lang)
+    reader=tesseract_reader(args.lang,args.tessdata_dir)
     names=exact_names(json.loads(args.characters.read_text(encoding="utf-8")))
+    for label, sid in cfg.get("speakerLabels",{}).items():
+        if not label.strip() or not sid:ap.error("Invalid speaker label mapping")
+        names.setdefault(normal(label),set()).add(sid)
+    subtitle=cfg.get("subtitleProfile")
+    decode_width,decode_height=width,height
+    filters=[]
+    if subtitle:
+        box=subtitle["crop"]
+        validate_rect(box,width,height)
+        decode_width,decode_height=subtitle["size"]
+        if min(decode_width,decode_height)<=0:ap.error("Invalid subtitle size")
+        filters=["-vf",f"crop={box[2]}:{box[3]}:{box[0]}:{box[1]},scale={decode_width}:{decode_height},format=gray"]
+        for key in ("name","body","ocrBody"):
+            if key in subtitle:validate_rect(subtitle[key],decode_width,decode_height)
     # Raw output with no frame-rate conversion. Verify decoded count against PTS.
     with tempfile.TemporaryFile() as err:
-        proc=subprocess.Popen(["ffmpeg","-v","error","-noautorotate","-i",str(args.video),
+        proc=subprocess.Popen(["ffmpeg","-v","error","-threads","6","-noautorotate","-i",str(args.video),
                                "-map","0:v:0","-an","-sn","-fps_mode","passthrough",
-                               "-pix_fmt","gray","-f","rawvideo","-"],stdout=subprocess.PIPE,stderr=err)
+                               *filters,"-pix_fmt","gray","-f","rawvideo","-"],stdout=subprocess.PIPE,stderr=err)
         def frames():
             while True:
-                data=proc.stdout.read(width*height)
+                data=proc.stdout.read(decode_width*decode_height)
                 if not data:break
-                if len(data)!=width*height:raise ValueError("Truncated decoded frame")
-                yield np.frombuffer(data,np.uint8).reshape(height,width)
+                if len(data)!=decode_width*decode_height:raise ValueError("Truncated decoded frame")
+                yield np.frombuffer(data,np.uint8).reshape(decode_height,decode_width)
         try:
-            result=detect(frames(),pts,end,regions,reader,names,
-                          cfg.get("changeFraction",.003),cfg.get("motionFraction",.015))
+            result=(subtitle_runs(frames(),pts,end,subtitle,reader,names) if subtitle else
+                    detect(frames(),pts,end,regions,reader,names,
+                           cfg.get("changeFraction",.003),cfg.get("motionFraction",.015)))
             if proc.wait(): 
                 err.seek(0);raise RuntimeError(err.read().decode(errors="replace"))
         finally:
