@@ -192,7 +192,19 @@
     };
     setlist.forEach(song => add(song,2));
     archive.forEach(song => add(song,3));
-    return [...merged.values()].sort((a,b)=>a.order-b.order).map(song => ({
+    const releaseDates = window.HATSUBOSHI_RELEASE_DATES || {};
+    const datesByKey = new Map(Object.entries(releaseDates).map(([title,date]) => [cleanKey(title),date]));
+    const releaseOf = song => {
+      const date = datesByKey.get(song.key);
+      return typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null;
+    };
+    return [...merged.values()].sort((a,b)=>{
+      const da=releaseOf(a), db=releaseOf(b);
+      if(da && db) return da.localeCompare(db) || a.title.localeCompare(b.title,'ja');
+      if(da) return -1;
+      if(db) return 1;
+      return a.title.localeCompare(b.title,'ja');
+    }).map(song => ({
       id:`song-${hashText(song.key)}`,
       mode:'songs',
       name:song.title,
