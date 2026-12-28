@@ -582,5 +582,10 @@ body.sl-drag-active *{-webkit-user-select:none!important;user-select:none!import
 .sl-member-avatar .sl-member-avatar-fallback[hidden]{display:none!important}
 .sl-member-avatar.has-image>.sl-member-avatar-fallback{display:none!important}
 .sl-member-avatar>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
-.sl-member-choice .sl-member-avatar{display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:12px;flex:none}
+.sl-member-picker{grid-auto-rows:max-content;align-content:start;min-height:0;overscroll-behavior:contain}
+.sl-member-choice{display:flex;flex-direction:column;align-items:stretch;min-width:0;height:auto;min-height:0}
+.sl-member-choice .sl-member-avatar{position:relative;display:block;width:100%;height:auto;aspect-ratio:1 / 1;flex:0 0 auto;overflow:hidden;border-radius:12px}
+.sl-member-choice .sl-member-avatar>img{position:absolute;inset:0;display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border-radius:inherit}
+.sl-member-choice .sl-member-avatar>.sl-member-avatar-fallback{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
+.sl-member-choice>span:not(.sl-member-avatar){min-width:0;overflow:hidden;text-overflow:ellipsis}
 .sl-selected-member .sl-member-avatar{width:28px;height:28px}
