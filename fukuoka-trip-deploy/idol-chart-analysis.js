@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const C=window.HATSUBOSHI_CHART_CORE,D=window.HATSUBOSHI_CHART_DATA, icons=window.IDOL_ICON_DATA||{};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const members=[...Object.entries(icons).map(([name,m])=>({name,image:m.url})),{name:'氷渡香名江',image:'tier-assets/idol-kanae.png'}];
+const members=Object.entries(icons).map(([name,m])=>({name,image:m.url}));
 const cat=C.catalog(window.ARCHIVE_SONG_META?.songs||[],window.SETLIST_SOURCE?.songs||[]),songs=new Map(cat.map(s=>[s.id,s]));
 const weeks=(D.weeks||[]).filter(w=>C.overallMode(w)==='reference'||C.overallMode(w)==='weekly').sort((a,b)=>b.week.localeCompare(a.week));
 function renderIdolRanking(selectedWeek){
