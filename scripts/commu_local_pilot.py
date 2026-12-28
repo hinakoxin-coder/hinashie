@@ -102,9 +102,11 @@ def tesseract_reader(lang, tessdata_dir=None):
         buf=io.BytesIO()
         pic.save(buf, format="PNG")
         out=subprocess.run(["tesseract","stdin","stdout",*options,"-l",lang,"--psm",
-                            "7" if kind=="name" else "6","tsv"],
+                            "7" if kind=="name" else "6","-c","tessedit_create_tsv=1"],
                            input=buf.getvalue(), capture_output=True, check=True,
                            env={**os.environ,"OMP_THREAD_LIMIT":"1"})
+        if not out.stdout.startswith(b"level\tpage_num\t"):
+            raise RuntimeError("Tesseract did not return TSV; verify OCR configuration")
         return parse_tesseract_tsv(out.stdout)
     return read
 
