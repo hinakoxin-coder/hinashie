@@ -125,5 +125,83 @@
     return bins.length&&bins.every(c=>c.audio==="clear"&&c.dialogue==="present"&&
       (basis==="audio_only"||c.frames==="readable"))?basis:"unclear";
   }
-  return Object.freeze({coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
+  // Build one reading entry per video. Never promote a generated observation to a reviewed episode.
+  const rowPeople=r=>[...new Set([r.speakerId,...(r.targetIds||[]),...(r.mentionedIds||[])].filter(Boolean))];
+  const isSpeech=r=>!r.episodeId&&(r.speechKind==="speech"||(!r.speechKind&&!!r.phrase));
+  const usable=r=>!r.reviewHold&&r.verification!=="disputed"&&!["conflict","unclear"].includes(r.wordingBasis);
+  const byTime=(a,b)=>a.startSec-b.startSec||a.endSec-b.endSec;
+  const shortTitle=title=>title.replace(/【学マス】|【初星コミュ】/g,"").replace(/(?:楽曲)?コミュまとめ\s*$|全話まとめ\s*$/,"").trim()||title;
+  function organize(catalog,people,index,analysis,drafts,eligibleIds){
+    const all=byId(people.characters), books=new Map(), rowMap=new Map(), rows=[];
+    const register=(meta,manual)=>books.set(meta.sourceVideoId,{...meta,manual,rows:[],notes:[],cast:new Set([...(meta.characterIds||[]),...(meta.mentionedIds||[])])});
+    for(const ep of catalog.episodes)register(ep,true);
+    const sources=new Map(drafts.map(d=>[d.videoId,d]));
+    for(const source of index?.rows??[]){
+      const r=index.otherKinds&&!source.episodeId?{...source,speechKind:index.otherKinds[source.id]||"speech"}:{...source};
+      if(r.reviewHold||!categories.has(r.category)||!r.id||!r.videoId||rowMap.has(r.id))continue;
+      const v=r.videoId,d=sources.get(v);
+      if(!books.has(v)){
+        if(!d?.processedSeconds||!eligibleIds.has(v)||!categories.has(d.category)||d.category!==r.category)continue;
+        register({sourceVideoId:v,title:shortTitle(d.title||r.title),category:d.category,durationSeconds:d.durationSeconds,publishedDate:r.publishedDate},false);
+      }
+      const b=books.get(v);
+      if(b.category!==r.category||r.startSec<0||r.endSec>b.durationSeconds||r.endSec<=r.startSec)continue;
+      rows.push(r);rowMap.set(r.id,r);
+      if(!usable(r))continue;
+      b.rows.push(r);
+      for(const id of rowPeople(r))if(all.has(id))b.cast.add(id);
+    }
+    const notes=[];
+    for(const n of analysis?.entries??[]){
+      if(!n.evidenceRefs?.length||!n.evidenceRefs.every(ref=>ref.fingerprint&&rowMap.get(ref.id)?.fingerprint===ref.fingerprint&&usable(rowMap.get(ref.id))))continue;
+      const refs=n.evidenceRefs.map(ref=>rowMap.get(ref.id));
+      const item={...n,refs};
+      notes.push(item);
+      for(const v of new Set(refs.map(r=>r.videoId)))books.get(v).notes.push(item);
+    }
+    for(const [id,b] of books){
+      if(!b.manual&&!b.rows.length){books.delete(id);continue;}
+      b.rows.sort(byTime);
+      b.cast=[...b.cast].sort((x,y)=>b.rows.filter(r=>r.speakerId===y).length-b.rows.filter(r=>r.speakerId===x).length);
+      b.processedSeconds=sources.get(id)?.processedSeconds||0;
+      b.keyIds=new Set(b.notes.flatMap(n=>n.refs.map(r=>r.id)));
+    }
+    return {books,rows,notes,rowMap,topics:index?.topics||[]};
+  }
+  // Use the original running time, not the number of observed rows. Never fill an unseen third.
+  function moments(book,rows=book.rows){
+    const slots=[[],[],[]];
+    for(const r of rows){
+      if(!usable(r)||!r.speakerId||r.ambiguity==="high"||!r.text)continue;
+      const part=Math.min(2,Math.floor(r.startSec*3/book.durationSeconds));
+      if(slots[part])slots[part].push(r);
+    }
+    function score(r){
+      return (book.keyIds.has(r.id)?8:0)+(r.ambiguity==="low"?3:0)+(r.targetIds?.length?1:0)
+        +(r.phraseScope==="sentence"?2:0)+Math.min(60,r.text.length)/20;
+    }
+    return slots.flatMap((slot,i)=>slot.length?[{part:i,row:slot.sort((a,b)=>score(b)-score(a))[0]}]:[]);
+  }
+  function perspective(lib,id){
+    const notes=lib.notes.filter(n=>n.characterIds.includes(id)), sources=[], pairs=new Map();
+    for(const b of lib.books.values()){
+      if(!b.cast.includes(id))continue;
+      const rows=b.rows.filter(r=>rowPeople(r).includes(id));
+      const spoken=rows.filter(r=>isSpeech(r)&&r.speakerId===id);
+      sources.push({book:b,rows,spoken});
+      for(const r of rows){
+        if(!r.speakerId||r.ambiguity==="high"||!isSpeech(r))continue;
+        for(const target of new Set(r.targetIds||[])){
+          if(!target||target===r.speakerId||!(target===id||r.speakerId===id))continue;
+          const other=target===id?r.speakerId:target;
+          if(!pairs.has(other))pairs.set(other,{id:other,out:[],in:[],videos:new Set()});
+          const pair=pairs.get(other);
+          pair[target===id?"in":"out"].push(r);
+          pair.videos.add(r.videoId);
+        }
+      }
+    }
+    return {notes,sources,spoken:sources.flatMap(x=>x.spoken),pairs:[...pairs.values()].sort((a,b)=>b.videos.size-a.videos.size||b.out.length+b.in.length-a.out.length-a.in.length)};
+  }
+  return Object.freeze({isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
 });

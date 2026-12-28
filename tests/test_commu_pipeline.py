@@ -369,4 +369,58 @@ class TestPipeline(unittest.TestCase):
             self.assertEqual(data["input"][0]["processing"]["content_layers"],["frames","audio"])
             self.assertEqual(data["input"][0]["processing"]["start_offset"],"57s")
             self.assertFalse(data["store"])
+    def test_distributed_samples_use_relative_slots_and_preserve_endings(self):
+        w=m.windows(800)[7]
+        raw=result(w)
+        e=raw["evidence"][0]
+        a=e["startSec"]
+        raw["evidence"]=[dict(e,startSec=a+i*10,endSec=a+i*10+6,phrase=t,
+            phraseScope="sentence" if i!=0 else "excerpt",phraseKind="address" if i==0 else "ending")
+            for i,t in enumerate(["先生","確認します。","テスト、","再考します。","調べます。","返答します。"])]
+        out=m.validate_result(raw,w)
+        kept=[x for x in out["evidence"] if x["phrase"]]
+        self.assertEqual([x["startSec"] for x in kept],[430,450,470])
+        self.assertTrue(all(x["phraseScope"]=="sentence" for x in kept))
+        self.assertTrue(all("phraseScope" not in x for x in out["evidence"] if not x["phrase"]))
+        self.assertEqual(out["wordingVersion"],3)
+        self.assertFalse(m.prefer_retry(out,m.validate_result(result(w),w)))
+
+    def test_supplement_keeps_previous_claims_and_requires_exact_match(self):
+        w=m.windows(90)[0]
+        raw=result(w)
+        raw["evidence"]=[dict(raw["evidence"][0],startSec=i,endSec=i+8,
+            phrase="架空の確認"+str(i),phraseScope="sentence") for i in (0,20,40)]
+        new=m.validate_result(raw,w)
+        old={**w,**copy.deepcopy(new)}
+        old["wordingVersion"]=2
+        for x in old["evidence"]:
+            x.update(phrase="",phraseKind="none",paraphrase="以前の要旨")
+            del x["phraseScope"]
+        old["evidence"][2]["target"]="別の人"
+        out=m.supplement(old,new,V,{"draft:"+V+":0:0"})
+        self.assertEqual([x["phrase"] for x in out["evidence"]],["","架空の確認20",""])
+        self.assertEqual(out["evidence"][1]["paraphrase"],"以前の要旨")
+        self.assertTrue(all(not x["phrase"] for x in old["evidence"]))
+        self.assertEqual(m.supplement(out,new,V,{"draft:"+V+":0:0"}),out)
+
+    def test_temporary_error_does_not_downgrade_old_window(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            m.run(root,FakeYT(),FakeGemini(),smoke=True)
+            p=root/"drafts"/(V+".json")
+            draft=m.read(p,{})
+            old=draft["windows"]["0"]
+            old["wordingVersion"]=2
+            old["attempts"][0]["parserVersion"]="old"
+            m.write(p,draft)
+            class Unavailable(FakeGemini):
+                def analyze(self,v,w,recheck=False):
+                    if "sampleTimes" in w:raise m.ApiFailure(503,"temporary_unavailable")
+                    return result(w)
+            m.run(root,FakeYT(),Unavailable(),max_requests=4)
+            out=m.read(p,{})["windows"]["0"]
+            self.assertEqual(len(out["attempts"]),2)
+            for key in ["status","evidence","gaps","wordingVersion"]:
+                self.assertEqual(out[key],old[key])
+
 if __name__=="__main__":unittest.main()

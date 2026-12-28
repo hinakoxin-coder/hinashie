@@ -28,7 +28,7 @@ async function render(query="",fixtures={}){
 }
 const cls=(app,name)=>app.walk().filter(e=>e.className.split(" ").includes(name));
 test("list renders five categories, four people, real filters and search",async()=>{
-  const {app}=await render("?view=episodes");
+  const {app}=await render("?view=episodes",{"commu/knowledge-index.json":{rows:[],topics:[]}});
   assert.equal(cls(app,"commu-card").length,1);
   const filters=cls(app,"commu-filters")[0];
   assert.equal(filters.walk().filter(e=>e.type==="checkbox").length,9);
@@ -125,7 +125,7 @@ test("overview, people directory and unprocessed video detail have distinct rout
 });
 
 test("profile links AI observations without promoting them to claims",async()=>{
-  const {app}=await render("?character=misuzu",{"commu/run-latest.json":{drafts:[{videoId:"-RXnJy-lTLQ",title:"観察テスト",processedSeconds:60,participantRefs:[{startSec:60,speaker:"美鈴",target:"プロデューサー"},{startSec:65,speaker:"別人",target:"別人"}]}]}});
+  const {app}=await render("?character=misuzu",{"commu/knowledge-index.json":{rows:[],topics:[]},"commu/run-latest.json":{drafts:[{videoId:"-RXnJy-lTLQ",title:"観察テスト",processedSeconds:60,participantRefs:[{startSec:60,speaker:"美鈴",target:"プロデューサー"},{startSec:65,speaker:"別人",target:"別人"}]}]}});
   assert.ok(app.textContent.includes("1件の人物関連観察"));
   assert.ok(app.walk().some(e=>e.href==="https://www.youtube.com/watch?v=-RXnJy-lTLQ&t=60s"));
   assert.ok(app.textContent.includes("人物設定や関係性の事実には集計しません"));
@@ -161,7 +161,7 @@ test("screen wording is separate from summaries and searchable by exact phrase a
  assert.equal(cls(view.app,"commu-wording").length,1);
  assert.ok(view.app.textContent.includes("画面のみ"));
  assert.ok(view.app.walk().some(e=>e.id==="line-61"));
- const row={...ev,id:"test",videoId:id,title:"テスト",verification:"candidate",targetIds:[],mentionedIds:[],tags:[],topics:[]};
+ const row={...ev,id:"test",videoId:id,title:"テスト",category:"music",verification:"candidate",targetIds:[],mentionedIds:[],tags:[],topics:[]};
  for(const q of [ev.phrase,ev.tone]){
    const result=await render("?view=knowledge&phrases=1&q="+encodeURIComponent(q),{"commu/knowledge-index.json":{topics:[],rows:[row,{...row,id:"test2",wordingBasis:"audio_only"}]}});
    assert.equal(cls(result.app,"commu-wording").length,1);
@@ -199,4 +199,45 @@ test("audio detail, missing ranges and parallel caption evidence stay distinct",
   const retry=await render("?draft="+id,fixture);
   assert.doesNotMatch(retry.app.textContent,/語尾が小さくなる|迷いつつ参加を希望|画面＋音声/);
   assert.match(retry.app.textContent,/照合保留/);
+});
+
+test("automatic books join across videos and keep only current source links",()=>{
+  const people={characters:[{id:"a"},{id:"b"}]};
+  const drafts=["one","two","clip"].map(videoId=>({videoId,title:videoId,category:"event",processedSeconds:60,durationSeconds:180}));
+  function row(videoId,startSec,speakerId,target){
+    return {videoId,id:videoId+startSec,fingerprint:"current",category:"event",startSec,endSec:startSec+4,
+      speakerId,targetIds:[target],mentionedIds:[],text:"記録",ambiguity:"low"};
+  }
+  const rows=[row("one",5,"a","b"),row("two",2,"b","a"),row("clip",0,"a","b"),
+    {...row("two",9,"a","b"),reviewHold:"unresolved_speaker"}, {...row("one",20,"b","a"),wordingBasis:"conflict"},row("two",25,"a","b")];
+  const note={id:"valid",topic:"relationship",characterIds:["a","b"],evidenceRefs:rows.slice(0,2).map(({id,fingerprint})=>({id,fingerprint}))};
+  const entries=[note,{...note,id:"stale",evidenceRefs:[note.evidenceRefs[0],{id:"two2",fingerprint:"old"}]}];
+  const lib=M.organize({episodes:[]},people,{rows,otherKinds:{two25:"recollection"}},{entries},drafts,new Set(["one","two"]));
+  const view=M.perspective(lib,"a");
+  assert.equal(lib.books.size,2);
+  assert.deepEqual(view.notes.map(n=>n.id),["valid"]);
+  assert.deepEqual(view.sources.map(s=>s.book.notes.length),[1,1]);
+  assert.deepEqual(view.pairs.map(p=>[p.id,p.out.length,p.in.length,p.videos.size]),[["b",1,1,2]]);
+  assert.deepEqual(M.moments(lib.books.get("one")).map(x=>x.part),[0]);
+});
+
+test("a person can compare works by role and open later excerpts within the same video",async()=>{
+  const id="-RXnJy-lTLQ";
+  const rows=[1,290,558].map((startSec,i)=>({videoId:id,title:"確認",id:"r"+i,category:"music",startSec,endSec:startSec+4,
+    speakerId:"misuzu",targetIds:[],mentionedIds:[],speakerBasis:"screen_label",wordingBasis:"screen_audio_agree",
+    phrase:"テスト"+i,phraseKind:"ending",phraseScope:i===1?"sentence":"excerpt",text:"要旨"+i,tags:[],topics:[]}));
+  const fixture={"commu/knowledge-index.json":{rows,topics:[]}};
+  const {app}=await render("?view=knowledge&phrases=1",fixture);
+  assert.equal(cls(app,"story-group").length,1);
+  assert.ok(app.textContent.includes("一文候補"));
+  assert.ok(app.textContent.includes("テスト1"));
+  const rest=cls(app,"story-group")[0].children.find(x=>x.tagName==="details");
+  rest.open=true;rest.listeners.toggle();rest.listeners.toggle();
+  assert.equal(cls(app,"commu-wording").length,3);
+  const person=(await render("?character=misuzu",fixture)).app;
+  const pick=label=>cls(person,"story-pick").find(x=>x.textContent===label).listeners.click();
+  pick("本人への発言");
+  assert.ok(person.textContent.includes("この条件の記録はまだありません"));
+  pick("本人のセリフ");
+  assert.ok(person.textContent.includes("このコミュの該当箇所 · 3件"));
 });
