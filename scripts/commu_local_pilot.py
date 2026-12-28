@@ -1,0 +1,333 @@
+"""Offline dialogue detection pilot for user-supplied recordings. No network/API calls."""
+from __future__ import annotations
+import argparse
+import csv
+import difflib
+import hashlib
+import io
+import json
+import re
+import subprocess
+import tempfile
+import unicodedata
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+PILOT = "-RXnJy-lTLQ"
+
+
+def probe(path):
+    result = subprocess.check_output([
+        "ffprobe", "-v", "error", "-select_streams", "v:0",
+        "-show_frames", "-show_streams", "-show_entries",
+        "frame=best_effort_timestamp_time,pkt_duration_time,duration_time:stream=width,height,duration",
+        "-of", "json", str(path)])
+    data = json.loads(result)
+    frames, stream = data["frames"], data["streams"][0]
+    pts = [float(f["best_effort_timestamp_time"]) for f in frames]
+    if not pts or any(b <= a for a, b in zip(pts, pts[1:])):
+        raise ValueError("Missing or non-increasing frame timestamps; review input.")
+    origin = pts[0]
+    pts = [p-origin for p in pts]
+    last = frames[-1]
+    duration = float(last.get("duration_time") or last.get("pkt_duration_time") or
+                     (pts[-1]-pts[-2] if len(pts)>1 else 0))
+    if duration <= 0:
+        raise ValueError("Cannot determine final frame duration.")
+    return stream["width"], stream["height"], pts, pts[-1]+duration
+
+
+def crop(frame, rect):
+    x, y, w, h = rect
+    return frame[y:y+h, x:x+w]
+
+
+def validate_rect(rect, width, height):
+    if len(rect)!=4 or any(type(v) is not int for v in rect):
+        raise ValueError("ROI must be [x,y,width,height] in original video pixels")
+    x,y,w,h=rect
+    if min(x,y)<0 or min(w,h)<=0 or x+w>width or y+h>height:
+        raise ValueError("ROI outside frame")
+
+
+def delta(a, b, pixel_threshold=20):
+    return float(np.count_nonzero(np.abs(a.astype(np.int16)-b.astype(np.int16)) >= pixel_threshold)/a.size)
+
+
+def normal(text):
+    # Comparison only; original OCR text is preserved without rewriting.
+    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", text))
+
+
+def exact_names(doc):
+    names = {}
+    for c in doc["characters"]:
+        for name in [c["name"], *c.get("aliases", [])]:
+            names.setdefault(normal(name), set()).add(c["id"])
+    return names
+
+
+def tesseract_reader(lang):
+    langs = subprocess.check_output(["tesseract", "--list-langs"], text=True).splitlines()
+    if any(part not in langs for part in lang.split("+")):
+        raise ValueError("Install local Tesseract language data: "+lang)
+
+    def read(image, kind):
+        pic = Image.fromarray(image)
+        if pic.height < (65 if kind=="name" else 140):
+            pic = pic.resize((pic.width*2,pic.height*2), Image.Resampling.LANCZOS)
+        buf=io.BytesIO()
+        pic.save(buf, format="PNG")
+        out=subprocess.run(["tesseract","stdin","stdout","-l",lang,"--psm",
+                            "7" if kind=="name" else "6","tsv"],
+                           input=buf.getvalue(), capture_output=True, check=True)
+        rows=list(csv.DictReader(io.StringIO(out.stdout.decode("utf-8")),delimiter="\t"))
+        groups={}
+        conf=[]
+        for row in rows:
+            if row["level"]=="5" and row["text"].strip():
+                key=tuple(row[k] for k in ("block_num","par_num","line_num"))
+                groups.setdefault(key,[]).append(row["text"])
+                conf.append(float(row["conf"]))
+        # Tesseract's inserted word separators remain in the raw candidate.
+        return {"text":"\n".join(" ".join(v) for v in groups.values()),
+                "confidence": round(min(conf),2) if conf else None}
+    return read
+
+
+def detect(frames, pts, end, regions, reader, names, change_fraction=.003,
+           motion_fraction=.015, min_conf=75):
+    """Inspect every decoded frame, preserve every detected span, including blanks.
+    No per-minute limit or fuzzy speaker replacement. Adjacent identical visual OCR
+    spans are grouped with evidence references; a blank breaks the grouping.
+    """
+    if not (0 < change_fraction <= 1 and 0 < motion_fraction <= 1):
+        raise ValueError("Change thresholds must be in (0,1]")
+    spans, events, motion = [], [], []
+    start, anchor, previous_motion, motion_start = 0, None, None, None
+    last_frame = None
+
+    def finish(i, stop):
+        if anchor is None:
+            return
+        n, t = (reader(last_frame[k], k) for k in ("name","text"))
+        flags=[]
+        choices=names.get(normal(n["text"]),set())
+        speaker_id=next(iter(choices)) if len(choices)==1 else None
+        if t["text"] and not speaker_id: flags.append("speaker_unresolved")
+        if t["text"] and (t["confidence"] is None or t["confidence"]<min_conf):
+            flags.append("text_low_confidence")
+        if t["text"] and (n["confidence"] is None or n["confidence"]<min_conf):
+            flags.append("name_low_confidence")
+        if i-start<2: flags.append("short_visual_span")
+        status="text_candidate" if t["text"] else "blank_or_unreadable"
+        if not t["text"]: flags.append("blank_or_unreadable")
+        span={"id": f"span-{len(spans)+1:06}", "startFrame":start,"endFrameExclusive":i,
+              "startSec":pts[start],"endSec":stop,
+              "speakerOCR":n,"textOCR":t,"speakerId":speaker_id,
+              "status":status,"reviewFlags":flags}
+        spans.append(span)
+        if not t["text"]:
+            return
+        prev=events[-1] if events else None
+        if (prev and prev["spanIds"][-1]==spans[-2]["id"]
+                and prev["speakerRaw"]==n["text"] and prev["textRaw"]==t["text"]):
+            prev["spanIds"].append(span["id"])
+            prev["endSec"]=stop
+            prev["reviewFlags"]=sorted(set(prev["reviewFlags"]+flags+["adjacent_repeat_unresolved"]))
+        elif (prev and prev["spanIds"][-1]==spans[-2]["id"]
+              and prev["speakerRaw"]==n["text"] and speaker_id is not None
+              and normal(t["text"]).startswith(normal(prev["textRaw"]))
+              and len(normal(t["text"]))>len(normal(prev["textRaw"]))
+              and pts[start]-prev["startSec"]<=1.0):
+            # Possible typewriter progression. Keep all raw variants in visualSpans;
+            # reviewer can separate turns if they were actually distinct.
+            prev["spanIds"].append(span["id"])
+            prev["textRaw"]=t["text"]
+            prev["endSec"]=stop
+            prev["reviewFlags"]=sorted(set(prev["reviewFlags"]+flags+["prefix_growth_needs_review"]))
+        else:
+            events.append({"id":f"turn-{len(events)+1:06}","type":"dialogue_candidate",
+                           "startSec":pts[start],"endSec":stop,"speakerRaw":n["text"],
+                           "speakerId":speaker_id,"textRaw":t["text"],"spanIds":[span["id"]],
+                           "reviewFlags":flags.copy(),"verification":"unverified"})
+
+    count=0
+    for i, frame in enumerate(frames):
+        if i>=len(pts): raise ValueError("More decoded frames than timestamps")
+        count+=1
+        current={k:crop(frame, regions[k]).copy() for k in ("name","text")}
+        if anchor is None:
+            anchor=current
+        elif any(delta(current[k],anchor[k])>=change_fraction for k in current):
+            finish(i,pts[i])
+            start=i
+            anchor=current
+        last_frame=current
+        if "motion" in regions:
+            m=crop(frame,regions["motion"])
+            changed=previous_motion is not None and delta(m,previous_motion)>=motion_fraction
+            if changed and motion_start is None: motion_start=pts[i-1]
+            if not changed and motion_start is not None:
+                motion.append({"type":"visual_change_candidate","startSec":motion_start,
+                               "endSec":pts[i],"description":None,"verification":"unverified"})
+                motion_start=None
+            previous_motion=m.copy()
+    if count!=len(pts): raise ValueError(f"Decoded frames {count} != timestamps {len(pts)}")
+    if count: finish(count,end)
+    if motion_start is not None:
+        motion.append({"type":"visual_change_candidate","startSec":motion_start,
+                       "endSec":end,"description":None,"verification":"unverified"})
+    return {"frameCount":count,"durationSeconds":end,"visualSpans":spans,
+            "turns":events,"visualChangeCandidates":motion,"actions":[],
+            "verification":"unverified","dialogueCompleteness":None}
+
+
+def attach_audio(result, segments):
+    """Independent speech-only timed segments, in the same video timebase.
+    Never replace screen text or guess a speaker. Preserve disagreement/absence.
+    """
+    turns=result["turns"]
+    for seg in segments:
+        if not isinstance(seg.get("text"),str) or not seg["text"].strip():
+            raise ValueError("Nonempty speech segment required")
+        if not (0<=seg["start"]<seg["end"]<=result["durationSeconds"]+.05):
+            raise ValueError("Speech timestamp outside recording")
+    segments=sorted(segments,key=lambda s:(s["start"],s["end"]))
+    unmatched=[]
+    for turn in turns:
+        hits=[(i,s) for i,s in enumerate(segments) if s["start"]<turn["endSec"] and s["end"]>turn["startSec"]]
+        a=normal(turn["textRaw"])
+        b=normal("".join(s["text"] for _,s in hits))
+        similarity=round(difflib.SequenceMatcher(None,a,b,autojunk=False).ratio(),3) if b else None
+        turn["audioComparison"]={"status":"no_overlap" if not hits else
+                                 ("candidate_agreement" if similarity==1 else "needs_review"),
+                                 "similarity":similarity,"segmentIndices":[i for i,_ in hits]}
+    for i,s in enumerate(segments):
+        if not any(s["start"]<t["endSec"] and s["end"]>t["startSec"] for t in turns):
+            unmatched.append({"segmentIndex":i,"startSec":s["start"],"endSec":s["end"],
+                              "reason":"speech_without_visual_turn"})
+    result["audioReview"]={"source":"independent_local_speech_segments",
+                           "segmentCount":len(segments),"unmatched":unmatched}
+
+
+def local_whisper(audio_path, model_path, device):
+    # Model must already exist on disk. No runtime downloads.
+    if not Path(model_path).is_dir(): raise ValueError("Local Whisper model directory required")
+    from faster_whisper import WhisperModel
+    model=WhisperModel(str(Path(model_path).resolve()), device=device,
+                       compute_type="float16" if device=="cuda" else "int8",local_files_only=True)
+    segments,_=model.transcribe(str(audio_path),language="ja",vad_filter=True,
+                               condition_on_previous_text=False,word_timestamps=True)
+    return [{"start":s.start,"end":s.end,"text":s.text} for s in segments]
+
+
+def audit(result, baseline):
+    """Reference turns must be independently hand checked across the whole video.
+    One-to-one ordered comparison; exact raw text and ID separate from detection.
+    """
+    turns=result["turns"]
+    if not baseline or any(not(0<=b["startSec"]<b["endSec"]<=result["durationSeconds"]+.05) for b in baseline):
+        raise ValueError("Nonempty timed reference turns required")
+    if any(a["startSec"]>b["startSec"] for a,b in zip(baseline,baseline[1:])):
+        raise ValueError("Reference must be ordered")
+    pairs=[]
+    # Global ordered alignment maximizes temporal overlap before counting exact text.
+    m,n=len(baseline),len(turns)
+    scores=np.zeros((m+1,n+1), dtype=float)
+    choice=np.zeros((m+1,n+1), dtype=np.uint8)
+    for i,b in enumerate(baseline,1):
+        for j,t in enumerate(turns,1):
+            ov=max(0,min(b["endSec"],t["endSec"])-max(b["startSec"],t["startSec"]))
+            denom=max(b["endSec"],t["endSec"])-min(b["startSec"],t["startSec"])
+            candidates=[scores[i-1,j],scores[i,j-1],scores[i-1,j-1]+(1+ov/denom if ov else -1)]
+            k=int(np.argmax(candidates))
+            scores[i,j]=candidates[k];choice[i,j]=k
+    i,j=m,n
+    while i and j:
+        k=choice[i,j]
+        if k==2:
+            pairs.append((i-1,j-1));i-=1;j-=1
+        elif k==0:i-=1
+        else:j-=1
+    pairs.reverse()
+    match_b={a for a,_ in pairs};match_t={b for _,b in pairs}
+    return {"referenceCount":m,"detectedCount":n,"matchedByTime":len(pairs),
+            "missingReferenceIndices":[i for i in range(m) if i not in match_b],
+            "extraTurnIds":[t["id"] for i,t in enumerate(turns) if i not in match_t],
+            "textMismatchTurnIds":[turns[j]["id"] for i,j in pairs
+                     if normal(baseline[i]["textRaw"])!=normal(turns[j]["textRaw"])],
+            "speakerMismatchTurnIds":[turns[j]["id"] for i,j in pairs
+                     if not baseline[i].get("speakerId") or baseline[i]["speakerId"]!=turns[j]["speakerId"]],
+            "detectionRecall":round(len(pairs)/m,4),"detectionPrecision":round(len(pairs)/n,4) if n else 0}
+
+
+def sha256(path):
+    h=hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda:f.read(1024*1024),b""): h.update(chunk)
+    return h.hexdigest()
+
+
+def main():
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("video",type=Path);ap.add_argument("--config",required=True,type=Path)
+    ap.add_argument("--out",required=True,type=Path)
+    ap.add_argument("--lang",default="jpn")
+    ap.add_argument("--characters",type=Path,default=Path(__file__).resolve().parents[1]/"fukuoka-trip-deploy/commu/characters.json")
+    ap.add_argument("--audio-json",type=Path,help="Independent speech-only timestamp segments")
+    ap.add_argument("--speech-audio",type=Path,help="Speech-only local audio, same timebase as video")
+    ap.add_argument("--whisper-model",type=Path)
+    ap.add_argument("--device",choices=["cpu","cuda"],default="cuda")
+    ap.add_argument("--reference",type=Path)
+    args=ap.parse_args()
+    if not args.video.is_file(): ap.error("Local recording required")
+    if (args.speech_audio is None)!=(args.whisper_model is None) or (args.audio_json and args.speech_audio):
+        ap.error("Use --audio-json OR both --speech-audio and --whisper-model")
+    out=args.out.resolve()
+    repo=Path(__file__).resolve().parents[1]
+    if out.is_relative_to(repo) or out.exists():
+        ap.error("Use a new private output file outside this repository")
+    cfg=json.loads(args.config.read_text(encoding="utf-8"))
+    regions=cfg["regions"]
+    if set(regions)-{"name","text","motion"} or not {"name","text"}<=set(regions): ap.error("name and text regions required")
+    width,height,pts,end=probe(args.video)
+    for r in regions.values(): validate_rect(r,width,height)
+    reader=tesseract_reader(args.lang)
+    names=exact_names(json.loads(args.characters.read_text(encoding="utf-8")))
+    # Raw output with no frame-rate conversion. Verify decoded count against PTS.
+    with tempfile.TemporaryFile() as err:
+        proc=subprocess.Popen(["ffmpeg","-v","error","-noautorotate","-i",str(args.video),
+                               "-map","0:v:0","-an","-sn","-fps_mode","passthrough",
+                               "-pix_fmt","gray","-f","rawvideo","-"],stdout=subprocess.PIPE,stderr=err)
+        def frames():
+            while True:
+                data=proc.stdout.read(width*height)
+                if not data:break
+                if len(data)!=width*height:raise ValueError("Truncated decoded frame")
+                yield np.frombuffer(data,np.uint8).reshape(height,width)
+        try:
+            result=detect(frames(),pts,end,regions,reader,names,
+                          cfg.get("changeFraction",.003),cfg.get("motionFraction",.015))
+            if proc.wait(): 
+                err.seek(0);raise RuntimeError(err.read().decode(errors="replace"))
+        finally:
+            if proc.poll() is None:proc.kill()
+            proc.wait();proc.stdout.close()
+    if args.audio_json:
+        attach_audio(result,json.loads(args.audio_json.read_text(encoding="utf-8")))
+    elif args.speech_audio:
+        attach_audio(result,local_whisper(args.speech_audio,args.whisper_model,args.device))
+    if args.reference:
+        result["referenceAudit"]=audit(result,json.loads(args.reference.read_text(encoding="utf-8")))
+    result.update(schemaVersion=1,pilotVideoId=PILOT,sourceSha256=sha256(args.video),
+                  config=cfg,ocrLanguage=args.lang)
+    out.parent.mkdir(parents=True,exist_ok=True)
+    with out.open("x",encoding="utf-8") as f: json.dump(result,f,ensure_ascii=False,indent=2)
+    print(f"{result['frameCount']} frames, {len(result['turns'])} candidate turns; completeness UNVERIFIED")
+
+
+if __name__=="__main__":
+    main()
