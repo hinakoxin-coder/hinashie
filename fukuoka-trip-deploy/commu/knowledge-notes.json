@@ -3,8 +3,8 @@
   "entries": [
     {
       "id": "saki-misuzu-rest",
-      "title": "咲季と美鈴の休息を通じた交流",
-      "summary": "美鈴は咲季を昼寝仲間として説明し、休息への姿勢を好意的に評価している。咲季側は美鈴の歌が睡眠前の支えになると述べている。これらは同一コミュの発言であり、別の時期やコミュでの変化は未収録。",
+      "title": "全力で休む咲季を、美鈴が評価する理由",
+      "summary": "美鈴が昼寝仲間の咲季について楽しげに話すのは、普段は勤勉でも休日には思い切り休めるところ。二人は昼寝場所や寝具の情報も交換する。咲季が美鈴の歌を眠る前に聴くという部分は字幕由来の候補で、話者の映像照合は残っている。",
       "topic": "relationship",
       "characterIds": [
         "saki",
@@ -18,6 +18,14 @@
         {
           "id": "episode:music-misuzu-kaisou-lullaby:e03",
           "fingerprint": "9cd58935244a44e6"
+        },
+        {
+          "id": "draft:-RXnJy-lTLQ:60:4",
+          "fingerprint": "511dbbc9a454fa0c"
+        },
+        {
+          "id": "draft:-RXnJy-lTLQ:60:5",
+          "fingerprint": "07822aece6fbc39c"
         }
       ],
       "updatedAt": "2026-12-28",
@@ -25,16 +33,25 @@
     },
     {
       "id": "misuzu-intent",
-      "title": "美鈴の歌へのこだわり",
-      "summary": "美鈴は、自分の歌が意図した形で聴かれることを重視する様子を示している。新曲の評価と終盤の発言もその読み方を支持する。ただし、作品全体にわたる一貫した性格と断定するには別コミュの確認が必要。",
+      "title": "美鈴が新曲作りで自分にもできることを探す理由",
+      "summary": "字幕では、就寝前に自分の歌を聴く人がいると知った美鈴が、聴き手を眠りへ導く曲を望む。画面と音声が一致した候補では、プロデューサーに普段は制作を任せている美鈴が、自分のことを言いかけて間を置き、今回は自分にもできることを探したいと丁寧に申し出る。",
       "topic": "values",
       "characterIds": [
-        "misuzu"
+        "misuzu",
+        "producer"
       ],
       "evidenceRefs": [
         {
           "id": "episode:music-misuzu-kaisou-lullaby:e04",
           "fingerprint": "298083c436753b1f"
+        },
+        {
+          "id": "draft:-RXnJy-lTLQ:300:6",
+          "fingerprint": "3e4242b900e6af3d"
+        },
+        {
+          "id": "draft:-RXnJy-lTLQ:360:0",
+          "fingerprint": "5b08beab82f483da"
         },
         {
           "id": "episode:music-misuzu-kaisou-lullaby:e10",
@@ -50,14 +67,30 @@
     },
     {
       "id": "saki-ume-sister-hif",
-      "title": "佑芽が呼ぶ「お姉ちゃん」と、咲季が語る姉の意地",
-      "summary": "佑芽は咲季に飛びつくとき、姉への呼びかけを長く伸ばす。対する咲季は、身体能力ではすでに妹に追い越されたと認めたうえで、姉としての意地でついてきたと語る。佑芽には甘えるときの呼び名、咲季には背伸びしてでも妹に応えたい自分を語る言葉、と読める。呼び始めた時期はこの場面だけでは分からない。",
+      "title": "佑芽の呼びかけと、咲季が姉の立場を語る「お姉ちゃん」",
+      "summary": "佑芽は咲季が勝負を宣言すると、姉への呼び名のまま明るく応じる。抱きつくときに呼び名を伸ばすという記録は読み取りに不確かさが残る。咲季のほうは身体能力で妹に追い越されたと認め、姉としての意地でついてきたと語る。ここでは自分の立場を表す用法で、呼び始めた時期は不明。",
       "topic": "address",
       "characterIds": [
         "saki",
         "ume"
       ],
       "evidenceRefs": [
+        {
+          "id": "draft:wS0nQ3LRFLM:780:7",
+          "fingerprint": "674e8ed4fe24d3ae"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:840:0",
+          "fingerprint": "178f3b75c9bc56a4"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:900:4",
+          "fingerprint": "ea0d543f71311c96"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:900:5",
+          "fingerprint": "b422f67d1f323165"
+        },
         {
           "id": "draft:T5i_EWtQZjM:0:0",
           "fingerprint": "a44e0ebc5a0f6e8c"
@@ -69,6 +102,947 @@
         {
           "id": "draft:T5i_EWtQZjM:60:11",
           "fingerprint": "e1910c30daf06dee"
+        }
+      ],
+      "updatedAt": "2026-12-28",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "kotone-sena-offer",
+      "title": "ことねが星南の誘いにすぐ頷けなかった理由",
+      "summary": "ことねは星南に憧れて入学した。誘いは嬉しくても、大事な時期の星南に時間を割かせたくないし、自力でH.I.F.に出られるようになりたいと訴える。星南は、ことねが邪魔になるという見方を否定する。初星コミュでも、ことねが声を震わせて過去の誘いを確かめると、星南は本気だったと答える。両場面の前後は不明。",
+      "topic": "relationship",
+      "characterIds": [
+        "kotone",
+        "sena"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:YN9CA0t0X4g:720:2",
+          "fingerprint": "ccbd9e7e1849a282"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:720:5",
+          "fingerprint": "db9036e205134b3a"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:780:2",
+          "fingerprint": "984a5cad5c8f2469"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:780:5",
+          "fingerprint": "26cbb58d4549893e"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:1",
+          "fingerprint": "3ee830ad420e6617"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:4",
+          "fingerprint": "2c44048333012352"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:360:3",
+          "fingerprint": "d40f2309fb384d53"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:360:4",
+          "fingerprint": "aef5a8d7e94494a5"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:360:8",
+          "fingerprint": "97617fa93b567d9e"
+        }
+      ],
+      "updatedAt": "2026-12-28",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "kotone-credit",
+      "title": "ことねが自分の力を試したいときと、恩師をかばうとき",
+      "summary": "星南に今の実力では足りないと訴えるときも、プロデューサーが自分の功績を低く見積もるのをとがめるときも、ことねの自称は「あたし」。自力で舞台に立てるようになりたい一方、ここまで自分を導いた恩師の働きは、本人にも否定させたくないようだ。",
+      "topic": "values",
+      "characterIds": [
+        "kotone",
+        "sena",
+        "producer"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:YN9CA0t0X4g:840:0",
+          "fingerprint": "d5900e33568773d0"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:1",
+          "fingerprint": "3ee830ad420e6617"
+        },
+        {
+          "id": "draft:NrIMDCT9ISk:120:0",
+          "fingerprint": "73589aa92fe78cc9"
+        },
+        {
+          "id": "draft:NrIMDCT9ISk:120:4",
+          "fingerprint": "36fd8e7714911f61"
+        },
+        {
+          "id": "draft:NrIMDCT9ISk:120:5",
+          "fingerprint": "9e8188d1831e1ae4"
+        },
+        {
+          "id": "draft:NrIMDCT9ISk:180:0",
+          "fingerprint": "5a84a3f4f9ed680c"
+        }
+      ],
+      "updatedAt": "2026-12-28",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "mao-tsubame-dream",
+      "title": "麻央が燕の夢を聞いた夜",
+      "summary": "共同生活の最後の夜、麻央は少し間を置いて燕を名前で呼び、目指すアイドル像を尋ねる。組む相手をもっと知りたいからだ。燕が昔憧れた正義のヒーローの話をすると、麻央は、人の夢を応援するアイドルとして燕の夢も笑わないと伝える。別の場面では、家族が進路にどう反応したかも麻央から尋ねている。",
+      "topic": "relationship",
+      "characterIds": [
+        "mao",
+        "tsubame"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:dWSYuaOiKxk:600:0",
+          "fingerprint": "cac81dc97c0b366e"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:3",
+          "fingerprint": "9356cabeeb519974"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:5",
+          "fingerprint": "c4fe92665044ca31"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:8",
+          "fingerprint": "6c72bfc311555add"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:10",
+          "fingerprint": "b28f05813ee4dd03"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:4",
+          "fingerprint": "2898006e0b050bf2"
+        }
+      ],
+      "updatedAt": "2026-12-28",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "mao-tsubame-game",
+      "title": "麻央の誘いに、燕はどう応じるか",
+      "summary": "麻央が明るく協力プレイに誘うと、燕は引き受けつつ、足を引っ張らないよう釘を刺す。感心する麻央に、燕は射撃の腕よりも敵に対処する順番が分かるのだと説明する。麻央は二人で最高得点を狙おうと誘い直す。",
+      "topic": "speech",
+      "characterIds": [
+        "mao",
+        "tsubame"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:f1Vp4qkSoHE:60:0",
+          "fingerprint": "f0aafcbe80b29bcd"
+        },
+        {
+          "id": "draft:f1Vp4qkSoHE:60:1",
+          "fingerprint": "bbba2d7a883c1446"
+        },
+        {
+          "id": "draft:f1Vp4qkSoHE:60:2",
+          "fingerprint": "8d32ef7c90c4a51a"
+        },
+        {
+          "id": "draft:f1Vp4qkSoHE:60:3",
+          "fingerprint": "45105ac64cac1c4f"
+        },
+        {
+          "id": "draft:f1Vp4qkSoHE:60:5",
+          "fingerprint": "fdac1c05343938a3"
+        }
+      ],
+      "updatedAt": "2026-12-28",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "lilja-address",
+      "title": "リーリヤが名前に「ちゃん」を添える二つの場面",
+      "summary": "香水の企画に誘うとき、リーリヤは緊張しながら咲季の名前を勢いよく呼ぶ。いたずらを止めようとする場面では、清夏にも同じ敬称を添えるが、声にはためらいがある。どちらも呼びかけの画面と音声が一致した候補で、親しさの差までは判断できない。",
+      "topic": "address",
+      "characterIds": [
+        "lilja",
+        "saki",
+        "sumika"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:qaJrhLL_dro:300:1",
+          "fingerprint": "9beb27dad4ec5c6c"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:300:3",
+          "fingerprint": "902fb43e0b61a440"
+        },
+        {
+          "id": "draft:ZdLaY84Tl6k:60:0",
+          "fingerprint": "8b218a2fd5a4d2f0"
+        },
+        {
+          "id": "draft:ZdLaY84Tl6k:60:1",
+          "fingerprint": "b00b2d87b38e7623"
+        },
+        {
+          "id": "draft:ZdLaY84Tl6k:60:2",
+          "fingerprint": "c9e469bbed72b3ed"
+        }
+      ],
+      "updatedAt": "2026-12-28",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "lilja-lead",
+      "title": "リーリヤがリーダーの役割を捉え直す場面",
+      "summary": "咲季は映像から香りを想像してもらう難しさを説明し、考え込むリーリヤに相談を促す。リーリヤは一人で決めなくていいと思い直し、香りの印象を慎重に話し始める。咲季の問いかけが、考えを共有するきっかけになっている。",
+      "topic": "relationship",
+      "characterIds": [
+        "lilja",
+        "saki"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:qaJrhLL_dro:600:5",
+          "fingerprint": "10c8cab294ebb643"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:600:6",
+          "fingerprint": "3a3a42ac403e87b5"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:660:3",
+          "fingerprint": "b3fbbb473b889bc7"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:660:4",
+          "fingerprint": "506471cd16b6bd8f"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:660:5",
+          "fingerprint": "8423e4d410c6d9aa"
+        }
+      ],
+      "updatedAt": "2026-12-28",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "temari-tsubame-graduation",
+      "title": "手毬が燕に伝えた、もっと練習したかったという心残り",
+      "summary": "冬のH.I.F.で燕の演技を高く評価する手毬は、卒業の話になると、親しくなるのが遅かったと惜しみ、もっと一緒に練習したかったと明かす。燕は少しからかう調子で対バンを提案する。ここで確認できるのは提案まで。",
+      "topic": "relationship",
+      "characterIds": [
+        "temari",
+        "tsubame"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:YN9CA0t0X4g:1020:0",
+          "fingerprint": "d28139b58acbf953"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:8",
+          "fingerprint": "e0de33ef3be57626"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:9",
+          "fingerprint": "8cd11997a95157ac"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:10",
+          "fingerprint": "a9bf9e11442e3455"
+        }
+      ],
+      "updatedAt": "2026-12-28",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "kanae-china-address",
+      "title": "千奈が名前で呼んでいいと言っても、香名江が「お嬢様」を選ぶ理由",
+      "summary": "千奈が名前で呼んでよいと伝えても、香名江は長年の習慣で呼び捨ては難しいと、おずおずと「お嬢様」のままでよいか尋ねる。千奈はそれを受け入れる。掃除の場面では千奈のほうは香名江を名前で呼び、掃除を自慢するときも食事を選ぶときも自称は「わたくし」。",
+      "topic": "address",
+      "characterIds": [
+        "kanae",
+        "china"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:600:1",
+          "fingerprint": "dab44ca2191e21ab"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:600:2",
+          "fingerprint": "c6876ee0207da5f5"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:600:3",
+          "fingerprint": "930366c84d492b1c"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:600:4",
+          "fingerprint": "cf9b9c79dbf6f2d5"
+        },
+        {
+          "id": "draft:4vij8KwORi0:0:0",
+          "fingerprint": "03b236c290c9c8c1"
+        },
+        {
+          "id": "draft:4vij8KwORi0:120:0",
+          "fingerprint": "8634b8946a665f1d"
+        },
+        {
+          "id": "draft:P6h0W7O7C2w:120:0",
+          "fingerprint": "d02ab7859224cb72"
+        }
+      ],
+      "updatedAt": "2026-12-28",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "kanae-stage",
+      "title": "香名江が思い描く、千奈と立つ舞台と千奈に見せる舞台",
+      "summary": "香名江は主と同じ舞台を望むことを自分に禁じ、二人で立つ夢から覚めると動揺する。合格を報告する場面では、自分も舞台を楽しめたと話し、次はもっと大きな会場で千奈にライブを見せたいと誓う。ともに立つ願いと、自分の舞台を見てほしい願いの両方がうかがえる。",
+      "topic": "values",
+      "characterIds": [
+        "kanae",
+        "china"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:2040:4",
+          "fingerprint": "d9ea78b744965508"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2460:3",
+          "fingerprint": "1c2201c5570bcfbe"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2520:0",
+          "fingerprint": "5b881bd2fe8180a9"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2520:1",
+          "fingerprint": "0fff499f6330f91b"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:0",
+          "fingerprint": "913aed79ba2600cf"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:1",
+          "fingerprint": "2b15859381c9f7b5"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:2",
+          "fingerprint": "3bb351abcb5c1f13"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:4",
+          "fingerprint": "915bff1ebba5ba56"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:6",
+          "fingerprint": "646f190cbed76203"
+        }
+      ],
+      "updatedAt": "2026-12-28",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "kanae-choice",
+      "title": "香名江が自分の好みを聞かれたとき",
+      "summary": "プロデューサーに好きなものを聞かれると、香名江は言いよどむ。趣味を問われても千奈に仕えるため学んだことに話が向く。食事選びでは千奈を待たせることを気にするが、一緒に考えようと誘われ、おそろいのハンバーガーに野菜を増やすと弾んだ丁寧語で答える。好物かどうかは不明。",
+      "topic": "preferences",
+      "characterIds": [
+        "kanae",
+        "china",
+        "producer"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:1020:0",
+          "fingerprint": "8fb4768c84e1000e"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1020:1",
+          "fingerprint": "38f8310f2911bd23"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1020:3",
+          "fingerprint": "a7ed7fb4af438d02"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1020:4",
+          "fingerprint": "f261d561e0eb6ec8"
+        },
+        {
+          "id": "draft:P6h0W7O7C2w:120:9",
+          "fingerprint": "fa337bc248e64f8e"
+        },
+        {
+          "id": "draft:P6h0W7O7C2w:120:10",
+          "fingerprint": "ca43f5cb2015f6aa"
+        },
+        {
+          "id": "draft:P6h0W7O7C2w:180:3",
+          "fingerprint": "e14143d6902ba889"
+        },
+        {
+          "id": "draft:P6h0W7O7C2w:180:4",
+          "fingerprint": "08600e311ab14500"
+        }
+      ],
+      "updatedAt": "2026-12-28",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "ume-rivalry",
+      "title": "佑芽の目標が姉の背中から広がるまで",
+      "summary": "佑芽は入学当初、姉の背中を追っていたと振り返る。ほかのアイドルやファンとの出会い、追い抜いたり抜き返されたりする経験を経て、さらに勝ちたい相手が増えたと語る。初星コミュでは同じ夢に向かって走る楽しさを語り、咲季が優しく応じる。",
+      "topic": "values",
+      "characterIds": [
+        "ume",
+        "saki"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:q8sxF6SvOTI:300:0",
+          "fingerprint": "3b784754febc5129"
+        },
+        {
+          "id": "draft:q8sxF6SvOTI:300:1",
+          "fingerprint": "ad9e24f3acd157de"
+        },
+        {
+          "id": "draft:q8sxF6SvOTI:300:2",
+          "fingerprint": "46c194484cdaa348"
+        },
+        {
+          "id": "draft:q8sxF6SvOTI:300:3",
+          "fingerprint": "3eec02431691999d"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:240:0",
+          "fingerprint": "ad01ce14de1f1b1a"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:240:1",
+          "fingerprint": "2ba4ae1a36cf5375"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:240:2",
+          "fingerprint": "717a1157e593569e"
+        }
+      ],
+      "updatedAt": "2026-12-28",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "shirube-rinami-temari",
+      "title": "莉波と手毬がそれぞれに受け止める一番星の重み",
+      "summary": "莉波が星南のようになれないと悩むと、星南はファンの姿から自分の目標を探すよう促す。手毬は学園の顔として称号の価値を落とせないと自分を律する。二人の楽曲コミュで同じ称号が、莉波には自分らしさを探す問い、手毬には責任を引き受ける言葉になっている。",
+      "topic": "values",
+      "characterIds": [
+        "rinami",
+        "sena",
+        "temari"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:Xjj-2saeaIA:240:7",
+          "fingerprint": "09fec503f1174a8b"
+        },
+        {
+          "id": "draft:Xjj-2saeaIA:240:9",
+          "fingerprint": "09fffbf2594377af"
+        },
+        {
+          "id": "draft:Xjj-2saeaIA:300:0",
+          "fingerprint": "0adc258f20531940"
+        },
+        {
+          "id": "draft:Xjj-2saeaIA:300:3",
+          "fingerprint": "a13e0e2660d13031"
+        },
+        {
+          "id": "draft:qQsCOxLRG8I:180:7",
+          "fingerprint": "8fd186e8affb3a2b"
+        },
+        {
+          "id": "draft:qQsCOxLRG8I:180:9",
+          "fingerprint": "bb426d5804e60a59"
+        },
+        {
+          "id": "draft:qQsCOxLRG8I:180:10",
+          "fingerprint": "ae8b4868cbe26f60"
+        },
+        {
+          "id": "draft:qQsCOxLRG8I:300:11",
+          "fingerprint": "1ddd0f6a99c92235"
+        }
+      ],
+      "updatedAt": "2026-12-28",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "rinami-sena-polite",
+      "title": "莉波の敬語に気づく星南",
+      "summary": "莉波は憧れの相手に悩みを明かすときも、助言を受けて礼を言うときも丁寧に語る。星南は敬語に戻ったことを軽くからかう。莉波の敬意に加え、星南が普段との話し方の違いに気づいていることがうかがえる。いつから話し方が変わったかは不明。",
+      "topic": "speech",
+      "characterIds": [
+        "rinami",
+        "sena"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:Xjj-2saeaIA:240:9",
+          "fingerprint": "09fffbf2594377af"
+        },
+        {
+          "id": "draft:Xjj-2saeaIA:300:0",
+          "fingerprint": "0adc258f20531940"
+        },
+        {
+          "id": "draft:Xjj-2saeaIA:300:1",
+          "fingerprint": "bfc9d23615535a59"
+        },
+        {
+          "id": "draft:Xjj-2saeaIA:300:4",
+          "fingerprint": "1f6231cfd4d3dc5f"
+        },
+        {
+          "id": "draft:Xjj-2saeaIA:300:5",
+          "fingerprint": "17279b14a699c6c1"
+        }
+      ],
+      "updatedAt": "2026-12-28",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "temari-name",
+      "title": "手毬が覚えている、初めて名前で呼ばれたとき",
+      "summary": "手毬はプロデューサーから初めて下の名前で呼ばれたときの高揚を、少し不満げに振り返る。次のライブ前の呼び方に話が及ぶと照れたように言葉を濁す。どの呼び方を使うことに決まったかは、今の記録では断定できない。",
+      "topic": "address",
+      "characterIds": [
+        "temari",
+        "producer"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:qQsCOxLRG8I:480:0",
+          "fingerprint": "27985ecdbb9f94b3"
+        },
+        {
+          "id": "draft:qQsCOxLRG8I:480:4",
+          "fingerprint": "366500fb47f141fd"
+        }
+      ],
+      "updatedAt": "2026-12-28",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "mao-acting",
+      "title": "麻央が演じる悪役と、手毬を気遣う内心",
+      "summary": "プロデューサーには短い芝居への自信を丁寧に伝え、自分をボクと呼ぶ麻央。芝居に入ると手毬を突き放すように振る舞いながら、内心では相手を驚かせたことを気にしている。役としての言葉を、普段の手毬への態度と取り違えないようにしたい。",
+      "topic": "speech",
+      "characterIds": [
+        "mao",
+        "temari",
+        "producer"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:UAaemEktREU:60:2",
+          "fingerprint": "7ec691115710e03e"
+        },
+        {
+          "id": "draft:UAaemEktREU:120:0",
+          "fingerprint": "bbdaa07bb6c93a42"
+        },
+        {
+          "id": "draft:UAaemEktREU:120:4",
+          "fingerprint": "24bd21218d8cd1e9"
+        },
+        {
+          "id": "draft:UAaemEktREU:120:5",
+          "fingerprint": "7b2c776833de3a27"
+        },
+        {
+          "id": "draft:UAaemEktREU:120:6",
+          "fingerprint": "c89e143fd0f156b6"
+        }
+      ],
+      "updatedAt": "2026-12-28",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "mao-hiro-menu",
+      "title": "麻央が広に教えた、演劇の練習を献立に生かす方法",
+      "summary": "全員の好みを考えるのが難しいと話す広に、麻央は一人だけを具体的に思い浮かべる方法を勧める。演劇の練習で客席の一人を想像する経験が、献立の相談にも生きている。広は麻央を先輩と呼んで丁寧に礼を伝える。",
+      "topic": "relationship",
+      "characterIds": [
+        "mao",
+        "hiro"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:iNqsXx-e9dM:180:0",
+          "fingerprint": "a275f71c2b0616cd"
+        },
+        {
+          "id": "draft:iNqsXx-e9dM:180:1",
+          "fingerprint": "bc5df1cd71147cb5"
+        },
+        {
+          "id": "draft:iNqsXx-e9dM:180:2",
+          "fingerprint": "fa991a89bf247693"
+        },
+        {
+          "id": "draft:iNqsXx-e9dM:180:3",
+          "fingerprint": "82f7208e0e02e883"
+        }
+      ],
+      "updatedAt": "2026-12-28",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "kotone-misuzu-menu",
+      "title": "献立に悩むことねが、美鈴を誘うまで",
+      "summary": "ことねは日替わりの献立に行き詰まっていると明かす。味と栄養を両立する難しさに美鈴が共感すると、ことねは悩む時間も楽しいと弾んだ声で一緒に考えようと誘う。献立に困っていることと、考えるのが好きなことの両方が表れている。",
+      "topic": "preferences",
+      "characterIds": [
+        "kotone",
+        "misuzu"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:i0XucgiSHts:60:1",
+          "fingerprint": "410362e84c2faaa8"
+        },
+        {
+          "id": "draft:i0XucgiSHts:60:2",
+          "fingerprint": "b4a0acd068273c61"
+        },
+        {
+          "id": "draft:i0XucgiSHts:60:3",
+          "fingerprint": "135d509ed760a2b0"
+        },
+        {
+          "id": "draft:i0XucgiSHts:60:4",
+          "fingerprint": "0c84f755a40a0ef7"
+        }
+      ],
+      "updatedAt": "2026-12-28",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "temari-reiris",
+      "title": "手毬が胸の内で語る満足と、仲間の前での照れ",
+      "summary": "初星コミュの画面だけで拾われた心情描写には、自分の出来への満足とRe:IRISへの愛着が並ぶ。別の場面では咲季から感謝を伝えられると動揺し、ことねに涙を指摘されると反論する。内心の言葉を二人に直接伝えた発言とは扱わない。",
+      "topic": "speech",
+      "characterIds": [
+        "temari",
+        "saki",
+        "kotone"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:wS0nQ3LRFLM:1440:4",
+          "fingerprint": "610dac1496a988e8"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:1440:5",
+          "fingerprint": "3f6e9641a75b8ad0"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:1440:6",
+          "fingerprint": "c2cd28581756b4f2"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:1140:3",
+          "fingerprint": "fb14c434e5858153"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:1140:4",
+          "fingerprint": "4e9b677d33737dd7"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:1140:5",
+          "fingerprint": "8873c804c0dee669"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:1200:2",
+          "fingerprint": "6bfafeddbdf1a429"
+        }
+      ],
+      "updatedAt": "2026-12-28",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "tsubame-family",
+      "title": "燕が語る、アイドルを目指すと伝えたときの家族の反応",
+      "summary": "麻央が親の反応を尋ねると、燕は父が自分を溺愛していると自信をのぞかせる。十王家との親交もあって話は順調に進んだという。燕自身の説明で、父の発言を直接聞いた場面ではない。",
+      "topic": "family",
+      "characterIds": [
+        "tsubame",
+        "mao"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:9QlWh1X9F0U:240:4",
+          "fingerprint": "2898006e0b050bf2"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:5",
+          "fingerprint": "be594f4b661390e1"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:7",
+          "fingerprint": "757f89c96ea7a9ad"
+        }
+      ],
+      "updatedAt": "2026-12-28",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "kanae-china-album",
+      "title": "千奈の写真を撮る香名江に、千奈がカメラを向ける",
+      "summary": "香名江は食事中や練習中の千奈の写真を、いつか写真集が出るときのために残していると誇らしげに話す。千奈は香名江の写真も必要かと冗談めかしてカメラを構え、アルバムを見返すと心が温まると明かす。写真集は香名江の想像の中の話。",
+      "topic": "relationship",
+      "characterIds": [
+        "kanae",
+        "china"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:wAmF0JuSM8I:120:5",
+          "fingerprint": "6717251563214600"
+        },
+        {
+          "id": "draft:wAmF0JuSM8I:120:6",
+          "fingerprint": "693422bb2322db5c"
+        },
+        {
+          "id": "draft:wAmF0JuSM8I:120:8",
+          "fingerprint": "e0da11839c2b2786"
+        },
+        {
+          "id": "draft:wAmF0JuSM8I:120:9",
+          "fingerprint": "774047aca86dec03"
+        },
+        {
+          "id": "draft:wAmF0JuSM8I:180:2",
+          "fingerprint": "589b5e4897a79564"
+        },
+        {
+          "id": "draft:wAmF0JuSM8I:180:4",
+          "fingerprint": "47b02f94b8fd1cb7"
+        },
+        {
+          "id": "draft:wAmF0JuSM8I:180:6",
+          "fingerprint": "3d58bd51accc7f72"
+        }
+      ],
+      "updatedAt": "2026-12-28",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "sena-misuzu-memory",
+      "title": "写真探しで星南が思い出した、美鈴の記憶力",
+      "summary": "星南が写真の保存先に迷うと、美鈴は少し言いよどみながら候補を伝える。写真が見つかった星南は、美鈴の記憶力を褒めて生徒会発足当時を振り返る。回想では美鈴が前日に受け取った資料の内容をもう覚えたと言い切り、星南を驚かせている。",
+      "topic": "relationship",
+      "characterIds": [
+        "sena",
+        "misuzu"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:SOSxkVVhGBg:60:9",
+          "fingerprint": "de4c7c28ff23765f"
+        },
+        {
+          "id": "draft:SOSxkVVhGBg:120:0",
+          "fingerprint": "b9288b07c91c2fed"
+        },
+        {
+          "id": "draft:SOSxkVVhGBg:120:1",
+          "fingerprint": "552bc61fc9337f6d"
+        },
+        {
+          "id": "draft:SOSxkVVhGBg:120:2",
+          "fingerprint": "11456369fd7c73d2"
+        },
+        {
+          "id": "draft:SOSxkVVhGBg:120:3",
+          "fingerprint": "dca7aa6d60eca93b"
+        },
+        {
+          "id": "draft:SOSxkVVhGBg:120:6",
+          "fingerprint": "68d15da140ebfc27"
+        },
+        {
+          "id": "draft:SOSxkVVhGBg:120:7",
+          "fingerprint": "5c8e2ec7d98bbe17"
+        }
+      ],
+      "updatedAt": "2026-12-28",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "hiro-manga",
+      "title": "広が少年漫画の主人公に惹かれたところ",
+      "summary": "リーリヤに借りた少年漫画で広が面白がるのは、主人公が窮地に立たされること。千奈は広らしい感想だと笑う。広は自分も独自の技で困難を乗り越えたいと話し、声に出して練習する。",
+      "topic": "preferences",
+      "characterIds": [
+        "hiro",
+        "china",
+        "lilja"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:VtWUgrCPi68:120:3",
+          "fingerprint": "d7cde6fe2851b4bc"
+        },
+        {
+          "id": "draft:VtWUgrCPi68:120:4",
+          "fingerprint": "76f710b9740b643b"
+        },
+        {
+          "id": "draft:VtWUgrCPi68:120:6",
+          "fingerprint": "58564773aade90de"
+        },
+        {
+          "id": "draft:VtWUgrCPi68:120:7",
+          "fingerprint": "d8c1640abdce9645"
+        },
+        {
+          "id": "draft:VtWUgrCPi68:120:8",
+          "fingerprint": "faa7a3e45d234166"
+        },
+        {
+          "id": "draft:VtWUgrCPi68:120:9",
+          "fingerprint": "ff531cfea1b4e7d3"
+        }
+      ],
+      "updatedAt": "2026-12-28",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "rinami-temari-coop",
+      "title": "失敗を責め合った莉波と手毬が、協力に転じたきっかけ",
+      "summary": "手毬の指示で集中が切れたと莉波が責めると、手毬も莉波の失敗を指摘する。莉波が二方向からアームを見る案を出すと、手毬は感心して協力を求める。景品が取れてほっとする莉波に、手毬は礼を言い、さらに二種類を頼んで驚かせる。",
+      "topic": "relationship",
+      "characterIds": [
+        "rinami",
+        "temari"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:9eARTHL0yAM:240:1",
+          "fingerprint": "527da21a7c2d05ee"
+        },
+        {
+          "id": "draft:9eARTHL0yAM:240:2",
+          "fingerprint": "422e2397e79b4370"
+        },
+        {
+          "id": "draft:9eARTHL0yAM:240:3",
+          "fingerprint": "57e1d954fc7c4f78"
+        },
+        {
+          "id": "draft:9eARTHL0yAM:240:4",
+          "fingerprint": "15a1d12602596d64"
+        },
+        {
+          "id": "draft:9eARTHL0yAM:240:5",
+          "fingerprint": "57a085a9880e0574"
+        },
+        {
+          "id": "draft:9eARTHL0yAM:240:6",
+          "fingerprint": "b9a56288dfb38bc4"
+        },
+        {
+          "id": "draft:9eARTHL0yAM:240:7",
+          "fingerprint": "808fea8221f37a80"
+        },
+        {
+          "id": "draft:9eARTHL0yAM:240:8",
+          "fingerprint": "75f15db5de599e69"
+        }
+      ],
+      "updatedAt": "2026-12-28",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "mao-rinami-rehearsal",
+      "title": "麻央がヒーローの稽古で重視したこと",
+      "summary": "子ども向けのヒーローイベントで、麻央が完成度に妥協しないと告げると、莉波は元気よく指導を頼む。麻央はポーズの出来を認めつつ、怪人とどう戦うかが大切だと指摘し、自分を相手に練習するよう提案する。",
+      "topic": "relationship",
+      "characterIds": [
+        "mao",
+        "rinami"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:Fw9R5sE6TsY:0:1",
+          "fingerprint": "315dc16f86490aa9"
+        },
+        {
+          "id": "draft:Fw9R5sE6TsY:0:3",
+          "fingerprint": "62a114b1f62577e8"
+        },
+        {
+          "id": "draft:Fw9R5sE6TsY:0:4",
+          "fingerprint": "547bb12390347ca7"
+        },
+        {
+          "id": "draft:Fw9R5sE6TsY:0:5",
+          "fingerprint": "cd92e0f15a0a06fd"
+        },
+        {
+          "id": "draft:Fw9R5sE6TsY:0:7",
+          "fingerprint": "e90753f5893a60b7"
+        },
+        {
+          "id": "draft:Fw9R5sE6TsY:0:8",
+          "fingerprint": "c8b84db8fb6a1eb8"
+        }
+      ],
+      "updatedAt": "2026-12-28",
+      "reviewStatus": "candidate"
+    },
+    {
+      "id": "misuzu-temari-reunion",
+      "title": "美鈴の部屋の思い出と、手毬が提案した次の食事",
+      "summary": "手毬は以前、美鈴の部屋で過ごしたことを振り返る。美鈴が翌週に遊ぶ予定を調整しようと柔らかく提案すると、手毬は賛成して久しぶりに鍋を食べに行こうと誘う。食事が実現したかは不明。",
+      "topic": "relationship",
+      "characterIds": [
+        "misuzu",
+        "temari"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:Dq57Xx52J8c:120:6",
+          "fingerprint": "a4d3a5204b306882"
+        },
+        {
+          "id": "draft:Dq57Xx52J8c:240:8",
+          "fingerprint": "e1eb577144608b65"
+        },
+        {
+          "id": "draft:Dq57Xx52J8c:240:9",
+          "fingerprint": "b9da99aa7c6f4cb4"
         }
       ],
       "updatedAt": "2026-12-28",
