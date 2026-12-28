@@ -1,4 +1,11 @@
 window.LIVE_VIEWING_VIDEOS=Object.freeze({
+ gakuen_debut_uijin_shibuya_day:'aIEek2CduhY',
+ gakuen_debut_uijin_shibuya_night:'9Dh5GoOWxU0',
+ gakuen_debut_hatukoi_umeda_day:'FJzJglUoUWw',
+ gakuen_debut_hatukoi_umeda_night:'Un6nyqBTk-Y',
+ gakuen_debut_hatukoi_hiroshima_day:'SeSGXE1j_bQ',
+ gakuen_debut_hatukoi_hiroshima_night:'zRjQZDWOwIA',
+ hosobu_public_recording_2025_part2:'SHu_t11fBGQ',
  shirube_iwate_day1_2026_09_22:'tV1hYedxUNE',
  shirube_iwate_day2_2026_09_23:'dbdiT1cNjZs',
  gakuen_1stperiod_hs_day1:'RWVZ1hoxnXI',
