@@ -194,8 +194,17 @@ function yearGroupedHistory(items){
 function eventFaces(ev){const ms=eventMembers(ev),max=4,shown=ms.slice(0,max);if(!shown.length)return ev.external?`<span class="la-event-external">学マス楽曲披露</span>`:'';return `<span class="la-event-participants">${shown.map(m=>`<img src="${esc(m.image)}" alt="${esc(m.idol)}" title="${esc(m.idol)}" loading="lazy" referrerpolicy="no-referrer">`).join('')}${ms.length>max?`<i>+${ms.length-max}</i>`:''}</span>`}
 function youtubeEmbed(url=''){try{const u=new URL(url,location.href);let id='';if(u.hostname.includes('youtu.be'))id=u.pathname.slice(1);else if(u.hostname.includes('youtube.com'))id=u.searchParams.get('v')||u.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)?.[1]||'';return id?`https://www.youtube.com/embed/${id}`:''}catch(_){return ''}}
 function renderStats(){const unique=HISTORY.size,total=H.events.reduce((n,e)=>n+e.setlist.length,0);$('#laHeroStats').innerHTML=`<div class="la-stat"><small>REGISTERED LIVE</small><b>${H.events.length}</b><span>収録公演</span><span class="la-stat-coverage">${esc(H.coverageLabel)}</span></div><div class="la-stat"><small>PERFORMANCES</small><b>${total}</b><span>セットリスト枠</span></div><div class="la-stat"><small>UNIQUE SONGS</small><b>${unique}</b><span>登録楽曲</span></div>`;}
+function renderMissingVideoTimes(){
+ const grid=$('#laEventGrid'),parent=grid?.parentElement;if(!parent)return;
+ let section=parent.querySelector('#laMissingVideoTimes');
+ const missing=H.events.filter(ev=>window.LIVE_VIEWING_VIDEOS?.[ev.id]&&!window.LIVE_VIEWING_VALID?.(ev.id));
+ if(!missing.length){section?.remove();return}
+ if(!section){section=document.createElement('section');section.id='laMissingVideoTimes';section.className='la-event-family';section.setAttribute('aria-label','映像あり・時間未登録の公演');grid.before(section)}
+ section.innerHTML=`<header class="la-event-family-head"><div><small>VIDEO CHAPTERS / TODO</small><h3>映像あり・時間未登録</h3></div><span>${missing.length}公演</span></header><div class="la-event-list">${missing.map(ev=>`<a class="la-event-row has-video" href="?watch=${encodeURIComponent(ev.id)}"><span class="la-event-date"><b>${esc(ev.date.slice(5).replace('-','.'))}</b><small>${esc(ev.date.slice(0,4))}</small></span><span class="la-event-row-main"><b>${esc(ev.series)} ${esc(ev.day)}</b><small>動画登録済み・チャプター時刻未登録</small></span><span class="la-event-row-meta"><span class="la-video-badge">映像あり</span><b>時間未登録</b></span><span class="la-event-arrow">›</span></a>`).join('')}</div>`;
+}
 function renderEventCards(){
 	const grid=$('#laEventGrid');
+ renderMissingVideoTimes();
 	const sourceEvents=H.events;
 	const families=new Map();
 	for(const ev of sourceEvents){const f=eventFamily(ev);if(!families.has(f.key))families.set(f.key,{...f,events:[]});families.get(f.key).events.push(ev)}
