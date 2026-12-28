@@ -28,7 +28,7 @@
   }
   const eligible=v=>v.commuEligible===true||(v.commuEligible==null&&catalog?.categories.some(c=>c.id===v.category)&&!v.possibleClip&&!/切り抜き|shorts|ショート|パロディ|名場面|反応集|ホーム会話/i.test(v.title??"")&&(v.durationSeconds==null||v.durationSeconds>=90)&&v.availability==="public");
   const link=(label,url,css="commu-link",external=false)=>{const a=$("a",css,label);a.href=url;if(external){a.target="_blank";a.rel="noopener noreferrer";}return a;};
-  const fetchJSON=async path=>{const r=await fetch(path+"?v=15",{cache:"no-cache"});if(!r.ok)throw Error("HTTP "+r.status+" – "+path);return r.json();};
+  const fetchJSON=async path=>{const r=await fetch(path+"?v=16",{cache:"no-cache"});if(!r.ok)throw Error("HTTP "+r.status+" – "+path);return r.json();};
   const para=(text,cls="")=>$("p",cls,text);
   const tags=items=>add($("div","commu-tags"),...items.map(t=>$("span","commu-tag",t)));
   const note=text=>para(text,"commu-note");
@@ -232,9 +232,12 @@
     return section("コミュ別に読む",filter,list);
   }
   const charIcon=id=>{
-    const p=personMap.get(id), img=(window.HATSUBOSHI_CAST??[]).find(c=>M.normalize(c.role.replace(/ 役$/,""))===M.normalize(p?.name))?.characterIcon;
+    const p=personMap.get(id), key=M.normalize(p?.name);
+    const shared=Object.entries(window.IDOL_ICON_DATA??{}).find(([name])=>M.normalize(name)===key)?.[1]?.url;
+    const extra=Object.entries(window.IDOL_EXTRA_ICON_DATA??{}).find(([name])=>M.normalize(name)===key)?.[1];
+    const img=extra||shared||(window.HATSUBOSHI_CAST??[]).find(c=>M.normalize(c.role.replace(/ 役$/,""))===key)?.characterIcon;
     const el=$("span","commu-avatar");
-    if(img&&/^tier-assets\/idol-[a-z0-9_-]+\.(png|jpg|webp)$/.test(img)){
+    if(img&&/^(?:tier-assets\/idol-|idol-icons\/)[a-z0-9_-]+\.(png|jpg|webp)$/.test(img)){
       const picture=$("img");picture.src=img;picture.alt="";picture.loading="lazy";picture.addEventListener("error",()=>el.replaceChildren($("span","",p.name.slice(0,1))));el.append(picture);
     }else el.append($("span","",p?.name.slice(0,1)??"？"));
     return el;
@@ -543,7 +546,7 @@
     }));
     const errors=M.validate(catalog,people,episodes);if(errors.length)throw Error("データ検証失敗: "+errors.join(" / "));
     personMap=M.byId(people.characters);episodeMap=M.byId(episodes);catalogMap=M.byId(catalog.episodes);
-    const p=new URLSearchParams(location.search),id=p.get("commu"),character=p.get("character");
+    const p=new URLSearchParams(location.search),id=p.get("commu"),character=p.get("character")==="shika"?"shuka":p.get("character");
     const [index,analysis]=await Promise.all([optionalJSON("commu/knowledge-index.json"),optionalJSON("commu/knowledge-notes.json")]);
     library=M.organize(catalog,people,index,analysis,draftRows(),new Set(inventoryRows().map(v=>v.videoId)));
     if(p.has("draft")){

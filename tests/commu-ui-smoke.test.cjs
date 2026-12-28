@@ -23,6 +23,7 @@ async function render(query="",fixtures={}){
   const document={title:"",createElement:t=>new Element(t),getElementById:id=>app.walk().find(el=>el.id===id)};
   const context={document,window:{CommuModel:M},URLSearchParams,location:{search:query,hash:""},fetch:async raw=>{const p=raw.split("?")[0];return {ok:true,json:async()=>Object.hasOwn(fixtures,p)?fixtures[p]:JSON.parse(fs.readFileSync(path.join(dir,p),"utf8"))}},requestAnimationFrame:fn=>fn()};
   vm.runInNewContext(fs.readFileSync(path.join(dir,"cast-directory.js"),"utf8"),context);
+  vm.runInNewContext(fs.readFileSync(path.join(dir,"idol-icon-data.js"),"utf8"),context);
   vm.runInNewContext(source,context);
   for(let i=0;i<5;i++)await new Promise(resolve=>setImmediate(resolve));
   return {app,document};
@@ -115,7 +116,7 @@ test("overview, people directory and unprocessed video detail have distinct rout
   assert.equal(cls(home.app,"commu-category-card").length,5);
   assert.equal(cls(home.app,"commu-queue-item").length,0);
   const people=await render("?view=people",fixtures);
-  assert.equal(cls(people.app,"commu-person-card").length,19);
+  assert.equal(cls(people.app,"commu-person-card").length,18);
   assert.ok(people.app.textContent.includes("情報収集待ち"));
   const p=await render("?character=temari",fixtures);
   assert.ok(p.app.textContent.includes("月村手毬"));
@@ -262,4 +263,16 @@ test("world filters, icon-based speakers and grouped first reference",async()=>{
   },{entries:[]},["hatsuboshi","affection"].map((category,i)=>({videoId:"v"+i,title:category,category,processedSeconds:60,durationSeconds:100})),new Set(["v0","v1"]));
   assert.equal(M.perspective(lib,"a","main").sources.length,1);
   assert.equal(M.perspective(lib,"a","affection").sources.length,1);
+});
+
+test("corrected Shuka profile and old URL use the tier icon; erroneous character removed",async()=>{
+  for(const query of ["?character=shuka","?character=shika"]){
+    const {app}=await render(query);
+    assert.ok(app.textContent.includes("村雨愁佳"));
+    assert.ok(cls(app,"commu-profile")[0].walk().some(e=>e.tagName==="img"&&e.src==="idol-icons/shuka.webp"));
+  }
+  const {app}=await render("?view=people");
+  assert.ok(!app.walk().some(e=>e.href==="story-lab.html?character=shika"));
+  assert.ok(app.walk().some(e=>e.href==="story-lab.html?character=shuka"));
+  assert.ok(!app.textContent.includes("詩花"));
 });

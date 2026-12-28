@@ -46,17 +46,17 @@
     ume:'tier-assets/idol-ume.jpg', misuzu:'tier-assets/idol-misuzu.png', sena:'tier-assets/idol-sena.png', tsubame:'tier-assets/idol-tsubame.jpg'
   };
   const EXTRA_IDOL_ITEMS = [
-    { id:'rinwa', name:'賀陽燐羽', cast:'浅見 香月', group:'kyokugetsu', image:'tier-assets/idol-rinwa.png', focus:'50% 30%', zoom:1.08 },
-    { id:'shion', name:'白草四音', cast:'田中 美海', group:'kyokugetsu', image:'tier-assets/idol-shion.jpg', focus:'50% 35%', zoom:1.05 },
-    { id:'nadeshiko', name:'藍井撫子', cast:'若井 友希', group:'kyokugetsu', image:'tier-assets/idol-nadeshiko.png', focus:'50% 28%', zoom:1.08 },
-    { id:'gekka', name:'白草月花', cast:'芹澤 優', group:'kyokugetsu', image:'tier-assets/idol-gekka.png', focus:'50% 28%', zoom:1.08 },
-    { id:'yu', name:'真城優', cast:'村田 綾香', group:'hatsuboshi-general', image:'tier-assets/idol-yu.png', focus:'50% 26%', zoom:1.08 },
-    { id:'kanae', name:'氷渡香名江', cast:'安倍 彩野夏', group:'hatsuboshi-idol', image:'tier-assets/idol-kanae.png', focus:'50% 26%', zoom:1.08 },
-    { id:'asari', name:'根緒 亜紗里', cast:'古賀 葵', group:'hatsuboshi-teacher', image:'tier-assets/idol-asari.png', focus:'50% 30%', zoom:1.04 },
-    { id:'murasame-shuka', name:'村雨 愁佳', cast:'', group:'100pro', image:'idol-icons/shuka.webp' },
-    { id:'oboro', name:'おぼろ', cast:'', group:'100pro', image:'idol-icons/oboro.webp' },
-    { id:'mizushima-serina', name:'水嶋 芹菜', cast:'', group:'100pro', image:'idol-icons/serina.webp' },
-    { id:'mystery-girl-100pro', name:'謎の少女', cast:'', group:'unknown', image:'idol-icons/mystery-girl.webp' }
+    { id:'rinwa', name:'賀陽燐羽', cast:'浅見 香月', group:'kyokugetsu', focus:'50% 30%', zoom:1.08 },
+    { id:'shion', name:'白草四音', cast:'田中 美海', group:'kyokugetsu', focus:'50% 35%', zoom:1.05 },
+    { id:'nadeshiko', name:'藍井撫子', cast:'若井 友希', group:'kyokugetsu', focus:'50% 28%', zoom:1.08 },
+    { id:'gekka', name:'白草月花', cast:'芹澤 優', group:'kyokugetsu', focus:'50% 28%', zoom:1.08 },
+    { id:'yu', name:'真城優', cast:'村田 綾香', group:'hatsuboshi-general', focus:'50% 26%', zoom:1.08 },
+    { id:'kanae', name:'氷渡香名江', cast:'安倍 彩野夏', group:'hatsuboshi-idol', focus:'50% 26%', zoom:1.08 },
+    { id:'asari', name:'根緒 亜紗里', cast:'古賀 葵', group:'hatsuboshi-teacher', focus:'50% 30%', zoom:1.04 },
+    { id:'murasame-shuka', name:'村雨 愁佳', cast:'', group:'100pro' },
+    { id:'oboro', name:'おぼろ', cast:'', group:'100pro' },
+    { id:'mizushima-serina', name:'水嶋 芹菜', cast:'', group:'100pro' },
+    { id:'mystery-girl-100pro', name:'謎の少女', cast:'', group:'unknown' }
   ];
   const CAST_ITEMS = [
     { id:'aoi', name:'長月あおい', role:'花海咲季 役', group:'hatsuboshi-idol', image:'https://pbs.twimg.com/media/HKNlOafbwAE9luy?format=jpg&name=large', focus:'50% 42%', zoom:1.55 },
@@ -221,7 +221,7 @@
     }));
     const extra=EXTRA_IDOL_ITEMS.map(item=>({
       id:`idol-${item.id}`, mode:'idols', name:item.name, sub:item.cast ? `${item.cast} 役` : (item.id==='mystery-girl-100pro' ? '???' : ''),
-      category:groupLabel(item.group), group:item.group, image:item.image,
+      category:groupLabel(item.group), group:item.group, image:window.IDOL_EXTRA_ICON_DATA?.[item.name.replace(/\s+/g,'')] || '',
       focus:item.focus||'50% 50%', zoom:item.zoom||1, accent:'#d4af37'
     }));
     return [...existing,...extra];
