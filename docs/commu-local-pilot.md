@@ -89,3 +89,12 @@ STEP 03 は海奏ララバイの実録画で日本語 OCR、音声、動作、�
 話者名の初回OCRが辞書で解決しないときだけ、同じフレームの別コントラストで再認識する。複数人物に一致する場合は保留し、元の認識結果と代替認識を保存する。個人のゲーム内プレイヤー名は明示的にローカル設定の `speakerLabels` に対応づける。本文は推測で書き換えない。
 
 日本語OCRモデルが標準以外の場所にある場合は `--tessdata-dir` で指定する。OCR以外の外部AI APIは使用しない。縦画面プロファイルでは動きの検出を別工程に残している。音声照合・全話の欠落率は未完了。参考データや録画をGitに追加しない。
+
+### 2026-12-29 pilot regression (海奏ララバイ 第1話)
+
+- Replayed cached cropped frames from the user-supplied recording (16,180 original frames, about 269.94 seconds; held images between cached samples). This is a reproducibility check, not an independent full-frame coverage audit.
+- Against 48 previously screen-checked candidates: 54 OCR candidates, 48 time-aligned, 6 extra, 0 reference entries missing by time. Of the aligned candidates, 33 normalized texts matched and 47 speaker IDs matched; 15 text and 1 speaker mismatch remain. 5 of 54 candidate speakers unresolved. No audio or action confirmation in this pass.
+- Quality gate remains open: compare extra and mismatched candidates to actual frames, rerun directly on original recording, then validate speech and visual actions separately. Do not publish private dialogue, infer missing text, or enable batch processing from these counts. No paid API was used.
+- Standalone language data may lack `configs/tsv`; enable `tessedit_create_tsv=1` explicitly and fail if TSV header is absent. Local regression suite: 52 tests passed.
+
+All six extra candidates lasted exactly one frame (approximately 17 ms); keep them in the audit trail, not as confirmed dialogue.
