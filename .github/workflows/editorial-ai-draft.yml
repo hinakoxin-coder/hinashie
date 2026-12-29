@@ -1,0 +1,38 @@
+name: Draft FEATURES article with AI
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: 'Article topic (Japanese)'
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      ARTICLE_TOPIC: ${{ inputs.topic }}
+      ARTICLE_DRAFT_OUTPUT: ${{ runner.temp }}/features-ai-draft.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Require configured API secret
+        run: |
+          if [ -z "$OPENAI_API_KEY" ]; then
+            echo 'OPENAI_API_KEY repository secret is not configured.' >&2
+            exit 1
+          fi
+      - name: Generate unapproved draft
+        run: node fukuoka-trip-deploy/editorial/generate-ai-draft.cjs
+      - name: Upload draft for review (not published)
+        uses: actions/upload-artifact@v4
+        with:
+          name: features-ai-draft
+          path: ${{ runner.temp }}/features-ai-draft.json
+          retention-days: 7
+          if-no-files-found: error
