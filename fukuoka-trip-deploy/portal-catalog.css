@@ -192,3 +192,50 @@
 .video-step-position{display:grid;justify-items:center;gap:2px}
 .video-step-position small{font:700 10px 'Zen Kaku Gothic New',system-ui;color:#7693a5;display:none}
 @media(max-width:620px){.video-step-position small{display:block}}
+
+/* Separate search surface and cast-first feed navigation. */
+.video-search-dialog{position:fixed;width:min(940px,calc(100vw - 32px));max-width:none;max-height:min(87dvh,850px);height:fit-content;min-height:220px;border:1px solid #dce7ed;border-radius:22px;padding:0;background:#fff;color:#203550;box-shadow:0 22px 60px #1a38533d;overflow:auto;overscroll-behavior:contain}
+.video-search-dialog[open]{animation:video-search-in .24s cubic-bezier(.2,.8,.2,1)}
+.video-search-dialog::backdrop{background:#18364c75;backdrop-filter:blur(3px)}
+@keyframes video-search-in{from{opacity:.25;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.video-search-top{display:flex;align-items:center;gap:10px;padding:18px 20px;position:sticky;top:0;background:#fff;z-index:2;border-bottom:1px solid #edf1f4}
+.video-search-back{width:42px;height:42px;border:0;background:#edf4f7;border-radius:50%;font:800 21px system-ui;color:#294459;cursor:pointer;flex:none}
+.video-search-form{position:relative;display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.video-search-form input{width:100%;min-width:0;padding:12px 40px 12px 17px;background:#eef4f7;border:1px solid #dce7ed;border-radius:999px;color:#203550;font:700 16px 'Zen Kaku Gothic New',system-ui;outline-color:#d99565}
+.video-search-form input::-webkit-search-cancel-button{display:none}
+.video-search-clear{position:absolute;right:75px;border:0;background:transparent;font-size:22px;color:#8097a6;cursor:pointer;width:40px;height:40px}
+.video-search-submit{border:0;background:#e6a16a;color:#44250f;border-radius:12px;padding:13px 15px;font:900 14px 'Zen Kaku Gothic New',system-ui;cursor:pointer;flex:none}
+.video-search-content{padding:14px 20px 30px}
+.video-search-content h3,.video-filter-heading h3{margin:0;font:900 15px 'Zen Kaku Gothic New',system-ui;color:#284459}
+.video-filter-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.video-filter-clear{border:0;background:transparent;color:#607f92;font:800 12px 'Zen Kaku Gothic New',system-ui;cursor:pointer;padding:8px 0}
+.video-filter-clear:disabled{opacity:.45;cursor:default}
+.video-history-row{display:flex;align-items:center;gap:8px;border-bottom:1px solid #ecf1f4}
+.video-history-term{flex:1;min-width:0;border:0;background:none;text-align:left;padding:14px 4px;color:#294459;font:700 15px 'Zen Kaku Gothic New',system-ui;overflow-wrap:anywhere;cursor:pointer}
+.video-history-remove{flex:none;width:42px;height:42px;border:0;background:transparent;color:#8498a5;font:400 23px system-ui;cursor:pointer}
+.video-search-suggest{margin:16px 0 22px}
+.video-search-suggest .ed-categories{margin-top:10px}
+.video-search-tag{border:1px solid #dce7ed;background:#f5f9fb;color:#456779;border-radius:999px;padding:9px 14px;font:800 13px 'Zen Kaku Gothic New',system-ui;cursor:pointer}
+#searchCount{font:800 13px 'Zen Kaku Gothic New',system-ui;color:#5b778a;margin:5px 0 14px}
+#searchResults{grid-template-columns:repeat(auto-fill,minmax(min(100%,225px),1fr))}
+.video-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.video-cast-filter{margin:18px 0 4px}
+.video-cast-strip{display:flex;overflow-x:auto;scrollbar-width:none;gap:13px;padding:2px 0 7px;scroll-snap-type:x proximity}
+.video-cast-strip::-webkit-scrollbar{display:none}
+.video-cast-avatar{flex:none;display:grid;justify-items:center;gap:5px;background:none;border:0;padding:1px 0;color:#57758a;cursor:pointer;min-width:66px;scroll-snap-align:start}
+.video-cast-ring{width:64px;height:64px;box-sizing:border-box;position:relative;display:grid;place-items:center;overflow:hidden;background:#e5eef4;border-radius:50%;border:2px solid #e4eaf0;box-shadow:0 1px 3px #20355015}
+.video-cast-ring img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.video-cast-initial{font:900 14px 'Zen Kaku Gothic New',system-ui;color:#54738a}
+.video-cast-name{font:800 11px 'Zen Kaku Gothic New',system-ui;white-space:nowrap}
+.video-cast-avatar[aria-pressed=true]{color:#9a5a35}
+.video-cast-avatar[aria-pressed=true] .video-cast-ring{border-color:#e9a26a;box-shadow:0 0 0 2px #f9e6d4}
+.video-genre-strip{padding-top:5px}
+.video-genre-strip .catalog-category-chip{font-size:11px;background:#f4f8fa;border-color:#e1eaf0;padding:6px 12px}
+.video-genre-strip .catalog-category-chip[aria-pressed=true]{background:#ddecf2;border-color:#bad5e0;color:#345f76}
+@media(max-width:620px){.video-search-dialog{inset:0;width:100%;max-height:100dvh;height:100dvh;margin:0;border:0;border-radius:0}.video-search-top{padding:calc(10px + env(safe-area-inset-top)) 12px 12px;gap:8px}.video-search-content{padding:12px 14px calc(30px + env(safe-area-inset-bottom))}.video-search-back{width:40px;height:40px}.video-search-submit{padding:12px}.video-search-clear{right:64px}#searchResults{grid-template-columns:1fr}.video-cast-strip{gap:9px}.video-cast-ring{width:57px;height:57px}.video-cast-avatar{min-width:62px}.video-cast-filter{margin-top:13px}}
+@media(prefers-reduced-motion:reduce){.video-search-dialog[open]{animation:none}}
+#mobileBridge[hidden],#bridgeOpen[hidden]{display:none}
+.video-bridge-setup p{line-height:1.65}
+.video-bridge-address{display:flex;align-items:center;gap:8px}
+.video-bridge-address input{min-width:0;flex:1;border:1px solid #dce7ed;border-radius:9px;padding:11px;font:inherit;max-width:320px}
+.video-bridge-action{background:#f6e4d5!important;color:#864e2c!important;border:1px solid #e5bea2!important;font-weight:900}
