@@ -182,6 +182,36 @@
     }
     return groups;
   }
+  // Reader navigation only: every observation appears exactly once, in source order.
+  // Analysis is attached to the last exactly referenced row, never guessed by a timestamp.
+  function readerSections(rows,annotations=[]){
+    const ordered=[...rows].sort(byTime), ids=new Set(ordered.map(r=>r.id));
+    const starts=new Set(), linked=[],unlinked=[];
+    for(const n of annotations){
+      const refs=new Set((n.refIds||[]).filter(id=>ids.has(id)));
+      const matched=ordered.filter(r=>refs.has(r.id));
+      if(!matched.length){unlinked.push(n);continue;}
+      if(n.kind==="plot"||n.kind==="conversation")starts.add(matched[0].id);
+      linked.push({...n,firstId:matched[0].id,lastId:matched[matched.length-1].id});
+    }
+    const sections=[];
+    for(const r of ordered){
+      const last=sections[sections.length-1];
+      if(!last||r.startSec-last.endSec>45||starts.has(r.id)||last.rows.length>=12){
+        sections.push({id:"reader-section-"+sections.length,startSec:r.startSec,endSec:r.endSec,rows:[r],annotations:[]});
+      }else{last.rows.push(r);last.endSec=Math.max(last.endSec,r.endSec);}
+    }
+    for(const n of linked){
+      const section=sections.find(g=>g.rows.some(r=>r.id===n.lastId));
+      section.annotations.push(n);
+    }
+    for(const g of sections){
+      const lead=linked.find(n=>["plot","conversation"].includes(n.kind)&&g.rows.some(r=>r.id===n.firstId));
+      g.title=lead?.title||"会話・描写";
+      g.annotations.sort((a,b)=>g.rows.findIndex(r=>r.id===a.lastId)-g.rows.findIndex(r=>r.id===b.lastId));
+    }
+    return {sections,unlinked};
+  }
   function organize(catalog,people,index,analysis,drafts,eligibleIds,rules=[],releaseMetadata={}){
     const all=byId(people.characters), books=new Map(), rowMap=new Map(), rows=[];
     const register=(meta,manual)=>books.set(meta.sourceVideoId,{...meta,manual,rows:[],notes:[],article:[],conversations:[],cast:new Set([...(meta.characterIds||[]),...(meta.mentionedIds||[])])});
@@ -378,5 +408,5 @@
     }
     return [...forms.values()].sort((a,b)=>a.from.localeCompare(b.from)||a.to.localeCompare(b.to)||a.form.localeCompare(b.form));
   }
-  return Object.freeze({chronology,chronological,conversationRows,correctObservation,pairDirectory,pairPerspective,addressEntries,world,worldLabel,chapterOrder,isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
+  return Object.freeze({chronology,chronological,conversationRows,readerSections,correctObservation,pairDirectory,pairPerspective,addressEntries,world,worldLabel,chapterOrder,isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
 });

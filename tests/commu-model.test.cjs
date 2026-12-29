@@ -60,3 +60,14 @@ test("conversation context does not split merely because location labels differ"
  const groups=M.conversationRows([{startSec:1,endSec:4,location:"校内"},{startSec:5,endSec:8,location:"中庭"},{startSec:9,endSec:12,location:"学園敷地内"},{startSec:70,endSec:75,location:"校内"}]);
  assert.equal(groups.length,2);assert.equal(groups[0].rows.length,3);
 });
+
+test("reader preserves each turn once and anchors analyses to exact evidence",()=>{
+ const rows=[{id:"c",startSec:40,endSec:45},{id:"a",startSec:0,endSec:10},{id:"b",startSec:10,endSec:20},{id:"d",startSec:110,endSec:115}];
+ const annotations=[{id:"plot",kind:"plot",title:"場面の転機",refIds:["a","c"]},{id:"relation",kind:"relationship",title:"関係",refIds:["b","c"]},{id:"other",kind:"character",title:"別資料",refIds:["unseen"]}];
+ const plan=M.readerSections(rows,annotations);
+ assert.deepEqual(plan.sections.flatMap(g=>g.rows.map(r=>r.id)),["a","b","c","d"]);
+ assert.deepEqual(plan.sections[0].annotations.map(n=>n.lastId),["c","c"]);
+ assert.equal(plan.sections[0].title,"場面の転機");
+ assert.equal(plan.sections[1].rows[0].id,"d");
+ assert.deepEqual(plan.unlinked.map(n=>n.id),["other"]);
+});

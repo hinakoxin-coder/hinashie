@@ -335,3 +335,19 @@ test("user supplied scene supports both directions without inventing video metad
  assert.equal(cls(card,"wiki-manual-turn").length,5);
  assert.ok(!card.walk().some(e=>e.href?.includes("youtube.com")));
 });
+
+test("new reader renders automatic turns once, source navigation and inline analysis",async()=>{
+ const id="-RXnJy-lTLQ",draft=JSON.parse(fs.readFileSync(path.join(dir,"commu","drafts",id+".json")));
+ const {app}=await render("?draft="+id);
+ const turns=cls(app,"reader-turn");
+ assert.equal(turns.length,Object.values(draft.windows).reduce((sum,w)=>sum+(w.evidence||[]).filter(e=>!e.reviewHold).length,0));
+ assert.equal(new Set(turns.map(e=>e.id)).size,turns.length);
+ assert.ok(cls(app,"reader-toc-link").length>1);
+ assert.ok(cls(app,"reader-scene").some(s=>cls(s,"reader-analysis").length>0));
+ assert.ok(app.walk().some(e=>e.href==="story-lab.html?commu=music-misuzu-kaisou-lullaby"));
+ const times=turns.map(e=>Number(e.id.split("-")[1]));
+ assert.deepEqual(times,[...times].sort((a,b)=>a-b));
+ const search=cls(app,"reader-search")[0];search.value="絶対にない検索文字";search.listeners.input();
+ assert.equal(cls(app,"reader-turn").length,0);
+ search.value="";search.listeners.input();assert.equal(cls(app,"reader-turn").length,turns.length);
+});
