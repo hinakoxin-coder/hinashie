@@ -3,8 +3,8 @@
   "articles": [
     {
       "id": "gakumas-cast-age-2026",
-      "title": "学マス声優の年齢・学年別まとめ",
-      "summary": "14名の声優について、2026年11月26日時点の調査メモをもとに、年齢・学年・推定根拠を整理。公表情報と推定を区別して確認できます。",
+      "title": "学マス声優 年齢・学年データベース",
+      "summary": "キャスト14名の生年月日から現在の年齢を自動計算。学年別・年齢順の切り替えや、情報の確度別の絞り込みに対応。",
       "category": "analysis",
       "categoryLabel": "考察",
       "date": "2026-11-26",
@@ -17,134 +17,134 @@
       ],
       "format": "cast-age",
       "note": "ユーザー提供の2026年11月26日付『ひなこ調べ』画像3点を記事化。記載された年齢・学年・根拠は原資料の主張であり、外部一次資料による独立検証は未実施。",
-      "body": "資料に掲載された14名の年齢・学年を、調査時点の記録としてまとめました。本人や公式による公表と、卒業年・活動履歴からの推定は別の区分で表示しています。",
+      "body": "生年月日をもとに、閲覧日時点の年齢を自動計算します。生年の推定を含むため、情報の確度と根拠も併記しています。",
       "sources": [],
       "people": [
         {
           "name": "安倍彩野夏",
           "year": 2004,
           "birthday": "8月8日",
-          "age": 22,
           "status": "research",
           "basis": "2022年8月のTikTok動画コメントで『18歳になった』と公言したとの調査メモ。",
-          "star": "#008b55"
+          "star": "#008b55",
+          "birthDate": "2004-08-08"
         },
         {
           "name": "松田彩音",
           "year": 2003,
           "birthday": "7月13日",
-          "age": 23,
           "status": "published",
           "basis": "原資料で公表済みに分類。",
-          "star": "#e75442"
+          "star": "#e75442",
+          "birthDate": "2003-07-13"
         },
         {
           "name": "湊みや",
           "year": 2003,
           "birthday": "12月16日",
-          "age": 22,
           "status": "strong",
           "basis": "高校卒業の年に学マスのオーディションに合格したとの調査メモ。2003年度組と推定。",
-          "star": "#69e500"
+          "star": "#69e500",
+          "birthDate": "2003-12-16"
         },
         {
           "name": "伊藤舞音",
           "year": 2002,
           "birthday": "5月16日",
-          "age": 24,
           "status": "research",
           "basis": "2021年3月に北海道芸術高等学校を卒業したとの調査メモ。",
-          "star": "#f39220"
+          "star": "#f39220",
+          "birthDate": "2002-05-16"
         },
         {
           "name": "天音ゆかり",
           "year": 2001,
           "birthday": "11月4日",
-          "age": 25,
           "status": "research",
           "basis": "2024年3月に東京藝術大学を卒業したとの調査メモ。",
-          "star": "#7b61db"
+          "star": "#7b61db",
+          "birthDate": "2001-11-04"
         },
         {
           "name": "陽高真白",
           "year": 2001,
           "birthday": "2月5日",
-          "age": 24,
           "status": "published",
           "basis": "原資料で公表済みに分類。2001年度組・早生まれ。",
-          "star": "#efb65c"
+          "star": "#efb65c",
+          "birthDate": "2002-02-05"
         },
         {
           "name": "七瀬つむぎ",
           "year": 2000,
           "birthday": "6月1日",
-          "age": 26,
           "status": "research",
           "basis": "2021年のSHOWROOM配信で『21歳』と発言したとの調査メモ。",
-          "star": "#8a168d"
+          "star": "#8a168d",
+          "birthDate": "2000-06-01"
         },
         {
           "name": "長月あおい",
           "year": 2000,
           "birthday": "3月30日",
-          "age": 25,
           "status": "research",
           "basis": "2023年3月に大学を卒業したとの調査メモ。2000年度組・早生まれ。",
-          "star": "#e11b36"
+          "star": "#e11b36",
+          "birthDate": "2001-03-30"
         },
         {
           "name": "飯田ヒカル",
           "year": 1999,
           "birthday": "8月28日",
-          "age": 27,
           "status": "published",
           "basis": "原資料で公表済みに分類。",
-          "star": "#edc400"
+          "star": "#edc400",
+          "birthDate": "1999-08-28"
         },
         {
           "name": "花岩香奈",
           "year": 1999,
           "birthday": "9月11日",
-          "age": 27,
           "status": "uncertain",
           "basis": "2017年に学業を頑張ると語り、2018年に外見の変化があったことから卒業年を推測した調査メモ。外見は年齢の証拠にならない。",
-          "star": "#d6edf1"
+          "star": "#d6edf1",
+          "birthDate": "1999-09-11"
         },
         {
           "name": "川村玲奈",
           "year": 1999,
           "birthday": "1月6日",
-          "age": 26,
           "status": "strong",
           "basis": "2016年4月の養成所入所時に高校2年生だったとの調査メモ。1999年度組・早生まれ。",
-          "star": "#10b2c5"
+          "star": "#10b2c5",
+          "birthDate": "2000-01-06"
         },
         {
           "name": "春咲暖",
           "year": 1999,
           "birthday": "2月13日",
-          "age": 26,
           "status": "published",
           "basis": "原資料で公表済みに分類。1999年度組・早生まれ。",
-          "star": "#7997c8"
+          "star": "#7997c8",
+          "birthDate": "2000-02-13"
         },
         {
           "name": "小鹿なお",
           "year": 1998,
           "birthday": "8月9日",
-          "age": 28,
           "status": "strong",
           "basis": "2016年に日ナレへ入所。高校卒業後とする調査メモ。",
-          "star": "#198ac0"
+          "star": "#198ac0",
+          "birthDate": "1998-08-09"
         },
         {
           "name": "薄井友里",
           "year": 1997,
           "birthday": "5月15日",
-          "age": 29,
           "status": "uncertain",
           "basis": "高校卒業後に2年制の栄養士学校へ進み、2017年頃に日ナレ、2018年にアイム所属とする調査メモ。",
-          "star": "#eaa1c3"
+          "star": "#eaa1c3",
+          "birthDate": "1997-05-15"
         }
       ],
       "tagIds": [
