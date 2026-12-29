@@ -23,6 +23,17 @@
     list.replaceChildren();
     for(const a of filtered){
       const card=el('article','ed-card');
+      if(a.thumbnail&&typeof a.thumbnail.src==='string'){
+        const media=el('a','ed-card-media');
+        media.href='editorial-article.html?id='+encodeURIComponent(a.id);
+        media.setAttribute('aria-label',a.title+'を読む');
+        const img=el('img','ed-card-image');
+        img.src=a.thumbnail.src;img.alt=a.thumbnail.alt||a.title;
+        img.loading='lazy';img.decoding='async';
+        if(a.thumbnail.position)img.style.objectPosition=a.thumbnail.position;
+        img.addEventListener('error',()=>{media.classList.add('ed-media-fallback');img.remove();media.textContent='FEATURE';},{once:true});
+        media.append(img);card.append(media);
+      }
       card.append(el('span','ed-card-tag',a.categoryLabel||a.category));
       card.append(el('h2','',a.title));
       card.append(el('p','ed-card-summary',a.summary||''));
