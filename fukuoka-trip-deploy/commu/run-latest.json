@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "startedAt": "2026-12-29T18:00:40+00:00",
+  "startedAt": "2026-12-29T23:38:52+00:00",
   "parserVersion": "2026-12-28-v9",
   "model": "gemini-helium",
   "inventoryStatus": "complete",
@@ -9,7 +9,7 @@
   "saved": 0,
   "errors": [],
   "videoCount": 747,
-  "finishedAt": "2026-12-29T18:00:54+00:00",
+  "finishedAt": "2026-12-29T23:38:52+00:00",
   "quota": {
     "quotaDate": "2026-12-29",
     "requests": 3,
