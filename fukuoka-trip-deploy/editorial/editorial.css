@@ -52,3 +52,8 @@
 .ed-tag-chip[aria-pressed=true]{background:#213657;color:white;border-color:#213657}
 .ed-tag-chip:focus-visible{outline:3px solid #d68c49;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.ed-tag-chip{transition:none}}
+
+/* STEP 06: article detail tag navigation */
+.ed-article-tags{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 26px;align-items:center}
+.ed-article-tags .ed-tag-chip{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:40px}
+.ed-article-tags .ed-tag-chip:hover{text-decoration:none}
