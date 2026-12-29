@@ -32,6 +32,17 @@ class FakeGemini:
         if self.fail:raise m.ApiFailure(429,"quota_or_rate_limit")
         return result(w)
 class TestPipeline(unittest.TestCase):
+    def test_step3_compare_ignores_unretrieved_windows(self):
+        spec=importlib.util.spec_from_file_location("compare",Path(__file__).resolve().parents[1]/"scripts"/"commu_step3_compare.py")
+        mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+        ref={"reference":{"turns":[{"id":str(t),"startSec":t,"screenLabel":"A"} for t in (5,20,25,40,120)]}}
+        pilot={"status":"ready_for_benchmark","windows":{"20":{"startSec":20,"endSec":30,"evidence":[{"startSec":20,"endSec":24,"speakerScreenLabel":"A","speakerBasis":"screen_label","dialogueStart":True}]}}}
+        r=mod.compare(ref,pilot)
+        self.assertEqual((r["referenceCount"],r["referenceOutsideComparedWindows"],r["timingMatched"]),(2,3,1))
+        self.assertEqual(r["unmatchedReferenceIds"],["25"])
+        pilot["windows"]={}
+        r=mod.compare(ref,pilot)
+        self.assertEqual((r["referenceCount"],r["referenceOutsideComparedWindows"]),(0,5))
     def test_step3_independent_turn_counts_and_order(self):
         w=m.windows(645)[0]
         raw=result(w)

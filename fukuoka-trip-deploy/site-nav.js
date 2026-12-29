@@ -346,6 +346,42 @@
     for(const [path,label,icon] of [['information.html','お知らせ','✦'],['events.html','スケジュール','📅'],['story-lab.html','ストーリー研究室','✦']]){const a=document.createElement('a');a.className='ph-nav-item';a.href=internal(path);a.innerHTML=`<span class="ph-nav-icon">${icon}</span><span class="ph-nav-copy"><b>${label}</b></span><span class="ph-nav-arrow">›</span>`;top.append(a)}
     const ticket=document.createElement('a');ticket.className='ph-nav-item';ticket.href='https://asobiticket2.asobistore.jp/mypage/tickets';ticket.target='_blank';ticket.rel='noopener noreferrer';ticket.innerHTML='<span class="ph-nav-icon">🎫</span><span class="ph-nav-copy"><b>ASOBI TICKET</b></span><span class="ph-nav-arrow">↗</span>';top.append(ticket);
   }
+  // General-site mobile menu shares the desktop destinations.
+  // Travel-specific controls remain in their existing drawer.
+  if (!tripPage) {
+    const panel = root.querySelector('.ph-nav-drawer');
+    const menu = document.createElement('nav');
+    menu.className = 'ph-editorial-menu';
+    menu.setAttribute('aria-label','サイトメニュー');
+    const labels = {
+      'アイドル':'IDOL','キャスト':'CAST','過去公演アーカイブ・視聴':'LIVE',
+      'セットリスト予想':'SETLIST','ティア表スタジオ':'TIER'
+    };
+    const add = (source, title, subtitle) => {
+      const a = document.createElement('a');
+      a.href = source.href;
+      if (source.target) { a.target=source.target; a.rel=source.rel; }
+      const b = document.createElement('b'); b.textContent=title;
+      const small = document.createElement('small'); small.textContent=subtitle;
+      a.append(b,small);
+      const dest=new URL(a.href,location.href);
+      if (dest.pathname===location.pathname && (!dest.search || dest.search===location.search)) a.setAttribute('aria-current','page');
+      menu.append(a);
+    };
+    links.querySelectorAll(':scope > a,:scope > details a').forEach(a=>{
+      const label=a.querySelector('b')?.textContent.trim() || a.textContent.trim();
+      add(a,labels[label] || label,a.querySelector('small')?.textContent.trim() || label);
+    });
+    const head=panel.querySelector('.ph-nav-head');
+    head.innerHTML='<button class="ph-nav-close" type="button" data-ph-close aria-label="メニューを閉じる">×</button>';
+    const logo=document.createElement('a'); logo.href=internal('index.html'); logo.className='ph-editorial-logo';
+    const image=document.createElement('img');image.src=logoURL;image.alt='初星学園プロデューサー手帳';logo.append(image);
+    const body=panel.querySelector('.ph-nav-body');
+    const ask=body.querySelector('[data-ph-ask]');
+    body.replaceChildren(logo,menu);
+    if (ask) {const button=document.createElement('button');button.type='button';button.className='ph-editorial-ask';button.setAttribute('data-ph-ask','');button.textContent='アイドルに聞く';body.append(button);}
+    panel.classList.add('ph-editorial-drawer');
+  }
   document.body.insertBefore(root, document.body.firstChild);
   if (pageKey === 'top') {
     const updateHeader=()=>root.classList.toggle('ph-scrolled',window.scrollY>36);
@@ -387,7 +423,15 @@
   const setOpen = open => {
     document.body.classList.toggle('ph-nav-open', open);
     drawer.setAttribute('aria-hidden', String(!open));
+    drawer.inert = !open;
+    root.querySelectorAll('[data-ph-open]').forEach(el => {
+      el.setAttribute('aria-expanded',String(open));
+      el.setAttribute('aria-controls','phNavDrawer');
+    });
+    if (open) drawer.querySelector('[data-ph-close]')?.focus({preventScroll:true});
+    else if (drawer.contains(document.activeElement)) root.querySelector('[data-ph-open]')?.focus({preventScroll:true});
   };
+  setOpen(false);
   root.querySelectorAll('[data-ph-open]').forEach(el => el.addEventListener('click',()=>setOpen(true)));
   root.querySelectorAll('[data-ph-close]').forEach(el => el.addEventListener('click',()=>setOpen(false)));
 

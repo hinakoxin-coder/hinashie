@@ -7,7 +7,11 @@ from pathlib import Path
 
 
 def compare(reference, pilot):
-    refs=reference["reference"]["turns"]
+    # Compare only successfully returned windows. Partial recovery must not
+    # count untouched time as a model omission, or pass on a tiny subset.
+    scopes=sorted((w["startSec"],w["endSec"]) for w in pilot["windows"].values())
+    all_refs=reference["reference"]["turns"]
+    refs=[r for r in all_refs if any(a<=r["startSec"]<b for a,b in scopes)]
     observed=[e for w in pilot["windows"].values() for e in w["evidence"]
               if e.get("dialogueStart",e.get("speechKind")!="action")]
     observed.sort(key=lambda e:(e["startSec"],e["endSec"]))
@@ -35,7 +39,7 @@ def compare(reference, pilot):
                         "startDelta":round(b["startSec"]-a["startSec"],2),
                         "screenLabelAgreement":bool(label) and normal(label)==normal(a["screenLabel"]),
                         "speakerUnconfirmed":b.get("speakerBasis")!="screen_label"})
-    return {"referenceCount":len(refs),"observedCount":len(observed),"timingMatched":len(pairs),
+    return {"comparedWindows":scopes,"referenceOutsideComparedWindows":len(all_refs)-len(refs),"referenceCount":len(refs),"observedCount":len(observed),"timingMatched":len(pairs),
             "screenLabelAgreements":sum(x["screenLabelAgreement"] for x in matched),
             "speakerUnconfirmed":sum(x["speakerUnconfirmed"] for x in matched),
             "unmatchedReferenceIds":[a["id"] for i,a in enumerate(refs) if i not in used_ref],
