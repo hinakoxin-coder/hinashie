@@ -1,0 +1,25 @@
+name: Editorial catalog validation
+on:
+  push:
+    paths:
+      - 'fukuoka-trip-deploy/editorial/**'
+      - 'fukuoka-trip-deploy/content-tags.json'
+      - '.github/workflows/editorial-validation.yml'
+  pull_request:
+    paths:
+      - 'fukuoka-trip-deploy/editorial/**'
+      - 'fukuoka-trip-deploy/content-tags.json'
+      - '.github/workflows/editorial-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate article catalog and local assets
+        run: node fukuoka-trip-deploy/editorial/validate-catalog.cjs
