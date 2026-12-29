@@ -98,3 +98,11 @@ STEP 03 は海奏ララバイの実録画で日本語 OCR、音声、動作、�
 - Standalone language data may lack `configs/tsv`; enable `tessedit_create_tsv=1` explicitly and fail if TSV header is absent. Local regression suite: 52 tests passed.
 
 All six extra candidates lasted exactly one frame (approximately 17 ms); keep them in the audit trail, not as confirmed dialogue.
+
+### STEP 03 照合処理の改善（2026-12-29）
+
+- 0.2 秒未満の候補は暫定的な切替・フェード候補として `reviewOnly` を付与する。原データは削除せず、会話の欠落を判定する際にはその候補だけで音声が対応済みにならないようにした。閾値は品質保証ではない。
+- `--refine-ocr` は代表フレームを実解像度で取り直し、2種類の二値化で本文・名前を再認識する。初回と再認識の原文候補はすべて保持する。複数認識結果の一致を候補として示すだけで、正解とは断定しない。話者の辞書一致が衝突するときは未確定。空欄候補から復元できた場合も要確認の別候補にする。
+- 音声認識の単語タイムスタンプを活用し、一つの音声区間を複数の発言へそのまま重複割当しない。境界をまたぐ場合、部分的に対応しない場合、音声なしの場合を独立して記録する。画面本文は音声で上書きしない。録画にBGM等が混じる場合は `--audio-source-kind mixed_recording` で未検証の混合音声と明示する。歌詞・楽曲は記録・公開対象外。
+- `--resume-visual-json` は動画SHA-256・設定・言語・フレーム区間が一致するローカルチェックポイントから再開する。発言抽出済みの映像を再度全走査しない。新しい出力先を指定する。
+- ローカルWhisperはFFmpegでPCM 16kHzを渡し、PyAVのバージョン差による読み込み失敗を回避する。モデルは事前にローカルに取得し、API・課金・自動ダウンロードは使用しない。
