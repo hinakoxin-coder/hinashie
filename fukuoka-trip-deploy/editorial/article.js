@@ -5,7 +5,7 @@ const id=new URLSearchParams(location.search).get('id') || (location.pathname.ma
 if(!id||!/^[a-z0-9-]{1,100}$/.test(id)){status.textContent='記事が見つかりません。';return;}
 function renderCastAge(host,article){
  const make=(tag,cls,value)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=value;return e;};
- const labels={published:'原資料：公表済み',research:'原資料：調査上の確定',strong:'原資料：推定（根拠あり）',uncertain:'原資料：未確定'};
+ const labels={published:'公表済み',research:'調査上の確定',strong:'推定（根拠あり）',uncertain:'未確定'};
  const todayJst=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  const ageAt=(birth,date)=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(birth||''))return null;const [y,m,d]=birth.split('-').map(Number),[ty,tm,td]=date.split('-').map(Number);return ty-y-(tm<m||(tm===m&&td<d)?1:0);};
  const asOf=todayJst();
