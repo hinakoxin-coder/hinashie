@@ -110,3 +110,12 @@ body.editorial-page{background:#f7f8fb;color:#192842;font-family:"Noto Sans JP",
 .ed-card-media:focus-visible{outline:3px solid #d26880;outline-offset:-3px}
 @media(prefers-reduced-motion:reduce){.ed-card-image{transition:none}.ed-card-media:hover .ed-card-image{transform:none}}
 @media(max-width:600px){.ed-card>.ed-card-tag{padding:20px 20px 0}.ed-card>h2,.ed-card>.ed-card-summary,.ed-card>.ed-card-tags,.ed-card>.ed-card-link{margin-left:20px;margin-right:20px}}
+
+
+/* Shared person portrait treatment; missing images use neutral initials. */
+.ed-person-head{gap:13px}
+.ed-person-avatar{position:relative;flex:0 0 54px;width:54px;height:54px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:color-mix(in srgb,var(--cast-accent) 13%,white);border:2px solid color-mix(in srgb,var(--cast-accent) 45%,white);color:#233654}
+.ed-person-avatar-fallback{font-size:1.05rem;font-weight:900}
+.ed-person-avatar-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.ed-avatar-loaded .ed-person-avatar-image{opacity:1}
+@media(max-width:600px){.ed-person-avatar{flex-basis:46px;width:46px;height:46px}}
