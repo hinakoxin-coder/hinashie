@@ -82,8 +82,10 @@ test("inventory and draft route remain clearly unverified",async()=>{
     ["commu/drafts/"+id+".json"]:{title:"テスト動画",durationSeconds:645,processedSeconds:60,gaps:[{startSec:60,endSec:645,reasons:["not_processed"]}],windows:{"0":{startSec:0,evidence:[{startSec:0,endSec:10,speaker:"テスト",paraphrase:"テスト用の要旨",wordingBasis:"audio_only",speakerBasis:"audio_only",visualCue:"",tone:"",uncertainty:"話者未確認"}]}}}
   };
   const list=await render("?view=episodes",fixtures);
-  assert.ok(list.app.textContent.includes("コミュ候補 1本"));
-  assert.ok(list.app.walk().some(e=>e.href==="story-lab.html?commu=music-misuzu-kaisou-lullaby"));
+  assert.equal(cls(list.app,"commu-queue").length,0);
+  const collection=await render("?view=collection",fixtures);
+  assert.ok(collection.app.textContent.includes("コミュ候補 1本"));
+  assert.ok(collection.app.walk().some(e=>e.href==="story-lab.html?commu=music-misuzu-kaisou-lullaby"));
   const view=await render("?draft="+id,fixtures);
   assert.ok(view.app.textContent.includes("AI候補"));
   assert.ok(view.app.textContent.includes("要再確認 1区間"));
@@ -98,7 +100,7 @@ test("inventory category and state checkboxes filter actual candidate rows",asyn
     {videoId:"abcdefghijk",title:"サポート検証",category:"support",availability:"public",durationSeconds:300}
   ]},"commu/run-latest.json":{drafts:[{videoId:"-RXnJy-lTLQ",processedSeconds:60,durationSeconds:645,gapCount:1}]},
    "commu/diagnostic.json":{textStatus:"passed",videoStatus:"failed"}};
-  const {app}=await render("?view=episodes",fixtures);
+  const {app}=await render("?view=collection",fixtures);
   const queue=cls(app,"commu-queue")[0];
   assert.equal(cls(queue,"commu-queue-item").length,2);
   const music=queue.walk().find(e=>e.type==="checkbox"&&e.value==="music");music.checked=true;music.listeners.change();
@@ -110,11 +112,13 @@ test("inventory category and state checkboxes filter actual candidate rows",asyn
   assert.ok(status.app.textContent.includes("文字入力 成功 ／ 動画入力 失敗"));
 });
 
-test("overview, people directory and unprocessed video detail have distinct routes",async()=>{
+test("default commu list, people directory and unprocessed video detail have distinct routes",async()=>{
   const fixtures={"commu/inventory.json":{scan:{status:"complete"},videos:[{videoId:"abcdefghijk",title:"未処理の動画",category:"support",availability:"public",durationSeconds:300}]}};
   const home=await render("",fixtures);
-  assert.equal(cls(home.app,"commu-tab").length,7);
-  assert.equal(cls(home.app,"commu-category-card").length,5);
+  assert.deepEqual(cls(home.app,"commu-tab").map(e=>e.textContent),["コミュ","人物"]);
+  assert.equal(cls(home.app,"commu-category-card").length,0);
+  assert.equal(cls(home.app,"commu-card").length>0,true);
+  assert.equal(cls(home.app,"commu-refinements")[0].open,false);
   assert.equal(cls(home.app,"commu-queue-item").length,0);
   const people=await render("?view=people",fixtures);
   assert.equal(cls(people.app,"commu-person-card").length,18);
@@ -143,7 +147,7 @@ test("knowledge search uses source and person filters without fabricating absenc
 });
 
 test("commu queue excludes clips and unclassified videos",async()=>{
- const {app}=await render("?view=episodes",{"commu/inventory.json":{scan:{status:"complete"},videos:[
+ const {app}=await render("?view=collection",{"commu/inventory.json":{scan:{status:"complete"},videos:[
  {videoId:"abcdefghijk",title:"イベントコミュ 全話",category:"event",availability:"public",durationSeconds:1100},
  {videoId:"12345678901",title:"イベントコミュ 切り抜き",category:"event",availability:"public",durationSeconds:200},
  {videoId:"12345678902",title:"面白い場面",category:"unknown",availability:"public",durationSeconds:300}
@@ -350,4 +354,16 @@ test("new reader renders automatic turns once, source navigation and inline anal
  const search=cls(app,"reader-search")[0];search.value="絶対にない検索文字";search.listeners.input();
  assert.equal(cls(app,"reader-turn").length,0);
  search.value="";search.listeners.input();assert.equal(cls(app,"reader-turn").length,turns.length);
+});
+
+test("primary navigation has two destinations; person has three semantic groups",async()=>{
+ for(const q of ["","?view=episodes","?view=people","?view=relationships","?view=addresses","?view=knowledge","?view=collection","?draft=-RXnJy-lTLQ","?commu=music-misuzu-kaisou-lullaby","?character=misuzu"]){
+   const {app}=await render(q);
+   assert.deepEqual(cls(app,"commu-tab").map(e=>e.textContent),["コミュ","人物"],q);
+   assert.ok(cls(app,"commu-utility")[0].walk().some(e=>e.href==="story-lab.html?view=collection"),q);
+ }
+ const {app}=await render("?character=misuzu");
+ assert.deepEqual(cls(app,"person-toc")[0].children.map(e=>e.textContent),["人物の特徴","関係性","関連コミュ"]);
+ assert.deepEqual(cls(app,"person-group").map(e=>e.id),["wiki-traits","wiki-relations","wiki-stories"]);
+ assert.ok(cls(app,"person-group")[1].walk().some(e=>e.href?.includes("view=relationships&from=misuzu")));
 });
