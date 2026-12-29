@@ -43,7 +43,7 @@ def infer(title, description, host_names, known_names):
 def sync(old, request, now):
     old_by={v["id"]:v for v in old["videos"]}
     known=list(dict.fromkeys(n for v in old["videos"] for n in v.get("cast",[])))
-    memberships, order, snippets = {}, [], {}
+    memberships, order, snippets, added_dates, publish_dates = {}, [], {}, {}, {}
     scanned=0
     for pl in old["playlists"]:
         items=all_items(pl,request)
@@ -55,6 +55,9 @@ def sync(old, request, now):
             if vid not in memberships: order.append(vid); memberships[vid]=[]
             if pl["id"] not in memberships[vid]:memberships[vid].append(pl["id"])
             snippets.setdefault(vid,s)
+            if s.get("publishedAt"): added_dates[vid]=max(added_dates.get(vid,""),s["publishedAt"])
+            published=item.get("contentDetails",{}).get("videoPublishedAt")
+            if published:publish_dates[vid]=published
     metadata={}
     for i in range(0,len(order),50):
         result=request("videos",{"part":"snippet,contentDetails,status","id":",".join(order[i:i+50])})
@@ -73,7 +76,11 @@ def sync(old, request, now):
         cast,genre=infer(title,desc,pl.get("cast",[]),known)
         entry={**prior,"id":vid,"title":title,"duration":duration((meta or {}).get("contentDetails",{}).get("duration")) or prior.get("duration",""),
           "program":pl["title"],"cast":cast,"genre":genre,"playlistIds":memberships[vid],"availability":"listed" if meta else "unavailable",
-          "tagSource":"auto","chapters":prior.get("chapters",[])}
+          "tagSource":"auto","chapters":prior.get("chapters",[]),
+          "publishedAt":(meta or {}).get("snippet",{}).get("publishedAt") or publish_dates.get(vid) or prior.get("publishedAt"),
+          "playlistAddedAt":added_dates.get(vid) or prior.get("playlistAddedAt"),
+          "firstSeenAt":prior.get("firstSeenAt") or (now if not prior else None),
+          "category":prior.get("category") or pl.get("category") or ("イベント・舞台裏" if genre=="イベント" else "番組・配信")}
         if prior.get("tagSource")=="manual":
             for k in ("cast","program","genre","tagSource"):
                 if k in prior:entry[k]=prior[k]

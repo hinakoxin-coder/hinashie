@@ -63,7 +63,13 @@
       ],
       "availability": "listed",
       "tagSource": "manual",
-      "chapters": []
+      "chapters": [],
+      "category": "番組・配信",
+      "observedUploadAge": {
+        "days": 14,
+        "label": "2週間前",
+        "observedAt": "2026-12-30"
+      }
     },
     {
       "id": "VD8Sp4-EZjM",
@@ -79,7 +85,13 @@
       ],
       "availability": "listed",
       "tagSource": "manual",
-      "chapters": []
+      "chapters": [],
+      "category": "番組・配信",
+      "observedUploadAge": {
+        "days": 21,
+        "label": "3週間前",
+        "observedAt": "2026-12-30"
+      }
     },
     {
       "id": "0lI9iofWeDc",
@@ -95,7 +107,13 @@
       ],
       "availability": "listed",
       "tagSource": "manual",
-      "chapters": []
+      "chapters": [],
+      "category": "イベント・舞台裏",
+      "observedUploadAge": {
+        "days": 21,
+        "label": "3週間前",
+        "observedAt": "2026-12-30"
+      }
     },
     {
       "id": "NGTFmzqS2EM",
@@ -111,7 +129,13 @@
       ],
       "availability": "listed",
       "tagSource": "manual",
-      "chapters": []
+      "chapters": [],
+      "category": "番組・配信",
+      "observedUploadAge": {
+        "days": 30,
+        "label": "1か月前",
+        "observedAt": "2026-12-30"
+      }
     },
     {
       "id": "fXMPwZeAzwo",
@@ -128,7 +152,13 @@
       ],
       "availability": "listed",
       "tagSource": "manual",
-      "chapters": []
+      "chapters": [],
+      "category": "番組・配信",
+      "observedUploadAge": {
+        "days": 14,
+        "label": "2週間前",
+        "observedAt": "2026-12-30"
+      }
     },
     {
       "id": "3AY4kbMztc8",
@@ -145,7 +175,13 @@
       ],
       "availability": "listed",
       "tagSource": "manual",
-      "chapters": []
+      "chapters": [],
+      "category": "番組・配信",
+      "observedUploadAge": {
+        "days": 30,
+        "label": "1か月前",
+        "observedAt": "2026-12-30"
+      }
     },
     {
       "id": "NkcG7vdVrD0",
@@ -161,7 +197,13 @@
       ],
       "availability": "listed",
       "tagSource": "manual",
-      "chapters": []
+      "chapters": [],
+      "category": "番組・配信",
+      "observedUploadAge": {
+        "days": 30,
+        "label": "1か月前",
+        "observedAt": "2026-12-30"
+      }
     },
     {
       "id": "lIIO7Fzz-k0",
@@ -177,7 +219,13 @@
       ],
       "availability": "listed",
       "tagSource": "manual",
-      "chapters": []
+      "chapters": [],
+      "category": "番組・配信",
+      "observedUploadAge": {
+        "days": 30,
+        "label": "1か月前",
+        "observedAt": "2026-12-30"
+      }
     },
     {
       "id": "dgzeNqYDw-4",
@@ -194,7 +242,13 @@
       ],
       "availability": "listed",
       "tagSource": "manual",
-      "chapters": []
+      "chapters": [],
+      "category": "番組・配信",
+      "observedUploadAge": {
+        "days": 14,
+        "label": "2週間前",
+        "observedAt": "2026-12-30"
+      }
     },
     {
       "id": "IC0-yax8fQ8",
@@ -212,7 +266,13 @@
       ],
       "availability": "listed",
       "tagSource": "manual",
-      "chapters": []
+      "chapters": [],
+      "category": "番組・配信",
+      "observedUploadAge": {
+        "days": 28,
+        "label": "4週間前",
+        "observedAt": "2026-12-30"
+      }
     },
     {
       "id": "J4VOiQcoUD8",
@@ -230,7 +290,13 @@
       ],
       "availability": "listed",
       "tagSource": "manual",
-      "chapters": []
+      "chapters": [],
+      "category": "番組・配信",
+      "observedUploadAge": {
+        "days": 28,
+        "label": "4週間前",
+        "observedAt": "2026-12-30"
+      }
     },
     {
       "id": "pp1m_ebrI3c",
@@ -248,7 +314,13 @@
       ],
       "availability": "listed",
       "tagSource": "manual",
-      "chapters": []
+      "chapters": [],
+      "category": "番組・配信",
+      "observedUploadAge": {
+        "days": 28,
+        "label": "4週間前",
+        "observedAt": "2026-12-30"
+      }
     },
     {
       "id": "Mf7RzCz_UtY",
@@ -267,7 +339,13 @@
       ],
       "availability": "listed",
       "tagSource": "manual",
-      "chapters": []
+      "chapters": [],
+      "category": "番組・配信",
+      "observedUploadAge": {
+        "days": 28,
+        "label": "4週間前",
+        "observedAt": "2026-12-30"
+      }
     },
     {
       "id": "kqcX_beyP5A",
@@ -284,7 +362,13 @@
       ],
       "availability": "listed",
       "tagSource": "manual",
-      "chapters": []
+      "chapters": [],
+      "category": "番組・配信",
+      "observedUploadAge": {
+        "days": 14,
+        "label": "2週間前",
+        "observedAt": "2026-12-30"
+      }
     }
   ]
 }
