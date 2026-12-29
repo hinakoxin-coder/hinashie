@@ -4,14 +4,33 @@
   "status": "waiting",
   "stage": "probe",
   "nextStartSec": 20,
-  "probeWindowSec": 20,
+  "probeWindowSec": 10,
   "probeParts": {},
-  "nextAttemptAt": "2026-12-29T07:45:00+00:00",
+  "nextAttemptAt": "2026-12-29T10:36:09+00:00",
   "expiresAt": "2026-12-31T07:45:00+00:00",
   "failures": 0,
-  "batches": 0,
-  "requests": 0,
-  "runs": [],
+  "batches": 1,
+  "requests": 1,
+  "runs": [
+    {
+      "runId": "52492527709",
+      "at": "2026-12-29T09:36:09+00:00",
+      "transport": "generateContent",
+      "stage": "probe",
+      "requestedStartSec": 20,
+      "completed": [
+        [
+          20,
+          40
+        ]
+      ],
+      "attempted": 1,
+      "status": "ready_for_benchmark",
+      "error": ""
+    }
+  ],
   "transport": "generateContent",
-  "alternateDisabled": false
+  "alternateDisabled": false,
+  "structuralProbePassed": false,
+  "updatedAt": "2026-12-29T09:36:16+00:00"
 }
