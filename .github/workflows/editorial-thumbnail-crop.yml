@@ -36,4 +36,4 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add fukuoka-trip-deploy/editorial/images/doukoku-concerto-1280x720.webp
-          git diff --cached --quiet || (git commit -m 'assets: generate 16:9 two-character editorial thumbnail' && git push)
+          git diff --cached --quiet || (git commit -m 'assets: generate 16:9 two-character editorial thumbnail' && git pull --rebase origin main && git push origin HEAD:main)
