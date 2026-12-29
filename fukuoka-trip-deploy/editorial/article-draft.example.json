@@ -1,0 +1,27 @@
+{
+  "review": {
+    "approved": false,
+    "reviewer": "",
+    "reviewedAt": ""
+  },
+  "article": {
+    "id": "replace-with-unique-id",
+    "title": "",
+    "summary": "",
+    "category": "feature",
+    "categoryLabel": "特集",
+    "publishedAt": "",
+    "tagIds": ["topic-gakumas"],
+    "body": "",
+    "sources": [
+      {
+        "label": "",
+        "url": "",
+        "kind": "primary",
+        "verification": "unverified",
+        "accessedAt": "",
+        "note": ""
+      }
+    ]
+  }
+}
