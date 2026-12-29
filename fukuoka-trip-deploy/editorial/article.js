@@ -25,6 +25,23 @@ function renderEditorialProse(host,source){
  const bullet=/^[・•●]\\s*/;
  for(const block of blocks){
   const lines=block.split('\\n');
+  const glossary=lines.length>=2&&lines.length%2===0&&lines.every((line,i)=>i%2===0?/^[「『].+[」』]$/.test(line.trim()):/^→/.test(line.trim()));
+  if(glossary){
+   const list=document.createElement('dl');list.className='ed-reading-glossary';
+   for(let i=0;i<lines.length;i+=2){
+    const item=document.createElement('div');item.className='ed-reading-definition';
+    const term=document.createElement('dt');term.textContent=lines[i].trim();
+    const meaning=document.createElement('dd');meaning.textContent=lines[i+1].trim().replace(/^→\\s*/,'');
+    item.append(term,meaning);list.append(item);
+   }
+   host.append(list);continue;
+  }
+  const comparison=lines.length>=2&&lines.every(line=>/^[-・•●]\\s*[^：:]+[：:]/.test(line.trim()));
+  if(comparison){
+   const list=document.createElement('dl');list.className='ed-reading-glossary ed-reading-comparison';
+   for(const line of lines){const m=line.trim().match(/^[-・•●]\\s*([^：:]+)[：:]\\s*(.*)$/);if(!m)continue;const item=document.createElement('div');item.className='ed-reading-definition';const dt=document.createElement('dt');dt.textContent=m[1];const dd=document.createElement('dd');dd.textContent=m[2];item.append(dt,dd);list.append(item);}
+   host.append(list);continue;
+  }
   const allBullets=lines.every(line=>bullet.test(line.trim()));
   if(allBullets){
    const list=document.createElement('ul');list.className='ed-reading-list';
