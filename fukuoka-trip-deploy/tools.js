@@ -1,36 +1,37 @@
 (()=>{"use strict";
-const $=id=>document.getElementById(id);
-const file=$("captureFile"), video=$("captureVideo"), time=$("captureTime"), controls=$("captureControls"), save=$("captureSave"), status=$("captureStatus");
-let objectURL=null, filename="capture";
-function disable(){save.disabled=true;controls.hidden=true;video.hidden=true;}
-file.addEventListener("change",()=>{
- disable();video.pause();video.removeAttribute("src");video.load();if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null;}
- const f=file.files[0];if(!f){status.textContent="動画を選択してください。";return;}
- filename=f.name.replace(/\.[^.]+$/,"");objectURL=URL.createObjectURL(f);video.src=objectURL;video.hidden=false;status.textContent="動画を読み込み中…";
+const $=id=>document.getElementById(id),input=$("snsUrl"),actions=$("snsActions"),command=$("snsCommand"),copy=$("snsCommandButton"),source=$("snsOpen"),direct=$("snsDirect");
+const configs={
+ TikTok:{title:"TikTokの保存",hint:"TikTokの公開投稿URLまたは短縮共有リンク。Windows補助ツールで保存を試行できます。",placeholder:"https://www.tiktok.com/@…/video/…"},
+ InstagramImage:{title:"Instagram画像の保存",hint:"画像投稿URLまたは許可された直接画像URL。投稿URLからの画像自動取得は未対応です。直接画像URLはWindows補助ツールで保存できます。",placeholder:"https://www.instagram.com/p/… または画像URL"},
+ InstagramStory:{title:"Instagramストーリーの保存",hint:"公開中かつ保存が許可されたストーリーURL、または直接画像URL。認証が必要な投稿は取得できません。",placeholder:"https://www.instagram.com/stories/…"},
+ InstagramLive:{title:"Instagramライブの保存",hint:"取得に許可のある公開ライブURL。対応は配信状態とyt-dlpに依存します。非公開・終了済み・ログインが必要なライブは取得できない場合があります。",placeholder:"https://www.instagram.com/…/live/"}
+};
+let kind="TikTok";
+function hideActions(){actions.hidden=true;direct.hidden=true;copy.hidden=true;command.hidden=true;$("snsCommandInfo").hidden=true;source.removeAttribute("href");direct.removeAttribute("href");command.textContent="";}
+function setKind(next){kind=next;$("snsTitle").textContent=configs[kind].title;$("snsHint").textContent=configs[kind].hint;input.placeholder=configs[kind].placeholder;input.value="";$("snsStatus").textContent="URLを入力してください。";hideActions();document.querySelectorAll("[data-kind]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.kind===kind)));}
+function classify(u){
+ const host=u.hostname.toLowerCase(),path=u.pathname;
+ if(u.protocol!=="https:"||u.username||u.password||u.port)return null;
+ const tik=["tiktok.com","www.tiktok.com","m.tiktok.com","vm.tiktok.com","vt.tiktok.com"].includes(host);
+ const insta=["instagram.com","www.instagram.com","m.instagram.com"].includes(host);
+ const cdn=host==="cdninstagram.com"||host.endsWith(".cdninstagram.com")||host==="fbcdn.net"||host.endsWith(".fbcdn.net");
+ if(kind==="TikTok"&&tik&&(/\/@[^/]+\/(video|photo)\/\d+/.test(path)||/^\/t\/[\w-]+\/?$/.test(path)||(["vm.tiktok.com","vt.tiktok.com"].includes(host)&&/^\/[\w-]+\/?$/.test(path))))return "engine";
+ if((kind==="InstagramImage"||kind==="InstagramStory")&&cdn&&/\.(jpg|jpeg|png|webp|avif)$/i.test(path))return "direct";
+ if(kind==="InstagramImage"&&insta&&/^\/p\/[\w-]+\/?$/.test(path))return "official";
+ if(kind==="InstagramStory"&&insta&&/^\/stories\/[^/]+\/\d+\/?$/.test(path))return "engine";
+ if(kind==="InstagramLive"&&insta&&(/^\/[^/]+\/live\/?$/.test(path)||/^\/live\/[^/]+\/?$/.test(path)))return "engine";
+ return null;
+}
+document.querySelectorAll("[data-kind]").forEach(b=>b.onclick=()=>setKind(b.dataset.kind));
+input.addEventListener("input",()=>{hideActions();$("snsStatus").textContent="URLを確認してください。";});
+$("snsForm").addEventListener("submit",e=>{e.preventDefault();hideActions();let u;try{u=new URL(input.value.trim());}catch{$("snsStatus").textContent="正しいURLを入力してください。";return;}const type=classify(u);
+ if(!type){$("snsStatus").textContent="選択した種類に対応するURLではありません。";return;}
+ actions.hidden=false;source.href=u.href;
+ if(type==="official"){$("snsStatus").textContent="Instagram画像投稿のURLです。公式の保存手段を使うか、許可された画像の直接URLを入力してください。";return;}
+ if(type==="direct"){direct.href=u.href;direct.hidden=false;}
+ $("snsStatus").textContent=type==="direct"?"画像の直接URLです。ブラウザまたは補助ツールで保存できます。":"URL形式を確認しました。公開状態・権限・実際の取得可否は補助ツールで確認します。";
+ const safe=u.href.replace(/'/g,"''");command.textContent='& "$env:USERPROFILE\\Downloads\\Handbook-SNS-Save.ps1" -Kind '+kind+" -Url '"+safe+"'";copy.hidden=false;command.hidden=false;$("snsCommandInfo").hidden=false;
 });
-video.addEventListener("loadeddata",()=>{controls.hidden=false;time.max=String(video.duration);time.value=String(video.currentTime.toFixed(3));save.disabled=false;status.textContent=video.videoWidth+" × "+video.videoHeight+" px・元の解像度で保存します。";});
-video.addEventListener("error",()=>{if(!objectURL)return;disable();status.textContent="この端末では動画を読み込めません。対応する動画形式を選んでください。";});
-video.addEventListener("timeupdate",()=>{if(document.activeElement!==time)time.value=video.currentTime.toFixed(3);});
-video.addEventListener("seeking",()=>save.disabled=true);
-video.addEventListener("seeked",()=>save.disabled=video.readyState<2);
-time.addEventListener("change",()=>{const t=Number(time.value);if(Number.isFinite(t)&&Number.isFinite(video.duration)){video.pause();video.currentTime=Math.max(0,Math.min(t,video.duration));}});
-save.addEventListener("click",()=>{
- if(video.readyState<2||video.seeking)return;video.pause();
- const canvas=document.createElement("canvas");canvas.width=video.videoWidth;canvas.height=video.videoHeight;
- canvas.getContext("2d").drawImage(video,0,0);
- const mime=$("captureFormat").value, ext=mime==="image/jpeg"?"jpg":"png", stamp=video.currentTime.toFixed(3).replace(".","-");
- canvas.toBlob(blob=>{if(!blob){status.textContent="画像の生成に失敗しました。";return;}const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=filename+"_"+stamp+"."+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);status.textContent="画像を生成しました。端末のダウンロードを確認してください。";},mime,.95);
-});
-const snsForm=$("snsForm"),snsOpen=$("snsOpen"),snsStatus=$("snsStatus");
-$("snsUrl").addEventListener("input",()=>{snsOpen.hidden=true;snsOpen.removeAttribute("href");snsStatus.textContent="URLを確認してください。";});
-snsForm.addEventListener("submit",e=>{e.preventDefault();snsOpen.hidden=true;snsOpen.removeAttribute("href");
- let u;try{u=new URL($("snsUrl").value.trim());}catch{snsStatus.textContent="正しいURLを入力してください。";return;}
- if(u.protocol!=="https:"||u.username||u.password){snsStatus.textContent="HTTPSの投稿URLを入力してください。";return;}
- const host=u.hostname.toLowerCase(), tiktok=["tiktok.com","www.tiktok.com","m.tiktok.com","vm.tiktok.com","vt.tiktok.com"].includes(host), instagram=["instagram.com","www.instagram.com","m.instagram.com"].includes(host);
- let kind="";
- if(tiktok&&(/\/@[^/]+\/video\/\d+/.test(u.pathname)||/\/@[^/]+\/photo\/\d+/.test(u.pathname)||/^\/(t\/)?[A-Za-z0-9_-]+\/?$/.test(u.pathname)&&["vm.tiktok.com","vt.tiktok.com"].includes(host)||/^\/t\/[A-Za-z0-9_-]+\/?$/.test(u.pathname))) kind="TikTok";
- if(instagram&&/^\/(p|reel|reels|stories|tv)\/[^/]+/.test(u.pathname))kind="Instagram";
- if(!kind){snsStatus.textContent="対応するTikTok・Instagramの投稿URLではありません。";return;}
- snsOpen.href=u.href;snsOpen.hidden=false;snsStatus.textContent=kind+" のURLです。投稿の公開状態や取得権限は検証していません。公式ページで許可されている保存機能をご利用ください。";
-});
+copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(command.textContent);$("snsStatus").textContent="コマンドをコピーしました。";}catch{$("snsStatus").textContent="コピーできませんでした。表示されたコマンドを選択してコピーしてください。";}});
+setKind("TikTok");
 })();

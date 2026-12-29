@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-30",
+  "playlists": [
+    {
+      "id": "PLTbjA2P2KO8M",
+      "title": "花岩香奈のはないわーるど！",
+      "short": "はないわーるど！",
+      "cast": [
+        "花岩香奈"
+      ],
+      "color": "#d68ca9"
+    },
+    {
+      "id": "PLNAk_TwlrIqQ",
+      "title": "縁結びのゆかり様",
+      "short": "縁結びのゆかり様",
+      "cast": [
+        "天音ゆかり"
+      ],
+      "color": "#a28bd2"
+    },
+    {
+      "id": "PLYpPjZe2DRg0",
+      "title": "湊みやのみなとタワーへようこそ！",
+      "short": "みなとタワー",
+      "cast": [
+        "湊みや"
+      ],
+      "color": "#65b8cb"
+    },
+    {
+      "id": "PLRH7MRthAvRc",
+      "title": "今井麻美のニコニコSSG",
+      "short": "ニコニコSSG",
+      "cast": [
+        "今井麻美"
+      ],
+      "color": "#ddaa60"
+    },
+    {
+      "id": "PLDcDrGN-SUcA",
+      "title": "ウラめしや Kawamura",
+      "short": "ウラめしや Kawamura",
+      "cast": [
+        "川村玲奈"
+      ],
+      "color": "#7aaec1"
+    }
+  ],
+  "videos": [
+    {
+      "id": "4gr8gyp0jU4",
+      "title": "【20261214】#96 花岩香奈のはないわーるど！ 後半パート",
+      "duration": "18分",
+      "cast": [
+        "花岩香奈"
+      ],
+      "program": "花岩香奈のはないわーるど！",
+      "genre": "番組本編",
+      "playlistIds": [
+        "PLTbjA2P2KO8M"
+      ],
+      "availability": "listed",
+      "tagSource": "manual",
+      "chapters": []
+    },
+    {
+      "id": "VD8Sp4-EZjM",
+      "title": "【花岩香奈】11月30日配信の番組コーナーの収録模様を公開！",
+      "duration": "8:22",
+      "cast": [
+        "花岩香奈"
+      ],
+      "program": "花岩香奈のはないわーるど！",
+      "genre": "番組関連",
+      "playlistIds": [
+        "PLTbjA2P2KO8M"
+      ],
+      "availability": "listed",
+      "tagSource": "manual",
+      "chapters": []
+    },
+    {
+      "id": "0lI9iofWeDc",
+      "title": "【花岩香奈】9月13日開催 いわちゃんバースデーイベントの裏側を公開します！",
+      "duration": "12:44",
+      "cast": [
+        "花岩香奈"
+      ],
+      "program": "花岩香奈のはないわーるど！",
+      "genre": "イベント",
+      "playlistIds": [
+        "PLTbjA2P2KO8M"
+      ],
+      "availability": "listed",
+      "tagSource": "manual",
+      "chapters": []
+    },
+    {
+      "id": "NGTFmzqS2EM",
+      "title": "【花岩香奈】早口言葉失敗集",
+      "duration": "5:44",
+      "cast": [
+        "花岩香奈"
+      ],
+      "program": "花岩香奈のはないわーるど！",
+      "genre": "企画・まとめ",
+      "playlistIds": [
+        "PLTbjA2P2KO8M"
+      ],
+      "availability": "listed",
+      "tagSource": "manual",
+      "chapters": []
+    },
+    {
+      "id": "fXMPwZeAzwo",
+      "title": "【ゲスト：湊みや】縁結びのゆかり様 #１３ 特典動画",
+      "duration": "8:06",
+      "cast": [
+        "天音ゆかり",
+        "湊みや"
+      ],
+      "program": "縁結びのゆかり様",
+      "genre": "特典・おまけ",
+      "playlistIds": [
+        "PLNAk_TwlrIqQ"
+      ],
+      "availability": "listed",
+      "tagSource": "manual",
+      "chapters": []
+    },
+    {
+      "id": "3AY4kbMztc8",
+      "title": "【ゲスト：湊みや】縁結びのゆかり様 #13 後半パート",
+      "duration": "29分",
+      "cast": [
+        "天音ゆかり",
+        "湊みや"
+      ],
+      "program": "縁結びのゆかり様",
+      "genre": "番組本編",
+      "playlistIds": [
+        "PLNAk_TwlrIqQ"
+      ],
+      "availability": "listed",
+      "tagSource": "manual",
+      "chapters": []
+    },
+    {
+      "id": "NkcG7vdVrD0",
+      "title": "【天音ゆかり】カラオケコーナー【ゆかむすび 第12回／2026.10.31】",
+      "duration": "11:28",
+      "cast": [
+        "天音ゆかり"
+      ],
+      "program": "縁結びのゆかり様",
+      "genre": "カラオケ",
+      "playlistIds": [
+        "PLNAk_TwlrIqQ"
+      ],
+      "availability": "listed",
+      "tagSource": "manual",
+      "chapters": []
+    },
+    {
+      "id": "lIIO7Fzz-k0",
+      "title": "縁結びのゆかり様 #１１ 特典動画",
+      "duration": "7:52",
+      "cast": [
+        "天音ゆかり"
+      ],
+      "program": "縁結びのゆかり様",
+      "genre": "特典・おまけ",
+      "playlistIds": [
+        "PLNAk_TwlrIqQ"
+      ],
+      "availability": "listed",
+      "tagSource": "manual",
+      "chapters": []
+    },
+    {
+      "id": "dgzeNqYDw-4",
+      "title": "【ゲスト：芝崎典子】#23 湊みやのみなとタワーへようこそ！ 後半パート",
+      "duration": "23分",
+      "cast": [
+        "湊みや",
+        "芝崎典子"
+      ],
+      "program": "湊みやのみなとタワーへようこそ！",
+      "genre": "番組本編",
+      "playlistIds": [
+        "PLYpPjZe2DRg0"
+      ],
+      "availability": "listed",
+      "tagSource": "manual",
+      "chapters": []
+    },
+    {
+      "id": "IC0-yax8fQ8",
+      "title": "【川村玲奈、七瀬つむぎ】今井麻美のニコニコSSG第271回オマケ放送",
+      "duration": "49分",
+      "cast": [
+        "今井麻美",
+        "川村玲奈",
+        "七瀬つむぎ"
+      ],
+      "program": "今井麻美のニコニコSSG",
+      "genre": "特典・おまけ",
+      "playlistIds": [
+        "PLRH7MRthAvRc"
+      ],
+      "availability": "listed",
+      "tagSource": "manual",
+      "chapters": []
+    },
+    {
+      "id": "J4VOiQcoUD8",
+      "title": "【天音ゆかり、陽高真白】今井麻美のニコニコSSG第264回オマケ放送",
+      "duration": "40分",
+      "cast": [
+        "今井麻美",
+        "天音ゆかり",
+        "陽高真白"
+      ],
+      "program": "今井麻美のニコニコSSG",
+      "genre": "特典・おまけ",
+      "playlistIds": [
+        "PLRH7MRthAvRc"
+      ],
+      "availability": "listed",
+      "tagSource": "manual",
+      "chapters": []
+    },
+    {
+      "id": "pp1m_ebrI3c",
+      "title": "【花岩香奈、湊みや】今井麻美のニコニコSSG第250回オマケ放送",
+      "duration": "41分",
+      "cast": [
+        "今井麻美",
+        "花岩香奈",
+        "湊みや"
+      ],
+      "program": "今井麻美のニコニコSSG",
+      "genre": "特典・おまけ",
+      "playlistIds": [
+        "PLRH7MRthAvRc"
+      ],
+      "availability": "listed",
+      "tagSource": "manual",
+      "chapters": []
+    },
+    {
+      "id": "Mf7RzCz_UtY",
+      "title": "【長月あおい、小鹿なお、飯田ヒカル】今井麻美のニコニコSSG第221回オマケ放送",
+      "duration": "32分",
+      "cast": [
+        "今井麻美",
+        "長月あおい",
+        "小鹿なお",
+        "飯田ヒカル"
+      ],
+      "program": "今井麻美のニコニコSSG",
+      "genre": "特典・おまけ",
+      "playlistIds": [
+        "PLRH7MRthAvRc"
+      ],
+      "availability": "listed",
+      "tagSource": "manual",
+      "chapters": []
+    },
+    {
+      "id": "kqcX_beyP5A",
+      "title": "【ゲスト： 安倍彩野夏】#14 川村玲奈の「ウラめしや Kawamura」後半パート",
+      "duration": "42分",
+      "cast": [
+        "川村玲奈",
+        "安倍彩野夏"
+      ],
+      "program": "ウラめしや Kawamura",
+      "genre": "番組本編",
+      "playlistIds": [
+        "PLDcDrGN-SUcA"
+      ],
+      "availability": "listed",
+      "tagSource": "manual",
+      "chapters": []
+    }
+  ]
+}

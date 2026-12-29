@@ -1,23 +1,26 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>ツール｜初星学園プロデューサー手帳</title>
-<link rel="stylesheet" href="site-nav.css?v=21"><link rel="stylesheet" href="news.css?v=11"><link rel="stylesheet" href="editorial/editorial.css?v=20261230-11"><link rel="stylesheet" href="portal-catalog.css?v=2"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
-<script src="site-nav.js?v=21" defer></script><script src="tools.js?v=1" defer></script>
+<link rel="stylesheet" href="site-nav.css?v=21"><link rel="stylesheet" href="news.css?v=11"><link rel="stylesheet" href="editorial/editorial.css?v=20261230-11"><link rel="stylesheet" href="portal-catalog.css?v=3"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="site-nav.js?v=21" defer></script><script src="tools.js?v=2" defer></script>
 </head><body class="portal-page tools-page"><main><section class="portal-section">
 <div class="portal-head"><div><span class="page-kicker">PRODUCER TOOLS</span><h2>TOOLS</h2><p>ツール</p></div><a class="portal-link" href="../index.html">トップへ <span aria-hidden="true">↗</span></a></div>
-<p class="page-intro">動画の静止画キャプチャやSNS投稿の確認に使えるツール。</p>
-<div class="ed-grid catalog-tool-grid">
-<article class="ed-card"><span class="ed-card-tag">CAPTURE</span><h2>静止画キャプチャ</h2><p class="ed-card-summary">端末内の動画から任意の場面を画像として保存。</p><a class="ed-card-link" href="#capture">キャプチャを開く ↗</a></article>
-<article class="ed-card"><span class="ed-card-tag">SNS</span><h2>SNS投稿</h2><p class="ed-card-summary">TikTok・Instagramの投稿URLを判定し、公式の保存方法を確認。</p><a class="ed-card-link" href="#sns">SNS投稿を開く ↗</a></article></div>
-<section class="catalog-tool-section" id="capture"><div class="schedule-list-head catalog-section-head"><h3>静止画キャプチャ</h3><span>CAPTURE</span></div>
-<div class="ed-toolbar"><label for="captureFile">動画ファイルを選択</label><input id="captureFile" type="file" accept="video/*"><p class="feed-note">動画はアップロードされず、この端末内で処理します。</p>
-<video id="captureVideo" controls playsinline preload="metadata" hidden></video>
-<div class="catalog-capture-controls" id="captureControls" hidden>
-<label>再生位置（秒）<input id="captureTime" type="number" min="0" step="0.001" value="0"></label><label>画像形式<select id="captureFormat"><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option></select></label>
-<button type="button" class="ed-chip" id="captureSave" disabled>表示フレームを保存</button></div>
-<p id="captureStatus" class="feed-note" role="status">動画を選択してください。</p></div></section>
-<section class="catalog-tool-section" id="sns"><div class="schedule-list-head catalog-section-head"><h3>SNS投稿</h3><span>SNS</span></div><form class="ed-toolbar" id="snsForm">
-<label for="snsUrl">投稿URL</label><input type="url" id="snsUrl" placeholder="https://www.tiktok.com/… または Instagram" required>
-<div class="ed-categories"><button class="ed-chip" type="submit">URLを確認</button><a class="portal-link" id="snsOpen" target="_blank" rel="noopener noreferrer" hidden>公式サイトを開く ↗</a></div>
-<p id="snsStatus" class="feed-note" role="status">対応：TikTok・Instagramの投稿／リール／ストーリー。自動ダウンロードは未対応です。</p></form></section>
+<p class="page-intro">TikTokやInstagramの投稿を、保存できる方法で端末に残す。</p>
+<div class="catalog-sns-grid" id="snsKinds" role="group" aria-label="保存する種類">
+<button class="ed-card catalog-sns-card" type="button" data-kind="TikTok" aria-pressed="true"><span class="catalog-sns-icon tiktok-icon" aria-hidden="true">♪</span><span><strong>TikTok</strong><small>投稿の保存</small></span></button>
+<button class="ed-card catalog-sns-card" type="button" data-kind="InstagramImage" aria-pressed="false"><span class="catalog-sns-icon instagram-icon" aria-hidden="true">▧</span><span><strong>Instagram</strong><small>画像</small></span></button>
+<button class="ed-card catalog-sns-card" type="button" data-kind="InstagramStory" aria-pressed="false"><span class="catalog-sns-icon instagram-icon" aria-hidden="true">◉</span><span><strong>Instagram</strong><small>ストーリー</small></span></button>
+<button class="ed-card catalog-sns-card" type="button" data-kind="InstagramLive" aria-pressed="false"><span class="catalog-sns-icon instagram-icon" aria-hidden="true">▸</span><span><strong>Instagram</strong><small>ライブ</small></span></button>
+</div>
+<section class="catalog-tool-section" id="sns"><div class="schedule-list-head catalog-section-head"><h3 id="snsTitle">TikTokの保存</h3><span>SAVE</span></div><form class="ed-toolbar" id="snsForm">
+<label for="snsUrl">保存するURL</label><div class="catalog-search-row"><input type="url" id="snsUrl" placeholder="https://www.tiktok.com/…" required><button type="submit" class="ed-chip">URLを確認</button></div>
+<p class="feed-note" id="snsHint"></p>
+<p id="snsStatus" class="feed-note" role="status">URLを入力してください。</p>
+<div id="snsActions" hidden><div class="ed-categories"><a class="portal-link" id="snsOpen" target="_blank" rel="noopener noreferrer">公式ページを開く ↗</a><a class="portal-link" id="snsDirect" target="_blank" rel="noopener noreferrer" hidden>画像を開いて保存 ↗</a><button type="button" class="ed-chip" id="snsCommandButton" hidden>Windows用コマンドをコピー</button></div><p id="snsCommandInfo" class="feed-note" hidden>補助ツールをダウンロードし、PowerShellでコピーしたコマンドを実行してください。</p><pre id="snsCommand" class="catalog-command" hidden></pre></div>
+</form></section>
+<section class="catalog-tool-section"><div class="schedule-list-head catalog-section-head"><h3>Windows補助ツール</h3><span>PC</span></div>
+<div class="ed-toolbar"><p class="page-intro catalog-no-margin">既存のTikTok保存スクリプトをベースにした補助ツールです。PCのDownloadsに保存します。Python・yt-dlpが必要です。</p>
+<div class="ed-categories"><a class="portal-link" href="tools/Handbook-SNS-Save.ps1" download>補助ツールを保存（.ps1） ↗</a><a class="portal-link" href="https://github.com/yt-dlp/yt-dlp" target="_blank" rel="noopener noreferrer">yt-dlp公式 ↗</a></div>
+<details><summary>セットアップ・対応範囲</summary><ol><li>Pythonとyt-dlpをインストール（<code>py -m pip install -U yt-dlp</code>）。</li><li>補助ツールをDownloadsに保存します。</li><li>URLを確認して、生成されたコマンドをWindows PowerShellに貼り付けます。</li></ol><p class="feed-note">TikTokと取得できる公開ストーリー／ライブは補助ツールが対応を試行します。Instagram画像は許可された直接画像URLのみ保存できます。ログイン、アクセス制限、保存制限は回避しません。スマホでは公式ページの保存機能を使用してください。</p></details></div></section>
+<p class="feed-note">自分の投稿・保存許可があるメディアのみ対象。自分のInstagram投稿の保存・エクスポートは <a href="https://accountscenter.instagram.com/info_and_permissions/" target="_blank" rel="noopener noreferrer">アカウントセンター ↗</a> を利用できます。</p>
 </section></main></body></html>
