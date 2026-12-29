@@ -1,0 +1,16 @@
+#!/usr/bin/env node
+'use strict';
+const fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..'),data=JSON.parse(fs.readFileSync(path.join(root,'editorial/articles.json'),'utf8'));
+const base='https://hinakoxin-coder.github.io/hinashie/fukuoka-trip-deploy/';
+const escape=s=>String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const dir=path.join(root,'editorial/share');fs.mkdirSync(dir,{recursive:true});
+for(const a of data.articles){
+ if(!/^[a-z0-9-]+$/.test(a.id))throw Error('Invalid article ID');
+ const canonical=base+'editorial/share/'+a.id+'.html';
+ const image=a.thumbnail?.src?new URL(a.thumbnail.src,base).href:'';
+ const meta='<meta name="description" content="'+escape(a.summary)+'"><meta property="og:type" content="article"><meta property="og:site_name" content="初星学園プロデューサー手帳"><meta property="og:title" content="'+escape(a.title)+'"><meta property="og:description" content="'+escape(a.summary)+'"><meta property="og:url" content="'+canonical+'"><meta name="twitter:card" content="'+(image?'summary_large_image':'summary')+'"><meta name="twitter:title" content="'+escape(a.title)+'"><meta name="twitter:description" content="'+escape(a.summary)+'">'+(image?'<meta property="og:image" content="'+escape(image)+'"><meta name="twitter:image" content="'+escape(image)+'">':'');
+ const html='<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="'+base+'"><title>'+escape(a.title)+'｜初星学園プロデューサー手帳</title><link rel="canonical" href="'+canonical+'">'+meta+'<link rel="stylesheet" href="site-nav.css"><link rel="stylesheet" href="editorial/editorial.css?v=20261230-4"><script src="site-nav.js" defer></script><script src="cast-directory.js" defer></script><script src="editorial/article.js?v=20261230-4" defer></script></head><body class="portal-page editorial-page"><main class="ed-shell"><article class="ed-article" id="article"><a href="editorial.html">← FEATURES一覧</a><p id="articleStatus" role="status">記事を読み込んでいます…</p></article></main></body></html>\n';
+ fs.writeFileSync(path.join(dir,a.id+'.html'),html);
+ console.log('Generated',a.id);
+}
