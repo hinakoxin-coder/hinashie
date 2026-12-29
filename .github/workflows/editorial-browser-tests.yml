@@ -1,0 +1,28 @@
+name: Editorial browser checks
+on:
+  push:
+    branches: [feature/editorial-foundation]
+    paths:
+      - 'fukuoka-trip-deploy/editorial/**'
+      - 'fukuoka-trip-deploy/editorial.html'
+      - 'fukuoka-trip-deploy/editorial-article.html'
+      - 'fukuoka-trip-deploy/content-tags.json'
+      - 'fukuoka-trip-deploy/site-nav.js'
+      - 'tests/editorial.spec.cjs'
+      - '.github/workflows/editorial-browser-tests.yml'
+  workflow_dispatch:
+jobs:
+  editorial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock @playwright/test@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - name: Start local site
+        run: python3 -m http.server 8765 --directory fukuoka-trip-deploy > /tmp/editorial-server.log 2>&1 &
+      - name: Browser tests
+        run: npx playwright test tests/editorial.spec.cjs --browser chromium --reporter=line
