@@ -198,7 +198,7 @@
     {
       "id": "kotone-sena-offer",
       "title": "ことねが星南の誘いにすぐ頷けなかった理由",
-      "summary": "ことねは星南に憧れて入学した。誘いは嬉しくても、大事な時期の星南に時間を割かせたくないし、自力でH.I.F.に出られるようになりたいと訴える。星南は、ことねが邪魔になるという見方を否定する。初星コミュでも、ことねが声を震わせて過去の誘いを確かめると、星南は本気だったと答える。両場面の前後は不明。",
+      "summary": "ことねは星南に憧れて入学し、誘いを嬉しく思う一方で、大事な時期の星南に時間を割かせたくないし、自力でH.I.F.に出られるようになりたいと語る。星南は負担になるという思い込みを否定し、今から支援すると伝えてH.I.F.に向けた約束を提案する。別の初星コミュでは過去の誘いが本気だったことも確かめる。両場面を一つの出来事とはみなさない。",
       "topic": "relationship",
       "characterIds": [
         "kotone",
@@ -240,16 +240,112 @@
         {
           "id": "draft:T5i_EWtQZjM:360:8",
           "fingerprint": "97617fa93b567d9e"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:660:5",
+          "fingerprint": "c07151d9fb7e68ed"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:660:6",
+          "fingerprint": "4d37a6982737799f"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:660:7",
+          "fingerprint": "ef5d782119f193e3"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:660:8",
+          "fingerprint": "87914f90d2578ff9"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:660:9",
+          "fingerprint": "5d9facdd74a855d4"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:720:0",
+          "fingerprint": "1e43d0bcfd29136d"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:720:1",
+          "fingerprint": "e6e5f2294108d753"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:720:3",
+          "fingerprint": "cb7880d62fa9df7e"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:720:4",
+          "fingerprint": "59e28d0e19b23be2"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:780:0",
+          "fingerprint": "fbb1e9746e78327d"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:780:1",
+          "fingerprint": "0698da3baed49e30"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:780:3",
+          "fingerprint": "1e0df2be5916225f"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:780:4",
+          "fingerprint": "4ee5fa821e05f120"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:0",
+          "fingerprint": "d5900e33568773d0"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:2",
+          "fingerprint": "bef40cae74f938b5"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:3",
+          "fingerprint": "b63b2ad24b359c47"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:5",
+          "fingerprint": "f162a989e64f32a8"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:6",
+          "fingerprint": "85b3804bf6f65bd5"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:7",
+          "fingerprint": "4d5d2188365637fb"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:8",
+          "fingerprint": "51a5197ad757f31d"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:900:0",
+          "fingerprint": "051fc1034c24b0cc"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:900:1",
+          "fingerprint": "986bcec0291eabcb"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:900:2",
+          "fingerprint": "e08cf3af981d1f9a"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:900:3",
+          "fingerprint": "d1d699406df6b7de"
         }
       ],
-      "updatedAt": "2026-12-28",
+      "updatedAt": "2026-12-29",
       "reviewStatus": "candidate",
       "context": "星南からのプロデュースの誘いをことねが断った理由と、初星コミュでの過去の誘いの確認（世界線別）。",
       "directions": [
         {
           "subjectId": "kotone",
           "objectId": "sena",
-          "summary": "憧れて入学した相手。誘いは嬉しいが、相手の負担を避け、自力でH.I.F.に出たいと考える。",
+          "summary": "憧れから志した経緯、支えてもらう嬉しさ、同時に自力で立てるだけの実力を求める気持ちを明かす。",
           "evidenceRefs": [
             {
               "id": "draft:YN9CA0t0X4g:720:5",
@@ -266,17 +362,89 @@
             {
               "id": "draft:YN9CA0t0X4g:840:1",
               "fingerprint": "3ee830ad420e6617"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:720:3",
+              "fingerprint": "cb7880d62fa9df7e"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:720:4",
+              "fingerprint": "59e28d0e19b23be2"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:780:3",
+              "fingerprint": "1e0df2be5916225f"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:780:4",
+              "fingerprint": "4ee5fa821e05f120"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:840:0",
+              "fingerprint": "d5900e33568773d0"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:900:2",
+              "fingerprint": "e08cf3af981d1f9a"
             }
           ]
         },
         {
           "subjectId": "sena",
           "objectId": "kotone",
-          "summary": "ことねが負担になるという思い込みを否定する。",
+          "summary": "潜在能力への期待と優先して時間を割く意思を示し、負担という思い込みを否定して今からの支援を申し出る。",
           "evidenceRefs": [
             {
               "id": "draft:YN9CA0t0X4g:840:4",
               "fingerprint": "2c44048333012352"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:660:7",
+              "fingerprint": "ef5d782119f193e3"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:660:9",
+              "fingerprint": "5d9facdd74a855d4"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:720:0",
+              "fingerprint": "1e43d0bcfd29136d"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:720:1",
+              "fingerprint": "e6e5f2294108d753"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:720:2",
+              "fingerprint": "ccbd9e7e1849a282"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:840:2",
+              "fingerprint": "bef40cae74f938b5"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:840:5",
+              "fingerprint": "f162a989e64f32a8"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:840:7",
+              "fingerprint": "4d5d2188365637fb"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:840:8",
+              "fingerprint": "51a5197ad757f31d"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:900:0",
+              "fingerprint": "051fc1034c24b0cc"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:900:1",
+              "fingerprint": "986bcec0291eabcb"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:900:3",
+              "fingerprint": "d1d699406df6b7de"
             }
           ]
         },
@@ -351,7 +519,7 @@
     {
       "id": "mao-tsubame-dream",
       "title": "麻央が燕の夢を聞いた夜",
-      "summary": "共同生活の最後の夜、麻央は少し間を置いて燕を名前で呼び、目指すアイドル像を尋ねる。組む相手をもっと知りたいからだ。燕が昔憧れた正義のヒーローの話をすると、麻央は、人の夢を応援するアイドルとして燕の夢も笑わないと伝える。別の場面では、家族が進路にどう反応したかも麻央から尋ねている。",
+      "summary": "共同生活の最後の夜、麻央は少し間を置いて燕を名前で呼び、組む相手をもっと知りたいという理由で目指すアイドル像を尋ねる。燕は戸惑いながら昔憧れた正義のヒーローについて語り、麻央はアイドルとして人の夢を笑わないと伝える。燕側の別の場面では家族が進路にどう反応したかも麻央から尋ねている。",
       "topic": "relationship",
       "characterIds": [
         "mao",
@@ -381,16 +549,36 @@
         {
           "id": "draft:9QlWh1X9F0U:240:4",
           "fingerprint": "2898006e0b050bf2"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:8",
+          "fingerprint": "ac5b34fd78d65bd4"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:1",
+          "fingerprint": "06e18fcae667cdee"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:4",
+          "fingerprint": "da44eacd84be511a"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:6",
+          "fingerprint": "109cf896e8c71262"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:7",
+          "fingerprint": "9b71b398fbf5f73d"
         }
       ],
-      "updatedAt": "2026-12-28",
+      "updatedAt": "2026-12-29",
       "reviewStatus": "candidate",
       "context": "共同生活最後の夜、これから組む相手の理想のアイドル像について話す。",
       "directions": [
         {
           "subjectId": "mao",
           "objectId": "tsubame",
-          "summary": "ユニットを組む相手としてもっと知りたいと考え、燕の夢を笑わず応援する姿勢を示す。",
+          "summary": "ユニットの相手として燕を知ろうとし、燕の夢を尊重すると伝える。",
           "evidenceRefs": [
             {
               "id": "draft:dWSYuaOiKxk:600:3",
@@ -403,6 +591,29 @@
             {
               "id": "draft:dWSYuaOiKxk:600:10",
               "fingerprint": "b28f05813ee4dd03"
+            },
+            {
+              "id": "draft:dWSYuaOiKxk:600:7",
+              "fingerprint": "9b71b398fbf5f73d"
+            }
+          ]
+        },
+        {
+          "subjectId": "tsubame",
+          "objectId": "mao",
+          "summary": "急な質問には戸惑うものの、ヒーローへの憧れを明かす。",
+          "evidenceRefs": [
+            {
+              "id": "draft:dWSYuaOiKxk:600:4",
+              "fingerprint": "da44eacd84be511a"
+            },
+            {
+              "id": "draft:dWSYuaOiKxk:600:6",
+              "fingerprint": "109cf896e8c71262"
+            },
+            {
+              "id": "draft:dWSYuaOiKxk:600:8",
+              "fingerprint": "6c72bfc311555add"
             }
           ]
         }
@@ -559,7 +770,7 @@
     {
       "id": "lilja-lead",
       "title": "リーリヤがリーダーの役割を捉え直す場面",
-      "summary": "咲季は映像から香りを想像してもらう難しさを説明し、考え込むリーリヤに相談を促す。リーリヤは一人で決めなくていいと思い直し、香りの印象を慎重に話し始める。咲季の問いかけが、考えを共有するきっかけになっている。",
+      "summary": "咲季は映像から香りを想像してもらう難しさを説明し、悩むリーリヤに相談を促す。リーリヤは一人で決めなくていいと思い直して演出案を共有する。終盤では頼りなかったと自己評価するが、咲季はリーリヤの助言に感謝し、リーリヤも二人の支えに言及する。",
       "topic": "relationship",
       "characterIds": [
         "lilja",
@@ -585,16 +796,84 @@
         {
           "id": "draft:qaJrhLL_dro:660:5",
           "fingerprint": "8423e4d410c6d9aa"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:600:3",
+          "fingerprint": "3c54ebfa0d55e242"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:600:4",
+          "fingerprint": "ae462f2ba8db56c4"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:660:0",
+          "fingerprint": "4ba04e9eb3434940"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:660:2",
+          "fingerprint": "c630c435021c1c46"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:660:6",
+          "fingerprint": "f12f49057592248e"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:660:7",
+          "fingerprint": "be929034eab3b928"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:720:0",
+          "fingerprint": "bc51a4af92bfd7c6"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:720:1",
+          "fingerprint": "95263a7df69e29bf"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:720:2",
+          "fingerprint": "482072aa091aec03"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:720:7",
+          "fingerprint": "614bef3b85ff5548"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:720:8",
+          "fingerprint": "3cc6fcff26bfdb32"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:720:9",
+          "fingerprint": "8f9541c82181e7c2"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:720:10",
+          "fingerprint": "01abc3b1473c2472"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1260:0",
+          "fingerprint": "78b3d41885254fda"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1260:1",
+          "fingerprint": "fb086ae1d9344e74"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1260:2",
+          "fingerprint": "3168730bd6456a4e"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1260:3",
+          "fingerprint": "98716533b457228a"
         }
       ],
-      "updatedAt": "2026-12-28",
+      "updatedAt": "2026-12-29",
       "reviewStatus": "candidate",
       "context": "香水コラボで、映像を通じて香りを伝える方法を相談する。",
       "directions": [
         {
           "subjectId": "saki",
           "objectId": "lilja",
-          "summary": "企画の難しさを説明し、考え込むリーリヤに相談を促す。",
+          "summary": "悩んでいるリーリヤに相談を促し、撮影後にはリーダーとしての働きと助言を評価して感謝する。",
           "evidenceRefs": [
             {
               "id": "draft:qaJrhLL_dro:600:5",
@@ -607,17 +886,65 @@
             {
               "id": "draft:qaJrhLL_dro:660:3",
               "fingerprint": "b3fbbb473b889bc7"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:600:3",
+              "fingerprint": "3c54ebfa0d55e242"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:660:7",
+              "fingerprint": "be929034eab3b928"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:720:1",
+              "fingerprint": "95263a7df69e29bf"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:720:7",
+              "fingerprint": "614bef3b85ff5548"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:720:9",
+              "fingerprint": "8f9541c82181e7c2"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:1260:1",
+              "fingerprint": "fb086ae1d9344e74"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:1260:2",
+              "fingerprint": "3168730bd6456a4e"
             }
           ]
         },
         {
           "subjectId": "lilja",
           "objectId": "saki",
-          "summary": "咲季の働きかけを受け、一人で決めなくてよいと思い直す。",
+          "summary": "一人で考え込む必要はないと捉え直し、香りを伝える具体案を提示する。",
           "evidenceRefs": [
             {
               "id": "draft:qaJrhLL_dro:660:4",
               "fingerprint": "506471cd16b6bd8f"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:600:4",
+              "fingerprint": "ae462f2ba8db56c4"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:720:0",
+              "fingerprint": "bc51a4af92bfd7c6"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:720:2",
+              "fingerprint": "482072aa091aec03"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:720:8",
+              "fingerprint": "3cc6fcff26bfdb32"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:720:10",
+              "fingerprint": "01abc3b1473c2472"
             }
           ]
         }
@@ -648,16 +975,40 @@
         {
           "id": "draft:YN9CA0t0X4g:1140:10",
           "fingerprint": "a9bf9e11442e3455"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:2",
+          "fingerprint": "9f96c24825db5459"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:3",
+          "fingerprint": "199309ec62d4e889"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:4",
+          "fingerprint": "e01f310615c01c18"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:6",
+          "fingerprint": "5fd054694ca6e6e2"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:7",
+          "fingerprint": "e53e5ac7dcaa1cb5"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:11",
+          "fingerprint": "fea917d4ec259a42"
         }
       ],
-      "updatedAt": "2026-12-28",
+      "updatedAt": "2026-12-29",
       "reviewStatus": "candidate",
       "context": "冬のH.I.F.のパフォーマンスと燕の卒業を前にした会話。",
       "directions": [
         {
           "subjectId": "temari",
           "objectId": "tsubame",
-          "summary": "燕の卒業を惜しみ、もっと一緒に練習したかったと伝える。",
+          "summary": "共に練習する時間が少なかったことを惜しみ、対バンの提案を喜ぶ。",
           "evidenceRefs": [
             {
               "id": "draft:YN9CA0t0X4g:1140:8",
@@ -666,17 +1017,33 @@
             {
               "id": "draft:YN9CA0t0X4g:1140:9",
               "fingerprint": "8cd11997a95157ac"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:1140:4",
+              "fingerprint": "e01f310615c01c18"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:1140:11",
+              "fingerprint": "fea917d4ec259a42"
             }
           ]
         },
         {
           "subjectId": "tsubame",
           "objectId": "temari",
-          "summary": "手毬の寂しさを受けて対バンを提案する。",
+          "summary": "負けず嫌いな共通点を指摘し、手毬の思いに対バンの提案で応える。",
           "evidenceRefs": [
             {
               "id": "draft:YN9CA0t0X4g:1140:10",
               "fingerprint": "a9bf9e11442e3455"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:1140:2",
+              "fingerprint": "9f96c24825db5459"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:1140:3",
+              "fingerprint": "199309ec62d4e889"
             }
           ]
         }
@@ -1346,7 +1713,7 @@
     {
       "id": "tsubame-family",
       "title": "燕が語る、アイドルを目指すと伝えたときの家族の反応",
-      "summary": "麻央が親の反応を尋ねると、燕は父が自分を溺愛していると自信をのぞかせる。十王家との親交もあって話は順調に進んだという。燕自身の説明で、父の発言を直接聞いた場面ではない。",
+      "summary": "麻央が道場の家の厳しさと進路への親の反応を尋ねる。燕は父から愛されている自覚があり、十王家との交流も進路を円滑にしたと説明する。道場の門下生を介する交流の中で星南と出会ったと回想する。いずれも燕自身の説明であり、父や星南本人の発言を直接得たものではない。",
       "topic": "family",
       "characterIds": [
         "tsubame",
@@ -1364,11 +1731,68 @@
         {
           "id": "draft:9QlWh1X9F0U:240:7",
           "fingerprint": "757f89c96ea7a9ad"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:0",
+          "fingerprint": "3fa4dc9ee977c2cc"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:1",
+          "fingerprint": "e0aa46a57d7a04a7"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:2",
+          "fingerprint": "69e4c4399746d28a"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:3",
+          "fingerprint": "d2d30afcf7a8554a"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:6",
+          "fingerprint": "2bc238a111fbc86c"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:8",
+          "fingerprint": "5f7e84be8e75da02"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:9",
+          "fingerprint": "22e39f50f918e20c"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:10",
+          "fingerprint": "c4cba708f3ef22f1"
         }
       ],
-      "updatedAt": "2026-12-28",
+      "updatedAt": "2026-12-29",
       "reviewStatus": "candidate",
-      "context": "道場で燕がアイドルを目指す進路を選んだ際の家族の反応を語る。"
+      "context": "道場で燕がアイドルを目指す進路を選んだ際の家族の反応を語る。",
+      "directions": [
+        {
+          "subjectId": "mao",
+          "objectId": "tsubame",
+          "summary": "燕の家族と進路、星南との出会いに関心を示し、その経緯を尋ねる。",
+          "evidenceRefs": [
+            {
+              "id": "draft:9QlWh1X9F0U:240:3",
+              "fingerprint": "d2d30afcf7a8554a"
+            },
+            {
+              "id": "draft:9QlWh1X9F0U:240:4",
+              "fingerprint": "2898006e0b050bf2"
+            },
+            {
+              "id": "draft:9QlWh1X9F0U:240:8",
+              "fingerprint": "5f7e84be8e75da02"
+            },
+            {
+              "id": "draft:9QlWh1X9F0U:240:10",
+              "fingerprint": "c4cba708f3ef22f1"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "kanae-china-album",
@@ -1774,6 +2198,664 @@
       "updatedAt": "2026-12-28",
       "reviewStatus": "candidate",
       "context": "以前一緒に過ごした思い出と、再び遊ぶ予定についての会話。"
+    },
+    {
+      "id": "tsubame-mao-cooperation-tension",
+      "title": "実力への信頼と、協力することへの抵抗",
+      "summary": "燕は麻央の実力を認めているが、普段の口論を理由に共演をためらう。麻央も口論が多いことは認める。単純な嫌悪ではなく、能力への信頼と協働の難しさを区別できる。",
+      "topic": "relationship",
+      "characterIds": [
+        "tsubame",
+        "mao"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:9QlWh1X9F0U:120:1",
+          "fingerprint": "52dd26243fc67ed2"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:2",
+          "fingerprint": "bc892dec217e8c3b"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:3",
+          "fingerprint": "9ccd7cf79455530a"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:4",
+          "fingerprint": "f4bd960f1ab8d937"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:5",
+          "fingerprint": "58f4b30a390e4522"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:6",
+          "fingerprint": "ce79ad556d2af838"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:7",
+          "fingerprint": "6e820d0cc7ce5218"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:8",
+          "fingerprint": "f097db666611d9d0"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:9",
+          "fingerprint": "9b1af1744e538e88"
+        }
+      ],
+      "updatedAt": "2026-12-29",
+      "reviewStatus": "candidate",
+      "context": "『乖轟』燕側のユニット提案。",
+      "directions": [
+        {
+          "subjectId": "tsubame",
+          "objectId": "mao",
+          "summary": "実力は認めながらも、口論が絶えず協働に不安があると伝える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:9QlWh1X9F0U:120:1",
+              "fingerprint": "52dd26243fc67ed2"
+            },
+            {
+              "id": "draft:9QlWh1X9F0U:120:2",
+              "fingerprint": "bc892dec217e8c3b"
+            }
+          ]
+        },
+        {
+          "subjectId": "mao",
+          "objectId": "tsubame",
+          "summary": "口論が多いことに同意して、燕の怒りやすさを指摘する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:9QlWh1X9F0U:120:3",
+              "fingerprint": "9ccd7cf79455530a"
+            },
+            {
+              "id": "draft:9QlWh1X9F0U:120:8",
+              "fingerprint": "f097db666611d9d0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mao-stage-combat-experience",
+      "title": "麻央が演技経験として培った殺陣",
+      "summary": "麻央は殺陣の経験を生かして稽古に参加し、プロデューサーから技量を評価される。作品作りに過去の演技経験が活かされる一例。",
+      "topic": "ability",
+      "characterIds": [
+        "mao",
+        "producer"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:9QlWh1X9F0U:360:8",
+          "fingerprint": "1eb3a5e6c705762c"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:360:9",
+          "fingerprint": "42f576374a1f9b36"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:360:10",
+          "fingerprint": "b8383587b489f2f5"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:360:11",
+          "fingerprint": "a6c79eaf57aadb67"
+        }
+      ],
+      "updatedAt": "2026-12-29",
+      "reviewStatus": "candidate",
+      "context": "『乖轟』燕側、稽古への誘い。",
+      "directions": [
+        {
+          "subjectId": "producer",
+          "objectId": "mao",
+          "summary": "稽古に誘い、麻央が発揮した剣の技量を評価する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:9QlWh1X9F0U:360:8",
+              "fingerprint": "1eb3a5e6c705762c"
+            },
+            {
+              "id": "draft:9QlWh1X9F0U:360:11",
+              "fingerprint": "a6c79eaf57aadb67"
+            }
+          ]
+        },
+        {
+          "subjectId": "mao",
+          "objectId": "producer",
+          "summary": "経験を説明し、誘いに応じて稽古する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:9QlWh1X9F0U:360:9",
+              "fingerprint": "42f576374a1f9b36"
+            },
+            {
+              "id": "draft:9QlWh1X9F0U:360:10",
+              "fingerprint": "b8383587b489f2f5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tsubame-duty-over-discomfort",
+      "title": "燕が苦手なことより後輩への務めを優先する",
+      "summary": "麻央から苦手な虫で無理をしないよう声をかけられても、燕は後輩を助けたいと申し出る。助けた後にも動揺が残るため、苦手克服というより役割や信念を優先した場面と読める。",
+      "topic": "values",
+      "characterIds": [
+        "tsubame",
+        "mao"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:dWSYuaOiKxk:420:6",
+          "fingerprint": "97beb374fbf0a264"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:1",
+          "fingerprint": "e26a896d876b3a14"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:2",
+          "fingerprint": "27bb8721284da987"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:3",
+          "fingerprint": "4f649a49c15e6d61"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:4",
+          "fingerprint": "193d0b253111c8c7"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:5",
+          "fingerprint": "550f0c2da76a8fe6"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:6",
+          "fingerprint": "18661efacb7e4b6e"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:7",
+          "fingerprint": "322c4c1bbd9d3318"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:8",
+          "fingerprint": "a975e3c25b4108ba"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:9",
+          "fingerprint": "bedbd45a860bf6c4"
+        }
+      ],
+      "updatedAt": "2026-12-29",
+      "reviewStatus": "candidate",
+      "context": "『乖轟』麻央側、寮で後輩が蜘蛛に困った場面。",
+      "directions": [
+        {
+          "subjectId": "mao",
+          "objectId": "tsubame",
+          "summary": "燕の苦手意識を知っており、無理をしないよう気遣う。",
+          "evidenceRefs": [
+            {
+              "id": "draft:dWSYuaOiKxk:480:5",
+              "fingerprint": "550f0c2da76a8fe6"
+            }
+          ]
+        },
+        {
+          "subjectId": "tsubame",
+          "objectId": "mao",
+          "summary": "苦手なことがあっても後輩のため一緒に対応しようとする。",
+          "evidenceRefs": [
+            {
+              "id": "draft:dWSYuaOiKxk:480:4",
+              "fingerprint": "193d0b253111c8c7"
+            },
+            {
+              "id": "draft:dWSYuaOiKxk:480:6",
+              "fingerprint": "18661efacb7e4b6e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mao-tsubame-leadership-reflection",
+      "title": "寮長と副会長が共有する、後輩を導く難しさ",
+      "summary": "麻央は先輩を手本にした当初の失敗を振り返る。燕は麻央の働きを認めながら、自分も副会長として支えられてきたと話す。二人に共通する責任感と自己評価の厳しさが見える。",
+      "topic": "values",
+      "characterIds": [
+        "mao",
+        "tsubame"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:dWSYuaOiKxk:540:0",
+          "fingerprint": "bc94be1fcbae4f6e"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:1",
+          "fingerprint": "5e07f9af1721723d"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:2",
+          "fingerprint": "39f103977560e9a8"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:3",
+          "fingerprint": "2f7e8b5a653768b7"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:4",
+          "fingerprint": "9824d70355bb75d9"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:5",
+          "fingerprint": "924faecb472de0ac"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:6",
+          "fingerprint": "d50c5f6c93c676c6"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:7",
+          "fingerprint": "8200b00c2815eda9"
+        }
+      ],
+      "updatedAt": "2026-12-29",
+      "reviewStatus": "candidate",
+      "context": "『乖轟』麻央側、寮長の見回りの後。",
+      "directions": [
+        {
+          "subjectId": "tsubame",
+          "objectId": "mao",
+          "summary": "寮長としての働きに感心し、自分の副会長としての難しさを重ねる。",
+          "evidenceRefs": [
+            {
+              "id": "draft:dWSYuaOiKxk:540:1",
+              "fingerprint": "5e07f9af1721723d"
+            },
+            {
+              "id": "draft:dWSYuaOiKxk:540:5",
+              "fingerprint": "924faecb472de0ac"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "temari-kotone-next-competition",
+      "title": "手毬がことねの敗北に次の勝負を持ち出す理由",
+      "summary": "手毬はことねの落胆に対して切り替えを勧め、次のH.I.F.で実力を伸ばしたことねと戦いたいと話す。ことねは手毬の自信を意識する。慰め方の違いと競争相手への期待の一場面。",
+      "topic": "relationship",
+      "characterIds": [
+        "temari",
+        "kotone"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:YN9CA0t0X4g:0:0",
+          "fingerprint": "523ce8c155df1a51"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:1",
+          "fingerprint": "73c85d497bffb32c"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:2",
+          "fingerprint": "e53adaf3655ff41d"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:3",
+          "fingerprint": "69d2398f24b77208"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:4",
+          "fingerprint": "c80c1acf70b6d7af"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:5",
+          "fingerprint": "fede25bab7691b77"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:6",
+          "fingerprint": "0494f820a513c290"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:7",
+          "fingerprint": "478509f8231b667e"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:8",
+          "fingerprint": "10b07cdfa8d910ed"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:9",
+          "fingerprint": "f88cefe7df76fe06"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:60:0",
+          "fingerprint": "a22214c448c0d50f"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:60:1",
+          "fingerprint": "982ed5cd68abec67"
+        }
+      ],
+      "updatedAt": "2026-12-29",
+      "reviewStatus": "candidate",
+      "context": "『年末の初星学園事件簿』選抜試験後。",
+      "directions": [
+        {
+          "subjectId": "temari",
+          "objectId": "kotone",
+          "summary": "落胆を続けることより次へ進むことを求め、実力を伸ばした相手と競いたいと伝える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:YN9CA0t0X4g:0:3",
+              "fingerprint": "69d2398f24b77208"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:0:6",
+              "fingerprint": "0494f820a513c290"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:0:7",
+              "fingerprint": "478509f8231b667e"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:60:0",
+              "fingerprint": "a22214c448c0d50f"
+            }
+          ]
+        },
+        {
+          "subjectId": "kotone",
+          "objectId": "temari",
+          "summary": "失敗への悔しさを打ち明け、手毬の自信を自分に足りないものと考える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:YN9CA0t0X4g:0:4",
+              "fingerprint": "c80c1acf70b6d7af"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:0:5",
+              "fingerprint": "fede25bab7691b77"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:60:1",
+              "fingerprint": "982ed5cd68abec67"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lilja-cosplay-acting",
+      "title": "リーリヤのコスプレ経験を、咲季が演技に結びつける",
+      "summary": "小悪魔の表現に苦戦するリーリヤに、咲季は趣味のコスプレで行うような役作りを提案する。リーリヤは慌てるものの、その方法で演じてみようとする。趣味を仕事に転用する一例。",
+      "topic": "preferences",
+      "characterIds": [
+        "lilja",
+        "saki"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:qaJrhLL_dro:900:2",
+          "fingerprint": "e7ac735107cfb25f"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:900:4",
+          "fingerprint": "6f330981cc182235"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:900:5",
+          "fingerprint": "559089ed321161e5"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:900:6",
+          "fingerprint": "b755d859869de7a1"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:900:7",
+          "fingerprint": "c85500e4d52bc18e"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:900:9",
+          "fingerprint": "983f076d1a56294f"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:900:10",
+          "fingerprint": "20fd62263838ea8e"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:900:11",
+          "fingerprint": "ef0c302c89887608"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:960:0",
+          "fingerprint": "ad54827c8bb2d568"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:960:1",
+          "fingerprint": "a62869487ddc2b94"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:960:2",
+          "fingerprint": "8f2fb247c288f4ec"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:960:3",
+          "fingerprint": "1e8af4f7ab2066ea"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:960:4",
+          "fingerprint": "f1046eae63d7a3bf"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:960:5",
+          "fingerprint": "a11fbe098e4bf3a9"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:960:6",
+          "fingerprint": "b4a30cae36c46448"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:960:7",
+          "fingerprint": "8eb254d22f54ea67"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:960:8",
+          "fingerprint": "f8a9ac10b41095fb"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1020:1",
+          "fingerprint": "1b5714cc04cf6b69"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1020:2",
+          "fingerprint": "6db02f9b19f68ce9"
+        }
+      ],
+      "updatedAt": "2026-12-29",
+      "reviewStatus": "candidate",
+      "context": "『ワタシ、小悪魔♡』香水CMの撮影中。",
+      "directions": [
+        {
+          "subjectId": "lilja",
+          "objectId": "saki",
+          "summary": "演技の課題を伝え、上手に演じる咲季にコツを尋ねる。",
+          "evidenceRefs": [
+            {
+              "id": "draft:qaJrhLL_dro:900:9",
+              "fingerprint": "983f076d1a56294f"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:900:11",
+              "fingerprint": "ef0c302c89887608"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:960:1",
+              "fingerprint": "a62869487ddc2b94"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:960:2",
+              "fingerprint": "8f2fb247c288f4ec"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:960:4",
+              "fingerprint": "f1046eae63d7a3bf"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:960:6",
+              "fingerprint": "b4a30cae36c46448"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:1020:1",
+              "fingerprint": "1b5714cc04cf6b69"
+            }
+          ]
+        },
+        {
+          "subjectId": "saki",
+          "objectId": "lilja",
+          "summary": "趣味のコスプレで培った役の表現を撮影に取り入れるよう提案する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:qaJrhLL_dro:900:10",
+              "fingerprint": "20fd62263838ea8e"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:960:3",
+              "fingerprint": "1e8af4f7ab2066ea"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:960:5",
+              "fingerprint": "a11fbe098e4bf3a9"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:960:7",
+              "fingerprint": "8eb254d22f54ea67"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:960:8",
+              "fingerprint": "f8a9ac10b41095fb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lilja-sumika-admiration",
+      "title": "リーリヤが清夏に惹かれる点と、好みの人物像",
+      "summary": "リーリヤは清夏について、普段しっかりしていて少し抜けた面があること、困っているときヒーローのように助けてくれることを魅力に挙げる。咲季にも同様の面があると語る。本人の評価であって、清夏の感情や交際関係を示すものではない。",
+      "topic": "relationship",
+      "characterIds": [
+        "lilja",
+        "sumika",
+        "saki"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:qaJrhLL_dro:1380:2",
+          "fingerprint": "bc029f00800830ba"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1380:3",
+          "fingerprint": "78a8b12d7ff5036c"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1380:4",
+          "fingerprint": "6703c3c6d159d6cf"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1380:5",
+          "fingerprint": "da982607027d1103"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1380:6",
+          "fingerprint": "988aacbb437d14b4"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1380:7",
+          "fingerprint": "19c9cd0717647545"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1380:8",
+          "fingerprint": "036b6d4fd3125a5f"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1380:9",
+          "fingerprint": "cdc88ac96b514fe5"
+        }
+      ],
+      "updatedAt": "2026-12-29",
+      "reviewStatus": "candidate",
+      "context": "『ワタシ、小悪魔♡』好みのタイプを話す場面。",
+      "directions": [
+        {
+          "subjectId": "lilja",
+          "objectId": "sumika",
+          "summary": "清夏の普段とのギャップと、困ったときに助ける姿勢に魅力を感じると語る。",
+          "evidenceRefs": [
+            {
+              "id": "draft:qaJrhLL_dro:1380:2",
+              "fingerprint": "bc029f00800830ba"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:1380:3",
+              "fingerprint": "78a8b12d7ff5036c"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:1380:4",
+              "fingerprint": "6703c3c6d159d6cf"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:1380:6",
+              "fingerprint": "988aacbb437d14b4"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:1380:7",
+              "fingerprint": "19c9cd0717647545"
+            }
+          ]
+        },
+        {
+          "subjectId": "saki",
+          "objectId": "lilja",
+          "summary": "リーリヤが話す清夏の特徴に同意し、その好みを肯定する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:qaJrhLL_dro:1380:5",
+              "fingerprint": "da982607027d1103"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:1380:8",
+              "fingerprint": "036b6d4fd3125a5f"
+            }
+          ]
+        },
+        {
+          "subjectId": "lilja",
+          "objectId": "saki",
+          "summary": "咲季にも同様の面があると返す。",
+          "evidenceRefs": [
+            {
+              "id": "draft:qaJrhLL_dro:1380:9",
+              "fingerprint": "cdc88ac96b514fe5"
+            }
+          ]
+        }
+      ]
     }
   ],
   "episodeEntries": [
@@ -1956,35 +3038,107 @@
     {
       "id": "perfume-offer",
       "videoId": "qaJrhLL_dro",
-      "title": "香水コラボの提案",
-      "summary": "三人で香水のコラボ企画を行う話が持ち上がる。共演に対するためらいが語られ、競い合う関係もその理由として挙げられる。",
+      "title": "競い合っていても、3人で成果を出すと決める",
+      "summary": "リーリヤが3人の香水企画に誘うと、咲季は仲が悪いわけではないが競い合っているから共演に抵抗があると説明する。リーリヤは過去の共演を挙げて問い直す。続く場面で佑芽もリーリヤの頼みならと応じ、咲季は3人で最善の成果を出そうという条件を示す。",
       "evidenceRefs": [
+        {
+          "id": "draft:qaJrhLL_dro:300:0",
+          "fingerprint": "8cbb115b72906c34"
+        },
         {
           "id": "draft:qaJrhLL_dro:300:1",
           "fingerprint": "9beb27dad4ec5c6c"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:300:2",
+          "fingerprint": "af30ca39999c2c94"
         },
         {
           "id": "draft:qaJrhLL_dro:300:3",
           "fingerprint": "902fb43e0b61a440"
         },
         {
+          "id": "draft:qaJrhLL_dro:300:4",
+          "fingerprint": "7584fe6cc7c47b55"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:300:5",
+          "fingerprint": "5e3c66560f520d41"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:300:6",
+          "fingerprint": "26c2a1e691d279df"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:300:7",
+          "fingerprint": "a2a66ffbb23a82c8"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:300:8",
+          "fingerprint": "6c2ff773bea70748"
+        },
+        {
           "id": "draft:qaJrhLL_dro:300:9",
           "fingerprint": "ea2bb2b515c67c4f"
         },
         {
+          "id": "draft:qaJrhLL_dro:300:10",
+          "fingerprint": "cc2625f9714790b2"
+        },
+        {
           "id": "draft:qaJrhLL_dro:300:11",
           "fingerprint": "635ae06dfa73b1be"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:300:12",
+          "fingerprint": "e8170b77e15038e6"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:300:13",
+          "fingerprint": "bb24564d3b67192f"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:300:14",
+          "fingerprint": "2756a1f8e6503cf2"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:300:15",
+          "fingerprint": "70d4ee0dfab6e582"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:360:1",
+          "fingerprint": "adeef7052b16b8c1"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:360:3",
+          "fingerprint": "810f3b7df351690d"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:360:4",
+          "fingerprint": "d4a739756238fbc9"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:360:6",
+          "fingerprint": "1cb49c3fc29c9c0f"
         }
       ],
       "reviewStatus": "candidate",
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-29"
     },
     {
       "id": "perfume-concept",
       "videoId": "qaJrhLL_dro",
-      "title": "香りを伝える表現を考える",
-      "summary": "映像だけでは伝わらない香りを想像してもらう方法が議論される。咲季は相談を促し、リーダーも一人で考え込まずに香水の印象を共有する。",
+      "title": "一人で決めるのではなく、香りのイメージを共有する",
+      "summary": "香水の製品に加えCMのコンセプトを考える必要があると確認する。咲季は映像では香りが直接伝わらないため、見る人が想像できる表現が必要と説明し、悩むリーリヤに相談を促す。リーリヤはリーダーだから一人で抱える必要はないと考え直し、華やかさと甘さを生かす小悪魔風のアイデアを話す。香水で衣装が変わる演出や夜のセットなども話し合い、メーカーに案を伝えることになる。",
       "evidenceRefs": [
+        {
+          "id": "draft:qaJrhLL_dro:600:3",
+          "fingerprint": "3c54ebfa0d55e242"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:600:4",
+          "fingerprint": "ae462f2ba8db56c4"
+        },
         {
           "id": "draft:qaJrhLL_dro:600:5",
           "fingerprint": "10c8cab294ebb643"
@@ -1992,6 +3146,14 @@
         {
           "id": "draft:qaJrhLL_dro:600:6",
           "fingerprint": "3a3a42ac403e87b5"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:660:0",
+          "fingerprint": "4ba04e9eb3434940"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:660:2",
+          "fingerprint": "c630c435021c1c46"
         },
         {
           "id": "draft:qaJrhLL_dro:660:3",
@@ -2004,17 +3166,81 @@
         {
           "id": "draft:qaJrhLL_dro:660:5",
           "fingerprint": "8423e4d410c6d9aa"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:660:6",
+          "fingerprint": "f12f49057592248e"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:660:7",
+          "fingerprint": "be929034eab3b928"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:720:0",
+          "fingerprint": "bc51a4af92bfd7c6"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:720:1",
+          "fingerprint": "95263a7df69e29bf"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:720:2",
+          "fingerprint": "482072aa091aec03"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:720:7",
+          "fingerprint": "614bef3b85ff5548"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:720:8",
+          "fingerprint": "3cc6fcff26bfdb32"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:720:9",
+          "fingerprint": "8f9541c82181e7c2"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:720:10",
+          "fingerprint": "01abc3b1473c2472"
         }
       ],
       "reviewStatus": "candidate",
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-29"
     },
     {
       "id": "yearend-kotone",
       "videoId": "YN9CA0t0X4g",
-      "title": "ことねが星南の提案を断った理由",
-      "summary": "ことねは星南への憧れから入学した経緯と、星南の大切な時期を妨げたくない思いを語る。自力でH.I.F.に出られる実力を求めるが、星南はその思い込みを否定する。",
+      "title": "本意を聞き直し、 H.I.F.を目指す約束へ",
+      "summary": "星南はことねのために予定を調整しており、才能を信じていると説明する。いったん落ち着いて拒絶の理由を尋ねると、ことねは星南をテレビで見てアイドルを志し、憧れて入学した過去を語る。声をかけてもらえた嬉しさと、星南の大切な時期を妨げたくない思い、自分の力でH.I.F.に出られるようになりたい願いを伝える。星南は負担になるという思い込みを否定し、今こそプロデューサーが必要と告げる。H.I.F.に向けた約束を提案され、ことねは頷く。",
       "evidenceRefs": [
+        {
+          "id": "draft:YN9CA0t0X4g:660:5",
+          "fingerprint": "c07151d9fb7e68ed"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:660:6",
+          "fingerprint": "4d37a6982737799f"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:660:7",
+          "fingerprint": "ef5d782119f193e3"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:660:8",
+          "fingerprint": "87914f90d2578ff9"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:660:9",
+          "fingerprint": "5d9facdd74a855d4"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:720:0",
+          "fingerprint": "1e43d0bcfd29136d"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:720:1",
+          "fingerprint": "e6e5f2294108d753"
+        },
         {
           "id": "draft:YN9CA0t0X4g:720:2",
           "fingerprint": "ccbd9e7e1849a282"
@@ -2024,35 +3250,119 @@
           "fingerprint": "cb7880d62fa9df7e"
         },
         {
+          "id": "draft:YN9CA0t0X4g:720:4",
+          "fingerprint": "59e28d0e19b23be2"
+        },
+        {
           "id": "draft:YN9CA0t0X4g:720:5",
           "fingerprint": "db9036e205134b3a"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:780:0",
+          "fingerprint": "fbb1e9746e78327d"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:780:1",
+          "fingerprint": "0698da3baed49e30"
         },
         {
           "id": "draft:YN9CA0t0X4g:780:2",
           "fingerprint": "984a5cad5c8f2469"
         },
         {
+          "id": "draft:YN9CA0t0X4g:780:3",
+          "fingerprint": "1e0df2be5916225f"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:780:4",
+          "fingerprint": "4ee5fa821e05f120"
+        },
+        {
           "id": "draft:YN9CA0t0X4g:780:5",
           "fingerprint": "26cbb58d4549893e"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:0",
+          "fingerprint": "d5900e33568773d0"
         },
         {
           "id": "draft:YN9CA0t0X4g:840:1",
           "fingerprint": "3ee830ad420e6617"
         },
         {
+          "id": "draft:YN9CA0t0X4g:840:2",
+          "fingerprint": "bef40cae74f938b5"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:3",
+          "fingerprint": "b63b2ad24b359c47"
+        },
+        {
           "id": "draft:YN9CA0t0X4g:840:4",
           "fingerprint": "2c44048333012352"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:5",
+          "fingerprint": "f162a989e64f32a8"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:6",
+          "fingerprint": "85b3804bf6f65bd5"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:7",
+          "fingerprint": "4d5d2188365637fb"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:8",
+          "fingerprint": "51a5197ad757f31d"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:900:0",
+          "fingerprint": "051fc1034c24b0cc"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:900:1",
+          "fingerprint": "986bcec0291eabcb"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:900:2",
+          "fingerprint": "e08cf3af981d1f9a"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:900:3",
+          "fingerprint": "d1d699406df6b7de"
         }
       ],
       "reviewStatus": "candidate",
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-29"
     },
     {
       "id": "yearend-graduation",
       "videoId": "YN9CA0t0X4g",
-      "title": "卒業を前にした交流",
-      "summary": "副会長の卒業が近づくことに触れ、もっと一緒にレッスンしたかったという思いが語られる。対バンの提案も交わされる。",
+      "title": "卒業を惜しむ手毬と、燕の対バンの提案",
+      "summary": "冬のH.I.F.の後、手毬と燕は互いに負けず嫌いなところを指摘する。手毬が燕の卒業が近いことを惜しみ、もっと一緒にレッスンしたかったと伝えると、燕は対バンを提案する。手毬は乗り気で返答する。",
       "evidenceRefs": [
+        {
+          "id": "draft:YN9CA0t0X4g:1140:2",
+          "fingerprint": "9f96c24825db5459"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:3",
+          "fingerprint": "199309ec62d4e889"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:4",
+          "fingerprint": "e01f310615c01c18"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:6",
+          "fingerprint": "5fd054694ca6e6e2"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:7",
+          "fingerprint": "e53e5ac7dcaa1cb5"
+        },
         {
           "id": "draft:YN9CA0t0X4g:1140:8",
           "fingerprint": "e0de33ef3be57626"
@@ -2064,10 +3374,714 @@
         {
           "id": "draft:YN9CA0t0X4g:1140:10",
           "fingerprint": "a9bf9e11442e3455"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:11",
+          "fingerprint": "fea917d4ec259a42"
         }
       ],
       "reviewStatus": "candidate",
-      "updatedAt": "2026-12-28"
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "kaigo-tsubame-offer",
+      "videoId": "9QlWh1X9F0U",
+      "title": "実力を認めても、息を合わせることには不安がある",
+      "summary": "燕は麻央の力には信頼を置く一方、普段は口論が絶えないので組むことに不満を示す。麻央もその指摘に同意し、すぐ怒るところを指摘する。プロデューサーは連携のため共同生活を提案し、先に家族の許可まで取っていたことに燕が抗議する。麻央は寮長の仕事もあると説明する。",
+      "evidenceRefs": [
+        {
+          "id": "draft:9QlWh1X9F0U:120:1",
+          "fingerprint": "52dd26243fc67ed2"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:2",
+          "fingerprint": "bc892dec217e8c3b"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:3",
+          "fingerprint": "9ccd7cf79455530a"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:4",
+          "fingerprint": "f4bd960f1ab8d937"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:5",
+          "fingerprint": "58f4b30a390e4522"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:6",
+          "fingerprint": "ce79ad556d2af838"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:7",
+          "fingerprint": "6e820d0cc7ce5218"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:8",
+          "fingerprint": "f097db666611d9d0"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:9",
+          "fingerprint": "9b1af1744e538e88"
+        }
+      ],
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "kaigo-tsubame-family",
+      "videoId": "9QlWh1X9F0U",
+      "title": "道場の家族と、星南との幼なじみの関係",
+      "summary": "燕が家の道場では書道と剣道を修めると説明する。麻央が家の厳しさを想像し、アイドル進路を告げた際の親の反応を尋ねると、燕は父から愛されていることや十王家との交流で話が進んだことを明かす。さらに門下生を通じて星南と出会った経緯を語り、麻央は詳しく聞くのは初めてだと応じる。",
+      "evidenceRefs": [
+        {
+          "id": "draft:9QlWh1X9F0U:240:0",
+          "fingerprint": "3fa4dc9ee977c2cc"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:1",
+          "fingerprint": "e0aa46a57d7a04a7"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:2",
+          "fingerprint": "69e4c4399746d28a"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:3",
+          "fingerprint": "d2d30afcf7a8554a"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:4",
+          "fingerprint": "2898006e0b050bf2"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:5",
+          "fingerprint": "be594f4b661390e1"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:6",
+          "fingerprint": "2bc238a111fbc86c"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:7",
+          "fingerprint": "757f89c96ea7a9ad"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:8",
+          "fingerprint": "5f7e84be8e75da02"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:9",
+          "fingerprint": "22e39f50f918e20c"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:10",
+          "fingerprint": "c4cba708f3ef22f1"
+        }
+      ],
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "kaigo-tsubame-mao-action",
+      "videoId": "9QlWh1X9F0U",
+      "title": "麻央が殺陣の経験を稽古に生かす",
+      "summary": "プロデューサーから一緒に稽古するよう誘われた麻央は、殺陣を学んだ経験があると説明して引き受ける。実際に稽古を始めると、プロデューサーは腕前に驚く。",
+      "evidenceRefs": [
+        {
+          "id": "draft:9QlWh1X9F0U:360:8",
+          "fingerprint": "1eb3a5e6c705762c"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:360:9",
+          "fingerprint": "42f576374a1f9b36"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:360:10",
+          "fingerprint": "b8383587b489f2f5"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:360:11",
+          "fingerprint": "a6c79eaf57aadb67"
+        }
+      ],
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "kaigo-mao-offer",
+      "videoId": "dWSYuaOiKxk",
+      "title": "自分にふさわしい演出と、燕とのユニットへの抵抗",
+      "summary": "プロデューサーの短い演劇から楽曲へつなげる案に、麻央は自分らしい演出だと喜ぶ。演技経験を生かすという話から共演相手を尋ね、燕と知ると過去の出来事を思い出してうまくいかないと反発する。燕のアイドルとしての力量は認めるが、同じ舞台での勝負に挑む姿勢を示す。さらにプロデューサーから一週間の共同生活を提案され、驚く。",
+      "evidenceRefs": [
+        {
+          "id": "draft:dWSYuaOiKxk:60:0",
+          "fingerprint": "fa284690ec4c0356"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:60:1",
+          "fingerprint": "84040d63fdf16189"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:60:2",
+          "fingerprint": "a0ef4b01b65b6415"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:60:3",
+          "fingerprint": "1e5fc73c2a0a0eb3"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:60:4",
+          "fingerprint": "138ab405d64a7fcc"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:60:5",
+          "fingerprint": "26b509fb56d238fe"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:60:6",
+          "fingerprint": "67c7a7d6c90fc83d"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:60:7",
+          "fingerprint": "120efef38d6b1de6"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:60:9",
+          "fingerprint": "aea5ef973bbd9c46"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:60:11",
+          "fingerprint": "d6e3428dd4ab44fb"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:60:12",
+          "fingerprint": "26a9576c19b1cd73"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:60:14",
+          "fingerprint": "3c96f059eac3a02b"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:120:1",
+          "fingerprint": "34b9f6ca7393b911"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:120:2",
+          "fingerprint": "5bd51c9cd3d2ba23"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:120:3",
+          "fingerprint": "f70c75fde570d752"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:120:4",
+          "fingerprint": "2417dbe55c0fe7c4"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:120:5",
+          "fingerprint": "5d20bfb9bb027d18"
+        }
+      ],
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "kaigo-mao-spider",
+      "videoId": "dWSYuaOiKxk",
+      "title": "苦手な虫が相手でも、後輩を助ける",
+      "summary": "大きな蜘蛛に困る後輩から話を聞き、麻央は種類を推測して部屋へ向かうと告げる。燕も手伝うと申し出る。麻央は燕の虫への苦手意識を踏まえて無理はしなくてよいと言うが、燕は困っている後輩を助けたいという姿勢を示す。蜘蛛が屋外へ出た後、後輩は安心し、燕はまだ驚きから抜け出せていない。",
+      "evidenceRefs": [
+        {
+          "id": "draft:dWSYuaOiKxk:420:6",
+          "fingerprint": "97beb374fbf0a264"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:1",
+          "fingerprint": "e26a896d876b3a14"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:2",
+          "fingerprint": "27bb8721284da987"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:3",
+          "fingerprint": "4f649a49c15e6d61"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:4",
+          "fingerprint": "193d0b253111c8c7"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:5",
+          "fingerprint": "550f0c2da76a8fe6"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:6",
+          "fingerprint": "18661efacb7e4b6e"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:7",
+          "fingerprint": "322c4c1bbd9d3318"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:8",
+          "fingerprint": "a975e3c25b4108ba"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:9",
+          "fingerprint": "bedbd45a860bf6c4"
+        }
+      ],
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "kaigo-mao-leadership",
+      "videoId": "dWSYuaOiKxk",
+      "title": "寮長と副会長、それぞれの至らなさ",
+      "summary": "燕は麻央が寮長の仕事をきちんとこなしていると感心する。麻央はかつて先輩を手本に後輩を導こうとして失敗したことを振り返る。燕も副会長として至らなさを感じ、先輩や後輩に助けられてきたと語る。",
+      "evidenceRefs": [
+        {
+          "id": "draft:dWSYuaOiKxk:540:0",
+          "fingerprint": "bc94be1fcbae4f6e"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:1",
+          "fingerprint": "5e07f9af1721723d"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:2",
+          "fingerprint": "39f103977560e9a8"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:3",
+          "fingerprint": "2f7e8b5a653768b7"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:4",
+          "fingerprint": "9824d70355bb75d9"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:5",
+          "fingerprint": "924faecb472de0ac"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:6",
+          "fingerprint": "d50c5f6c93c676c6"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:7",
+          "fingerprint": "8200b00c2815eda9"
+        }
+      ],
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "kaigo-mao-dream",
+      "videoId": "dWSYuaOiKxk",
+      "title": "相手の夢を聞き、笑わずに受け止める",
+      "summary": "共同生活の最後の夜、麻央は組む相手をもっと知りたいからと、燕が目指すアイドル像を尋ねる。燕は子どもの頃に正義のヒーローに憧れたことを率直に話す。麻央はアイドルとして人の夢を笑うつもりはないと応じる。",
+      "evidenceRefs": [
+        {
+          "id": "draft:dWSYuaOiKxk:540:8",
+          "fingerprint": "ac5b34fd78d65bd4"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:0",
+          "fingerprint": "cac81dc97c0b366e"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:1",
+          "fingerprint": "06e18fcae667cdee"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:3",
+          "fingerprint": "9356cabeeb519974"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:4",
+          "fingerprint": "da44eacd84be511a"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:5",
+          "fingerprint": "c4fe92665044ca31"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:6",
+          "fingerprint": "109cf896e8c71262"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:7",
+          "fingerprint": "9b71b398fbf5f73d"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:8",
+          "fingerprint": "6c72bfc311555add"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:10",
+          "fingerprint": "b28f05813ee4dd03"
+        }
+      ],
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "kaigo-mao-coordination",
+      "videoId": "dWSYuaOiKxk",
+      "title": "共同生活の後、連携への手応え",
+      "summary": "プロデューサーは二人の連携に驚く。麻央は一週間同じ部屋で暮らしたことが理由だと説明する。続いてユニット名についてやり取りする。",
+      "evidenceRefs": [
+        {
+          "id": "draft:dWSYuaOiKxk:660:6",
+          "fingerprint": "ebdd6c5c47dd2698"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:660:7",
+          "fingerprint": "b149190237828ac9"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:660:8",
+          "fingerprint": "e60cbcf42c5fc1e2"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:660:9",
+          "fingerprint": "b933134855403be3"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:660:10",
+          "fingerprint": "3259f8fac9982ceb"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:660:12",
+          "fingerprint": "252fa3a6c8b1a43a"
+        }
+      ],
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "yearend-temari-kotone-failure",
+      "videoId": "YN9CA0t0X4g",
+      "title": "敗北を悔やむことねに、手毬が次の勝負を求める",
+      "summary": "選抜試験で落ち込むことねは努力しても結果が出なかったと悔しがる。手毬は気持ちを切り替えるよう促し、次のH.I.F.で力をつけたことねと競うことを楽しみにしていると伝える。自分が今回は別のライブを控えていることにも言及し、その自信にことねは自分に足りないものを考える。",
+      "evidenceRefs": [
+        {
+          "id": "draft:YN9CA0t0X4g:0:0",
+          "fingerprint": "523ce8c155df1a51"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:1",
+          "fingerprint": "73c85d497bffb32c"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:2",
+          "fingerprint": "e53adaf3655ff41d"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:3",
+          "fingerprint": "69d2398f24b77208"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:4",
+          "fingerprint": "c80c1acf70b6d7af"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:5",
+          "fingerprint": "fede25bab7691b77"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:6",
+          "fingerprint": "0494f820a513c290"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:7",
+          "fingerprint": "478509f8231b667e"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:8",
+          "fingerprint": "10b07cdfa8d910ed"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:9",
+          "fingerprint": "f88cefe7df76fe06"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:60:0",
+          "fingerprint": "a22214c448c0d50f"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:60:1",
+          "fingerprint": "982ed5cd68abec67"
+        }
+      ],
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "yearend-kotone-misunderstanding",
+      "videoId": "YN9CA0t0X4g",
+      "title": "憧れの相手だからこそ、誘いに即答できない",
+      "summary": "手毬は星南からの誘いを断り続ける理由を尋ね、星南の力量も気持ちも本物なのではないかと指摘する。ことねは以前から星南に好意と憧れがあり、他のアイドルへのプロデュースにも嫉妬するほどだと打ち明ける。それでも自分の力で選抜試験を突破してから返事をしたかった。そこへ星南が現れ、拒絶するように聞こえた言葉に傷ついた様子を見せ、ことねが慌てる。",
+      "evidenceRefs": [
+        {
+          "id": "draft:YN9CA0t0X4g:60:2",
+          "fingerprint": "5ef4dcaa8ae3c98a"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:60:3",
+          "fingerprint": "3aaf2d3beae89d3b"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:60:4",
+          "fingerprint": "b6fd8c7fc0761633"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:60:5",
+          "fingerprint": "2de4a7fb6272f249"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:60:6",
+          "fingerprint": "9b441d6bf24b74ac"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:120:0",
+          "fingerprint": "22e69e00a932b688"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:120:1",
+          "fingerprint": "d9d4453e5863fbfd"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:120:2",
+          "fingerprint": "363a16c7cc9a8fc5"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:120:3",
+          "fingerprint": "a68f26bff948711c"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:120:4",
+          "fingerprint": "46c65e1cf65d431c"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:120:5",
+          "fingerprint": "f60a881948eba9f2"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:120:6",
+          "fingerprint": "c874af6fc1dcc33d"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:120:7",
+          "fingerprint": "1551cf5746ebea9e"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:120:8",
+          "fingerprint": "c37a00d1ec35aef0"
+        }
+      ],
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "perfume-lilja-sumika-invite",
+      "videoId": "qaJrhLL_dro",
+      "title": "最初に声をかけた清夏は別の企画へ",
+      "summary": "会長から呼ばれた理由を清夏に尋ねられ、リーリヤはリーダーを任されたことを伝えて一緒に参加しないかと誘う。清夏は驚きながらもすでに別企画に誘われており、打ち合わせに向かうと謝る。リーリヤは予定が合わないことに戸惑いつつ、次にどうするか考える。",
+      "evidenceRefs": [
+        {
+          "id": "draft:qaJrhLL_dro:180:2",
+          "fingerprint": "0a8489becdeebcbe"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:180:3",
+          "fingerprint": "3619c1b5bef17285"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:180:4",
+          "fingerprint": "45dd1caa76942e65"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:180:5",
+          "fingerprint": "f918f692cd1a6735"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:180:6",
+          "fingerprint": "a4b15be5048ef884"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:180:7",
+          "fingerprint": "3ea2d06d402edcef"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:180:8",
+          "fingerprint": "63c9b48981a98761"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:180:9",
+          "fingerprint": "6fb67a9d133433bb"
+        }
+      ],
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "perfume-lilja-acting",
+      "videoId": "qaJrhLL_dro",
+      "title": "コスプレの経験を演技のヒントにする",
+      "summary": "撮影中、練習してきたリーリヤは小悪魔らしい表現をうまくつかめず、咲季の演技に感心して助言を頼む。咲季はリーリヤのコスプレという趣味をヒントに、キャラクターを演じる方法を提案する。趣味を口にされてリーリヤは慌てるが、撮影でも役になりきる方法を試そうとする。",
+      "evidenceRefs": [
+        {
+          "id": "draft:qaJrhLL_dro:900:2",
+          "fingerprint": "e7ac735107cfb25f"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:900:4",
+          "fingerprint": "6f330981cc182235"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:900:5",
+          "fingerprint": "559089ed321161e5"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:900:6",
+          "fingerprint": "b755d859869de7a1"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:900:7",
+          "fingerprint": "c85500e4d52bc18e"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:900:9",
+          "fingerprint": "983f076d1a56294f"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:900:10",
+          "fingerprint": "20fd62263838ea8e"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:900:11",
+          "fingerprint": "ef0c302c89887608"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:960:0",
+          "fingerprint": "ad54827c8bb2d568"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:960:1",
+          "fingerprint": "a62869487ddc2b94"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:960:2",
+          "fingerprint": "8f2fb247c288f4ec"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:960:3",
+          "fingerprint": "1e8af4f7ab2066ea"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:960:4",
+          "fingerprint": "f1046eae63d7a3bf"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:960:5",
+          "fingerprint": "a11fbe098e4bf3a9"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:960:6",
+          "fingerprint": "b4a30cae36c46448"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:960:7",
+          "fingerprint": "8eb254d22f54ea67"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:960:8",
+          "fingerprint": "f8a9ac10b41095fb"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1020:1",
+          "fingerprint": "1b5714cc04cf6b69"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1020:2",
+          "fingerprint": "6db02f9b19f68ce9"
+        }
+      ],
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "perfume-leadership-aftermath",
+      "videoId": "qaJrhLL_dro",
+      "title": "頼りなかったという自己評価と、メンバーの感謝",
+      "summary": "撮影後、リーリヤはリーダーとして頼りなかったと振り返る。咲季は良いCMにできたと否定し、リーリヤの助言が頼りになったと感謝を伝える。リーリヤは二人が支えてくれたおかげだと返す。",
+      "evidenceRefs": [
+        {
+          "id": "draft:qaJrhLL_dro:1260:0",
+          "fingerprint": "78b3d41885254fda"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1260:1",
+          "fingerprint": "fb086ae1d9344e74"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1260:2",
+          "fingerprint": "3168730bd6456a4e"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1260:3",
+          "fingerprint": "98716533b457228a"
+        }
+      ],
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "perfume-lilja-preference",
+      "videoId": "qaJrhLL_dro",
+      "title": "リーリヤが清夏に感じる魅力",
+      "summary": "好きな人物のタイプについて、リーリヤは清夏が好きだと答える。普段はしっかりしているのに少し抜けた面があるというギャップや、強がりながら困ったときに助けてくれるところを魅力として語る。咲季も清夏にそういう面があると同意し、リーリヤの好みを肯定する。リーリヤは咲季にも似た面があると返す。",
+      "evidenceRefs": [
+        {
+          "id": "draft:qaJrhLL_dro:1380:2",
+          "fingerprint": "bc029f00800830ba"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1380:3",
+          "fingerprint": "78a8b12d7ff5036c"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1380:4",
+          "fingerprint": "6703c3c6d159d6cf"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1380:5",
+          "fingerprint": "da982607027d1103"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1380:6",
+          "fingerprint": "988aacbb437d14b4"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1380:7",
+          "fingerprint": "19c9cd0717647545"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1380:8",
+          "fingerprint": "036b6d4fd3125a5f"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1380:9",
+          "fingerprint": "cdc88ac96b514fe5"
+        }
+      ],
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
     }
   ],
   "conversationEntries": [
@@ -2322,6 +4336,1985 @@
       "reviewNote": "冒頭の申し出の主語・具体的な役割は映像で再確認する。",
       "reviewStatus": "candidate",
       "updatedAt": "2026-12-28"
+    },
+    {
+      "id": "kaigo-tsubame-offer",
+      "videoId": "9QlWh1X9F0U",
+      "title": "実力を認めても、息を合わせることには不安がある",
+      "summary": "燕は麻央の力には信頼を置く一方、普段は口論が絶えないので組むことに不満を示す。麻央もその指摘に同意し、すぐ怒るところを指摘する。プロデューサーは連携のため共同生活を提案し、先に家族の許可まで取っていたことに燕が抗議する。麻央は寮長の仕事もあると説明する。",
+      "characterIds": [
+        "tsubame",
+        "mao",
+        "producer"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:9QlWh1X9F0U:120:1",
+          "fingerprint": "52dd26243fc67ed2"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:2",
+          "fingerprint": "bc892dec217e8c3b"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:3",
+          "fingerprint": "9ccd7cf79455530a"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:4",
+          "fingerprint": "f4bd960f1ab8d937"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:5",
+          "fingerprint": "58f4b30a390e4522"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:6",
+          "fingerprint": "ce79ad556d2af838"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:7",
+          "fingerprint": "6e820d0cc7ce5218"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:8",
+          "fingerprint": "f097db666611d9d0"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:9",
+          "fingerprint": "9b1af1744e538e88"
+        }
+      ],
+      "directions": [
+        {
+          "subjectId": "tsubame",
+          "objectId": "mao",
+          "summary": "実力は認めながらも、口論が絶えず協働に不安があると伝える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:9QlWh1X9F0U:120:1",
+              "fingerprint": "52dd26243fc67ed2"
+            },
+            {
+              "id": "draft:9QlWh1X9F0U:120:2",
+              "fingerprint": "bc892dec217e8c3b"
+            }
+          ]
+        },
+        {
+          "subjectId": "mao",
+          "objectId": "tsubame",
+          "summary": "口論が多いことに同意して、燕の怒りやすさを指摘する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:9QlWh1X9F0U:120:3",
+              "fingerprint": "9ccd7cf79455530a"
+            },
+            {
+              "id": "draft:9QlWh1X9F0U:120:8",
+              "fingerprint": "f097db666611d9d0"
+            }
+          ]
+        },
+        {
+          "subjectId": "tsubame",
+          "objectId": "producer",
+          "summary": "本人に先んじて共同生活の準備をしたことに抗議する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:9QlWh1X9F0U:120:5",
+              "fingerprint": "58f4b30a390e4522"
+            },
+            {
+              "id": "draft:9QlWh1X9F0U:120:7",
+              "fingerprint": "6e820d0cc7ce5218"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "互いの実力への信頼と、生活や会話での衝突は両立している。共同生活の提案段階で、その問題が解消したわけではない。",
+      "reviewNote": "冒頭は複数の人物名が会話内容と矛盾するため、この場面の前に誰が何を言ったかは確定しない。",
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "kaigo-tsubame-family",
+      "videoId": "9QlWh1X9F0U",
+      "title": "道場の家族と、星南との幼なじみの関係",
+      "summary": "燕が家の道場では書道と剣道を修めると説明する。麻央が家の厳しさを想像し、アイドル進路を告げた際の親の反応を尋ねると、燕は父から愛されていることや十王家との交流で話が進んだことを明かす。さらに門下生を通じて星南と出会った経緯を語り、麻央は詳しく聞くのは初めてだと応じる。",
+      "characterIds": [
+        "tsubame",
+        "mao",
+        "sena"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:9QlWh1X9F0U:240:0",
+          "fingerprint": "3fa4dc9ee977c2cc"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:1",
+          "fingerprint": "e0aa46a57d7a04a7"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:2",
+          "fingerprint": "69e4c4399746d28a"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:3",
+          "fingerprint": "d2d30afcf7a8554a"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:4",
+          "fingerprint": "2898006e0b050bf2"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:5",
+          "fingerprint": "be594f4b661390e1"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:6",
+          "fingerprint": "2bc238a111fbc86c"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:7",
+          "fingerprint": "757f89c96ea7a9ad"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:8",
+          "fingerprint": "5f7e84be8e75da02"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:9",
+          "fingerprint": "22e39f50f918e20c"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:10",
+          "fingerprint": "c4cba708f3ef22f1"
+        }
+      ],
+      "directions": [
+        {
+          "subjectId": "mao",
+          "objectId": "tsubame",
+          "summary": "燕の家族と進路、星南との出会いに関心を示し、その経緯を尋ねる。",
+          "evidenceRefs": [
+            {
+              "id": "draft:9QlWh1X9F0U:240:3",
+              "fingerprint": "d2d30afcf7a8554a"
+            },
+            {
+              "id": "draft:9QlWh1X9F0U:240:4",
+              "fingerprint": "2898006e0b050bf2"
+            },
+            {
+              "id": "draft:9QlWh1X9F0U:240:8",
+              "fingerprint": "5f7e84be8e75da02"
+            },
+            {
+              "id": "draft:9QlWh1X9F0U:240:10",
+              "fingerprint": "c4cba708f3ef22f1"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "麻央は燕の家族や幼少期の背景を知る機会を得た。父や星南の心情を本人の発言としては扱わない。",
+      "reviewNote": "門下生の具体的な人物名や家族から直接聞いた言葉は未確認。",
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "kaigo-tsubame-mao-action",
+      "videoId": "9QlWh1X9F0U",
+      "title": "麻央が殺陣の経験を稽古に生かす",
+      "summary": "プロデューサーから一緒に稽古するよう誘われた麻央は、殺陣を学んだ経験があると説明して引き受ける。実際に稽古を始めると、プロデューサーは腕前に驚く。",
+      "characterIds": [
+        "mao",
+        "producer"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:9QlWh1X9F0U:360:8",
+          "fingerprint": "1eb3a5e6c705762c"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:360:9",
+          "fingerprint": "42f576374a1f9b36"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:360:10",
+          "fingerprint": "b8383587b489f2f5"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:360:11",
+          "fingerprint": "a6c79eaf57aadb67"
+        }
+      ],
+      "directions": [
+        {
+          "subjectId": "producer",
+          "objectId": "mao",
+          "summary": "稽古に誘い、麻央が発揮した剣の技量を評価する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:9QlWh1X9F0U:360:8",
+              "fingerprint": "1eb3a5e6c705762c"
+            },
+            {
+              "id": "draft:9QlWh1X9F0U:360:11",
+              "fingerprint": "a6c79eaf57aadb67"
+            }
+          ]
+        },
+        {
+          "subjectId": "mao",
+          "objectId": "producer",
+          "summary": "経験を説明し、誘いに応じて稽古する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:9QlWh1X9F0U:360:9",
+              "fingerprint": "42f576374a1f9b36"
+            },
+            {
+              "id": "draft:9QlWh1X9F0U:360:10",
+              "fingerprint": "b8383587b489f2f5"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "麻央の演技経験が稽古にも生きる場面。専門的な能力水準を数値化したり、他者との差を断定したりしない。",
+      "reviewNote": "前後に名前の不整合があるため、ここでは麻央とプロデューサーの確認可能な応答に限定。",
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "kaigo-mao-offer",
+      "videoId": "dWSYuaOiKxk",
+      "title": "自分にふさわしい演出と、燕とのユニットへの抵抗",
+      "summary": "プロデューサーの短い演劇から楽曲へつなげる案に、麻央は自分らしい演出だと喜ぶ。演技経験を生かすという話から共演相手を尋ね、燕と知ると過去の出来事を思い出してうまくいかないと反発する。燕のアイドルとしての力量は認めるが、同じ舞台での勝負に挑む姿勢を示す。さらにプロデューサーから一週間の共同生活を提案され、驚く。",
+      "characterIds": [
+        "mao",
+        "producer",
+        "tsubame"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:dWSYuaOiKxk:60:0",
+          "fingerprint": "fa284690ec4c0356"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:60:1",
+          "fingerprint": "84040d63fdf16189"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:60:2",
+          "fingerprint": "a0ef4b01b65b6415"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:60:3",
+          "fingerprint": "1e5fc73c2a0a0eb3"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:60:4",
+          "fingerprint": "138ab405d64a7fcc"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:60:5",
+          "fingerprint": "26b509fb56d238fe"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:60:6",
+          "fingerprint": "67c7a7d6c90fc83d"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:60:7",
+          "fingerprint": "120efef38d6b1de6"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:60:9",
+          "fingerprint": "aea5ef973bbd9c46"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:60:11",
+          "fingerprint": "d6e3428dd4ab44fb"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:60:12",
+          "fingerprint": "26a9576c19b1cd73"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:60:14",
+          "fingerprint": "3c96f059eac3a02b"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:120:1",
+          "fingerprint": "34b9f6ca7393b911"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:120:2",
+          "fingerprint": "5bd51c9cd3d2ba23"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:120:3",
+          "fingerprint": "f70c75fde570d752"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:120:4",
+          "fingerprint": "2417dbe55c0fe7c4"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:120:5",
+          "fingerprint": "5d20bfb9bb027d18"
+        }
+      ],
+      "directions": [
+        {
+          "subjectId": "mao",
+          "objectId": "producer",
+          "summary": "演技を生かす演出案には賛同し、ユニット相手や勝負について質問・異議を伝える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:dWSYuaOiKxk:60:1",
+              "fingerprint": "84040d63fdf16189"
+            },
+            {
+              "id": "draft:dWSYuaOiKxk:60:2",
+              "fingerprint": "a0ef4b01b65b6415"
+            },
+            {
+              "id": "draft:dWSYuaOiKxk:60:4",
+              "fingerprint": "138ab405d64a7fcc"
+            },
+            {
+              "id": "draft:dWSYuaOiKxk:60:6",
+              "fingerprint": "67c7a7d6c90fc83d"
+            },
+            {
+              "id": "draft:dWSYuaOiKxk:120:2",
+              "fingerprint": "5bd51c9cd3d2ba23"
+            },
+            {
+              "id": "draft:dWSYuaOiKxk:120:5",
+              "fingerprint": "5d20bfb9bb027d18"
+            }
+          ]
+        },
+        {
+          "subjectId": "producer",
+          "objectId": "mao",
+          "summary": "演技経験を生かした演出を提案し、燕との共演の可能性を伝える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:dWSYuaOiKxk:60:3",
+              "fingerprint": "1e5fc73c2a0a0eb3"
+            },
+            {
+              "id": "draft:dWSYuaOiKxk:60:5",
+              "fingerprint": "26b509fb56d238fe"
+            },
+            {
+              "id": "draft:dWSYuaOiKxk:60:7",
+              "fingerprint": "120efef38d6b1de6"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "麻央は演出そのものを拒否しているのではなく、燕と組むことへの懸念を示す。力量への評価と勝負への対抗心は別。",
+      "reviewNote": "冒頭0〜60秒は曖昧度が高く、会話中の有村への呼びかけに話者矛盾のある候補も除外。",
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "kaigo-mao-spider",
+      "videoId": "dWSYuaOiKxk",
+      "title": "苦手な虫が相手でも、後輩を助ける",
+      "summary": "大きな蜘蛛に困る後輩から話を聞き、麻央は種類を推測して部屋へ向かうと告げる。燕も手伝うと申し出る。麻央は燕の虫への苦手意識を踏まえて無理はしなくてよいと言うが、燕は困っている後輩を助けたいという姿勢を示す。蜘蛛が屋外へ出た後、後輩は安心し、燕はまだ驚きから抜け出せていない。",
+      "characterIds": [
+        "mao",
+        "tsubame",
+        "sumika",
+        "lilja"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:dWSYuaOiKxk:420:6",
+          "fingerprint": "97beb374fbf0a264"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:1",
+          "fingerprint": "e26a896d876b3a14"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:2",
+          "fingerprint": "27bb8721284da987"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:3",
+          "fingerprint": "4f649a49c15e6d61"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:4",
+          "fingerprint": "193d0b253111c8c7"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:5",
+          "fingerprint": "550f0c2da76a8fe6"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:6",
+          "fingerprint": "18661efacb7e4b6e"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:7",
+          "fingerprint": "322c4c1bbd9d3318"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:8",
+          "fingerprint": "a975e3c25b4108ba"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:9",
+          "fingerprint": "bedbd45a860bf6c4"
+        }
+      ],
+      "directions": [
+        {
+          "subjectId": "mao",
+          "objectId": "tsubame",
+          "summary": "燕の苦手意識を知っており、無理をしないよう気遣う。",
+          "evidenceRefs": [
+            {
+              "id": "draft:dWSYuaOiKxk:480:5",
+              "fingerprint": "550f0c2da76a8fe6"
+            }
+          ]
+        },
+        {
+          "subjectId": "tsubame",
+          "objectId": "mao",
+          "summary": "苦手なことがあっても後輩のため一緒に対応しようとする。",
+          "evidenceRefs": [
+            {
+              "id": "draft:dWSYuaOiKxk:480:4",
+              "fingerprint": "193d0b253111c8c7"
+            },
+            {
+              "id": "draft:dWSYuaOiKxk:480:6",
+              "fingerprint": "18661efacb7e4b6e"
+            }
+          ]
+        },
+        {
+          "subjectId": "mao",
+          "objectId": "sumika",
+          "summary": "困っている後輩の話を聞き対応し、解決を喜ぶ。",
+          "evidenceRefs": [
+            {
+              "id": "draft:dWSYuaOiKxk:480:3",
+              "fingerprint": "4f649a49c15e6d61"
+            },
+            {
+              "id": "draft:dWSYuaOiKxk:480:8",
+              "fingerprint": "a975e3c25b4108ba"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "口論の有無とは別に、後輩の問題では協力し、麻央が燕の負担を気遣う。燕の苦手意識が解消したわけではない。",
+      "reviewNote": "虫の種類は麻央の推測であり、確認済みの種類ではない。",
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "kaigo-mao-leadership",
+      "videoId": "dWSYuaOiKxk",
+      "title": "寮長と副会長、それぞれの至らなさ",
+      "summary": "燕は麻央が寮長の仕事をきちんとこなしていると感心する。麻央はかつて先輩を手本に後輩を導こうとして失敗したことを振り返る。燕も副会長として至らなさを感じ、先輩や後輩に助けられてきたと語る。",
+      "characterIds": [
+        "mao",
+        "tsubame"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:dWSYuaOiKxk:540:0",
+          "fingerprint": "bc94be1fcbae4f6e"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:1",
+          "fingerprint": "5e07f9af1721723d"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:2",
+          "fingerprint": "39f103977560e9a8"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:3",
+          "fingerprint": "2f7e8b5a653768b7"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:4",
+          "fingerprint": "9824d70355bb75d9"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:5",
+          "fingerprint": "924faecb472de0ac"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:6",
+          "fingerprint": "d50c5f6c93c676c6"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:7",
+          "fingerprint": "8200b00c2815eda9"
+        }
+      ],
+      "directions": [
+        {
+          "subjectId": "tsubame",
+          "objectId": "mao",
+          "summary": "寮長としての働きに感心し、自分の副会長としての難しさを重ねる。",
+          "evidenceRefs": [
+            {
+              "id": "draft:dWSYuaOiKxk:540:1",
+              "fingerprint": "5e07f9af1721723d"
+            },
+            {
+              "id": "draft:dWSYuaOiKxk:540:5",
+              "fingerprint": "924faecb472de0ac"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "互いの役職の責任や悩みが共通する。この会話だけで両者の長期的な関係が変わったとは断定しない。",
+      "reviewNote": "",
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "kaigo-mao-dream",
+      "videoId": "dWSYuaOiKxk",
+      "title": "相手の夢を聞き、笑わずに受け止める",
+      "summary": "共同生活の最後の夜、麻央は組む相手をもっと知りたいからと、燕が目指すアイドル像を尋ねる。燕は子どもの頃に正義のヒーローに憧れたことを率直に話す。麻央はアイドルとして人の夢を笑うつもりはないと応じる。",
+      "characterIds": [
+        "mao",
+        "tsubame"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:dWSYuaOiKxk:540:8",
+          "fingerprint": "ac5b34fd78d65bd4"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:0",
+          "fingerprint": "cac81dc97c0b366e"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:1",
+          "fingerprint": "06e18fcae667cdee"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:3",
+          "fingerprint": "9356cabeeb519974"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:4",
+          "fingerprint": "da44eacd84be511a"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:5",
+          "fingerprint": "c4fe92665044ca31"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:6",
+          "fingerprint": "109cf896e8c71262"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:7",
+          "fingerprint": "9b71b398fbf5f73d"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:8",
+          "fingerprint": "6c72bfc311555add"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:10",
+          "fingerprint": "b28f05813ee4dd03"
+        }
+      ],
+      "directions": [
+        {
+          "subjectId": "mao",
+          "objectId": "tsubame",
+          "summary": "ユニットの相手として燕を知ろうとし、燕の夢を尊重すると伝える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:dWSYuaOiKxk:600:3",
+              "fingerprint": "9356cabeeb519974"
+            },
+            {
+              "id": "draft:dWSYuaOiKxk:600:5",
+              "fingerprint": "c4fe92665044ca31"
+            },
+            {
+              "id": "draft:dWSYuaOiKxk:600:7",
+              "fingerprint": "9b71b398fbf5f73d"
+            },
+            {
+              "id": "draft:dWSYuaOiKxk:600:10",
+              "fingerprint": "b28f05813ee4dd03"
+            }
+          ]
+        },
+        {
+          "subjectId": "tsubame",
+          "objectId": "mao",
+          "summary": "急な質問には戸惑うものの、ヒーローへの憧れを明かす。",
+          "evidenceRefs": [
+            {
+              "id": "draft:dWSYuaOiKxk:600:4",
+              "fingerprint": "da44eacd84be511a"
+            },
+            {
+              "id": "draft:dWSYuaOiKxk:600:6",
+              "fingerprint": "109cf896e8c71262"
+            },
+            {
+              "id": "draft:dWSYuaOiKxk:600:8",
+              "fingerprint": "6c72bfc311555add"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "当初の反発や勝負への意識に加え、相手の理想を聞いて受け止める場面が存在する。",
+      "reviewNote": "笑うか尋ねたとする候補は話者欄と要旨に矛盾があるため除外。",
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "kaigo-mao-coordination",
+      "videoId": "dWSYuaOiKxk",
+      "title": "共同生活の後、連携への手応え",
+      "summary": "プロデューサーは二人の連携に驚く。麻央は一週間同じ部屋で暮らしたことが理由だと説明する。続いてユニット名についてやり取りする。",
+      "characterIds": [
+        "mao",
+        "tsubame",
+        "producer"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:dWSYuaOiKxk:660:6",
+          "fingerprint": "ebdd6c5c47dd2698"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:660:7",
+          "fingerprint": "b149190237828ac9"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:660:8",
+          "fingerprint": "e60cbcf42c5fc1e2"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:660:9",
+          "fingerprint": "b933134855403be3"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:660:10",
+          "fingerprint": "3259f8fac9982ceb"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:660:12",
+          "fingerprint": "252fa3a6c8b1a43a"
+        }
+      ],
+      "directions": [
+        {
+          "subjectId": "mao",
+          "objectId": "producer",
+          "summary": "共同生活が連携につながったという受け止め方を伝える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:dWSYuaOiKxk:660:7",
+              "fingerprint": "b149190237828ac9"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "共同生活開始時の不安と異なり、終盤では連携が評価されている。ただし今後のすべての衝突が解消したとはいえない。",
+      "reviewNote": "ユニット名の原表記は再照合待ち。",
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "yearend-temari-kotone-failure",
+      "videoId": "YN9CA0t0X4g",
+      "title": "敗北を悔やむことねに、手毬が次の勝負を求める",
+      "summary": "選抜試験で落ち込むことねは努力しても結果が出なかったと悔しがる。手毬は気持ちを切り替えるよう促し、次のH.I.F.で力をつけたことねと競うことを楽しみにしていると伝える。自分が今回は別のライブを控えていることにも言及し、その自信にことねは自分に足りないものを考える。",
+      "characterIds": [
+        "kotone",
+        "temari"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:YN9CA0t0X4g:0:0",
+          "fingerprint": "523ce8c155df1a51"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:1",
+          "fingerprint": "73c85d497bffb32c"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:2",
+          "fingerprint": "e53adaf3655ff41d"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:3",
+          "fingerprint": "69d2398f24b77208"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:4",
+          "fingerprint": "c80c1acf70b6d7af"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:5",
+          "fingerprint": "fede25bab7691b77"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:6",
+          "fingerprint": "0494f820a513c290"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:7",
+          "fingerprint": "478509f8231b667e"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:8",
+          "fingerprint": "10b07cdfa8d910ed"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:9",
+          "fingerprint": "f88cefe7df76fe06"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:60:0",
+          "fingerprint": "a22214c448c0d50f"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:60:1",
+          "fingerprint": "982ed5cd68abec67"
+        }
+      ],
+      "directions": [
+        {
+          "subjectId": "temari",
+          "objectId": "kotone",
+          "summary": "落胆を続けることより次へ進むことを求め、実力を伸ばした相手と競いたいと伝える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:YN9CA0t0X4g:0:3",
+              "fingerprint": "69d2398f24b77208"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:0:6",
+              "fingerprint": "0494f820a513c290"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:0:7",
+              "fingerprint": "478509f8231b667e"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:60:0",
+              "fingerprint": "a22214c448c0d50f"
+            }
+          ]
+        },
+        {
+          "subjectId": "kotone",
+          "objectId": "temari",
+          "summary": "失敗への悔しさを打ち明け、手毬の自信を自分に足りないものと考える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:YN9CA0t0X4g:0:4",
+              "fingerprint": "c80c1acf70b6d7af"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:0:5",
+              "fingerprint": "fede25bab7691b77"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:60:1",
+              "fingerprint": "982ed5cd68abec67"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "厳しい言い方ながら、手毬は次の勝負の相手としてことねを見ている。ことねがその言葉をどう受け止めて成長したかは後の描写を要確認。",
+      "reviewNote": "",
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "yearend-kotone-misunderstanding",
+      "videoId": "YN9CA0t0X4g",
+      "title": "憧れの相手だからこそ、誘いに即答できない",
+      "summary": "手毬は星南からの誘いを断り続ける理由を尋ね、星南の力量も気持ちも本物なのではないかと指摘する。ことねは以前から星南に好意と憧れがあり、他のアイドルへのプロデュースにも嫉妬するほどだと打ち明ける。それでも自分の力で選抜試験を突破してから返事をしたかった。そこへ星南が現れ、拒絶するように聞こえた言葉に傷ついた様子を見せ、ことねが慌てる。",
+      "characterIds": [
+        "kotone",
+        "temari",
+        "sena"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:YN9CA0t0X4g:60:2",
+          "fingerprint": "5ef4dcaa8ae3c98a"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:60:3",
+          "fingerprint": "3aaf2d3beae89d3b"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:60:4",
+          "fingerprint": "b6fd8c7fc0761633"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:60:5",
+          "fingerprint": "2de4a7fb6272f249"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:60:6",
+          "fingerprint": "9b441d6bf24b74ac"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:120:0",
+          "fingerprint": "22e69e00a932b688"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:120:1",
+          "fingerprint": "d9d4453e5863fbfd"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:120:2",
+          "fingerprint": "363a16c7cc9a8fc5"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:120:3",
+          "fingerprint": "a68f26bff948711c"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:120:4",
+          "fingerprint": "46c65e1cf65d431c"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:120:5",
+          "fingerprint": "f60a881948eba9f2"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:120:6",
+          "fingerprint": "c874af6fc1dcc33d"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:120:7",
+          "fingerprint": "1551cf5746ebea9e"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:120:8",
+          "fingerprint": "c37a00d1ec35aef0"
+        }
+      ],
+      "directions": [
+        {
+          "subjectId": "temari",
+          "objectId": "kotone",
+          "summary": "星南の力量と誘いの真剣さを認め、断ることの理由を問い直す。",
+          "evidenceRefs": [
+            {
+              "id": "draft:YN9CA0t0X4g:60:2",
+              "fingerprint": "5ef4dcaa8ae3c98a"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:60:4",
+              "fingerprint": "b6fd8c7fc0761633"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:60:6",
+              "fingerprint": "9b441d6bf24b74ac"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:120:2",
+              "fingerprint": "363a16c7cc9a8fc5"
+            }
+          ]
+        },
+        {
+          "subjectId": "sena",
+          "objectId": "kotone",
+          "summary": "拒絶されたと受け取って驚きと落胆を表す。",
+          "evidenceRefs": [
+            {
+              "id": "draft:YN9CA0t0X4g:120:4",
+              "fingerprint": "46c65e1cf65d431c"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:120:6",
+              "fingerprint": "c874af6fc1dcc33d"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "ことねの本意と星南が聞き取った言葉の意味が食い違う。誘いを拒むことと、相手を嫌うことは同じではない。",
+      "reviewNote": "",
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "yearend-sena-kotone-conversation",
+      "videoId": "YN9CA0t0X4g",
+      "title": "本意を聞き直し、 H.I.F.を目指す約束へ",
+      "summary": "星南はことねのために予定を調整しており、才能を信じていると説明する。いったん落ち着いて拒絶の理由を尋ねると、ことねは星南をテレビで見てアイドルを志し、憧れて入学した過去を語る。声をかけてもらえた嬉しさと、星南の大切な時期を妨げたくない思い、自分の力でH.I.F.に出られるようになりたい願いを伝える。星南は負担になるという思い込みを否定し、今こそプロデューサーが必要と告げる。H.I.F.に向けた約束を提案され、ことねは頷く。",
+      "characterIds": [
+        "sena",
+        "kotone"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:YN9CA0t0X4g:660:5",
+          "fingerprint": "c07151d9fb7e68ed"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:660:6",
+          "fingerprint": "4d37a6982737799f"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:660:7",
+          "fingerprint": "ef5d782119f193e3"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:660:8",
+          "fingerprint": "87914f90d2578ff9"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:660:9",
+          "fingerprint": "5d9facdd74a855d4"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:720:0",
+          "fingerprint": "1e43d0bcfd29136d"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:720:1",
+          "fingerprint": "e6e5f2294108d753"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:720:2",
+          "fingerprint": "ccbd9e7e1849a282"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:720:3",
+          "fingerprint": "cb7880d62fa9df7e"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:720:4",
+          "fingerprint": "59e28d0e19b23be2"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:720:5",
+          "fingerprint": "db9036e205134b3a"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:780:0",
+          "fingerprint": "fbb1e9746e78327d"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:780:1",
+          "fingerprint": "0698da3baed49e30"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:780:2",
+          "fingerprint": "984a5cad5c8f2469"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:780:3",
+          "fingerprint": "1e0df2be5916225f"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:780:4",
+          "fingerprint": "4ee5fa821e05f120"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:780:5",
+          "fingerprint": "26cbb58d4549893e"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:0",
+          "fingerprint": "d5900e33568773d0"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:1",
+          "fingerprint": "3ee830ad420e6617"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:2",
+          "fingerprint": "bef40cae74f938b5"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:3",
+          "fingerprint": "b63b2ad24b359c47"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:4",
+          "fingerprint": "2c44048333012352"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:5",
+          "fingerprint": "f162a989e64f32a8"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:6",
+          "fingerprint": "85b3804bf6f65bd5"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:7",
+          "fingerprint": "4d5d2188365637fb"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:8",
+          "fingerprint": "51a5197ad757f31d"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:900:0",
+          "fingerprint": "051fc1034c24b0cc"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:900:1",
+          "fingerprint": "986bcec0291eabcb"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:900:2",
+          "fingerprint": "e08cf3af981d1f9a"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:900:3",
+          "fingerprint": "d1d699406df6b7de"
+        }
+      ],
+      "directions": [
+        {
+          "subjectId": "kotone",
+          "objectId": "sena",
+          "summary": "憧れから志した経緯、支えてもらう嬉しさ、同時に自力で立てるだけの実力を求める気持ちを明かす。",
+          "evidenceRefs": [
+            {
+              "id": "draft:YN9CA0t0X4g:720:3",
+              "fingerprint": "cb7880d62fa9df7e"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:720:4",
+              "fingerprint": "59e28d0e19b23be2"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:720:5",
+              "fingerprint": "db9036e205134b3a"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:780:2",
+              "fingerprint": "984a5cad5c8f2469"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:780:3",
+              "fingerprint": "1e0df2be5916225f"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:780:4",
+              "fingerprint": "4ee5fa821e05f120"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:780:5",
+              "fingerprint": "26cbb58d4549893e"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:840:0",
+              "fingerprint": "d5900e33568773d0"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:840:1",
+              "fingerprint": "3ee830ad420e6617"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:900:2",
+              "fingerprint": "e08cf3af981d1f9a"
+            }
+          ]
+        },
+        {
+          "subjectId": "sena",
+          "objectId": "kotone",
+          "summary": "潜在能力への期待と優先して時間を割く意思を示し、負担という思い込みを否定して今からの支援を申し出る。",
+          "evidenceRefs": [
+            {
+              "id": "draft:YN9CA0t0X4g:660:7",
+              "fingerprint": "ef5d782119f193e3"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:660:9",
+              "fingerprint": "5d9facdd74a855d4"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:720:0",
+              "fingerprint": "1e43d0bcfd29136d"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:720:1",
+              "fingerprint": "e6e5f2294108d753"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:720:2",
+              "fingerprint": "ccbd9e7e1849a282"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:840:2",
+              "fingerprint": "bef40cae74f938b5"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:840:4",
+              "fingerprint": "2c44048333012352"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:840:5",
+              "fingerprint": "f162a989e64f32a8"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:840:7",
+              "fingerprint": "4d5d2188365637fb"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:840:8",
+              "fingerprint": "51a5197ad757f31d"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:900:0",
+              "fingerprint": "051fc1034c24b0cc"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:900:1",
+              "fingerprint": "986bcec0291eabcb"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:900:3",
+              "fingerprint": "d1d699406df6b7de"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "すれ違いの理由を言葉にして、プロデュースと H.I.F.をめぐる約束へ移行した。４週間の条件の全内容やその達成はこの場面からは断定しない。",
+      "reviewNote": "周辺の副会長の発言は人物訂正待ちにつき採用しない。",
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "yearend-temari-graduation-dialogue",
+      "videoId": "YN9CA0t0X4g",
+      "title": "卒業を惜しむ手毬と、燕の対バンの提案",
+      "summary": "冬のH.I.F.の後、手毬と燕は互いに負けず嫌いなところを指摘する。手毬が燕の卒業が近いことを惜しみ、もっと一緒にレッスンしたかったと伝えると、燕は対バンを提案する。手毬は乗り気で返答する。",
+      "characterIds": [
+        "temari",
+        "tsubame"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:YN9CA0t0X4g:1140:2",
+          "fingerprint": "9f96c24825db5459"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:3",
+          "fingerprint": "199309ec62d4e889"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:4",
+          "fingerprint": "e01f310615c01c18"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:6",
+          "fingerprint": "5fd054694ca6e6e2"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:7",
+          "fingerprint": "e53e5ac7dcaa1cb5"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:8",
+          "fingerprint": "e0de33ef3be57626"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:9",
+          "fingerprint": "8cd11997a95157ac"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:10",
+          "fingerprint": "a9bf9e11442e3455"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:11",
+          "fingerprint": "fea917d4ec259a42"
+        }
+      ],
+      "directions": [
+        {
+          "subjectId": "temari",
+          "objectId": "tsubame",
+          "summary": "共に練習する時間が少なかったことを惜しみ、対バンの提案を喜ぶ。",
+          "evidenceRefs": [
+            {
+              "id": "draft:YN9CA0t0X4g:1140:4",
+              "fingerprint": "e01f310615c01c18"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:1140:8",
+              "fingerprint": "e0de33ef3be57626"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:1140:9",
+              "fingerprint": "8cd11997a95157ac"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:1140:11",
+              "fingerprint": "fea917d4ec259a42"
+            }
+          ]
+        },
+        {
+          "subjectId": "tsubame",
+          "objectId": "temari",
+          "summary": "負けず嫌いな共通点を指摘し、手毬の思いに対バンの提案で応える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:YN9CA0t0X4g:1140:2",
+              "fingerprint": "9f96c24825db5459"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:1140:3",
+              "fingerprint": "199309ec62d4e889"
+            },
+            {
+              "id": "draft:YN9CA0t0X4g:1140:10",
+              "fingerprint": "a9bf9e11442e3455"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "卒業を控えた心残りを言葉にし、今後も競う機会を提案する。対バンの実施は未確認。",
+      "reviewNote": "冬H.I.F.の勝敗理由をめぐる中間の発言は人物訂正待ちのため統合しない。",
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "perfume-lilja-sumika-invite",
+      "videoId": "qaJrhLL_dro",
+      "title": "最初に声をかけた清夏は別の企画へ",
+      "summary": "会長から呼ばれた理由を清夏に尋ねられ、リーリヤはリーダーを任されたことを伝えて一緒に参加しないかと誘う。清夏は驚きながらもすでに別企画に誘われており、打ち合わせに向かうと謝る。リーリヤは予定が合わないことに戸惑いつつ、次にどうするか考える。",
+      "characterIds": [
+        "lilja",
+        "sumika"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:qaJrhLL_dro:180:2",
+          "fingerprint": "0a8489becdeebcbe"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:180:3",
+          "fingerprint": "3619c1b5bef17285"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:180:4",
+          "fingerprint": "45dd1caa76942e65"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:180:5",
+          "fingerprint": "f918f692cd1a6735"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:180:6",
+          "fingerprint": "a4b15be5048ef884"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:180:7",
+          "fingerprint": "3ea2d06d402edcef"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:180:8",
+          "fingerprint": "63c9b48981a98761"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:180:9",
+          "fingerprint": "6fb67a9d133433bb"
+        }
+      ],
+      "directions": [
+        {
+          "subjectId": "lilja",
+          "objectId": "sumika",
+          "summary": "一緒に企画へ参加したいと声をかける。",
+          "evidenceRefs": [
+            {
+              "id": "draft:qaJrhLL_dro:180:3",
+              "fingerprint": "3619c1b5bef17285"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:180:5",
+              "fingerprint": "f918f692cd1a6735"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:180:8",
+              "fingerprint": "63c9b48981a98761"
+            }
+          ]
+        },
+        {
+          "subjectId": "sumika",
+          "objectId": "lilja",
+          "summary": "リーダーを任されたことを評価するが、別企画のため参加できないと説明する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:qaJrhLL_dro:180:2",
+              "fingerprint": "0a8489becdeebcbe"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:180:4",
+              "fingerprint": "45dd1caa76942e65"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:180:6",
+              "fingerprint": "a4b15be5048ef884"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:180:7",
+              "fingerprint": "3ea2d06d402edcef"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "参加できない理由は先約。清夏がリーリヤの誘いそのものを嫌がったとは読まない。",
+      "reviewNote": "この会話より前は依頼者名に矛盾があり、誰がどの言葉で任命したかは保留。",
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "perfume-saki-ume-cooperation",
+      "videoId": "qaJrhLL_dro",
+      "title": "競い合っていても、3人で成果を出すと決める",
+      "summary": "リーリヤが3人の香水企画に誘うと、咲季は仲が悪いわけではないが競い合っているから共演に抵抗があると説明する。リーリヤは過去の共演を挙げて問い直す。続く場面で佑芽もリーリヤの頼みならと応じ、咲季は3人で最善の成果を出そうという条件を示す。",
+      "characterIds": [
+        "lilja",
+        "saki",
+        "ume"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:qaJrhLL_dro:300:0",
+          "fingerprint": "8cbb115b72906c34"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:300:1",
+          "fingerprint": "9beb27dad4ec5c6c"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:300:2",
+          "fingerprint": "af30ca39999c2c94"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:300:3",
+          "fingerprint": "902fb43e0b61a440"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:300:4",
+          "fingerprint": "7584fe6cc7c47b55"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:300:5",
+          "fingerprint": "5e3c66560f520d41"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:300:6",
+          "fingerprint": "26c2a1e691d279df"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:300:7",
+          "fingerprint": "a2a66ffbb23a82c8"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:300:8",
+          "fingerprint": "6c2ff773bea70748"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:300:9",
+          "fingerprint": "ea2bb2b515c67c4f"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:300:10",
+          "fingerprint": "cc2625f9714790b2"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:300:11",
+          "fingerprint": "635ae06dfa73b1be"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:300:12",
+          "fingerprint": "e8170b77e15038e6"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:300:13",
+          "fingerprint": "bb24564d3b67192f"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:300:14",
+          "fingerprint": "2756a1f8e6503cf2"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:300:15",
+          "fingerprint": "70d4ee0dfab6e582"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:360:1",
+          "fingerprint": "adeef7052b16b8c1"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:360:3",
+          "fingerprint": "810f3b7df351690d"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:360:4",
+          "fingerprint": "d4a739756238fbc9"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:360:6",
+          "fingerprint": "1cb49c3fc29c9c0f"
+        }
+      ],
+      "directions": [
+        {
+          "subjectId": "lilja",
+          "objectId": "saki",
+          "summary": "参加を誘い、共演に抵抗を示す理由を尋ねて納得しようとする。",
+          "evidenceRefs": [
+            {
+              "id": "draft:qaJrhLL_dro:300:1",
+              "fingerprint": "9beb27dad4ec5c6c"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:300:3",
+              "fingerprint": "902fb43e0b61a440"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:300:5",
+              "fingerprint": "5e3c66560f520d41"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:300:8",
+              "fingerprint": "6c2ff773bea70748"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:300:10",
+              "fingerprint": "cc2625f9714790b2"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:300:12",
+              "fingerprint": "e8170b77e15038e6"
+            }
+          ]
+        },
+        {
+          "subjectId": "saki",
+          "objectId": "lilja",
+          "summary": "共演をためらう理由を仲の悪さではなく競争関係として説明する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:qaJrhLL_dro:300:9",
+              "fingerprint": "ea2bb2b515c67c4f"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:300:11",
+              "fingerprint": "635ae06dfa73b1be"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:300:13",
+              "fingerprint": "bb24564d3b67192f"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "競争上のためらいはあるが、リーリヤの企画で協力し成果を求めるという着地点が示される。",
+      "reviewNote": "競争相手についての一部の具体的な名前表記は再照合待ち。",
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "perfume-concept-dialogue",
+      "videoId": "qaJrhLL_dro",
+      "title": "一人で決めるのではなく、香りのイメージを共有する",
+      "summary": "香水の製品に加えCMのコンセプトを考える必要があると確認する。咲季は映像では香りが直接伝わらないため、見る人が想像できる表現が必要と説明し、悩むリーリヤに相談を促す。リーリヤはリーダーだから一人で抱える必要はないと考え直し、華やかさと甘さを生かす小悪魔風のアイデアを話す。香水で衣装が変わる演出や夜のセットなども話し合い、メーカーに案を伝えることになる。",
+      "characterIds": [
+        "saki",
+        "lilja"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:qaJrhLL_dro:600:3",
+          "fingerprint": "3c54ebfa0d55e242"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:600:4",
+          "fingerprint": "ae462f2ba8db56c4"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:600:5",
+          "fingerprint": "10c8cab294ebb643"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:600:6",
+          "fingerprint": "3a3a42ac403e87b5"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:660:0",
+          "fingerprint": "4ba04e9eb3434940"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:660:2",
+          "fingerprint": "c630c435021c1c46"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:660:3",
+          "fingerprint": "b3fbbb473b889bc7"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:660:4",
+          "fingerprint": "506471cd16b6bd8f"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:660:5",
+          "fingerprint": "8423e4d410c6d9aa"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:660:6",
+          "fingerprint": "f12f49057592248e"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:660:7",
+          "fingerprint": "be929034eab3b928"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:720:0",
+          "fingerprint": "bc51a4af92bfd7c6"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:720:1",
+          "fingerprint": "95263a7df69e29bf"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:720:2",
+          "fingerprint": "482072aa091aec03"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:720:7",
+          "fingerprint": "614bef3b85ff5548"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:720:8",
+          "fingerprint": "3cc6fcff26bfdb32"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:720:9",
+          "fingerprint": "8f9541c82181e7c2"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:720:10",
+          "fingerprint": "01abc3b1473c2472"
+        }
+      ],
+      "directions": [
+        {
+          "subjectId": "saki",
+          "objectId": "lilja",
+          "summary": "制作上の課題を説明し、相談して案を共有できるよう促す。",
+          "evidenceRefs": [
+            {
+              "id": "draft:qaJrhLL_dro:600:3",
+              "fingerprint": "3c54ebfa0d55e242"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:600:5",
+              "fingerprint": "10c8cab294ebb643"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:600:6",
+              "fingerprint": "3a3a42ac403e87b5"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:660:3",
+              "fingerprint": "b3fbbb473b889bc7"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:660:7",
+              "fingerprint": "be929034eab3b928"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:720:1",
+              "fingerprint": "95263a7df69e29bf"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:720:7",
+              "fingerprint": "614bef3b85ff5548"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:720:9",
+              "fingerprint": "8f9541c82181e7c2"
+            }
+          ]
+        },
+        {
+          "subjectId": "lilja",
+          "objectId": "saki",
+          "summary": "一人で考え込む必要はないと捉え直し、香りを伝える具体案を提示する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:qaJrhLL_dro:600:4",
+              "fingerprint": "ae462f2ba8db56c4"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:660:4",
+              "fingerprint": "506471cd16b6bd8f"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:720:0",
+              "fingerprint": "bc51a4af92bfd7c6"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:720:2",
+              "fingerprint": "482072aa091aec03"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:720:8",
+              "fingerprint": "3cc6fcff26bfdb32"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:720:10",
+              "fingerprint": "01abc3b1473c2472"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "リーリヤのリーダーとしての考え方が、一人で悩む状態からメンバーとの相談へ変化する。",
+      "reviewNote": "一部の話者・呼称が不整合な候補は除外した。",
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "perfume-lilja-acting",
+      "videoId": "qaJrhLL_dro",
+      "title": "コスプレの経験を演技のヒントにする",
+      "summary": "撮影中、練習してきたリーリヤは小悪魔らしい表現をうまくつかめず、咲季の演技に感心して助言を頼む。咲季はリーリヤのコスプレという趣味をヒントに、キャラクターを演じる方法を提案する。趣味を口にされてリーリヤは慌てるが、撮影でも役になりきる方法を試そうとする。",
+      "characterIds": [
+        "lilja",
+        "saki"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:qaJrhLL_dro:900:2",
+          "fingerprint": "e7ac735107cfb25f"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:900:4",
+          "fingerprint": "6f330981cc182235"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:900:5",
+          "fingerprint": "559089ed321161e5"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:900:6",
+          "fingerprint": "b755d859869de7a1"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:900:7",
+          "fingerprint": "c85500e4d52bc18e"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:900:9",
+          "fingerprint": "983f076d1a56294f"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:900:10",
+          "fingerprint": "20fd62263838ea8e"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:900:11",
+          "fingerprint": "ef0c302c89887608"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:960:0",
+          "fingerprint": "ad54827c8bb2d568"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:960:1",
+          "fingerprint": "a62869487ddc2b94"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:960:2",
+          "fingerprint": "8f2fb247c288f4ec"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:960:3",
+          "fingerprint": "1e8af4f7ab2066ea"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:960:4",
+          "fingerprint": "f1046eae63d7a3bf"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:960:5",
+          "fingerprint": "a11fbe098e4bf3a9"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:960:6",
+          "fingerprint": "b4a30cae36c46448"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:960:7",
+          "fingerprint": "8eb254d22f54ea67"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:960:8",
+          "fingerprint": "f8a9ac10b41095fb"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1020:1",
+          "fingerprint": "1b5714cc04cf6b69"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1020:2",
+          "fingerprint": "6db02f9b19f68ce9"
+        }
+      ],
+      "directions": [
+        {
+          "subjectId": "lilja",
+          "objectId": "saki",
+          "summary": "演技の課題を伝え、上手に演じる咲季にコツを尋ねる。",
+          "evidenceRefs": [
+            {
+              "id": "draft:qaJrhLL_dro:900:9",
+              "fingerprint": "983f076d1a56294f"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:900:11",
+              "fingerprint": "ef0c302c89887608"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:960:1",
+              "fingerprint": "a62869487ddc2b94"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:960:2",
+              "fingerprint": "8f2fb247c288f4ec"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:960:4",
+              "fingerprint": "f1046eae63d7a3bf"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:960:6",
+              "fingerprint": "b4a30cae36c46448"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:1020:1",
+              "fingerprint": "1b5714cc04cf6b69"
+            }
+          ]
+        },
+        {
+          "subjectId": "saki",
+          "objectId": "lilja",
+          "summary": "趣味のコスプレで培った役の表現を撮影に取り入れるよう提案する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:qaJrhLL_dro:900:10",
+              "fingerprint": "20fd62263838ea8e"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:960:3",
+              "fingerprint": "1e8af4f7ab2066ea"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:960:5",
+              "fingerprint": "a11fbe098e4bf3a9"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:960:7",
+              "fingerprint": "8eb254d22f54ea67"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:960:8",
+              "fingerprint": "f8a9ac10b41095fb"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "リーリヤは他者に頼って自分の経験を役に生かす方法を試す。後の成功の程度まではここで確定しない。",
+      "reviewNote": "",
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "perfume-leadership-aftermath",
+      "videoId": "qaJrhLL_dro",
+      "title": "頼りなかったという自己評価と、メンバーの感謝",
+      "summary": "撮影後、リーリヤはリーダーとして頼りなかったと振り返る。咲季は良いCMにできたと否定し、リーリヤの助言が頼りになったと感謝を伝える。リーリヤは二人が支えてくれたおかげだと返す。",
+      "characterIds": [
+        "lilja",
+        "saki",
+        "ume"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:qaJrhLL_dro:1260:0",
+          "fingerprint": "78b3d41885254fda"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1260:1",
+          "fingerprint": "fb086ae1d9344e74"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1260:2",
+          "fingerprint": "3168730bd6456a4e"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1260:3",
+          "fingerprint": "98716533b457228a"
+        }
+      ],
+      "directions": [
+        {
+          "subjectId": "saki",
+          "objectId": "lilja",
+          "summary": "リーダーとしての働きとアドバイスを評価し、感謝する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:qaJrhLL_dro:1260:1",
+              "fingerprint": "fb086ae1d9344e74"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:1260:2",
+              "fingerprint": "3168730bd6456a4e"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "リーダー本人の自己評価とメンバーの評価に差がある。協働を通じた役割への理解が見える。",
+      "reviewNote": "未取得の撮影区間について具体的な成功内容は補完しない。",
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "perfume-lilja-preference",
+      "videoId": "qaJrhLL_dro",
+      "title": "リーリヤが清夏に感じる魅力",
+      "summary": "好きな人物のタイプについて、リーリヤは清夏が好きだと答える。普段はしっかりしているのに少し抜けた面があるというギャップや、強がりながら困ったときに助けてくれるところを魅力として語る。咲季も清夏にそういう面があると同意し、リーリヤの好みを肯定する。リーリヤは咲季にも似た面があると返す。",
+      "characterIds": [
+        "lilja",
+        "sumika",
+        "saki"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:qaJrhLL_dro:1380:2",
+          "fingerprint": "bc029f00800830ba"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1380:3",
+          "fingerprint": "78a8b12d7ff5036c"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1380:4",
+          "fingerprint": "6703c3c6d159d6cf"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1380:5",
+          "fingerprint": "da982607027d1103"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1380:6",
+          "fingerprint": "988aacbb437d14b4"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1380:7",
+          "fingerprint": "19c9cd0717647545"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1380:8",
+          "fingerprint": "036b6d4fd3125a5f"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1380:9",
+          "fingerprint": "cdc88ac96b514fe5"
+        }
+      ],
+      "directions": [
+        {
+          "subjectId": "lilja",
+          "objectId": "sumika",
+          "summary": "清夏の普段とのギャップと、困ったときに助ける姿勢に魅力を感じると語る。",
+          "evidenceRefs": [
+            {
+              "id": "draft:qaJrhLL_dro:1380:2",
+              "fingerprint": "bc029f00800830ba"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:1380:3",
+              "fingerprint": "78a8b12d7ff5036c"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:1380:4",
+              "fingerprint": "6703c3c6d159d6cf"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:1380:6",
+              "fingerprint": "988aacbb437d14b4"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:1380:7",
+              "fingerprint": "19c9cd0717647545"
+            }
+          ]
+        },
+        {
+          "subjectId": "saki",
+          "objectId": "lilja",
+          "summary": "リーリヤが話す清夏の特徴に同意し、その好みを肯定する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:qaJrhLL_dro:1380:5",
+              "fingerprint": "da982607027d1103"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:1380:8",
+              "fingerprint": "036b6d4fd3125a5f"
+            }
+          ]
+        },
+        {
+          "subjectId": "lilja",
+          "objectId": "saki",
+          "summary": "咲季にも同様の面があると返す。",
+          "evidenceRefs": [
+            {
+              "id": "draft:qaJrhLL_dro:1380:9",
+              "fingerprint": "cdc88ac96b514fe5"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "リーリヤの明示的な好みと清夏についての評価が分かる。ただし清夏本人の気持ちや恋愛関係を示す場面ではない。",
+      "reviewNote": "前段の一部に話者不整合があり、好みを尋ねた発言の正確な順序は保留。",
+      "reviewStatus": "candidate",
+      "updatedAt": "2026-12-29"
     }
   ],
   "manualConversations": [
@@ -2393,5 +6386,17 @@
       "reviewStatus": "candidate",
       "updatedAt": "2026-12-28"
     }
-  ]
+  ],
+  "processedSources": {
+    "9QlWh1X9F0U": "1c6b9cc15786d5ea77464a5d8d1f4595852d1c35c4b749ca1bd67aed284beaac",
+    "dWSYuaOiKxk": "03a6715cac1e400e1f34798ba17e68921676512013522592c3ec6e13b58723ee",
+    "YN9CA0t0X4g": "b9d91ccc9a34fd48939e2c1c2e420267d25ead2ed1c52ba3a17df81e1bbaa980",
+    "qaJrhLL_dro": "bab936d13a7ca2be964e71c98e3de64e7f7a8c43039b726697f24812f24079dc"
+  },
+  "conversationProcessedSources": {
+    "9QlWh1X9F0U": "1c6b9cc15786d5ea77464a5d8d1f4595852d1c35c4b749ca1bd67aed284beaac",
+    "dWSYuaOiKxk": "03a6715cac1e400e1f34798ba17e68921676512013522592c3ec6e13b58723ee",
+    "YN9CA0t0X4g": "b9d91ccc9a34fd48939e2c1c2e420267d25ead2ed1c52ba3a17df81e1bbaa980",
+    "qaJrhLL_dro": "bab936d13a7ca2be964e71c98e3de64e7f7a8c43039b726697f24812f24079dc"
+  }
 }
