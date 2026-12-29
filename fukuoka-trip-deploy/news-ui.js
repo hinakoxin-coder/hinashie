@@ -81,7 +81,7 @@ if(info){
  // Editorial publication notices are derived from the article catalog, never duplicated by hand.
  fetch('editorial/articles.json',{cache:'no-cache'}).then(response=>{if(!response.ok)throw Error('Article catalog unavailable');return response.json();}).then(catalog=>{
   if(!Array.isArray(catalog.articles))return;
-  const notices=catalog.articles.filter(a=>a.id&&a.title&&/^\\d{4}-\\d{2}-\\d{2}$/.test(a.publishedAt||'')).map(a=>({
+  const notices=catalog.articles.filter(a=>a.id&&a.title&&/^\d{4}-\d{2}-\d{2}$/.test(a.publishedAt||'')).map(a=>({
    date:a.publishedAt,category:'記事',title:'【記事公開】'+a.title,
    url:'editorial-article.html?id='+encodeURIComponent(a.id),
    eventDetail:a.summary||'',articleId:a.id
