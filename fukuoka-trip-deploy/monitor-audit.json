@@ -1238,7 +1238,9 @@
         "ayaka"
       ],
       "url": "https://sp.ch.nicovideo.jp/voicegarage/blomaga/ar2241361",
-      "reason": "公式告知ページ取得失敗。公式チケット・番組告知の再確認"
+      "reason": "開催情報確認・掲載済み。受付の未確認枠・公式直接ページは引き続き確認。",
+      "status": "partial",
+      "eventId": "voicegarage-quartet4-20270228"
     },
     {
       "date": "2027-02-14",
@@ -1261,7 +1263,9 @@
         "reina"
       ],
       "url": "https://nicochannel.jp/okazuradio/articles/news/ard7Cm5bV6pNrxNQwdP6Hosc",
-      "reason": "公式告知ページ取得失敗。部別出演確認が必要"
+      "reason": "開催情報確認・掲載済み。受付の未確認枠・公式直接ページは引き続き確認。",
+      "status": "partial",
+      "eventId": "okazu-banquet-20270321-day"
     },
     {
       "date": "2027-01-10",
@@ -1662,6 +1666,78 @@
         "url": "https://ameblo.jp/bigbridge-company/entry-12984401316.html",
         "status": "partial",
         "reason": "変更後の販売締切が未確認"
+      },
+      {
+        "eventId": "hagoromo-calendar-kana-2027-event",
+        "date": "2027-02-14",
+        "title": "花岩香奈 2027年4月始まりカレンダー 発売記念イベント",
+        "url": "https://x.com/hagoromo_cl/status/2137459424918901093",
+        "status": "pending",
+        "reason": "東京都内で開催。会場・時刻・イベント参加受付は後日発表。／各受付の追加枠・未確認日程は継続確認"
+      },
+      {
+        "eventId": "hagoromo-calendar-miya-2027-event",
+        "date": "2027-02-20",
+        "title": "湊みや 2027年4月始まりカレンダー 発売記念イベント",
+        "url": "https://x.com/hagoromo_cl/status/2137458805604851883",
+        "status": "pending",
+        "reason": "東京都内で開催。会場・時刻・イベント参加受付は後日発表。／各受付の追加枠・未確認日程は継続確認"
+      },
+      {
+        "eventId": "voicegarage-quartet4-20270228",
+        "date": "2027-02-28",
+        "title": "飯田ヒカル・川村玲奈・花岩香奈・村田綾香のクアドロプル・カルテッド4〜おばあちゃんになるまで一緒〜",
+        "url": "https://sp.ch.nicovideo.jp/voicegarage/blomaga/ar2241361",
+        "status": "partial",
+        "reason": "浜離宮朝日ホール 小ホール。昼14:00、夜17:30開演。各6,900円。／各受付の追加枠・未確認日程は継続確認"
+      },
+      {
+        "eventId": "seigura-seminar-20270213",
+        "date": "2027-02-13",
+        "title": "天音ゆかり出演 声グラゼミナール ～業界のいろは学びまSHOW～ 第三弾",
+        "url": "https://seigura.com/news/180577/",
+        "status": "partial",
+        "reason": "全電通労働会館。昼14:00・夜17:30開演。7,000円。公式記事タイトル・本文は2/13、詳細欄の1/8表記は受付開始日と一致するため念のため開催日再確認中。／各受付の追加枠・未確認日程は継続確認"
+      },
+      {
+        "eventId": "nao-taipei-20270116",
+        "date": "2027-01-16",
+        "title": "小鹿なお FanMeeting in Taipei 2027",
+        "url": "https://www.imenterprise.jp/info.php?id=7",
+        "status": "partial",
+        "reason": "CLAPPER STUDIO（台湾・台北）。現地14:30開場、15:00開演（JST16:00）。VIPはサイン色紙お渡し会。／各受付の追加枠・未確認日程は継続確認"
+      },
+      {
+        "eventId": "ayane-taipei-20270130",
+        "date": "2027-01-30",
+        "title": "松田彩音 2027台北国際動漫節 トークショー＆サイン会",
+        "url": "https://x.com/Matsuda_Ayane7/status/2131322034349371555",
+        "status": "partial",
+        "reason": "台湾・ICHIBAN JAPAN 日本館。告知後に時刻変更・VIP追加販売の報道あり、主催原文の更新確認待ち。／各受付の追加枠・未確認日程は継続確認"
+      },
+      {
+        "eventId": "kotobatoba-kobe-20270410",
+        "date": "2027-04-10",
+        "title": "伊藤舞音・七瀬つむぎ ゲスト出演「ことばとば」神戸",
+        "url": "https://threclo-hiragana.com/2026/11/04/20270410/",
+        "status": "partial",
+        "reason": "神戸ポートオアシス多目的ホール。トークショー・おたのしみ会。／各受付の追加枠・未確認日程は継続確認"
+      },
+      {
+        "eventId": "okazu-banquet-20270321-day",
+        "date": "2027-03-21",
+        "title": "伊藤舞音・浅見香月『OKAZU BANQUET ～３食おかづ付き！』ゲスト川村玲奈 1・2食目",
+        "url": "https://nicochannel.jp/okazuradio/articles/news/ard7Cm5bV6pNrxNQwdP6Hosc",
+        "status": "partial",
+        "reason": "歌舞伎町劇場。1、2食目は川村玲奈ゲスト。／各受付の追加枠・未確認日程は継続確認"
+      },
+      {
+        "eventId": "okazu-banquet-20270321-night",
+        "date": "2027-03-21",
+        "title": "伊藤舞音・浅見香月『OKAZU BANQUET ～３食おかづ付き！』3食目",
+        "url": "https://nicochannel.jp/okazuradio/articles/news/ard7Cm5bV6pNrxNQwdP6Hosc",
+        "status": "partial",
+        "reason": "3食目は伊藤舞音・浅見香月のみ。特典会付き券あり。／各受付の追加枠・未確認日程は継続確認"
       }
     ],
     "roundsMissingDates": [
@@ -1700,6 +1776,72 @@
         "title": "安倍彩野夏・伊藤舞音 朗読劇『遠くで水の音がする』チケット再販売",
         "url": "https://ameblo.jp/bigbridge-company/entry-12984401316.html",
         "reason": "変更後の販売締切が未確認"
+      },
+      {
+        "id": "hagoromo-kana-photo",
+        "title": "花岩香奈 カレンダー 限定生写真付き 抽選特典予約",
+        "url": "https://x.com/hagoromo_cl/status/2137459424918901093",
+        "reason": "開始または締切が未確認。次回公式販売情報に照合。"
+      },
+      {
+        "id": "hagoromo-kana-card",
+        "title": "花岩香奈 カレンダー チェキ風カード付き 抽選特典予約",
+        "url": "https://x.com/hagoromo_cl/status/2137459424918901093",
+        "reason": "開始または締切が未確認。次回公式販売情報に照合。"
+      },
+      {
+        "id": "hagoromo-miya-photo",
+        "title": "湊みや カレンダー 限定生写真付き 抽選特典予約",
+        "url": "https://x.com/hagoromo_cl/status/2137458805604851883",
+        "reason": "開始または締切が未確認。次回公式販売情報に照合。"
+      },
+      {
+        "id": "hagoromo-miya-card",
+        "title": "湊みや カレンダー チェキ風カード付き 抽選特典予約",
+        "url": "https://x.com/hagoromo_cl/status/2137458805604851883",
+        "reason": "開始または締切が未確認。次回公式販売情報に照合。"
+      },
+      {
+        "id": "quartet4-general",
+        "title": "飯田ヒカル・川村玲奈・花岩香奈・村田綾香のクアドロプル・カルテッド4 一般先着販売",
+        "url": "https://sp.ch.nicovideo.jp/voicegarage/blomaga/ar2241361",
+        "reason": "開始または締切が未確認。次回公式販売情報に照合。"
+      },
+      {
+        "id": "quartet4-last",
+        "title": "飯田ヒカル・川村玲奈・花岩香奈・村田綾香のクアドロプル・カルテッド4 直前・当日先着販売",
+        "url": "https://sp.ch.nicovideo.jp/voicegarage/blomaga/ar2241361",
+        "reason": "開始または締切が未確認。次回公式販売情報に照合。"
+      },
+      {
+        "id": "quartet4-vip",
+        "title": "飯田ヒカル・川村玲奈・花岩香奈・村田綾香のクアドロプル・カルテッド4 VIPチケット申請",
+        "url": "https://sp.ch.nicovideo.jp/voicegarage/blomaga/ar2241361",
+        "reason": "開始または締切が未確認。次回公式販売情報に照合。"
+      },
+      {
+        "id": "mashiro-konoyubi-retail",
+        "title": "陽高真白 コノユビトマレ 予約販売",
+        "url": "https://www.sma.co.jp/s/sma/news/detail/115589",
+        "reason": "開始または締切が未確認。次回公式販売情報に照合。"
+      },
+      {
+        "id": "nao-taipei-sale",
+        "title": "小鹿なお 台北ファンミーティング チケット販売",
+        "url": "https://ticketplus.com.tw/activity/6beaf3aaa97e2413c75978b4c424a0e4",
+        "reason": "開始または締切が未確認。次回公式販売情報に照合。"
+      },
+      {
+        "id": "ayane-taipei-sale",
+        "title": "松田彩音 台北国際動漫節 チケット販売",
+        "url": "https://x.com/Matsuda_Ayane7/status/2131322034349371555",
+        "reason": "開始または締切が未確認。次回公式販売情報に照合。"
+      },
+      {
+        "id": "kotobatoba-kobe-general",
+        "title": "伊藤舞音・七瀬つむぎ ことばとば 神戸 一般先着",
+        "url": "https://x.com/threclohiragana/status/2133502482034704533",
+        "reason": "開始または締切が未確認。次回公式販売情報に照合。"
       }
     ],
     "discoveryLeads": [
@@ -1746,5 +1888,155 @@
       }
     ],
     "addedRegistrationId": "bbc-mizuoto-resale"
+  },
+  "dailyFollowup20261229": {
+    "checkedOn": "2026-12-29",
+    "scope": "16名の氏名＋X、イベント・チケット、ラジオ・配信検索を実施。新規・不足情報の集中照合。",
+    "actors": [
+      {
+        "id": "aoi",
+        "name": "長月あおい",
+        "xIndex": "検索実施（直接X未取得）",
+        "eventIndex": "検索実施（全ページ未巡回）",
+        "radioIndex": "検索実施（全番組の個別配信確認は未完）",
+        "added": 0
+      },
+      {
+        "id": "nao",
+        "name": "小鹿なお",
+        "xIndex": "検索実施（直接X未取得）",
+        "eventIndex": "検索実施（全ページ未巡回）",
+        "radioIndex": "検索実施（全番組の個別配信確認は未完）",
+        "added": 4
+      },
+      {
+        "id": "hikaru",
+        "name": "飯田ヒカル",
+        "xIndex": "検索実施（直接X未取得）",
+        "eventIndex": "検索実施（全ページ未巡回）",
+        "radioIndex": "検索実施（全番組の個別配信確認は未完）",
+        "added": 8
+      },
+      {
+        "id": "reina",
+        "name": "川村玲奈",
+        "xIndex": "検索実施（直接X未取得）",
+        "eventIndex": "検索実施（全ページ未巡回）",
+        "radioIndex": "検索実施（全番組の個別配信確認は未完）",
+        "added": 11
+      },
+      {
+        "id": "yuri",
+        "name": "薄井友里",
+        "xIndex": "検索実施（直接X未取得）",
+        "eventIndex": "検索実施（全ページ未巡回）",
+        "radioIndex": "検索実施（全番組の個別配信確認は未完）",
+        "added": 1
+      },
+      {
+        "id": "kana",
+        "name": "花岩香奈",
+        "xIndex": "検索実施（直接X未取得）",
+        "eventIndex": "検索実施（全ページ未巡回）",
+        "radioIndex": "検索実施（全番組の個別配信確認は未完）",
+        "added": 12
+      },
+      {
+        "id": "miya",
+        "name": "湊みや",
+        "xIndex": "検索実施（直接X未取得）",
+        "eventIndex": "検索実施（全ページ未巡回）",
+        "radioIndex": "検索実施（全番組の個別配信確認は未完）",
+        "added": 5
+      },
+      {
+        "id": "mao",
+        "name": "伊藤舞音",
+        "xIndex": "検索実施（直接X未取得）",
+        "eventIndex": "検索実施（全ページ未巡回）",
+        "radioIndex": "検索実施（全番組の個別配信確認は未完）",
+        "added": 7
+      },
+      {
+        "id": "ayane",
+        "name": "松田彩音",
+        "xIndex": "検索実施（直接X未取得）",
+        "eventIndex": "検索実施（全ページ未巡回）",
+        "radioIndex": "検索実施（全番組の個別配信確認は未完）",
+        "added": 2
+      },
+      {
+        "id": "tsumugi",
+        "name": "七瀬つむぎ",
+        "xIndex": "検索実施（直接X未取得）",
+        "eventIndex": "検索実施（全ページ未巡回）",
+        "radioIndex": "検索実施（全番組の個別配信確認は未完）",
+        "added": 4
+      },
+      {
+        "id": "mashiro",
+        "name": "陽高真白",
+        "xIndex": "検索実施（直接X未取得）",
+        "eventIndex": "検索実施（全ページ未巡回）",
+        "radioIndex": "検索実施（全番組の個別配信確認は未完）",
+        "added": 3
+      },
+      {
+        "id": "non",
+        "name": "春咲暖",
+        "xIndex": "検索実施（直接X未取得）",
+        "eventIndex": "検索実施（全ページ未巡回）",
+        "radioIndex": "検索実施（全番組の個別配信確認は未完）",
+        "added": 1
+      },
+      {
+        "id": "yukari",
+        "name": "天音ゆかり",
+        "xIndex": "検索実施（直接X未取得）",
+        "eventIndex": "検索実施（全ページ未巡回）",
+        "radioIndex": "検索実施（全番組の個別配信確認は未完）",
+        "added": 3
+      },
+      {
+        "id": "sayaka",
+        "name": "安倍彩野夏",
+        "xIndex": "検索実施（直接X未取得）",
+        "eventIndex": "検索実施（全ページ未巡回）",
+        "radioIndex": "検索実施（全番組の個別配信確認は未完）",
+        "added": 0
+      },
+      {
+        "id": "kazuki",
+        "name": "浅見香月",
+        "xIndex": "検索実施（直接X未取得）",
+        "eventIndex": "検索実施（全ページ未巡回）",
+        "radioIndex": "検索実施（全番組の個別配信確認は未完）",
+        "added": 3
+      },
+      {
+        "id": "ayaka",
+        "name": "村田綾香",
+        "xIndex": "検索実施（直接X未取得）",
+        "eventIndex": "検索実施（全ページ未巡回）",
+        "radioIndex": "検索実施（全番組の個別配信確認は未完）",
+        "added": 8
+      }
+    ],
+    "recordsAdded": 37,
+    "corrected": [
+      "長月あおいのOne and Only 第40回配信"
+    ],
+    "sourceCount": 21,
+    "remaining": "機械巡回185 source（changed53、failed33、deferred_ai37）、218 pending。全候補の照合、イベント索引全ページと個別番組、直接Xは未完。新規確認済み分を先行反映。",
+    "machineRun": {
+      "date": "2026-12-29",
+      "sources": 185,
+      "changed": 53,
+      "failed": 33,
+      "deferred_ai": 37,
+      "pending": 218
+    },
+    "paidCreditsUsed": 0,
+    "sourceLimit": "X等直接取得不可の告知は公式発信の索引と公式転載照合。松田彩音の開催時間変更・追加販売は公式直接確認待ち。声グラゼミ詳細欄の日付不一致は保留。"
   }
 }
