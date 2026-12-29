@@ -58,7 +58,7 @@ const formatDate=s=>String(s).replaceAll('-','.');
 const info=document.querySelector('[data-info-list]');
 const infoFilter=document.querySelector('[data-info-filter]');
 if(info){
- const items=data.filter(x=>!x.scheduleOnly).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ let items=data.filter(x=>!x.scheduleOnly).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
  const isHome=document.body.classList.contains('home-page');
  let activeCategory='all',activeInfoCast=[];
  const renderInfo=()=>{
@@ -78,6 +78,23 @@ if(info){
  }
  mountCastFilter(document.querySelector('[data-info-cast-filter]'),id=>{activeInfoCast=id;renderInfo()});
  renderInfo();
+ // Editorial publication notices are derived from the article catalog, never duplicated by hand.
+ fetch('editorial/articles.json',{cache:'no-cache'}).then(response=>{if(!response.ok)throw Error('Article catalog unavailable');return response.json();}).then(catalog=>{
+  if(!Array.isArray(catalog.articles))return;
+  const notices=catalog.articles.filter(a=>a.id&&a.title&&/^\\d{4}-\\d{2}-\\d{2}$/.test(a.publishedAt||'')).map(a=>({
+   date:a.publishedAt,category:'記事',title:'【記事公開】'+a.title,
+   url:'editorial-article.html?id='+encodeURIComponent(a.id),
+   eventDetail:a.summary||'',articleId:a.id
+  }));
+  items=[...data.filter(x=>!x.scheduleOnly),...notices].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  if(infoFilter&&!isHome){
+   const current=[...infoFilter.querySelectorAll('[data-info-category]')].map(x=>x.dataset.infoCategory);
+   for(const category of [...new Set(notices.map(x=>x.category))])if(!current.includes(category)){
+    const b=document.createElement('button');b.type='button';b.className='info-filter-button';b.dataset.infoCategory=category;b.setAttribute('aria-pressed','false');b.textContent=category;infoFilter.append(b);
+   }
+  }
+  renderInfo();
+ }).catch(error=>console.warn('Editorial news unavailable:',error));
 }
 function rangeLabel(x){if(x._registrationPhase){const r=x._range;return registrationDate(r,x._registrationPhase==="締切"?"end":"start")}const start=`${formatDate(x.eventDate)}${x.eventTime?' '+(x.eventTimeLabel||x.eventTime):''}`;if(x._range){const r=x._range;return `${start} ｜ 期間：${formatDate(r.eventDate)}〜${formatDate(r.eventEndDate)}`}return x.eventEndDate?`${start} 〜 ${formatDate(x.eventEndDate)}${x.eventEndTime?' '+x.eventEndTime:''}`:start}
 function avatarMarkup(p,character=false){
