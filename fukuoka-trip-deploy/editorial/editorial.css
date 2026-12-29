@@ -119,3 +119,7 @@ body.editorial-page{background:#f7f8fb;color:#192842;font-family:"Noto Sans JP",
 .ed-person-avatar-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 .ed-avatar-loaded .ed-person-avatar-image{opacity:1}
 @media(max-width:600px){.ed-person-avatar{flex-basis:46px;width:46px;height:46px}}
+
+.ed-published{display:block;margin:12px 0 20px;font-size:.87rem;font-weight:800;color:#637187;letter-spacing:.04em}
+.ed-card-date{display:block;margin:8px 26px 0;color:#748196;font-size:.82rem;font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.ed-card-date{margin-left:20px;margin-right:20px}}
