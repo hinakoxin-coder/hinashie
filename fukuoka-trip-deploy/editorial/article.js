@@ -20,6 +20,32 @@ function renderCastAge(host,article){
  function draw(){tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));const q=search.value.trim().toLocaleLowerCase('ja');const people=article.people.filter(p=>(filter==='all'||p.status===filter)&&[p.name,p.basis,p.birthday].join(' ').toLocaleLowerCase('ja').includes(q));results.textContent=people.length+' / '+article.people.length+'名を表示';area.replaceChildren();if(!people.length){area.append(make('p','ed-age-empty','条件に一致する声優はいません。'));return;}if(mode==='age'){people.sort((a,b)=>(ageAt(a.birthDate,asOf)??-1)-(ageAt(b.birthDate,asOf)??-1)||a.name.localeCompare(b.name,'ja'));for(const p of people)area.append(personCard(p));}else{const years=[...new Set(people.map(p=>p.year))].sort((a,b)=>b-a);for(const year of years){const section=make('section','ed-age-year');const title=make('h2','ed-age-year-heading',year+'年度生まれ');section.append(title);const grid=make('div','ed-age-year-grid');people.filter(p=>p.year===year).forEach(p=>grid.append(personCard(p)));section.append(grid);area.append(section);}}}
  search.addEventListener('input',draw);draw();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&todayJst()!==asOf)location.reload();});const note=make('p','ed-age-footnote',article.note||'');host.append(note);
 }
+function renderLyricsAnalysis(host,article){
+ const wrapper=document.createElement('div');wrapper.className='ed-lyrics-article';
+ const player=document.createElement('section');player.className='ed-song-player';player.setAttribute('aria-label','楽曲プレイヤー');
+ const title=document.createElement('h2');title.textContent='楽曲を聴きながら読む';player.append(title);
+ const videoId=(()=>{try{const u=new URL(article.videoUrl);return ['www.youtube.com','youtube.com','youtu.be'].includes(u.hostname)?(u.hostname==='youtu.be'?u.pathname.slice(1):u.searchParams.get('v')):null;}catch{return null;}})();
+ if(videoId&&/^[\w-]{11}$/.test(videoId)){
+  const frame=document.createElement('iframe');frame.className='ed-song-video';frame.src='https://www.youtube-nocookie.com/embed/'+videoId;frame.title=article.title+' 公式動画';frame.loading='lazy';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.referrerPolicy='strict-origin-when-cross-origin';frame.allowFullscreen=true;player.append(frame);
+ }
+ if(article.streamUrl){const link=document.createElement('a');link.href=article.streamUrl;link.target='_blank';link.rel='noopener noreferrer';link.textContent='音楽配信サービスで聴く';player.append(link);}
+ wrapper.append(player);
+ const toolbar=document.createElement('div');toolbar.className='ed-lyrics-toolbar';
+ const toggle=document.createElement('button');toggle.type='button';toggle.className='ed-chip';toggle.textContent='考察を非表示';toggle.setAttribute('aria-pressed','false');
+ toggle.addEventListener('click',()=>{const hidden=wrapper.classList.toggle('ed-lyrics-only');toggle.textContent=hidden?'考察を表示':'考察を非表示';toggle.setAttribute('aria-pressed',String(hidden));});
+ toolbar.append(toggle);wrapper.append(toolbar);
+ const nav=document.createElement('nav');nav.className='ed-lyrics-index';nav.setAttribute('aria-label','歌詞・考察の目次');
+ article.sections.forEach((part,i)=>{const a=document.createElement('a');a.href='#'+part.id;a.textContent=String(i+1).padStart(2,'0')+' '+part.title;nav.append(a);});
+ wrapper.append(nav);
+ article.sections.forEach((part,i)=>{
+  const section=document.createElement('section');section.className='ed-lyric-part';section.id=part.id;
+  const heading=document.createElement('h2');heading.textContent=String(i+1).padStart(2,'0')+' '+part.title;section.append(heading);
+  const lyrics=document.createElement('div');lyrics.className='ed-lyric-lines';const label=document.createElement('span');label.className='ed-lyric-label';label.textContent='歌詞';const lines=document.createElement('p');lines.textContent=part.lyrics;lyrics.append(label,lines);section.append(lyrics);
+  const analysis=document.createElement('div');analysis.className='ed-lyric-analysis';const alabel=document.createElement('h3');alabel.textContent='考察';const prose=document.createElement('div');prose.className='ed-lyric-prose';prose.textContent=part.analysis;analysis.append(alabel,prose);section.append(analysis);
+  wrapper.append(section);
+ });
+ host.append(wrapper);
+}
 const getJson=async path=>{const response=await fetch(path,{cache:'no-cache'});if(!response.ok)throw Error('HTTP '+response.status);return response.json();};
 Promise.all([getJson('editorial/articles.json?v=20261230-2'),getJson('content-tags.json')]).then(([data,taxonomy])=>{
  const a=Array.isArray(data.articles)&&data.articles.find(x=>x.id===id);
@@ -49,7 +75,7 @@ Promise.all([getJson('editorial/articles.json?v=20261230-2'),getJson('content-ta
    }
    if(region.childElementCount)root.append(region);
  }
- if(a.format==='cast-age' && Array.isArray(a.people)){renderCastAge(root,a);}else{const body=document.createElement('div');body.className='ed-body';body.textContent=a.body||'本文は準備中です。';root.append(body);}
+ if(a.format==='cast-age' && Array.isArray(a.people)){renderCastAge(root,a);}else if(a.format==='lyrics-analysis' && Array.isArray(a.sections)){renderLyricsAnalysis(root,a);}else{const body=document.createElement('div');body.className='ed-body';body.textContent=a.body||'本文は準備中です。';root.append(body);}
  if(Array.isArray(a.sources)&&a.sources.length){
   const section=document.createElement('section');section.className='ed-sources';section.setAttribute('aria-label','出典と検証状況');
   const title=document.createElement('h2');title.textContent='出典・参考資料';section.append(title);
