@@ -62,12 +62,47 @@ class TestPipeline(unittest.TestCase):
         raw["coverage"][0]["dialogueStarts"]=4
         self.assertIn("turn_count_mismatch",{r for g in m.validate_step3(raw,w)["gaps"] for r in g["reasons"]})
 
+    def test_step3_absolute_time_does_not_double_offset(self):
+        w={"startSec":20,"endSec":30,"clipStartSec":17,"clipEndSec":33,"step3Pilot":True}
+        raw=result(w)
+        raw["evidence"][0]["dialogueStart"]=True
+        raw["coverage"][0]["dialogueStarts"]=1
+        with self.assertRaises(m.ApiFailure):m.validate_step3(raw,w)
+        raw["timeBasis"]="video_absolute"
+        # Declaring absolute time but returning relative values is rejected as out of range.
+        self.assertFalse(m.validate_step3(raw,w)["evidence"])
+        for row in raw["evidence"]+raw["coverage"]:
+            row["startSec"]+=17;row["endSec"]+=17
+        out=m.validate_step3(raw,w)
+        self.assertEqual(out["evidence"][0]["startSec"],20)
+        self.assertEqual(out["turnCoverage"][0]["recordedStarts"],1)
+        prompt=m.build_step3_prompt(video(),w)
+        self.assertIn("元動画の担当時刻は 20〜30 秒",prompt)
+        self.assertIn("クリップ0秒は元動画17秒",prompt)
+
+    def test_step3_new_parser_single_early_probe_after_503(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            t=m.dt.datetime(2026,12,29,12,5,tzinfo=m.dt.timezone.utc)
+            request={"mode":"recovery","requestId":"fixture","notBefore":t.isoformat()}
+            failure={"status":"stopped_on_error","error":"temporary_unavailable (503)","attempted":1,"windows":{},"parserVersion":"previous"}
+            with patch.object(m,"run_step3_pilot",return_value=failure) as pilot:
+                m.run_step3_recovery(root,request,lambda x:x,clock=lambda:t)
+                request["resumeParserVersion"]=m.STEP3_VERSION
+                later=t+m.dt.timedelta(minutes=15)
+                self.assertTrue(m.run_step3_recovery(root,request,lambda x:x,clock=lambda:later)["handled"])
+                self.assertFalse(m.run_step3_recovery(root,request,lambda x:x,clock=lambda:later+m.dt.timedelta(minutes=15))["handled"])
+                self.assertEqual(pilot.call_count,2)
+
     def test_step3_isolated_five_windows_and_shared_quota(self):
         class PilotGemini(FakeGemini):
             def analyze(self,v,w,recheck=False):
                 assert w["step3Pilot"] and not recheck
                 r=result(w);r["evidence"][0]["dialogueStart"]=True
                 for c in r["coverage"]:c["dialogueStarts"]=int(c["startSec"]==w["startSec"]-w["clipStartSec"])
+                for row in r["coverage"]+r["evidence"]:
+                    row["startSec"]+=w["clipStartSec"];row["endSec"]+=w["clipStartSec"]
+                r["timeBasis"]="video_absolute"
                 return r
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)

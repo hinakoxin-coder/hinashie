@@ -27,7 +27,7 @@ MODEL = "gemini-helium"
 FALLBACK_MODEL = "gemini-3.8-flash"
 LITE_MODEL = "gemini-3.5-flash-lite"
 VERSION = "2026-12-28-v9"
-STEP3_VERSION = "2026-12-29-turn-pilot-v1"
+STEP3_VERSION = "2026-12-29-turn-pilot-v2"
 STEP3_END = 270
 VIDEO_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
 CATEGORIES = {
@@ -285,15 +285,18 @@ EVIDENCE_SCHEMA = obj({"startSec":I,"endSec":I,"speaker":S,"speakerScreenLabel":
     "phrase":S,"phraseScope":string_enum("sentence","excerpt","none"),"phraseKind":string_enum("self","address","ending","habit","hesitation","other","none"),"uncertainty":S})
 SCHEMA = obj({"coverage":{"type":"array","items":COVERAGE_SCHEMA},"evidence":{"type":"array","items":EVIDENCE_SCHEMA}})
 
-STEP3_SCHEMA = obj({"coverage":{"type":"array","items":obj({**COVERAGE_SCHEMA["properties"],"dialogueStarts":I})},
+STEP3_SCHEMA = obj({"timeBasis":string_enum("video_absolute"),"coverage":{"type":"array","items":obj({**COVERAGE_SCHEMA["properties"],"dialogueStarts":I})},
                     "evidence":{"type":"array","items":obj({**EVIDENCE_SCHEMA["properties"],"dialogueStart":{"type":"boolean"}})}})
 
 def build_step3_prompt(video,w):
     off=w["clipStartSec"]
-    expected=[(a-off,b-off) for a,b in bins(w)]
-    return f"""学園アイドルマスターの映像観察。JSONのみ、日本語。クリップ相対秒 {w['startSec']-off}〜{w['endSec']-off} が担当範囲。前後は文脈だけ。
-1. まず画面の名前欄と台詞欄の切替を順に追う。10秒ごとに発言開始数 dialogueStarts を独立に数える（選択肢・独白・音声のみの発言も含む、演出や表示途中の文字増加は含めない）。不確かなら -1。担当開始前から続く発言は数えない。coverage は各相対区間 {expected} を返す。
-2. 各発言開始を1件の evidence にする。短い相づちや同じ人の次の台詞も別件。10秒区間単位の要約や複数発言の結合は禁止。開始順、整数の相対秒、担当範囲に収める（開始が範囲外なら記録しない）。行動だけの観察は speechKind=action とする。選択肢は話者なし、speechKind=action、dialogueStarts に含める。選択肢以外の行動は数えない。dialogueStart は発言・独白・選択肢なら true、それ以外の行動のみ false。
+    expected=bins(w)
+    return f"""学園アイドルマスターの映像観察。JSONのみ、日本語。
+元動画の担当時刻は {w['startSec']}〜{w['endSec']} 秒。渡すクリップの元動画上の範囲は {off}〜{w['clipEndSec']} 秒。
+クリップ0秒は元動画{off}秒に対応し、クリップ内の担当範囲は {w['startSec']-off}〜{w['endSec']-off} 秒。前後は文脈だけ。もし入力が元動画全体として提示されていれば元動画の担当時刻を直接読む。冒頭場面を担当範囲に移し替えない。
+すべての startSec/endSec は元動画の絶対秒で返す。timeBasis は video_absolute。例：クリップ内{w['startSec']-off}秒は元動画{w['startSec']}秒なので startSec={w['startSec']}。同じオフセットを二重に足さない。範囲を確認できないときは内容を推測せず missingDetail に理由を書く。
+1. まず画面の名前欄と台詞欄の切替を順に追う。10秒ごとに発言開始数 dialogueStarts を独立に数える（選択肢・独白・音声のみの発言も含む、演出や表示途中の文字増加は含めない）。不確かなら -1。担当開始前から続く発言は数えない。coverage は元動画の各絶対区間 {expected} を返す。
+2. 各発言開始を1件の evidence にする。短い相づちや同じ人の次の台詞も別件。10秒区間単位の要約や複数発言の結合は禁止。開始順、整数の元動画絶対秒、担当範囲に収める（開始が範囲外なら記録しない）。行動だけの観察は speechKind=action とする。選択肢は話者なし、speechKind=action、dialogueStarts に含める。選択肢以外の行動は数えない。dialogueStart は発言・独白・選択肢なら true、それ以外の行動のみ false。
 3. 毎回現在の画面の実際の名前欄だけを speakerScreenLabel に書き、speaker は同じ表記。画面に立っている人物・会話で呼ばれた人物・前の発言者を話者と推測しない。要旨にも確認できた名前の表記だけを使う。名前をフルネームに推測補完しない。読めなければ空欄、speaker=不明、speakerBasis=unclear。名前が表示されない音声のみの発言も人物不明なら不明。target（話しかける相手）と mentioned（言及先）は根拠がある場合のみ、推測しない。
 4. paraphrase は台詞の転載ではなく発言ごとの具体的な独自要旨（220文字以内）。誰が何を言ったか、条件・否定・理由・固有名詞・問いと答えを保持。一般的な人物評や別の発言を混ぜない。scene はその会話の議題、tone は観察可能な呼称・口調、visualCue は見えた動作のみ。思い込みで補わない。作中時点・場所は明示された場合のみ。
 5. 画面と音声は独立に確認する。audioSummary は聞こえた内容の独自要旨40文字以内、audioCue は声の特徴40文字以内。確認できない時は空欄。両方一致=screen_audio_agree、画面だけ=screen_only、音声のみ=audio_only、相違=conflict。相違や判読不可は uncertainty に書く。音声を画面から補わない。
@@ -618,7 +621,12 @@ def validate_result(raw,w):
     return {"coverage":coverage,"evidence":evidence,"gaps":gaps,"wordingVersion":3,"status":"needs_recheck" if gaps else "model_reviewed"}
 
 def validate_step3(raw,w):
-    """Retain normal validation; independent count/order checks never invent missing turns."""
+    """Pilot v2 emits absolute source time; do not apply the clip offset twice."""
+    if w.get("step3Pilot"):
+        if not isinstance(raw,dict) or raw.get("timeBasis")!="video_absolute":
+            raise ApiFailure("schema","model_timestamp_basis_unconfirmed")
+        # Keep the shared validator and its output schema unchanged.
+        w={**w,"clipStartSec":0}
     out=validate_result(raw,w)
     offset=w["clipStartSec"]
     expected=bins(w)
@@ -764,7 +772,17 @@ def run_step3_recovery(root,request,make_client,*,clock=None,run_id=""):
     if t>=parse(state["expiresAt"]) or state["batches"]>=STEP3_RECOVERY_MAX_BATCHES:
         state["status"]="exhausted";write(path,state)
         return {"handled":False,"status":state["status"]}
-    if t<parse(state["nextAttemptAt"]):return {"handled":False,"status":"waiting"}
+    if t<parse(state["nextAttemptAt"]):
+        last=state["runs"][-1] if state["runs"] else {}
+        requested_version=request.get("resumeParserVersion")
+        early=(requested_version==STEP3_VERSION and state["stage"]=="probe"
+               and state.get("earlyProbeVersion")!=STEP3_VERSION
+               and last.get("parserVersion")!=STEP3_VERSION
+               and last.get("error","").endswith("(503)")
+               and t>=parse(last["at"])+dt.timedelta(minutes=10))
+        if not early:return {"handled":False,"status":"waiting"}
+        state["earlyProbeVersion"]=STEP3_VERSION
+        write(path,state)
     if state["failures"]>=STEP3_RECOVERY_MAX_FAILURES:
         state["status"]="exhausted";write(path,state)
         return {"handled":False,"status":state["status"]}
@@ -780,7 +798,7 @@ def run_step3_recovery(root,request,make_client,*,clock=None,run_id=""):
     result=run_step3_pilot(root,make_client(transport),start_sec=start,end_sec=end,window_sec=width)
     got=sorted(result.get("windows",{}).values(),key=lambda w:w["startSec"])
     state["requests"]+=result["attempted"]
-    state["runs"].append({"runId":str(run_id),"at":stamp(t),"transport":transport,
+    state["runs"].append({"runId":str(run_id),"at":stamp(t),"parserVersion":result.get("parserVersion",STEP3_VERSION),"transport":transport,
                           "stage":state["stage"],"requestedStartSec":start,
                           "completed":[[w["startSec"],w["endSec"]] for w in got],
                           "attempted":result["attempted"],"status":result["status"],
