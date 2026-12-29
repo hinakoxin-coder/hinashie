@@ -86,11 +86,13 @@ expectedTitles.hosobu_public_recording_2025_part2=["L.U.V","日々、発見的�
 timed.gakuen_gkmas_undokai_day2=[["0:01"],["3:47","MC1・開会挨拶"],["19:32","クラス紹介・選手宣誓（朗読劇）"],["25:35"],["28:56","ゲスト登場・競技説明"],["32:33","第1種目：デカパンレース"],["52:55","第2種目：○×クイズ"],["1:12:23","第3種目：玉入れ"],["1:27:18","朗読劇・MC"],["1:53:38","告知情報／ライブパートへ"],["2:01:00"],["2:05:28"],["2:09:22"],["2:13:11"],["2:16:13"],["2:20:09"],["2:23:37"],["2:26:49"],["2:30:28"],["2:34:15"],["2:37:35"],["2:40:44"],["2:47:33","アンコール・優勝クラス発表"],["2:48:24"],["2:52:20","MC・最後の挨拶"],["2:55:17"],["3:03:05","告知映像：雨夜燕実装"],["3:04:10"],["3:07:54","終演後挨拶"]];
 expectedTitles.gakuen_gkmas_undokai_day2=["標","初星体操第一","古今東西ちょちょいのちょい","SUPREMACY","Our Chant","グースーピー","世界一可愛い私","Let's GO!! ICHI-NO-NI!!","仮装狂騒曲","白線","clumsy trick","ENDLESS DANCE","ナイワ","初","SUPREMACY","Campus mode!!","理論武装して (新曲)"];
 expectedTitles.hosobu_public_recording_2025_part1=["Ride on Beat","極光","Howling over the World","標"];
-timed.lisani_live_2025_saturday_gakumas=[['0:00','冠菊'],['4:54','Luna say maybe']];
+timed.lisani_live_2025_saturday_gakumas=[['0:00'],[null],[ '4:54' ]];
+expectedTitles.lisani_live_2025_saturday_gakumas=['冠菊','アイヴイ','Luna say maybe'];
+window.LIVE_VIEWING_UNRECORDED=Object.freeze({lisani_live_2025_saturday_gakumas:['アイヴイ']});
 window.LIVE_VIEWING_CHAPTERS=timed;
 window.LIVE_VIEWING_VALID=(eventId)=>{const e=window.LIVE_HISTORY?.events.find(x=>x.id===eventId),expected=expectedTitles[eventId];return Boolean(e&&expected&&e.setlist.length===expected.length&&e.setlist.every((row,i)=>row.title===expected[i]))};
 window.LIVE_VIEWING_SONG_TIME=(eventId,rowIndex)=>{
- if(eventId==='lisani_live_2025_saturday_gakumas')return rowIndex===0?0:rowIndex===2?294:null;const chapters=timed[eventId];if(!chapters||!window.LIVE_VIEWING_VALID(eventId)||!Number.isInteger(rowIndex)||rowIndex<0)return null;const event=window.LIVE_HISTORY?.events.find(e=>e.id===eventId);const songs=chapters.filter(x=>!x[1]);if(!event||songs.length!==event.setlist.length)return null;const value=songs[rowIndex]?.[0];return value==null?null:value.split(':').reduce((n,v)=>n*60+Number(v),0)};
+ const chapters=timed[eventId];if(!chapters||!window.LIVE_VIEWING_VALID(eventId)||!Number.isInteger(rowIndex)||rowIndex<0)return null;const event=window.LIVE_HISTORY?.events.find(e=>e.id===eventId);const songs=chapters.filter(x=>!x[1]);if(!event||songs.length!==event.setlist.length)return null;const value=songs[rowIndex]?.[0];return value==null?null:value.split(':').reduce((n,v)=>n*60+Number(v),0)};
 })();
 
 /* Verified non-song program segments; keyed by number of songs already performed.
