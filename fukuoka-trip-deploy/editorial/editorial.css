@@ -261,3 +261,11 @@ body.editorial-page{background:linear-gradient(145deg,#fff 0%,#f3f9fc 58%,#fff7f
 .ed-card-image[src*="doukoku-concerto-cover.webp"]{object-fit:contain}
 .ed-article-cover:has(img[src*="doukoku-concerto-cover.webp"]){aspect-ratio:auto;overflow:visible;background:transparent}
 .ed-article-cover img[src*="doukoku-concerto-cover.webp"]{width:100%;height:auto;object-fit:contain}
+
+/* Shared semantic glossary / comparison component for editorial explanations. */
+.ed-reading-glossary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:14px 0 22px}
+.ed-reading-definition{min-width:0;padding:17px 18px;border:1px solid #dce5f0;border-radius:12px;background:#f7f9fd}
+.ed-reading-definition dt{margin:0 0 9px;font-size:.96rem;font-weight:900;color:#234264}
+.ed-reading-definition dd{margin:0;font-size:.95rem;line-height:1.8;color:#344b64}
+.ed-reading-comparison .ed-reading-definition{background:#fbf8f4;border-color:#e8ded1}
+@media(max-width:650px){.ed-reading-glossary{grid-template-columns:1fr;gap:9px}.ed-reading-definition{padding:13px 15px}}
