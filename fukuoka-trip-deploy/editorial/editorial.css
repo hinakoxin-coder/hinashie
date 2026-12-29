@@ -238,3 +238,20 @@ body.editorial-page{background:linear-gradient(145deg,#fff 0%,#f3f9fc 58%,#fff7f
 .ed-essay-prose{white-space:pre-line;font-family:inherit;font-size:1rem;line-height:2.05;letter-spacing:.005em;color:#293b55;overflow-wrap:anywhere}
 .ed-lyrics-only .ed-essay-prose{display:none}
 @media(max-width:650px){.ed-essay-chapter{margin-bottom:42px}.ed-essay-heading{margin-bottom:22px}.ed-essay-passage{margin-bottom:25px}.ed-essay-quote{padding:13px 15px}.ed-essay-prose{font-size:.95rem;line-height:1.95}}
+
+/* Reusable study-oriented reading components: paragraphs, takeaways and evidence lists. */
+.ed-essay-passage{padding:0 0 22px;border-bottom:1px solid #e5ebf2}
+.ed-essay-passage:last-child{border-bottom:0}
+.ed-essay-quote{font-size:1.02rem;line-height:1.95;letter-spacing:.025em;background:#f4f7fb;border-left:3px solid #849dbd}
+.ed-essay-prose{white-space:normal;max-width:72ch}
+.ed-reading-paragraph{margin:0 0 1.1em;line-height:2.05;white-space:pre-line}
+.ed-reading-paragraph:last-child{margin-bottom:0}
+.ed-reading-emphasis{padding:14px 18px;border-left:3px solid #bf8b58;background:#faf6ef;border-radius:0 8px 8px 0;font-weight:800;color:#243951}
+.ed-reading-list{margin:12px 0 20px;padding:14px 18px 14px 38px;background:#f5f7fb;border-radius:10px;list-style:disc}
+.ed-reading-list li{margin:6px 0;line-height:1.85}
+.ed-reading-list li::marker{color:#8a9eb9}
+.ed-essay-chapter{counter-increment:ed-chapter}
+.ed-essay-heading{display:flex;align-items:baseline;gap:13px}
+.ed-essay-heading:before{content:counter(ed-chapter,decimal-leading-zero);font:800 .78rem/1 Manrope,system-ui,sans-serif;color:#8ba0b9}
+.ed-lyrics-article{counter-reset:ed-chapter}
+@media(max-width:650px){.ed-reading-emphasis{padding:12px 14px}.ed-reading-list{padding:12px 14px 12px 32px}.ed-essay-heading{gap:10px}}
