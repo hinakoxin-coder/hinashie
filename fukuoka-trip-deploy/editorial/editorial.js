@@ -68,7 +68,7 @@
   async function getJson(url){const response=await fetch(url,{cache:'no-cache'});if(!response.ok)throw Error('HTTP '+response.status);return response.json();}
   async function init(){
     try{
-      const [data,taxonomy]=await Promise.all([getJson('editorial/articles.json'),getJson('content-tags.json')]);
+      const [data,taxonomy]=await Promise.all([getJson('editorial/articles.json?v=20261230-2'),getJson('content-tags.json')]);
       if(data.schemaVersion!==1||!Array.isArray(data.articles)||!Array.isArray(data.categories)||taxonomy.schemaVersion!==1||!Array.isArray(taxonomy.tags))throw Error('Unsupported catalog');
       tagsById=new Map(taxonomy.tags.filter(t=>typeof t.id==='string'&&typeof t.label==='string').map(t=>[t.id,t]));
       articles=data.articles.filter(a=>typeof a.id==='string'&&typeof a.title==='string'&&typeof a.category==='string').sort((a,b)=>(b.publishedAt||'').localeCompare(a.publishedAt||''));
