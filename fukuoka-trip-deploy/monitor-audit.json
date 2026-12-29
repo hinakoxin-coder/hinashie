@@ -2067,7 +2067,7 @@
     "checkedOn": "2026-12-29",
     "event": "湊みや・花岩香奈「みゃーいわ 沖縄バスツアー」",
     "recordsAdded": 5,
-    "reason": "前回取得した出演者索引の表示範囲に対象イベントは表示されず、コンビ名・旅行企画名・旅行募集サイトでの独立検索が未実施。公開時刻は未確認。",
+    "reason": "Google通常検索画面の氏名＋イベント24時間検索を独立実施していなかった。通常Web検索では同一語・24時間の検索で本人X告知が表示されなかった。Google実検索で2件目に本人告知を確認。",
     "source": "https://l-travelent.com/myaiwa202704/",
     "sourceStatus": "主催ページ直接取得不可。イベント索引2日分の転載と公式リンクを照合。主催ページ再確認・追加募集の追跡が必要。",
     "pending": [
@@ -2081,6 +2081,15 @@
       "ファンツアー",
       "旅行",
       "宿泊イベント"
-    ]
+    ],
+    "googleReproduction": {
+      "query": "花岩香奈 イベント",
+      "filter": "過去24時間",
+      "observedRank": 2,
+      "officialPost": "https://x.com/kana_hanaiwa/status/2137843838832300036",
+      "webSearchRecency1": "同一語の通常Web検索では本人投稿が表示されなかった",
+      "googleBrowser": "成功。本人投稿の開催告知を検索画面で確認。原文ページ直接取得は未確認。",
+      "searchUrl": "https://www.google.com/search?q=花岩香奈+イベント&tbs=qdr:d&hl=ja"
+    }
   }
 }
