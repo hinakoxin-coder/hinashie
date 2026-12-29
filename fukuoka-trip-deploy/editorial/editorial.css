@@ -93,3 +93,20 @@ body.editorial-page{background:#f7f8fb;color:#192842;font-family:"Noto Sans JP",
 .ed-age-notice{background:#fff8ed}
 .ed-article a{color:#315f91}
 @media(max-width:600px){.ed-shell{padding:76px 18px 76px}.ed-hero{padding:12px 0 32px}.ed-hero h1{font-size:2.7rem}.ed-toolbar{padding:18px}.ed-card{padding:23px}.ed-grid{gap:14px}}
+
+/* Shared editorial card media surface: source image remains unaltered. */
+.ed-card{overflow:hidden;padding:0;gap:0}
+.ed-card::before{display:none}
+.ed-card-media{display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:#e9edf3;text-decoration:none}
+.ed-card-image{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.ed-card-media:hover .ed-card-image{transform:scale(1.025)}
+.ed-media-fallback{display:grid;place-items:center;color:#677a95;font-weight:900;letter-spacing:.2em;background:linear-gradient(125deg,#f2f5fa,#e8edf5)}
+.ed-card>.ed-card-tag{padding:24px 26px 0}
+.ed-card>h2,.ed-card>.ed-card-summary,.ed-card>.ed-card-tags,.ed-card>.ed-card-link{margin-left:26px;margin-right:26px}
+.ed-card>h2{margin-top:12px}
+.ed-card>.ed-card-summary{margin-top:12px}
+.ed-card>.ed-card-tags{margin-top:18px}
+.ed-card>.ed-card-link{margin-top:12px;margin-bottom:22px}
+.ed-card-media:focus-visible{outline:3px solid #d26880;outline-offset:-3px}
+@media(prefers-reduced-motion:reduce){.ed-card-image{transition:none}.ed-card-media:hover .ed-card-image{transform:none}}
+@media(max-width:600px){.ed-card>.ed-card-tag{padding:20px 20px 0}.ed-card>h2,.ed-card>.ed-card-summary,.ed-card>.ed-card-tags,.ed-card>.ed-card-link{margin-left:20px;margin-right:20px}}
