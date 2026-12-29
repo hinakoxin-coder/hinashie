@@ -305,7 +305,6 @@
     links.innerHTML = `
       <a data-active="${active('top')}" href="${internal('index.html')}"><b>HOME</b><small>トップ</small></a>
       <a data-active="${active('info')}" href="${internal('information.html')}"><b>INFO</b><small>お知らせ</small></a>
-      <a data-active="${active('editorial')}" href="${internal('editorial.html')}"><b>FEATURE</b><small>特集・考察</small></a>
       <a data-active="${active('events')}" href="${internal('events.html')}"><b>SCHEDULE</b><small>予定</small></a>
       <details class="ph-global-live" data-active="${idolActive}"><summary><b>IDOL / CAST</b><span>⌄</span><small>アイドル・声優</small></summary><div class="ph-global-live-menu">
         <a href="${internal('producer-select.html','mode=idol')}"><span>✦</span><div><b>アイドル</b></div><i>›</i></a>
@@ -316,6 +315,7 @@
       <details class="ph-global-live" data-active="${active('archive')}"><summary><b>MOVIE</b><span>⌄</span><small>ライブ映像</small></summary><div class="ph-global-live-menu">
         <a href="${internal('live-archive.html')}"><span>◫</span><div><b>ライブ映像</b></div><i>›</i></a>
       </div></details>
+      <a data-active="${active('editorial')}" href="${internal('editorial.html')}"><b>FEATURE</b><small>特集・考察</small></a>
       <a data-active="${active('story')}" href="${internal('story-lab.html')}"><b>STORY</b><small>コミュ研究</small></a>
       <details class="ph-global-play" data-active="${['play','setlist'].includes(pageKey)}"><summary><b>PLAY</b><span>⌄</span><small>遊ぶ</small></summary><div class="ph-global-live-menu">
         <a href="${internal('setlist-predict.html')}"><span>♫</span><div><b>セットリスト予想</b></div><i>›</i></a>
