@@ -47,10 +47,10 @@ function renderLyricsAnalysis(host,article){
  host.append(wrapper);
 }
 const getJson=async path=>{const response=await fetch(path,{cache:'no-cache'});if(!response.ok)throw Error('HTTP '+response.status);return response.json();};
-Promise.all([getJson('editorial/articles.json?v=20261230-2'),getJson('content-tags.json')]).then(([data,taxonomy])=>{
+Promise.all([getJson('editorial/articles.json?v=20261230-12'),getJson('content-tags.json')]).then(([data,taxonomy])=>{
  const a=Array.isArray(data.articles)&&data.articles.find(x=>x.id===id);
  if(!a){status.textContent='記事が見つかりません。';return;}
- status.remove();document.title=a.title+'｜初星学園プロデューサー手帳';
+ status.remove();const fallback=document.getElementById('articleStaticFallback');if(fallback)fallback.remove();document.title=a.title+'｜初星学園プロデューサー手帳';
  const h=document.createElement('h1');h.textContent=a.title;root.append(h);
  const shareUrl=new URL('editorial/share/'+encodeURIComponent(a.id)+'.html',document.baseURI).href;
  const share=document.createElement('a');share.className='ed-share-button';share.href='https://twitter.com/intent/tweet?'+new URLSearchParams({text:a.title,url:shareUrl}).toString();share.target='_blank';share.rel='noopener noreferrer';share.textContent='𝕏 で記事を共有';share.setAttribute('aria-label','Xでこの記事を共有する');root.append(share);
