@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "requestId": "step3-20261229-automatic-v1",
   "status": "waiting",
-  "stage": "probe",
-  "nextStartSec": 20,
+  "stage": "remainder",
+  "nextStartSec": 120,
   "probeWindowSec": 10,
   "probeParts": {},
   "nextAttemptAt": "2026-12-29T14:19:30+00:00",
@@ -56,5 +56,6 @@
   "alternateDisabled": false,
   "structuralProbePassed": false,
   "updatedAt": "2026-12-29T12:19:32+00:00",
-  "earlyProbeVersion": "2026-12-29-turn-pilot-v2"
+  "earlyProbeVersion": "2026-12-29-turn-pilot-v2",
+  "pendingProbeSec": 20
 }
