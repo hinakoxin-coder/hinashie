@@ -294,7 +294,7 @@ def build_step3_prompt(video,w):
     return f"""学園アイドルマスターの映像観察。JSONのみ、日本語。クリップ相対秒 {w['startSec']-off}〜{w['endSec']-off} が担当範囲。前後は文脈だけ。
 1. まず画面の名前欄と台詞欄の切替を順に追う。10秒ごとに発言開始数 dialogueStarts を独立に数える（選択肢・独白・音声のみの発言も含む、演出や表示途中の文字増加は含めない）。不確かなら -1。担当開始前から続く発言は数えない。coverage は各相対区間 {expected} を返す。
 2. 各発言開始を1件の evidence にする。短い相づちや同じ人の次の台詞も別件。10秒区間単位の要約や複数発言の結合は禁止。開始順、整数の相対秒、担当範囲に収める（開始が範囲外なら記録しない）。行動だけの観察は speechKind=action とする。選択肢は話者なし、speechKind=action、dialogueStarts に含める。選択肢以外の行動は数えない。dialogueStart は発言・独白・選択肢なら true、それ以外の行動のみ false。
-3. 毎回現在の画面の実際の名前欄だけを speakerScreenLabel に書き、speaker は同じ表記。画面に立っている人物・会話で呼ばれた人物・前の発言者を話者と推測しない。読めなければ空欄、speaker=不明、speakerBasis=unclear。名前が表示されない音声のみの発言も人物不明なら不明。target（話しかける相手）と mentioned（言及先）は根拠がある場合のみ、推測しない。
+3. 毎回現在の画面の実際の名前欄だけを speakerScreenLabel に書き、speaker は同じ表記。画面に立っている人物・会話で呼ばれた人物・前の発言者を話者と推測しない。要旨にも確認できた名前の表記だけを使う。名前をフルネームに推測補完しない。読めなければ空欄、speaker=不明、speakerBasis=unclear。名前が表示されない音声のみの発言も人物不明なら不明。target（話しかける相手）と mentioned（言及先）は根拠がある場合のみ、推測しない。
 4. paraphrase は台詞の転載ではなく発言ごとの具体的な独自要旨（220文字以内）。誰が何を言ったか、条件・否定・理由・固有名詞・問いと答えを保持。一般的な人物評や別の発言を混ぜない。scene はその会話の議題、tone は観察可能な呼称・口調、visualCue は見えた動作のみ。思い込みで補わない。作中時点・場所は明示された場合のみ。
 5. 画面と音声は独立に確認する。audioSummary は聞こえた内容の独自要旨40文字以内、audioCue は声の特徴40文字以内。確認できない時は空欄。両方一致=screen_audio_agree、画面だけ=screen_only、音声のみ=audio_only、相違=conflict。相違や判読不可は uncertainty に書く。音声を画面から補わない。
 6. phrase は明瞭な画面から関係性の根拠となる短い一節（24文字以内、20秒に最大1件、計3件まで）。確実な場合のみ、他は空・none。連続台本・全文・歌詞・音楽は抽出しない。
@@ -668,11 +668,11 @@ def validate_step3(raw,w):
     if issues:out["status"]="needs_recheck"
     return out
 
-def run_step3_pilot(root,gemini,*,max_requests=None,max_seconds=MAX_DAY_SECONDS,max_runtime=600,start_sec=0):
+def run_step3_pilot(root,gemini,*,max_requests=None,max_seconds=MAX_DAY_SECONDS,max_runtime=600,start_sec=0,end_sec=STEP3_END,window_sec=WINDOW):
     """One isolated five-window pilot, sharing the production ledger, never replacing drafts."""
     path=root/"step3-pilot.json"
     ledger_path=root/"quota.json"
-    report={"parserVersion":STEP3_VERSION,"videoId":PILOT,"startSec":start_sec,"endSec":STEP3_END,
+    report={"parserVersion":STEP3_VERSION,"videoId":PILOT,"startSec":start_sec,"endSec":end_sec,
             "startedAt":now(),"status":"not_run","windows":{},"attempted":0}
     started=time.monotonic()
     quota_day=day()
@@ -687,10 +687,11 @@ def run_step3_pilot(root,gemini,*,max_requests=None,max_seconds=MAX_DAY_SECONDS,
         if active.get("quotaDate")==quota_day and active.get("providerDailyLimit"):
             report["status"]="provider_daily_limit";return report
         people=read(root/"characters.json",{}).get("characters",[])
-        if start_sec not in {w["startSec"] for w in windows(STEP3_END)}:
-            report["status"]="invalid_start";return report
-        for w in windows(STEP3_END):
-            if w["startSec"]<start_sec:continue
+        if not (0<=start_sec<end_sec<=STEP3_END and 10<=window_sec<=WINDOW and (end_sec-start_sec+window_sec-1)//window_sec<=5):
+            report["status"]="invalid_range";return report
+        for a in range(start_sec,end_sec,window_sec):
+            b=min(a+window_sec,end_sec)
+            w={"startSec":a,"endSec":b,"clipStartSec":max(0,a-OVERLAP),"clipEndSec":min(STEP3_END,b+OVERLAP)}
             if day()!=quota_day or time.monotonic()-started>=max_runtime:
                 report["status"]="local_budget_reached";return report
             clip=w["clipEndSec"]-w["clipStartSec"]
@@ -1017,7 +1018,9 @@ def main():
     parser.add_argument("--root",type=Path,default=ROOT)
     parser.add_argument("--media-diagnostic",action="store_true",help="one separate inline vs plain YouTube probe")
     parser.add_argument("--diagnostic",action="store_true",help="one alternate-transport diagnostic")
-    parser.add_argument("--step3-start",type=int,default=0,help="resume STEP3 at a 60-second boundary")
+    parser.add_argument("--step3-start",type=int,default=0,help="resume or isolate a STEP3 time range")
+    parser.add_argument("--step3-end",type=int,default=STEP3_END)
+    parser.add_argument("--step3-window",type=int,default=WINDOW)
     parser.add_argument("--step3-pilot",action="store_true",help="isolated first-episode turn extraction; no production draft writes")
     parser.add_argument("--smoke",action="store_true",help="one window of pilot, not complete analysis")
     parser.add_argument("--max-requests",type=int)
@@ -1044,7 +1047,7 @@ def main():
     if model==LITE_MODEL:Transport=Gemini
     if args.step3_pilot:
         report=run_step3_pilot(args.root,Transport(key,model) if key and free else None,
-                               max_requests=args.max_requests,max_seconds=args.max_seconds,max_runtime=min(args.max_runtime,600),start_sec=args.step3_start)
+                               max_requests=args.max_requests,max_seconds=args.max_seconds,max_runtime=min(args.max_runtime,600),start_sec=args.step3_start,end_sec=args.step3_end,window_sec=args.step3_window)
         print(json.dumps({k:report[k] for k in ("status","attempted")},ensure_ascii=False))
         return 0 if report["status"]=="ready_for_benchmark" else 1
     report=run(args.root,YouTube(yt) if yt else None,Transport(key,model) if key and free else None,

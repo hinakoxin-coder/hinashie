@@ -51,9 +51,11 @@ jobs:
           SMOKE: ${{ github.event_name == 'workflow_dispatch' && inputs.smoke }}
         run: |
           if [ "$STEP3_PILOT" = "true" ]; then
-            start=0
-            if [ "$STEP3_PUSH" = "true" ]; then start=$(python -c 'import json; print(json.load(open("docs/commu-step3-pilot-request.json")).get("startSec",0))'); fi
-            python scripts/commu_pipeline.py --step3-pilot --step3-start "$start"
+            start=0; end=270; window=60
+            if [ "$STEP3_PUSH" = "true" ]; then
+              read -r start end window < <(python -c 'import json; r=json.load(open("docs/commu-step3-pilot-request.json")); print(r.get("startSec",0),r.get("endSec",270),r.get("windowSec",60))')
+            fi
+            python scripts/commu_pipeline.py --step3-pilot --step3-start "$start" --step3-end "$end" --step3-window "$window"
           elif [ "$SMOKE" = "true" ]; then
             python scripts/commu_pipeline.py --smoke
           else
