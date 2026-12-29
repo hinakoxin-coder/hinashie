@@ -1,7 +1,7 @@
 """Offline dialogue detection pilot for user-supplied recordings. No network/API calls."""
 from __future__ import annotations
 import argparse
-from collections import deque
+from collections import Counter, deque
 import os
 import difflib
 import hashlib
@@ -306,43 +306,187 @@ def subtitle_runs(frames, pts, end, layout, reader, names):
             "dialogueCompleteness":None,"detector":"subtitle_ink_runs"}
 
 
-def attach_audio(result, segments):
-    """Independent speech-only timed segments, in the same video timebase.
-    Never replace screen text or guess a speaker. Preserve disagreement/absence.
+def classify_review_candidates(result, min_visible_seconds=.2):
+    """Keep transition flashes as evidence but not as usable dialogue."""
+    if min_visible_seconds <= 0:
+        raise ValueError("Review threshold must be positive")
+    for turn in result["turns"]:
+        flash = turn["endSec"]-turn["startSec"] < min_visible_seconds
+        turn["reviewOnly"] = flash
+        if flash and "possible_transition" not in turn["reviewFlags"]:
+            turn["reviewFlags"].append("possible_transition")
+    result["reviewCounts"] = {
+        "allCandidates":len(result["turns"]),
+        "possibleTransitions":sum(t["reviewOnly"] for t in result["turns"]),
+        "unverifiedDialogueCandidates":sum(not t["reviewOnly"] for t in result["turns"])}
+    return result
+
+
+def native_frame_alternatives(result, frames, layout, reader, names):
+    """Re-read each representative frame at original crop resolution.
+    All alternatives and the initial OCR remain intact. Agreement is not proof.
+    Frames yield (sourceFrame, grayscale native-sized crop).
     """
+    spans={s["sourceFrame"]:s for s in result["visualSpans"] if "sourceFrame" in s}
+    turns={t["sourceFrame"]:t for t in result["turns"] if "sourceFrame" in t}
+    dw,dh=layout["size"]
+    _,_,cw,ch=layout["crop"]
+    def scaled(rect):
+        x,y,w,h=rect
+        x0,y0=round(x*cw/dw),round(y*ch/dh)
+        return [x0,y0,round((x+w)*cw/dw)-x0,round((y+h)*ch/dh)-y0]
+    seen=set()
+    for frame_id,img in frames:
+        if frame_id not in spans or frame_id in seen:
+            raise ValueError("Unexpected or duplicate refinement frame")
+        seen.add(frame_id)
+        span=spans[frame_id]; turn=turns.get(frame_id)
+        if img.shape!=(ch,cw):raise ValueError("Native crop dimensions mismatch")
+        body=crop(img,scaled(layout.get("ocrBody",layout["body"])))
+        name=crop(img,scaled(layout["name"]))
+        texts=[reader(np.where(body<q,0,255).astype(np.uint8),"text") for q in (112,132)]
+        ns=[reader(np.where(name>q,0,255).astype(np.uint8),"name") for q in (205,230)]
+        span["nativeTextOCRAlternatives"]=texts
+        span["nativeSpeakerOCRAlternatives"]=ns
+        initial=span["textOCR"]
+        votes=Counter(normal(t["text"]) for t in [initial,*texts] if normal(t["text"]))
+        # Select consensus only with two agreeing readings. Never invent text.
+        preferred=None
+        if votes:
+            winner,count=votes.most_common(1)[0]
+            if count>=2:
+                preferred=next(t["text"] for t in [initial,*texts] if normal(t["text"])==winner)
+        candidates=[span["speakerOCR"],*span.get("speakerOCRAlternatives",[]),*ns]
+        ids=set().union(*(names.get(normal(v["text"]),set()) for v in candidates))
+        resolved=next(iter(ids)) if len(ids)==1 else None
+        span["refinedCandidate"]={"text":preferred,"speakerId":resolved,
+                                   "status":"ocr_consensus_unverified" if preferred else "ocr_disagreement"}
+        if turn is None and preferred:
+            turn={"id":"recovered-"+span["id"],"type":"dialogue_candidate",
+                  "startSec":span["startSec"],"endSec":span["endSec"],
+                  "sourceFrame":frame_id,"speakerRaw":span["speakerOCR"]["text"],
+                  "speakerId":span["speakerId"],"textRaw":initial["text"],"spanIds":[span["id"]],
+                  "reviewFlags":["recovered_native_candidate","unverified_coverage"],
+                  "verification":"unverified"}
+            result["turns"].append(turn)
+        if turn is not None:
+            turn["refinedCandidate"]=span["refinedCandidate"].copy()
+            if preferred is None or normal(preferred)!=normal(turn["textRaw"]):
+                turn["reviewFlags"].append("native_text_differs_or_unresolved")
+            if resolved!=turn["speakerId"]:turn["reviewFlags"].append("native_speaker_differs")
+    if seen!=set(spans):raise ValueError("Missing native refinement frame")
+    result["turns"].sort(key=lambda t:(t["startSec"],t["endSec"],t["id"]))
+    classify_review_candidates(result)
+    result["nativeRefinement"]={"frameCount":len(seen),"verification":"unverified"}
+    return result
+
+
+def native_frames(path, indices, layout):
+    """Single sequential FFmpeg scan for exact frame indices, no seek approximation."""
+    indices=sorted(set(indices))
+    if not indices:return
+    x,y,w,h=layout["crop"]
+    select="+".join(f"eq(n,{i})" for i in indices)
+    with tempfile.TemporaryFile() as err:
+        proc=subprocess.Popen(["ffmpeg","-v","error","-threads","6","-noautorotate",
+                               "-i",str(path),"-map","0:v:0","-an","-sn",
+                               "-vf",f"select='{select}',crop={w}:{h}:{x}:{y},format=gray",
+                               "-fps_mode","passthrough","-pix_fmt","gray","-f","rawvideo","-"],
+                              stdout=subprocess.PIPE,stderr=err)
+        try:
+            for i in indices:
+                data=proc.stdout.read(w*h)
+                if len(data)!=w*h:raise ValueError("Truncated native refinement frame")
+                yield i,np.frombuffer(data,np.uint8).reshape(h,w)
+            if proc.stdout.read(1):raise ValueError("Unexpected extra refinement frame")
+            if proc.wait():
+                err.seek(0);raise RuntimeError(err.read().decode(errors="replace"))
+        finally:
+            if proc.poll() is None:proc.kill()
+            proc.wait();proc.stdout.close()
+
+
+def attach_audio(result, segments, source_kind="speech_only"):
+    """Assign timed words once; coarse multi-turn segments remain unresolved.
+    No audio text is copied to the result, and OCR text/speaker are never replaced.
+    """
+    if source_kind not in {"speech_only","mixed_recording"}:
+        raise ValueError("Unknown audio source kind")
     turns=result["turns"]
-    for seg in segments:
+    usable=[t for t in turns if not t.get("reviewOnly")]
+    segments=sorted(segments,key=lambda s:(s["start"],s["end"]))
+    assigned={t["id"]:[] for t in usable}
+    ambiguous={t["id"]:set() for t in usable}
+    unmatched=[]
+    unmatched_units=[]
+    def overlaps(seg):
+        return [(t,max(0,min(seg["end"],t["endSec"])-max(seg["start"],t["startSec"]))) for t in usable
+                if seg["start"]<t["endSec"] and seg["end"]>t["startSec"]]
+    for i,seg in enumerate(segments):
         if not isinstance(seg.get("text"),str) or not seg["text"].strip():
             raise ValueError("Nonempty speech segment required")
         if not (0<=seg["start"]<seg["end"]<=result["durationSeconds"]+.05):
             raise ValueError("Speech timestamp outside recording")
-    segments=sorted(segments,key=lambda s:(s["start"],s["end"]))
-    unmatched=[]
-    for turn in turns:
-        hits=[(i,s) for i,s in enumerate(segments) if s["start"]<turn["endSec"] and s["end"]>turn["startSec"]]
-        a=normal(turn["textRaw"])
-        b=normal("".join(s["text"] for _,s in hits))
-        similarity=round(difflib.SequenceMatcher(None,a,b,autojunk=False).ratio(),3) if b else None
-        turn["audioComparison"]={"status":"no_overlap" if not hits else
-                                 ("candidate_agreement" if similarity==1 else "needs_review"),
-                                 "similarity":similarity,"segmentIndices":[i for i,_ in hits]}
-    for i,s in enumerate(segments):
-        if not any(s["start"]<t["endSec"] and s["end"]>t["startSec"] for t in turns):
-            unmatched.append({"segmentIndex":i,"startSec":s["start"],"endSec":s["end"],
+        words=seg.get("words") or []
+        units=words or [seg]
+        found=False
+        for j,unit in enumerate(units):
+            if not isinstance(unit.get("text"),str) or not unit["text"].strip():
+                raise ValueError("Nonempty audio word required")
+            if not (seg["start"]-.05<=unit["start"]<unit["end"]<=seg["end"]+.05):
+                raise ValueError("Word timestamp outside speech segment")
+            hits=overlaps(unit)
+            if not hits:
+                unmatched_units.append({"segmentIndex":i,"unitIndex":j,"startSec":unit["start"],"endSec":unit["end"]})
+                continue
+            found=True
+            # Do not duplicate a coarse segment or word crossing a turn boundary.
+            if len(hits)>1:
+                for t,_ in hits:ambiguous[t["id"]].add(i)
+                continue
+            t,_=hits[0]
+            assigned[t["id"]].append((i,j,unit["text"]))
+        if not found:
+            unmatched.append({"segmentIndex":i,"startSec":seg["start"],"endSec":seg["end"],
                               "reason":"speech_without_visual_turn"})
+    for t in turns:
+        if t.get("reviewOnly"):
+            t["audioComparison"]={"status":"transition_review","similarity":None,"segmentIndices":[]}
+            continue
+        hits=assigned[t["id"]]
+        indices=sorted(set(i for i,_,_ in hits)|ambiguous[t["id"]])
+        b=normal("".join(w for _,_,w in hits))
+        a=normal(t["textRaw"])
+        similarity=round(difflib.SequenceMatcher(None,a,b,autojunk=False).ratio(),3) if b else None
+        refined=(t.get("refinedCandidate") or {}).get("text")
+        refined_similarity=(round(difflib.SequenceMatcher(None,normal(refined),b,autojunk=False).ratio(),3)
+                            if b and refined else None)
+        status=("ambiguous_overlap" if ambiguous[t["id"]] else
+                "no_overlap" if not hits else "candidate_agreement" if similarity==1 else "needs_review")
+        t["audioComparison"]={"status":status,"similarity":similarity,
+                              "refinedSimilarity":refined_similarity,"segmentIndices":indices}
     result["audioReview"]={"source":"independent_local_speech_segments",
-                           "segmentCount":len(segments),"unmatched":unmatched}
-
+                           "sourceKind":source_kind,"verification":"unverified",
+                           "segmentCount":len(segments),"unmatched":unmatched,"unmatchedUnits":unmatched_units}
 
 def local_whisper(audio_path, model_path, device):
     # Model must already exist on disk. No runtime downloads.
     if not Path(model_path).is_dir(): raise ValueError("Local Whisper model directory required")
     from faster_whisper import WhisperModel
     model=WhisperModel(str(Path(model_path).resolve()), device=device,
-                       compute_type="float16" if device=="cuda" else "int8",local_files_only=True)
-    segments,_=model.transcribe(str(audio_path),language="ja",vad_filter=True,
+                       compute_type="float16" if device=="cuda" else "int8",local_files_only=True,
+                       cpu_threads=min(6,os.cpu_count() or 1))
+    # Decode through FFmpeg rather than PyAV (version-dependent open() options).
+    # The supplied speech track must use the same zero-based timebase as video.
+    samples=subprocess.check_output(["ffmpeg","-v","error","-i",str(audio_path),
+                                     "-map","0:a:0","-vn","-ac","1","-ar","16000",
+                                     "-f","f32le","-"])
+    pcm=np.frombuffer(samples,dtype="<f4").copy()
+    segments,_=model.transcribe(pcm,language="ja",vad_filter=True,
                                condition_on_previous_text=False,word_timestamps=True)
-    return [{"start":s.start,"end":s.end,"text":s.text} for s in segments]
+    return [{"start":s.start,"end":s.end,"text":s.text,
+             "words":[{"start":w.start,"end":w.end,"text":w.word} for w in (s.words or [])
+                      if w.end>w.start and w.word.strip()]} for s in segments if s.text.strip()]
 
 
 def audit(result, baseline):
@@ -392,6 +536,25 @@ def sha256(path):
     return h.hexdigest()
 
 
+def load_visual_checkpoint(path, source_hash, config, lang):
+    """Use only an exact-source, exact-config private checkpoint."""
+    result=json.loads(Path(path).read_text(encoding="utf-8"))
+    if (result.get("schemaVersion")!=1 or result.get("pilotVideoId")!=PILOT or
+            result.get("sourceSha256")!=source_hash or result.get("config")!=config or
+            result.get("ocrLanguage")!=lang):
+        raise ValueError("Visual checkpoint source/config/language mismatch")
+    if (not isinstance(result.get("frameCount"),int) or result["frameCount"]<=0 or
+            not result.get("visualSpans") or not isinstance(result.get("turns"),list)):
+        raise ValueError("Invalid visual checkpoint")
+    cursor=0
+    for span in result["visualSpans"]:
+        if span["startFrame"]!=cursor or span["endFrameExclusive"]<=cursor:
+            raise ValueError("Checkpoint visual span coverage mismatch")
+        cursor=span["endFrameExclusive"]
+    if cursor!=result["frameCount"]:raise ValueError("Checkpoint frame count mismatch")
+    return result
+
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("video",type=Path);ap.add_argument("--config",required=True,type=Path)
@@ -403,7 +566,10 @@ def main():
     ap.add_argument("--speech-audio",type=Path,help="Speech-only local audio, same timebase as video")
     ap.add_argument("--whisper-model",type=Path)
     ap.add_argument("--device",choices=["cpu","cuda"],default="cuda")
+    ap.add_argument("--audio-source-kind",choices=["speech_only","mixed_recording"],default="speech_only")
     ap.add_argument("--reference",type=Path)
+    ap.add_argument("--refine-ocr",action="store_true",help="Re-read representative native resolution frames")
+    ap.add_argument("--resume-visual-json",type=Path,help="Reuse a private exact-source OCR checkpoint")
     args=ap.parse_args()
     if not args.video.is_file(): ap.error("Local recording required")
     if (args.speech_audio is None)!=(args.whisper_model is None) or (args.audio_json and args.speech_audio):
@@ -415,51 +581,65 @@ def main():
     cfg=json.loads(args.config.read_text(encoding="utf-8"))
     regions=cfg["regions"]
     if set(regions)-{"name","text","motion"} or not {"name","text"}<=set(regions): ap.error("name and text regions required")
-    width,height,pts,end=probe(args.video)
-    for r in regions.values(): validate_rect(r,width,height)
-    reader=tesseract_reader(args.lang,args.tessdata_dir)
     names=exact_names(json.loads(args.characters.read_text(encoding="utf-8")))
     for label, sid in cfg.get("speakerLabels",{}).items():
         if not label.strip() or not sid:ap.error("Invalid speaker label mapping")
         names.setdefault(normal(label),set()).add(sid)
     subtitle=cfg.get("subtitleProfile")
-    decode_width,decode_height=width,height
-    filters=[]
-    if subtitle:
-        box=subtitle["crop"]
-        validate_rect(box,width,height)
-        decode_width,decode_height=subtitle["size"]
-        if min(decode_width,decode_height)<=0:ap.error("Invalid subtitle size")
-        filters=["-vf",f"crop={box[2]}:{box[3]}:{box[0]}:{box[1]},scale={decode_width}:{decode_height},format=gray"]
-        for key in ("name","body","ocrBody"):
-            if key in subtitle:validate_rect(subtitle[key],decode_width,decode_height)
-    # Raw output with no frame-rate conversion. Verify decoded count against PTS.
-    with tempfile.TemporaryFile() as err:
-        proc=subprocess.Popen(["ffmpeg","-v","error","-threads","6","-noautorotate","-i",str(args.video),
-                               "-map","0:v:0","-an","-sn","-fps_mode","passthrough",
-                               *filters,"-pix_fmt","gray","-f","rawvideo","-"],stdout=subprocess.PIPE,stderr=err)
-        def frames():
-            while True:
-                data=proc.stdout.read(decode_width*decode_height)
-                if not data:break
-                if len(data)!=decode_width*decode_height:raise ValueError("Truncated decoded frame")
-                yield np.frombuffer(data,np.uint8).reshape(decode_height,decode_width)
-        try:
-            result=(subtitle_runs(frames(),pts,end,subtitle,reader,names) if subtitle else
-                    detect(frames(),pts,end,regions,reader,names,
-                           cfg.get("changeFraction",.003),cfg.get("motionFraction",.015)))
-            if proc.wait(): 
-                err.seek(0);raise RuntimeError(err.read().decode(errors="replace"))
-        finally:
-            if proc.poll() is None:proc.kill()
-            proc.wait();proc.stdout.close()
+    source_hash=sha256(args.video)
+    if args.resume_visual_json:
+        result=load_visual_checkpoint(args.resume_visual_json,source_hash,cfg,args.lang)
+    else:
+        reader=tesseract_reader(args.lang,args.tessdata_dir)
+        width,height,pts,end=probe(args.video)
+        for r in regions.values(): validate_rect(r,width,height)
+        decode_width,decode_height=width,height
+        filters=[]
+        if subtitle:
+            box=subtitle["crop"]
+            validate_rect(box,width,height)
+            decode_width,decode_height=subtitle["size"]
+            if min(decode_width,decode_height)<=0:ap.error("Invalid subtitle size")
+            filters=["-vf",f"crop={box[2]}:{box[3]}:{box[0]}:{box[1]},scale={decode_width}:{decode_height},format=gray"]
+            for key in ("name","body","ocrBody"):
+                if key in subtitle:validate_rect(subtitle[key],decode_width,decode_height)
+        # Raw output with no frame-rate conversion. Verify decoded count against PTS.
+        with tempfile.TemporaryFile() as err:
+            proc=subprocess.Popen(["ffmpeg","-v","error","-threads","6","-noautorotate","-i",str(args.video),
+                                   "-map","0:v:0","-an","-sn","-fps_mode","passthrough",
+                                   *filters,"-pix_fmt","gray","-f","rawvideo","-"],stdout=subprocess.PIPE,stderr=err)
+            def frames():
+                while True:
+                    data=proc.stdout.read(decode_width*decode_height)
+                    if not data:break
+                    if len(data)!=decode_width*decode_height:raise ValueError("Truncated decoded frame")
+                    yield np.frombuffer(data,np.uint8).reshape(decode_height,decode_width)
+            try:
+                result=(subtitle_runs(frames(),pts,end,subtitle,reader,names) if subtitle else
+                        detect(frames(),pts,end,regions,reader,names,
+                               cfg.get("changeFraction",.003),cfg.get("motionFraction",.015)))
+                if proc.wait(): 
+                    err.seek(0);raise RuntimeError(err.read().decode(errors="replace"))
+            finally:
+                if proc.poll() is None:proc.kill()
+                proc.wait();proc.stdout.close()
+    classify_review_candidates(result)
+    if args.refine_ocr and not result.get("nativeRefinement"):
+        if not subtitle:ap.error("--refine-ocr requires subtitleProfile")
+        reader=tesseract_reader(args.lang,args.tessdata_dir)
+        # Refinement may recover new candidates, so earlier derived audio/reference
+        # comparisons cannot be reused without explicit revalidation.
+        result.pop("audioReview",None);result.pop("referenceAudit",None)
+        for turn in result["turns"]:turn.pop("audioComparison",None)
+        indices=[s["sourceFrame"] for s in result["visualSpans"] if "sourceFrame" in s]
+        native_frame_alternatives(result,native_frames(args.video,indices,subtitle),subtitle,reader,names)
     if args.audio_json:
-        attach_audio(result,json.loads(args.audio_json.read_text(encoding="utf-8")))
+        attach_audio(result,json.loads(args.audio_json.read_text(encoding="utf-8")),args.audio_source_kind)
     elif args.speech_audio:
-        attach_audio(result,local_whisper(args.speech_audio,args.whisper_model,args.device))
+        attach_audio(result,local_whisper(args.speech_audio,args.whisper_model,args.device),args.audio_source_kind)
     if args.reference:
         result["referenceAudit"]=audit(result,json.loads(args.reference.read_text(encoding="utf-8")))
-    result.update(schemaVersion=1,pilotVideoId=PILOT,sourceSha256=sha256(args.video),
+    result.update(schemaVersion=1,pilotVideoId=PILOT,sourceSha256=source_hash,
                   config=cfg,ocrLanguage=args.lang)
     out.parent.mkdir(parents=True,exist_ok=True)
     with out.open("x",encoding="utf-8") as f: json.dump(result,f,ensure_ascii=False,indent=2)
