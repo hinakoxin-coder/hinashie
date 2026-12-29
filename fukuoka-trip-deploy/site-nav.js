@@ -9,6 +9,8 @@
     'main.html': ['福岡遠征','home'],
     'events.html': ['スケジュール','events'],
     'information.html': ['お知らせ','info'],
+    'editorial.html': ['特集・考察','editorial'],
+    'editorial-article.html': ['特集・考察','editorial'],
     'schedule.html': ['スケジュール','schedule'],
     'checklist.html': ['持ち物チェック','checklist'],
     'risk.html': ['リスク対策','risk'],
@@ -303,6 +305,7 @@
     links.innerHTML = `
       <a data-active="${active('top')}" href="${internal('index.html')}"><b>HOME</b><small>トップ</small></a>
       <a data-active="${active('info')}" href="${internal('information.html')}"><b>INFO</b><small>お知らせ</small></a>
+      <a data-active="${active('editorial')}" href="${internal('editorial.html')}"><b>FEATURE</b><small>特集・考察</small></a>
       <a data-active="${active('events')}" href="${internal('events.html')}"><b>SCHEDULE</b><small>予定</small></a>
       <details class="ph-global-live" data-active="${idolActive}"><summary><b>IDOL / CAST</b><span>⌄</span><small>アイドル・声優</small></summary><div class="ph-global-live-menu">
         <a href="${internal('producer-select.html','mode=idol')}"><span>✦</span><div><b>アイドル</b></div><i>›</i></a>
@@ -343,7 +346,7 @@
   } else {
     const relation=root.querySelector('.ph-nav-performer-group a[href*="cast-relations"]'); if(relation)relation.remove();
     const top=root.querySelector('.ph-nav-group');
-    for(const [path,label,icon] of [['information.html','お知らせ','✦'],['events.html','スケジュール','📅'],['story-lab.html','ストーリー研究室','✦']]){const a=document.createElement('a');a.className='ph-nav-item';a.href=internal(path);a.innerHTML=`<span class="ph-nav-icon">${icon}</span><span class="ph-nav-copy"><b>${label}</b></span><span class="ph-nav-arrow">›</span>`;top.append(a)}
+    for(const [path,label,icon] of [['information.html','お知らせ','✦'],['editorial.html','特集・考察','◇'],['events.html','スケジュール','📅'],['story-lab.html','ストーリー研究室','✦']]){const a=document.createElement('a');a.className='ph-nav-item';a.href=internal(path);a.innerHTML=`<span class="ph-nav-icon">${icon}</span><span class="ph-nav-copy"><b>${label}</b></span><span class="ph-nav-arrow">›</span>`;top.append(a)}
     const ticket=document.createElement('a');ticket.className='ph-nav-item';ticket.href='https://asobiticket2.asobistore.jp/mypage/tickets';ticket.target='_blank';ticket.rel='noopener noreferrer';ticket.innerHTML='<span class="ph-nav-icon">🎫</span><span class="ph-nav-copy"><b>ASOBI TICKET</b></span><span class="ph-nav-arrow">↗</span>';top.append(ticket);
   }
   // General-site mobile menu shares the desktop destinations.

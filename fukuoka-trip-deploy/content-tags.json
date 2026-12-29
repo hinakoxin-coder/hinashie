@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "dimensions": [
+    {
+      "id": "person",
+      "label": "人物"
+    },
+    {
+      "id": "program",
+      "label": "番組・シリーズ"
+    },
+    {
+      "id": "event",
+      "label": "イベント"
+    },
+    {
+      "id": "topic",
+      "label": "内容・テーマ"
+    }
+  ],
+  "tags": [
+    {
+      "id": "topic-gakumas",
+      "dimension": "topic",
+      "label": "学マス",
+      "aliases": [
+        "学園アイドルマスター"
+      ]
+    },
+    {
+      "id": "topic-age",
+      "dimension": "topic",
+      "label": "年齢考察",
+      "aliases": [
+        "年齢",
+        "学年"
+      ]
+    },
+    {
+      "id": "topic-cast",
+      "dimension": "topic",
+      "label": "声優",
+      "aliases": [
+        "キャスト"
+      ]
+    },
+    {
+      "id": "person-iida-hikaru",
+      "dimension": "person",
+      "label": "飯田ヒカル",
+      "aliases": []
+    },
+    {
+      "id": "person-minato-miya",
+      "dimension": "person",
+      "label": "湊みや",
+      "aliases": []
+    },
+    {
+      "id": "person-hanaiwa-kana",
+      "dimension": "person",
+      "label": "花岩香奈",
+      "aliases": []
+    },
+    {
+      "id": "topic-karaoke",
+      "dimension": "topic",
+      "label": "カラオケ",
+      "aliases": []
+    },
+    {
+      "id": "topic-talk",
+      "dimension": "topic",
+      "label": "トーク",
+      "aliases": [
+        "雑談"
+      ]
+    }
+  ]
+}
