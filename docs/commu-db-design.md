@@ -224,3 +224,9 @@ YouTube Data APIで743投稿（743件の詳細解決）を取得。短編やコ�
   `python scripts/commu_batch.py D:/private/jobs.json --cache D:/private/commu-cache` で候補だけ作る。確認後に `--apply` を足せば、候補要旨を既存サイト用ファイルへ反映。一度設定した録画・座標・モデル・結果はキャッシュで再利用し、失敗した録画だけ保留して他の録画を処理。Gitへの反映は変更された公開DBファイルのみ。私的ファイルはコミットしない。
 - 直接要旨取込: `python scripts/commu_ingest.py import D:/private/summary.json` で検証、`--apply` で反映。schemaVersion=1, videoId, alignment='same_video_seconds', contentType='original_summaries', turns[{id,startSec,endSec,speakerId,summary,targetIds?,mentionedIds?}], facts[{subjectId,section,label,statement,basis,relatedIds,turnIds}]。分類は5つ、根拠はturnIdsから現行ID/fingerprintへ変換。プロフィールの意味の正しさの判定は別、不明な情報を自動で補完しない。
 - 旧120秒の非公開基準23件を別の一時DBに投入し、人物3属性・4出典参照を既存JSモデルで正常に表示できることを確認。これはデータ導線の実測であって、新規OCR/ローカルLLMの実映像精度評価でも、本物のYouTube時刻への照合でもない。基準データを公開していない。この実行環境には日本語OCRデータ・ローカルモデル・使用可能な実録画がないため、新しい映像の実処理は未検証。今後は実録画1本で確認すればよく、STEP3全体の反復を必要としない。
+
+## 私的なセリフ文字起こしを独立工程として完成（v24）
+- Gemini・Ollama・外部生成APIを使わず、画面の台詞欄と名前欄を日本語TesseractでOCRし、原文候補・話者名・開始時刻・最終表示時刻をTXT/CSV/JSONとして出力する。局所的なOCRのみ。名前欄の変化も独立した発言切替とし、同じ本文でも話者が変われば分離する。本文のタイプ演出は既存の切替追跡を維持。OCR失敗を創作で補完しない。
+- Windowsの scripts/commu_local.bat は初回だけ依存関係を導入し、動画選択→名前・本文欄選択→全編処理→私的な出力フォルダを開く。同じ画面レイアウトでは座標を再利用。日本語モデルの取得元は公式 tessdata_fast、取得時は確認済みSHA256と照合。別途配布するZIPには検証済みモデルとApache 2.0ライセンスを同梱。環境導入は利用者PCで実施する。
+- CLI: `python scripts/commu_local.py input.mp4 --transcript --seconds 0 --layout private-layout.json --out private-transcript.json`。初回に表示中の適切な時刻を `--preview-second` で指定可。設定変更時は `--choose-layout`。既存の commu_batch.py へ文字起こしJSONを渡せる。本文と話者を直接取得するため、意味要約用のローカルモデルとは切り離される。公開DBには原文候補を入れず独自要旨と根拠のみ。
+- 実環境で日本語Tesseractモデルを取得、実OCR実行。日本語の自作テスト映像4発言（同じ本文での話者交代を含む）は4/4件で話者、本文、時刻順を取得し、3形式の出力を確認。これは実録画での認識率ではない。提供済み海奏ララバイ録画の原ファイルは現在の実行環境にない（Drive大容量ファイルの直接取得失敗済み）。実映像での文字認識精度は未確認。音声のみの発言、画面に出ない内容、背景と文字のコントラストが難しい場面、短い切替は保留・追加経路の対象。映像全編を再検証する必要はなく、代表的な実録画の短い区間1本で実用性を確認する。

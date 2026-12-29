@@ -1,6 +1,10 @@
-"""Local-only candidate dialogue boundaries for synced Drive or local recordings."""
+"""Private local dialogue OCR. No Gemini, Ollama, network or transcription API."""
 import argparse
+import csv
 import json
+import os
+import re
+import shutil
 import subprocess
 from pathlib import Path
 import cv2
@@ -15,54 +19,80 @@ def crop(frame,roi):
 
 def signature(image):
     grey=cv2.cvtColor(cv2.resize(image,(512,96)),cv2.COLOR_BGR2GRAY)
-    # Preserve dark strokes on the light dialogue panel, ignoring slow shading.
     return cv2.subtract(cv2.GaussianBlur(grey,(15,15),0),grey)>29
 
 
+def name_signature(image):
+    grey=cv2.cvtColor(cv2.resize(image,(256,64)),cv2.COLOR_BGR2GRAY)
+    return cv2.absdiff(cv2.GaussianBlur(grey,(11,11),0),grey)>30
+
+
 def overlap(a,b):
-    # New letters from a typewriter animation should preserve existing strokes.
     return np.count_nonzero(a & b)/max(1,np.count_nonzero(a))
 
 
+def name_changed(a,b):
+    if a is None or b is None or min(a.sum(),b.sum())<45:return False
+    return min(overlap(a,b),overlap(b,a))<0.82
+
+
 def segments(samples):
-    prior=None
-    pending=None
-    start=None
-    last=None
-    for t,mask in samples:
+    prior=prior_name=pending=start=last=None
+    for sample in samples:
+        t,mask=sample[:2]
+        name=sample[2] if len(sample)>2 else None
         if mask.sum()<85:
             if prior is not None and t-last>=0.75:
                 yield start,last
-                prior=start=pending=None
+                prior=prior_name=start=pending=None
             continue
-        if prior is None:
-            start=t
-        elif overlap(prior,mask)<0.54:
-            if pending is None or overlap(pending[1],mask)<0.54:
-                pending=(t,mask)
+        if prior is None:start=t
+        elif overlap(prior,mask)<0.54 or name_changed(prior_name,name):
+            if pending is None or overlap(pending[1],mask)<0.54 or name_changed(pending[2],name):
+                pending=(t,mask,name)
                 continue
             yield start,last
             start=pending[0]
         prior=mask
+        prior_name=name
         pending=None
         last=t
-    if start is not None:
-        yield start,last
+    if start is not None:yield start,last
 
 
-def read_text(image, mode=7):
+def tesseract_exe():
+    locations=[os.environ.get("COMMU_TESSERACT"),shutil.which("tesseract"),
+               str(Path(os.environ.get("ProgramFiles","C:/Program Files"))/"Tesseract-OCR"/"tesseract.exe")]
+    for p in locations:
+        if p and Path(p).is_file():return p
+    raise RuntimeError("Tesseract not installed or not on PATH")
+
+
+def check_ocr():
+    p=subprocess.run([tesseract_exe(),"--list-langs"],capture_output=True,text=True,timeout=15,check=True)
+    if "jpn" not in p.stdout.splitlines():raise RuntimeError("Japanese OCR data (jpn.traineddata) missing")
+
+
+def read_text(image,mode=7):
     grey=cv2.cvtColor(image,cv2.COLOR_BGR2GRAY)
-    _,buf=cv2.imencode('.png',cv2.resize(grey,None,fx=2,fy=2))
-    p=subprocess.run(['tesseract','stdin','stdout','-l','jpn','--psm',str(mode)],
-                     input=buf.tobytes(),capture_output=True,timeout=15,check=True)
-    return ''.join(p.stdout.decode().split())
+    # Scale to a useful pixel height; avoid enlarging a full-HD crop without bound.
+    scale=min(3,max(1,96/grey.shape[0]))
+    _,buf=cv2.imencode('.png',cv2.resize(grey,None,fx=scale,fy=scale,interpolation=cv2.INTER_CUBIC))
+    p=subprocess.run([tesseract_exe(),'stdin','stdout','-l','jpn','--psm',str(mode)],
+                     input=buf.tobytes(),capture_output=True,timeout=30,check=True)
+    text=' '.join(p.stdout.decode('utf-8').split())
+    # Remove artificial OCR spaces between Japanese glyphs, but retain Latin word spaces.
+    jp=r'[\u3000-\u30ff\u3400-\u9fff\uff00-\uffef]'
+    return re.sub(r'(?<='+jp+r') +(?='+jp+r')','',text).strip()
+
 
 def read_name(image):
-    return read_text(image)[:50]
+    return ''.join(read_text(image).split())[:50]
 
 
 def scan(path,roi,limit,name_roi=None,ocr_text=False):
     if ocr_text and not name_roi:raise ValueError("本文OCRには名前欄の指定も必要です")
+    if name_roi:check_ocr()
     cap=cv2.VideoCapture(str(path))
     fps=cap.get(cv2.CAP_PROP_FPS)
     if not cap.isOpened() or not fps>0:raise ValueError('動画を開けません')
@@ -76,7 +106,7 @@ def scan(path,roi,limit,name_roi=None,ocr_text=False):
             t=cap.get(cv2.CAP_PROP_POS_MSEC)/1000
             if not t>0:t=pos/fps
             if limit and t>=limit:break
-            yield round(t,3),signature(crop(f,roi))
+            yield round(t,3),signature(crop(f,roi)),name_signature(crop(f,name_roi)) if name_roi else None
     try:
         spans=list(segments(samples()))
         rows=[]
@@ -88,6 +118,9 @@ def scan(path,roi,limit,name_roi=None,ocr_text=False):
                 if ok:
                     row['speakerScreenLabel']=read_name(crop(f,name_roi))
                     if ocr_text:row['privateText']=read_text(crop(f,roi),6)
+                else:row['reviewHold']='frame_unreadable'
+                if not row['speakerScreenLabel'] or (ocr_text and not row.get('privateText')):
+                    row['reviewHold']='ocr_missing'
             rows.append(row)
         return {'schemaVersion':1,'source':'local_video','status':'needs_review',
                 'dialogueRegion':roi,'nameRegion':name_roi,'privateTextIncluded':ocr_text,'candidates':rows}
@@ -100,27 +133,73 @@ def region(s):
     return x,y,r,b
 
 
-if __name__=='__main__':
+def select_regions(path,body,name,ocr,preview_second):
+    cap=cv2.VideoCapture(str(path))
+    cap.set(cv2.CAP_PROP_POS_MSEC,preview_second*1000)
+    ok,frame=cap.read();cap.release()
+    if not ok:raise ValueError("指定時刻を表示できません。--preview-second を変更してください")
+    h,w=frame.shape[:2];scale=min(1,1200/w,780/h)
+    view=cv2.resize(frame,None,fx=scale,fy=scale);h,w=view.shape[:2]
+    def choose(title):
+        x,y,r,b=cv2.selectROI(title,view,False)
+        cv2.destroyAllWindows()
+        if not r or not b:raise ValueError('範囲が未選択です')
+        return (x/w,y/h,(x+r)/w,(y+b)/h)
+    if body is None:body=choose("1. Select full dialogue text area - Enter")
+    if ocr and name is None:name=choose("2. Select speaker name area - Enter")
+    return body,name
+
+
+def stamp(s):
+    ms=round(s*1000)
+    h,ms=divmod(ms,3600000);m,ms=divmod(ms,60000);sec,ms=divmod(ms,1000)
+    return f'{h:02}:{m:02}:{sec:02}.{ms:03}'
+
+
+def export_transcript(report,path):
+    if 'fukuoka-trip-deploy' in path.resolve().parts:raise ValueError('私的な文字起こしの保存先が公開フォルダです')
+    rows=report['candidates']
+    path.parent.mkdir(parents=True,exist_ok=True)
+    # No fabricated line: empty/unreadable texts and names remain explicitly unknown.
+    with path.with_suffix('.txt').open('x',encoding='utf-8-sig') as f:
+        for r in rows:
+            f.write(f"[{stamp(r['startSec'])}] {r.get('speakerScreenLabel') or '【話者不明】'}：{r.get('privateText') or '【判読不能】'}\n")
+    with path.with_suffix('.csv').open('x',encoding='utf-8-sig',newline='') as f:
+        writer=csv.writer(f);writer.writerow(['開始時刻','最終表示時刻','画面の話者名','OCR本文','判定'])
+        for r in rows:writer.writerow([stamp(r['startSec']),stamp(r['sampleSec']),r.get('speakerScreenLabel',''),r.get('privateText',''),'未確認'])
+    with path.with_suffix('.json').open('x',encoding='utf-8') as f:json.dump(report,f,ensure_ascii=False,indent=2)
+
+
+def main():
     p=argparse.ArgumentParser()
     p.add_argument('video',type=Path)
     p.add_argument('--region',type=region,help='left,top,right,bottom as fractions')
     p.add_argument('--name-region',type=region)
-    p.add_argument('--seconds',type=float,default=120)
+    p.add_argument('--seconds',type=float,default=120,help='0 = full recording')
+    p.add_argument('--preview-second',type=float,default=8)
+    p.add_argument('--layout',type=Path,help='reuse saved body and speaker regions')
+    p.add_argument('--choose-layout',action='store_true',help='choose a new layout')
     p.add_argument('--ocr-text',action='store_true',help='PRIVATE output only; do not commit raw OCR')
+    p.add_argument('--transcript',action='store_true',help='write private TXT, CSV and JSON; implies OCR')
     p.add_argument('--out',type=Path,required=True)
     a=p.parse_args()
+    a.ocr_text=a.ocr_text or a.transcript
     if not a.video.is_file() or a.seconds<0 or a.out.exists():p.error('入力、秒数、出力先の重複を確認してください')
-    if not a.region:
-        cap=cv2.VideoCapture(str(a.video));cap.set(cv2.CAP_PROP_POS_MSEC,8000)
-        ok,frame=cap.read();cap.release()
-        if not ok:p.error('8秒地点を表示できません。--region を指定してください')
-        h,w=frame.shape[:2];scale=min(1,1200/w,780/h)
-        view=cv2.resize(frame,None,fx=scale,fy=scale);h,w=view.shape[:2]
-        x,y,r,b=cv2.selectROI('Select dialogue text only - Enter to confirm',view,False)
-        cv2.destroyAllWindows()
-        if not r or not b:p.error('範囲が未選択です')
-        a.region=(x/w,y/h,(x+r)/w,(y+b)/h)
-    if a.ocr_text and (not a.name_region or 'fukuoka-trip-deploy' in a.out.resolve().parts):p.error('本文OCRは名前欄の指定と公開フォルダ外の保存先が必要です')
+    if a.ocr_text and 'fukuoka-trip-deploy' in a.out.resolve().parts:p.error('本文OCRの保存先は公開フォルダ外にしてください')
+    if a.transcript and any(a.out.with_suffix(x).exists() for x in ('.txt','.csv','.json')):p.error('出力ファイルが既に存在します')
+    if a.ocr_text:check_ocr()
+    if a.layout and a.layout.exists() and not a.choose_layout:
+        saved=json.loads(a.layout.read_text(encoding='utf-8'))
+        if not a.region:a.region=region(','.join(map(str,saved['dialogueRegion'])))
+        if not a.name_region and saved.get('nameRegion'):a.name_region=region(','.join(map(str,saved['nameRegion'])))
+    if not a.region or (a.ocr_text and not a.name_region):
+        a.region,a.name_region=select_regions(a.video,a.region,a.name_region,a.ocr_text,a.preview_second)
+    if a.layout and (a.choose_layout or not a.layout.exists()):
+        a.layout.parent.mkdir(parents=True,exist_ok=True)
+        a.layout.write_text(json.dumps({'dialogueRegion':a.region,'nameRegion':a.name_region}),encoding='utf-8')
     report=scan(a.video,a.region,a.seconds,a.name_region,a.ocr_text)
-    with a.out.open('x',encoding='utf8') as f:json.dump(report,f,ensure_ascii=False,indent=2)
-    print(len(report['candidates']),'件の切り替わり候補')
+    if a.transcript:export_transcript(report,a.out)
+    else:
+        with a.out.open('x',encoding='utf8') as f:json.dump(report,f,ensure_ascii=False,indent=2)
+    print(len(report['candidates']),'件の切り替わり候補 / 本文取得:',sum(bool(r.get('privateText')) for r in report['candidates']))
+if __name__=='__main__':main()
