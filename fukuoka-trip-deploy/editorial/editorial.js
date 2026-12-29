@@ -35,6 +35,7 @@
         media.append(img);card.append(media);
       }
       card.append(el('span','ed-card-tag',a.categoryLabel||a.category));
+      if(a.publishedAt){const published=el('time','ed-card-date',a.publishedAt.replaceAll('-','.'));published.dateTime=a.publishedAt;card.append(published);}
       card.append(el('h2','',a.title));
       card.append(el('p','ed-card-summary',a.summary||''));
       const chips=el('div','ed-card-tags');
@@ -70,7 +71,7 @@
       const [data,taxonomy]=await Promise.all([getJson('editorial/articles.json'),getJson('content-tags.json')]);
       if(data.schemaVersion!==1||!Array.isArray(data.articles)||!Array.isArray(data.categories)||taxonomy.schemaVersion!==1||!Array.isArray(taxonomy.tags))throw Error('Unsupported catalog');
       tagsById=new Map(taxonomy.tags.filter(t=>typeof t.id==='string'&&typeof t.label==='string').map(t=>[t.id,t]));
-      articles=data.articles.filter(a=>typeof a.id==='string'&&typeof a.title==='string'&&typeof a.category==='string');
+      articles=data.articles.filter(a=>typeof a.id==='string'&&typeof a.title==='string'&&typeof a.category==='string').sort((a,b)=>(b.publishedAt||'').localeCompare(a.publishedAt||''));
       for(const item of [{id:'all',label:'すべて'},...data.categories]){
         const button=el('button','ed-chip',item.label);
         button.type='button';button.dataset.category=item.id;
