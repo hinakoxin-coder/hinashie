@@ -162,3 +162,41 @@ body.editorial-page{background:linear-gradient(145deg,#fff 0%,#f3f9fc 58%,#fff7f
 .ed-source-empty{margin:28px 0;padding:13px 16px;border-left:3px solid #c49a62;background:#fff8ed;color:#715737;font-size:.88rem}
 
 .ed-share-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 16px;margin:8px 0 14px;border-radius:9px;background:#1d293b;color:#fff!important;font-size:.9rem;font-weight:800;text-decoration:none!important;transition:background .18s ease}.ed-share-button:hover{background:#3b4d66}.ed-share-button:focus-visible{outline:3px solid #d68c49;outline-offset:3px}
+
+/* Cast-age reference layout: compact year bands, clear names, ages and evidence.
+   Presentation only; article data and research text are unchanged. */
+.ed-article:has(.ed-age-results){max-width:960px}
+.ed-age-results{margin-top:26px}
+.ed-age-year{margin:0;padding:18px 20px;border-bottom:1px solid #eadfd4;background:#fff}
+.ed-age-year:nth-child(odd){background:#fff5eb}
+.ed-age-year:first-child{border-radius:14px 14px 0 0}
+.ed-age-year:last-child{border-radius:0 0 14px 14px}
+.ed-age-year-heading{font-size:1.3rem;line-height:1.35;font-weight:900;color:#1d3150;letter-spacing:0;margin:0 0 12px;padding-left:12px;border-left:4px solid #f39855}
+.ed-age-year-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}
+.ed-age-results .ed-person{min-width:0;padding:12px 8px;border:0;border-bottom:1px dashed #e4d7c9;border-radius:0;background:transparent;box-shadow:none}
+.ed-age-results .ed-person:last-child{border-bottom-color:transparent}
+.ed-age-results .ed-person-head{gap:10px;align-items:center}
+.ed-age-results .ed-person-head h3{font-size:clamp(1.03rem,1.8vw,1.22rem);font-weight:850;letter-spacing:0;color:#1b2e4e}
+.ed-age-results .ed-person-age{font-size:clamp(1rem,1.7vw,1.17rem);font-weight:900;color:#1b2e4e;white-space:normal;text-align:right}
+.ed-age-results .ed-person-avatar{flex:0 0 25px;width:25px;height:25px;border:0;border-radius:0;background:transparent;overflow:visible}
+.ed-age-results .ed-person-avatar::before{content:"✦";color:var(--cast-accent);font-size:27px;line-height:1;display:block}
+.ed-age-results .ed-person-avatar-fallback,.ed-age-results .ed-person-avatar-image{display:none}
+.ed-age-results .ed-person-meta{margin:3px 0 0 35px;gap:7px;font-size:.78rem}
+.ed-age-results .ed-person-badge{border-radius:5px;padding:2px 7px;font-size:.7rem}
+.ed-age-results .ed-person-basis{margin:7px 0 0 35px;font-size:.88rem;line-height:1.7;color:#4a576b;overflow-wrap:anywhere}
+.ed-age-results>.ed-person{padding:15px 20px;background:#fff}
+.ed-age-results>.ed-person:nth-child(odd){background:#fff8f0}
+.ed-age-results>.ed-person:first-child{border-radius:12px 12px 0 0}
+.ed-age-results>.ed-person:last-child{border-radius:0 0 12px 12px}
+.ed-age-tools{gap:12px}
+.ed-age-footnote{padding:16px 18px;border-top:1px solid #eadfd4;background:#fff9f3;border-radius:8px}
+@media(max-width:700px){
+ .ed-age-year{padding:14px 12px}
+ .ed-age-year-grid{grid-template-columns:1fr;gap:0}
+ .ed-age-year-heading{font-size:1.13rem;margin-bottom:8px}
+ .ed-age-results .ed-person{padding:12px 3px}
+ .ed-age-results .ed-person-head{gap:8px}
+ .ed-age-results .ed-person-head h3{font-size:1rem}
+ .ed-age-results .ed-person-age{font-size:.96rem}
+ .ed-age-results .ed-person-meta,.ed-age-results .ed-person-basis{margin-left:33px}
+}
