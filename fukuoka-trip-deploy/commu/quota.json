@@ -1,6 +1,6 @@
 {
   "quotaDate": "2026-12-29",
-  "requests": 1,
-  "reservedVideoSeconds": 26,
-  "requestedClipSeconds": 26
+  "requests": 2,
+  "reservedVideoSeconds": 42,
+  "requestedClipSeconds": 42
 }

@@ -6,11 +6,11 @@
   "nextStartSec": 20,
   "probeWindowSec": 10,
   "probeParts": {},
-  "nextAttemptAt": "2026-12-29T10:36:09+00:00",
+  "nextAttemptAt": "2026-12-29T13:05:18+00:00",
   "expiresAt": "2026-12-31T07:45:00+00:00",
-  "failures": 0,
-  "batches": 1,
-  "requests": 1,
+  "failures": 1,
+  "batches": 2,
+  "requests": 2,
   "runs": [
     {
       "runId": "52492527709",
@@ -27,10 +27,21 @@
       "attempted": 1,
       "status": "ready_for_benchmark",
       "error": ""
+    },
+    {
+      "runId": "52516673792",
+      "at": "2026-12-29T12:05:18+00:00",
+      "transport": "generateContent",
+      "stage": "probe",
+      "requestedStartSec": 20,
+      "completed": [],
+      "attempted": 1,
+      "status": "stopped_on_error",
+      "error": "temporary_unavailable (503)"
     }
   ],
-  "transport": "generateContent",
+  "transport": "interactions",
   "alternateDisabled": false,
   "structuralProbePassed": false,
-  "updatedAt": "2026-12-29T09:36:16+00:00"
+  "updatedAt": "2026-12-29T12:05:22+00:00"
 }
