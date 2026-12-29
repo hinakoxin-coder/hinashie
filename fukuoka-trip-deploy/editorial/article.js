@@ -24,6 +24,14 @@ Promise.all([getJson('editorial/articles.json'),getJson('content-tags.json')]).t
  status.remove();document.title=a.title+'｜初星学園プロデューサー手帳';
  const h=document.createElement('h1');h.textContent=a.title;root.append(h);
  if(a.publishedAt){const date=document.createElement('time');date.className='ed-published';date.dateTime=a.publishedAt;date.textContent='公開日 '+a.publishedAt.replaceAll('-','.');root.append(date);}
+ if(a.thumbnail&&typeof a.thumbnail.src==='string'){
+   const figure=document.createElement('figure');figure.className='ed-article-cover';
+   const image=document.createElement('img');image.src=a.thumbnail.src;image.alt=a.thumbnail.alt||a.title;
+   image.decoding='async';image.loading='eager';
+   if(a.thumbnail.position)image.style.objectPosition=a.thumbnail.position;
+   image.addEventListener('error',()=>{figure.classList.add('ed-cover-fallback');image.remove();const label=document.createElement('span');label.textContent='FEATURE';figure.append(label);},{once:true});
+   figure.append(image);root.append(figure);
+ }
  if(a.summary){const p=document.createElement('p');p.textContent=a.summary;root.append(p);}
  if(Array.isArray(a.tagIds)&&Array.isArray(taxonomy.tags)){
    const dictionary=new Map(taxonomy.tags.filter(t=>typeof t.id==='string'&&typeof t.label==='string').map(t=>[t.id,t]));
