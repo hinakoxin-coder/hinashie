@@ -27,11 +27,11 @@
       "final_url": "https://ameblo.jp/bigbridge-company/",
       "etag": "W/\"1f839-XCpgo2WJOBAaHorzmzeoNNofK/s\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://aruarucity.com/event/": {
       "title": "イベント一覧 | あるあるCity",
-      "digest": "37b535a196a37a2979d5c51eae10136e23a901e8e59f9a03d6d4d9aca4cebc5a",
+      "digest": "8be24753a56426b97f81fc17fb3576126dbd67bdd9df3c289fea908839aae052",
       "links": [
         {
           "url": "https://aruarucity.com/event/?act=Detail&mode=View&e_id=00002483",
@@ -179,7 +179,7 @@
       "final_url": "https://aruarucity.com/event/",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://aruarucity.com/event/?act=Detail&mode=View&e_id=00002483": {
       "title": "薄井友里と川村玲奈がYATTEKURU | イベント一覧 | あるあるCity",
@@ -251,11 +251,11 @@
       "final_url": "https://aruarucity.com/event/?act=Detail&mode=View&e_id=00002483",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://bandainamco-am.co.jp/chara_shop/idolmaster/": {
       "title": "アイドルマスター オフィシャルショップ | イベントショップ | バンダイナムコ アミューズメントユニット公式サイト",
-      "digest": "ce5c1b5a7bb2f0e8d51c53591b2b5200c2263efff44f6ea7b6fb1291c008b519",
+      "digest": "9d30a3e04a5c8c9f795401f07b9373be9ff04abf3a74f348208ca615912aa79b",
       "links": [
         {
           "url": "https://bandainamco-am.co.jp/chara_shop/idolmaster/products/goods.html?p=Gakuen",
@@ -275,7 +275,7 @@
         },
         {
           "url": "https://bandainamco-am.co.jp/chara_shop/idolmaster/NEWS/315shop/20241002.html",
-          "title": "抽選くじの在庫状況（12月20日 更新）"
+          "title": "抽選くじの在庫状況（12月28日 更新）"
         },
         {
           "url": "https://bandainamco-am.co.jp/chara_shop/idolmaster/NEWS/akihabara/20241101.html",
@@ -286,20 +286,20 @@
           "title": "【ご案内】施設改装に伴う一時休業・仮営業・リニューアルのお知らせ"
         },
         {
-          "url": "https://bandainamco-am.co.jp/chara_shop/idolmaster/NEWS/all/20261217.html",
-          "title": "【シャニマス】2026年12月18日(金)～：アイドルフォトパネルに新柄3種が登場！"
-        },
-        {
           "url": "https://bandainamco-am.co.jp/chara_shop/idolmaster/NEWS/all/20261225.html",
           "title": "【ミリオン】【2027年1月2日(土)より】アイドルマスター オフィシャルショップのアイドルフォトパネルに新柄5種が登場！"
         },
         {
           "url": "https://bandainamco-am.co.jp/chara_shop/idolmaster/NEWS/hakata/20241101.html",
-          "title": "抽選くじの在庫状況（12月22日更新）"
+          "title": "抽選くじの在庫状況（12月29日更新）"
         },
         {
           "url": "https://bandainamco-am.co.jp/chara_shop/idolmaster/NEWS/nagoyaekimae/20241101.html",
           "title": "抽選くじの在庫状況（12月27日更新）"
+        },
+        {
+          "url": "https://bandainamco-am.co.jp/chara_shop/idolmaster/NEWS/nipponbashi/20261228.html",
+          "title": "抽選くじの在庫状況（12月28日更新）"
         },
         {
           "url": "https://bandainamco-am.co.jp/chara_shop/idolmaster/products/",
@@ -319,11 +319,11 @@
         }
       ],
       "link_count": 15,
-      "text_length": 1821,
+      "text_length": 1794,
       "final_url": "https://bandainamco-am.co.jp/chara_shop/idolmaster/",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://bandainamco-am.co.jp/chara_shop/idolmaster/NEWS/all/20261107.html": {
       "title": "【学マス】スチームパンクテーマの新作グッズ ～Gearbeat Concerto～ 発売決定！日本・中国にて本グッズのポップアップストアを同時開催♪ | アイドルマスター オフィシャルショップ | イベントショップ | バンダイナムコ アミューズメントユニット公式サイト",
@@ -343,18 +343,18 @@
       "final_url": "https://bandainamco-am.co.jp/chara_shop/idolmaster/NEWS/all/20261107.html",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://bangumi.imas-db.jp/scheduled": {
       "title": "今後の放送予定一覧 - アイドルマスター関連番組データベース(情報まとめ)",
-      "digest": "fb9effa3e657c5ce59b2c879cc4e6811b8af951d8e38bcbc6762df95f05b473a",
+      "digest": "e2ad784c88569bb7412130f0703df18ebf4205c25efabd07d06d16616a310a01",
       "links": [],
       "link_count": 0,
-      "text_length": 5782,
+      "text_length": 5653,
       "final_url": "https://bangumi.imas-db.jp/scheduled",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://bangumi.imas-db.jp/title/1013": {
       "title": "番組: ごきげんよう！百合咲リヲです。 - アイドルマスター関連番組データベース(情報まとめ)",
@@ -390,7 +390,7 @@
       "final_url": "https://bangumi.imas-db.jp/title/1013",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://bangumi.imas-db.jp/title/1051": {
       "title": "番組: 湊みやのStreaming Club - アイドルマスター関連番組データベース(情報まとめ)",
@@ -462,7 +462,7 @@
       "final_url": "https://bangumi.imas-db.jp/title/1051",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://bangumi.imas-db.jp/title/1052": {
       "title": "番組: 長月あおいのStreaming Club - アイドルマスター関連番組データベース(情報まとめ)",
@@ -534,7 +534,7 @@
       "final_url": "https://bangumi.imas-db.jp/title/1052",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://bangumi.imas-db.jp/title/1076": {
       "title": "番組: 伊藤舞音のおいでよ まおーこく - アイドルマスター関連番組データベース(情報まとめ)",
@@ -562,7 +562,7 @@
       "final_url": "https://bangumi.imas-db.jp/title/1076",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://bangumi.imas-db.jp/title/1134": {
       "title": "番組: あさ道♡はる未知 - アイドルマスター関連番組データベース(情報まとめ)",
@@ -590,7 +590,7 @@
       "final_url": "https://bangumi.imas-db.jp/title/1134",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://bangumi.imas-db.jp/title/1140": {
       "title": "番組: ぴかのの定理 - アイドルマスター関連番組データベース(情報まとめ)",
@@ -618,7 +618,7 @@
       "final_url": "https://bangumi.imas-db.jp/title/1140",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://bangumi.imas-db.jp/title/1148": {
       "title": "番組: 湊みやの一枚いいですか？ - アイドルマスター関連番組データベース(情報まとめ)",
@@ -690,7 +690,7 @@
       "final_url": "https://bangumi.imas-db.jp/title/1148",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://bangumi.imas-db.jp/title/1161": {
       "title": "番組: らいおんちゃん-Ride On Chance!- - アイドルマスター関連番組データベース(情報まとめ)",
@@ -718,11 +718,11 @@
       "final_url": "https://bangumi.imas-db.jp/title/1161",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://bangumi.imas-db.jp/title/category/9": {
       "title": "番組一覧: 個人番組(学園CV) - アイドルマスター関連番組データベース(情報まとめ)",
-      "digest": "95ae1067fd5da0206cac867cc2207bd916a44621d2b5b00e271f14991da80093",
+      "digest": "7233d2d7ecf99bdee012018585e58e4eb5688a1a047f55e3b8f845a47d160fb4",
       "links": [
         {
           "url": "https://bangumi.imas-db.jp/title/1012",
@@ -818,15 +818,15 @@
         }
       ],
       "link_count": 23,
-      "text_length": 2623,
+      "text_length": 2608,
       "final_url": "https://bangumi.imas-db.jp/title/category/9",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://ch.nicovideo.jp/hikaroom": {
       "title": "飯田ヒカルのヒカROOM - ニコニコチャンネル",
-      "digest": "cfb42a6ca7561071ce35d0fa6a0ea463b1bc2725c81a42796041c6e967d7c34e",
+      "digest": "feccb3742d9c0b18bb8a7df7ce2bcaf75c3d7f985e190e52628c69824239535a",
       "links": [
         {
           "url": "https://ch.nicovideo.jp/article/ar2235872",
@@ -861,14 +861,6 @@
           "title": "【ご褒美焼肉】飯田ヒカルのヒカROOM（特典動画） 会員無料"
         },
         {
-          "url": "https://www.nicovideo.jp/watch/so46696313",
-          "title": "【第３３回】飯田ヒカルのヒカROOM（アーカイブ） 58:13 会員無料"
-        },
-        {
-          "url": "https://www.nicovideo.jp/watch/so46696338",
-          "title": "【＃３３】飯田ヒカルのヒカROOM（特典動画） 8:04 会員無料"
-        },
-        {
           "url": "https://www.nicovideo.jp/watch/so46718611",
           "title": "【第３４回】飯田ヒカルのヒカROOM（アーカイブ） 70:37 会員無料"
         },
@@ -899,6 +891,14 @@
         {
           "url": "https://www.nicovideo.jp/watch/so47050004",
           "title": "【＃３７】飯田ヒカルのヒカROOM（特典動画） 7:33 会員無料"
+        },
+        {
+          "url": "https://www.nicovideo.jp/watch/so47114271",
+          "title": "【第３８回】飯田ヒカルのヒカROOM（アーカイブ） 59:05 会員無料"
+        },
+        {
+          "url": "https://www.nicovideo.jp/watch/so47115988",
+          "title": "【＃３８】飯田ヒカルのヒカROOM（特典動画） 7:24 会員無料"
         }
       ],
       "link_count": 18,
@@ -906,11 +906,11 @@
       "final_url": "https://ch.nicovideo.jp/hikaroom",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://ch.nicovideo.jp/ojika-bambi-nao": {
       "title": "小鹿なおの『小鹿さん！辞令です！』 - ニコニコチャンネル",
-      "digest": "b949d62ef9c8f8e1539917f26d13d90082956ebb62354b7cce820a75393edff3",
+      "digest": "12fc68625cb526852516827ce62c52251cd68996bdcb0b4e92f920036fefb23f",
       "links": [
         {
           "url": "https://live.nicovideo.jp/watch/lv348251217",
@@ -982,7 +982,7 @@
         },
         {
           "url": "https://live.nicovideo.jp/watch/lv351919210",
-          "title": "【第26回】小鹿なおの『小鹿さん！辞令です！』【ゲスト：飯田ヒカルさん】 会員無料"
+          "title": "【第26回】小鹿なおの『小鹿さん！辞令です！』【ゲスト：飯田ヒカルさん】"
         },
         {
           "url": "https://ch.nicovideo.jp/article/ar2241056",
@@ -990,15 +990,15 @@
         }
       ],
       "link_count": 19,
-      "text_length": 13207,
+      "text_length": 13071,
       "final_url": "https://ch.nicovideo.jp/ojika-bambi-nao",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://ch.nicovideo.jp/posipri": {
       "title": "陽高真白はぽじてぃぶぷりんせす - ニコニコチャンネル",
-      "digest": "227a369f1b28199f94dfdb13544d8bbcad8a0b1a119a393796b83da41d6f49bc",
+      "digest": "bb35f8acbfa7ca3740eb9cd4ec1d01224b36bd5a352c1a3231cb37ffb09f039e",
       "links": [
         {
           "url": "https://live.nicovideo.jp/watch/lv351790759",
@@ -1122,11 +1122,11 @@
       "final_url": "https://ch.nicovideo.jp/posipri",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://ch.nicovideo.jp/voicegarage": {
       "title": "ボイスガレッジチャンネル - ニコニコチャンネル",
-      "digest": "7e549e2ee77d01914a8ef2f08cf21e30d2909dae5f5be54fd793a74e3aa2d3e4",
+      "digest": "ceeca8a71e061d807dd5a14ed722fe27a00c1289497d19cff653c6cc68f7c9ae",
       "links": [
         {
           "url": "https://ch.nicovideo.jp/article/ar2241280",
@@ -1361,10 +1361,6 @@
           "title": "Blu-ray「山下七海のココどこ？？？」SP〜ココ北海道〜【出演：山下七海・和氣あず未】CM 2:11"
         },
         {
-          "url": "https://www.nicovideo.jp/watch/so44913520",
-          "title": "ゆうちゃのゆう遊自的 お散歩DLC〜金沢編〜＜先行配信#1＞【出演：郁原ゆう／ゲスト：香里有佐】 19:34 会員無料"
-        },
-        {
           "url": "https://www.nicovideo.jp/watch/so44965219",
           "title": "ゆうちゃのゆう遊自的 お散歩DLC〜金沢編〜＜先行配信#2＞【出演：郁原ゆう／ゲスト：香里有佐】 23:58 会員無料"
         },
@@ -1503,18 +1499,22 @@
         {
           "url": "https://www.nicovideo.jp/watch/so47197333",
           "title": "『南早紀の変な意味じゃなくてただ可愛いって言いたいラジオ』#143おまけ 25:41 会員無料"
+        },
+        {
+          "url": "https://www.nicovideo.jp/watch/so47204454",
+          "title": "【MC：郁原ゆう】『ゆうちゃのゆう遊自的』ラジオ第127回 本編+おまけ（収録放送） 54:10 会員無料"
         }
       ],
       "link_count": 94,
-      "text_length": 17576,
+      "text_length": 17568,
       "final_url": "https://ch.nicovideo.jp/voicegarage",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://ch.nicovideo.jp/voicegarage/blomaga/ar2240764": {
       "title": "3月7日『天音ゆかり・小鹿なお・希水しお・七瀬つむぎのTAI GAME²!!』開催のお知らせ : ボイスガレッジ : ボイスガレッジチャンネル - ニコニコチャンネル",
-      "digest": "cc831bbce34c9492b588282ace57c52c675b2821ba4b76d048b343da05749dd6",
+      "digest": "6224ede75a8af642a29a41326ebdcbab0b7e1042a656de87eaf04e75df11bea0",
       "links": [
         {
           "url": "https://ch.nicovideo.jp/voicegarage/blomaga/ar2241280",
@@ -1546,15 +1546,15 @@
         }
       ],
       "link_count": 7,
-      "text_length": 2704,
+      "text_length": 2706,
       "final_url": "https://ch.nicovideo.jp/voicegarage/blomaga/ar2240764",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://ch.nicovideo.jp/yukarisama": {
       "title": "縁結びのゆかり様 - ニコニコチャンネル",
-      "digest": "ed63119f5115244b9e7f36ff45bc4c02e9d550ea8d4006f1185dfeaf5f311893",
+      "digest": "10647ac81e00a0d2a87072f0f44bce714d4216f96aec397beb335dd765bbe92c",
       "links": [
         {
           "url": "https://live.nicovideo.jp/watch/lv352072503",
@@ -1566,7 +1566,7 @@
       "final_url": "https://ch.nicovideo.jp/yukarisama",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://e-stonemusic.com/nonoka/media/web/FDllW": {
       "title": "ボイスラウンジチャンネルにて飯田ヒカル・大渕野々花による新番組が5/19よりスタート！ ｜ e-stone music",
@@ -1585,12 +1585,12 @@
       "text_length": 502,
       "final_url": "https://e-stonemusic.com/nonoka/media/web/FDllW",
       "etag": null,
-      "last_modified": "Mon, 28 Dec 2026 01:35:09 GMT",
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_modified": "Tue, 29 Dec 2026 03:57:29 GMT",
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://en.skream.jp/news/2026/12/iida_hikaru_gekirock_clothing_wtm12_reserve.php": {
       "title": "Hikaru Iida Collaboration Long-Sleeve T-Shirt Sold at GEKIROCK CLOTHING 12th Anniversary Event [GEKIROCK CLOTHING Presents 'WEAR THE MUSIC'] at Shibuya WOMB Now Available for Limit",
-      "digest": "47092810a91c28692cf2936347af6cfa2d337246ca14e7689e54fba559268ba6",
+      "digest": "fbdcd24c77b8b2342d2a2f08d6db746dd1d56f9b13c49cc22f9c6cf3f2d08573",
       "links": [
         {
           "url": "https://gekirock.com/news/images/app_banner_for_news.jpg",
@@ -1611,6 +1611,10 @@
         {
           "url": "https://en.skream.jp/news/",
           "title": "NEWS"
+        },
+        {
+          "url": "https://en.skream.jp/news/2026/12/best_chart_2026.php",
+          "title": "Skream! Editorial Team & Writers Announce Best Charts of 2026: 12 contributors pick their Top 5 Best Discs, Top 10 Best Songs, Artworks, Live Performances, Artists, Newcomers, and "
         },
         {
           "url": "https://en.skream.jp/news/2026/12/nanase_tsumugi_gekirock_clothing_wtm12_reserve.php",
@@ -1641,12 +1645,12 @@
           "title": "LIVEHOLIC 7周年公演レポート第2弾"
         }
       ],
-      "link_count": 12,
-      "text_length": 9028,
+      "link_count": 13,
+      "text_length": 9221,
       "final_url": "https://en.skream.jp/news/2026/12/iida_hikaru_gekirock_clothing_wtm12_reserve.php",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://eplus.jp/": {
       "title": "e+（イープラス）チケット予約・購入・販売情報サイト",
@@ -1657,7 +1661,7 @@
       "final_url": "https://eplus.jp/",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://eplus.jp/sf/detail/4481750002-P0030005": {
       "title": "陽高真白 陽高真白のにこにこあふたーぱーてぃーのチケット情報(Streaming+) - イープラス",
@@ -1693,7 +1697,7 @@
       "final_url": "https://eplus.jp/sf/detail/4481750002-P0030005",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://eplus.jp/sf/detail/4617860001": {
       "title": "制服カノジョ スペシャルイベントのチケット情報 - イープラス",
@@ -1721,7 +1725,7 @@
       "final_url": "https://eplus.jp/sf/detail/4617860001",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://gakuen-label.idolmaster-official.jp/": {
       "title": "学園アイドルマスター（学マス）レーベル公式サイト",
@@ -1757,7 +1761,7 @@
       "final_url": "https://gakuen-label.idolmaster-official.jp/",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://gakuen-label.idolmaster-official.jp/news/kanae_1st": {
       "title": "氷渡香名江 1stシングル発売決定！ | 学園アイドルマスター（学マス）レーベル公式サイト",
@@ -1777,7 +1781,7 @@
       "final_url": "https://gakuen-label.idolmaster-official.jp/news/kanae_1st",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://gakuen.idolmaster-official.jp/": {
       "title": "学園アイドルマスター（学マス）｜君と出会い、夢に翔ける",
@@ -1793,11 +1797,11 @@
       "final_url": "https://gakuen.idolmaster-official.jp/",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://gekirock.com/": {
       "title": "激ロック(Gekirock) - ラウドロック・ポータル",
-      "digest": "2a826ee653d412c78dcc56efeffbc76cf9c0af7e61c089f5bf0e9325c81f4407",
+      "digest": "2a8eb5feaf61b16b3006ef3a5455bd8105203f67d1ad933bcdd1c6606032cf49",
       "links": [
         {
           "url": "https://gekirock.com/column/risky_melody/202612.php",
@@ -1812,12 +1816,16 @@
           "title": "LIVE REPORT"
         },
         {
+          "url": "https://gekirock.com/mv/2026/12/man_with_a_mission_firestarter_the_vermilion_mask.php",
+          "title": "TVアニメ『朱色の仮面』×MAN WITH A MISSION『Firestarter』コラボMV"
+        },
+        {
           "url": "https://gekirock.com/news/",
           "title": "HEADLINE NEWS"
         },
         {
-          "url": "https://gekirock.com/news/2026/12/galfy_reservation_start.php",
-          "title": "【数量限定！早い者勝ち！】GALFY、早くも2027年春の新作予約受付開始！\"わんわんお散歩\"シリーズのパーカーや絶妙カラーのセットアップなど、70アイテム以上が一挙登場！"
+          "url": "https://gekirock.com/news/2026/12/eyegargoyle_go_fake_yourself.php",
+          "title": "アイリフドーパ、今年アイガゴがプロデュースした\"一週間で解散系3バンド\"をまとめたニュー・シングル『Go Fake Yourself』サブスク配信！"
         },
         {
           "url": "https://gekirock.com/news/2026/12/gekirock_dj_party_yougaku_vol_6_report.php",
@@ -1832,36 +1840,32 @@
           "title": "【締切迫る！】IRON MAIDEN公式バンド・マーチ予約受付、12/29（火）23:59でいよいよ終了！クリスマスに結成記念日を迎えた彼らの『Killers』や『Fear Of The Dark』のアートワークを落とし込んだバンドTシャツをはじめ、全240型がラインナップ！"
         },
         {
-          "url": "https://gekirock.com/news/2026/12/joy_division_merch_reservation_start.php",
-          "title": "JOY DIVISION、今年結成50周年！ゲキクロで公式バンド・マーチ予約受付開始！名盤『Unknown Pleasures』デザインのバンドTシャツやパーカーなど全35型がラインナップ、ご予約は1/7（木）23:59まで！"
-        },
-        {
           "url": "https://gekirock.com/news/2026/12/kakumeilogic_livereport.php",
           "title": "下北沢LIVEHOLIC主催\"革命ロジック2026\"のライヴ・レポート公開！ザアザア、BBTS、CHAQLA.、ロンブル、ビバラッシュ、PaleNeØ、まみれた等編集部イチオシのアーティストが集結した\"激ロックSTAGE\"をレポート！"
         },
         {
-          "url": "https://gekirock.com/news/2026/12/koiai_gekirock_clothing_wtm12_reserve.php",
-          "title": "KOIAI、ゲキクロ12周年企画 [GEKIROCK CLOTHING Presents\"WEAR THE MUSIC\"] 渋谷WOMBにて販売されたコラボ・アイテムが好評につき期間限定WEB受注開始！"
+          "url": "https://gekirock.com/news/2026/12/kings_rock_tv_1228.php",
+          "title": "\"王様ロックTV\"最新回配信！2026年を振り返るインタビュー特集として、”Evoken Fest“で来日したBLOODBOUND、EDENBRIDGE、“FULL METAL JAPAN”で来日したGUS G.の3組が登場！"
         },
         {
           "url": "https://gekirock.com/news/2026/12/man_with_a_mission_the_vermilion_mask_mv.php",
           "title": "MAN WITH A MISSION「Firestarter」×TVアニメ\"朱色の仮面\"コラボMV公開！"
         },
         {
-          "url": "https://gekirock.com/news/2026/12/megadeth_merch_reservation.php",
-          "title": "MEGADETH、来日記念ベスト盤『Fast Hits』2/10リリース！ゲキクロでは2月のフェアウェル・ジャパン・ツアーに向け公式バンド・マーチ予約受付開始！\"Budokan\"デザインのバンドTシャツやパーカーなど全50型がラインナップ！ご予約は1/4（月）23:59まで！"
-        },
-        {
           "url": "https://gekirock.com/news/2026/12/motorhead_merch_reservation_final.php",
           "title": "【締切迫る！】MOTÖRHEAD公式バンド・マーチ、ゲキクロでの予約受付はいよいよ12/27（日）23:59まで！『Orgasmatron』40周年記念エディションが話題の今、同作デザインのバンドTシャツやパーカーなど全128型がラインナップ！"
         },
         {
-          "url": "https://gekirock.com/news/2026/12/risky_melody_column.php",
-          "title": "Risky Melodyのコラム\"LIVE is LIFE〜旅日記〜\"Vol.18公開！ALICE（Vo）＆Asumi（Gt）が、日本の北から南までツアーを回った10月＆11月を振り返る！"
+          "url": "https://gekirock.com/news/2026/12/ogasawara_jin_gekirockclothing_middle.php",
+          "title": "声優 小笠原仁×GEKIROCK CLOTHINGのスペシャル・コラボ・アイテム好評予約受付中！4/4（日）購入者限定特典会開催！レディース着用イメージ公開！"
         },
         {
-          "url": "https://gekirock.com/news/2026/12/thee_michelle_gun_elephant_burning_motors_go_last_heaven.php",
-          "title": "THEE MICHELLE GUN ELEPHANT、30周年プロジェクト\"THEE 30TH\"として1999年の横浜アリーナ・ワンマン＆2003年のラスト・ライヴ音源を初配信リリース！"
+          "url": "https://gekirock.com/news/2026/12/the_clash_merch_reservation_start.php",
+          "title": "THE CLASH、今年結成50周年！ゲキクロで公式バンド・マーチ予約受付開始！2/6に記念ドキュメンタリー映画の公開も控える今、『London Calling』デザインのパーカーやバンドTシャツなど全24型がラインナップ、ご予約は1/9（土）23:59まで！"
+        },
+        {
+          "url": "https://gekirock.com/news/2026/12/the_doors_merch_reservation.php",
+          "title": "【予約開始！】THE DOORS、デビュー・アルバム『The Doors』リリース60周年！ゲキクロで公式バンド・マーチ予約受付開始！「Break On Through」や「Light My Fire」をモチーフにしたバンドTシャツ、パーカーなど全68型がラインナップ！ご予約は1/10（日）23:59まで"
         },
         {
           "url": "https://gekirock.com/news/2026/12/yonezawa_akane_gekirockclothing_collaboration_final.php",
@@ -1893,11 +1897,11 @@
         }
       ],
       "link_count": 23,
-      "text_length": 14357,
+      "text_length": 14827,
       "final_url": "https://gekirock.com/",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://haikyo.co.jp/profile/profile.php?ActorID=12991": {
       "title": "花岩 香奈 - 俳協",
@@ -1917,7 +1921,7 @@
       "final_url": "https://haikyo.co.jp/profile/profile.php?ActorID=12991",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://haikyo.co.jp/profile/profile.php?ActorID=13064&VoiceFile=2": {
       "title": "湊 みや - 俳協",
@@ -1937,7 +1941,7 @@
       "final_url": "https://haikyo.co.jp/profile/profile.php?ActorID=13064&VoiceFile=2",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://hi-sing.co.jp/": {
       "title": "株式会社Hi-Sing",
@@ -2029,7 +2033,7 @@
       "final_url": "https://hi-sing.co.jp/",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://holypeak.com/talent/voice-actor-women/%E4%B8%83%E7%80%AC-%E3%81%A4%E3%82%80%E3%81%8E/": {
       "title": "七瀬 つむぎ – ホーリーピーク",
@@ -2040,7 +2044,7 @@
       "final_url": "https://holypeak.com/talent/voice-actor-women/%E4%B8%83%E7%80%AC-%E3%81%A4%E3%82%80%E3%81%8E/",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://idolmaster-official.jp/": {
       "title": "【公式】アイドルマスター ポータル（アイマス）",
@@ -2096,7 +2100,7 @@
       "final_url": "https://idolmaster-official.jp/",
       "etag": "\"e107a00781947dd31ecc15a19389e7f6\"",
       "last_modified": "Sat, 26 Dec 2026 10:27:11 GMT",
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://idolmaster-official.jp/news/01_12471": {
       "title": "【学マス】学園アイドルマスター公式Webラジオ「初星学園放送部」 8/28(水)より放送開始！新キャラクター&ボイスドラマも公開！ | 【公式】アイドルマスター ポータル（アイマス）",
@@ -2126,9 +2130,9 @@
       "link_count": 5,
       "text_length": 4366,
       "final_url": "https://idolmaster-official.jp/news/01_12471",
-      "etag": "\"u0ggy5s6l61l0z\"",
+      "etag": "\"5204w5ztr51l0z\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://idolmaster-official.jp/news/01_20511": {
       "title": "『アイマス年末感謝祭🌎みんなで振り返りM@S』各ブランドお知らせまとめ | 【公式】アイドルマスター ポータル（アイマス）",
@@ -2166,9 +2170,9 @@
       "link_count": 7,
       "text_length": 7929,
       "final_url": "https://idolmaster-official.jp/news/01_20511",
-      "etag": "\"ef35i65ab63oyl\"",
+      "etag": "\"ukc4x25y2m3oyl\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://imenterprise.jp/info.php?id=7": {
       "title": "アイムエンタープライズ",
@@ -2380,18 +2384,18 @@
       "final_url": "https://imenterprise.jp/info.php?id=7",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://jocr.jp/": {
       "title": "ラジオ関西 AM558 FM91.1",
-      "digest": "b70bdf4757c793049596150e3c4230e625f6bb7b172b79b7059c87ae5c362aa9",
+      "digest": "9f9c0f23030d2479cc2b2450ade1130737c072a58b6d9acdd21f2512c1f383af",
       "links": [],
       "link_count": 0,
-      "text_length": 6556,
+      "text_length": 6465,
       "final_url": "https://jocr.jp/",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://koelink.co.jp/": {
       "title": "こえリンク｜声優ウェブラジオ・プラットフォーム",
@@ -2407,7 +2411,7 @@
       "final_url": "https://koelink.co.jp/koelink/top",
       "etag": null,
       "last_modified": "Sun, 20 Dec 2026 10:46:49 GMT",
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://koelink.co.jp/koelink/programs/amaneku_harmony": {
       "title": "天音ゆかりのあまねくハーモニー♪ | こえリンク",
@@ -2418,7 +2422,7 @@
       "final_url": "https://koelink.co.jp/koelink/programs/amaneku_harmony",
       "etag": null,
       "last_modified": "Sun, 20 Dec 2026 10:46:49 GMT",
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://live.nicovideo.jp/watch/lv352072503": {
       "title": "【ゲスト：花岩香奈】縁結びのゆかり様 #14 - 2026/12/30(水) 17:55開始 - ニコニコ生放送",
@@ -2432,20 +2436,20 @@
       "link_count": 1,
       "text_length": 173,
       "final_url": "https://live.nicovideo.jp/watch/lv352072503",
-      "etag": "W/\"c459-HC27+4cO5iBUgTPfcsa68nHwwec\"",
+      "etag": "W/\"c45f-M/4HwejrtynNHk/AujpyqIJAKVU\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://livepocket.jp/": {
       "title": "LivePocket（ライブポケット）｜電子チケット予約・購入・イベント検索",
-      "digest": "8ac69505a79fd27b4ac0a46ba7c1587d6322885f249acb23c17fd4c752da616b",
+      "digest": "5fcea0b54edc786bd6beeacdba0169027ebaa8d253ab3944e5c9fa7b021447f9",
       "links": [],
       "link_count": 0,
-      "text_length": 4345,
+      "text_length": 4361,
       "final_url": "https://livepocket.jp/",
-      "etag": "W/\"f18b798fc3c7297da882e49b72dc3d17\"",
+      "etag": "W/\"d5fe73a09684d65d3fab4819c9c0846f\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://livepocket.jp/e/61zy8": {
       "title": "朗読劇トークショー「星の王子さ...のチケット情報｜LivePocket（ライブポケット）",
@@ -2475,13 +2479,13 @@
       "link_count": 5,
       "text_length": 2758,
       "final_url": "https://livepocket.jp/e/61zy8",
-      "etag": "W/\"321dadcb37a89fc0f3d39d3d2a55a346\"",
+      "etag": "W/\"e6a640e4f1facb2458472adade2da886\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://livepocket.jp/e/azupri2027hvd": {
       "title": "紫月杏朱彩のお姫様になるんだも...のチケット情報｜LivePocket（ライブポケット）",
-      "digest": "69569b8749a6c7892fcffca76e6df91c563030a9f86e8184fc051202fc5de533",
+      "digest": "9f49e794b449107ba9ab6199a6e95a9060b4e29c166175db50684be1488fbbbf",
       "links": [
         {
           "url": "https://livepocket.jp/e/roc2026march",
@@ -2493,7 +2497,7 @@
         },
         {
           "url": "https://livepocket.jp/e/muuun2027spring",
-          "title": "販売前 井口裕香のむ～～～～ん⊂（ ＾ω＾）⊃トークイベント2027春 日程 2027年3月6日(土) 〜2027年3月6日(土) 会場 アニメイトシアター（東京都） 出演者 井口裕香 / 日高里菜（第一部） / 南條愛乃（第二部）"
+          "title": "販売中 井口裕香のむ～～～～ん⊂（ ＾ω＾）⊃トークイベント2027春 日程 2027年3月6日(土) 〜2027年3月6日(土) 会場 アニメイトシアター（東京都） 出演者 井口裕香 / 日高里菜（第一部） / 南條愛乃（第二部）"
         },
         {
           "url": "https://livepocket.jp/news/118",
@@ -2515,9 +2519,9 @@
       "link_count": 7,
       "text_length": 4151,
       "final_url": "https://livepocket.jp/e/azupri2027hvd",
-      "etag": "W/\"a95e2dae0a8532998f3a99d4729ef34d\"",
+      "etag": "W/\"9c5de54684c1163d06707fa327d84d41\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://livepocket.jp/e/p4e8v": {
       "title": "【イベント】薄井友里のツイてる...のチケット情報｜LivePocket（ライブポケット）",
@@ -2551,13 +2555,13 @@
       "link_count": 6,
       "text_length": 2520,
       "final_url": "https://livepocket.jp/e/p4e8v",
-      "etag": "W/\"87ed99b2aac88f064b6530631c8ad48d\"",
+      "etag": "W/\"f9098e856211afbb3f1af98b027682fa\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://livepocket.jp/e/roc2026march": {
       "title": "らいおんちゃん！－Ride O...のチケット情報｜LivePocket（ライブポケット）",
-      "digest": "39f6033407b2b545df2440e1a2a19d327dc1990e060e5ce5c4c2959dac18e849",
+      "digest": "d731c62ffd1de23e0c065c1c3b7eedfb17b366abbb6e82598c02da0e7d7ca9b3",
       "links": [
         {
           "url": "https://livepocket.jp/e/azupri2027hvd",
@@ -2577,7 +2581,7 @@
         },
         {
           "url": "https://livepocket.jp/e/muuun2027spring",
-          "title": "販売前 井口裕香のむ～～～～ん⊂（ ＾ω＾）⊃トークイベント2027春 日程 2027年3月6日(土) 〜2027年3月6日(土) 会場 アニメイトシアター（東京都） 出演者 井口裕香 / 日高里菜（第一部） / 南條愛乃（第二部）"
+          "title": "販売中 井口裕香のむ～～～～ん⊂（ ＾ω＾）⊃トークイベント2027春 日程 2027年3月6日(土) 〜2027年3月6日(土) 会場 アニメイトシアター（東京都） 出演者 井口裕香 / 日高里菜（第一部） / 南條愛乃（第二部）"
         },
         {
           "url": "https://livepocket.jp/news/118",
@@ -2599,13 +2603,13 @@
       "link_count": 9,
       "text_length": 4257,
       "final_url": "https://livepocket.jp/e/roc2026march",
-      "etag": "W/\"96aa0cdec5ade74508e1d4464d6a24ff\"",
+      "etag": "W/\"c1e5f89e9909c42b53086307cbf02502\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://livepocket.jp/e/usuikawamura1-1": {
       "title": "薄井友里と川村玲奈がYATTE...のチケット情報｜LivePocket（ライブポケット）",
-      "digest": "b1cc2aa7e9d6e14867a7f41390b708b2df6c94eb8a4a06778a499e6c6425c5c2",
+      "digest": "43e3163a081761cc78deb965025f6493d29b167a33d2fbe06d0cbbf5753552ca",
       "links": [
         {
           "url": "https://livepocket.jp/e/usuikawamura1-2",
@@ -2624,64 +2628,8 @@
           "title": "＜あるあるCityイベントページ＞"
         },
         {
-          "url": "https://livepocket.jp/e/tsukine3-1",
-          "title": "販売終了 月音こながYATTEKURU【第1部】 日程 2027年3月13日(土) 時間 12:30〜 会場 あるあるCity 7Fホール（福岡県） 出演者 月音こな"
-        },
-        {
-          "url": "https://livepocket.jp/e/yamakikitahara1-1",
-          "title": "販売終了 八巻アンナと北原沙弥香がYATTEKURU【第1部】 日程 2027年3月7日(日) 時間 12:00〜 会場 あるあるCity 7Fホール（福岡県） 出演者 八巻アンナ / 北原沙弥香"
-        },
-        {
-          "url": "https://livepocket.jp/event/search?l_cat=%E5%B1%95%E8%A6%A7%E4%BC%9A%E3%83%BB%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88",
-          "title": "展覧会・イベント"
-        },
-        {
-          "url": "https://livepocket.jp/news/118",
-          "title": "お知らせ 冬季休業のお知らせ（2026/12/29～2027/1/3）"
-        },
-        {
-          "url": "https://livepocket.jp/news/125",
-          "title": "お知らせ 更新【重要】業務委託先への不正アクセスによる個人情報漏えいに関するお詫びとお知らせ"
-        },
-        {
-          "url": "https://livepocket.jp/news/126",
-          "title": "改修／変更 【改修／変更】お知らせの表示期間変更について"
-        },
-        {
-          "url": "https://livepocket.jp/p/aruarucity",
-          "title": "販売元情報のページを見る"
-        }
-      ],
-      "link_count": 11,
-      "text_length": 2660,
-      "final_url": "https://livepocket.jp/e/usuikawamura1-1",
-      "etag": "W/\"7ca80eff832fcd7f95983e269e932ba0\"",
-      "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
-    },
-    "https://livepocket.jp/e/usuikawamura1-2": {
-      "title": "薄井友里と川村玲奈がYATTE...のチケット情報｜LivePocket（ライブポケット）",
-      "digest": "36c2102b1d2df525e267b505bbb5c17e771e056b7f8765898de25dcefd272dbf",
-      "links": [
-        {
-          "url": "https://livepocket.jp/event/search?performer=%E5%B7%9D%E6%9D%91%E7%8E%B2%E5%A5%88",
-          "title": "川村玲奈"
-        },
-        {
-          "url": "https://livepocket.jp/event/search?performer=%E8%96%84%E4%BA%95%E5%8F%8B%E9%87%8C",
-          "title": "薄井友里"
-        },
-        {
-          "url": "https://aruarucity.com/event/?act=Detail&mode=View&e_id=00002483",
-          "title": "＜あるあるCityイベントページ＞"
-        },
-        {
-          "url": "https://livepocket.jp/e/emori12-2",
-          "title": "販売中 絵森彩がKAETTEKURU【第2部】 日程 2027年2月20日(土) 時間 16:30〜 会場 あるあるCity 7Fホール（福岡県） 出演者 絵森彩"
-        },
-        {
-          "url": "https://livepocket.jp/e/tachibanaokamoto1-1",
-          "title": "売切 立花慎之介と岡本信彦がYATTEKURU【第1部】 日程 2027年1月10日(日) 時間 12:00〜 会場 あるあるCity 7Fホール（福岡県） 出演者 立花慎之介 / 岡本信彦"
+          "url": "https://livepocket.jp/e/date3-1",
+          "title": "売切 伊達さゆりがYATTEKURU【第1部】 日程 2027年2月6日(土) 時間 12:30〜 会場 あるあるCity 7Fホール（福岡県） 出演者 伊達さゆり"
         },
         {
           "url": "https://livepocket.jp/e/tsuchiyatajima2-2",
@@ -2709,11 +2657,67 @@
         }
       ],
       "link_count": 11,
-      "text_length": 2654,
-      "final_url": "https://livepocket.jp/e/usuikawamura1-2",
-      "etag": "W/\"ad6e01808a8a56134ddc4b317eec6763\"",
+      "text_length": 2655,
+      "final_url": "https://livepocket.jp/e/usuikawamura1-1",
+      "etag": "W/\"6be824067a5b176179334b87860b32dc\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
+    },
+    "https://livepocket.jp/e/usuikawamura1-2": {
+      "title": "薄井友里と川村玲奈がYATTE...のチケット情報｜LivePocket（ライブポケット）",
+      "digest": "2dbc609fc121c3a146df3897ecca3018febd69a020651c1706b78367157335a9",
+      "links": [
+        {
+          "url": "https://livepocket.jp/event/search?performer=%E5%B7%9D%E6%9D%91%E7%8E%B2%E5%A5%88",
+          "title": "川村玲奈"
+        },
+        {
+          "url": "https://livepocket.jp/event/search?performer=%E8%96%84%E4%BA%95%E5%8F%8B%E9%87%8C",
+          "title": "薄井友里"
+        },
+        {
+          "url": "https://aruarucity.com/event/?act=Detail&mode=View&e_id=00002483",
+          "title": "＜あるあるCityイベントページ＞"
+        },
+        {
+          "url": "https://livepocket.jp/e/emori12-2",
+          "title": "販売中 絵森彩がKAETTEKURU【第2部】 日程 2027年2月20日(土) 時間 16:30〜 会場 あるあるCity 7Fホール（福岡県） 出演者 絵森彩"
+        },
+        {
+          "url": "https://livepocket.jp/e/imaiuchida1-2",
+          "title": "販売中 今井麻美と内田彩がYATTEKURU【第2部】 日程 2027年1月17日(日) 時間 16:30〜 会場 あるあるCity 7Fホール（福岡県） 出演者 今井麻美 / 内田彩"
+        },
+        {
+          "url": "https://livepocket.jp/e/suzuhara3-1",
+          "title": "売切 鈴原希実がYATTEKURU【第1部】 日程 2027年1月11日(月) 時間 12:30〜 会場 あるあるCity 7Fホール（福岡県） 出演者 鈴原希実"
+        },
+        {
+          "url": "https://livepocket.jp/event/search?l_cat=%E5%B1%95%E8%A6%A7%E4%BC%9A%E3%83%BB%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88",
+          "title": "展覧会・イベント"
+        },
+        {
+          "url": "https://livepocket.jp/news/118",
+          "title": "お知らせ 冬季休業のお知らせ（2026/12/29～2027/1/3）"
+        },
+        {
+          "url": "https://livepocket.jp/news/125",
+          "title": "お知らせ 更新【重要】業務委託先への不正アクセスによる個人情報漏えいに関するお詫びとお知らせ"
+        },
+        {
+          "url": "https://livepocket.jp/news/126",
+          "title": "改修／変更 【改修／変更】お知らせの表示期間変更について"
+        },
+        {
+          "url": "https://livepocket.jp/p/aruarucity",
+          "title": "販売元情報のページを見る"
+        }
+      ],
+      "link_count": 11,
+      "text_length": 2638,
+      "final_url": "https://livepocket.jp/e/usuikawamura1-2",
+      "etag": "W/\"ec391a2b9257f753de77ba5a8644a3b0\"",
+      "last_modified": null,
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://livepocket.jp/e/v3ftc": {
       "title": "【イベント】『長月あおいのいた...のチケット情報｜LivePocket（ライブポケット）",
@@ -2747,9 +2751,9 @@
       "link_count": 6,
       "text_length": 2694,
       "final_url": "https://livepocket.jp/e/v3ftc",
-      "etag": "W/\"f452b395cf2b6558239b68028db7efc3\"",
+      "etag": "W/\"74a9dc393f95a3f7c8f60aecfb4b7091\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://lunafield.jp/": {
       "title": "LunaField - 北海道で楽しいを",
@@ -2765,7 +2769,7 @@
       "final_url": "https://lunafield.jp/",
       "etag": "\"34ca-65e6931c78400\"",
       "last_modified": "Thu, 22 Oct 2026 07:56:00 GMT",
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://lunafield.jp/hbfp2027/": {
       "title": "北海道ベストフレンドパーク | LunaField",
@@ -2776,7 +2780,7 @@
       "final_url": "https://lunafield.jp/hbfp2027/",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://mausu.net/talent/murata-ayaka.html": {
       "title": "村田 綾香 | 所属タレント | マウスプロモーション",
@@ -2787,7 +2791,7 @@
       "final_url": "https://mausu.net/talent/murata-ayaka.html",
       "etag": null,
       "last_modified": "Wed, 04 Nov 2026 05:52:37 GMT",
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://musicrayn.com/s/mra/news/detail/10076": {
       "title": "廃校となった旧池尻中学校跡地を舞台に アンビエントシアター「君と続きを書く、君の続きを読む」上演決定｜MusicRay'n コーポレートサイト",
@@ -2797,8 +2801,8 @@
       "text_length": 1482,
       "final_url": "https://musicrayn.com/s/mra/news/detail/10076",
       "etag": null,
-      "last_modified": "Mon, 28 Dec 2026 01:35:00 GMT",
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_modified": "Tue, 29 Dec 2026 03:57:00 GMT",
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://news.audee.jp/news/MkA2A6CLZU.html": {
       "title": "「学園アイドルマスター」葛城リーリヤ役 声優・花岩香奈 初のレギュラーラジオ番組開始！スペシャルプラン登録で「月替りコレクショングッズ」がもらえる！ - TOKYO FM+",
@@ -2830,7 +2834,7 @@
       "final_url": "https://news.tfm.co.jp/news/MkA2A6CLZU.html",
       "etag": "\"b21263abbadd015d8b77be451c1ff518\"",
       "last_modified": "Tue, 29 Apr 2025 10:10:05 GMT",
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://prtimes.com/main/html/rd/p/000001030.000060459.html": {
       "title": "『制服カノジョ』シリーズ初の出演声優陣による大規模イベント「制服カノジョ スペシャルイベント in バレンタイン」開催決定！ | 株式会社リアルアキバ・コミュニケーションズのプレスリリース",
@@ -2846,18 +2850,18 @@
       "final_url": "https://prtimes.com/main/html/rd/p/000001030.000060459.html",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://prtimes.jp/": {
       "title": "PR TIMES｜プレスリリース・ニュースリリースNo.1配信サービス",
-      "digest": "800b25466506f41062aa7178ce8e6c113509a9ea6e6a3a603d37e10bc0726463",
+      "digest": "9d0f3415edaa4f04b2f0d071e8f225ddd8115ab519a521133ec0fd5c72106c5f",
       "links": [],
       "link_count": 0,
-      "text_length": 4124,
+      "text_length": 4228,
       "final_url": "https://prtimes.com/",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://radiko.jp/": {
       "title": "radiko(ラジコ) | インターネット・スマホアプリで聴けるラジオ",
@@ -2866,13 +2870,13 @@
       "link_count": 0,
       "text_length": 205,
       "final_url": "https://radiko.jp/",
-      "etag": "\"6b2c8267-4154\"",
-      "last_modified": "Thu, 24 Dec 2026 02:24:39 GMT",
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "etag": "\"6b2c8269-4154\"",
+      "last_modified": "Thu, 24 Dec 2026 02:24:41 GMT",
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://seigura.com/": {
       "title": "声優グランプリ（声グラ）公式サイト｜声優の最新ニュース・インタビュー・写真集",
-      "digest": "15a99225c5eb4128228213a34f0348b399b3324111c2da8c3287e496b6e0541e",
+      "digest": "9759db998bf378ed1bf0f6e05c0b859d2eee732badbe18752db748b5de333517",
       "links": [
         {
           "url": "https://seigura.com/movie/177024/",
@@ -2887,24 +2891,20 @@
           "title": "花岩香奈"
         },
         {
-          "url": "https://seigura.com/tag/%e8%96%84%e4%ba%95%e5%8f%8b%e9%87%8c/",
-          "title": "薄井友里"
-        },
-        {
           "url": "https://seigura.com/tag/%e9%a3%af%e7%94%b0%e3%83%92%e3%82%ab%e3%83%ab/",
           "title": "飯田ヒカル"
         }
       ],
-      "link_count": 5,
-      "text_length": 1488,
+      "link_count": 4,
+      "text_length": 1542,
       "final_url": "https://seigura.com/",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://shop.asobistore.jp/": {
       "title": "アソビストアショッピングページ ｜バンダイナムコエンターテインメント公式エンタメコマースサイト",
-      "digest": "18f6a3776e4c2785b6469571b55876f6281f2ee270c889845f1d44e9263caae3",
+      "digest": "d06165fd6e9d9241e15963bc4e6a85a9fbd07675874dc5a111f2d1770aa0a2dd",
       "links": [
         {
           "url": "https://shop.asobistore.jp/products/detail/255398-00-00-00",
@@ -2953,26 +2953,18 @@
         {
           "url": "https://shop.asobistore.jp/products/detail/255282-00-00-00",
           "title": "アイドルマスター シャイニーカラーズ 公式ワッペン＆デニムトート 283プロ ノクチル (10-1th LIVE ver.) アイドルマスター シャイニーカラーズ 公式ワッペン＆デニムトート 283プロ ノクチル (10-1th LIVE ver.)"
-        },
-        {
-          "url": "https://shop.asobistore.jp/products/detail/256417-00-00-t_as_sp",
-          "title": "315 Production presents F＠NTASTIC BATTLE FES ～Wanna step in～ LIVE Blu-ray アソビストア特装版 315 Production presents F＠NTASTIC BATTLE FES ～Wanna step in～ LIVE Blu-ray アソビストア特装版"
-        },
-        {
-          "url": "https://shop.asobistore.jp/products/detail/256417-00-00-t_nml",
-          "title": "315 Production presents F＠NTASTIC BATTLE FES ～Wanna step in～ LIVE Blu-ray 315 Production presents F＠NTASTIC BATTLE FES ～Wanna step in～ LIVE Blu-ray"
         }
       ],
-      "link_count": 14,
-      "text_length": 2833,
+      "link_count": 12,
+      "text_length": 2773,
       "final_url": "https://shop.asobistore.jp/",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://skream.jp/": {
       "title": "Skream! | 邦楽ロック・洋楽ロック ポータルサイト",
-      "digest": "fac9dc6406c619d2ee6aa3147bc16d127595c7b4571d71494648454c5ff434b1",
+      "digest": "6c25325651fcde9c04dc5c4c69db553e5e7d8737c1ab9428ff0a6d4af099d55a",
       "links": [
         {
           "url": "https://gekirock.com/news/",
@@ -3103,12 +3095,8 @@
           "title": "2026.11.22 ＠下北沢LIVEHOLIC"
         },
         {
-          "url": "https://skream.jp/mv/inner_journey_tunnel_wo_nuketara.php",
-          "title": "インナージャーニー「トンネルを抜けたら」Music Video ソフト99ラジオCM「SOFT99 CAR LIFE WITH SONG」"
-        },
-        {
-          "url": "https://skream.jp/mv/tempalay_shake_spit_out_special.php",
-          "title": "「フールナイト」｜【Tempalay「Shake! spit out」】 SPECIAL MUSIC VIDEO｜Netflix世界独占配信中"
+          "url": "https://skream.jp/mv/man_with_a_mission_firestarter_the_vermilion_mask.php",
+          "title": "TVアニメ『朱色の仮面』×MAN WITH A MISSION『Firestarter』コラボMV"
         },
         {
           "url": "https://skream.jp/news/",
@@ -3119,12 +3107,12 @@
           "title": "Billie Eilish公式グッズ、ゲキクロでの予約受付はいよいよ12/22（火）23:59まで。グラミー賞®\"Best Music Film\"部門ノミネートの3Dコンサート映画で話題の\"HIT ME HARD AND SOFT\"ツアーのパーカーやバンドTシャツなど全86型がラインナップ"
         },
         {
-          "url": "https://skream.jp/news/2026/12/dios_towards_tracklist.php",
-          "title": "Dios、4thアルバム『TOWARDS』全収録曲公開。「置いといて feat.Maaaki」1/27先行配信決定"
+          "url": "https://skream.jp/news/2026/12/chakura_pedro.php",
+          "title": "ちゃくら、ツーマン・ツアー\"GIRLS BAND NEVER DIE TOUR 嵐の出会い編\"名古屋公演ゲストはPEDRO"
         },
         {
-          "url": "https://skream.jp/news/2026/12/indigo_la_end_hindia_natsume.php",
-          "title": "indigo la End、インドネシアで今年最も再生されたシンガー・ソングライター Hindiaとのコラボ楽曲「NATSUME」12/25配信決定"
+          "url": "https://skream.jp/news/2026/12/impact_xxiv_1st_lineup.php",
+          "title": "札幌のサーキット・イベント\"IMPACT! XXIV\"、第1弾アーティストでキュウソ、打首、終活クラブ、yutori、Broken my toybox、Gum-9、クレイジーウォウウォ!!等20組発表"
         },
         {
           "url": "https://skream.jp/news/2026/12/kakumeilogic2026.php",
@@ -3135,28 +3123,36 @@
           "title": "NEK!のコラム\"NEK!の #ネキ史\"最終回公開。初の全国ツアーにメジャー・デビュー、様々なイベント出演と怒涛の年となったこの1年をメンバー全員で振り返る"
         },
         {
-          "url": "https://skream.jp/news/2026/12/nelke_bloomate_release.php",
-          "title": "NELKE、メジャー1stアルバム『BLOOMATE』来年3/3リリース決定。収録曲「Montage」1/27先行配信"
+          "url": "https://skream.jp/news/2026/12/okazakitaiiku_ann.php",
+          "title": "岡崎体育、2027年最初の\"オールナイトニッポン\"パーソナリティ担当決定。元日25時から生放送"
         },
         {
           "url": "https://skream.jp/news/2026/12/the_cure_merch_reservation_start.php",
           "title": "結成50周年のTHE CURE、公式バンド・マーチがゲキクロで予約受付開始。最新アルバム『Songs Of A Lost World』デザインのパーカーや歴代ツアーのバンドTシャツなど全49型がラインナップ。ご予約は1/5（火）23:59まで"
         },
         {
+          "url": "https://skream.jp/news/2026/12/uverworld_live_2027.php",
+          "title": "UVERworld、来年4月ヤンマースタジアム長居＆東京ドーム公演決定。TAKUYA∞生誕祭ライヴWOWOW＆Leminoで2月放送／配信も"
+        },
+        {
+          "url": "https://skream.jp/news/2026/12/yorushika_tousaku_youtube.php",
+          "title": "ヨルシカ、ライヴ映像作品『ヨルシカ LIVE「盗作」』全編をYouTube公開"
+        },
+        {
           "url": "https://skream.jp/news/2026/12/ziyoou-vachi_tour.php",
           "title": "女王蜂、対バン・ツアー\"蜜蜂ナイト6\"＆単独ツアー\"暴露暴露\"開催決定。対バン・ゲストにフレデリック、[Alexandros]、オーラル、LiSA発表"
         }
       ],
-      "link_count": 43,
-      "text_length": 15393,
+      "link_count": 44,
+      "text_length": 15415,
       "final_url": "https://skream.jp/",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://skream.jp/news/2026/12/nanase_tsumugi_gekirock_clothing_wtm12_reserve.php": {
       "title": "七瀬つむぎ、ゲキクロ12周年企画 [GEKIROCK CLOTHING Presents\"WEAR THE MUSIC\"] 渋谷WOMBにて販売されたコラボ・ロンTが好評につき期間限定WEB受注開始 | Skream! 邦楽ロック・洋楽ロック ポータルサイト",
-      "digest": "b0404242a256416d43f467b1e87eea70ab6b8f31fac39298b1147b4f0fce4aee",
+      "digest": "ccb08bd14f862de6043ec1aea1b0ddcf57f44563f77eb0da2f2553dfd316691f",
       "links": [
         {
           "url": "https://gekirock.com/news/images/app_banner_for_news.jpg",
@@ -3231,14 +3227,6 @@
           "title": "Billie Eilish公式グッズ、ゲキクロでの予約受付はいよいよ12/22（火）23:59まで。グラミー賞®\"Best Music Film\"部門ノミネートの3Dコンサート映画で話題の\"HIT ME HARD AND SOFT\"ツアーのパーカーやバンドTシャツなど全86型がラインナップ"
         },
         {
-          "url": "https://skream.jp/news/2026/12/indigo_la_end_hindia_natsume.php",
-          "title": "indigo la End、インドネシアで今年最も再生されたシンガー・ソングライター Hindiaとのコラボ楽曲「NATSUME」12/25配信決定"
-        },
-        {
-          "url": "https://skream.jp/news/2026/12/nelke_bloomate_release.php",
-          "title": "NELKE、メジャー1stアルバム『BLOOMATE』来年3/3リリース決定。収録曲「Montage」1/27先行配信"
-        },
-        {
           "url": "https://skream.jp/news/2026/12/shack_gekirock_clothing_release.php",
           "title": "2027年3月にワンマン・ライヴ・ツアーを控える歌い手 shack、ゲキクロ・コラボ・アイテムが好評につき数量限定で一般販売開始"
         },
@@ -3247,16 +3235,20 @@
           "title": "結成50周年のTHE CURE、公式バンド・マーチがゲキクロで予約受付開始。最新アルバム『Songs Of A Lost World』デザインのパーカーや歴代ツアーのバンドTシャツなど全49型がラインナップ。ご予約は1/5（火）23:59まで"
         },
         {
+          "url": "https://skream.jp/news/2026/12/uverworld_live_2027.php",
+          "title": "UVERworld、来年4月ヤンマースタジアム長居＆東京ドーム公演決定。TAKUYA∞生誕祭ライヴWOWOW＆Leminoで2月放送／配信も"
+        },
+        {
           "url": "https://skream.jp/news/2026/12/ziyoou-vachi_tour.php",
           "title": "女王蜂、対バン・ツアー\"蜜蜂ナイト6\"＆単独ツアー\"暴露暴露\"開催決定。対バン・ゲストにフレデリック、[Alexandros]、オーラル、LiSA発表"
         }
       ],
-      "link_count": 23,
-      "text_length": 5367,
+      "link_count": 22,
+      "text_length": 5381,
       "final_url": "https://skream.jp/news/2026/12/nanase_tsumugi_gekirock_clothing_wtm12_reserve.php",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://smavoice.jp/s/sma03/news/detail/14956?code=NEWS&ima=3520": {
       "title": "陽高真白 | mashi-mallow",
@@ -3266,8 +3258,8 @@
       "text_length": 508,
       "final_url": "https://smavoice.jp/s/sma03/news/detail/14956?code=NEWS&ima=3520",
       "etag": null,
-      "last_modified": "Mon, 28 Dec 2026 01:35:00 GMT",
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_modified": "Tue, 29 Dec 2026 03:57:00 GMT",
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://smavoice.jp/s/sma03/ticket/detail/33_261122?ima=2609": {
       "title": "春咲暖 | ノンビニ",
@@ -3277,32 +3269,32 @@
       "text_length": 1535,
       "final_url": "https://smavoice.jp/s/sma03/ticket/detail/33_261122?ima=2609",
       "etag": null,
-      "last_modified": "Mon, 28 Dec 2026 01:35:00 GMT",
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_modified": "Tue, 29 Dec 2026 03:57:00 GMT",
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://threclo-hiragana.com/2026/10/14/270131/": {
       "title": "【ことばとば】ゲスト：薄井友里さん 小鹿なおさん | 【すれくろひらがないべんと】",
-      "digest": "8eaf3164a00ae6183a6a7d0a1b387a9f02b77d6b4ded3bcbe95c838c1f37e1d9",
+      "digest": "98827fe4759ca59ba7dc22e1ec853dd7ab4a9bfb10f7abe8d37520a34257a9f9",
       "links": [
         {
           "url": "https://threclo-hiragana.com/2026/03/18/20260808/",
           "title": "【ことばとば】ゲスト：薄井友里さん 伊藤舞音さん ことばとば 【ことばとば】ゲスト：薄井友里さん 伊藤舞音さん 「ことば」を通じて気持ちを伝える。みんなで「ばとる」して盛り上がる！「ひろば」にみんなで集まって楽しい時間を共有する。参加した後も思わず誰かと言葉を交わしたくなる、そんなイベントになりますようにご来場のお客様へご協力のお願いと開催方針につい..."
         },
         {
-          "url": "https://threclo-hiragana.com/2026/06/03/20261003/",
-          "title": "【ことばとば】ゲスト：小鹿なおさん 川村玲奈さん ことばとば 【ことばとば】ゲスト：小鹿なおさん 川村玲奈さん 「ことば」を通じて気持ちを伝える。みんなで「ばとる」して盛り上がる！「ひろば」にみんなで集まって楽しい時間を共有する。参加した後も思わず誰かと言葉を交わしたくなる、そんなイベントになりますようにご来場のお客様へご協力のお願いと開催方針につい..."
+          "url": "https://threclo-hiragana.com/2025/12/17/20260531/",
+          "title": "【ことばとば】ゲスト：平川大輔さん 坂泰斗さん ことばとば 【ことばとば】ゲスト：平川大輔さん 坂泰斗さん 「ことば」を通じて気持ちを伝える。みんなで「ばとる」して盛り上がる！「ひろば」にみんなで集まって楽しい時間を共有する。参加した後も思わず誰かと言葉を交わしたくなる、そんなイベントになりますようにご来場のお客様へご協力のお願いと開催方針につい..."
         },
         {
-          "url": "https://threclo-hiragana.com/2026/11/12/20270418/",
-          "title": "【ことばとば】ゲスト：飯田ヒカルさん 浅見香月さん ことばとば 【ことばとば】ゲスト：飯田ヒカルさん 浅見香月さん 「ことば」を通じて気持ちを伝える。みんなで「ばとる」して盛り上がる！「ひろば」にみんなで集まって楽しい時間を共有する。参加した後も思わず誰かと言葉を交わしたくなる、そんなイベントになりますようにご来場のお客様へご協力のお願いと開催方針につい.."
+          "url": "https://threclo-hiragana.com/2026/03/04/20260726/",
+          "title": "【ことばとば】ゲスト：大空直美さん 高柳知葉さん ことばとば 【ことばとば】ゲスト：大空直美さん 高柳知葉さん 「ことば」を通じて気持ちを伝える。みんなで「ばとる」して盛り上がる！「ひろば」にみんなで集まって楽しい時間を共有する。参加した後も思わず誰かと言葉を交わしたくなる、そんなイベントになりますようにご来場のお客様へご協力のお願いと開催方針につい..."
         },
         {
-          "url": "https://threclo-hiragana.com/2026/04/30/20260823/",
-          "title": "【ことばとば】ゲスト：駒形友梨さん 丸岡和佳奈さん ことばとば 【ことばとば】ゲスト：駒形友梨さん 丸岡和佳奈さん 「ことば」を通じて気持ちを伝える。みんなで「ばとる」して盛り上がる！「ひろば」にみんなで集まって楽しい時間を共有する。参加した後も思わず誰かと言葉を交わしたくなる、そんなイベントになりますようにご来場のお客様へご協力のお願いと開催方針につい.."
+          "url": "https://threclo-hiragana.com/2026/03/11/20260627/",
+          "title": "【ことばとば】ゲスト：菅沼千紗さん 八巻アンナさん ことばとば 【ことばとば】ゲスト：菅沼千紗さん 八巻アンナさん 「ことば」を通じて気持ちを伝える。みんなで「ばとる」して盛り上がる！「ひろば」にみんなで集まって楽しい時間を共有する。参加した後も思わず誰かと言葉を交わしたくなる、そんなイベントになりますようにご来場のお客様へご協力のお願いと開催方針につい.."
         },
         {
-          "url": "https://threclo-hiragana.com/2026/06/24/261108/",
-          "title": "【ことばとば】ゲスト：相坂優歌さん 鷲見友美ジェナさん ことばとば 【ことばとば】ゲスト：相坂優歌さん 鷲見友美ジェナさん 「ことば」を通じて気持ちを伝える。みんなで「ばとる」して盛り上がる！「ひろば」にみんなで集まって楽しい時間を共有する。参加した後も思わず誰かと言葉を交わしたくなる、そんなイベントになりますようにご来場のお客様へご協力のお願いと開催方針に"
+          "url": "https://threclo-hiragana.com/2026/07/01/20261024/",
+          "title": "【ことばとば】ゲスト：工藤晴香さん 降幡愛さん ことばとば 【ことばとば】ゲスト：工藤晴香さん 降幡愛さん 「ことば」を通じて気持ちを伝える。みんなで「ばとる」して盛り上がる！「ひろば」にみんなで集まって楽しい時間を共有する。参加した後も思わず誰かと言葉を交わしたくなる、そんなイベントになりますようにご来場のお客様へご協力のお願いと開催方針につい..."
         },
         {
           "url": "https://threclo-hiragana.com/2026/10/07/270116/",
@@ -3326,33 +3318,33 @@
         }
       ],
       "link_count": 10,
-      "text_length": 6373,
+      "text_length": 6367,
       "final_url": "https://threclo-hiragana.com/2026/10/14/270131/",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://ticketdive.com/": {
       "title": "TicketDive｜チケット予約・販売・イベント管理サービス",
-      "digest": "adda4a69c86e44baf384300775194aa84bb974e5c0df399ed4867b3666d42916",
+      "digest": "90127bd9b8c102492ab870cc5fc04817a8148e694b5aa668d7fcb2e8e33f4305",
       "links": [],
       "link_count": 0,
-      "text_length": 3089,
+      "text_length": 2265,
       "final_url": "https://ticketdive.com/",
-      "etag": "\"14uucjrhxyl88ei\"",
+      "etag": "\"uvbb50f51k85bm\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://ticketdive.com/event/minatomiyaFM": {
       "title": "湊みやファンミーティング in TOKYOのチケット｜2027/01/16・北とぴあ つつじホール｜TicketDive",
-      "digest": "30d4fbeb35bfc7894296524d0b33643b935249b27cb536bd5c1184b90786df8b",
+      "digest": "8b7431c6fc04b58136242e3910095a26366110bdcbf60912d15730fcd2a63f82",
       "links": [
         {
           "url": "https://ticketdive.com/artist/EG5yHVTKNn2p0bzFGRiD",
           "title": "湊みや"
         },
         {
-          "url": "https://ticketdive.com/lp",
+          "url": "https://ticketdive.com/lp/",
           "title": "チケット販売なら TicketDive 主催者向けのご案内はこちら なら 複雑なイベントでも 1 分 かんたん登録！ 主催者様はこちら"
         },
         {
@@ -3363,9 +3355,9 @@
       "link_count": 3,
       "text_length": 4919,
       "final_url": "https://ticketdive.com/event/minatomiyaFM",
-      "etag": "\"14uaxahx0ls2t9p\"",
+      "etag": "\"uirvbrmk9b2t9r\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://tiget.net/": {
       "title": "TIGET | ライブイベントのチケット販売・購入・予約",
@@ -3374,49 +3366,49 @@
       "link_count": 0,
       "text_length": 483,
       "final_url": "https://tiget.net/",
-      "etag": "W/\"d31791a4871e765d0a739f932f3a57f5\"",
+      "etag": "W/\"2b5c57880977ccd7d5ede802fe7ceb40\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://voicegarage.zaiko.io/": {
       "title": "ボイスガレッジチャンネル",
-      "digest": "5754006cb47cc0e9fd2d72b626a77a8a42fad05d6973ede6dce8f90fdbcbe3bf",
+      "digest": "8b93d906bcf1d6a693a63f1433a1c04242eab2f1ad373b98ad36c31d2ec29ff3",
       "links": [
         {
-          "url": "https://voicegarage.zaiko.io/en/e/1129mch",
+          "url": "https://voicegarage.zaiko.io/e/1129mch",
           "title": "【配信】『湊みやの一枚いいですか？』〜1st Location 福岡編〜 【配信】『湊みやの一枚いいですか？』〜1st Location 福岡編〜 Nov 29 (Sun) 14:00 – Dec 29 (Tue) 23:59 JST Streaming"
         },
         {
-          "url": "https://voicegarage.zaiko.io/en/e/1211tgh",
+          "url": "https://voicegarage.zaiko.io/e/1211tgh",
           "title": "天音ゆかりと小鹿なおのTAI GAME!! 天音ゆかりと小鹿なおのTAI GAME!! Dec 11 (Fri) 19:00 – Jan 10 (Sun) 23:59 JST Streaming"
         },
         {
-          "url": "https://voicegarage.zaiko.io/en/e/1128fkh",
-          "title": "【配信】『黒木ほの香・芝崎典子のふらっと三重に来てみました!』DLC発売記念イベント 【配信】『黒木ほの香・芝崎典子のふらっと三重に来てみました!』DLC発売記念イベント Nov 28 (Sat) 12:00 – Dec 28 (Mon) 23:59 JST Streaming"
+          "url": "https://voicegarage.zaiko.io/e/1226ihh",
+          "title": "飯田ヒカルの3時間クッキング-Xmasスペシャル- ＜ゲスト：薄井友里・川村玲奈・長月あおい＞ 飯田ヒカルの3時間クッキング-Xmasスペシャル- ＜ゲスト：薄井友里・川村玲奈・長月あおい＞ Dec 26 (Sat) 18:00 – Jan 25 (Mon) 23:59 JST Streaming"
         },
         {
-          "url": "https://voicegarage.zaiko.io/en/e/1205wxh",
+          "url": "https://voicegarage.zaiko.io/e/1205wxh",
           "title": "【配信】朗読劇『私の嫌いなクリスマス』 【配信】朗読劇『私の嫌いなクリスマス』 Dec 5 (Sat) 14:30 – Jan 4 (Mon) 23:59 JST Streaming"
         },
         {
-          "url": "https://voicegarage.zaiko.io/en/e/1206mhh",
+          "url": "https://voicegarage.zaiko.io/e/1206mhh",
           "title": "【配信】南早紀の変な意味じゃなくてただ可愛いって言いたいラジオ 可愛いイベント#12 【配信】南早紀の変な意味じゃなくてただ可愛いって言いたいラジオ 可愛いイベント#12 Dec 6 (Sun) 14:00 – Jan 5 (Tue) 23:59 JST Streaming"
         },
         {
-          "url": "https://voicegarage.zaiko.io/en/e/1213mdh",
+          "url": "https://voicegarage.zaiko.io/e/1213mdh",
           "title": "【配信】狩野翔の未踏ドライ部！5th Season 四国編 最終回先行上映会＆狩野翔を祝いまSHOW2026 【配信】狩野翔の未踏ドライ部！5th Season 四国編 最終回先行上映会＆狩野翔を祝いまSHOW2026 Dec 13 (Sun) 11:00 – Jan 12 (Tue) 23:59 JST Streaming"
         },
         {
-          "url": "https://voicegarage.zaiko.io/en/e/1225yxh",
+          "url": "https://voicegarage.zaiko.io/e/1225yxh",
           "title": "【配信】ゆうちゃのゆう遊自的 ごろごろゲームXmasパーティー！ 【配信】ゆうちゃのゆう遊自的 ごろごろゲームXmasパーティー！ Dec 25 (Fri) 13:00 – Jan 24 (Sun) 23:59 JST Streaming"
         }
       ],
       "link_count": 7,
-      "text_length": 1107,
+      "text_length": 1111,
       "final_url": "https://voicegarage.zaiko.io/en",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://voicegarage.zaiko.io/en/e/0124ske": {
       "title": "薄井友里・川村玲奈のすーぱーかわちぃ☆ゆりれいしょん レク6〜はちゅもうで〜",
@@ -3431,8 +3423,8 @@
       "text_length": 2335,
       "final_url": "https://voicegarage.zaiko.io/en/e/0124ske",
       "etag": null,
-      "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_modified": "Mon, 28 Dec 2026 03:59:16 GMT",
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://voicegarage.zaiko.io/ja/e/0124ske": {
       "title": "薄井友里・川村玲奈のすーぱーかわちぃ☆ゆりれいしょん レク6〜はちゅもうで〜",
@@ -3448,7 +3440,7 @@
       "final_url": "https://voicegarage.zaiko.io/ja/e/0124ske",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.ambient-theater.jp/": {
       "title": "アンビエントシアター「君と続きを書く、君の続きを読む」",
@@ -3464,18 +3456,18 @@
       "final_url": "https://www.ambient-theater.jp/",
       "etag": "\"14d7e-6623fd8525500\"",
       "last_modified": "Thu, 10 Dec 2026 04:16:52 GMT",
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.animatetimes.com/": {
       "title": "アニメイトタイムズ | アニメニュースや声優の旬な情報を毎日更新",
-      "digest": "54d1cea5184e4a7f256ae03452c30e08348ce2a9addc7fdcfebdab77d6aaa2f5",
+      "digest": "1aebc2bafb148f42531d619d3454b73302d388d33ba61af9f8770a69ec0efc4b",
       "links": [],
       "link_count": 0,
-      "text_length": 3587,
+      "text_length": 3222,
       "final_url": "https://www.animatetimes.com/",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.aoni.co.jp/search/abe-sayaka.html": {
       "title": "安倍 彩野夏 | 株式会社青二プロダクション",
@@ -3495,7 +3487,7 @@
       "final_url": "https://www.aoni.co.jp/search/abe-sayaka.html",
       "etag": "\"50b0-65dec19601b66\"",
       "last_modified": "Fri, 16 Oct 2026 02:41:19 GMT",
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.depth-live.com/uchitore/": {
       "title": "春咲暖と陽高真白の「おうちとれーにんぐっ！」：デプス放送局",
@@ -3506,7 +3498,7 @@
       "final_url": "https://www.depth-live.com/uchitore/",
       "etag": "\"13bb-66324a8e3e8f8\"",
       "last_modified": "Mon, 21 Dec 2026 13:16:03 GMT",
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.entergram.co.jp/event/seikano0214/": {
       "title": "制服カノジョ スペシャルイベント in バレンタイン",
@@ -3517,7 +3509,7 @@
       "final_url": "https://www.entergram.co.jp/event/seikano0214/",
       "etag": null,
       "last_modified": "Thu, 24 Dec 2026 07:59:44 GMT",
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.eventernote.com/": {
       "title": "Eventernote (イベンターノート) Eventernote イベンターノート",
@@ -3526,13 +3518,13 @@
       "link_count": 0,
       "text_length": 1450,
       "final_url": "https://www.eventernote.com/",
-      "etag": "W/\"c5ab8dcc0f05b25b3e8d0597eff02e05\"",
+      "etag": "W/\"d1336f195b6a4497c5b97401acfc9e49\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.eventernote.com/actors/%E4%B8%83%E7%80%AC%E3%81%A4%E3%82%80%E3%81%8E/77781/events": {
       "title": "七瀬つむぎ (ななせつむぎ) のイベント一覧 1ページ目 Eventernote イベンターノート",
-      "digest": "8652e069ed4d7d44ae28647dd4039186ff56c549694f8c4eaab3a22cb2550ab2",
+      "digest": "394f3c62eafbe4e2065e2283ab3c9f7503eefab6bf969503343b0be28402a650",
       "links": [
         {
           "url": "https://www.eventernote.com/actors/%E4%B8%83%E7%80%AC%E3%81%A4%E3%82%80%E3%81%8E/77781",
@@ -3695,7 +3687,7 @@
           "title": "［Otona Project 第七十四弾］演劇ユニット【爆走おとな小学生】第二十九回全校集会 \"朗読×ACT\"theater『アイディール・セミナー/Prologue session-Replay-』⑧第8セッション"
         },
         {
-          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=28",
+          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=29",
           "title": "本日開催のイベント一覧"
         },
         {
@@ -3704,15 +3696,15 @@
         }
       ],
       "link_count": 42,
-      "text_length": 5269,
+      "text_length": 5270,
       "final_url": "https://www.eventernote.com/actors/%E4%B8%83%E7%80%AC%E3%81%A4%E3%82%80%E3%81%8E/77781/events",
-      "etag": "W/\"be701964d63cd5a0d6c972a9c702571a\"",
+      "etag": "W/\"3b05206c0e0d960f123d4b59947517a7\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.eventernote.com/actors/%E4%BC%8A%E8%97%A4%E8%88%9E%E9%9F%B3/77650/events": {
       "title": "伊藤舞音 (いとうまお) のイベント一覧 1ページ目 Eventernote イベンターノート",
-      "digest": "084166d94ac39ebcdc30905be5a03ad6585ff7dd9134125d4dc483d13ceaea4a",
+      "digest": "567bb6d321efb594f44c47a098cf1575be2452d0b04ae598c8de6cb7969d8e3d",
       "links": [
         {
           "url": "https://www.eventernote.com/actors/%E4%B8%83%E7%80%AC%E3%81%A4%E3%82%80%E3%81%8E/77781",
@@ -3839,8 +3831,8 @@
           "title": "イベント情報を探す"
         },
         {
-          "url": "https://www.eventernote.com/events/484380",
-          "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡 昼の部(2027年1月17日)"
+          "url": "https://www.eventernote.com/events/484381",
+          "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡 夜の部(2027年1月17日)"
         },
         {
           "url": "https://www.eventernote.com/events/495376",
@@ -3867,7 +3859,7 @@
           "title": "ワンカラーテーマトークイベント『ひといろ〜Type Pastel Pink〜』夜の部"
         },
         {
-          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=28",
+          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=29",
           "title": "本日開催のイベント一覧"
         },
         {
@@ -3878,13 +3870,13 @@
       "link_count": 40,
       "text_length": 3379,
       "final_url": "https://www.eventernote.com/actors/%E4%BC%8A%E8%97%A4%E8%88%9E%E9%9F%B3/77650/events",
-      "etag": "W/\"98a1a2b833b0a3f155c7632ae14988f8\"",
+      "etag": "W/\"ed6f07f1f6e6f63b26d7cc83a2863f84\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.eventernote.com/actors/%E5%A4%A9%E9%9F%B3%E3%82%86%E3%81%8B%E3%82%8A/81536/events": {
       "title": "天音ゆかり (あまねゆかり) のイベント一覧 1ページ目 Eventernote イベンターノート",
-      "digest": "653ffe3ab58a233f59ad8b6b38987cc3a3f9ed0f817205c29d8e8eb247e772cb",
+      "digest": "5f09f75d674f023f40c0a9da62a7da9b2ecba13bc85064d02682ee81bfc9ff74",
       "links": [
         {
           "url": "https://www.eventernote.com/actors/%E4%B8%83%E7%80%AC%E3%81%A4%E3%82%80%E3%81%8E/77781",
@@ -4035,7 +4027,7 @@
           "title": "【振替】セカショ朗読会‐00‐ ＜昼の部＞"
         },
         {
-          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=28",
+          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=29",
           "title": "本日開催のイベント一覧"
         },
         {
@@ -4044,15 +4036,15 @@
         }
       ],
       "link_count": 39,
-      "text_length": 3608,
+      "text_length": 3479,
       "final_url": "https://www.eventernote.com/actors/%E5%A4%A9%E9%9F%B3%E3%82%86%E3%81%8B%E3%82%8A/81536/events",
-      "etag": "W/\"4fc8e621ff6b19262a58091c9b37d73b\"",
+      "etag": "W/\"ed196ff52457e8dc4f4aa627153ba63b\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.eventernote.com/actors/%E5%AE%89%E5%80%8D%E5%BD%A9%E9%87%8E%E5%A4%8F/73277/events": {
       "title": "安倍彩野夏 (あべさやか) のイベント一覧 1ページ目 Eventernote イベンターノート",
-      "digest": "4f6022251abeaa714f4c231e151686020b06e5cdfcca5f8faaafcee6b749d62d",
+      "digest": "5e839213a90820fa29d220043e4f4d1d6d08b853b36eaa9396404c3bc7f00789",
       "links": [
         {
           "url": "https://www.eventernote.com/actors/%E4%B8%83%E7%80%AC%E3%81%A4%E3%82%80%E3%81%8E/77781",
@@ -4207,7 +4199,7 @@
           "title": "【Big Bridge Company】第4回公演 朗読劇『遠くで水の音がする』12月27日⑩"
         },
         {
-          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=28",
+          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=29",
           "title": "本日開催のイベント一覧"
         },
         {
@@ -4222,13 +4214,13 @@
       "link_count": 41,
       "text_length": 2943,
       "final_url": "https://www.eventernote.com/actors/%E5%AE%89%E5%80%8D%E5%BD%A9%E9%87%8E%E5%A4%8F/73277/events",
-      "etag": "W/\"204bbb3654234bed93dfc8950e0e4e69\"",
+      "etag": "W/\"f27223980586978ce3789c7434fa3d0c\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.eventernote.com/actors/%E5%B0%8F%E9%B9%BF%E3%81%AA%E3%81%8A/56410/events": {
       "title": "小鹿なお (おじかなお) のイベント一覧 1ページ目 Eventernote イベンターノート",
-      "digest": "7f032c11cfbf7ddc17f0c3bddb476a3144369f4ba16f485ec791fe50af7e4732",
+      "digest": "4c7d153447c8eb3e7f8053ecea09c30d8c6b1563e9dd72ed49a7b5e24bdbe705",
       "links": [
         {
           "url": "https://www.eventernote.com/actors/%E4%B8%83%E7%80%AC%E3%81%A4%E3%82%80%E3%81%8E/77781",
@@ -4383,7 +4375,7 @@
           "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡 夜の部(2027年5月16日)"
         },
         {
-          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=28",
+          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=29",
           "title": "本日開催のイベント一覧"
         },
         {
@@ -4398,13 +4390,13 @@
       "link_count": 41,
       "text_length": 3329,
       "final_url": "https://www.eventernote.com/actors/%E5%B0%8F%E9%B9%BF%E3%81%AA%E3%81%8A/56410/events",
-      "etag": "W/\"5922a8033c0edfd1498a1b4e8f12acc9\"",
+      "etag": "W/\"86c50fa934f1603a648092b5407f3e37\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.eventernote.com/actors/%E5%B7%9D%E6%9D%91%E7%8E%B2%E5%A5%88/77840/events": {
       "title": "川村玲奈 (かわむられいな) のイベント一覧 1ページ目 Eventernote イベンターノート",
-      "digest": "0f0add4625d122ee42ba7c45b88c506ca1a6826e3d4e9353389e54affd8b79d1",
+      "digest": "3fd8a9bb1177ab295abad9ee06f46591bc30ab3bf9cfbe24d748cf56e71b30aa",
       "links": [
         {
           "url": "https://www.eventernote.com/actors/%E4%B8%83%E7%80%AC%E3%81%A4%E3%82%80%E3%81%8E/77781",
@@ -4579,7 +4571,7 @@
           "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡 夜の部(2027年7月11日)"
         },
         {
-          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=28",
+          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=29",
           "title": "本日開催のイベント一覧"
         },
         {
@@ -4594,13 +4586,13 @@
       "link_count": 46,
       "text_length": 3356,
       "final_url": "https://www.eventernote.com/actors/%E5%B7%9D%E6%9D%91%E7%8E%B2%E5%A5%88/77840/events",
-      "etag": "W/\"c46dc5e042081d47b27d4a20e5f3b01c\"",
+      "etag": "W/\"9fa613994a49e72b95cddf9daa3b09cb\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.eventernote.com/actors/%E6%98%A5%E5%92%B2%E6%9A%96/16058/events": {
       "title": "春咲暖 (はるさきのん) のイベント一覧 1ページ目 Eventernote イベンターノート",
-      "digest": "abcc80c1f66c3dd3a89f0d30e3d6ad279b96eb9ae3868e19f83c9a1eda81b4ef",
+      "digest": "dcb92104aa9a52e2667823d7cb98d0b1893ea2e2f32e0ae2152c2c4868880722",
       "links": [
         {
           "url": "https://www.eventernote.com/actors/%E4%B8%83%E7%80%AC%E3%81%A4%E3%82%80%E3%81%8E/77781",
@@ -4767,7 +4759,7 @@
           "title": "舞台「爆剣-本能寺消滅記-」12月7日"
         },
         {
-          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=28",
+          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=29",
           "title": "本日開催のイベント一覧"
         },
         {
@@ -4782,13 +4774,13 @@
       "link_count": 44,
       "text_length": 3813,
       "final_url": "https://www.eventernote.com/actors/%E6%98%A5%E5%92%B2%E6%9A%96/16058/events",
-      "etag": "W/\"bddc433240870ec0776d54db2e1c0d2f\"",
+      "etag": "W/\"137d9bfe85f866995b81cdd4519c4236\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.eventernote.com/actors/%E6%9D%91%E7%94%B0%E7%B6%BE%E9%A6%99/79758/events": {
       "title": "村田綾香 (むらたあやか) のイベント一覧 1ページ目 Eventernote イベンターノート",
-      "digest": "c39e8191e57c7b3d0c6a8dd05d3a542694d7c6ec8efec6172437b34493ac96d8",
+      "digest": "0ccd857fb4b15f566c058fd89563e703fd8cf81d06cae28776663473d0a3f581",
       "links": [
         {
           "url": "https://www.eventernote.com/actors/%E4%B8%83%E7%80%AC%E3%81%A4%E3%82%80%E3%81%8E/77781",
@@ -4955,7 +4947,7 @@
           "title": "あるあるCityが東京クリスマスマーケットにYATTEKURU！in 新豊洲 12月26日 第6部"
         },
         {
-          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=28",
+          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=29",
           "title": "本日開催のイベント一覧"
         },
         {
@@ -4970,13 +4962,13 @@
       "link_count": 44,
       "text_length": 3998,
       "final_url": "https://www.eventernote.com/actors/%E6%9D%91%E7%94%B0%E7%B6%BE%E9%A6%99/79758/events",
-      "etag": "W/\"5a446f4b595391cb694f6096e6906ed2\"",
+      "etag": "W/\"21595c5b15879f03a712d41daca1d241\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.eventernote.com/actors/%E6%9D%BE%E7%94%B0%E5%BD%A9%E9%9F%B3/77941/events": {
       "title": "松田彩音 (まつだあやね) のイベント一覧 1ページ目 Eventernote イベンターノート",
-      "digest": "878d6ba18d3507af65194bf9853f73c894482f13b836582402d86804d0c905cb",
+      "digest": "3f37e1a1c908a123bb30e91d0ce031ae0928d58bdd3492263d189d7e17a0a16c",
       "links": [
         {
           "url": "https://www.eventernote.com/actors/%E4%B8%83%E7%80%AC%E3%81%A4%E3%82%80%E3%81%8E/77781",
@@ -5143,7 +5135,7 @@
           "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡 夜の部(2027年7月11日)"
         },
         {
-          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=28",
+          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=29",
           "title": "本日開催のイベント一覧"
         },
         {
@@ -5154,13 +5146,13 @@
       "link_count": 43,
       "text_length": 3650,
       "final_url": "https://www.eventernote.com/actors/%E6%9D%BE%E7%94%B0%E5%BD%A9%E9%9F%B3/77941/events",
-      "etag": "W/\"726a0e9280a15bf160b57d88db52df3b\"",
+      "etag": "W/\"2c180f7dc039ed00efbc37d0f0a42dd4\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.eventernote.com/actors/%E6%B5%85%E8%A6%8B%E9%A6%99%E6%9C%88/78176/events": {
       "title": "浅見香月 (あさみかづき) のイベント一覧 1ページ目 Eventernote イベンターノート",
-      "digest": "33be3953b840fd2958e2aa777c75f32ccc0f1c93fb1a5fece55394640ba4e000",
+      "digest": "d13c11861add39c79595fb262dd2749aac67d714788e99aaeb8d00df2b74339b",
       "links": [
         {
           "url": "https://www.eventernote.com/actors/%E4%B8%83%E7%80%AC%E3%81%A4%E3%82%80%E3%81%8E/77781",
@@ -5311,7 +5303,7 @@
           "title": "ワンカラーテーマトークイベント『ひといろ〜Type Pastel Pink〜』夜の部"
         },
         {
-          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=28",
+          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=29",
           "title": "本日開催のイベント一覧"
         },
         {
@@ -5326,13 +5318,13 @@
       "link_count": 40,
       "text_length": 3223,
       "final_url": "https://www.eventernote.com/actors/%E6%B5%85%E8%A6%8B%E9%A6%99%E6%9C%88/78176/events",
-      "etag": "W/\"8912f31040756d21aa21f52826c286f0\"",
+      "etag": "W/\"961a24b09cabafb700bb49315084be49\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.eventernote.com/actors/%E6%B9%8A%E3%81%BF%E3%82%84/77243/events": {
       "title": "湊みや (みなとみや) のイベント一覧 1ページ目 Eventernote イベンターノート",
-      "digest": "e3fab2e97188888264d8dd65bfcf80e5afa0ecdc126688734dfd8f1d8214b313",
+      "digest": "1e13d42e527febbd358481c3b8486fde4c2b759970756c25d16fbd410b7154ae",
       "links": [
         {
           "url": "https://www.eventernote.com/actors/%E4%B8%83%E7%80%AC%E3%81%A4%E3%82%80%E3%81%8E/77781",
@@ -5443,6 +5435,10 @@
           "title": "学園アイドルマスター The 3rd Period BeComing; DAY2"
         },
         {
+          "url": "https://www.eventernote.com/events/506340",
+          "title": "湊みや 2027年4月始まりカレンダー 発売記念イベント"
+        },
+        {
           "url": "https://twitter.com/eventernote",
           "title": "Twitter @eventernote"
         },
@@ -5475,10 +5471,6 @@
           "title": "イベント情報を探す"
         },
         {
-          "url": "https://www.eventernote.com/events/486710",
-          "title": "朗読と歌とおしゃべりをきみと 〜W〜『Fioriのサプライズパーティー』第一部"
-        },
-        {
           "url": "https://www.eventernote.com/events/486711",
           "title": "朗読と歌とおしゃべりをきみと 〜W〜『Fioriのサプライズパーティー』第二部"
         },
@@ -5507,7 +5499,7 @@
           "title": "ワンカラーテーマトークイベント『ひといろ〜Type Pastel Pink〜』夜の部"
         },
         {
-          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=28",
+          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=29",
           "title": "本日開催のイベント一覧"
         },
         {
@@ -5516,15 +5508,15 @@
         }
       ],
       "link_count": 45,
-      "text_length": 3472,
+      "text_length": 3416,
       "final_url": "https://www.eventernote.com/actors/%E6%B9%8A%E3%81%BF%E3%82%84/77243/events",
-      "etag": "W/\"9b4777179320fbdc0723ef2a746094c3\"",
+      "etag": "W/\"a8e9f78423c7c10e1516cd7fe7959b2c\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.eventernote.com/actors/%E8%8A%B1%E5%B2%A9%E9%A6%99%E5%A5%88/77489/events": {
       "title": "花岩香奈 (はないわかな) のイベント一覧 1ページ目 Eventernote イベンターノート",
-      "digest": "d4b9806ec20818410ce8ff411281dbc55692599bb076b339643a0c8acb85a999",
+      "digest": "edbdfe94991d5686cf728ed8fb5f476cd471527186b8f1066733ff43f0603ade",
       "links": [
         {
           "url": "https://www.eventernote.com/actors/%E4%B8%83%E7%80%AC%E3%81%A4%E3%82%80%E3%81%8E/77781",
@@ -5615,6 +5607,10 @@
           "title": "飯田ヒカル・川村玲奈・花岩香奈・村田綾香のクアドロプル・カルテッド4〜おばあちゃんになるまで一緒〜 夜の部"
         },
         {
+          "url": "https://www.eventernote.com/events/506339",
+          "title": "花岩香奈 2027年4月始まりカレンダー 発売記念イベント"
+        },
+        {
           "url": "https://twitter.com/eventernote",
           "title": "Twitter @eventernote"
         },
@@ -5671,7 +5667,7 @@
           "title": "縁結びのゆかり様2ndイベント『縁と誓いの理想郷』夜公演"
         },
         {
-          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=28",
+          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=29",
           "title": "本日開催のイベント一覧"
         },
         {
@@ -5679,16 +5675,16 @@
           "title": "イベント会場を探す"
         }
       ],
-      "link_count": 38,
-      "text_length": 3215,
+      "link_count": 39,
+      "text_length": 3154,
       "final_url": "https://www.eventernote.com/actors/%E8%8A%B1%E5%B2%A9%E9%A6%99%E5%A5%88/77489/events",
-      "etag": "W/\"a6169680cbaea9b10dac56600dd129e6\"",
+      "etag": "W/\"0aeaa9eca1442389a14b3f0f9eea39c6\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.eventernote.com/actors/%E8%96%84%E4%BA%95%E5%8F%8B%E9%87%8C/56962/events": {
       "title": "薄井友里 (うすいゆり) のイベント一覧 1ページ目 Eventernote イベンターノート",
-      "digest": "6f53eefd523066cd28bb2fdf308b6125986ad2cb79d20e7bdc733171686bb8c7",
+      "digest": "ae7f4b6ce8b06c4bafc709554880444feeadc5cbfbbbc7b76634d30b8e6857b8",
       "links": [
         {
           "url": "https://www.eventernote.com/actors/%E4%B8%83%E7%80%AC%E3%81%A4%E3%82%80%E3%81%8E/77781",
@@ -5851,7 +5847,7 @@
           "title": "朗読劇『コープスリバイバー』ソワレ"
         },
         {
-          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=28",
+          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=29",
           "title": "本日開催のイベント一覧"
         },
         {
@@ -5862,13 +5858,13 @@
       "link_count": 42,
       "text_length": 3269,
       "final_url": "https://www.eventernote.com/actors/%E8%96%84%E4%BA%95%E5%8F%8B%E9%87%8C/56962/events",
-      "etag": "W/\"5c964568a401b3fcc21dcc16c0af22b9\"",
+      "etag": "W/\"f61b5f99007e63eb775f3d446fd72b01\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.eventernote.com/actors/%E9%95%B7%E6%9C%88%E3%81%82%E3%81%8A%E3%81%84/77017/events": {
       "title": "長月あおい (ながつきあおい) のイベント一覧 1ページ目 Eventernote イベンターノート",
-      "digest": "31fcfd13375e774803ea822a4a68055ba418d7c207ce2b6164c451d5f2e9233b",
+      "digest": "67e16997aa0e0f7757e5f99d0c54d4cdaea19675879b80fb4831fe91a1be87aa",
       "links": [
         {
           "url": "https://www.eventernote.com/actors/%E4%B8%83%E7%80%AC%E3%81%A4%E3%82%80%E3%81%8E/77781",
@@ -6035,7 +6031,7 @@
           "title": "SECOND LINE Presents みんなに会いに行くよ! in 静岡 夜の部(2027年7月25日)"
         },
         {
-          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=28",
+          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=29",
           "title": "本日開催のイベント一覧"
         },
         {
@@ -6046,13 +6042,13 @@
       "link_count": 43,
       "text_length": 3610,
       "final_url": "https://www.eventernote.com/actors/%E9%95%B7%E6%9C%88%E3%81%82%E3%81%8A%E3%81%84/77017/events",
-      "etag": "W/\"83bbb5ba7e8bff2874d59be594b9a458\"",
+      "etag": "W/\"db4903151ead07a8607b9032c368a912\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.eventernote.com/actors/%E9%99%BD%E9%AB%98%E7%9C%9F%E7%99%BD/67164/events": {
       "title": "陽高真白 (ひたかましろ) のイベント一覧 1ページ目 Eventernote イベンターノート",
-      "digest": "b4e0c0b20d9db8ccd2535c558bcf1f1dd7be7846b3f7abb62b804c5aa20e1ca4",
+      "digest": "1096f0a7c824b18db715846fe89394376d656362d9db66cfac1837c1cc0d1fd1",
       "links": [
         {
           "url": "https://www.eventernote.com/actors/%E4%B8%83%E7%80%AC%E3%81%A4%E3%82%80%E3%81%8E/77781",
@@ -6207,7 +6203,7 @@
           "title": "朗読劇「4月の花嫁」2027年3月20日 19:30"
         },
         {
-          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=28",
+          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=29",
           "title": "本日開催のイベント一覧"
         },
         {
@@ -6218,13 +6214,13 @@
       "link_count": 40,
       "text_length": 3519,
       "final_url": "https://www.eventernote.com/actors/%E9%99%BD%E9%AB%98%E7%9C%9F%E7%99%BD/67164/events",
-      "etag": "W/\"f6ef32fe01809a018a6472e6166c4efb\"",
+      "etag": "W/\"44560043e9eaf687ff37364c956f8291\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.eventernote.com/actors/%E9%A3%AF%E7%94%B0%E3%83%92%E3%82%AB%E3%83%AB/51873/events": {
       "title": "飯田ヒカル (いいだひかる) のイベント一覧 1ページ目 Eventernote イベンターノート",
-      "digest": "12d957fc0c5b6b62fdb8000286127984e4f57f100e74561c08cf69ead918a511",
+      "digest": "b459671bb9f0369542b05a686f55cf2786ea96815856b05ef3a4094528329d51",
       "links": [
         {
           "url": "https://www.eventernote.com/actors/%E4%B8%83%E7%80%AC%E3%81%A4%E3%82%80%E3%81%8E/77781",
@@ -6383,7 +6379,7 @@
           "title": "東洋大学サブカルチャー同窓会 主催 朗読劇トークショー「星の王子さま」"
         },
         {
-          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=28",
+          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=29",
           "title": "本日開催のイベント一覧"
         },
         {
@@ -6394,13 +6390,13 @@
       "link_count": 41,
       "text_length": 3682,
       "final_url": "https://www.eventernote.com/actors/%E9%A3%AF%E7%94%B0%E3%83%92%E3%82%AB%E3%83%AB/51873/events",
-      "etag": "W/\"a7b056b9b37cc79ab2120351f496eb93\"",
+      "etag": "W/\"b06264852b95d28df108af18fa12cd13\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.eventernote.com/actors/73277": {
       "title": "安倍彩野夏 (あべさやか)のイベント・ライブ情報 Eventernote イベンターノート",
-      "digest": "981e998774e21b9e341350c8ca37d62fb6298beebae9dbc933bc81e27e105268",
+      "digest": "7b01408e1b572f554ca6eb8ce236203c02a2efa5831d0c1753e40cb0bc64eb09",
       "links": [
         {
           "url": "https://www.eventernote.com/actors/%E4%BC%8A%E8%97%A4%E8%88%9E%E9%9F%B3/77650",
@@ -6499,15 +6495,7 @@
           "title": "イベント情報を探す"
         },
         {
-          "url": "https://www.eventernote.com/events/499119",
-          "title": "【Big Bridge Company】第4回公演 朗読劇『遠くで水の音がする』12月27日⑨"
-        },
-        {
-          "url": "https://www.eventernote.com/events/499120",
-          "title": "【Big Bridge Company】第4回公演 朗読劇『遠くで水の音がする』12月27日⑩"
-        },
-        {
-          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=28",
+          "url": "https://www.eventernote.com/events/search?year=2026&month=12&day=29",
           "title": "本日開催のイベント一覧"
         },
         {
@@ -6519,12 +6507,12 @@
           "title": "アニメイト大阪日本橋 5Fイベントホール"
         }
       ],
-      "link_count": 29,
-      "text_length": 2677,
+      "link_count": 27,
+      "text_length": 2352,
       "final_url": "https://www.eventernote.com/actors/73277",
-      "etag": "W/\"f0a7067db802f67d10c998565171b1a2\"",
+      "etag": "W/\"c7ec43148232b0f2ac4592f3047dbbea\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.imenterprise.jp/info.php?id=7": {
       "title": "アイムエンタープライズ",
@@ -6736,18 +6724,18 @@
       "final_url": "https://www.imenterprise.jp/info.php?id=7",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.joqr.co.jp/": {
       "title": "文化放送 | 世界を愛おしいって言ってみたい。",
-      "digest": "69f266bc21147804a63d52016263e8b347ee652e95729b49878ed6c15a7bd747",
+      "digest": "617fb04b23b3e44f4e4f037b670c63872ffdf8141a430b29c4dfa19c5c902c67",
       "links": [],
       "link_count": 0,
-      "text_length": 3412,
+      "text_length": 3135,
       "final_url": "https://www.joqr.co.jp/",
       "etag": null,
-      "last_modified": "Mon, 28 Dec 2026 01:35:57 GMT",
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_modified": "Tue, 29 Dec 2026 03:57:00 GMT",
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.joqr.co.jp/ag/article/154322/": {
       "title": "新人声優・春咲暖の初冠ラジオ番組『春咲暖ののんたいとる』 QloveRでレギュラー配信決定！ | 文化放送",
@@ -6783,7 +6771,7 @@
       "final_url": "https://www.joqr.co.jp/ag/article/154322/",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.joqr.co.jp/ag/article/187841/": {
       "title": "みんなチェックしてね！ゲスト☆七瀬つむぎ～「葉山風花のhappy Lucky! 」 | 文化放送",
@@ -6794,7 +6782,7 @@
       "final_url": "https://www.joqr.co.jp/ag/article/187841/",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.keiokoeken.com/event/2027exevent/": {
       "title": "小鹿なお・稲垣好トークショー - こえけん！アニメ声優研究会",
@@ -6810,7 +6798,7 @@
       "final_url": "https://www.keiokoeken.com/event/2027exevent/",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.marine-e.net/": {
       "title": "マリン・エンタテインメント マリン・エンタテインメント",
@@ -6894,23 +6882,18 @@
       "final_url": "https://www.marine-e.net/",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.onsen.ag/sp/onsenfes2026/": {
       "title": "音泉2026 特設サイト｜インターネットラジオステーション 音泉",
-      "digest": "deaccab3848a143c6e092259e02a07fd31a169e6820db684ccdecccd77c457b5",
-      "links": [
-        {
-          "url": "https://youtube.com/live/jnP6KWZ3nNo",
-          "title": "配信ページはこちら"
-        }
-      ],
-      "link_count": 1,
-      "text_length": 2819,
+      "digest": "0d0b51d4500b4ff2d5cd58fe886065d82f0a699392b6fe99500b9574ac1b7d77",
+      "links": [],
+      "link_count": 0,
+      "text_length": 2047,
       "final_url": "https://www.onsen.ag/sp/onsenfes2026/",
-      "etag": "\"155414ea57a68180ce543d55c81a545f\"",
-      "last_modified": "Thu, 24 Dec 2026 12:41:08 GMT",
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "etag": "\"d781b720ef2f4404839f293a2cefbd74\"",
+      "last_modified": "Mon, 28 Dec 2026 13:20:28 GMT",
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.s-next-girls.net/daiboso": {
       "title": "浅見香月の月まで大ぼーそー！",
@@ -6919,9 +6902,9 @@
       "link_count": 0,
       "text_length": 998,
       "final_url": "https://www.s-next-girls.net/daiboso",
-      "etag": "W/\"fc7ac6f0937194a66d9697d1875f9f61\"",
+      "etag": "W/\"b76d0e3959957ae2eced8da713068819\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.sma.co.jp/s/sma/artist/394?link=ROBO004": {
       "title": "春咲暖 | Sony Music Artists",
@@ -6940,8 +6923,8 @@
       "text_length": 2909,
       "final_url": "https://www.sma.co.jp/s/sma/artist/394?link=ROBO004",
       "etag": null,
-      "last_modified": "Sun, 27 Dec 2026 01:36:14 GMT",
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_modified": "Mon, 28 Dec 2026 03:58:28 GMT",
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.sma.co.jp/s/sma/news/detail/114935?ima=0000": {
       "title": "2月5日(金)「陽高真白のにこにこ誕生日ぱーてぃー」開催決定！＆本日よりSMA VOICE会員限定先行受付(抽選)スタート！[陽高真白] | ニュース | Sony Music Artists",
@@ -6968,8 +6951,8 @@
       "text_length": 1871,
       "final_url": "https://www.sma.co.jp/s/sma/news/detail/114935?ima=0000",
       "etag": null,
-      "last_modified": "Sun, 27 Dec 2026 01:36:16 GMT",
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_modified": "Mon, 28 Dec 2026 03:58:30 GMT",
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.sma.co.jp/s/sma/news/detail/115542?ima=0000": {
       "title": "2月5日(金)「陽高真白のにこにこ誕生日ぱーてぃー」イープラス先行受付(抽選)スタート！[陽高真白] | ニュース | Sony Music Artists",
@@ -6996,8 +6979,8 @@
       "text_length": 1740,
       "final_url": "https://www.sma.co.jp/s/sma/news/detail/115542?ima=0000",
       "etag": null,
-      "last_modified": "Sun, 27 Dec 2026 01:36:18 GMT",
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_modified": "Mon, 28 Dec 2026 03:58:32 GMT",
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.sma.co.jp/s/sma/news/detail/115554?ima=0000&link=ROBO004": {
       "title": "2/14(日)春咲暖バースデーイベント「HAPPY NON DAY 2027 ～with Valentine～」開催決定！SMA VOICE会員限定最速先行がスタート！[春咲暖] | ニュース | Sony Music Artists",
@@ -7028,8 +7011,8 @@
       "text_length": 1741,
       "final_url": "https://www.sma.co.jp/s/sma/news/detail/115554?ima=0000&link=ROBO004",
       "etag": null,
-      "last_modified": "Sun, 27 Dec 2026 01:36:20 GMT",
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_modified": "Mon, 28 Dec 2026 03:58:33 GMT",
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.sma.co.jp/s/sma/news/detail/115842?ima=0000": {
       "title": "【出演情報】朗読劇「4月の花嫁」[陽高真白] | ニュース | Sony Music Artists",
@@ -7056,419 +7039,419 @@
       "text_length": 933,
       "final_url": "https://www.sma.co.jp/s/sma/news/detail/115842?ima=0000",
       "etag": null,
-      "last_modified": "Sun, 27 Dec 2026 01:36:21 GMT",
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_modified": "Mon, 28 Dec 2026 03:58:35 GMT",
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://zaiko.io/ja/events": {
       "title": "今後のイベント・ライブ配信 | ZAIKO",
-      "digest": "457c62380ea74e9e3a6c38d696a2081040bd316aa91d48edeb9b7fe30351132d",
+      "digest": "709ca1bb465b533e1c759161d23bc3a7282bd06320d580d56d894ce261a284fb",
       "links": [],
       "link_count": 0,
-      "text_length": 8094,
+      "text_length": 8320,
       "final_url": "https://zaiko.io/ja/events",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://zaiko.io/ja/events?category=club&country=JP": {
       "title": "今後のイベント・ライブ配信 | ZAIKO",
-      "digest": "bde5b2ed14521ca095ba16d1ebeea0d899f34aa4f168f1c03d4d611085fab586",
+      "digest": "2d8dc165f77482dc70bd0558b554b5135d05eac07649300b1690a39de3b23813",
       "links": [
         {
           "url": "https://aisotope.zaiko.io/ja/e/joso2026",
-          "title": "第25回 女装紅白歌合戦 LIVEまであと3日 第25回 女装紅白歌合戦 配信 12月31日 (木) 19:30 JST 01月07日 (木)まで見逃し配信"
+          "title": "第25回 女装紅白歌合戦 LIVEまであと2日 第25回 女装紅白歌合戦 配信 12月31日 (木) 19:30 JST 01月07日 (木)まで見逃し配信"
         },
         {
-          "url": "https://akb48.zaiko.io/ja/e/2026-1228-1830",
-          "title": "12月28日 18:30開演 「ＲＥＳＥＴ」公演 LIVEまであと8時間 12月28日 18:30開演 「ＲＥＳＥＴ」公演 AKB48劇場, 東京都 12月28日 (月) 18:30"
+          "url": "https://akicolle.zaiko.io/ja/e/shinsyun-nawahajime-2027",
+          "title": "新春・縄初め配信 ―唐仁原伶 緊縛パフォーマンス― LIVEまであと5日 新春・縄初め配信 ―唐仁原伶 緊縛パフォーマンス― 配信 01月03日 (日) 15:00 JST 02月02日 (火)まで見逃し配信"
         },
         {
           "url": "https://alanutmeg.zaiko.io/ja/e/ala-electronic-2027",
-          "title": "ALA 2027 LIVEまであと117日 ALA 2027 とり亀(とりき)つりぼりカフェ・キャンプ場 ～TORIKI Official～, 千葉県 04月24日 (土) 18:00"
+          "title": "ALA 2027 LIVEまであと116日 ALA 2027 とり亀(とりき)つりぼりカフェ・キャンプ場 ～TORIKI Official～, 千葉県 04月24日 (土) 18:00"
         },
         {
           "url": "https://algschamps.zaiko.io/ja/e/apex-gs-year6-championship",
-          "title": "Apex Legends™ Global Series Year 6 Championship LIVEまであと30日 Apex Legends™ Global Series Year 6 Championship 大和ハウス プレミストドーム, 北海道 01月28日 (木) 開始時間未定"
+          "title": "Apex Legends™ Global Series Year 6 Championship LIVEまであと29日 Apex Legends™ Global Series Year 6 Championship 大和ハウス プレミストドーム, 北海道 01月28日 (木) 開始時間未定"
         },
         {
           "url": "https://algschamps.zaiko.io/ja/e/apex-legends-gs-year6",
-          "title": "[学割チケット] Apex Legends™ Global Series Year 6 Championship LIVEまであと30日 [学割チケット] Apex Legends™ Global Series Year 6 Championship 大和ハウス プレミストドーム, 北海道 01月28日 (木) 開始時間未定"
-        },
-        {
-          "url": "https://amakuchicollective.zaiko.io/ja/e/amakuchi-moe-bonenkai",
-          "title": "甘口×萌研 大忘年会 LIVEまであと4時間 甘口×萌研 大忘年会 R Lounge, 東京都 12月28日 (月) 15:00"
-        },
-        {
-          "url": "https://angura.zaiko.io/ja/e/shockfactor5",
-          "title": "ANGURA presents『SHOCK FACTOR 5』 LIVEまであと8時間 ANGURA presents『SHOCK FACTOR 5』 ベースメントバー, 東京都 12月28日 (月) 19:00"
-        },
-        {
-          "url": "https://atomshibuya.zaiko.io/ja/e/atom-shibuya-dec28-fastdrink",
-          "title": "ATOM SHIBUYA | Fast Track Entry + 1 Extra Drink | Dec 28, 2026 LIVEまであと11時間 ATOM SHIBUYA | Fast Track Entry + 1 Extra Drink | Dec 28, 2026 ATOM SHIBUYA, 東京都 12月28日 (月) 22:00"
+          "title": "[学割チケット] Apex Legends™ Global Series Year 6 Championship LIVEまであと29日 [学割チケット] Apex Legends™ Global Series Year 6 Championship 大和ハウス プレミストドーム, 北海道 01月28日 (木) 開始時間未定"
         },
         {
           "url": "https://atomshibuya.zaiko.io/ja/e/atom-shibuya-dec29-fastdrink",
-          "title": "ATOM SHIBUYA | Fast Track Entry + 1 Extra Drink | Dec 29, 2026 LIVEまであと1日 ATOM SHIBUYA | Fast Track Entry + 1 Extra Drink | Dec 29, 2026 ATOM SHIBUYA, 東京都 12月29日 (火) 22:00"
+          "title": "ATOM SHIBUYA | Fast Track Entry + 1 Extra Drink | Dec 29, 2026 LIVEまであと9時間 ATOM SHIBUYA | Fast Track Entry + 1 Extra Drink | Dec 29, 2026 ATOM SHIBUYA, 東京都 12月29日 (火) 22:00"
         },
         {
-          "url": "https://atomshinjuku.zaiko.io/ja/e/atom-shinjuku-dec28",
-          "title": "ATOM SHINJUKU | Fast Track Entry + 1 Extra Drink | Dec 28, 2026 LIVEまであと11時間 ATOM SHINJUKU | Fast Track Entry + 1 Extra Drink | Dec 28, 2026 ATOM TOKYO – SHINJUKU, 東京都 12月28日 (月) 2"
+          "url": "https://atomshibuya.zaiko.io/ja/e/atom-shibuya-dec30-nyt",
+          "title": "ATOM SHIBUYA | Fast Track Entry + 1 Extra Drink | Dec 30, 2026 LIVEまであと1日 ATOM SHIBUYA | Fast Track Entry + 1 Extra Drink | Dec 30, 2026 ATOM SHIBUYA, 東京都 12月30日 (水) 22:00"
         },
         {
           "url": "https://atomshinjuku.zaiko.io/ja/e/atom-shinjuku-dec29",
-          "title": "ATOM SHINJUKU | Fast Track Entry + 1 Extra Drink | Dec 29, 2026 LIVEまであと1日 ATOM SHINJUKU | Fast Track Entry + 1 Extra Drink | Dec 29, 2026 ATOM TOKYO – SHINJUKU, 東京都 12月29日 (火) 22:"
+          "title": "ATOM SHINJUKU | Fast Track Entry + 1 Extra Drink | Dec 29, 2026 LIVEまであと9時間 ATOM SHINJUKU | Fast Track Entry + 1 Extra Drink | Dec 29, 2026 ATOM TOKYO – SHINJUKU, 東京都 12月29日 (火) 22"
+        },
+        {
+          "url": "https://atomshinjuku.zaiko.io/ja/e/atom-shinjuku-dec30-fast",
+          "title": "ATOM SHINJUKU | Fast Track Entry + 1 Extra Drink | Dec 30, 2026 LIVEまであと1日 ATOM SHINJUKU | Fast Track Entry + 1 Extra Drink | Dec 30, 2026 ATOM TOKYO – SHINJUKU, 東京都 12月30日 (水) 22:"
         },
         {
           "url": "https://avidd.zaiko.io/ja/e/avidd-hakata-2027",
-          "title": "AVIDD FUKUOKA at GEKKO NAKASU LIVEまであと61日 AVIDD FUKUOKA at GEKKO NAKASU BLACK BAMBI, 福岡県 02月27日 (土) 16:00"
+          "title": "AVIDD FUKUOKA at GEKKO NAKASU LIVEまであと60日 AVIDD FUKUOKA at GEKKO NAKASU BLACK BAMBI, 福岡県 02月27日 (土) 16:00"
         },
         {
           "url": "https://avidd.zaiko.io/ja/e/avidd-osaka-2027",
-          "title": "AVIDD OSAKA LIVEまであと83日 AVIDD OSAKA Nightclub【PICCADILLY PREMIUM】Osaka, 大阪府 03月21日 (日) 17:00"
+          "title": "AVIDD OSAKA LIVEまであと82日 AVIDD OSAKA Nightclub【PICCADILLY PREMIUM】Osaka, 大阪府 03月21日 (日) 17:00"
         },
         {
           "url": "https://avidd.zaiko.io/ja/e/avidd-prologue-tokyo",
-          "title": "AVIDD Prologue LIVEまであと32日 AVIDD Prologue ATOM TOKYO – SHINJUKU, 東京都 01月29日 (金) 20:00"
+          "title": "AVIDD Prologue LIVEまであと31日 AVIDD Prologue ATOM TOKYO – SHINJUKU, 東京都 01月29日 (金) 20:00"
         },
         {
           "url": "https://avidd.zaiko.io/ja/e/avidd-tokyo-mainstage",
-          "title": "AVIDD LIVEまであと12日 AVIDD WARP SHINJUKU, 東京都 01月09日 (土) 21:00"
+          "title": "AVIDD LIVEまであと11日 AVIDD WARP SHINJUKU, 東京都 01月09日 (土) 21:00"
         },
         {
           "url": "https://bentodonations.zaiko.io/ja/e/bento-feb-yoyogi-2026",
-          "title": "Buy a Bento. Feed Someone in Tokyo お弁当で食支援 LIVEまであと1日 Buy a Bento. Feed Someone in Tokyo お弁当で食支援 代々木, 東京都 12月30日 (水) 開始時間未定"
+          "title": "Buy a Bento. Feed Someone in Tokyo お弁当で食支援 LIVEまであと11時間 Buy a Bento. Feed Someone in Tokyo お弁当で食支援 代々木, 東京都 12月30日 (水) 開始時間未定"
+        },
+        {
+          "url": "https://bunkaagqr.zaiko.io/ja/e/everdream-endless-radio",
+          "title": "『EverdreaM ENDLESS RADIO』番組イベント LIVEまであと18日 『EverdreaM ENDLESS RADIO』番組イベント 文化放送メディアプラスホール, 東京都 ライブ同時配信 01月16日 (土) 14:00"
         },
         {
           "url": "https://busway.zaiko.io/ja/e/rdc2027-bus-tour",
-          "title": "Rainbow Disco Club 2027 - Bus Tour LIVEまであと108日 Rainbow Disco Club 2027 - Bus Tour 東伊豆クロスカントリーコース, 静岡県 04月16日 (金) 開始時間未定"
+          "title": "Rainbow Disco Club 2027 - Bus Tour LIVEまであと107日 Rainbow Disco Club 2027 - Bus Tour 東伊豆クロスカントリーコース, 静岡県 04月16日 (金) 開始時間未定"
         },
         {
           "url": "https://cbcradio.zaiko.io/ja/e/ske48-shaberi-vol24",
-          "title": "SKE48なるべくしゃべりたいCBC公開録音vol.24 LIVEまであと11日 SKE48なるべくしゃべりたいCBC公開録音vol.24 配信 01月08日 (金) 18:30 JST 01月15日 (金)まで見逃し配信"
+          "title": "SKE48なるべくしゃべりたいCBC公開録音vol.24 LIVEまであと10日 SKE48なるべくしゃべりたいCBC公開録音vol.24 配信 01月08日 (金) 18:30 JST 01月15日 (金)まで見逃し配信"
+        },
+        {
+          "url": "https://cbcradio.zaiko.io/ja/e/yoshida-neg-season4-vol3",
+          "title": "吉田山田のネガティブ押し出せ!!!!!! Season4 公開録音 vol.3 LIVEまであと18日 吉田山田のネガティブ押し出せ!!!!!! Season4 公開録音 vol.3 配信 01月16日 (土) 13:30 JST 01月19日 (火)まで見逃し配信"
         },
         {
           "url": "https://chicoballetacademy.zaiko.io/ja/e/chiko-ballet-10th-recital",
-          "title": "チコバレエアカデミー第１０回発表会（録画） LIVEまであと9日 チコバレエアカデミー第１０回発表会（録画） 配信 01月06日 (水) 12:00 JST 01月13日 (水)まで見逃し配信"
+          "title": "チコバレエアカデミー第１０回発表会（録画） LIVEまであと8日 チコバレエアカデミー第１０回発表会（録画） 配信 01月06日 (水) 12:00 JST 01月13日 (水)まで見逃し配信"
         },
         {
           "url": "https://circus.zaiko.io/ja/e/paradise-circus-nye-2026",
-          "title": "UNIT&CIRCUS presents PARADISE CIRCUS LIVEまであと3日 UNIT&CIRCUS presents PARADISE CIRCUS UNIT & B1FLAT, 東京都 12月31日 (木) 22:00"
+          "title": "UNIT&CIRCUS presents PARADISE CIRCUS LIVEまであと2日 UNIT&CIRCUS presents PARADISE CIRCUS UNIT & B1FLAT, 東京都 12月31日 (木) 22:00"
         },
         {
           "url": "https://club-mago.zaiko.io/ja/e/lark-mago-30th-anniversary",
-          "title": "LARK meets MAGO 30th LIVEまであと1日 LARK meets MAGO 30th Club Mago, 愛知県 12月29日 (火) 22:00"
+          "title": "LARK meets MAGO 30th LIVEまであと9時間 LARK meets MAGO 30th Club Mago, 愛知県 12月29日 (火) 22:00"
         },
         {
           "url": "https://comedy.zaiko.io/ja/e/jimmycarr-laughs-tokyo",
-          "title": "Jimmy Carr Laughs Funny - Tokyo LIVEまであと9日 Jimmy Carr Laughs Funny - Tokyo Kanadevia Hall, 東京都 01月06日 (水) 19:00"
+          "title": "Jimmy Carr Laughs Funny - Tokyo LIVEまであと8日 Jimmy Carr Laughs Funny - Tokyo Kanadevia Hall, 東京都 01月06日 (水) 19:00"
         },
         {
           "url": "https://crocodile.zaiko.io/ja/e/ayaka-birthday-2027",
-          "title": "桃崎あやか生誕祭２０２７「おいでませ、桃源郷。」 LIVEまであと13日 桃崎あやか生誕祭２０２７「おいでませ、桃源郷。」 カルチャーデッキ荻窪, 東京都 01月10日 (日) 13:00"
+          "title": "桃崎あやか生誕祭２０２７「おいでませ、桃源郷。」 LIVEまであと12日 桃崎あやか生誕祭２０２７「おいでませ、桃源郷。」 カルチャーデッキ荻窪, 東京都 01月10日 (日) 13:00"
         },
         {
           "url": "https://cultureofasia.zaiko.io/ja/e/bass-kingdom-sound-session",
-          "title": "2026'FINALL・PARTY HARD TUESDAY × V.I.P. HI-POWER PRESENTS, BASS KINGDOM \"SOUND SESSION & RUB A DUB SHOWCASE\" LIVEまであと1日 2026'FINALL・PARTY HARD TUESDAY × V.I.P. HI-POWER PRESENTS, B"
+          "title": "2026'FINALL・PARTY HARD TUESDAY × V.I.P. HI-POWER PRESENTS, BASS KINGDOM \"SOUND SESSION & RUB A DUB SHOWCASE\" LIVEまであと10時間 2026'FINALL・PARTY HARD TUESDAY × V.I.P. HI-POWER PRESENTS,"
         },
         {
-          "url": "https://div-official.zaiko.io/ja/e/chisa-satoshi-recharge-vol1",
-          "title": "CHISAとsatoshiの充電セッション vol.1 LIVEまであと8時間 CHISAとsatoshiの充電セッション vol.1 六本木 CLUB EDGE, 東京都 12月28日 (月) 19:00"
+          "url": "https://cultureofasia.zaiko.io/ja/e/exodus-4some",
+          "title": "EXODUS × 4SOME LIVEまであと1日 EXODUS × 4SOME clubasia, 東京都 12月30日 (水) 23:00"
         },
         {
           "url": "https://eigamote.zaiko.io/ja/e/kancho",
-          "title": "入江悠監督最新作『館長、最後の日』公開記念！ 監督の目の前で勝手に感想を語る会 LIVEまであと19日 入江悠監督最新作『館長、最後の日』公開記念！ 監督の目の前で勝手に感想を語る会 Space＆Cafe ポレポレ坐, 東京都 ライブ同時配信 01月16日 (土) 18:30 JST 02月15日 (月)まで見逃し配信"
-        },
-        {
-          "url": "https://firststep.zaiko.io/ja/e/hinata-mikan-real-event",
-          "title": "日向みかんリアルイベント LIVEまであと13時間 日向みかんリアルイベント 配信 12月29日 (火) 開始時間未定 01月05日 (火)まで見逃し配信"
-        },
-        {
-          "url": "https://firststep.zaiko.io/ja/e/tsukineko-roze-event",
-          "title": "月猫ロゼリアルイベント LIVEまであと13時間 月猫ロゼリアルイベント 配信 12月29日 (火) 開始時間未定 01月05日 (火)まで見逃し配信"
-        },
-        {
-          "url": "https://fishbowl2021.zaiko.io/ja/e/shizuoka-thankyou-2026",
-          "title": "しずおか年末大感謝祭2026 LIVEまであと2時間 しずおか年末大感謝祭2026 三島市民文化会館 大ホール, 静岡県 12月28日 (月) 13:00"
+          "title": "入江悠監督最新作『館長、最後の日』公開記念！ 監督の目の前で勝手に感想を語る会 LIVEまであと18日 入江悠監督最新作『館長、最後の日』公開記念！ 監督の目の前で勝手に感想を語る会 Space＆Cafe ポレポレ坐, 東京都 ライブ同時配信 01月16日 (土) 18:30 JST 02月15日 (月)まで見逃し配信"
         },
         {
           "url": "https://fitwars.zaiko.io/ja/e/single-entry-2027",
-          "title": "2027.2.21 FITWARS エントリー LIVEまであと54日 2027.2.21 FITWARS エントリー 彩の国くまがやドーム, 埼玉県 02月21日 (日) 開始時間未定"
+          "title": "2027.2.21 FITWARS エントリー LIVEまであと53日 2027.2.21 FITWARS エントリー 彩の国くまがやドーム, 埼玉県 02月21日 (日) 開始時間未定"
         },
         {
           "url": "https://flatfive.zaiko.io/ja/e/v1-grand-2027-a",
-          "title": "【Aブロック】V-1グランプリ 2027 LIVEまであと19日 【Aブロック】V-1グランプリ 2027 配信 01月16日 (土) 12:30 JST 01月23日 (土)まで見逃し配信"
+          "title": "【Aブロック】V-1グランプリ 2027 LIVEまであと18日 【Aブロック】V-1グランプリ 2027 配信 01月16日 (土) 12:30 JST 01月23日 (土)まで見逃し配信"
         },
         {
           "url": "https://flatfive.zaiko.io/ja/e/v1-grand-2027-b",
-          "title": "【Bブロック】V-1グランプリ 2027 LIVEまであと19日 【Bブロック】V-1グランプリ 2027 配信 01月16日 (土) 15:30 JST 01月23日 (土)まで見逃し配信"
+          "title": "【Bブロック】V-1グランプリ 2027 LIVEまであと18日 【Bブロック】V-1グランプリ 2027 配信 01月16日 (土) 15:30 JST 01月23日 (土)まで見逃し配信"
         },
         {
           "url": "https://flatfive.zaiko.io/ja/e/v1-grand-2027-final",
-          "title": "【決勝】V-1グランプリ 2027 LIVEまであと19日 【決勝】V-1グランプリ 2027 配信 01月16日 (土) 18:30 JST 01月23日 (土)まで見逃し配信"
+          "title": "【決勝】V-1グランプリ 2027 LIVEまであと18日 【決勝】V-1グランプリ 2027 配信 01月16日 (土) 18:30 JST 01月23日 (土)まで見逃し配信"
+        },
+        {
+          "url": "https://frue-stream.zaiko.io/ja/e/frue-fruezinho-fest-2027",
+          "title": "FRUE 2025 & 2026 Online Broadcast LIVEまであと4日 FRUE 2025 & 2026 Online Broadcast 配信 01月02日 (土) 12:00 JST 01月09日 (土)まで見逃し配信"
+        },
+        {
+          "url": "https://gomingyu.zaiko.io/ja/e/min-video-call-dec29",
+          "title": "MIN 1対1のビデオ通話 - 2026年12月25日 LIVEまであと9時間 MIN 1対1のビデオ通話 - 2026年12月25日 MIN 12月29日 (火) 22:30"
         },
         {
           "url": "https://grape.zaiko.io/ja/e/grapelive0109",
-          "title": "1/9(日)グレープカンパニーライブ LIVEまであと12日 1/9(日)グレープカンパニーライブ 新宿ブリーカー, 東京都 01月09日 (土) 12:00"
+          "title": "1/9(日)グレープカンパニーライブ LIVEまであと11日 1/9(日)グレープカンパニーライブ 新宿ブリーカー, 東京都 01月09日 (土) 12:00"
+        },
+        {
+          "url": "https://hinako.zaiko.io/ja/e/hizanako-3rd-live",
+          "title": "妃那⼦ 3rd ONE MAN LIVEー悲劇ー LIVEまであと2日 妃那⼦ 3rd ONE MAN LIVEー悲劇ー I'M A SHOW, 東京都 12月31日 (木) 15:00"
+        },
+        {
+          "url": "https://hinako.zaiko.io/ja/e/hizanako-3rd-live-part2",
+          "title": "妃那⼦ 3rd ONE MAN LIVEー喜劇ー LIVEまであと2日 妃那⼦ 3rd ONE MAN LIVEー喜劇ー I'M A SHOW, 東京都 12月31日 (木) 18:00"
         },
         {
           "url": "https://hololive-production.zaiko.io/ja/e/hololive-8th-fes",
-          "title": "hololive 8th fes. Brand-New Fanfare Supported By LAWSON LIVEまであと74日 hololive 8th fes. Brand-New Fanfare Supported By LAWSON 幕張メッセ 国際展示場 1-3ホール, 千葉県 03月12日 (金) 18:00"
+          "title": "hololive 8th fes. Brand-New Fanfare Supported By LAWSON LIVEまであと73日 hololive 8th fes. Brand-New Fanfare Supported By LAWSON 幕張メッセ 国際展示場 1-3ホール, 千葉県 03月12日 (金) 18:00"
         },
         {
           "url": "https://hololive-production.zaiko.io/ja/e/hololive-super-expo-27",
-          "title": "hololive SUPER EXPO 2027 Supported By BANDAI LIVEまであと74日 hololive SUPER EXPO 2027 Supported By BANDAI MAKUHARI MESSE INTERNATIONAL EXHIBITION HALL 4-6, 千葉県 03月12日 (金) 9:00"
+          "title": "hololive SUPER EXPO 2027 Supported By BANDAI LIVEまであと73日 hololive SUPER EXPO 2027 Supported By BANDAI MAKUHARI MESSE INTERNATIONAL EXHIBITION HALL 4-6, 千葉県 03月12日 (金) 9:00"
         },
         {
           "url": "https://horiprocom.zaiko.io/ja/e/horipro42gold-live",
-          "title": "HORIPRO COM LIVE -GOLD- Vol.42生配信 LIVEまであと11日 HORIPRO COM LIVE -GOLD- Vol.42生配信 配信 01月08日 (金) 19:00 JST 01月15日 (金)まで見逃し配信"
+          "title": "HORIPRO COM LIVE -GOLD- Vol.42生配信 LIVEまであと10日 HORIPRO COM LIVE -GOLD- Vol.42生配信 配信 01月08日 (金) 19:00 JST 01月15日 (金)まで見逃し配信"
         },
         {
           "url": "https://ideal-samurai.zaiko.io/ja/e/saigo-no-hana-2027",
-          "title": "最果ての花 LIVEまであと8日 最果ての花 配信 01月05日 (火) 21:00 JST 02月04日 (木)まで見逃し配信"
+          "title": "最果ての花 LIVEまであと7日 最果ての花 配信 01月05日 (火) 21:00 JST 02月04日 (木)まで見逃し配信"
         },
         {
           "url": "https://idol-utakai.zaiko.io/ja/e/jan14",
-          "title": "アイドル歌会 LIVEまであと17日 アイドル歌会 表参道GROUND, 東京都 ライブ同時配信 01月14日 (木) 19:00 JST 01月21日 (木)まで見逃し配信"
-        },
-        {
-          "url": "https://inspion-agc.zaiko.io/ja/e/anisong-osu-2026",
-          "title": "Anisong‘推‘Good Live LIVEまであと8時間 Anisong‘推‘Good Live ANTHEM AKIBA, 東京都 12月28日 (月) 19:00"
+          "title": "アイドル歌会 LIVEまであと16日 アイドル歌会 表参道GROUND, 東京都 ライブ同時配信 01月14日 (木) 19:00 JST 01月21日 (木)まで見逃し配信"
         },
         {
           "url": "https://kakubarhythm.zaiko.io/ja/e/kakubari-bonenkai-2026",
-          "title": "カクバリズムの忘年会 2026 LIVEまであと2日 カクバリズムの忘年会 2026 CITAN -Hostel, Cafe, Bar, Dining-, 東京都 12月30日 (水) 17:00"
+          "title": "カクバリズムの忘年会 2026 LIVEまであと1日 カクバリズムの忘年会 2026 CITAN -Hostel, Cafe, Bar, Dining-, 東京都 12月30日 (水) 17:00"
         },
         {
           "url": "https://kawade.zaiko.io/ja/e/satoshi-ryo-2026",
-          "title": "【新刊W刊行記念】哲とリョウの喜怒哀楽 2026 LIVEまであと2日 【新刊W刊行記念】哲とリョウの喜怒哀楽 2026 配信 12月30日 (水) 13:00 JST 01月29日 (金)まで見逃し配信"
-        },
-        {
-          "url": "https://kdashstage.zaiko.io/ja/e/yareyose22-hatalk",
-          "title": "12/28 ヤーレンズトークライブ ハッとしてトーク LIVEまであと8時間 12/28 ヤーレンズトークライブ ハッとしてトーク 配信 12月28日 (月) 18:30 JST 01月04日 (月)まで見逃し配信"
+          "title": "【新刊W刊行記念】哲とリョウの喜怒哀楽 2026 LIVEまであと1日 【新刊W刊行記念】哲とリョウの喜怒哀楽 2026 配信 12月30日 (水) 13:00 JST 01月29日 (金)まで見逃し配信"
         },
         {
           "url": "https://killlightstudio.zaiko.io/ja/e/sound-on-skin-001",
-          "title": "SOUND ON SKIN #001 LIVEまであと1日 SOUND ON SKIN #001 KILL LIGHT STUDIO, 東京都 12月29日 (火) 18:30"
+          "title": "SOUND ON SKIN #001 LIVEまであと5時間 SOUND ON SKIN #001 KILL LIGHT STUDIO, 東京都 12月29日 (火) 18:30"
         },
         {
-          "url": "https://kimonodance.zaiko.io/ja/e/kimono-dance-sakura-2027",
-          "title": "KIMONO×DANCE PROJECT 主催公演『桜咲み』 LIVEまであと13時間 KIMONO×DANCE PROJECT 主催公演『桜咲み』 配信 12月29日 (火) 0:00 JST 01月28日 (木)まで見逃し配信"
+          "url": "https://livehousecentral.zaiko.io/ja/e/ive-dreamfest-vol7",
+          "title": "イブ☆ドリームフェスティバル Vol.7 LIVEまであと1日 イブ☆ドリームフェスティバル Vol.7 新宿HEAD POWER, 東京都 ライブ同時配信 12月30日 (水) 17:30 JST 01月06日 (水)まで見逃し配信"
         },
         {
           "url": "https://matricaria.zaiko.io/ja/e/matricaria27",
-          "title": "MATRICARIA 2027 LIVEまであと150日 MATRICARIA 2027 苗場グリーンランド, 新潟県 05月28日 (金) 開始時間未定"
+          "title": "MATRICARIA 2027 LIVEまであと149日 MATRICARIA 2027 苗場グリーンランド, 新潟県 05月28日 (金) 開始時間未定"
         },
         {
           "url": "https://midnighteast.zaiko.io/ja/e/1229-year-end-party-2026",
-          "title": "#1229 Year End Party LIVEまであと1日 #1229 Year End Party MIDNIGHT EAST, 東京都 12月29日 (火) 23:00"
+          "title": "#1229 Year End Party LIVEまであと10時間 #1229 Year End Party MIDNIGHT EAST, 東京都 12月29日 (火) 23:00"
         },
         {
           "url": "https://musclegate.zaiko.io/ja/e/musclegateoosaka-feb",
-          "title": "2/11 マッスルゲート大阪大会 LIVEまであと45日 2/11 マッスルゲート大阪大会 門真市民文化会館ルミエールホール, 大阪府 02月11日 (木) 15:00"
+          "title": "2/11 マッスルゲート大阪大会 LIVEまであと44日 2/11 マッスルゲート大阪大会 門真市民文化会館ルミエールホール, 大阪府 02月11日 (木) 15:00"
         },
         {
           "url": "https://odotsuna.zaiko.io/ja/e/odorana-vol3",
-          "title": "おどつなでアイドルおどらな。３ LIVEまであと14日 おどつなでアイドルおどらな。３ 吹田市立内本町コミュニティセンター コミュニティプラザ, 大阪府 01月11日 (月) 13:00"
+          "title": "おどつなでアイドルおどらな。３ LIVEまであと13日 おどつなでアイドルおどらな。３ 吹田市立内本町コミュニティセンター コミュニティプラザ, 大阪府 01月11日 (月) 13:00"
         },
         {
           "url": "https://odotsuna.zaiko.io/ja/e/odotuna-vol94",
-          "title": "おどつな！vol.94 LIVEまであと12日 おどつな！vol.94 吹田市立内本町コミュニティセンター コミュニティプラザ, 大阪府 01月09日 (土) 13:00"
-        },
-        {
-          "url": "https://officekanibubble.zaiko.io/ja/e/daw-sokai-2026",
-          "title": "ダウ主総会 2026 LIVEまであと1時間 ダウ主総会 2026 配信 12月28日 (月) 12:00 JST 01月10日 (日)まで見逃し配信"
-        },
-        {
-          "url": "https://officekanibubble.zaiko.io/ja/e/streaming-40000",
-          "title": "【配信】単独ライブ「40000」 LIVEまであと9時間 【配信】単独ライブ「40000」 配信 12月28日 (月) 20:00 JST 01月31日 (日)まで見逃し配信"
+          "title": "おどつな！vol.94 LIVEまであと11日 おどつな！vol.94 吹田市立内本町コミュニティセンター コミュニティプラザ, 大阪府 01月09日 (土) 13:00"
         },
         {
           "url": "https://officekanibubble.zaiko.io/ja/e/yasho-3",
-          "title": "コントライブ『夜衝3』 LIVEまであと14日 コントライブ『夜衝3』 配信 01月11日 (月) 12:00 JST 01月31日 (日)まで見逃し配信"
+          "title": "コントライブ『夜衝3』 LIVEまであと13日 コントライブ『夜衝3』 配信 01月11日 (月) 12:00 JST 01月31日 (日)まで見逃し配信"
         },
         {
           "url": "https://onechampionship.zaiko.io/ja/e/one-samurai-7",
-          "title": "ONE SAMURAI 7 LIVEまであと19日 ONE SAMURAI 7 EBARA WAVE ARENA OOTA, 東京都 01月16日 (土) 17:30"
+          "title": "ONE SAMURAI 7 LIVEまであと18日 ONE SAMURAI 7 EBARA WAVE ARENA OOTA, 東京都 01月16日 (土) 17:30"
         },
         {
           "url": "https://onechampionship.zaiko.io/ja/e/one-samurai-8",
-          "title": "ONE SAMURAI8 LIVEまであと45日 ONE SAMURAI8 横浜BUNTAI, 神奈川県 02月11日 (木) 17:30"
+          "title": "ONE SAMURAI8 LIVEまであと44日 ONE SAMURAI8 横浜BUNTAI, 神奈川県 02月11日 (木) 17:30"
         },
         {
           "url": "https://onechampionship.zaiko.io/ja/e/one-samurai-9",
-          "title": "ONE SAMURAI 9 LIVEまであと82日 ONE SAMURAI 9 EBARA WAVE ARENA OOTA, 東京都 03月20日 (土) 17:30"
-        },
-        {
-          "url": "https://onsenmusume.zaiko.io/ja/e/onsen-musume-first-cheers-day1",
-          "title": "温泉むすめ 10周年目前 記念グッズ先行発売＆お渡し会 Day1 LIVEまであと1日 温泉むすめ 10周年目前 記念グッズ先行発売＆お渡し会 Day1 都内某所 12月29日 (火) 11:00"
+          "title": "ONE SAMURAI 9 LIVEまであと81日 ONE SAMURAI 9 EBARA WAVE ARENA OOTA, 東京都 03月20日 (土) 17:30"
         },
         {
           "url": "https://onsenmusume.zaiko.io/ja/e/onsenmusume-10th-day2",
-          "title": "温泉むすめ 10周年目前 記念グッズ先行発売＆お渡し会 Day2 LIVEまであと2日 温泉むすめ 10周年目前 記念グッズ先行発売＆お渡し会 Day2 都内某所 12月30日 (水) 11:00"
+          "title": "温泉むすめ 10周年目前 記念グッズ先行発売＆お渡し会 Day2 LIVEまであと22時間 温泉むすめ 10周年目前 記念グッズ先行発売＆お渡し会 Day2 アン令和ビル, 東京都 12月30日 (水) 11:00"
         },
         {
-          "url": "https://osk-revue.zaiko.io/ja/e/kotobuki-shinsun-2027",
-          "title": "【OSK日本歌劇団】登堂結斗 新春を祝う会 KOTOBUKI（2027年1月） LIVEまであと10日 【OSK日本歌劇団】登堂結斗 新春を祝う会 KOTOBUKI（2027年1月） 配信 01月07日 (木) 14:00 JST 01月18日 (月)まで見逃し配信"
+          "url": "https://output.zaiko.io/ja/e/nangurock-equalizer-2026",
+          "title": "奢る舞けん茜presents 南国ロック~イコライザー編~ LIVEまであと2日 奢る舞けん茜presents 南国ロック~イコライザー編~ 配信 12月31日 (木) 20:30 JST 01月08日 (金)まで見逃し配信"
         },
         {
-          "url": "https://osk-revue.zaiko.io/ja/e/osk-sakura-matsuri-27",
-          "title": "【OSK日本歌劇団】桜まつり（2027年1月） LIVEまであと13日 【OSK日本歌劇団】桜まつり（2027年1月） 配信 01月10日 (日) 11:00 JST 01月17日 (日)まで見逃し配信"
+          "url": "https://perfectmusic.zaiko.io/ja/e/banmon-vol2-thanks26",
+          "title": "バンもん！定期公演vol.2〜2026年もありがとう♡〜 LIVEまであと1日 バンもん！定期公演vol.2〜2026年もありがとう♡〜 GARRET, 東京都 12月30日 (水) 19:00"
         },
         {
-          "url": "https://osk-revue.zaiko.io/ja/e/seira-twinkle-2027",
-          "title": "【OSK日本歌劇団】せいら純翔スペシャルショー Twinkle（2027年1月～2月） LIVEまであと17日 【OSK日本歌劇団】せいら純翔スペシャルショー Twinkle（2027年1月～2月） 配信 01月14日 (木) 11:30 JST 02月28日 (日)まで見逃し配信"
+          "url": "https://pjblue.zaiko.io/ja/e/vortex-newyear-2026",
+          "title": "vortex 年越しライブ 2026 〜12時間〜 LIVEまであと2日 vortex 年越しライブ 2026 〜12時間〜 配信 12月31日 (木) 13:00 JST 01月31日 (日)まで見逃し配信"
         },
         {
-          "url": "https://plastictree.zaiko.io/ja/e/pla-chronicle-2026",
-          "title": "Pla chronicle LIVEまであと8時間 Pla chronicle 配信 12月28日 (月) 19:00 JST 01月04日 (月)まで見逃し配信"
+          "url": "https://pls.zaiko.io/ja/e/airisuzuki-liveparty",
+          "title": "鈴木愛理 LIVE PARTY No Live, No Life 大晦日SP/元旦SP LIVEまであと2日 鈴木愛理 LIVE PARTY No Live, No Life 大晦日SP/元旦SP 配信 12月31日 (木) 18:00 JST 01月11日 (月)まで見逃し配信"
         },
         {
           "url": "https://pls.zaiko.io/ja/e/hasumiaquarium6",
-          "title": "蓮見水族館ライブvol.6 催せ！園田の単独ライブ2 LIVEまであと11日 蓮見水族館ライブvol.6 催せ！園田の単独ライブ2 配信 01月08日 (金) 20:00 JST"
+          "title": "蓮見水族館ライブvol.6 催せ！園田の単独ライブ2 LIVEまであと10日 蓮見水族館ライブvol.6 催せ！園田の単独ライブ2 配信 01月08日 (金) 20:00 JST"
         },
         {
           "url": "https://pls.zaiko.io/ja/e/oomorikenta",
-          "title": "大森けんたラストライブ〜今日も元気にいってらっしゃい〜 LIVEまであと15日 大森けんたラストライブ〜今日も元気にいってらっしゃい〜 配信 01月12日 (火) 20:00 JST"
+          "title": "大森けんたラストライブ〜今日も元気にいってらっしゃい〜 LIVEまであと14日 大森けんたラストライブ〜今日も元気にいってらっしゃい〜 配信 01月12日 (火) 20:00 JST"
         },
         {
           "url": "https://pls.zaiko.io/ja/e/yahhoirikaiou",
-          "title": "ヤッホイ理解王 LIVEまであと11日 ヤッホイ理解王 配信 01月08日 (金) 18:00 JST"
+          "title": "ヤッホイ理解王 LIVEまであと10日 ヤッホイ理解王 配信 01月08日 (金) 18:00 JST"
         },
         {
           "url": "https://rainbowdiscoclub.zaiko.io/ja/e/rdc2027",
-          "title": "Rainbow Disco Club 2027 LIVEまであと109日 Rainbow Disco Club 2027 東伊豆クロスカントリーコース, 静岡県 04月16日 (金) 12:00"
+          "title": "Rainbow Disco Club 2027 LIVEまであと108日 Rainbow Disco Club 2027 東伊豆クロスカントリーコース, 静岡県 04月16日 (金) 12:00"
         },
         {
           "url": "https://rave-mono-dukuri.zaiko.io/ja/e/hime-stardust-a-2026",
-          "title": "RAVE☆塾vol.20 またかえってきた姫様スターダスト【Aチーム】 LIVEまであと2日 RAVE☆塾vol.20 またかえってきた姫様スターダスト【Aチーム】 配信 12月30日 (水) 10:00 JST 01月06日 (水)まで見逃し配信"
+          "title": "RAVE☆塾vol.20 またかえってきた姫様スターダスト【Aチーム】 LIVEまであと21時間 RAVE☆塾vol.20 またかえってきた姫様スターダスト【Aチーム】 配信 12月30日 (水) 10:00 JST 01月06日 (水)まで見逃し配信"
         },
         {
           "url": "https://rave-mono-dukuri.zaiko.io/ja/e/hime-stardust-b-2026",
-          "title": "RAVE☆塾vol.20 またかえってきた姫様スターダスト【Bチーム】 LIVEまであと2日 RAVE☆塾vol.20 またかえってきた姫様スターダスト【Bチーム】 配信 12月30日 (水) 10:00 JST 01月06日 (水)まで見逃し配信"
+          "title": "RAVE☆塾vol.20 またかえってきた姫様スターダスト【Bチーム】 LIVEまであと21時間 RAVE☆塾vol.20 またかえってきた姫様スターダスト【Bチーム】 配信 12月30日 (水) 10:00 JST 01月06日 (水)まで見逃し配信"
         },
         {
           "url": "https://rave-mono-dukuri.zaiko.io/ja/e/rave-21-empress-a",
-          "title": "RAVE☆塾vol.23 かえってきた校臨エンプレス【Aチーム】 LIVEまであと2日 RAVE☆塾vol.23 かえってきた校臨エンプレス【Aチーム】 配信 12月30日 (水) 10:00 JST 01月06日 (水)まで見逃し配信"
+          "title": "RAVE☆塾vol.23 かえってきた校臨エンプレス【Aチーム】 LIVEまであと21時間 RAVE☆塾vol.23 かえってきた校臨エンプレス【Aチーム】 配信 12月30日 (水) 10:00 JST 01月06日 (水)まで見逃し配信"
         },
         {
           "url": "https://rave-mono-dukuri.zaiko.io/ja/e/rave-21-empress-b",
-          "title": "RAVE☆塾vol.23 かえってきた校臨エンプレス【Bチーム】 LIVEまであと2日 RAVE☆塾vol.23 かえってきた校臨エンプレス【Bチーム】 配信 12月30日 (水) 10:00 JST 01月06日 (水)まで見逃し配信"
+          "title": "RAVE☆塾vol.23 かえってきた校臨エンプレス【Bチーム】 LIVEまであと21時間 RAVE☆塾vol.23 かえってきた校臨エンプレス【Bチーム】 配信 12月30日 (水) 10:00 JST 01月06日 (水)まで見逃し配信"
+        },
+        {
+          "url": "https://rave-mono-dukuri.zaiko.io/ja/e/rave20-hime-stardust-ab",
+          "title": "RAVE☆塾vol.20 またかえってきた姫様スターダスト【A ／Bチーム】 LIVEまであと21時間 RAVE☆塾vol.20 またかえってきた姫様スターダスト【A ／Bチーム】 配信 12月30日 (水) 10:00 JST 01月06日 (水)まで見逃し配信"
         },
         {
           "url": "https://rave-mono-dukuri.zaiko.io/ja/e/rave21-amitiara-a-team",
-          "title": "RAVE☆塾vol.21 またかえってきた南無阿弥ティアラ【Aチーム】 LIVEまであと2日 RAVE☆塾vol.21 またかえってきた南無阿弥ティアラ【Aチーム】 配信 12月30日 (水) 10:00 JST 01月06日 (水)まで見逃し配信"
+          "title": "RAVE☆塾vol.21 またかえってきた南無阿弥ティアラ【Aチーム】 LIVEまであと21時間 RAVE☆塾vol.21 またかえってきた南無阿弥ティアラ【Aチーム】 配信 12月30日 (水) 10:00 JST 01月06日 (水)まで見逃し配信"
+        },
+        {
+          "url": "https://rave-mono-dukuri.zaiko.io/ja/e/rave21-amitiara-abc",
+          "title": "RAVE☆塾vol.21 またかえってきた南無阿弥ティアラ【A／B／C】 LIVEまであと21時間 RAVE☆塾vol.21 またかえってきた南無阿弥ティアラ【A／B／C】 配信 12月30日 (水) 10:00 JST 01月06日 (水)まで見逃し配信"
         },
         {
           "url": "https://rave-mono-dukuri.zaiko.io/ja/e/rave21-amitiara-b-team",
-          "title": "RAVE☆塾vol.21 またかえってきた南無阿弥ティアラ【Bチーム】 LIVEまであと2日 RAVE☆塾vol.21 またかえってきた南無阿弥ティアラ【Bチーム】 配信 12月30日 (水) 10:00 JST 01月06日 (水)まで見逃し配信"
+          "title": "RAVE☆塾vol.21 またかえってきた南無阿弥ティアラ【Bチーム】 LIVEまであと21時間 RAVE☆塾vol.21 またかえってきた南無阿弥ティアラ【Bチーム】 配信 12月30日 (水) 10:00 JST 01月06日 (水)まで見逃し配信"
         },
         {
-          "url": "https://rave-mono-dukuri.zaiko.io/ja/e/rave21-amitiara-bteam-2026",
-          "title": "RAVE☆塾vol.21 またかえってきた南無阿弥ティアラ【Cチーム】 LIVEまであと2日 RAVE☆塾vol.21 またかえってきた南無阿弥ティアラ【Cチーム】 配信 12月30日 (水) 10:00 JST 01月06日 (水)まで見逃し配信"
+          "url": "https://rave-mono-dukuri.zaiko.io/ja/e/rave21-amitiara-c-team",
+          "title": "RAVE☆塾vol.21 またかえってきた南無阿弥ティアラ【Cチーム】 LIVEまであと21時間 RAVE☆塾vol.21 またかえってきた南無阿弥ティアラ【Cチーム】 配信 12月30日 (水) 10:00 JST 01月06日 (水)まで見逃し配信"
+        },
+        {
+          "url": "https://rave-mono-dukuri.zaiko.io/ja/e/rave22-butterfly-timeline-ab",
+          "title": "RAVE☆塾vol.22 蝶躍タイムライン【A／B】 LIVEまであと21時間 RAVE☆塾vol.22 蝶躍タイムライン【A／B】 配信 12月30日 (水) 10:00 JST 01月06日 (水)まで見逃し配信"
         },
         {
           "url": "https://rave-mono-dukuri.zaiko.io/ja/e/rave22-choyaku-timeline-a",
-          "title": "RAVE☆塾vol.22 蝶躍タイムライン【Aチーム】 LIVEまであと2日 RAVE☆塾vol.22 蝶躍タイムライン【Aチーム】 配信 12月30日 (水) 10:00 JST 01月06日 (水)まで見逃し配信"
+          "title": "RAVE☆塾vol.22 蝶躍タイムライン【Aチーム】 LIVEまであと21時間 RAVE☆塾vol.22 蝶躍タイムライン【Aチーム】 配信 12月30日 (水) 10:00 JST 01月06日 (水)まで見逃し配信"
         },
         {
           "url": "https://rave-mono-dukuri.zaiko.io/ja/e/rave22-choyaku-timeline-b",
-          "title": "RAVE☆塾vol.22 蝶躍タイムライン【Bチーム】 LIVEまであと2日 RAVE☆塾vol.22 蝶躍タイムライン【Bチーム】 配信 12月30日 (水) 10:00 JST 01月06日 (水)まで見逃し配信"
+          "title": "RAVE☆塾vol.22 蝶躍タイムライン【Bチーム】 LIVEまであと21時間 RAVE☆塾vol.22 蝶躍タイムライン【Bチーム】 配信 12月30日 (水) 10:00 JST 01月06日 (水)まで見逃し配信"
         },
         {
-          "url": "https://saloon-tokyo.zaiko.io/ja/e/only-u-miracle-party",
-          "title": "Only U「MIRACLE」release party LIVEまであと12時間 Only U「MIRACLE」release party SALOON, 東京都 12月28日 (月) 23:00"
+          "url": "https://rave-mono-dukuri.zaiko.io/ja/e/rave23-empress-returns-ab",
+          "title": "RAVE☆塾vol.23 かえってきた校臨エンプレス【A／B】 LIVEまであと21時間 RAVE☆塾vol.23 かえってきた校臨エンプレス【A／B】 配信 12月30日 (水) 10:00 JST 01月06日 (水)まで見逃し配信"
+        },
+        {
+          "url": "https://realizeproduction.zaiko.io/ja/e/riapro-utagassen-2026",
+          "title": "りあぷろ歌合戦2026 LIVEまであと1日 りあぷろ歌合戦2026 配信 12月30日 (水) 18:30 JST 01月29日 (金)まで見逃し配信"
         },
         {
           "url": "https://secondshot.zaiko.io/ja/e/nyp2027",
-          "title": "セカンドショット NEW YEAR PARTY2027 ～トークとゲームとカラオケと～ LIVEまであと13日 セカンドショット NEW YEAR PARTY2027 ～トークとゲームとカラオケと～ 科学技術館 サイエンスホール, 東京都 01月10日 (日) 14:00"
+          "title": "セカンドショット NEW YEAR PARTY2027 ～トークとゲームとカラオケと～ LIVEまであと12日 セカンドショット NEW YEAR PARTY2027 ～トークとゲームとカラオケと～ 科学技術館 サイエンスホール, 東京都 01月10日 (日) 14:00"
         },
         {
           "url": "https://secondshot.zaiko.io/ja/e/talklivemy12",
-          "title": "まぁたん&ゆりりんトークライブvol.12+ LIVEまであと12日 まぁたん&ゆりりんトークライブvol.12+ 科学技術館 サイエンスホール, 東京都 01月09日 (土) 13:30"
+          "title": "まぁたん&ゆりりんトークライブvol.12+ LIVEまであと11日 まぁたん&ゆりりんトークライブvol.12+ 科学技術館 サイエンスホール, 東京都 01月09日 (土) 13:30"
         },
         {
           "url": "https://sellout.zaiko.io/ja/e/sellout-jam-2027",
-          "title": "SELLOUT JAM LIVEまであと34日 SELLOUT JAM HARLEM, 東京都 01月31日 (日) 13:00"
+          "title": "SELLOUT JAM LIVEまであと33日 SELLOUT JAM HARLEM, 東京都 01月31日 (日) 13:00"
         },
         {
           "url": "https://smashcabaret.zaiko.io/ja/e/smashcab103",
-          "title": "第103回SMASH CABARET (1/21） LIVEまであと24日 第103回SMASH CABARET (1/21） 中目黒楽屋, 東京都 ライブ同時配信 01月21日 (木) 19:30 JST"
+          "title": "第103回SMASH CABARET (1/21） LIVEまであと23日 第103回SMASH CABARET (1/21） 中目黒楽屋, 東京都 ライブ同時配信 01月21日 (木) 19:30 JST"
         },
         {
           "url": "https://square.zaiko.io/ja/e/square-joyryde-ex",
-          "title": "SQUARE Ex. 【JOYRYDE】 LIVEまであと1日 SQUARE Ex. 【JOYRYDE】 CLUB STAR, 愛知県 12月29日 (火) 15:00"
+          "title": "SQUARE Ex. 【JOYRYDE】 LIVEまであと2時間 SQUARE Ex. 【JOYRYDE】 CLUB STAR, 愛知県 12月29日 (火) 15:00"
         },
         {
           "url": "https://ssj.zaiko.io/ja/e/wareni2026-ep1",
-          "title": "寺山修司 詩劇『われに五月を2026 -失名-』オンデマンド配信 第1回 LIVEまであと8日 寺山修司 詩劇『われに五月を2026 -失名-』オンデマンド配信 第1回 配信 01月05日 (火) 14:00 JST 01月11日 (月)まで見逃し配信"
+          "title": "寺山修司 詩劇『われに五月を2026 -失名-』オンデマンド配信 第1回 LIVEまであと7日 寺山修司 詩劇『われに五月を2026 -失名-』オンデマンド配信 第1回 配信 01月05日 (火) 14:00 JST 01月11日 (月)まで見逃し配信"
         },
         {
-          "url": "https://ssj.zaiko.io/ja/e/wareni2026-ep2",
-          "title": "寺山修司 詩劇『われに五月を2026 -失名-』オンデマンド配信 第2回 LIVEまであと14日 寺山修司 詩劇『われに五月を2026 -失名-』オンデマンド配信 第2回 配信 01月12日 (火) 0:00 JST"
+          "url": "https://suneohair.zaiko.io/ja/e/tairaoyama-211-newyear-sp",
+          "title": "たいらのおやまからこんにちは #211 ～たいらのおやまの大忘年会SP2026～ LIVEまであと1日 たいらのおやまからこんにちは #211 ～たいらのおやまの大忘年会SP2026～ 配信 12月30日 (水) 20:00 JST 01月29日 (金)まで見逃し配信"
         },
         {
           "url": "https://theateraimyou.zaiko.io/ja/e/philosophy-dance-bluray",
-          "title": "『フィロソフィーのダンス The Last Dance ～DFP Forever！～』特別上映 LIVEまであと12日 『フィロソフィーのダンス The Last Dance ～DFP Forever！～』特別上映 シアターエミュ, 大阪府 01月09日 (土) 15:55"
+          "title": "『フィロソフィーのダンス The Last Dance ～DFP Forever！～』特別上映 LIVEまであと11日 『フィロソフィーのダンス The Last Dance ～DFP Forever！～』特別上映 シアターエミュ, 大阪府 01月09日 (土) 15:55"
         },
         {
           "url": "https://thestarfestival.zaiko.io/ja/e/star-closing-2026",
-          "title": "STAR FESTIVAL CLOSING 2026 LIVEまであと2日 STAR FESTIVAL CLOSING 2026 クリエイティブセンター大阪, 大阪府 12月30日 (水) 22:00"
+          "title": "STAR FESTIVAL CLOSING 2026 LIVEまであと1日 STAR FESTIVAL CLOSING 2026 クリエイティブセンター大阪, 大阪府 12月30日 (水) 22:00"
+        },
+        {
+          "url": "https://titan.zaiko.io/ja/e/titan-rhea-arch-jan27",
+          "title": "TITAN LIVE Rhea アーカイブ配信2027年1月 LIVEまであと24日 TITAN LIVE Rhea アーカイブ配信2027年1月 配信 01月22日 (金) 21:00 JST 01月29日 (金)まで見逃し配信"
         },
         {
           "url": "https://tomorrow.zaiko.io/ja/e/kenthe390-2026-year-end",
-          "title": "KEN THE 390 YEAR END PARTY 2026 LIVE & TALK LIVEまであと1日 KEN THE 390 YEAR END PARTY 2026 LIVE & TALK 神楽音/Kagurane, 東京都 12月29日 (火) 19:00"
-        },
-        {
-          "url": "https://ultimatemcbattle.zaiko.io/ja/e/mc-battle-grand-2026",
-          "title": "ULTIMATE MC BATTLE 2026 GRAND CHAMPIONSHIP LIVEまであと13時間 ULTIMATE MC BATTLE 2026 GRAND CHAMPIONSHIP WOMB, 東京都 ライブ同時配信 12月29日 (火) 開始時間未定 01月28日 (木)まで見逃し配信"
+          "title": "KEN THE 390 YEAR END PARTY 2026 LIVE & TALK LIVEまであと6時間 KEN THE 390 YEAR END PARTY 2026 LIVE & TALK 神楽音/Kagurane, 東京都 12月29日 (火) 19:00"
         },
         {
           "url": "https://vintom.zaiko.io/ja/e/ongaeshi2027-fukuoka-day1",
-          "title": "【DAY1】ON-GAE-SHI 2027 Japan Tour in 福岡 LIVEまであと26日 【DAY1】ON-GAE-SHI 2027 Japan Tour in 福岡 Zepp Fukuoka, 福岡県 01月23日 (土) 13:30"
+          "title": "【DAY1】ON-GAE-SHI 2027 Japan Tour in 福岡 LIVEまであと25日 【DAY1】ON-GAE-SHI 2027 Japan Tour in 福岡 Zepp Fukuoka, 福岡県 01月23日 (土) 13:30"
         },
         {
           "url": "https://vintom.zaiko.io/ja/e/ongaeshi2027-fukuoka-day2",
-          "title": "【DAY2】ON-GAE-SHI 2027 Japan Tour in 福岡 LIVEまであと27日 【DAY2】ON-GAE-SHI 2027 Japan Tour in 福岡 Zepp Fukuoka, 福岡県 01月24日 (日) 13:00"
+          "title": "【DAY2】ON-GAE-SHI 2027 Japan Tour in 福岡 LIVEまであと26日 【DAY2】ON-GAE-SHI 2027 Japan Tour in 福岡 Zepp Fukuoka, 福岡県 01月24日 (日) 13:00"
         },
         {
           "url": "https://voicegarage.zaiko.io/ja/e/0109vmh",
-          "title": "黒木ほの香のボイスガレッジ麻雀14＆新年会SP LIVEまであと12日 黒木ほの香のボイスガレッジ麻雀14＆新年会SP 配信 01月09日 (土) 14:00 JST 02月08日 (月)まで見逃し配信"
+          "title": "黒木ほの香のボイスガレッジ麻雀14＆新年会SP LIVEまであと11日 黒木ほの香のボイスガレッジ麻雀14＆新年会SP 配信 01月09日 (土) 14:00 JST 02月08日 (月)まで見逃し配信"
         },
         {
           "url": "https://voicegarage.zaiko.io/ja/e/0110zmh",
-          "title": "寺島惇太のずん麻雀DASH4〜お年玉争奪麻雀＆新年会2027〜 LIVEまであと13日 寺島惇太のずん麻雀DASH4〜お年玉争奪麻雀＆新年会2027〜 配信 01月10日 (日) 14:00 JST 02月09日 (火)まで見逃し配信"
+          "title": "寺島惇太のずん麻雀DASH4〜お年玉争奪麻雀＆新年会2027〜 LIVEまであと12日 寺島惇太のずん麻雀DASH4〜お年玉争奪麻雀＆新年会2027〜 配信 01月10日 (日) 14:00 JST 02月09日 (火)まで見逃し配信"
         },
         {
           "url": "https://vspo.zaiko.io/ja/e/vspo-countdown-2026",
-          "title": "ぶいすぽっ！年末カウントダウン2026 LIVEまであと3日 ぶいすぽっ！年末カウントダウン2026 配信 12月31日 (木) 12:00 JST 01月17日 (日)まで見逃し配信"
+          "title": "ぶいすぽっ！年末カウントダウン2026 LIVEまであと2日 ぶいすぽっ！年末カウントダウン2026 配信 12月31日 (木) 12:00 JST 01月17日 (日)まで見逃し配信"
         },
         {
           "url": "https://w4vcrash-exp0rt5.zaiko.io/ja/e/w4vcrash-exp0rt-vol5",
-          "title": "W4VCRASH EXP0RT Vol.5 LIVEまであと68日 W4VCRASH EXP0RT Vol.5 WOMB, 東京都 03月06日 (土) 15:00"
+          "title": "W4VCRASH EXP0RT Vol.5 LIVEまであと67日 W4VCRASH EXP0RT Vol.5 WOMB, 東京都 03月06日 (土) 15:00"
         },
         {
           "url": "https://wgwf2026.zaiko.io/ja/e/nishipro-jan-2027",
-          "title": "令和の虎×西口プロレス【後楽園ホール 大会】 LIVEまであと17日 令和の虎×西口プロレス【後楽園ホール 大会】 後楽園ホール, 東京都 01月14日 (木) 18:30"
+          "title": "令和の虎×西口プロレス【後楽園ホール 大会】 LIVEまであと16日 令和の虎×西口プロレス【後楽園ホール 大会】 後楽園ホール, 東京都 01月14日 (木) 18:30"
         },
         {
-          "url": "https://womb.zaiko.io/ja/e/womb122826",
-          "title": "SATTELLES LIVEまであと12時間 SATTELLES WOMB, 東京都 12月28日 (月) 23:00"
+          "url": "https://wktklive.zaiko.io/ja/e/bodega-sp2026",
+          "title": "バラ園のどこかでみたどこにもないボドゲカフェSP LIVEまであと4日 バラ園のどこかでみたどこにもないボドゲカフェSP 配信 01月03日 (日) 開始時間未定 01月10日 (日)まで見逃し配信"
         },
         {
           "url": "https://womb.zaiko.io/ja/e/womb122926",
-          "title": "INTENTION 12TH ANNIVERSARY LIVEまであと1日 INTENTION 12TH ANNIVERSARY WOMB, 東京都 12月29日 (火) 23:00"
+          "title": "INTENTION 12TH ANNIVERSARY LIVEまであと10時間 INTENTION 12TH ANNIVERSARY WOMB, 東京都 12月29日 (火) 23:00"
+        },
+        {
+          "url": "https://womb.zaiko.io/ja/e/womb123026",
+          "title": "GRASSHOPPER & GREEN MAGIC PRESENTS 大忘年会2026 - ROUND OF NIGHT LIVEまであと1日 GRASSHOPPER & GREEN MAGIC PRESENTS 大忘年会2026 - ROUND OF NIGHT WOMB, 東京都 12月30日 (水) 23:00"
         },
         {
           "url": "https://xexwest-socialclub.zaiko.io/ja/e/hearts-vol7-year-end",
-          "title": "HEARTS Vol.7 大忘年会 LIVEまであと1日 HEARTS Vol.7 大忘年会 PICCADILLY PREMIUM, 大阪府 12月29日 (火) 22:00"
-        },
-        {
-          "url": "https://yum-e.zaiko.io/ja/e/abc261228",
-          "title": "ABC IDOL LIVEまであと40:00 ABC IDOL YOKOHAMA COAST garage+, 神奈川県 12月28日 (月) 11:00"
+          "title": "HEARTS Vol.7 大忘年会 LIVEまであと9時間 HEARTS Vol.7 大忘年会 PICCADILLY PREMIUM, 大阪府 12月29日 (火) 22:00"
         },
         {
           "url": "https://z-maruyama.zaiko.io/ja/e/z122926",
-          "title": "NEXUS presents PALMERA LIVEまであと1日 NEXUS presents PALMERA Z MARUYAMA, 東京都 12月29日 (火) 22:00"
+          "title": "NEXUS presents PALMERA LIVEまであと9時間 NEXUS presents PALMERA Z MARUYAMA, 東京都 12月29日 (火) 22:00"
         },
         {
           "url": "https://zaiko.io/ja/events/category/concerts-live-music",
@@ -7476,15 +7459,15 @@
         }
       ],
       "link_count": 103,
-      "text_length": 8094,
+      "text_length": 8320,
       "final_url": "https://zaiko.io/ja/events?category=club&country=JP",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://shop.gekirock.com/": {
       "title": "ロックファッション / バンドTシャツ のGEKIROCK CLOTHING",
-      "digest": "d2a754cbf98ecad3771d1f6db2884bd83f4103e502193000e1a588c45a562ca2",
+      "digest": "684fef8556250b8f7775e6953b9df40811446ad75bb00901e5a62ffb1d643c18",
       "links": [
         {
           "url": "https://gekirock.com/news/2026/12/wearthemusic_soldout.php",
@@ -7503,14 +7486,6 @@
           "title": "薄井友里 (2)"
         },
         {
-          "url": "https://shop.gekirock.com/products/detail.php?product_id=102140",
-          "title": "飯田ヒカル×GEKIROCK CLOTHING L/S T-Shirt"
-        },
-        {
-          "url": "https://shop.gekirock.com/products/detail.php?product_id=102141",
-          "title": "七瀬つむぎ×GEKIROCK CLOTHING L/S T-Shirt"
-        },
-        {
           "url": "https://skream.jp/news/2026/10/usui_yuri_gekirock_clothing_general_sale.php",
           "title": "学園アイドルマスター 姫崎莉波役や野生のラスボスが現れた！ディーナ役などを務める声優 薄井友里、ゲキクロ・コラボ・アイテム、ご好評につき数量限定で一般販売開始https://skream.jp/news/2026/10/usui_yuri_gekirock_clothing_general_sale.php"
         },
@@ -7525,10 +7500,6 @@
         {
           "url": "https://gekirock.com/news/2026/11/avam_vol2_gekirockclothing_release.php",
           "title": "AVAM×GALFY×ゲキクロ、コラボ・アイテムが好評につき数量限定で一般販売開始！"
-        },
-        {
-          "url": "https://gekirock.com/news/2026/11/yonezawa_akane_gekirockclothing_collaboration_start.php",
-          "title": "\"バンドリ！\"のバンド Ave Mujicaや、アニメでは祐天寺にゃむ/アモーリス役の声優も務めるドラマー 米澤 茜、\"Black Pasta\" TOUR海外公演で着用したライヴ衣装デザインがゲキクロ・コラボ・アイテムとして登場！日本公演に先駆け本日より予約受付開始！"
         },
         {
           "url": "https://gekirock.com/news/2026/12/iron_maiden_merch_reservation_start.php",
@@ -7579,6 +7550,10 @@
           "title": "映画 『Michael／マイケル』興行収入27億円突破の大ヒット上映中。ゲキクロでのMichael Jackson公式グッズ予約受付はいよいよ6/25(木)23:59で終了。『Thriller』のアートワークを落とし込んだTシャツを筆頭にファン垂涎のアイテムがラインナップ"
         },
         {
+          "url": "https://skream.jp/news/2026/08/hibi_yuriko_gekirockclothing_collaboration_sale.php",
+          "title": "ウマ娘 プリティーダービー フェノーメノ役などを務める新人声優 日比優理香、ゲキクロとのコラボ・アイテムご好評につき数量限定一般販売開始"
+        },
+        {
           "url": "https://skream.jp/news/2026/10/conton_candy_gekirock_clothing_release.php",
           "title": "Conton Candy、ゲキクロとのコラボ・アイテムが好評につき数量限定で一般販売開始！"
         },
@@ -7591,16 +7566,16 @@
           "title": "結成50周年のTHE CURE、公式バンド・マーチがゲキクロで予約受付開始。最新アルバム『Songs Of A Lost World』デザインのパーカーや歴代ツアーのバンドTシャツなど全49型がラインナップ。ご予約は1/5（火）23:59まで"
         }
       ],
-      "link_count": 26,
-      "text_length": 10788,
+      "link_count": 24,
+      "text_length": 10654,
       "final_url": "https://shop.gekirock.com/",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://shop.gekirock.com/products/detail.php?product_id=102141": {
       "title": "【予約商品】七瀬つむぎ×ゲキクロ コラボ・ロンT / ロックファッション / バンドTシャツ のGEKIROCK CLOTHING",
-      "digest": "399ec4a501a08be649ba0d0f5c16e5e81609875428de9f9ee8529cfdc2b8409c",
+      "digest": "1a8fea589f39a0b852ded2e59276e37343b5beafa8fc2cbc09858ff4d95c592e",
       "links": [
         {
           "url": "https://shop.gekirock.com/artist/iida_hikaru/",
@@ -7628,15 +7603,15 @@
         }
       ],
       "link_count": 6,
-      "text_length": 7385,
+      "text_length": 7362,
       "final_url": "https://shop.gekirock.com/products/detail.php?product_id=102141",
       "etag": null,
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.onsen.ag/program/aoi": {
       "title": "長月あおいのOne and Only | インターネットラジオステーション音泉",
-      "digest": "6894cf7e0e242a642586ba59a0880081916e5a759783ff20eb394e5e92c38942",
+      "digest": "e70157499258212c3ed7d2bc25a774e8fb9f854cfe2806205903db9a1cb6bd0e",
       "links": [
         {
           "url": "https://www.onsen.ag/?search_performer=true",
@@ -7660,15 +7635,15 @@
         }
       ],
       "link_count": 5,
-      "text_length": 19697,
+      "text_length": 19907,
       "final_url": "https://www.onsen.ag/program/aoi",
-      "etag": "\"44f51c-XPuMev+3Shpw36R+W1h4yiWt+rs\"",
+      "etag": "\"453754-5xMVrPNq3XG7GMSmP/e/K1bGEPI\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.onsen.ag/program/mma": {
       "title": "もえ・つむぎ・きゅーとあぐれっしょんっ！あやねもいるよ♪ | インターネットラジオステーション音泉",
-      "digest": "d06129050a3536844c381272b728903171c51efdadf825efbecbeeafad031399",
+      "digest": "03747161a711cf6bf1e41ae4954cc932bceefd16434aad214fcfd151bbc032db",
       "links": [
         {
           "url": "https://www.onsen.ag/?search_performer=true",
@@ -7692,11 +7667,11 @@
         }
       ],
       "link_count": 5,
-      "text_length": 32314,
+      "text_length": 32504,
       "final_url": "https://www.onsen.ag/program/mma",
-      "etag": "\"4629f3-u6l3zkcVokaC0gQyyFZ/g3rPPRY\"",
+      "etag": "\"4657fc-ofZfCqDoeQhjJOUI+dxxh96usRY\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
     },
     "https://www.onsen.ag/program/umauma": {
       "title": "カンナヒカル | インターネットラジオステーション音泉",
@@ -7714,9 +7689,20 @@
       "link_count": 2,
       "text_length": 14412,
       "final_url": "https://www.onsen.ag/program/umauma",
-      "etag": "\"4157d4-ARC/tXt608TVGdBoslOdwVzInU0\"",
+      "etag": "\"416c7c-bgxqzMFSjjSrObn+JWIq75dpG54\"",
       "last_modified": null,
-      "last_success": "2026-12-28T01:34:54+00:00"
+      "last_success": "2026-12-29T03:57:15+00:00"
+    },
+    "https://www.onsen.ag/": {
+      "title": "インターネットラジオステーション音泉",
+      "digest": "a343aa5d88f7db1a28447c495a2a49cac11c8f86ad87b8aa7076d1116bce739c",
+      "links": [],
+      "link_count": 0,
+      "text_length": 130,
+      "final_url": "https://www.onsen.ag/",
+      "etag": "\"3b43bd-WhFgHnxDkOiaseeLc3InM93bXeQ\"",
+      "last_modified": null,
+      "last_success": "2026-12-29T03:57:15+00:00"
     }
   }
 }
