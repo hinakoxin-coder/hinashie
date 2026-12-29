@@ -34,16 +34,18 @@ function renderLyricsAnalysis(host,article){
  const toggle=document.createElement('button');toggle.type='button';toggle.className='ed-chip';toggle.textContent='考察を非表示';toggle.setAttribute('aria-pressed','false');
  toggle.addEventListener('click',()=>{const hidden=wrapper.classList.toggle('ed-lyrics-only');toggle.textContent=hidden?'考察を表示':'考察を非表示';toggle.setAttribute('aria-pressed',String(hidden));});
  toolbar.append(toggle);wrapper.append(toolbar);
- const nav=document.createElement('nav');nav.className='ed-lyrics-index';nav.setAttribute('aria-label','歌詞・考察の目次');
- article.sections.forEach((part,i)=>{const a=document.createElement('a');a.href='#'+part.id;a.textContent=String(i+1).padStart(2,'0')+' '+part.title;nav.append(a);});
- wrapper.append(nav);
- article.sections.forEach((part,i)=>{
-  const section=document.createElement('section');section.className='ed-lyric-part';section.id=part.id;
-  const heading=document.createElement('h2');heading.textContent=String(i+1).padStart(2,'0')+' '+part.title;section.append(heading);
-  const lyrics=document.createElement('div');lyrics.className='ed-lyric-lines';const label=document.createElement('span');label.className='ed-lyric-label';label.textContent='歌詞';const lines=document.createElement('p');lines.textContent=part.lyrics;lyrics.append(label,lines);section.append(lyrics);
-  const analysis=document.createElement('div');analysis.className='ed-lyric-analysis';const alabel=document.createElement('h3');alabel.textContent='考察';const prose=document.createElement('div');prose.className='ed-lyric-prose';prose.textContent=part.analysis;analysis.append(alabel,prose);section.append(analysis);
-  wrapper.append(section);
- });
+ const chapters=[{title:'水面に映る、二人の距離',start:0,end:3},{title:'届かなかった言葉と後悔',start:3,end:9},{title:'虚像から、本当の相手へ',start:9,end:14},{title:'選び直す未来',start:14,end:article.sections.length}];
+ for(const chapter of chapters){
+  const group=document.createElement('section');group.className='ed-essay-chapter';
+  const heading=document.createElement('h2');heading.className='ed-essay-heading';heading.textContent=chapter.title;group.append(heading);
+  article.sections.slice(chapter.start,chapter.end).forEach(part=>{
+   const passage=document.createElement('div');passage.className='ed-essay-passage';
+   const lyrics=document.createElement('blockquote');lyrics.className='ed-essay-quote';lyrics.textContent=part.lyrics;passage.append(lyrics);
+   const analysis=document.createElement('div');analysis.className='ed-essay-prose';analysis.textContent=part.analysis;passage.append(analysis);
+   group.append(passage);
+  });
+  wrapper.append(group);
+ }
  host.append(wrapper);
 }
 const getJson=async path=>{const response=await fetch(path,{cache:'no-cache'});if(!response.ok)throw Error('HTTP '+response.status);return response.json();};
