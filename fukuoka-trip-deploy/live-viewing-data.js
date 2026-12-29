@@ -6,6 +6,7 @@ window.LIVE_VIEWING_VIDEOS=Object.freeze({
  gakuen_debut_hatukoi_umeda_night:'Un6nyqBTk-Y',
  gakuen_debut_hatukoi_hiroshima_day:'SeSGXE1j_bQ',
  gakuen_debut_hatukoi_hiroshima_night:'zRjQZDWOwIA',
+ gakuen_debut_hatukoi_shibuya_day:'jrUBG4aeB40',
  hosobu_public_recording_2025_part1:'ddswLbOmdpY',
  master_expo_gakuen_minilive_day1:'nfGPKrTvG3k',
  master_expo_gakuen_minilive_day2:'-OmQetjtXmo',
