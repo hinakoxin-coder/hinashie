@@ -222,3 +222,19 @@ body.editorial-page{background:linear-gradient(145deg,#fff 0%,#f3f9fc 58%,#fff7f
 .ed-lyric-prose{white-space:pre-wrap;line-height:1.95;overflow-wrap:anywhere}
 .ed-lyrics-only .ed-lyric-analysis{display:none}
 @media(max-width:650px){.ed-lyrics-index{grid-template-columns:1fr}.ed-lyric-part{padding:12px 0}.ed-lyric-lines{padding:15px}.ed-lyric-prose{line-height:1.85}}
+
+/* Shared editorial long-form reading style, aligned with portal typography. */
+.ed-article:has(.ed-lyrics-article){max-width:860px;font-family:'Zen Kaku Gothic New',system-ui,sans-serif;color:#233654}
+.ed-article:has(.ed-lyrics-article)>h1{font-family:'Zen Kaku Gothic New',system-ui,sans-serif;font-size:clamp(1.75rem,3.5vw,2.65rem);line-height:1.45;letter-spacing:-.035em;font-weight:900}
+.ed-lyrics-article{display:block;font-family:inherit}
+.ed-song-player{margin:28px 0 52px;padding:0;background:transparent;border:0;border-radius:0}
+.ed-song-player h2{font-family:inherit;font-size:1rem;font-weight:800;color:#344969;margin-bottom:14px}
+.ed-song-video{border-radius:12px}
+.ed-lyrics-toolbar{margin:0 0 24px}
+.ed-essay-chapter{margin:0 0 62px}
+.ed-essay-heading{font-family:inherit;font-size:clamp(1.3rem,2.4vw,1.7rem);font-weight:900;line-height:1.55;color:#1a2b48;letter-spacing:-.025em;margin:0 0 30px;padding:0 0 14px;border-bottom:1px solid #d8e1ec}
+.ed-essay-passage{margin:0 0 30px}
+.ed-essay-quote{white-space:pre-line;font-family:inherit;font-size:clamp(.95rem,1.6vw,1.05rem);line-height:1.95;font-weight:750;color:#385474;background:#f2f6fb;border-left:3px solid #a6bdd8;border-radius:0 8px 8px 0;padding:15px 20px;margin:0 0 16px}
+.ed-essay-prose{white-space:pre-line;font-family:inherit;font-size:1rem;line-height:2.05;letter-spacing:.005em;color:#293b55;overflow-wrap:anywhere}
+.ed-lyrics-only .ed-essay-prose{display:none}
+@media(max-width:650px){.ed-essay-chapter{margin-bottom:42px}.ed-essay-heading{margin-bottom:22px}.ed-essay-passage{margin-bottom:25px}.ed-essay-quote{padding:13px 15px}.ed-essay-prose{font-size:.95rem;line-height:1.95}}
