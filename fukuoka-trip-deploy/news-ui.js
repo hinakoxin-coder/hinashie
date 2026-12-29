@@ -83,7 +83,7 @@ if(info){
   if(!Array.isArray(catalog.articles))return;
   const notices=catalog.articles.filter(a=>a.id&&a.title&&/^\d{4}-\d{2}-\d{2}$/.test(a.publishedAt||'')).map(a=>({
    date:a.publishedAt,category:'記事',title:'【記事公開】'+a.title,
-   url:'editorial-article.html?id='+encodeURIComponent(a.id),
+   url:'editorial/share/'+encodeURIComponent(a.id)+'.html',
    eventDetail:a.summary||'',articleId:a.id
   }));
   items=[...data.filter(x=>!x.scheduleOnly),...notices].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
