@@ -46,11 +46,14 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           # User confirmed on 2026-12-28 that billing is disabled. Set to false if the project changes.
           COMMU_FREE_TIER_CONFIRMED: ${{ vars.COMMU_FREE_TIER_CONFIRMED || 'true' }}
+          STEP3_PUSH: ${{ github.event_name == 'push' }}
           STEP3_PILOT: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.step3_pilot) }}
           SMOKE: ${{ github.event_name == 'workflow_dispatch' && inputs.smoke }}
         run: |
           if [ "$STEP3_PILOT" = "true" ]; then
-            python scripts/commu_pipeline.py --step3-pilot
+            start=0
+            if [ "$STEP3_PUSH" = "true" ]; then start=$(python -c 'import json; print(json.load(open("docs/commu-step3-pilot-request.json")).get("startSec",0))'); fi
+            python scripts/commu_pipeline.py --step3-pilot --step3-start "$start"
           elif [ "$SMOKE" = "true" ]; then
             python scripts/commu_pipeline.py --smoke
           else

@@ -668,11 +668,11 @@ def validate_step3(raw,w):
     if issues:out["status"]="needs_recheck"
     return out
 
-def run_step3_pilot(root,gemini,*,max_requests=None,max_seconds=MAX_DAY_SECONDS,max_runtime=600):
+def run_step3_pilot(root,gemini,*,max_requests=None,max_seconds=MAX_DAY_SECONDS,max_runtime=600,start_sec=0):
     """One isolated five-window pilot, sharing the production ledger, never replacing drafts."""
     path=root/"step3-pilot.json"
     ledger_path=root/"quota.json"
-    report={"parserVersion":STEP3_VERSION,"videoId":PILOT,"startSec":0,"endSec":STEP3_END,
+    report={"parserVersion":STEP3_VERSION,"videoId":PILOT,"startSec":start_sec,"endSec":STEP3_END,
             "startedAt":now(),"status":"not_run","windows":{},"attempted":0}
     started=time.monotonic()
     quota_day=day()
@@ -687,7 +687,10 @@ def run_step3_pilot(root,gemini,*,max_requests=None,max_seconds=MAX_DAY_SECONDS,
         if active.get("quotaDate")==quota_day and active.get("providerDailyLimit"):
             report["status"]="provider_daily_limit";return report
         people=read(root/"characters.json",{}).get("characters",[])
+        if start_sec not in {w["startSec"] for w in windows(STEP3_END)}:
+            report["status"]="invalid_start";return report
         for w in windows(STEP3_END):
+            if w["startSec"]<start_sec:continue
             if day()!=quota_day or time.monotonic()-started>=max_runtime:
                 report["status"]="local_budget_reached";return report
             clip=w["clipEndSec"]-w["clipStartSec"]
@@ -1014,6 +1017,7 @@ def main():
     parser.add_argument("--root",type=Path,default=ROOT)
     parser.add_argument("--media-diagnostic",action="store_true",help="one separate inline vs plain YouTube probe")
     parser.add_argument("--diagnostic",action="store_true",help="one alternate-transport diagnostic")
+    parser.add_argument("--step3-start",type=int,default=0,help="resume STEP3 at a 60-second boundary")
     parser.add_argument("--step3-pilot",action="store_true",help="isolated first-episode turn extraction; no production draft writes")
     parser.add_argument("--smoke",action="store_true",help="one window of pilot, not complete analysis")
     parser.add_argument("--max-requests",type=int)
@@ -1040,7 +1044,7 @@ def main():
     if model==LITE_MODEL:Transport=Gemini
     if args.step3_pilot:
         report=run_step3_pilot(args.root,Transport(key,model) if key and free else None,
-                               max_requests=args.max_requests,max_seconds=args.max_seconds,max_runtime=min(args.max_runtime,600))
+                               max_requests=args.max_requests,max_seconds=args.max_seconds,max_runtime=min(args.max_runtime,600),start_sec=args.step3_start)
         print(json.dumps({k:report[k] for k in ("status","attempted")},ensure_ascii=False))
         return 0 if report["status"]=="ready_for_benchmark" else 1
     report=run(args.root,YouTube(yt) if yt else None,Transport(key,model) if key and free else None,
