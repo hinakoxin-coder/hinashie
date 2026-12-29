@@ -94,6 +94,29 @@ class TestPipeline(unittest.TestCase):
                 self.assertFalse(m.run_step3_recovery(root,request,lambda x:x,clock=lambda:later+m.dt.timedelta(minutes=15))["handled"])
                 self.assertEqual(pilot.call_count,2)
 
+    def test_independent_footage_and_probe_resume_once(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            t=m.dt.datetime(2026,12,29,12,5,tzinfo=m.dt.timezone.utc)
+            req={"mode":"recovery","requestId":"r","notBefore":t.isoformat(),"collectUnseenFirst":True}
+            def run(start):
+                return m.run_step3_recovery(root,req,lambda x:x,clock=lambda:t+m.dt.timedelta(hours=start))
+            def fake(root,transport,**kw):
+                a=kw["start_sec"]
+                if a==120:
+                    return {"status":"stopped_on_error","error":"temporary_unavailable (503)","attempted":2,"windows":{"120":{"startSec":120,"endSec":150}}}
+                if a==150:
+                    return {"status":"ready_for_benchmark","attempted":4,"windows":{str(k):{"startSec":k,"endSec":k+30} for k in range(150,270,30)}}
+                w={"startSec":20,"endSec":40,"evidence":[{"dialogueStart":True,"speakerBasis":"screen_label","speakerScreenLabel":"A"}]*3,"turnCoverage":[{"declaredStarts":3,"recordedStarts":3}]}
+                return {"status":"ready_for_benchmark","attempted":1,"windows":{"20":w}}
+            with patch.object(m,"run_step3_pilot",side_effect=fake) as pilot:
+                self.assertEqual(run(0)["nextStartSec"],150)
+                self.assertFalse(run(0)["handled"])
+                self.assertEqual(run(1)["nextStartSec"],20)
+                self.assertEqual(run(2)["status"],"ready_for_benchmark")
+                self.assertFalse(run(3)["handled"])
+                self.assertEqual([c.kwargs["start_sec"] for c in pilot.call_args_list],[120,150,20])
+
     def test_step3_isolated_five_windows_and_shared_quota(self):
         class PilotGemini(FakeGemini):
             def analyze(self,v,w,recheck=False):

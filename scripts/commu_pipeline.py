@@ -748,7 +748,7 @@ def step3_structural_gate(w,expected=3):
 
 def run_step3_recovery(root,request,make_client,*,clock=None,run_id=""):
     """Bounded scheduled recovery; metadata only in Git, evidence in workflow artifact.
-    A successful structural probe may unlock candidate collection, never production promotion.
+    Independent collection preserves the pending probe and never promotes candidates.
     """
     clock=clock or (lambda:dt.datetime.now(dt.timezone.utc))
     t=clock()
@@ -772,6 +772,14 @@ def run_step3_recovery(root,request,make_client,*,clock=None,run_id=""):
     if t>=parse(state["expiresAt"]) or state["batches"]>=STEP3_RECOVERY_MAX_BATCHES:
         state["status"]="exhausted";write(path,state)
         return {"handled":False,"status":state["status"]}
+    # Rotate to unseen footage without resetting cooldown, quota, or the narrow probe.
+    if (request.get("collectUnseenFirst") is True and state["stage"]=="probe"
+        and not state.get("remainderCollected") and "pendingProbeSec" not in state
+        and not any(r.get("stage")=="remainder" for r in state["runs"])):
+        state["pendingProbeSec"]=state["nextStartSec"]
+        state["stage"]="remainder"
+        state["nextStartSec"]=120
+        write(path,state)
     if t<parse(state["nextAttemptAt"]):
         last=state["runs"][-1] if state["runs"] else {}
         requested_version=request.get("resumeParserVersion")
@@ -817,7 +825,10 @@ def run_step3_recovery(root,request,make_client,*,clock=None,run_id=""):
             gate=(state["nextStartSec"]==40 and bool(state["probeParts"])
                   and all(p["valid"] for p in parts) and sum(p["count"] for p in parts)==3)
             state["structuralProbePassed"]=gate
-            if gate:
+            if gate and state.get("remainderCollected"):
+                state["status"]="ready_for_benchmark"
+                state["nextStartSec"]=STEP3_END
+            elif gate:
                 state["stage"]="remainder";state["nextStartSec"]=120
                 state["status"]="waiting"
                 # Next scheduled run collects candidates, without asserting semantic accuracy.
@@ -830,6 +841,12 @@ def run_step3_recovery(root,request,make_client,*,clock=None,run_id=""):
                 state["nextAttemptAt"]=stamp(t+dt.timedelta(hours=1))
             else:
                 state["status"]="needs_semantic_review"
+        elif "pendingProbeSec" in state:
+            state["remainderCollected"]=True
+            state["stage"]="probe"
+            state["nextStartSec"]=state.pop("pendingProbeSec")
+            state["status"]="waiting"
+            state["nextAttemptAt"]=stamp(t)
         else:
             state["status"]="ready_for_benchmark"
     elif result["status"] in ("provider_daily_limit","local_budget_reached"):
