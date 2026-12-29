@@ -69,7 +69,10 @@
         "days": 14,
         "label": "2週間前",
         "observedAt": "2026-12-30"
-      }
+      },
+      "publishedDate": "2026-12-15",
+      "publishedDateSource": "youtube-watch-details",
+      "eventDate": "2026-12-14"
     },
     {
       "id": "VD8Sp4-EZjM",
@@ -91,7 +94,9 @@
         "days": 21,
         "label": "3週間前",
         "observedAt": "2026-12-30"
-      }
+      },
+      "publishedDate": "2026-12-08",
+      "publishedDateSource": "youtube-watch-details"
     },
     {
       "id": "0lI9iofWeDc",
@@ -113,7 +118,9 @@
         "days": 21,
         "label": "3週間前",
         "observedAt": "2026-12-30"
-      }
+      },
+      "publishedDate": "2026-12-08",
+      "publishedDateSource": "youtube-watch-details"
     },
     {
       "id": "NGTFmzqS2EM",
@@ -135,7 +142,9 @@
         "days": 30,
         "label": "1か月前",
         "observedAt": "2026-12-30"
-      }
+      },
+      "publishedDate": "2026-10-31",
+      "publishedDateSource": "youtube-watch-details"
     },
     {
       "id": "fXMPwZeAzwo",
@@ -158,7 +167,9 @@
         "days": 14,
         "label": "2週間前",
         "observedAt": "2026-12-30"
-      }
+      },
+      "publishedDate": "2026-12-14",
+      "publishedDateSource": "youtube-watch-details"
     },
     {
       "id": "3AY4kbMztc8",
@@ -181,7 +192,9 @@
         "days": 30,
         "label": "1か月前",
         "observedAt": "2026-12-30"
-      }
+      },
+      "publishedDate": "2026-11-16",
+      "publishedDateSource": "youtube-watch-details"
     },
     {
       "id": "NkcG7vdVrD0",
@@ -203,7 +216,10 @@
         "days": 30,
         "label": "1か月前",
         "observedAt": "2026-12-30"
-      }
+      },
+      "publishedDate": "2026-11-01",
+      "publishedDateSource": "youtube-watch-details",
+      "eventDate": "2026-10-31"
     },
     {
       "id": "lIIO7Fzz-k0",
@@ -225,7 +241,9 @@
         "days": 30,
         "label": "1か月前",
         "observedAt": "2026-12-30"
-      }
+      },
+      "publishedDate": "2026-10-31",
+      "publishedDateSource": "youtube-watch-details"
     },
     {
       "id": "dgzeNqYDw-4",
@@ -248,7 +266,9 @@
         "days": 14,
         "label": "2週間前",
         "observedAt": "2026-12-30"
-      }
+      },
+      "publishedDate": "2026-12-14",
+      "publishedDateSource": "youtube-watch-details"
     },
     {
       "id": "IC0-yax8fQ8",
@@ -272,7 +292,9 @@
         "days": 28,
         "label": "4週間前",
         "observedAt": "2026-12-30"
-      }
+      },
+      "publishedDate": "2026-12-02",
+      "publishedDateSource": "youtube-watch-details"
     },
     {
       "id": "J4VOiQcoUD8",
@@ -296,7 +318,9 @@
         "days": 28,
         "label": "4週間前",
         "observedAt": "2026-12-30"
-      }
+      },
+      "publishedDate": "2026-12-02",
+      "publishedDateSource": "youtube-watch-details"
     },
     {
       "id": "pp1m_ebrI3c",
@@ -320,7 +344,9 @@
         "days": 28,
         "label": "4週間前",
         "observedAt": "2026-12-30"
-      }
+      },
+      "publishedDate": "2026-12-02",
+      "publishedDateSource": "youtube-watch-details"
     },
     {
       "id": "Mf7RzCz_UtY",
@@ -345,7 +371,9 @@
         "days": 28,
         "label": "4週間前",
         "observedAt": "2026-12-30"
-      }
+      },
+      "publishedDate": "2026-12-02",
+      "publishedDateSource": "youtube-watch-details"
     },
     {
       "id": "kqcX_beyP5A",
@@ -368,7 +396,9 @@
         "days": 14,
         "label": "2週間前",
         "observedAt": "2026-12-30"
-      }
+      },
+      "publishedDate": "2026-12-14",
+      "publishedDateSource": "youtube-watch-details"
     }
   ]
 }

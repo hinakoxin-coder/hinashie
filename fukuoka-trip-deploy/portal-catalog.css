@@ -154,3 +154,41 @@
  .tools-page .catalog-device-switch{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.catalog-search-drawer,.catalog-search-toggle{transition:none}}
+
+
+/* Personal video library: native controls, shared portal palette. */
+.video-library-tabs{display:flex;gap:6px;margin:5px 0 2px;padding:5px;background:#e9f2f7;border:1px solid #dce7ed;border-radius:14px;width:fit-content;max-width:100%;box-sizing:border-box}
+.video-library-tabs button{border:0;background:transparent;color:#527189;border-radius:10px;padding:10px 17px;font:800 13px 'Zen Kaku Gothic New',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.video-library-tabs button[aria-pressed=true]{background:#fff;color:#283f54;box-shadow:0 2px 7px #2b53691c}
+.video-action-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.video-action{border:1px solid #dce7ed;background:#f9fcfd;color:#506d81;font:800 11px 'Zen Kaku Gothic New',system-ui,sans-serif;border-radius:9px;min-height:38px;padding:6px 10px;cursor:pointer}
+.video-action[aria-pressed=true]{color:#b54d69;background:#fff0f4;border-color:#f0c3d0}
+.video-action:active{transform:scale(.97)}
+.video-watch-navigation{display:flex;align-items:center;gap:9px;justify-content:space-between;margin-top:12px;padding:8px;background:#f1f7fa;border-radius:12px;touch-action:pan-x}
+.video-step{min-height:42px;border:0;background:white;border-radius:9px;color:#365b73;padding:7px 13px;font:800 13px 'Zen Kaku Gothic New',system-ui;cursor:pointer}
+.video-step:disabled{opacity:.4;cursor:default}
+#watchPosition{color:#698094;font:700 12px Manrope,system-ui}
+#watchDate{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+#watchActions{margin-bottom:14px}
+.video-list-dialog{max-width:min(420px,calc(100vw - 32px));width:100%;box-sizing:border-box}
+.video-list-choice{display:block;width:100%;padding:12px;margin-bottom:7px;text-align:left;border:1px solid #dce7ed;border-radius:9px;background:#fbfdff;color:#294459;font:700 14px 'Zen Kaku Gothic New',system-ui;cursor:pointer}
+.video-list-choice[aria-pressed=true]{background:#e9f7f1;border-color:#a5d4c0}
+.video-create-list{display:grid;gap:8px;margin-top:18px}
+.video-create-list>div{display:flex;gap:8px}
+.video-create-list label{font-size:13px;font-weight:800}
+.video-create-list input{flex:1;min-width:0;border:1px solid #dce7ed;border-radius:8px;font:inherit;padding:10px;background:#fff}
+.video-personal-lists{padding:12px 0 3px}
+.video-personal-lists[hidden],.video-toast[hidden]{display:none}
+.video-list-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.video-list-heading h3{margin:0;font-size:17px;color:#294459}
+.video-list-row{display:flex;flex-wrap:wrap;gap:8px}
+.video-list-pill{border:1px solid #dce7ed;background:white;color:#45667b;border-radius:999px;padding:10px 14px;font:800 13px 'Zen Kaku Gothic New',system-ui;cursor:pointer}
+.video-list-pill[aria-pressed=true]{background:#f5e7d9;border-color:#e8c8a9;color:#865126}
+.video-list-delete{border:0;background:none;color:#a35364;font:700 12px 'Zen Kaku Gothic New',system-ui;padding:12px 0;cursor:pointer}
+.video-toast{position:fixed;z-index:10000;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:calc(100vw - 32px);background:#294459;color:white;padding:11px 20px;border-radius:999px;box-shadow:0 6px 20px #284b6830;font-size:13px;font-weight:800;pointer-events:none;text-align:center}
+@media(max-width:620px){.video-library-tabs{width:100%;justify-content:space-between}.video-library-tabs button{padding:10px 7px;flex:1;font-size:12px}.video-action{min-height:44px;font-size:12px;padding:6px 12px}.video-step{padding:8px 10px}.video-list-dialog input{font-size:16px}.video-watch-navigation{position:relative}}
+@media(prefers-reduced-motion:reduce){.video-action:active{transform:none}}
+.video-feed-play{background:#e8f4f7;border:1px solid #c4e0e9;border-radius:10px}
+.video-step-position{display:grid;justify-items:center;gap:2px}
+.video-step-position small{font:700 10px 'Zen Kaku Gothic New',system-ui;color:#7693a5;display:none}
+@media(max-width:620px){.video-step-position small{display:block}}
