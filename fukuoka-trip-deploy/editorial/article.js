@@ -16,12 +16,24 @@ function renderCastAge(host,article){
  function draw(){tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));const q=search.value.trim().toLocaleLowerCase('ja');const people=article.people.filter(p=>(filter==='all'||p.status===filter)&&[p.name,p.basis,p.birthday].join(' ').toLocaleLowerCase('ja').includes(q));results.textContent=people.length+' / '+article.people.length+'名を表示';area.replaceChildren();if(!people.length){area.append(make('p','ed-age-empty','条件に一致する声優はいません。'));return;}if(mode==='age'){people.sort((a,b)=>a.age-b.age||a.name.localeCompare(b.name,'ja'));for(const p of people)area.append(personCard(p));}else{const years=[...new Set(people.map(p=>p.year))].sort((a,b)=>b-a);for(const year of years){const section=make('section','ed-age-year');const title=make('h2','ed-age-year-heading',year+'年度生まれ');section.append(title);const grid=make('div','ed-age-year-grid');people.filter(p=>p.year===year).forEach(p=>grid.append(personCard(p)));section.append(grid);area.append(section);}}}
  search.addEventListener('input',draw);draw();const note=make('p','ed-age-footnote',article.note||'');host.append(note);
 }
-fetch('editorial/articles.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('fetch');return r.json()}).then(data=>{
+const getJson=async path=>{const response=await fetch(path,{cache:'no-cache'});if(!response.ok)throw Error('HTTP '+response.status);return response.json();};
+Promise.all([getJson('editorial/articles.json'),getJson('content-tags.json')]).then(([data,taxonomy])=>{
  const a=Array.isArray(data.articles)&&data.articles.find(x=>x.id===id);
  if(!a){status.textContent='記事が見つかりません。';return;}
  status.remove();document.title=a.title+'｜初星学園プロデューサー手帳';
  const h=document.createElement('h1');h.textContent=a.title;root.append(h);
  if(a.summary){const p=document.createElement('p');p.textContent=a.summary;root.append(p);}
+ if(Array.isArray(a.tagIds)&&Array.isArray(taxonomy.tags)){
+   const dictionary=new Map(taxonomy.tags.filter(t=>typeof t.id==='string'&&typeof t.label==='string').map(t=>[t.id,t]));
+   const region=document.createElement('nav');region.className='ed-article-tags';region.setAttribute('aria-label','この記事のタグ');
+   for(const tagId of a.tagIds){
+     const tag=dictionary.get(tagId);if(!tag)continue;
+     const link=document.createElement('a');link.className='ed-tag-chip';link.textContent=tag.label;
+     link.href='editorial.html?tag='+encodeURIComponent(tagId);link.setAttribute('aria-label',tag.label+'の記事一覧へ');
+     region.append(link);
+   }
+   if(region.childElementCount)root.append(region);
+ }
  if(a.format==='cast-age' && Array.isArray(a.people)){renderCastAge(root,a);}else{const body=document.createElement('div');body.className='ed-body';body.textContent=a.body||'本文は準備中です。';root.append(body);}
  if(Array.isArray(a.sources)&&a.sources.length){
  const section=document.createElement('section');section.className='ed-sources';
