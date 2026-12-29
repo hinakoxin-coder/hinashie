@@ -21,7 +21,7 @@ for(const a of articles.articles||[]){
  assert((articles.categories||[]).some(c=>c.id===a.category),'Unknown category: '+key);
  for(const id of a.tagIds||[])assert(tags.has(id),'Unknown tag '+id+' in '+key);
  if(a.thumbnail?.src){const p=a.thumbnail.src;assert(!/^(?:https?:)?\/\//.test(p),'External thumbnail not allowed: '+key);assert(!p.includes('..'),'Unsafe thumbnail path: '+key);assert(fs.existsSync(path.join(base,p)),'Missing thumbnail: '+p);}
- for(const [i,s] of (a.sources||[]).entries()){assert(s&&typeof s.label==='string'&&s.label.trim(),'Missing source label: '+key+' #'+i);assert(typeof s.url==='string'&&/^https:\/\//.test(s.url),'Invalid source URL: '+key+' #'+i);}
+ for(const [i,s] of (a.sources||[]).entries()){assert(s&&typeof s.label==='string'&&s.label.trim(),'Missing source label: '+key+' #'+i);assert(typeof s.url==='string'&&/^https:\/\//.test(s.url),'Invalid source URL: '+key+' #'+i);assert(['primary','secondary','reference'].includes(s.kind),'Invalid source kind: '+key+' #'+i);assert(['verified','unverified'].includes(s.verification),'Invalid verification status: '+key+' #'+i);if(s.accessedAt!==undefined)assert(datestr(s.accessedAt),'Invalid source access date: '+key+' #'+i);}
  if(a.format==='cast-age'){
   assert(Array.isArray(a.people)&&a.people.length>0,'Missing cast-age people: '+key);
   for(const p of a.people||[]){
