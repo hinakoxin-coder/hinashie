@@ -1,140 +1,20 @@
 {
   "schemaVersion": 1,
-  "startedAt": "2026-12-29T01:54:55+00:00",
+  "startedAt": "2026-12-29T18:00:40+00:00",
   "parserVersion": "2026-12-28-v9",
-  "model": "gemini-3.5-flash-lite",
+  "model": "gemini-helium",
   "inventoryStatus": "complete",
-  "analysisStatus": "resume_next_run",
-  "attempted": 122,
-  "saved": 86,
-  "errors": [
-    {
-      "videoId": "T-m1ChFDI8g",
-      "startSec": 180,
-      "reason": "temporary_unavailable (503)"
-    },
-    {
-      "videoId": "dWSYuaOiKxk",
-      "startSec": 60,
-      "reason": "temporary_unavailable (503)"
-    },
-    {
-      "videoId": "V7axsa6t9rU",
-      "startSec": 60,
-      "reason": "temporary_unavailable (503)"
-    },
-    {
-      "videoId": "T-m1ChFDI8g",
-      "startSec": 240,
-      "reason": "temporary_unavailable (503)"
-    },
-    {
-      "videoId": "T-m1ChFDI8g",
-      "startSec": 0,
-      "reason": "temporary_unavailable (503)"
-    },
-    {
-      "videoId": "Jf60QjzKNMM",
-      "startSec": 120,
-      "reason": "temporary_unavailable (503)"
-    },
-    {
-      "videoId": "de7U-TiKmKY",
-      "startSec": 240,
-      "reason": "temporary_unavailable (503)"
-    },
-    {
-      "videoId": "V7axsa6t9rU",
-      "startSec": 300,
-      "reason": "temporary_unavailable (503)"
-    },
-    {
-      "videoId": "Jf60QjzKNMM",
-      "startSec": 420,
-      "reason": "temporary_unavailable (503)"
-    },
-    {
-      "videoId": "mx31EEKsxdQ",
-      "startSec": 600,
-      "reason": "temporary_unavailable (503)"
-    },
-    {
-      "videoId": "biRJNdLAt5k",
-      "startSec": 0,
-      "reason": "temporary_unavailable (503)"
-    },
-    {
-      "videoId": "mi8mQI31Xi0",
-      "startSec": 3840,
-      "reason": "temporary_unavailable (503)"
-    },
-    {
-      "videoId": "mi8mQI31Xi0",
-      "startSec": 2700,
-      "reason": "temporary_unavailable (503)"
-    },
-    {
-      "videoId": "9y8wgW8Kilc",
-      "startSec": 420,
-      "reason": "request_timeout (timeout)"
-    },
-    {
-      "videoId": "mx31EEKsxdQ",
-      "startSec": 960,
-      "reason": "temporary_unavailable (503)"
-    },
-    {
-      "videoId": "Jf60QjzKNMM",
-      "startSec": 840,
-      "reason": "temporary_unavailable (503)"
-    },
-    {
-      "videoId": "Dq57Xx52J8c",
-      "startSec": 180,
-      "reason": "request_timeout (timeout)"
-    },
-    {
-      "videoId": "mi8mQI31Xi0",
-      "startSec": 4260,
-      "reason": "temporary_unavailable (503)"
-    }
-  ],
-  "videoCount": 746,
-  "eligibleVideoCount": 282,
-  "excludedVideoCount": 464,
-  "mainStoryActive": "Jf60QjzKNMM",
-  "recoveryWindows": 9,
-  "queuedWindows": 3845,
-  "deferred": [
-    {
-      "videoId": "CTPvlF7ZhZU",
-      "reason": "earlier_main_story_pending"
-    },
-    {
-      "videoId": "6wHdWLjSbag",
-      "reason": "earlier_main_story_pending"
-    },
-    {
-      "videoId": "j1BPuDIPDgE",
-      "reason": "earlier_main_story_pending"
-    },
-    {
-      "videoId": "wS0nQ3LRFLM",
-      "reason": "earlier_main_story_pending"
-    },
-    {
-      "videoId": "T5i_EWtQZjM",
-      "reason": "earlier_main_story_pending"
-    }
-  ],
-  "updatedVideos": 15,
-  "wordingSamples": 157,
-  "finishedAt": "2026-12-29T02:30:12+00:00",
+  "analysisStatus": "not_enabled_or_key_missing",
+  "attempted": 0,
+  "saved": 0,
+  "errors": [],
+  "videoCount": 747,
+  "finishedAt": "2026-12-29T18:00:54+00:00",
   "quota": {
-    "quotaDate": "2026-12-28",
-    "requests": 125,
-    "reservedVideoSeconds": 8003,
-    "requestedClipSeconds": 8003
+    "quotaDate": "2026-12-29",
+    "requests": 3,
+    "reservedVideoSeconds": 58,
+    "requestedClipSeconds": 58
   },
   "drafts": [
     {
