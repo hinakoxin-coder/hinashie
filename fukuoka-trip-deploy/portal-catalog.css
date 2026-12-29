@@ -93,3 +93,11 @@
 #snsActions[hidden],#snsDirect[hidden],#snsCommandButton[hidden],#snsCommand[hidden],#snsCommandInfo[hidden]{display:none}
 #snsActions .ed-categories{align-items:center}
 @media(max-width:670px){.catalog-sns-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.catalog-sns-grid .catalog-sns-card{padding:14px 8px;min-height:104px}}
+
+/* Keep the shared title style, but let the video cards enter the initial viewport. */
+.video-page .portal-section:first-of-type{padding-top:clamp(32px,4vw,66px)}
+.video-page .portal-head{padding-bottom:18px}
+.video-page .page-intro{margin:14px 0 18px}
+.video-page .catalog-search{margin-bottom:12px}
+.video-page .catalog-browser-head{margin-top:18px}
+@media(max-width:700px){.video-page .portal-section:first-of-type{padding-top:34px}.video-page .portal-head{padding-bottom:16px}}

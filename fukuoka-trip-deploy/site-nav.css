@@ -797,3 +797,15 @@ body.ph-nav-open #phSiteNav .ph-editorial-drawer{transform:translateY(0);visibil
 #phSiteNav .ph-editorial-movie-group{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;padding:10px 0 0;border-bottom:1px solid #f2e3da}
 #phSiteNav .ph-editorial-movie-group>b{grid-column:1/-1;justify-self:center;font-size:13px;color:#8a6f62;letter-spacing:.13em}
 #phSiteNav .ph-editorial-movie-group>a{border-bottom:0;min-height:57px}
+
+/* Fit the shared desktop header after adding TOOLS without overlapping the logo. */
+@media(min-width:901px) and (max-width:1500px){
+ #phSiteNav.ph-site-general .ph-global-links{gap:clamp(0px,.35vw,6px)}
+ #phSiteNav.ph-site-general .ph-global-header-inner{gap:clamp(7px,.9vw,16px)}
+}
+@media(min-width:1201px) and (max-width:1500px){
+ #phSiteNav.ph-site-general .ph-site-logo{width:clamp(155px,12vw,175px)}
+}
+@media(min-width:901px) and (max-width:1200px){
+ #phSiteNav.ph-site-general .ph-global-links{gap:0}
+}
