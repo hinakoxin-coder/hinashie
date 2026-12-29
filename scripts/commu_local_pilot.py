@@ -469,6 +469,52 @@ def attach_audio(result, segments, source_kind="speech_only"):
                            "sourceKind":source_kind,"verification":"unverified",
                            "segmentCount":len(segments),"unmatched":unmatched,"unmatchedUnits":unmatched_units}
 
+def attach_visual_review(result, review, source_hash, character_ids):
+    """Add sampled frame observations without changing OCR or asserting identity.
+
+    A visible label is not necessarily a canonical character name. Action sample
+    times document what was seen, not exact motion onset or a hidden intention.
+    """
+    if review.get("sourceSha256") != source_hash:
+        raise ValueError("Visual review belongs to a different recording")
+    by_id = {t["id"]: t for t in result["turns"]}
+    checked = []
+    seen = set()
+    for item in review.get("observations", []):
+        oid = item["id"]
+        if not oid or oid in seen:
+            raise ValueError("Duplicate visual observation")
+        seen.add(oid)
+        turn = by_id.get(item["turnId"])
+        if turn is None:
+            raise ValueError("Visual observation references an unknown turn")
+        times = item["sampleTimes"]
+        if not times or any(not turn["startSec"] <= t <= turn["endSec"] for t in times):
+            raise ValueError("Visual observation samples outside the referenced turn")
+        if times != sorted(set(times)):
+            raise ValueError("Visual observation samples must be unique and ordered")
+        kind = item["kind"]
+        if kind not in {"screen_label", "visible_action"}:
+            raise ValueError("Unsupported visual observation type")
+        candidate = item.get("characterCandidateId")
+        if candidate is not None and candidate not in character_ids:
+            raise ValueError("Unknown character candidate")
+        if kind == "screen_label" and not str(item.get("screenLabel", "")).strip():
+            raise ValueError("Observed screen label required")
+        if kind == "visible_action" and not str(item.get("description", "")).strip():
+            raise ValueError("Observed action description required")
+        record = {k: item[k] for k in ("id", "turnId", "sampleTimes", "kind")}
+        for key in ("screenLabel", "characterCandidateId", "description", "note"):
+            if key in item:
+                record[key] = item[key]
+        record.update(basis="sampled_video_frames", verification="frame_observed_candidate")
+        checked.append(record)
+    result["visualReview"] = {"sourceSha256": source_hash, "scope": "sampled_frames_only",
+                              "observations": checked}
+    result["actions"] = [o for o in checked if o["kind"] == "visible_action"]
+    return result
+
+
 def local_whisper(audio_path, model_path, device):
     # Model must already exist on disk. No runtime downloads.
     if not Path(model_path).is_dir(): raise ValueError("Local Whisper model directory required")
@@ -568,6 +614,7 @@ def main():
     ap.add_argument("--device",choices=["cpu","cuda"],default="cuda")
     ap.add_argument("--audio-source-kind",choices=["speech_only","mixed_recording"],default="speech_only")
     ap.add_argument("--reference",type=Path)
+    ap.add_argument("--visual-review-json",type=Path,help="Private source-hash-bound sampled frame observations")
     ap.add_argument("--refine-ocr",action="store_true",help="Re-read representative native resolution frames")
     ap.add_argument("--resume-visual-json",type=Path,help="Reuse a private exact-source OCR checkpoint")
     args=ap.parse_args()
@@ -639,6 +686,8 @@ def main():
         attach_audio(result,local_whisper(args.speech_audio,args.whisper_model,args.device),args.audio_source_kind)
     if args.reference:
         result["referenceAudit"]=audit(result,json.loads(args.reference.read_text(encoding="utf-8")))
+    if args.visual_review_json:
+        attach_visual_review(result,json.loads(args.visual_review_json.read_text(encoding="utf-8")),source_hash,set().union(*names.values()))
     result.update(schemaVersion=1,pilotVideoId=PILOT,sourceSha256=source_hash,
                   config=cfg,ocrLanguage=args.lang)
     out.parent.mkdir(parents=True,exist_ok=True)
