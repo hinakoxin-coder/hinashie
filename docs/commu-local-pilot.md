@@ -119,3 +119,19 @@ All six extra candidates lasted exactly one frame (approximately 17 ms); keep th
 参照点が発言候補の外、未知ID、異なる動画ハッシュの場合はエラーとなる。
 確認のない箇所を補完しない。結果の `visualReview.scope` は `sampled_frames_only`。
 原録画・実際の台詞・個別確認記録はGitに含めない。
+
+### STEP 03 — 代表フレームの独立した文字照合
+
+`--frame-text-review-json` は同一録画の確認記録を読み込む。各行は
+`turnId`, `sourceFrame`, `originalSec`, `status` を持ち、必要に応じて
+`screenLabel`, `speakerId`, `textObserved`, `note` を記録する。
+代表フレーム番号・発言時刻・録画SHA-256を照合し、人物IDは画面名が辞書で
+一意に解決できる場合に限る。文字は `frame_read_candidate` の場合にのみ
+保存し、記号、遷移、部分表示、不可読の疑義は保留する。
+OCR初回値・再認識値・音声照合結果は上書きせず、独立した確認欄に保存する。
+
+海奏ララバイ第1話の不一致候補11件を代表フレームで確認し、10件は文字候補を
+記録、1件は記号の判別を保留した。11件の人物IDは初回OCR解決結果と一致した。
+初回OCRと独立した読みの正規化一致は10件中1件にとどまり、対象は
+不一致候補に限るため全体の精度指標には使わない。全編の網羅率は未確定。
+確認記録は私的な保存先にのみ保持し、Git・公開サイトへ転載しない。
