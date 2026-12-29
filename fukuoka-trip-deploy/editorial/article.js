@@ -21,7 +21,7 @@ function renderCastAge(host,article){
  search.addEventListener('input',draw);draw();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&todayJst()!==asOf)location.reload();});const note=make('p','ed-age-footnote',article.note||'');host.append(note);
 }
 const getJson=async path=>{const response=await fetch(path,{cache:'no-cache'});if(!response.ok)throw Error('HTTP '+response.status);return response.json();};
-Promise.all([getJson('editorial/articles.json'),getJson('content-tags.json')]).then(([data,taxonomy])=>{
+Promise.all([getJson('editorial/articles.json?v=20261230-2'),getJson('content-tags.json')]).then(([data,taxonomy])=>{
  const a=Array.isArray(data.articles)&&data.articles.find(x=>x.id===id);
  if(!a){status.textContent='記事が見つかりません。';return;}
  status.remove();document.title=a.title+'｜初星学園プロデューサー手帳';
