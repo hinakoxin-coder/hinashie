@@ -255,3 +255,9 @@ body.editorial-page{background:linear-gradient(145deg,#fff 0%,#f3f9fc 58%,#fff7f
 .ed-essay-heading:before{content:counter(ed-chapter,decimal-leading-zero);font:800 .78rem/1 Manrope,system-ui,sans-serif;color:#8ba0b9}
 .ed-lyrics-article{counter-reset:ed-chapter}
 @media(max-width:650px){.ed-reading-emphasis{padding:12px 14px}.ed-reading-list{padding:12px 14px 12px 32px}.ed-essay-heading{gap:10px}}
+
+/* Exact user-provided article artwork: no cover crop or upscaling. */
+.ed-card-media:has(img[src*="doukoku-concerto-cover.webp"]){background:#f1f4f9}
+.ed-card-image[src*="doukoku-concerto-cover.webp"]{object-fit:contain}
+.ed-article-cover:has(img[src*="doukoku-concerto-cover.webp"]){aspect-ratio:auto;overflow:visible;background:transparent}
+.ed-article-cover img[src*="doukoku-concerto-cover.webp"]{width:100%;height:auto;object-fit:contain}
