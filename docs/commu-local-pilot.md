@@ -106,3 +106,16 @@ All six extra candidates lasted exactly one frame (approximately 17 ms); keep th
 - 音声認識の単語タイムスタンプを活用し、一つの音声区間を複数の発言へそのまま重複割当しない。境界をまたぐ場合、部分的に対応しない場合、音声なしの場合を独立して記録する。画面本文は音声で上書きしない。録画にBGM等が混じる場合は `--audio-source-kind mixed_recording` で未検証の混合音声と明示する。歌詞・楽曲は記録・公開対象外。
 - `--resume-visual-json` は動画SHA-256・設定・言語・フレーム区間が一致するローカルチェックポイントから再開する。発言抽出済みの映像を再度全走査しない。新しい出力先を指定する。
 - ローカルWhisperはFFmpegでPCM 16kHzを渡し、PyAVのバージョン差による読み込み失敗を回避する。モデルは事前にローカルに取得し、API・課金・自動ダウンロードは使用しない。
+
+### STEP 03 — 画面名と人物ID・動作の分離
+
+`--visual-review-json` は元録画SHA-256で照合した私的な確認記録を読み込む。
+各 `observations` は `id`, `turnId`, `sampleTimes`（秒の参照点、昇順）,
+`kind`（`screen_label` または `visible_action`）を持つ。
+前者は `screenLabel`、後者は `description` を必須とし、
+`characterCandidateId` と `note` は任意。人物候補は本文・名前欄のOCRや
+既存の話者IDを上書きしない。人物の外見が分かっても画面の呼び名は保持する。
+動作は画像に見えた事実のみを別欄に記録し、開始終了時刻や心理を推定しない。
+参照点が発言候補の外、未知ID、異なる動画ハッシュの場合はエラーとなる。
+確認のない箇所を補完しない。結果の `visualReview.scope` は `sampled_frames_only`。
+原録画・実際の台詞・個別確認記録はGitに含めない。
