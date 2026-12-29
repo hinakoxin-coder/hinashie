@@ -1,18 +1,26 @@
-/* Shared portal catalog components for VIDEO and TOOLS */
-.pc-shell{max-width:1240px;margin:auto;padding:clamp(80px,9vw,130px) clamp(20px,5vw,78px) 90px}
-.pc-head{display:flex;justify-content:space-between;align-items:end;gap:20px;padding-bottom:25px;border-bottom:1px solid #d8e1ec}
-.pc-kicker{font:800 11px Manrope,sans-serif;letter-spacing:.14em;color:#8a7185}
-.pc-head h1{font:800 clamp(36px,5vw,65px)/1 Manrope,sans-serif;letter-spacing:-.045em;color:#1a2b48;margin:12px 0 8px}
-.pc-head p,.pc-intro{color:#647a94;font-size:14px;line-height:1.9}
-.pc-back{color:#315c88;font-size:13px;font-weight:800;text-decoration:none;white-space:nowrap}
-.pc-section{margin-top:36px}.pc-section h2{font-size:1.35rem;color:#1c3150;margin:0 0 12px}
-.pc-panel{padding:24px;background:#fff;border:1px solid #dfe6ef;border-radius:16px}
-.pc-video{aspect-ratio:16/9;width:100%;display:block;border:0;border-radius:12px;background:#17233a}
-.pc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.pc-action{display:inline-flex;padding:10px 15px;border:1px solid #cbd8e8;border-radius:9px;text-decoration:none;color:#244c77;font-weight:800;font-size:13px}
-.pc-action:hover,.pc-card:hover{border-color:#9bb6d1;background:#f6f9fd}
-.pc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
-.pc-card{display:block;padding:23px;border:1px solid #dfe6ef;border-radius:15px;background:#fff;text-decoration:none;color:#233654;transition:border-color .2s,background .2s}
-.pc-card strong{display:block;font-size:1.15rem;margin:7px 0}.pc-card span{font:800 11px Manrope,sans-serif;letter-spacing:.1em;color:#6d86a3}.pc-card p{margin:0;color:#62758d;font-size:13px;line-height:1.8}
-.pc-note{color:#708198;font-size:12px;line-height:1.8;margin:14px 0 0}
-@media(max-width:650px){.pc-shell{padding:80px 18px 60px}.pc-head{align-items:start}.pc-panel{padding:12px}.pc-head h1{font-size:38px}}
+/* Feature-specific layout only; typography, cards and controls inherit news.css/editorial.css. */
+.catalog-filters,.catalog-capture-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:10px;align-items:end}
+.catalog-filters label,.catalog-capture-controls label{display:grid;gap:5px}
+.catalog-filters select,.catalog-capture-controls select{font:inherit;color:#203550;background:#fff;border:1px solid #ccd4df;border-radius:9px;padding:10px;min-width:0;width:100%;box-sizing:border-box}
+.catalog-section-head{margin:28px 0 18px;padding-bottom:12px;border-bottom:1px solid #dce7ee}
+.catalog-section-head span{color:#527e90}
+.catalog-section-head h3{color:#29384a;font-size:17px}
+.catalog-video-card .ed-card-media{position:relative;border:0;padding:0;cursor:pointer}
+.catalog-duration{position:absolute;bottom:8px;right:8px;color:#fff;background:#14243ed9;border-radius:4px;padding:3px 7px;font:700 11px Manrope,system-ui,sans-serif}
+.catalog-video-card .ed-card-image{object-fit:cover}
+.catalog-text-button{border:0;padding:0;background:none;cursor:pointer;text-align:left;font:inherit;font-weight:800}
+.catalog-dialog{width:min(780px,calc(100% - 32px));max-height:90dvh;overflow:auto;box-sizing:border-box;border:1px solid #dce7ee;border-radius:16px;padding:clamp(16px,3vw,28px);color:#203550;background:#fff}
+.catalog-dialog::backdrop{background:#14243eb8}
+.catalog-dialog-head{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.catalog-dialog-head h3{margin:0;font-size:clamp(15px,2vw,20px)}
+.catalog-dialog-head button{flex:none}
+.catalog-dialog .ed-categories{margin:15px 0}
+.catalog-dialog .portal-link{display:inline-block}
+.catalog-tool-section{scroll-margin-top:100px;margin-top:40px}
+.catalog-tool-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+#captureVideo{width:100%;max-height:480px;background:#14243e;border-radius:12px}
+.catalog-capture-controls[hidden],#captureVideo[hidden],#snsOpen[hidden]{display:none}
+#captureSave:disabled{opacity:.5;cursor:not-allowed}
+#captureStatus,#snsStatus{margin:0}
+#captureFile{box-sizing:border-box}
+@media(max-width:600px){.catalog-capture-controls{grid-template-columns:1fr 1fr}.catalog-capture-controls button{grid-column:1/-1}.catalog-dialog-head h3{overflow-wrap:anywhere}}

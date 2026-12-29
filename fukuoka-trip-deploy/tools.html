@@ -1,1 +1,23 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>ツール｜初星学園プロデューサー手帳</title><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="site-nav.css"><link rel="stylesheet" href="news.css"><link rel="stylesheet" href="editorial/editorial.css"><link rel="stylesheet" href="portal-catalog.css"><script src="site-nav.js" defer></script></head><body class="portal-page editorial-page"><main class="pc-shell"><header class="pc-head"><div><span class="pc-kicker">HATSUBOSHI PRODUCER'S NOTEBOOK</span><h1>TOOLS</h1><p>ツール</p></div><a class="pc-back" href="../index.html">トップへ ↗</a></header><p class="pc-intro">初星学園プロデューサー手帳で使える制作・比較・分析ツールをまとめました。既存機能を再利用した入口です。</p><section class="pc-section"><h2>利用できるツール</h2><div class="pc-grid"><a class="pc-card" href="tier-maker.html"><span>CREATE</span><strong>ティア表スタジオ</strong><p>楽曲・アイドル・キャストのティア表を作成。</p></a><a class="pc-card" href="setlist-predict.html"><span>PLAN</span><strong>セットリスト予想</strong><p>公演のセットリストを考えて組み立てる。</p></a><a class="pc-card" href="hatsuboshi-charts.html"><span>ANALYZE</span><strong>人気楽曲ランキング</strong><p>楽曲のランキングやデータを確認。</p></a><a class="pc-card" href="music-lab.html"><span>RESEARCH</span><strong>楽曲研究室</strong><p>楽曲の情報と関連データを調べる。</p></a><a class="pc-card" href="story-lab.html"><span>STORY</span><strong>ストーリー研究室</strong><p>コミュ・人物関係・出典付き根拠を確認。</p></a></div></section></main></body></html>
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>ツール｜初星学園プロデューサー手帳</title>
+<link rel="stylesheet" href="site-nav.css?v=21"><link rel="stylesheet" href="news.css?v=11"><link rel="stylesheet" href="editorial/editorial.css?v=20261230-11"><link rel="stylesheet" href="portal-catalog.css?v=2"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="site-nav.js?v=21" defer></script><script src="tools.js?v=1" defer></script>
+</head><body class="portal-page tools-page"><main><section class="portal-section">
+<div class="portal-head"><div><span class="page-kicker">PRODUCER TOOLS</span><h2>TOOLS</h2><p>ツール</p></div><a class="portal-link" href="../index.html">トップへ <span aria-hidden="true">↗</span></a></div>
+<p class="page-intro">動画の静止画キャプチャやSNS投稿の確認に使えるツール。</p>
+<div class="ed-grid catalog-tool-grid">
+<article class="ed-card"><span class="ed-card-tag">CAPTURE</span><h2>静止画キャプチャ</h2><p class="ed-card-summary">端末内の動画から任意の場面を画像として保存。</p><a class="ed-card-link" href="#capture">キャプチャを開く ↗</a></article>
+<article class="ed-card"><span class="ed-card-tag">SNS</span><h2>SNS投稿</h2><p class="ed-card-summary">TikTok・Instagramの投稿URLを判定し、公式の保存方法を確認。</p><a class="ed-card-link" href="#sns">SNS投稿を開く ↗</a></article></div>
+<section class="catalog-tool-section" id="capture"><div class="schedule-list-head catalog-section-head"><h3>静止画キャプチャ</h3><span>CAPTURE</span></div>
+<div class="ed-toolbar"><label for="captureFile">動画ファイルを選択</label><input id="captureFile" type="file" accept="video/*"><p class="feed-note">動画はアップロードされず、この端末内で処理します。</p>
+<video id="captureVideo" controls playsinline preload="metadata" hidden></video>
+<div class="catalog-capture-controls" id="captureControls" hidden>
+<label>再生位置（秒）<input id="captureTime" type="number" min="0" step="0.001" value="0"></label><label>画像形式<select id="captureFormat"><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option></select></label>
+<button type="button" class="ed-chip" id="captureSave" disabled>表示フレームを保存</button></div>
+<p id="captureStatus" class="feed-note" role="status">動画を選択してください。</p></div></section>
+<section class="catalog-tool-section" id="sns"><div class="schedule-list-head catalog-section-head"><h3>SNS投稿</h3><span>SNS</span></div><form class="ed-toolbar" id="snsForm">
+<label for="snsUrl">投稿URL</label><input type="url" id="snsUrl" placeholder="https://www.tiktok.com/… または Instagram" required>
+<div class="ed-categories"><button class="ed-chip" type="submit">URLを確認</button><a class="portal-link" id="snsOpen" target="_blank" rel="noopener noreferrer" hidden>公式サイトを開く ↗</a></div>
+<p id="snsStatus" class="feed-note" role="status">対応：TikTok・Instagramの投稿／リール／ストーリー。自動ダウンロードは未対応です。</p></form></section>
+</section></main></body></html>

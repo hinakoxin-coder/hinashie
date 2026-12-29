@@ -10,8 +10,8 @@
     'events.html': ['スケジュール','events'],
     'information.html': ['お知らせ','info'],
     'editorial.html': ['FEATURES','editorial'],
-    'video.html': ['動画','archive'],
-    'tools.html': ['ツール','play'],
+    'video.html': ['動画','video'],
+    'tools.html': ['ツール','tools'],
     'editorial-article.html': ['FEATURES','editorial'],
     'schedule.html': ['スケジュール','schedule'],
     'checklist.html': ['持ち物チェック','checklist'],
@@ -54,7 +54,7 @@
   };
 
   const active = key => pageKey===key ? 'true' : 'false';
-  const liveActive = ['setlist','archive','charts'].includes(pageKey) ? 'true' : 'false';
+  const liveActive = ['setlist','archive','video','charts'].includes(pageKey) ? 'true' : 'false';
 
   const root = document.createElement('div');
   root.id = 'phSiteNav';
@@ -314,8 +314,9 @@
         
       </div></details>
       <a data-active="${chartsActive}" href="${internal('music-directory.html')}"><b>MUSIC</b><small>楽曲一覧</small></a>
-      <details class="ph-global-live" data-active="${active('archive')}"><summary><b>MOVIE</b><span>⌄</span><small>ライブ映像</small></summary><div class="ph-global-live-menu">
-        <a href="${internal('live-archive.html')}"><span>◫</span><div><b>ライブ映像</b></div><i>›</i></a>
+      <details class="ph-global-live" data-active="${['archive','video'].includes(pageKey)}" data-movie-group><summary><b>MOVIE</b><span>⌄</span><small>映像・動画</small></summary><div class="ph-global-live-menu">
+        <a data-active="${active('archive')}" href="${internal('live-archive.html')}"><span>◫</span><div><b>ライブ映像</b></div><i>›</i></a>
+        <a data-active="${active('video')}" href="${internal('video.html')}"><span>▶</span><div><b>VIDEO</b><small>動画</small></div><i>›</i></a>
       </div></details>
       <a data-active="${active('editorial')}" href="${internal('editorial.html')}"><b>FEATURE</b><small>特集</small></a>
       <a data-active="${active('story')}" href="${internal('story-lab.html')}"><b>STORY</b><small>コミュ研究</small></a>
@@ -325,6 +326,7 @@
 
 
       </div></details>
+      <a data-active="${active('tools')}" href="${internal('tools.html')}"><b>TOOLS</b><small>ツール</small></a>
       <a href="${internal('fukuoka.html')}"><b>TRIP</b><small>遠征</small></a>
       <a class="ph-ticket" href="https://asobiticket2.asobistore.jp/mypage/tickets" target="_blank" rel="noopener noreferrer"><b>TICKET ↗</b><small>ASOBI TICKET</small></a>`;
     root.classList.add('ph-site-general');
@@ -359,10 +361,10 @@
     menu.className = 'ph-editorial-menu';
     menu.setAttribute('aria-label','サイトメニュー');
     const labels = {
-      'アイドル':'IDOL','キャスト':'CAST','ライブ映像':'MOVIE',
+      'アイドル':'IDOL','キャスト':'CAST','ライブ映像':'LIVE',
       'セットリスト予想':'SETLIST','ティア表スタジオ':'TIER'
     };
-    const add = (source, title, subtitle) => {
+    const add = (source, title, subtitle, parent=menu) => {
       const a = document.createElement('a');
       a.href = source.href;
       if (source.target) { a.target=source.target; a.rel=source.rel; }
@@ -371,11 +373,19 @@
       a.append(b,small);
       const dest=new URL(a.href,location.href);
       if (dest.pathname===location.pathname && (!dest.search || dest.search===location.search)) a.setAttribute('aria-current','page');
-      menu.append(a);
+      parent.append(a);
     };
-    links.querySelectorAll(':scope > a,:scope > details a').forEach(a=>{
+    const addLink = (a,parent=menu) => {
       const label=a.querySelector('b')?.textContent.trim() || a.textContent.trim();
-      add(a,labels[label] || label,a.querySelector('small')?.textContent.trim() || label);
+      add(a,labels[label] || label,a.querySelector('small')?.textContent.trim() || label,parent);
+    };
+    links.querySelectorAll(':scope > a,:scope > details').forEach(el=>{
+      if(el.matches('[data-movie-group]')){
+        const group=document.createElement('div');group.className='ph-editorial-movie-group';
+        const title=document.createElement('b');title.textContent='MOVIE';group.append(title);
+        el.querySelectorAll('a').forEach(a=>addLink(a,group));menu.append(group);
+      }else if(el.matches('details'))el.querySelectorAll('a').forEach(a=>addLink(a));
+      else addLink(el);
     });
     const head=panel.querySelector('.ph-nav-head');
     head.innerHTML='<button class="ph-nav-close" type="button" data-ph-close aria-label="メニューを閉じる">×</button>';
