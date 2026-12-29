@@ -515,6 +515,64 @@ def attach_visual_review(result, review, source_hash, character_ids):
     return result
 
 
+def attach_frame_text_review(result, review, source_hash, names):
+    """Record independent, source-bound reading of a representative frame.
+
+    A reading validates only the sampled frame, not all dialogue or a video's
+    coverage. Preserve original OCR alternatives and audio comparisons.
+    """
+    if review.get("sourceSha256") != source_hash:
+        raise ValueError("Text review belongs to a different recording")
+    turns = {t["id"]: t for t in result["turns"]}
+    checked = []
+    seen = set()
+    states = {"frame_read_candidate", "punctuation_unresolved", "partial_frame",
+              "transition_only", "unreadable"}
+    for row in review.get("observations", []):
+        tid = row["turnId"]
+        t = turns.get(tid)
+        if t is None or tid in seen:
+            raise ValueError("Unknown or duplicate text review turn")
+        seen.add(tid)
+        if row["sourceFrame"] != t.get("sourceFrame") or not t["startSec"] <= row["originalSec"] <= t["endSec"]:
+            raise ValueError("Text review source frame/time mismatch")
+        status = row["status"]
+        if status not in states:
+            raise ValueError("Unknown text review status")
+        observed = row.get("textObserved")
+        if status == "frame_read_candidate":
+            if not isinstance(observed, str) or not observed.strip():
+                raise ValueError("Readable text required")
+        elif observed is not None:
+            raise ValueError("Unresolved review must not assert exact text")
+        label = row.get("screenLabel")
+        if label is not None and not isinstance(label, str):
+            raise ValueError("Invalid observed label")
+        speaker = row.get("speakerId")
+        if speaker is not None and (not label or names.get(normal(label), set()) != {speaker}):
+            raise ValueError("Observed label does not uniquely identify speaker")
+        text = normal(observed) if observed else None
+        alt = (t.get("refinedCandidate") or {}).get("text")
+        entry = {k:row[k] for k in ("turnId","sourceFrame","originalSec","status")}
+        for k in ("textObserved","screenLabel","speakerId","note"):
+            if k in row:entry[k] = row[k]
+        entry.update(basis="independent_sampled_frame_read",
+                     initialMatches=(normal(t["textRaw"])==text) if text else None,
+                     refinedMatches=(normal(alt)==text) if text and alt else None,
+                     speakerMatches=(t["speakerId"]==speaker) if speaker else None)
+        checked.append(entry)
+    checked.sort(key=lambda row:row["originalSec"])
+    readable = [row for row in checked if row["status"]=="frame_read_candidate"]
+    result["frameTextReview"] = {"sourceSha256":source_hash,"scope":"representative_frames_only",
+                                "observations":checked,"reviewedCount":len(checked),
+                                "readableCount":len(readable),
+                                "initialMatches":sum(row["initialMatches"] is True for row in readable),
+                                "refinedMatches":sum(row["refinedMatches"] is True for row in readable),
+                                "speakerMatches":sum(row["speakerMatches"] is True for row in checked),
+                                "dialogueCompleteness":None}
+    return result
+
+
 def local_whisper(audio_path, model_path, device):
     # Model must already exist on disk. No runtime downloads.
     if not Path(model_path).is_dir(): raise ValueError("Local Whisper model directory required")
@@ -615,6 +673,7 @@ def main():
     ap.add_argument("--audio-source-kind",choices=["speech_only","mixed_recording"],default="speech_only")
     ap.add_argument("--reference",type=Path)
     ap.add_argument("--visual-review-json",type=Path,help="Private source-hash-bound sampled frame observations")
+    ap.add_argument("--frame-text-review-json",type=Path,help="Independent readings of representative frames")
     ap.add_argument("--refine-ocr",action="store_true",help="Re-read representative native resolution frames")
     ap.add_argument("--resume-visual-json",type=Path,help="Reuse a private exact-source OCR checkpoint")
     args=ap.parse_args()
@@ -688,6 +747,8 @@ def main():
         result["referenceAudit"]=audit(result,json.loads(args.reference.read_text(encoding="utf-8")))
     if args.visual_review_json:
         attach_visual_review(result,json.loads(args.visual_review_json.read_text(encoding="utf-8")),source_hash,set().union(*names.values()))
+    if args.frame_text_review_json:
+        attach_frame_text_review(result,json.loads(args.frame_text_review_json.read_text(encoding="utf-8")),source_hash,names)
     result.update(schemaVersion=1,pilotVideoId=PILOT,sourceSha256=source_hash,
                   config=cfg,ocrLanguage=args.lang)
     out.parent.mkdir(parents=True,exist_ok=True)
