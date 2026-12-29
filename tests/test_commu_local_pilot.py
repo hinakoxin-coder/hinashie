@@ -121,6 +121,64 @@ class PilotTests(unittest.TestCase):
         self.assertEqual(r["turns"][0]["textRaw"],"First")
         self.assertEqual(r["turns"][0]["audioComparison"]["status"],"needs_review")
         self.assertEqual(len(r["audioReview"]["unmatched"]),1)
+    def test_transition_kept_but_does_not_mask_missing_audio(self):
+        r=detect([(40,40,0),(0,0,0)])
+        p.classify_review_candidates(r)
+        self.assertTrue(r["turns"][0]["reviewOnly"])
+        p.attach_audio(r,[{"start":0,"end":.03,"text":"Speech"}])
+        self.assertEqual(r["turns"][0]["audioComparison"]["status"],"transition_review")
+        self.assertEqual(len(r["audioReview"]["unmatched"]),1)
+
+    def test_coarse_audio_span_not_duplicated_across_turns(self):
+        r=detect([(40,40,0),(80,80,0)])
+        audio=[{"start":0,"end":.08,"text":"FirstSecond"}]
+        p.attach_audio(r,audio)
+        self.assertEqual([t["audioComparison"]["status"] for t in r["turns"]],
+                         ["ambiguous_overlap","ambiguous_overlap"])
+        self.assertTrue(all(t["audioComparison"]["similarity"] is None for t in r["turns"]))
+        audio[0]["words"]=[{"start":0,"end":.04,"text":"First"},
+                            {"start":.04,"end":.08,"text":"Second"}]
+        p.attach_audio(r,audio)
+        self.assertEqual([t["audioComparison"]["status"] for t in r["turns"]],
+                         ["candidate_agreement","candidate_agreement"])
+
+    def test_native_refinement_keeps_ocr_and_conflicts(self):
+        layout={"crop":[0,0,20,40],"size":[10,20],"name":[0,0,10,10],
+                "body":[0,10,10,10],"inkCountRange":[1,100]}
+        f=np.full((20,10),220,np.uint8);f[10:18,2:8]=0
+        def first(image,kind):
+            return {"text":"A" if kind=="name" else "old","confidence":90}
+        r=p.subtitle_runs(iter([f]*10),[i*.04 for i in range(10)],.4,layout,first,NAMES)
+        def refined(image,kind):
+            return {"text":"B" if kind=="name" else "new","confidence":90}
+        frame=r["turns"][0]["sourceFrame"]
+        p.native_frame_alternatives(r,[(frame,np.full((40,20),220,np.uint8))],layout,refined,NAMES)
+        t=r["turns"][0]
+        self.assertEqual(t["textRaw"],"old")
+        self.assertEqual(t["speakerId"],"a")
+        self.assertEqual(t["refinedCandidate"]["text"],"new")
+        self.assertIsNone(t["refinedCandidate"]["speakerId"])
+
+    def test_partially_unmatched_word_and_mixed_audio(self):
+        r=detect([(40,40,0),(0,0,0)])
+        a=[{"start":0,"end":.08,"text":"First Other","words":[
+            {"start":0,"end":.04,"text":"First"},{"start":.04,"end":.08,"text":"Other"}]}]
+        p.attach_audio(r,a,"mixed_recording")
+        self.assertEqual(r["audioReview"]["sourceKind"],"mixed_recording")
+        self.assertEqual(r["audioReview"]["verification"],"unverified")
+        self.assertEqual(len(r["audioReview"]["unmatchedUnits"]),1)
+        self.assertEqual(r["audioReview"]["unmatched"],[])
+
+    def test_visual_checkpoint_validates_identity_and_coverage(self):
+        r=detect([(40,40,0),(80,80,0)])
+        r.update(schemaVersion=1,pilotVideoId=p.PILOT,sourceSha256="abc",config={},ocrLanguage="jpn")
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)/"r.json";path.write_text(json.dumps(r))
+            self.assertEqual(p.load_visual_checkpoint(path,"abc",{},"jpn")["frameCount"],2)
+            with self.assertRaises(ValueError):p.load_visual_checkpoint(path,"changed",{},"jpn")
+            r["visualSpans"][0]["startFrame"]=1;path.write_text(json.dumps(r))
+            with self.assertRaises(ValueError):p.load_visual_checkpoint(path,"abc",{},"jpn")
+
     def test_audit_counts_missing_and_mismatch(self):
         r=detect([(40,40,0),(40,40,0),(0,0,0),(0,0,0),(80,80,0),(80,80,0)])
         ref=[{"startSec":0,"endSec":.08,"textRaw":"First","speakerId":"b"},
@@ -156,6 +214,10 @@ class PilotTests(unittest.TestCase):
             subprocess.run(["python",str(Path(p.__file__)),"--config",str(cfg),"--out",str(out),
                             "--characters",str(chars),"--lang","eng",str(v)],check=True)
             r=json.loads(out.read_text())
+            selected=list(p.native_frames(v,[0,4,11],{"crop":[0,0,640,240]}))
+            self.assertEqual([i for i,_ in selected],[0,4,11])
+            self.assertEqual(selected[0][1].shape,(240,640))
+            self.assertFalse(np.array_equal(selected[0][1],selected[1][1]))
             self.assertEqual(r["frameCount"],12)
             self.assertEqual([t["speakerId"] for t in r["turns"]],["a","b","a"])
             self.assertEqual([t["textRaw"] for t in r["turns"]],[v[1] for v in values])
