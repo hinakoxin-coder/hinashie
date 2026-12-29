@@ -7,7 +7,7 @@ function renderCastAge(host,article){
  const make=(tag,cls,value)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=value;return e;};
  const labels={published:'原資料：公表済み',research:'原資料：調査上の確定',strong:'原資料：推定（根拠あり）',uncertain:'原資料：未確定'};
  const todayJst=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
- const ageAt=(birth,date)=>{if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(birth||''))return null;const [y,m,d]=birth.split('-').map(Number),[ty,tm,td]=date.split('-').map(Number);return ty-y-(tm<m||(tm===m&&td<d)?1:0);};
+ const ageAt=(birth,date)=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(birth||''))return null;const [y,m,d]=birth.split('-').map(Number),[ty,tm,td]=date.split('-').map(Number);return ty-y-(tm<m||(tm===m&&td<d)?1:0);};
  const asOf=todayJst();
  const intro=make('div','ed-age-notice','現在の年齢は '+asOf.replaceAll('-','.')+'（日本時間）時点で生年月日から自動計算しています。生年には推定を含み、年齢も推定値となる場合があります。情報区分・根拠は2026年11月26日の調査資料に基づき、一次資料による独立検証は未実施です。');host.append(intro);
  const tools=make('div','ed-age-tools');const tabs=make('div','ed-age-tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','表示方法');const results=make('p','ed-age-count');const search=make('input','ed-age-search');search.type='search';search.placeholder='声優名・根拠を検索';search.setAttribute('aria-label','声優名・根拠を検索');tools.append(search,tabs,results);host.append(tools);
