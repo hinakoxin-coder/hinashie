@@ -49,3 +49,13 @@ node fukuoka-trip-deploy/editorial/validate-catalog.cjs
 
 ## 未実装
 AIによる記事の下書き生成、編集画面、レビュー承認、GitHubへの自動登録はまだ実装していない。
+
+## 下書きから公開用データを作る（レビュー必須）
+1. `article-draft.example.json` を複製し、AI下書きまたは人手で内容を入力する。
+2. 出典を原文と照合し、確認したものだけ `verification: "verified"` に変更する。確認日も実日付を記入する。
+3. 人間が本文・引用・タグ・公開日を確認し、`review.approved: true`、`review.reviewer`、`review.reviewedAt` を入力する。
+4. `node fukuoka-trip-deploy/editorial/prepare-article.cjs ./draft.json` を実行する。
+5. 生成された `editorial/articles.preview.json` をレビューし、承認後に `editorial/articles.json` と置き換える。
+6. `node fukuoka-trip-deploy/editorial/validate-catalog.cjs` を実行し、GitHubへコミットする。
+
+この処理は**下書き準備のみ**。未承認・未検証の資料を含む下書きは拒否し、公開中の `articles.json` は直接変更しない。APIキーも不要。AI自動生成機能・ブラウザ編集UIは別途実装する。
