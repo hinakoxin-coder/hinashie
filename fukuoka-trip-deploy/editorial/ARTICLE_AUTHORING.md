@@ -59,3 +59,6 @@ AIによる記事の下書き生成、編集画面、レビュー承認、GitHub
 6. `node fukuoka-trip-deploy/editorial/validate-catalog.cjs` を実行し、GitHubへコミットする。
 
 この処理は**下書き準備のみ**。未承認・未検証の資料を含む下書きは拒否し、公開中の `articles.json` は直接変更しない。APIキーも不要。AI自動生成機能・ブラウザ編集UIは別途実装する。
+
+## X共有カードの自動同期
+`main` の `editorial/articles.json` を更新すると GitHub Actions `Generate FEATURES social cards` が静的HTMLを再生成し、差分があれば `editorial/share/*.html` を自動コミットする。画像は記事の `thumbnail.src` を再利用する。出典・画像の検証に失敗した場合はコミットしない。GitHub Actions にリポジトリの Contents write 権限が必要。ブランチ保護で直接 push を禁止している場合は失敗するため、ワークフローの実行結果を確認する。X側のクロール・キャッシュ更新は別であり、カードの表示を保証するものではない。
