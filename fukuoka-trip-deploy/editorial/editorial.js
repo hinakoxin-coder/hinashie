@@ -25,7 +25,7 @@
       const card=el('article','ed-card');
       if(a.thumbnail&&typeof a.thumbnail.src==='string'){
         const media=el('a','ed-card-media');
-        media.href='editorial-article.html?id='+encodeURIComponent(a.id);
+        media.href='editorial/share/'+encodeURIComponent(a.id)+'.html';
         media.setAttribute('aria-label',a.title+'を読む');
         const img=el('img','ed-card-image');
         img.src=a.thumbnail.src;img.alt=a.thumbnail.alt||a.title;
@@ -47,7 +47,7 @@
       }
       if(chips.childElementCount)card.append(chips);
       const link=el('a','ed-card-link','記事を読む →');
-      link.href='editorial-article.html?id='+encodeURIComponent(a.id);
+      link.href='editorial/share/'+encodeURIComponent(a.id)+'.html';
       card.append(link);list.append(card);
     }
     status.textContent=filtered.length?filtered.length+'件の記事':(articles.length?'条件に一致する記事はありません。':'記事は準備中です。公開後、ここに表示されます。');
