@@ -49,11 +49,29 @@ Promise.all([getJson('editorial/articles.json?v=20261230-2'),getJson('content-ta
  }
  if(a.format==='cast-age' && Array.isArray(a.people)){renderCastAge(root,a);}else{const body=document.createElement('div');body.className='ed-body';body.textContent=a.body||'本文は準備中です。';root.append(body);}
  if(Array.isArray(a.sources)&&a.sources.length){
- const section=document.createElement('section');section.className='ed-sources';
- const title=document.createElement('h2');title.textContent='出典';section.append(title);
- const ul=document.createElement('ul');
- for(const s of a.sources){try{const u=new URL(s.url);if(u.protocol!=='https:')continue;const li=document.createElement('li');const link=document.createElement('a');link.href=u.href;link.textContent=s.label||u.hostname;link.target='_blank';link.rel='noopener noreferrer';li.append(link);ul.append(li)}catch(_){}}
- section.append(ul);root.append(section);
+  const section=document.createElement('section');section.className='ed-sources';section.setAttribute('aria-label','出典と検証状況');
+  const title=document.createElement('h2');title.textContent='出典・参考資料';section.append(title);
+  const intro=document.createElement('p');intro.className='ed-sources-intro';intro.textContent='記事内の情報の確認に使用した資料です。出典の種類と確認状況を区別して表示します。';section.append(intro);
+  const ul=document.createElement('ul');ul.className='ed-source-list';
+  const kinds={primary:'一次資料',secondary:'二次資料',reference:'参考資料'};
+  const checks={verified:'原文確認済み',unverified:'未検証'};
+  for(const source of a.sources){
+   try{
+    const url=new URL(source.url);if(url.protocol!=='https:')continue;
+    const li=document.createElement('li');li.className='ed-source-item';
+    const link=document.createElement('a');link.href=url.href;link.textContent=source.label||url.hostname;link.target='_blank';link.rel='noopener noreferrer';li.append(link);
+    const meta=document.createElement('div');meta.className='ed-source-meta';
+    for(const value of [kinds[source.kind]||kinds.reference,checks[source.verification]||checks.unverified,source.accessedAt?'確認日 '+source.accessedAt:'']){
+     if(!value)continue;const chip=document.createElement('span');chip.className='ed-source-chip';chip.textContent=value;meta.append(chip);
+    }
+    li.append(meta);
+    if(source.note){const note=document.createElement('p');note.className='ed-source-note';note.textContent=source.note;li.append(note);}
+    ul.append(li);
+   }catch(_){}
+  }
+  section.append(ul);root.append(section);
+ }else{
+  const note=document.createElement('p');note.className='ed-source-empty';note.textContent='出典リンクは未登録です。記載内容の独立した検証は完了していません。';root.append(note);
  }
 }).catch(()=>{status.textContent='記事を読み込めませんでした。';});
 })();
