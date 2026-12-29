@@ -716,6 +716,133 @@ def run_step3_pilot(root,gemini,*,max_requests=None,max_seconds=MAX_DAY_SECONDS,
         write(path,report)
 
 
+STEP3_RECOVERY_DELAYS=(3600,7200,14400)
+STEP3_RECOVERY_MAX_FAILURES=6
+STEP3_RECOVERY_MAX_BATCHES=12
+
+def step3_structural_gate(w,expected=3):
+    """Only a conservative preflight for gathering candidates; never semantic approval."""
+    evidence=[e for e in w.get("evidence",[]) if e.get("dialogueStart") is True]
+    coverage=w.get("turnCoverage",[])
+    critical={"turn_count_mismatch","turn_count_unconfirmed","turn_order_wrong",
+              "duplicate_turn","turn_kind_unconfirmed","turn_kind_conflict",
+              "unresolved_speaker","unknown_speaker","speaker_unconfirmed",
+              "coverage_missing_or_duplicate","frames_unconfirmed","dialogue_uncertain",
+              "dialogue_without_evidence","dialogue_conflict","invalid_evidence_range_or_shape"}
+    reasons={r for g in w.get("gaps",[]) for r in g.get("reasons",[])}
+    if expected is None:expected=len(evidence)
+    return (len(evidence)==expected and bool(coverage)
+            and sum(c.get("recordedStarts",0) for c in coverage)==expected
+            and all(c.get("declaredStarts")==c.get("recordedStarts") for c in coverage)
+            and not (critical & reasons)
+            and all(e.get("speakerBasis")=="screen_label" and e.get("speakerScreenLabel")
+                    and not e.get("reviewHold") for e in evidence))
+
+def run_step3_recovery(root,request,make_client,*,clock=None,run_id=""):
+    """Bounded scheduled recovery; metadata only in Git, evidence in workflow artifact.
+    A successful structural probe may unlock candidate collection, never production promotion.
+    """
+    clock=clock or (lambda:dt.datetime.now(dt.timezone.utc))
+    t=clock()
+    def stamp(v):return v.isoformat(timespec="seconds")
+    def parse(v):return dt.datetime.fromisoformat(v.replace("Z","+00:00"))
+    path=root/"step3-recovery-state.json"
+    if request.get("mode")!="recovery":return {"handled":False,"status":"inactive"}
+    if not isinstance(request.get("requestId"),str) or not request["requestId"]:
+        raise ValueError("recovery request ID required")
+    state=read(path,{})
+    if state.get("requestId")!=request["requestId"]:
+        first=parse(request["notBefore"])
+        state={"schemaVersion":1,"requestId":request["requestId"],"status":"waiting",
+               "stage":"probe","nextStartSec":20,"probeWindowSec":20,"probeParts":{},"nextAttemptAt":stamp(first),
+               "expiresAt":stamp(first+dt.timedelta(hours=48)),
+               "failures":0,"batches":0,"requests":0,"runs":[],
+               "transport":"generateContent","alternateDisabled":False}
+        write(path,state)
+    terminal={"ready_for_benchmark","needs_semantic_review","exhausted","blocked"}
+    if state["status"] in terminal:return {"handled":False,"status":state["status"]}
+    if t>=parse(state["expiresAt"]) or state["batches"]>=STEP3_RECOVERY_MAX_BATCHES:
+        state["status"]="exhausted";write(path,state)
+        return {"handled":False,"status":state["status"]}
+    if t<parse(state["nextAttemptAt"]):return {"handled":False,"status":"waiting"}
+    if state["failures"]>=STEP3_RECOVERY_MAX_FAILURES:
+        state["status"]="exhausted";write(path,state)
+        return {"handled":False,"status":state["status"]}
+    probe=state["stage"]=="probe"
+    start=state["nextStartSec"]
+    end=40 if probe else STEP3_END
+    width=state.get("probeWindowSec",20) if probe else 30
+    # Reserve a batch slot before entering the API call; no retry storm even on interruption.
+    state["batches"]+=1
+    state["nextAttemptAt"]=stamp(t+dt.timedelta(hours=1))
+    write(path,state)
+    transport=state["transport"]
+    result=run_step3_pilot(root,make_client(transport),start_sec=start,end_sec=end,window_sec=width)
+    got=sorted(result.get("windows",{}).values(),key=lambda w:w["startSec"])
+    state["requests"]+=result["attempted"]
+    state["runs"].append({"runId":str(run_id),"at":stamp(t),"transport":transport,
+                          "stage":state["stage"],"requestedStartSec":start,
+                          "completed":[[w["startSec"],w["endSec"]] for w in got],
+                          "attempted":result["attempted"],"status":result["status"],
+                          "error":result.get("error","")})
+    # Resume only after contiguous saved windows, even within a split probe.
+    for w in got:
+        if w["startSec"]==state["nextStartSec"]:
+            state["nextStartSec"]=w["endSec"]
+            if probe:
+                state["probeParts"][str(w["startSec"])]={"count":sum(e.get("dialogueStart") is True for e in w["evidence"]),
+                                                       "valid":step3_structural_gate(w,None)}
+    if result["status"]=="ready_for_benchmark":
+        state["failures"]=0
+        if probe:
+            parts=state["probeParts"].values()
+            gate=(state["nextStartSec"]==40 and bool(state["probeParts"])
+                  and all(p["valid"] for p in parts) and sum(p["count"] for p in parts)==3)
+            state["structuralProbePassed"]=gate
+            if gate:
+                state["stage"]="remainder";state["nextStartSec"]=120
+                state["status"]="waiting"
+                # Next scheduled run collects candidates, without asserting semantic accuracy.
+                state["nextAttemptAt"]=stamp(t)
+            elif width==20:
+                # A structurally weak 20-second response is evidence for trying a narrower clip,
+                # not for rerunning the same method or pretending success.
+                state["probeWindowSec"]=10;state["probeParts"]={};state["nextStartSec"]=20
+                state["status"]="waiting"
+                state["nextAttemptAt"]=stamp(t+dt.timedelta(hours=1))
+            else:
+                state["status"]="needs_semantic_review"
+        else:
+            state["status"]="ready_for_benchmark"
+    elif result["status"] in ("provider_daily_limit","local_budget_reached"):
+        state["status"]="waiting"
+        state["nextAttemptAt"]=stamp(t+dt.timedelta(hours=6))
+    elif result["status"]=="stopped_on_error":
+        err=result.get("error","")
+        state["failures"]+=1
+        if err.endswith(("(401)","(403)")):
+            state["status"]="blocked"
+        elif err.endswith(("(400)","(404)")) and transport=="generateContent":
+            state["alternateDisabled"]=True;state["transport"]="interactions";state["status"]="waiting"
+        elif err.endswith(("(503)","(502)","(504)","(timeout)","(network)","(429)")):
+            if not err.endswith("(429)") and not state["alternateDisabled"]:
+                state["transport"]="interactions" if transport=="generateContent" else "generateContent"
+            state["status"]="waiting"
+        else:
+            state["status"]="blocked"
+        if state["failures"]>=STEP3_RECOVERY_MAX_FAILURES and state["status"]=="waiting":
+            state["status"]="exhausted"
+        if state["status"]=="waiting":
+            wait=STEP3_RECOVERY_DELAYS[min(state["failures"]-1,len(STEP3_RECOVERY_DELAYS)-1)]
+            state["nextAttemptAt"]=stamp(t+dt.timedelta(seconds=wait))
+    else:
+        state["status"]="blocked"
+    state["updatedAt"]=stamp(clock())
+    write(path,state)
+    return {"handled":True,"status":state["status"],"attempted":result["attempted"],
+            "stage":state["stage"],"nextStartSec":state["nextStartSec"]}
+
+
 def apply_identity_corrections(extracted,video_id,rules):
     """Apply only user-indicated source-specific identity corrections; retain the uncertainty."""
     for rule in rules:
@@ -1018,6 +1145,7 @@ def main():
     parser.add_argument("--root",type=Path,default=ROOT)
     parser.add_argument("--media-diagnostic",action="store_true",help="one separate inline vs plain YouTube probe")
     parser.add_argument("--diagnostic",action="store_true",help="one alternate-transport diagnostic")
+    parser.add_argument("--step3-recovery",type=Path,help="scheduled isolated STEP3 recovery request JSON")
     parser.add_argument("--step3-start",type=int,default=0,help="resume or isolate a STEP3 time range")
     parser.add_argument("--step3-end",type=int,default=STEP3_END)
     parser.add_argument("--step3-window",type=int,default=WINDOW)
@@ -1045,6 +1173,15 @@ def main():
     media=read(args.root/"media-diagnostic.json",{})
     model=LITE_MODEL if media.get("urlStatus")=="response_accepted" else choose_model(args.root)
     if model==LITE_MODEL:Transport=Gemini
+    if args.step3_recovery:
+        def make_client(transport):
+            if not key or not free:return None
+            cls=GenerateContentGemini if transport=="generateContent" else Gemini
+            return cls(key,LITE_MODEL)
+        result=run_step3_recovery(args.root,read(args.step3_recovery,{}),make_client,
+                                  run_id=os.environ.get("GITHUB_RUN_ID",""))
+        print(json.dumps(result,ensure_ascii=False))
+        return 0
     if args.step3_pilot:
         report=run_step3_pilot(args.root,Transport(key,model) if key and free else None,
                                max_requests=args.max_requests,max_seconds=args.max_seconds,max_runtime=min(args.max_runtime,600),start_sec=args.step3_start,end_sec=args.step3_end,window_sec=args.step3_window)

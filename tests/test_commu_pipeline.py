@@ -80,6 +80,89 @@ class TestPipeline(unittest.TestCase):
             ledger=m.read(root/"quota.json",{});ledger["providerDailyLimit"]=True;m.write(root/"quota.json",ledger)
             self.assertEqual(m.run_step3_pilot(root,PilotGemini())["status"],"provider_daily_limit")
 
+    def test_step3_recovery_cooldown_fallback_resume_and_terminal(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            request={"mode":"recovery","requestId":"fixture","notBefore":"2026-12-29T08:00:00+00:00"}
+            clock=[m.dt.datetime(2026,12,29,7,0,tzinfo=m.dt.timezone.utc)]
+            make=lambda transport:transport
+            delay=lambda hours:clock.__setitem__(0,clock[0]+m.dt.timedelta(hours=hours))
+            def fake(root,transport,**kw):
+                # First alternate transport unavailable, primary succeeds.
+                if transport=="generateContent":
+                    return {"status":"stopped_on_error","error":"temporary_unavailable (503)","attempted":1,"windows":{}}
+                start=kw["start_sec"]
+                if start==20:
+                    w={"startSec":20,"endSec":40,"evidence":[{"dialogueStart":True,"speakerBasis":"screen_label","speakerScreenLabel":"名"} for _ in range(3)],
+                       "turnCoverage":[{"declaredStarts":3,"recordedStarts":3}],"gaps":[]}
+                    return {"status":"ready_for_benchmark","attempted":1,"windows":{"20":w}}
+                if start==120:
+                    return {"status":"stopped_on_error","error":"temporary_unavailable (503)","attempted":2,"windows":{"120":{"startSec":120,"endSec":150,"evidence":[]}}}
+                return {"status":"ready_for_benchmark","attempted":4,"windows":{
+                    str(a):{"startSec":a,"endSec":a+30,"evidence":[]} for a in range(150,270,30)}}
+            with patch.object(m,"run_step3_pilot",side_effect=fake) as pilot:
+                self.assertFalse(m.run_step3_recovery(root,request,make,clock=lambda:clock[0])["handled"])
+                self.assertEqual(pilot.call_count,0)
+                delay(1)
+                self.assertTrue(m.run_step3_recovery(root,request,make,clock=lambda:clock[0])["handled"])
+                self.assertFalse(m.run_step3_recovery(root,request,make,clock=lambda:clock[0])["handled"])
+                self.assertEqual(pilot.call_count,1)
+                delay(1)
+                report=m.run_step3_recovery(root,request,make,clock=lambda:clock[0])
+                self.assertEqual(report["stage"],"remainder")
+                self.assertEqual(report["nextStartSec"],120)
+                report=m.run_step3_recovery(root,request,make,clock=lambda:clock[0])
+                self.assertEqual(report["nextStartSec"],150)
+                self.assertFalse(m.run_step3_recovery(root,request,make,clock=lambda:clock[0])["handled"])
+                delay(1)
+                # Alternate transport also fails; next cooldown resumes from 150, not 120.
+                m.run_step3_recovery(root,request,make,clock=lambda:clock[0])
+                delay(2)
+                report=m.run_step3_recovery(root,request,make,clock=lambda:clock[0])
+                self.assertEqual(report["status"],"ready_for_benchmark")
+                self.assertEqual(report["nextStartSec"],270)
+                self.assertFalse(m.run_step3_recovery(root,request,make,clock=lambda:clock[0])["handled"])
+                state=m.read(root/"step3-recovery-state.json",{})
+                self.assertNotIn("evidence",str(state))
+                self.assertEqual([x["requestedStartSec"] for x in state["runs"]],[20,20,120,150,150])
+
+    def test_step3_recovery_narrows_a_structurally_weak_probe(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            request={"mode":"recovery","requestId":"split","notBefore":"2026-12-29T08:00:00+00:00"}
+            t=m.dt.datetime(2026,12,29,8,0,tzinfo=m.dt.timezone.utc)
+            def window(a,b,n):
+                return {"startSec":a,"endSec":b,"evidence":[{"dialogueStart":True,"speakerBasis":"screen_label","speakerScreenLabel":"名"} for _ in range(n)],
+                        "turnCoverage":[{"declaredStarts":n,"recordedStarts":n}],"gaps":[]}
+            def fake(root,transport,**kw):
+                if kw["window_sec"]==20:return {"status":"ready_for_benchmark","attempted":1,"windows":{"20":window(20,40,1)}}
+                return {"status":"ready_for_benchmark","attempted":2,"windows":{"20":window(20,30,1),"30":window(30,40,2)}}
+            with patch.object(m,"run_step3_pilot",side_effect=fake):
+                r=m.run_step3_recovery(root,request,lambda x:x,clock=lambda:t)
+                self.assertEqual(r["status"],"waiting")
+                state=m.read(root/"step3-recovery-state.json",{})
+                self.assertEqual(state["probeWindowSec"],10)
+                r=m.run_step3_recovery(root,request,lambda x:x,clock=lambda:t+m.dt.timedelta(hours=1))
+                self.assertEqual(r["stage"],"remainder")
+                self.assertEqual(r["nextStartSec"],120)
+
+    def test_step3_recovery_invalid_alternate_and_bounded_failures(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            request={"mode":"recovery","requestId":"cap","notBefore":"2026-12-29T08:00:00+00:00"}
+            t=m.dt.datetime(2026,12,29,8,0,tzinfo=m.dt.timezone.utc)
+            def fake(root,transport,**kw):
+                return {"status":"stopped_on_error","attempted":1,"windows":{},
+                        "error":"invalid_request (400)" if transport=="generateContent" else "temporary_unavailable (503)"}
+            with patch.object(m,"run_step3_pilot",side_effect=fake) as pilot:
+                for n in range(6):m.run_step3_recovery(root,request,lambda x:x,clock=lambda:t+m.dt.timedelta(hours=4*n))
+                state=m.read(root/"step3-recovery-state.json",{})
+                self.assertTrue(state["alternateDisabled"])
+                self.assertEqual(state["status"],"exhausted")
+                self.assertEqual(pilot.call_count,6)
+                self.assertFalse(m.run_step3_recovery(root,request,lambda x:x,clock=lambda:t+m.dt.timedelta(hours=30))["handled"])
+                self.assertEqual(pilot.call_count,6)
+
     def test_observation_first_prompt_and_truncation_hold(self):
         w=m.windows(645)[0]
         prompt=m.build_prompt(video(),w)
