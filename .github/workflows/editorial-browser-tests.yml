@@ -21,6 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      # Re-run the complete suite after merging current main into the feature branch.
       - name: Static integrity checks
         run: node tests/editorial-static.cjs
       - run: npm install --no-save --no-package-lock @playwright/test@1.58.2
