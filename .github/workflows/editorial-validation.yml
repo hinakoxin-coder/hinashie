@@ -23,3 +23,5 @@ jobs:
           node-version: '22'
       - name: Validate article catalog and local assets
         run: node fukuoka-trip-deploy/editorial/validate-catalog.cjs
+      - name: Verify X card pages match published articles
+        run: node fukuoka-trip-deploy/editorial/generate-share-pages.cjs --check
