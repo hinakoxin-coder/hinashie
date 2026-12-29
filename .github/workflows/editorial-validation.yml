@@ -23,5 +23,7 @@ jobs:
           node-version: '22'
       - name: Validate article catalog and local assets
         run: node fukuoka-trip-deploy/editorial/validate-catalog.cjs
+      - name: Test article publication safety and rollback
+        run: node fukuoka-trip-deploy/editorial/test-publish.cjs
       # The social-card workflow generates and verifies HTML after catalog updates.
       # Checking committed HTML here races that workflow and produces false failures.
