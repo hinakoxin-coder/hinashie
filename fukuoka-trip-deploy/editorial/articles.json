@@ -63,7 +63,8 @@
           "age": 25,
           "status": "research",
           "basis": "2024年3月に東京藝術大学を卒業したとの調査メモ。",
-          "star": "#7b61db"
+          "star": "#7b61db",
+          "icon": "https://prcdn.freetls.fastly.net/release_image/25577/735/25577-735-77f6e35ac94bcb082c25a0656f67a9aa-1801x2700.jpg?width=1950&height=1350&quality=85%2C65&format=jpeg&auto=webp&fit=bounds&bg-color=fff"
         },
         {
           "name": "陽高真白",
@@ -90,7 +91,8 @@
           "age": 25,
           "status": "research",
           "basis": "2023年3月に大学を卒業したとの調査メモ。2000年度組・早生まれ。",
-          "star": "#e11b36"
+          "star": "#e11b36",
+          "icon": "https://cimg.kgl-systems.io/camion/files/famitsu/7152/a2305db1d8d6da00d9e27caeca9155dce.jpg?x=767"
         },
         {
           "name": "飯田ヒカル",
@@ -99,7 +101,8 @@
           "age": 27,
           "status": "published",
           "basis": "原資料で公表済みに分類。",
-          "star": "#edc400"
+          "star": "#edc400",
+          "icon": "https://www.raccoon-dog.co.jp/talent/talentpic/r18.jpg"
         },
         {
           "name": "花岩香奈",
@@ -117,7 +120,8 @@
           "age": 26,
           "status": "strong",
           "basis": "2016年4月の養成所入所時に高校2年生だったとの調査メモ。1999年度組・早生まれ。",
-          "star": "#10b2c5"
+          "star": "#10b2c5",
+          "icon": "https://pbs.twimg.com/profile_images/1846183743440277504/0EYJ7rye_400x400.jpg"
         },
         {
           "name": "春咲暖",
@@ -135,7 +139,8 @@
           "age": 28,
           "status": "strong",
           "basis": "2016年に日ナレへ入所。高校卒業後とする調査メモ。",
-          "star": "#198ac0"
+          "star": "#198ac0",
+          "icon": "https://pbs.twimg.com/profile_images/1883125052536918016/prDEHxXp_400x400.jpg"
         },
         {
           "name": "薄井友里",
