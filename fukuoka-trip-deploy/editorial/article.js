@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const root=document.getElementById('article'),status=document.getElementById('articleStatus');
-const id=new URLSearchParams(location.search).get('id');
+const id=new URLSearchParams(location.search).get('id') || (location.pathname.match(/\/editorial\/share\/([a-z0-9-]+)\.html$/)||[])[1];
 if(!id||!/^[a-z0-9-]{1,100}$/.test(id)){status.textContent='記事が見つかりません。';return;}
 function renderCastAge(host,article){
  const make=(tag,cls,value)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=value;return e;};
@@ -26,6 +26,8 @@ Promise.all([getJson('editorial/articles.json?v=20261230-2'),getJson('content-ta
  if(!a){status.textContent='記事が見つかりません。';return;}
  status.remove();document.title=a.title+'｜初星学園プロデューサー手帳';
  const h=document.createElement('h1');h.textContent=a.title;root.append(h);
+ const shareUrl=new URL('editorial/share/'+encodeURIComponent(a.id)+'.html',document.baseURI).href;
+ const share=document.createElement('a');share.className='ed-share-button';share.href='https://twitter.com/intent/tweet?'+new URLSearchParams({text:a.title,url:shareUrl}).toString();share.target='_blank';share.rel='noopener noreferrer';share.textContent='𝕏 で記事を共有';share.setAttribute('aria-label','Xでこの記事を共有する');root.append(share);
  if(a.publishedAt){const date=document.createElement('time');date.className='ed-published';date.dateTime=a.publishedAt;date.textContent='公開日 '+a.publishedAt.replaceAll('-','.');root.append(date);}
  if(a.thumbnail&&typeof a.thumbnail.src==='string'){
    const figure=document.createElement('figure');figure.className='ed-article-cover';
