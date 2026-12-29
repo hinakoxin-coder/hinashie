@@ -41,3 +41,14 @@
 .ed-age-empty{padding:30px 0;color:var(--ed-muted)}
 .ed-age-search:focus-visible{outline:3px solid #d68c49;outline-offset:2px}
 @media(max-width:600px){.ed-age-tools{padding:14px}.ed-person{padding:16px}.ed-person-head h3{font-size:1rem}.ed-person-age{font-size:1rem}}
+
+/* STEP 05: reusable tag chips and compact filtering */
+.ed-tag-filter{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding-top:5px}
+.ed-tag-filter[hidden]{display:none}
+.ed-tag-label{font-size:.82rem;font-weight:800;color:var(--ed-muted);margin-right:4px}
+.ed-card-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
+.ed-tag-chip{appearance:none;border:1px solid #d9e1ed;background:#f2f5fa;color:#3c5578;border-radius:100px;padding:6px 12px;min-height:36px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.ed-tag-chip:hover{background:#e6edf8;border-color:#a9bed9}
+.ed-tag-chip[aria-pressed=true]{background:#213657;color:white;border-color:#213657}
+.ed-tag-chip:focus-visible{outline:3px solid #d68c49;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.ed-tag-chip{transition:none}}
