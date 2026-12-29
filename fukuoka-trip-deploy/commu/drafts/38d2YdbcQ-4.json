@@ -1,0 +1,1289 @@
+{
+  "schemaVersion": 1,
+  "videoId": "38d2YdbcQ-4",
+  "title": "【ガラクタロード】倉本千奈  楽曲コミュまとめ【学マス】",
+  "durationSeconds": 628,
+  "category": "music",
+  "url": "https://www.youtube.com/watch?v=38d2YdbcQ-4",
+  "model": "gemini-3.5-flash-lite",
+  "parserVersion": "2026-12-28-v9",
+  "windows": {
+    "0": {
+      "startSec": 0,
+      "endSec": 60,
+      "clipStartSec": 0,
+      "clipEndSec": 63,
+      "coverage": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 0,
+          "endSec": 5,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "ミーティングの冒頭で千奈が先生を待たせたことを詫びて挨拶する場面",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "千奈が先生をお待たせしたことを謝罪し、本日もよろしくお願いいたしますと挨拶する。",
+          "visualCue": "胸元で手を合わせて微笑む",
+          "tone": "丁寧語、明るく元気な口調、語尾に弾み",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "千奈",
+          "audioSummary": "お待たせいたしました、先生。本日もよろしくお願いいたします！",
+          "audioCue": "明るい声色、語尾に音符マークのような弾みがある",
+          "phraseKind": "address",
+          "phrase": "お待たせいたしました、先生♪",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 5,
+          "endSec": 10,
+          "speaker": "プロデューサー",
+          "target": "千奈",
+          "mentioned": "倉本さん",
+          "scene": "千奈の挨拶に対してプロデューサーが挨拶を返し本日のミーティングの話題を切り出す場面",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "プロデューサーが倉本さんに対して挨拶を返し、本日のミーティングの主題について話を切り出す。",
+          "visualCue": "画面上にテキストウィンドウ表示",
+          "tone": "丁寧語、落ち着いたトーン",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "こんにちは、倉本さん。こちらこそ、よろしくお願いいたします。本日のミーティングは",
+          "audioCue": "落ち着いた男性の声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 10,
+          "endSec": 18,
+          "speaker": "プロデューサー",
+          "target": "千奈",
+          "mentioned": "ガラクタロード",
+          "scene": "事前の予告通りガラクタロードのレッスンプランについて伝える場面",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "プロデューサーが事前伝達のとおり「ガラクタロード」のレッスンプランについて説明を始める。",
+          "visualCue": "画面上にテキストウィンドウ表示",
+          "tone": "丁寧語、説明口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "事前にお伝えしていた通り、『ガラクタロード』のレッスンプランについて、ですね。",
+          "audioCue": "落ち着いた男性の声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 13,
+          "endSec": 18,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "ガラクタロード",
+          "scene": "プロデューサーの言葉に千奈が同意して続きを促す場面",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "千奈がプロデューサーの「ガラクタロード」のレッスンプランという言葉に相槌を打つ。",
+          "visualCue": "驚いたような表情から笑顔になりうなずく",
+          "tone": "丁寧語、確認の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "千奈",
+          "audioSummary": "「ガラクタロード」のレッスンプランについて、ですね。",
+          "audioCue": "可愛らしい少女の声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 18,
+          "endSec": 22,
+          "speaker": "プロデューサー",
+          "target": "千奈",
+          "mentioned": "ガラクタロード,家庭教師",
+          "scene": "倉本千奈にガラクタロードを教える相応しい家庭教師の先生を呼ぶと伝える場面",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "プロデューサーが倉本千奈に「ガラクタロード」を教えるに相応しい「家庭教師」の先生を呼ぶと告げる。",
+          "visualCue": "画面上にテキストウィンドウ表示",
+          "tone": "丁寧語、明確な告げ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "はい。倉本千奈に『ガラクタロード』を教えるに相応しい「家庭教師」の先生をお呼びします",
+          "audioCue": "落ち着いた男性の声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 22,
+          "endSec": 27,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "",
+          "scene": "家庭教師が誰なのかと千奈が驚きつつ尋ねる場面",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "千奈が驚きの声を上げ、いったいどんな方なのかと尋ねる。",
+          "visualCue": "両手を胸の前で組み驚きと期待の表情",
+          "tone": "丁寧語、感嘆と疑問の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "千奈",
+          "audioSummary": "まぁ！いったいどんな方なのでしょう？",
+          "audioCue": "驚きと興味を含んだ高い少女の声",
+          "phraseKind": "other",
+          "phrase": "まぁ！いったいどんな方なのでしょう？",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 27,
+          "endSec": 29,
+          "speaker": "プロデューサー",
+          "target": "千奈",
+          "mentioned": "",
+          "scene": "家庭教師の正体について当日のお楽しみだと返す場面",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "プロデューサーが家庭教師の正体は当日のお楽しみだと答える。",
+          "visualCue": "画面上にテキストウィンドウ表示",
+          "tone": "丁寧語、含みを持たせた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "当日のお楽しみです。",
+          "audioCue": "落ち着いた男性の声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 29,
+          "endSec": 35,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "先生",
+          "scene": "先生が意地悪な顔をしていると千奈が指摘する場面",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "千奈が、先生が意地悪なお顔をなさっていると指摘して恥ずかしがる。",
+          "visualCue": "頬に手を当てて少し困ったような恥じらう表情",
+          "tone": "丁寧語、照れと非難が入り混じった口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "千奈",
+          "audioSummary": "あっ……先生が、意地悪なお顔をなさっておいでですわ……",
+          "audioCue": "少し戸惑いを含んだ少女の声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 35,
+          "endSec": 43,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "名前",
+          "scene": "この段階で名前を伏せられていることから何かを推測し始める場面",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "千奈が、この段階でお名前を伏せられているということはと何かを考え込む。",
+          "visualCue": "視線を落とし考え込むようなしぐさ",
+          "tone": "丁寧語、言い淀みと推理の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "千奈",
+          "audioSummary": "そして……そして……っ。この段階でお名前を伏せているということは……",
+          "audioCue": "少し焦りや期待を込めた少女の声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 43,
+          "endSec": 59,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "わたくし",
+          "scene": "自分がびっくりするような相手なのだろうかと千奈が推理して動揺する場面",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "千奈が、自分がびっくりするような相手なのだと推測し、驚きと動揺をあらわにする。",
+          "visualCue": "目を潤ませて感極まったように手を胸に当てて震える",
+          "tone": "丁寧語、感極まった動揺した口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "千奈",
+          "audioSummary": "わたくしが……とっ……でも、びっくりするような御方だということ……！",
+          "audioCue": "涙声混じりの震えた少女の声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        }
+      ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-29T02:21:49+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-28"
+    },
+    "60": {
+      "startSec": 60,
+      "endSec": 120,
+      "clipStartSec": 57,
+      "clipEndSec": 123,
+      "coverage": [
+        {
+          "startSec": 60,
+          "endSec": 70,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 70,
+          "endSec": 80,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 80,
+          "endSec": 90,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 90,
+          "endSec": 100,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 100,
+          "endSec": 110,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 110,
+          "endSec": 120,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 60,
+          "endSec": 64,
+          "speaker": "倉本千奈",
+          "target": "プロデューサー",
+          "mentioned": "驚くような部分",
+          "scene": "プロデューサーとの会話で千奈が自身の推測を述べる場面",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "自分が驚くような部分だと気付いていると語る。",
+          "visualCue": "眉を下げて恥ずかしそうに両手を胸元に添える",
+          "tone": "丁寧語、言い淀み",
+          "uncertainty": "画面の名前欄と話者名の照合未完了",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "千奈",
+          "audioSummary": "自分が驚くような部分であると発言する",
+          "audioCue": "言い淀みながらおずおずと話す",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 64,
+          "endSec": 69,
+          "speaker": "プロデューサー",
+          "target": "倉本千奈",
+          "mentioned": "倉本さん",
+          "scene": "千奈の推測に対するプロデューサーの反応",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "倉本さんの推理が鋭いと評価する。",
+          "visualCue": "テキストウィンドウのみ表示",
+          "tone": "丁寧語、肯定",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "鋭い推理であると評価する",
+          "audioCue": "落ち着いたトーン",
+          "phraseKind": "other",
+          "phrase": "……するどい推理ですね、倉本さん。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 69,
+          "endSec": 75,
+          "speaker": "倉本千奈",
+          "target": "プロデューサー",
+          "mentioned": "お見通し",
+          "scene": "プロデューサーの肯定を受けて千奈が反応する場面",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "プロデューサーに見通されていることを指摘する。",
+          "visualCue": "目を大きく見開いて驚いた表情になる",
+          "tone": "丁寧語、笑い",
+          "uncertainty": "画面の名前欄と話者名の照合未完了",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "千奈",
+          "audioSummary": "見通されていることをうふふと笑いながら言う",
+          "audioCue": "笑い声混じり",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 75,
+          "endSec": 84,
+          "speaker": "倉本千奈",
+          "target": "プロデューサー",
+          "mentioned": "ガラクタロースト",
+          "scene": "次の練習曲についての推測を続ける場面",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "今回練習する楽曲がガラクタローストであると考えると語る。",
+          "visualCue": "指をあごに当てて思案するポーズ",
+          "tone": "丁寧語",
+          "uncertainty": "画面のテキストではガラクタロード、音声の聞き取りではガラクタローストに聞こえる",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "千奈",
+          "audioSummary": "今回練習する曲について考えを述べる",
+          "audioCue": "慎重な口調",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 84,
+          "endSec": 89,
+          "speaker": "倉本千奈",
+          "target": "プロデューサー",
+          "mentioned": "100プロの先輩",
+          "scene": "楽曲から想定される人物について推測を膨らませる場面",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "100プロの先輩、あるいは高名な方が家庭教師としていらっしゃる可能性があると述べる。",
+          "visualCue": "両手で頭を抱えて悩む仕草",
+          "tone": "丁寧語、動揺",
+          "uncertainty": "画面の名前欄と話者名の照合未完了",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "千奈",
+          "audioSummary": "高名な方が家庭教師の可能性について語る",
+          "audioCue": "動揺した様子",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 89,
+          "endSec": 90,
+          "speaker": "プロデューサー",
+          "target": "倉本千奈",
+          "mentioned": "倉本さん",
+          "scene": "千奈の過度な推測に対するプロデューサーの返答",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "千奈の推理に対して言葉を返す。",
+          "visualCue": "テキストウィンドウのみ表示",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "鋭い推理であると再び肯定する",
+          "audioCue": "落ち着いた声",
+          "phraseKind": "other",
+          "phrase": "するとい推理ですね、倉本さん！",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 90,
+          "endSec": 98,
+          "speaker": "倉本千奈",
+          "target": "プロデューサー",
+          "mentioned": "御方",
+          "scene": "プロデューサーの言葉に動揺して否定を求める場面",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "嘘だと言ってほしいと懇願し、もし該当する御方だったらと想像して怯える。",
+          "visualCue": "涙目で両手を合わせて動揺する",
+          "tone": "丁寧語、焦燥",
+          "uncertainty": "画面の名前欄と話者名の照合未完了",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "千奈",
+          "audioSummary": "嘘だと言ってほしいと取り乱しながら話す",
+          "audioCue": "パニック状態の早口",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 98,
+          "endSec": 103,
+          "speaker": "倉本千奈",
+          "target": "プロデューサー",
+          "mentioned": "心臓",
+          "scene": "恐ろしさのあまり不安を訴える場面",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "恐れすぎて心臓が止まってしまうと叫ぶ。",
+          "visualCue": "両手で頭を抑えて目を潤ませる",
+          "tone": "丁寧語、過剰な表現",
+          "uncertainty": "画面の名前欄と話者名の照合未完了",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "千奈",
+          "audioSummary": "恐ろしさで心臓が止まると訴える",
+          "audioCue": "泣き叫ぶような調子",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 103,
+          "endSec": 106,
+          "speaker": "プロデューサー",
+          "target": "倉本千奈",
+          "mentioned": "気遣い",
+          "scene": "千奈を落ち着かせようとするプロデューサーの場面",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "大丈夫だと告げ、比較的気を使わなくても問題ないと伝える。",
+          "visualCue": "テキストウィンドウのみ表示",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "問題ないと安心させる",
+          "audioCue": "穏やかなトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 106,
+          "endSec": 111,
+          "speaker": "倉本千奈",
+          "target": "プロデューサー",
+          "mentioned": "本当",
+          "scene": "プロデューサーの言葉に半信半疑で聞き返す場面",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "それが本当のことなのかと尋ねる。",
+          "visualCue": "目を伏せて不安そうに問いかける",
+          "tone": "丁寧語、疑問",
+          "uncertainty": "画面の名前欄と話者名の照合未完了",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "千奈",
+          "audioSummary": "本当であるのかと問い返す",
+          "audioCue": "不安げな声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 111,
+          "endSec": 118,
+          "speaker": "プロデューサー",
+          "target": "倉本千奈",
+          "mentioned": "別の方",
+          "scene": "不安がる千奈に対して別の提案を持ちかける場面",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "不安そうなので別の方にしておこうかと提案する。",
+          "visualCue": "テキストウィンドウのみ表示",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "不安そうなので別の人にすると提案する",
+          "audioCue": "なだめるような口調",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 118,
+          "endSec": 120,
+          "speaker": "倉本千奈",
+          "target": "プロデューサー",
+          "mentioned": "先方",
+          "scene": "別の提案を慌てて制止する場面",
+          "location": "室内",
+          "storyTime": "日中",
+          "paraphrase": "先方の迷惑にならないかと慌てて反応する。",
+          "visualCue": "両手を前に出して焦る仕草",
+          "tone": "丁寧語、慌てた様子",
+          "uncertainty": "画面の名前欄と話者名の照合未完了",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "千奈",
+          "audioSummary": "先方の迷惑になると慌てる",
+          "audioCue": "遮るような声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 60,
+          "endSec": 70,
+          "reasons": [
+            "model_uncertainty",
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 70,
+          "endSec": 80,
+          "reasons": [
+            "model_uncertainty",
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 80,
+          "endSec": 90,
+          "reasons": [
+            "model_uncertainty",
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 90,
+          "endSec": 100,
+          "reasons": [
+            "model_uncertainty",
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 100,
+          "endSec": 110,
+          "reasons": [
+            "model_uncertainty",
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 110,
+          "endSec": 120,
+          "reasons": [
+            "model_uncertainty",
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 60,
+          "endSec": 64,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 69,
+          "endSec": 75,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 75,
+          "endSec": 84,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 84,
+          "endSec": 89,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 90,
+          "endSec": 98,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 98,
+          "endSec": 103,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 106,
+          "endSec": 111,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 118,
+          "endSec": 120,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-29T02:26:03+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-28"
+    },
+    "120": {
+      "startSec": 120,
+      "endSec": 180,
+      "clipStartSec": 117,
+      "clipEndSec": 183,
+      "coverage": [
+        {
+          "startSec": 120,
+          "endSec": 130,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 130,
+          "endSec": 140,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 140,
+          "endSec": 150,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 150,
+          "endSec": 160,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 160,
+          "endSec": 170,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 170,
+          "endSec": 180,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 120,
+          "endSec": 124,
+          "speaker": "プロデューサー",
+          "target": "千奈",
+          "mentioned": "別の家庭教師",
+          "scene": "プロデューサーが千奈の家庭教師について別の提案をする場面",
+          "location": "室内",
+          "storyTime": "現在",
+          "paraphrase": "プロデューサーが千奈の不安そうな様子を見て別の家庭教師に変える提案をしている",
+          "visualCue": "千奈が立ち絵で驚いたような表情を見せる",
+          "tone": "丁寧で気遣うような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "不安そうなので別の方法にするかという提案",
+          "audioCue": "落ち着いたトーンで問いかけるように話す",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 124,
+          "endSec": 129,
+          "speaker": "プロデューサー",
+          "target": "千奈",
+          "mentioned": "先方の迷惑",
+          "scene": "家庭教師の交代を提案するプロデューサーの続きの台詞",
+          "location": "室内",
+          "storyTime": "現在",
+          "paraphrase": "いまの段階であれば先方に迷惑をかけることなく対応できると伝えている",
+          "visualCue": "プロデューサーは画面外、千奈の立ち絵が表示されている",
+          "tone": "丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "いまの段階なら先方の迷惑にならずに済むという説明",
+          "audioCue": "穏やかな語り口",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 129,
+          "endSec": 137,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "先生",
+          "scene": "プロデューサーの提案を千奈が遮る場面",
+          "location": "室内",
+          "storyTime": "現在",
+          "paraphrase": "千奈がプロデューサーの言葉を遮り、それには及びませんと強く否定している",
+          "visualCue": "千奈が真剣な表情で両手を胸の前に当てる",
+          "tone": "強い否定、敬語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "千奈",
+          "audioSummary": "いいえと強い口調で否定する発言",
+          "audioCue": "勢いよく話し出す",
+          "phraseKind": "address",
+          "phrase": "――いいえっ！それには及ばません、先生！",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 137,
+          "endSec": 149,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "先生の判断、倉本千奈のガラクタロード",
+          "scene": "自身の家庭教師について意見を述べる千奈",
+          "location": "室内",
+          "storyTime": "現在",
+          "paraphrase": "先生の判断こそが倉本千奈のガラクタロードを輝かせてくれるのだと主張している",
+          "visualCue": "千奈が自信を持った表情で身ぶりを交えて話す",
+          "tone": "熱心で敬意を含んだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "千奈",
+          "audioSummary": "先生のご判断こそがガラクタロードを輝かせてくれるという主張",
+          "audioCue": "熱意を込めて発言する",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 149,
+          "endSec": 158,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "こたびの家庭教師",
+          "scene": "家庭教師についての受け入れを表明する千奈",
+          "location": "室内",
+          "storyTime": "現在",
+          "paraphrase": "そうであるならば今回の家庭教師は誰であっても受け入れると宣言している",
+          "visualCue": "千奈が真摯な表情で頷きながら話す",
+          "tone": "丁寧で真剣な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "千奈",
+          "audioSummary": "こたびの家庭教師はどなたであっても受け入れるという発言",
+          "audioCue": "少し言葉を区切りながら決意を込めて話す",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 158,
+          "endSec": 162,
+          "speaker": "プロデューサー",
+          "target": "千奈",
+          "mentioned": "成長",
+          "scene": "千奈の成長についてプロデューサーが言及する場面",
+          "location": "室内",
+          "storyTime": "現在",
+          "paraphrase": "何度目かの同じ台詞になりつつも千奈の成長を感じていると語る",
+          "visualCue": "プロデューサーは画面外、千奈が手を合わせて聞いている",
+          "tone": "温かみのある褒め言葉",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "何度目かの同じ台詞だが成長したと感じるという発言",
+          "audioCue": "感心したようなトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 162,
+          "endSec": 170,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "ファーストライブ、筋肉痛",
+          "scene": "ファーストライブ後の思い出を語る千奈",
+          "location": "室内",
+          "storyTime": "過去",
+          "paraphrase": "育ててくれた先生に、ファーストライブを終えた直後筋肉痛で動けなくなった日のことを尋ねている",
+          "visualCue": "千奈が少し恥ずかしそうに胸の前で手を組む",
+          "tone": "回想するような語り口",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "千奈",
+          "audioSummary": "ファーストライブを終えて筋肉痛で動けなくなったあの日の思い出を問う発言",
+          "audioCue": "懐かしむような柔らかい声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 170,
+          "endSec": 180,
+          "speaker": "プロデューサー",
+          "target": "千奈",
+          "mentioned": "手作りのプレゼント、ブルドッグのマスコット",
+          "scene": "過去のプレゼントについてプロデューサーが言及する場面",
+          "location": "室内",
+          "storyTime": "過去",
+          "paraphrase": "倉本さんから手作りのブルドッグのマスコットをプレゼントされ大切にしていると答えている",
+          "visualCue": "プロデューサーの立ち絵はなくテキストのみ表示",
+          "tone": "丁寧で親しげな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "倉本さんから手作りのプレゼントをいただいたという言及",
+          "audioCue": "穏やかな語り",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 3,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-29T02:28:33+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-28"
+    }
+  },
+  "status": "partial",
+  "updatedAt": "2026-12-29T02:28:44+00:00",
+  "gaps": [
+    {
+      "startSec": 0,
+      "endSec": 10,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 10,
+      "endSec": 20,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 20,
+      "endSec": 30,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 30,
+      "endSec": 40,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 40,
+      "endSec": 50,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 50,
+      "endSec": 60,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 60,
+      "endSec": 70,
+      "reasons": [
+        "model_uncertainty",
+        "speaker_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 60,
+      "endSec": 64,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 69,
+      "endSec": 75,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 70,
+      "endSec": 80,
+      "reasons": [
+        "model_uncertainty",
+        "speaker_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 75,
+      "endSec": 84,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 80,
+      "endSec": 90,
+      "reasons": [
+        "model_uncertainty",
+        "speaker_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 84,
+      "endSec": 89,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 90,
+      "endSec": 100,
+      "reasons": [
+        "model_uncertainty",
+        "speaker_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 90,
+      "endSec": 98,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 98,
+      "endSec": 103,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 100,
+      "endSec": 110,
+      "reasons": [
+        "model_uncertainty",
+        "speaker_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 106,
+      "endSec": 111,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 110,
+      "endSec": 120,
+      "reasons": [
+        "model_uncertainty",
+        "speaker_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 118,
+      "endSec": 120,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 180,
+      "endSec": 240,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 240,
+      "endSec": 300,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 300,
+      "endSec": 360,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 360,
+      "endSec": 420,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 420,
+      "endSec": 480,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 480,
+      "endSec": 540,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 540,
+      "endSec": 600,
+      "reasons": [
+        "not_processed"
+      ]
+    },
+    {
+      "startSec": 600,
+      "endSec": 628,
+      "reasons": [
+        "not_processed"
+      ]
+    }
+  ],
+  "processedSeconds": 180
+}

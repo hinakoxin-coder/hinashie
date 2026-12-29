@@ -6,7 +6,7 @@
   "category": "music",
   "url": "https://www.youtube.com/watch?v=MSOPygD3uxE",
   "model": "gemini-3.5-flash-lite",
-  "parserVersion": "2026-12-28-v6",
+  "parserVersion": "2026-12-28-v9",
   "windows": {
     "0": {
       "startSec": 0,
@@ -1193,16 +1193,550 @@
       "endSec": 240,
       "clipStartSec": 177,
       "clipEndSec": 243,
-      "status": "failed",
+      "coverage": [
+        {
+          "startSec": 180,
+          "endSec": 190,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 190,
+          "endSec": 200,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 200,
+          "endSec": 210,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 210,
+          "endSec": 220,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 220,
+          "endSec": 230,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 230,
+          "endSec": 240,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 180,
+          "endSec": 181,
+          "speaker": "莉波",
+          "target": "プロデューサー",
+          "mentioned": "剣術の稽古",
+          "scene": "稽古場でプロデューサーと現在の稽古の調子について話している",
+          "location": "稽古場",
+          "storyTime": "日中",
+          "paraphrase": "プロデューサーに対し、見ての通り剣術の稽古は順調であると伝える",
+          "visualCue": "真剣な表情で正面を見つめる",
+          "tone": "落ち着いた口調",
+          "uncertainty": "画面の名前欄と話者名の照合未完了",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "莉",
+          "audioSummary": "見ての通り、剣術の稽古は順調だ。",
+          "audioCue": "落ち着いたトーンではっきりと発言する",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 183,
+          "endSec": 185,
+          "speaker": "莉波",
+          "target": "プロデューサー",
+          "mentioned": "殺陣の稽古",
+          "scene": "稽古場で殺陣の稽古の進捗を報告している",
+          "location": "稽古場",
+          "storyTime": "日中",
+          "paraphrase": "演劇で剣を扱う以上、感覚を取り戻しておかねば韓国を取り戻してしまうと語る",
+          "visualCue": "片手を添えながら話す",
+          "tone": "真面目な口調",
+          "uncertainty": "韓国を取り戻すという音声の表現は文脈上不自然だがそのまま聴き取れる",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "莉",
+          "audioSummary": "演劇で剣を扱う以上は、感覚を取り戻しておかねば韓国を取り戻してしまう",
+          "audioCue": "やや言い間違い気味の不自然な発話",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 185,
+          "endSec": 188,
+          "speaker": "プロデューサー",
+          "target": "莉波",
+          "mentioned": "演劇への影響",
+          "scene": "莉波の稽古の様子について意見を述べている",
+          "location": "稽古場",
+          "storyTime": "日中",
+          "paraphrase": "演劇にも良い影響を与えるだろうと肯定的な見解を示す",
+          "visualCue": "テキスト表示のみ",
+          "tone": "肯定的な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "そうですね。演劇にも良い影響を与えるでしょう。",
+          "audioCue": "同意を示す穏やかな声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 189,
+          "endSec": 192,
+          "speaker": "プロデューサー",
+          "target": "莉波",
+          "mentioned": "格闘技と拳銃の組み合わせの練習",
+          "scene": "莉波の別の練習内容について言及している",
+          "location": "稽古場",
+          "storyTime": "日中",
+          "paraphrase": "有村の方も格闘技に拳銃を組み合わせた練習をしているようだと述べる",
+          "visualCue": "テキスト表示のみ",
+          "tone": "説明的な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "有村さんの方も、格闘技に拳銃を組み合わせた練習をしているようです。",
+          "audioCue": "淡々と状況を説明する声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 192,
+          "endSec": 196,
+          "speaker": "莉波",
+          "target": "プロデューサー",
+          "mentioned": "決戦の日",
+          "scene": "決戦の日が近いことについて自分の心境を語っている",
+          "location": "稽古場",
+          "storyTime": "日中",
+          "paraphrase": "決戦の日が近いなと呟く",
+          "visualCue": "胸元に手を当てて微笑む",
+          "tone": "引き締まった口調",
+          "uncertainty": "画面の名前欄と話者名の照合未完了",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "莉",
+          "audioSummary": "フー…決戦の日は近いな。",
+          "audioCue": "息を整えながら決意を込めて発言する",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 197,
+          "endSec": 198,
+          "speaker": "プロデューサー",
+          "target": "莉波",
+          "mentioned": "実戦",
+          "scene": "莉波の言葉に対して実戦ではないかと問いかけている",
+          "location": "稽古場",
+          "storyTime": "日中",
+          "paraphrase": "実戦ではないですかと聞き返す",
+          "visualCue": "テキスト表示のみ",
+          "tone": "問いかける口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "実戦ではないですかね？",
+          "audioCue": "疑問を投げかけるトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 198,
+          "endSec": 202,
+          "speaker": "雨夜流新道師範代",
+          "target": "プロデューサー",
+          "mentioned": "雨夜流新道における剣と銃の扱い",
+          "scene": "雨夜流新道の教えについて語っている",
+          "location": "稽古場",
+          "storyTime": "日中",
+          "paraphrase": "剣で銃に挑むなら未来を視る必要が有ると説く",
+          "visualCue": "真剣な表情で話す",
+          "tone": "厳格な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "雨夜流新道師範代",
+          "audioSummary": "雨、剣で銃に挑むなら、未来を視る必要が有るぞ",
+          "audioCue": "重みのある声で教えを説く",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 202,
+          "endSec": 205,
+          "speaker": "莉波",
+          "target": "プロデューサー",
+          "mentioned": "ダンスレッスンで培った足技",
+          "scene": "現在の自身の強みについて語っている",
+          "location": "稽古場",
+          "storyTime": "日中",
+          "paraphrase": "今の私にはダンスレッスンで培った足技がありますと述べる",
+          "visualCue": "胸に手を当てて前を見据える",
+          "tone": "自信を含んだ口調",
+          "uncertainty": "画面の名前欄と話者名の照合未完了",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "莉",
+          "audioSummary": "今の私には、ダンスレッスンで培った足技があります。",
+          "audioCue": "自信に満ちたトーンで話す",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 205,
+          "endSec": 207,
+          "speaker": "雨夜流新道師範代",
+          "target": "莉波",
+          "mentioned": "雨夜流の名に泥を塗ること",
+          "scene": "流派の名にかけて戒めの言葉をかけている",
+          "location": "稽古場",
+          "storyTime": "日中",
+          "paraphrase": "ならばいい、雨夜流の名に泥を塗るなよと告げる",
+          "visualCue": "真剣な眼差しを向ける",
+          "tone": "厳格な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "雨夜流新道師範代",
+          "audioSummary": "ならばいい。雨夜流の名に泥を塗るなよ。",
+          "audioCue": "厳しく釘を刺すような声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 207,
+          "endSec": 210,
+          "speaker": "プロデューサー",
+          "target": "莉波",
+          "mentioned": "実戦ではないこと",
+          "scene": "先ほどのやり取りを訂正あるいは確認している",
+          "location": "稽古場",
+          "storyTime": "日中",
+          "paraphrase": "実戦ではないですからねと念を押す",
+          "visualCue": "テキスト表示のみ",
+          "tone": "落ち着いた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "実戦ではないですからね？",
+          "audioCue": "確認するようなトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 210,
+          "endSec": 215,
+          "speaker": "莉波",
+          "target": "プロデューサー",
+          "mentioned": "アクションシーンと台詞",
+          "scene": "演技の課題について振り返っている",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "アクションシーンはある程度様になってきたが問題は台詞だと語る",
+          "visualCue": "制服姿で腕組みをして考え込む",
+          "tone": "悩ましげな口調",
+          "uncertainty": "画面の名前欄と話者名の照合未完了",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "莉",
+          "audioSummary": "アクションシーンは、ある程度様になってきたが……問題は台詞だな。",
+          "audioCue": "課題について悩ましげに話す",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 217,
+          "endSec": 221,
+          "speaker": "プロデューサー",
+          "target": "莉波",
+          "mentioned": "参考にした資料",
+          "scene": "これまでの練習方法についてアドバイスを送っている",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "参考にした資料を思い出しながら練習していきましょうと提案する",
+          "visualCue": "テキスト表示のみ",
+          "tone": "協力的な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "そうですね。参考にした資料を思い出しながら、練習していきましょう。",
+          "audioCue": "前向きに促す声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 221,
+          "endSec": 224,
+          "speaker": "莉波",
+          "target": "プロデューサー",
+          "mentioned": "手伝い",
+          "scene": "練習の協力を呼びかけている",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "よし、貴様も手伝えと指示する",
+          "visualCue": "きりっとした表情で前を向く",
+          "tone": "威厳のある口調",
+          "uncertainty": "画面の名前欄と話者名の照合未完了",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "莉",
+          "audioSummary": "よし、貴様も手伝え。",
+          "audioCue": "力強く相手を指名する声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 225,
+          "endSec": 229,
+          "speaker": "プロデューサー",
+          "target": "莉波",
+          "mentioned": "良いニュースと悪いニュース",
+          "scene": "プロデューサーが二つの選択肢を提示している",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "良いニュースと悪いニュースがあるがどっちから聞きたいと問いかける",
+          "visualCue": "テキスト表示のみ",
+          "tone": "軽い口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "良いニュースと悪いニュースがある。どっから聞きたい？",
+          "audioCue": "いたずらっぽく選択を迫る声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 229,
+          "endSec": 236,
+          "speaker": "莉波",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサーの話",
+          "scene": "プロデューサーの提案に対して拒絶を示している",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "貴様の話など信じられん、どちらも聞く気はない失せろと一蹴する",
+          "visualCue": "腕を組んでそっぽを向く",
+          "tone": "冷淡な口調",
+          "uncertainty": "画面の名前欄と話者名の照合未完了",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "莉",
+          "audioSummary": "貴様の話など信じられん。どちらも聞く気はない。失せろ。",
+          "audioCue": "冷淡に相手を突っぱねる声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 236,
+          "endSec": 240,
+          "speaker": "プロデューサー",
+          "target": "莉波",
+          "mentioned": "後悔",
+          "scene": "莉波の拒絶に対して忠告している",
+          "location": "教室",
+          "storyTime": "日中",
+          "paraphrase": "そう言わずにきっと聞かなかったらキミは後で後悔すると思うぜと告げる",
+          "visualCue": "テキスト表示のみ",
+          "tone": "諭すような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "そう言わずに。きっと聞かなかったらキミは後で後悔すると思うぜ？",
+          "audioCue": "余裕を持ったトーンで諭す声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
       "gaps": [
         {
           "startSec": 180,
+          "endSec": 190,
+          "reasons": [
+            "model_uncertainty",
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 190,
+          "endSec": 200,
+          "reasons": [
+            "model_uncertainty",
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 200,
+          "endSec": 210,
+          "reasons": [
+            "model_uncertainty",
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 210,
+          "endSec": 220,
+          "reasons": [
+            "model_uncertainty",
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 220,
+          "endSec": 230,
+          "reasons": [
+            "model_uncertainty",
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 230,
           "endSec": 240,
           "reasons": [
-            "temporary_unavailable"
+            "model_uncertainty",
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 180,
+          "endSec": 181,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 183,
+          "endSec": 185,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 192,
+          "endSec": 196,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 198,
+          "endSec": 202,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 202,
+          "endSec": 205,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 205,
+          "endSec": 207,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 210,
+          "endSec": 215,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 221,
+          "endSec": 224,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 229,
+          "endSec": 236,
+          "reasons": [
+            "unresolved_speaker"
           ]
         }
       ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
       "attempts": [
         {
           "at": "2026-12-28T06:37:22+00:00",
@@ -1213,9 +1747,18 @@
           "fps": 2,
           "status": "failed",
           "reason": "temporary_unavailable (503)"
+        },
+        {
+          "at": "2026-12-29T01:56:38+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "needs_recheck"
         }
       ],
-      "lastAttemptDay": "2026-12-27"
+      "lastAttemptDay": "2026-12-28"
     },
     "240": {
       "startSec": 240,
@@ -2605,7 +3148,7 @@
     }
   },
   "status": "partial",
-  "updatedAt": "2026-12-28T06:43:32+00:00",
+  "updatedAt": "2026-12-29T01:57:16+00:00",
   "gaps": [
     {
       "startSec": 0,
@@ -2735,9 +3278,113 @@
     },
     {
       "startSec": 180,
+      "endSec": 190,
+      "reasons": [
+        "model_uncertainty",
+        "speaker_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 180,
+      "endSec": 181,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 183,
+      "endSec": 185,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 190,
+      "endSec": 200,
+      "reasons": [
+        "model_uncertainty",
+        "speaker_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 192,
+      "endSec": 196,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 198,
+      "endSec": 202,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 200,
+      "endSec": 210,
+      "reasons": [
+        "model_uncertainty",
+        "speaker_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 202,
+      "endSec": 205,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 205,
+      "endSec": 207,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 210,
+      "endSec": 220,
+      "reasons": [
+        "model_uncertainty",
+        "speaker_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 210,
+      "endSec": 215,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 220,
+      "endSec": 230,
+      "reasons": [
+        "model_uncertainty",
+        "speaker_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 221,
+      "endSec": 224,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 229,
+      "endSec": 236,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 230,
       "endSec": 240,
       "reasons": [
-        "temporary_unavailable"
+        "model_uncertainty",
+        "speaker_unconfirmed"
       ]
     },
     {
@@ -2867,5 +3514,5 @@
       ]
     }
   ],
-  "processedSeconds": 405
+  "processedSeconds": 465
 }

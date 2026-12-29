@@ -1,26 +1,101 @@
 {
   "schemaVersion": 1,
-  "startedAt": "2026-12-28T17:49:44+00:00",
+  "startedAt": "2026-12-29T01:54:55+00:00",
   "parserVersion": "2026-12-28-v9",
   "model": "gemini-3.5-flash-lite",
   "inventoryStatus": "complete",
-  "analysisStatus": "stopped_on_error",
-  "attempted": 3,
-  "saved": 0,
+  "analysisStatus": "resume_next_run",
+  "attempted": 122,
+  "saved": 86,
   "errors": [
     {
-      "videoId": "qaJrhLL_dro",
-      "startSec": 1140,
+      "videoId": "T-m1ChFDI8g",
+      "startSec": 180,
       "reason": "temporary_unavailable (503)"
     },
     {
-      "videoId": "mi8mQI31Xi0",
-      "startSec": 2820,
+      "videoId": "dWSYuaOiKxk",
+      "startSec": 60,
+      "reason": "temporary_unavailable (503)"
+    },
+    {
+      "videoId": "V7axsa6t9rU",
+      "startSec": 60,
+      "reason": "temporary_unavailable (503)"
+    },
+    {
+      "videoId": "T-m1ChFDI8g",
+      "startSec": 240,
+      "reason": "temporary_unavailable (503)"
+    },
+    {
+      "videoId": "T-m1ChFDI8g",
+      "startSec": 0,
+      "reason": "temporary_unavailable (503)"
+    },
+    {
+      "videoId": "Jf60QjzKNMM",
+      "startSec": 120,
+      "reason": "temporary_unavailable (503)"
+    },
+    {
+      "videoId": "de7U-TiKmKY",
+      "startSec": 240,
+      "reason": "temporary_unavailable (503)"
+    },
+    {
+      "videoId": "V7axsa6t9rU",
+      "startSec": 300,
+      "reason": "temporary_unavailable (503)"
+    },
+    {
+      "videoId": "Jf60QjzKNMM",
+      "startSec": 420,
       "reason": "temporary_unavailable (503)"
     },
     {
       "videoId": "mx31EEKsxdQ",
-      "startSec": 60,
+      "startSec": 600,
+      "reason": "temporary_unavailable (503)"
+    },
+    {
+      "videoId": "biRJNdLAt5k",
+      "startSec": 0,
+      "reason": "temporary_unavailable (503)"
+    },
+    {
+      "videoId": "mi8mQI31Xi0",
+      "startSec": 3840,
+      "reason": "temporary_unavailable (503)"
+    },
+    {
+      "videoId": "mi8mQI31Xi0",
+      "startSec": 2700,
+      "reason": "temporary_unavailable (503)"
+    },
+    {
+      "videoId": "9y8wgW8Kilc",
+      "startSec": 420,
+      "reason": "request_timeout (timeout)"
+    },
+    {
+      "videoId": "mx31EEKsxdQ",
+      "startSec": 960,
+      "reason": "temporary_unavailable (503)"
+    },
+    {
+      "videoId": "Jf60QjzKNMM",
+      "startSec": 840,
+      "reason": "temporary_unavailable (503)"
+    },
+    {
+      "videoId": "Dq57Xx52J8c",
+      "startSec": 180,
+      "reason": "request_timeout (timeout)"
+    },
+    {
+      "videoId": "mi8mQI31Xi0",
+      "startSec": 4260,
       "reason": "temporary_unavailable (503)"
     }
   ],
@@ -28,8 +103,8 @@
   "eligibleVideoCount": 282,
   "excludedVideoCount": 464,
   "mainStoryActive": "Jf60QjzKNMM",
-  "recoveryWindows": 8,
-  "queuedWindows": 3846,
+  "recoveryWindows": 9,
+  "queuedWindows": 3845,
   "deferred": [
     {
       "videoId": "CTPvlF7ZhZU",
@@ -52,12 +127,14 @@
       "reason": "earlier_main_story_pending"
     }
   ],
-  "finishedAt": "2026-12-28T17:50:28+00:00",
+  "updatedVideos": 15,
+  "wordingSamples": 157,
+  "finishedAt": "2026-12-29T02:30:12+00:00",
   "quota": {
     "quotaDate": "2026-12-28",
-    "requests": 3,
-    "reservedVideoSeconds": 198,
-    "requestedClipSeconds": 198
+    "requests": 125,
+    "reservedVideoSeconds": 8003,
+    "requestedClipSeconds": 8003
   },
   "drafts": [
     {
@@ -67,50 +144,68 @@
       "durationSeconds": 645,
       "processedSeconds": 645,
       "status": "partial",
-      "updatedAt": "2026-12-28T06:43:00+00:00",
+      "updatedAt": "2026-12-29T02:29:29+00:00",
       "gapCount": 46,
       "participantRefs": [
         {
-          "startSec": 0,
+          "startSec": 1,
           "speaker": "プロデューサー",
-          "target": "秦谷美鈴",
-          "mentioned": "ミーティングの新曲とMV制作"
+          "target": "紫谷みすず",
+          "mentioned": "今日のミーティング、新曲、それを使ったMV制作"
         },
         {
           "startSec": 5,
           "speaker": "美鈴",
           "target": "プロデューサー",
-          "mentioned": "アイドル秦谷美鈴の今後"
+          "mentioned": "重要な議題"
+        },
+        {
+          "startSec": 9,
+          "speaker": "美鈴",
+          "target": "プロデューサー",
+          "mentioned": "アイドル・紫谷美鈴の今後"
         },
         {
           "startSec": 14,
           "speaker": "プロデューサー",
           "target": "美鈴",
-          "mentioned": "元SyngUpとしての仕事の意味"
+          "mentioned": "元「SyngUp!」、仕事の意味"
         },
         {
           "startSec": 18,
           "speaker": "美鈴",
           "target": "プロデューサー",
-          "mentioned": "次のステップアップと多くの施策"
+          "mentioned": "次のステップアップに向けた多くの施策"
+        },
+        {
+          "startSec": 25,
+          "speaker": "美鈴",
+          "target": "プロデューサー",
+          "mentioned": "面倒だが楽しみでもあること"
         },
         {
           "startSec": 32,
           "speaker": "美鈴",
           "target": "プロデューサー",
-          "mentioned": "自分に向けられる楽曲"
+          "mentioned": "自分に向けた楽曲の提供"
         },
         {
           "startSec": 43,
           "speaker": "プロデューサー",
           "target": "美鈴",
-          "mentioned": "次歌いたい曲のリクエスト"
+          "mentioned": "次はこの曲を歌いたいという希望"
         },
         {
           "startSec": 50,
           "speaker": "美鈴",
           "target": "プロデューサー",
           "mentioned": "強い希望"
+        },
+        {
+          "startSec": 55,
+          "speaker": "プロデューサー",
+          "target": "美鈴",
+          "mentioned": "積極的な美鈴のリクエスト内容"
         },
         {
           "startSec": 60,
@@ -361,13 +456,157 @@
       ]
     },
     {
+      "videoId": "38d2YdbcQ-4",
+      "title": "【ガラクタロード】倉本千奈  楽曲コミュまとめ【学マス】",
+      "category": "music",
+      "durationSeconds": 628,
+      "processedSeconds": 180,
+      "status": "partial",
+      "updatedAt": "2026-12-29T02:28:44+00:00",
+      "gapCount": 28,
+      "participantRefs": [
+        {
+          "startSec": 0,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": ""
+        },
+        {
+          "startSec": 5,
+          "speaker": "プロデューサー",
+          "target": "千奈",
+          "mentioned": "倉本さん"
+        },
+        {
+          "startSec": 10,
+          "speaker": "プロデューサー",
+          "target": "千奈",
+          "mentioned": "ガラクタロード"
+        },
+        {
+          "startSec": 13,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "ガラクタロード"
+        },
+        {
+          "startSec": 18,
+          "speaker": "プロデューサー",
+          "target": "千奈",
+          "mentioned": "ガラクタロード,家庭教師"
+        },
+        {
+          "startSec": 22,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": ""
+        },
+        {
+          "startSec": 27,
+          "speaker": "プロデューサー",
+          "target": "千奈",
+          "mentioned": ""
+        },
+        {
+          "startSec": 29,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "先生"
+        },
+        {
+          "startSec": 35,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "名前"
+        },
+        {
+          "startSec": 43,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "わたくし"
+        },
+        {
+          "startSec": 64,
+          "speaker": "プロデューサー",
+          "target": "倉本千奈",
+          "mentioned": "倉本さん"
+        },
+        {
+          "startSec": 89,
+          "speaker": "プロデューサー",
+          "target": "倉本千奈",
+          "mentioned": "倉本さん"
+        },
+        {
+          "startSec": 103,
+          "speaker": "プロデューサー",
+          "target": "倉本千奈",
+          "mentioned": "気遣い"
+        },
+        {
+          "startSec": 111,
+          "speaker": "プロデューサー",
+          "target": "倉本千奈",
+          "mentioned": "別の方"
+        },
+        {
+          "startSec": 120,
+          "speaker": "プロデューサー",
+          "target": "千奈",
+          "mentioned": "別の家庭教師"
+        },
+        {
+          "startSec": 124,
+          "speaker": "プロデューサー",
+          "target": "千奈",
+          "mentioned": "先方の迷惑"
+        },
+        {
+          "startSec": 129,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "先生"
+        },
+        {
+          "startSec": 137,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "先生の判断、倉本千奈のガラクタロード"
+        },
+        {
+          "startSec": 149,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "こたびの家庭教師"
+        },
+        {
+          "startSec": 158,
+          "speaker": "プロデューサー",
+          "target": "千奈",
+          "mentioned": "成長"
+        },
+        {
+          "startSec": 162,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "ファーストライブ、筋肉痛"
+        },
+        {
+          "startSec": 170,
+          "speaker": "プロデューサー",
+          "target": "千奈",
+          "mentioned": "手作りのプレゼント、ブルドッグのマスコット"
+        }
+      ]
+    },
+    {
       "videoId": "4vij8KwORi0",
       "title": "【学マス】SRサポカ『どたばた、おそうじ』コミュまとめ",
       "category": "support",
       "durationSeconds": 251,
       "processedSeconds": 251,
       "status": "partial",
-      "updatedAt": "2026-12-28T00:16:18+00:00",
+      "updatedAt": "2026-12-29T02:30:12+00:00",
       "gapCount": 7,
       "participantRefs": [
         {
@@ -575,10 +814,10 @@
       "title": "【学マス】SRサポカ『ふたりで衣装作り』コミュまとめ",
       "category": "support",
       "durationSeconds": 198,
-      "processedSeconds": 120,
+      "processedSeconds": 198,
       "status": "partial",
-      "updatedAt": "2026-12-28T06:46:54+00:00",
-      "gapCount": 3,
+      "updatedAt": "2026-12-29T02:03:05+00:00",
+      "gapCount": 19,
       "participantRefs": [
         {
           "startSec": 60,
@@ -681,6 +920,12 @@
           "speaker": "咲季",
           "target": "莉波",
           "mentioned": ""
+        },
+        {
+          "startSec": 194,
+          "speaker": "莉波",
+          "target": "沙莉",
+          "mentioned": "沙莉の様子と写真撮影"
         }
       ]
     },
@@ -691,7 +936,7 @@
       "durationSeconds": 691,
       "processedSeconds": 691,
       "status": "partial",
-      "updatedAt": "2026-12-28T00:11:07+00:00",
+      "updatedAt": "2026-12-29T01:59:06+00:00",
       "gapCount": 57,
       "participantRefs": [
         {
@@ -1277,16 +1522,448 @@
       "title": "【Roar】十王星南   楽曲コミュまとめ【学マス】",
       "category": "music",
       "durationSeconds": 485,
-      "processedSeconds": 5,
+      "processedSeconds": 425,
       "status": "partial",
-      "updatedAt": "2026-12-28T06:47:25+00:00",
-      "gapCount": 8,
+      "updatedAt": "2026-12-29T02:20:50+00:00",
+      "gapCount": 6,
       "participantRefs": [
         {
           "startSec": 480,
           "speaker": "星南",
           "target": "ファン",
           "mentioned": "ファン"
+        },
+        {
+          "startSec": 1,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー"
+        },
+        {
+          "startSec": 3,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "十王星南"
+        },
+        {
+          "startSec": 12,
+          "speaker": "プロデューサー",
+          "target": "星南",
+          "mentioned": "星南"
+        },
+        {
+          "startSec": 19,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー"
+        },
+        {
+          "startSec": 28,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "十王星南"
+        },
+        {
+          "startSec": 34,
+          "speaker": "プロデューサー",
+          "target": "星南",
+          "mentioned": "星南"
+        },
+        {
+          "startSec": 37,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "星南"
+        },
+        {
+          "startSec": 42,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "十王星南"
+        },
+        {
+          "startSec": 53,
+          "speaker": "プロデューサー",
+          "target": "星南",
+          "mentioned": "王"
+        },
+        {
+          "startSec": 57,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "王"
+        },
+        {
+          "startSec": 76,
+          "speaker": "プロデューサー",
+          "target": "星雨",
+          "mentioned": "レガリア"
+        },
+        {
+          "startSec": 98,
+          "speaker": "プロデューサー",
+          "target": "星雨",
+          "mentioned": "剣と主物"
+        },
+        {
+          "startSec": 120,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "新楽曲によるMV制作"
+        },
+        {
+          "startSec": 123,
+          "speaker": "プロデューサー",
+          "target": "星南",
+          "mentioned": "星南の提案"
+        },
+        {
+          "startSec": 129,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサーの評価"
+        },
+        {
+          "startSec": 139,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "知っておきたいという意志"
+        },
+        {
+          "startSec": 142,
+          "speaker": "プロデューサー",
+          "target": "星南",
+          "mentioned": "約束とレガリア"
+        },
+        {
+          "startSec": 152,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "期待と感謝"
+        },
+        {
+          "startSec": 159,
+          "speaker": "プロデューサー",
+          "target": "星南",
+          "mentioned": "MV制作とレガリアのコンセプト"
+        },
+        {
+          "startSec": 173,
+          "speaker": "プロデューサー",
+          "target": "星南",
+          "mentioned": "彼女の表現しきれていない部分"
+        },
+        {
+          "startSec": 181,
+          "speaker": "プロデューサー",
+          "target": "星南",
+          "mentioned": "獅子"
+        },
+        {
+          "startSec": 185,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "自分の出番"
+        },
+        {
+          "startSec": 191,
+          "speaker": "プロデューサー",
+          "target": "星南",
+          "mentioned": "獅子をイメージしたポーズ"
+        },
+        {
+          "startSec": 193,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "ポーズ"
+        },
+        {
+          "startSec": 197,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "動物をイメージしたポージング"
+        },
+        {
+          "startSec": 203,
+          "speaker": "プロデューサー",
+          "target": "星南",
+          "mentioned": "幼少時"
+        },
+        {
+          "startSec": 206,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "獅子のポーズ"
+        },
+        {
+          "startSec": 214,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "ポーズ"
+        },
+        {
+          "startSec": 216,
+          "speaker": "プロデューサー",
+          "target": "星南",
+          "mentioned": "星南"
+        },
+        {
+          "startSec": 218,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "ポーズ"
+        },
+        {
+          "startSec": 220,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "自身の過去のポーズ"
+        },
+        {
+          "startSec": 225,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "かつての動物アニマルポーズ"
+        },
+        {
+          "startSec": 234,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "獅子のイメージ"
+        },
+        {
+          "startSec": 237,
+          "speaker": "プロデューサー",
+          "target": "星南",
+          "mentioned": "ライオンさんのイメージ"
+        },
+        {
+          "startSec": 240,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "私の昔の動物ポーズ"
+        },
+        {
+          "startSec": 242,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "獅子のイメージ"
+        },
+        {
+          "startSec": 246,
+          "speaker": "プロデューサー",
+          "target": "星南",
+          "mentioned": "ライオンさんのイメージ"
+        },
+        {
+          "startSec": 249,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサーの返答"
+        },
+        {
+          "startSec": 252,
+          "speaker": "プロデューサー",
+          "target": "星南",
+          "mentioned": "勇猛な獅子のイメージ"
+        },
+        {
+          "startSec": 257,
+          "speaker": "プロデューサー",
+          "target": "星南",
+          "mentioned": "このままの状態"
+        },
+        {
+          "startSec": 262,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "自分の新曲とライオンさんのイメージ"
+        },
+        {
+          "startSec": 268,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "軌道修正"
+        },
+        {
+          "startSec": 272,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "王たる獅子のレガリア"
+        },
+        {
+          "startSec": 277,
+          "speaker": "プロデューサー",
+          "target": "星南",
+          "mentioned": "十王星南のアイドル像"
+        },
+        {
+          "startSec": 281,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "可愛い猫のポーズ"
+        },
+        {
+          "startSec": 284,
+          "speaker": "プロデューサー",
+          "target": "星南",
+          "mentioned": "悪化している状況"
+        },
+        {
+          "startSec": 286,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサーの苦戦している姿"
+        },
+        {
+          "startSec": 291,
+          "speaker": "プロデューサー",
+          "target": "星南",
+          "mentioned": "直近の大型タイアップ"
+        },
+        {
+          "startSec": 296,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "過去の出来事"
+        },
+        {
+          "startSec": 300,
+          "speaker": "プロデューサー",
+          "target": "星南",
+          "mentioned": "タイアップ"
+        },
+        {
+          "startSec": 303,
+          "speaker": "プロデューサー",
+          "target": "星南",
+          "mentioned": "タイアップ"
+        },
+        {
+          "startSec": 305,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "咳払い"
+        },
+        {
+          "startSec": 312,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "過去の仕事"
+        },
+        {
+          "startSec": 315,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "今回の仕事"
+        },
+        {
+          "startSec": 321,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "挨拶"
+        },
+        {
+          "startSec": 325,
+          "speaker": "プロデューサー",
+          "target": "星南",
+          "mentioned": "ミーティングの予定"
+        },
+        {
+          "startSec": 329,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "新曲の件"
+        },
+        {
+          "startSec": 336,
+          "speaker": "プロデューサー",
+          "target": "星南",
+          "mentioned": "プロデューサーを信じているという発言"
+        },
+        {
+          "startSec": 340,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "音沙汰なしの状況"
+        },
+        {
+          "startSec": 350,
+          "speaker": "プロデューサー",
+          "target": "星南",
+          "mentioned": "デモ音源"
+        },
+        {
+          "startSec": 356,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "デモ音源の試聴"
+        },
+        {
+          "startSec": 360,
+          "speaker": "プロデューサー",
+          "target": "星南",
+          "mentioned": "デモ音源"
+        },
+        {
+          "startSec": 363,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "デモ音源"
+        },
+        {
+          "startSec": 367,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "楽曲の印象"
+        },
+        {
+          "startSec": 372,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "歌詞と曲調の相乗効果"
+        },
+        {
+          "startSec": 377,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "歌詞のテーマについて"
+        },
+        {
+          "startSec": 383,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "あんなに苦しんでいた様子"
+        },
+        {
+          "startSec": 389,
+          "speaker": "プロデューサー",
+          "target": "星南",
+          "mentioned": "初期コンセプトの相談経過"
+        },
+        {
+          "startSec": 395,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "撮影していた件と映像の再生"
+        },
+        {
+          "startSec": 401,
+          "speaker": "プロデューサー",
+          "target": "星南",
+          "mentioned": "場内の反応と王たる獅子のレガリア"
+        },
+        {
+          "startSec": 410,
+          "speaker": "星南",
+          "target": "プロデューサー",
+          "mentioned": "アニマルポーズの影響力"
+        },
+        {
+          "startSec": 415,
+          "speaker": "プロデューサー",
+          "target": "星南",
+          "mentioned": "クリエイターたちの再解釈"
         }
       ]
     },
@@ -1297,7 +1974,7 @@
       "durationSeconds": 288,
       "processedSeconds": 288,
       "status": "partial",
-      "updatedAt": "2026-12-28T00:02:08+00:00",
+      "updatedAt": "2026-12-29T02:25:35+00:00",
       "gapCount": 68,
       "participantRefs": [
         {
@@ -1789,14 +2466,1004 @@
       ]
     },
     {
+      "videoId": "Jf60QjzKNMM",
+      "title": "【学マス】「初星コミュ」第1章～第3章 一挙配信【アイドルマスター】",
+      "category": "hatsuboshi",
+      "durationSeconds": 9459,
+      "processedSeconds": 840,
+      "status": "partial",
+      "updatedAt": "2026-12-29T02:29:17+00:00",
+      "gapCount": 213,
+      "participantRefs": [
+        {
+          "startSec": 36,
+          "speaker": "プロデューサー",
+          "target": "",
+          "mentioned": "新入生代表による挨拶"
+        },
+        {
+          "startSec": 44,
+          "speaker": "プロデューサー",
+          "target": "",
+          "mentioned": "初星学園"
+        },
+        {
+          "startSec": 72,
+          "speaker": "プロデューサー",
+          "target": "???",
+          "mentioned": "入学式"
+        },
+        {
+          "startSec": 74,
+          "speaker": "プロデューサー",
+          "target": "???",
+          "mentioned": "入学式"
+        },
+        {
+          "startSec": 86,
+          "speaker": "プロデューサー",
+          "target": "???",
+          "mentioned": "講堂から出てくるタイミング"
+        },
+        {
+          "startSec": 98,
+          "speaker": "プロデューサー",
+          "target": "",
+          "mentioned": "花海佑芽という名前"
+        },
+        {
+          "startSec": 100,
+          "speaker": "プロデューサー",
+          "target": "花海佑芽",
+          "mentioned": "プロデューサー自身の身元"
+        },
+        {
+          "startSec": 112,
+          "speaker": "プロデューサー",
+          "target": "花海佑芽",
+          "mentioned": "唐突な依頼に対する反応"
+        },
+        {
+          "startSec": 180,
+          "speaker": "プロデューサー",
+          "target": "佐芽",
+          "mentioned": "動機"
+        },
+        {
+          "startSec": 184,
+          "speaker": "プロデューサー",
+          "target": "佐芽",
+          "mentioned": "アイドルを目指した理由"
+        },
+        {
+          "startSec": 199,
+          "speaker": "佐芽",
+          "target": "プロデューサー",
+          "mentioned": "過去の競い合い、一度も勝てなかった相手"
+        },
+        {
+          "startSec": 240,
+          "speaker": "佑芽",
+          "target": "",
+          "mentioned": "運動"
+        },
+        {
+          "startSec": 241,
+          "speaker": "佑芽",
+          "target": "",
+          "mentioned": ""
+        },
+        {
+          "startSec": 243,
+          "speaker": "佑芽",
+          "target": "",
+          "mentioned": "アイドル"
+        },
+        {
+          "startSec": 249,
+          "speaker": "佑芽",
+          "target": "プロデューサー",
+          "mentioned": "物件"
+        },
+        {
+          "startSec": 254,
+          "speaker": "佑芽",
+          "target": "プロデューサー",
+          "mentioned": ""
+        },
+        {
+          "startSec": 256,
+          "speaker": "プロデューサー",
+          "target": "佑芽",
+          "mentioned": "トップアイドル"
+        },
+        {
+          "startSec": 262,
+          "speaker": "プロデューサー",
+          "target": "佑芽",
+          "mentioned": "花海佑芽"
+        },
+        {
+          "startSec": 267,
+          "speaker": "佑芽",
+          "target": "プロデューサー",
+          "mentioned": ""
+        },
+        {
+          "startSec": 270,
+          "speaker": "佑芽",
+          "target": "プロデューサー",
+          "mentioned": ""
+        },
+        {
+          "startSec": 280,
+          "speaker": "佑芽",
+          "target": "咲季",
+          "mentioned": "お姉ちゃん"
+        },
+        {
+          "startSec": 283,
+          "speaker": "咲季",
+          "target": "佑芽",
+          "mentioned": "遅刻"
+        },
+        {
+          "startSec": 290,
+          "speaker": "佑芽",
+          "target": "咲季",
+          "mentioned": ""
+        },
+        {
+          "startSec": 295,
+          "speaker": "咲季",
+          "target": "佑芽",
+          "mentioned": "プロデューサー"
+        },
+        {
+          "startSec": 300,
+          "speaker": "佑芽",
+          "target": "咲季",
+          "mentioned": "直前の発言"
+        },
+        {
+          "startSec": 302,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー"
+        },
+        {
+          "startSec": 305,
+          "speaker": "咲季",
+          "target": "佑芽",
+          "mentioned": "プロデューサー"
+        },
+        {
+          "startSec": 308,
+          "speaker": "佑芽",
+          "target": "咲季",
+          "mentioned": "プロデューサー"
+        },
+        {
+          "startSec": 310,
+          "speaker": "プロデューサー",
+          "target": "佑芽と咲季",
+          "mentioned": "ふたり"
+        },
+        {
+          "startSec": 317,
+          "speaker": "プロデューサー",
+          "target": "佑芽",
+          "mentioned": "花海さんのお誘い"
+        },
+        {
+          "startSec": 320,
+          "speaker": "佑芽",
+          "target": "プロデューサー",
+          "mentioned": "自身の宿敵としてのプロデューサー"
+        },
+        {
+          "startSec": 322,
+          "speaker": "プロデューサー",
+          "target": "佑芽",
+          "mentioned": "現状の肯定"
+        },
+        {
+          "startSec": 323,
+          "speaker": "佑芽",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサーへの勝利宣言"
+        },
+        {
+          "startSec": 325,
+          "speaker": "佑芽",
+          "target": "咲季",
+          "mentioned": "今度こその勝利"
+        },
+        {
+          "startSec": 328,
+          "speaker": "咲季",
+          "target": "佑芽",
+          "mentioned": "受けて立つ構え"
+        },
+        {
+          "startSec": 332,
+          "speaker": "佑芽",
+          "target": "咲季",
+          "mentioned": "咲季の余裕な態度"
+        },
+        {
+          "startSec": 336,
+          "speaker": "佑芽",
+          "target": "プロデューサー",
+          "mentioned": "お姉ちゃんをよろしく頼むこと"
+        },
+        {
+          "startSec": 340,
+          "speaker": "咲季",
+          "target": "佑芽",
+          "mentioned": "余計な発言"
+        },
+        {
+          "startSec": 343,
+          "speaker": "佑芽",
+          "target": "咲季",
+          "mentioned": "その場の離脱"
+        },
+        {
+          "startSec": 347,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "佑芽の言動に対する呆れ"
+        },
+        {
+          "startSec": 351,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "佑芽とどんな話をしていたか"
+        },
+        {
+          "startSec": 354,
+          "speaker": "プロデューサー",
+          "target": "咲季",
+          "mentioned": "尊敬するお姉ちゃんの話"
+        },
+        {
+          "startSec": 356,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサーの言葉に対する動揺"
+        },
+        {
+          "startSec": 358,
+          "speaker": "プロデューサー",
+          "target": "咲季",
+          "mentioned": "咲季についての理解"
+        },
+        {
+          "startSec": 362,
+          "speaker": "プロデューサー",
+          "target": "花海咲季",
+          "mentioned": "お姉さん"
+        },
+        {
+          "startSec": 368,
+          "speaker": "プロデューサー",
+          "target": "花海咲季",
+          "mentioned": "咲季のこと"
+        },
+        {
+          "startSec": 389,
+          "speaker": "プロデューサー",
+          "target": "花海咲季",
+          "mentioned": "P科の生徒の教室"
+        },
+        {
+          "startSec": 396,
+          "speaker": "プロデューサー",
+          "target": "花海咲季",
+          "mentioned": "その認識"
+        },
+        {
+          "startSec": 418,
+          "speaker": "プロデューサー",
+          "target": "花海咲季",
+          "mentioned": "咲季の反応"
+        },
+        {
+          "startSec": 480,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "すごいヤツ"
+        },
+        {
+          "startSec": 482,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "挑んでくるヤツ"
+        },
+        {
+          "startSec": 485,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "勝負"
+        },
+        {
+          "startSec": 488,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "あの子"
+        },
+        {
+          "startSec": 490,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "私たち姉妹"
+        },
+        {
+          "startSec": 493,
+          "speaker": "プロデューサー",
+          "target": "咲季",
+          "mentioned": "理屈"
+        },
+        {
+          "startSec": 494,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "妹"
+        },
+        {
+          "startSec": 497,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "お姉ちゃん"
+        },
+        {
+          "startSec": 501,
+          "speaker": "プロデューサー",
+          "target": "咲季",
+          "mentioned": "お姉さん"
+        },
+        {
+          "startSec": 505,
+          "speaker": "プロデューサー",
+          "target": "咲季",
+          "mentioned": "事実"
+        },
+        {
+          "startSec": 507,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "あの子"
+        },
+        {
+          "startSec": 511,
+          "speaker": "プロデューサー",
+          "target": "咲季",
+          "mentioned": "あなた"
+        },
+        {
+          "startSec": 515,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "絶対負けたくない相手"
+        },
+        {
+          "startSec": 523,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "わかってるくせに"
+        },
+        {
+          "startSec": 530,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー"
+        },
+        {
+          "startSec": 540,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "ここ"
+        },
+        {
+          "startSec": 542,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー"
+        },
+        {
+          "startSec": 543,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "事務所"
+        },
+        {
+          "startSec": 568,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー"
+        },
+        {
+          "startSec": 570,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "このコたち"
+        },
+        {
+          "startSec": 573,
+          "speaker": "ことね",
+          "target": "咲季",
+          "mentioned": "台詞"
+        },
+        {
+          "startSec": 576,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー"
+        },
+        {
+          "startSec": 579,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー"
+        },
+        {
+          "startSec": 582,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "私だけ"
+        },
+        {
+          "startSec": 584,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー"
+        },
+        {
+          "startSec": 587,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー"
+        },
+        {
+          "startSec": 589,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "状況"
+        },
+        {
+          "startSec": 601,
+          "speaker": "プロデューサー",
+          "target": "3人の生徒",
+          "mentioned": "ユニットを組んでの大会優勝"
+        },
+        {
+          "startSec": 651,
+          "speaker": "咲季",
+          "target": "プロデューサーの提案",
+          "mentioned": "3人でユニットを組むこと"
+        },
+        {
+          "startSec": 654,
+          "speaker": "ことね",
+          "target": "大会の優勝",
+          "mentioned": "H.I.F.の優勝を目指すこと"
+        },
+        {
+          "startSec": 658,
+          "speaker": "プロデューサー",
+          "target": "3人の生徒",
+          "mentioned": "3人なら可能であるという確信"
+        },
+        {
+          "startSec": 660,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "この3人でのユニット結成"
+        },
+        {
+          "startSec": 661,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "H.I.F.の優勝"
+        },
+        {
+          "startSec": 664,
+          "speaker": "プロデューサー",
+          "target": "咲季、ことね、手毬",
+          "mentioned": "3人ならできるという見立て"
+        },
+        {
+          "startSec": 667,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサーの提案への不満"
+        },
+        {
+          "startSec": 669,
+          "speaker": "手毬",
+          "target": "プロデューサー・自分自身",
+          "mentioned": "自分がユニットを組むことの否定"
+        },
+        {
+          "startSec": 672,
+          "speaker": "咲季",
+          "target": "手毬",
+          "mentioned": "手毬からの拒絶に対する反論"
+        },
+        {
+          "startSec": 675,
+          "speaker": "咲季",
+          "target": "手毬",
+          "mentioned": "自分の入学試験での成績と目的"
+        },
+        {
+          "startSec": 679,
+          "speaker": "咲季",
+          "target": "手毬",
+          "mentioned": "ここに勝つために来たことと足手まといの拒否"
+        },
+        {
+          "startSec": 682,
+          "speaker": "手毬",
+          "target": "咲季",
+          "mentioned": "井の中の蛙という評価"
+        },
+        {
+          "startSec": 685,
+          "speaker": "咲季",
+          "target": "手毬",
+          "mentioned": "手毬の言葉に対する激昂"
+        },
+        {
+          "startSec": 689,
+          "speaker": "手毬",
+          "target": "咲季",
+          "mentioned": "自慢にならないことへの言及"
+        },
+        {
+          "startSec": 693,
+          "speaker": "咲季",
+          "target": "手毬",
+          "mentioned": "手毬の言葉に対する激しい反発"
+        },
+        {
+          "startSec": 697,
+          "speaker": "ことね",
+          "target": "咲季、手毬",
+          "mentioned": "喧嘩をやめるように止めること"
+        },
+        {
+          "startSec": 700,
+          "speaker": "ことね",
+          "target": "咲季",
+          "mentioned": "アイドルの表情への言及"
+        },
+        {
+          "startSec": 703,
+          "speaker": "咲季",
+          "target": "ことね・手毬",
+          "mentioned": "ユニット拒絶の再主張"
+        },
+        {
+          "startSec": 706,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサーに対する謝罪と態度の改め要求"
+        },
+        {
+          "startSec": 720,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "ユニット"
+        },
+        {
+          "startSec": 723,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "プロデュース"
+        },
+        {
+          "startSec": 726,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "この話"
+        },
+        {
+          "startSec": 728,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "自分"
+        },
+        {
+          "startSec": 731,
+          "speaker": "手毬",
+          "target": "プロデューサー",
+          "mentioned": "期待"
+        },
+        {
+          "startSec": 735,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "ふたり"
+        },
+        {
+          "startSec": 739,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサー"
+        },
+        {
+          "startSec": 743,
+          "speaker": "プロデューサー",
+          "target": "ことね",
+          "mentioned": "方針"
+        },
+        {
+          "startSec": 746,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "ユニット組む"
+        },
+        {
+          "startSec": 758,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "ふたり"
+        },
+        {
+          "startSec": 763,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "ふたり"
+        },
+        {
+          "startSec": 770,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "さっきの様子"
+        },
+        {
+          "startSec": 776,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "あのふたり"
+        },
+        {
+          "startSec": 780,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "さっきの様子"
+        },
+        {
+          "startSec": 783,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "あの日ふたり"
+        },
+        {
+          "startSec": 785,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "ふたり"
+        },
+        {
+          "startSec": 788,
+          "speaker": "プロデューサー",
+          "target": "ことね",
+          "mentioned": "説得"
+        },
+        {
+          "startSec": 789,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサーの意見"
+        },
+        {
+          "startSec": 791,
+          "speaker": "プロデューサー",
+          "target": "ことね",
+          "mentioned": "3人の相性"
+        },
+        {
+          "startSec": 794,
+          "speaker": "プロデューサー",
+          "target": "ことね",
+          "mentioned": "今後の見通し"
+        },
+        {
+          "startSec": 797,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサーの考え"
+        },
+        {
+          "startSec": 800,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "自分の決意"
+        },
+        {
+          "startSec": 805,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "やる気"
+        },
+        {
+          "startSec": 810,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "ふたりの説得"
+        },
+        {
+          "startSec": 816,
+          "speaker": "プロデューサー",
+          "target": "ことね",
+          "mentioned": "廊下を走ること"
+        },
+        {
+          "startSec": 821,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "現在の状況"
+        },
+        {
+          "startSec": 826,
+          "speaker": "プロデューサー",
+          "target": "ことね",
+          "mentioned": "行き先"
+        },
+        {
+          "startSec": 831,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサーの行動"
+        },
+        {
+          "startSec": 901,
+          "speaker": "ことね",
+          "target": "咲季",
+          "mentioned": ""
+        },
+        {
+          "startSec": 903,
+          "speaker": "ことね",
+          "target": "咲季",
+          "mentioned": ""
+        },
+        {
+          "startSec": 905,
+          "speaker": "ことね",
+          "target": "咲季",
+          "mentioned": ""
+        },
+        {
+          "startSec": 906,
+          "speaker": "ことね",
+          "target": "自身",
+          "mentioned": ""
+        },
+        {
+          "startSec": 909,
+          "speaker": "ことね",
+          "target": "咲季",
+          "mentioned": ""
+        },
+        {
+          "startSec": 916,
+          "speaker": "ことね",
+          "target": "咲季",
+          "mentioned": "花海"
+        },
+        {
+          "startSec": 920,
+          "speaker": "咲季",
+          "target": "ことね",
+          "mentioned": ""
+        },
+        {
+          "startSec": 922,
+          "speaker": "ことね",
+          "target": "咲季",
+          "mentioned": ""
+        },
+        {
+          "startSec": 925,
+          "speaker": "咲季",
+          "target": "ことね",
+          "mentioned": ""
+        },
+        {
+          "startSec": 926,
+          "speaker": "ことね",
+          "target": "咲季",
+          "mentioned": ""
+        },
+        {
+          "startSec": 929,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": ""
+        },
+        {
+          "startSec": 932,
+          "speaker": "プロデューサー",
+          "target": "咲季",
+          "mentioned": ""
+        },
+        {
+          "startSec": 936,
+          "speaker": "プロデューサー",
+          "target": "咲季",
+          "mentioned": ""
+        },
+        {
+          "startSec": 940,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": ""
+        },
+        {
+          "startSec": 945,
+          "speaker": "プロデューサー",
+          "target": "咲季",
+          "mentioned": ""
+        },
+        {
+          "startSec": 950,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": ""
+        },
+        {
+          "startSec": 953,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": ""
+        },
+        {
+          "startSec": 958,
+          "speaker": "プロデューサー",
+          "target": "ことね",
+          "mentioned": "咲季"
+        },
+        {
+          "startSec": 960,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサーの発言"
+        },
+        {
+          "startSec": 961,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "とんでもない事"
+        },
+        {
+          "startSec": 963,
+          "speaker": "プロデューサー",
+          "target": "ことね",
+          "mentioned": "咲季"
+        },
+        {
+          "startSec": 965,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサーの提案"
+        },
+        {
+          "startSec": 967,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサーの思考"
+        },
+        {
+          "startSec": 971,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "自分の成績"
+        },
+        {
+          "startSec": 973,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "落ちこぼれ"
+        },
+        {
+          "startSec": 977,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサーの提案"
+        },
+        {
+          "startSec": 979,
+          "speaker": "咲季",
+          "target": "ことね",
+          "mentioned": "ことねとの勝負"
+        },
+        {
+          "startSec": 983,
+          "speaker": "プロデューサー",
+          "target": "咲季",
+          "mentioned": "肯定"
+        },
+        {
+          "startSec": 984,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "勝負の承諾"
+        },
+        {
+          "startSec": 987,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "勝負の条件"
+        },
+        {
+          "startSec": 991,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "自分が勝った場合の条件"
+        },
+        {
+          "startSec": 996,
+          "speaker": "プロデューサー",
+          "target": "咲季",
+          "mentioned": "提案の受諾"
+        },
+        {
+          "startSec": 998,
+          "speaker": "ことね",
+          "target": "プロデューサー",
+          "mentioned": "プロデューサーの承諾への驚き"
+        },
+        {
+          "startSec": 999,
+          "speaker": "ことね",
+          "target": "咲季",
+          "mentioned": "咲季の自信への疑問"
+        },
+        {
+          "startSec": 1003,
+          "speaker": "咲季",
+          "target": "プロデューサー",
+          "mentioned": "勝負の日時"
+        },
+        {
+          "startSec": 1005,
+          "speaker": "プロデューサー",
+          "target": "咲季",
+          "mentioned": "勝負の日程"
+        },
+        {
+          "startSec": 1007,
+          "speaker": "咲季",
+          "target": "ことね",
+          "mentioned": "学園での初勝負"
+        },
+        {
+          "startSec": 1011,
+          "speaker": "咲季",
+          "target": "ことね",
+          "mentioned": "勝負への期待"
+        },
+        {
+          "startSec": 1013,
+          "speaker": "ことね",
+          "target": "咲季",
+          "mentioned": "咲季の勝負好きへの呆れ"
+        }
+      ]
+    },
+    {
       "videoId": "MSOPygD3uxE",
       "title": "【アンバランス】雨夜燕  楽曲コミュまとめ【学マス】",
       "category": "music",
       "durationSeconds": 465,
-      "processedSeconds": 405,
+      "processedSeconds": 465,
       "status": "partial",
-      "updatedAt": "2026-12-28T06:43:32+00:00",
-      "gapCount": 37,
+      "updatedAt": "2026-12-29T01:57:16+00:00",
+      "gapCount": 51,
       "participantRefs": [
         {
           "startSec": 0,
@@ -1947,6 +3614,48 @@
           "speaker": "燕",
           "target": "プロデューサー",
           "mentioned": "演劇での剣の扱い"
+        },
+        {
+          "startSec": 185,
+          "speaker": "プロデューサー",
+          "target": "莉波",
+          "mentioned": "演劇への影響"
+        },
+        {
+          "startSec": 189,
+          "speaker": "プロデューサー",
+          "target": "莉波",
+          "mentioned": "格闘技と拳銃の組み合わせの練習"
+        },
+        {
+          "startSec": 197,
+          "speaker": "プロデューサー",
+          "target": "莉波",
+          "mentioned": "実戦"
+        },
+        {
+          "startSec": 207,
+          "speaker": "プロデューサー",
+          "target": "莉波",
+          "mentioned": "実戦ではないこと"
+        },
+        {
+          "startSec": 217,
+          "speaker": "プロデューサー",
+          "target": "莉波",
+          "mentioned": "参考にした資料"
+        },
+        {
+          "startSec": 225,
+          "speaker": "プロデューサー",
+          "target": "莉波",
+          "mentioned": "良いニュースと悪いニュース"
+        },
+        {
+          "startSec": 236,
+          "speaker": "プロデューサー",
+          "target": "莉波",
+          "mentioned": "後悔"
         },
         {
           "startSec": 243,
@@ -2373,6 +4082,120 @@
           "speaker": "星南",
           "target": "ことね",
           "mentioned": "プロポーズ"
+        }
+      ]
+    },
+    {
+      "videoId": "Njll8iIevgM",
+      "title": "【学マス】SRサポカ『激辛！初星カレー！！』コミュまとめ",
+      "category": "support",
+      "durationSeconds": 199,
+      "processedSeconds": 180,
+      "status": "partial",
+      "updatedAt": "2026-12-29T02:28:53+00:00",
+      "gapCount": 19,
+      "participantRefs": [
+        {
+          "startSec": 11,
+          "speaker": "広",
+          "target": "リーリャの選択",
+          "mentioned": "選択"
+        },
+        {
+          "startSec": 16,
+          "speaker": "広",
+          "target": "初星カレーの辛さの種類",
+          "mentioned": "初星カレーの辛さ"
+        },
+        {
+          "startSec": 25,
+          "speaker": "広",
+          "target": "初星カレー《激辛》の特徴",
+          "mentioned": "激辛の特殊性"
+        },
+        {
+          "startSec": 38,
+          "speaker": "広",
+          "target": "激辛カレーの注文実績",
+          "mentioned": "激辛を注文している人物"
+        },
+        {
+          "startSec": 47,
+          "speaker": "広",
+          "target": "リーリャの好み",
+          "mentioned": "激辛を好きになること"
+        },
+        {
+          "startSec": 64,
+          "speaker": "広",
+          "target": "リーリャ",
+          "mentioned": "初星カレー"
+        },
+        {
+          "startSec": 89,
+          "speaker": "広",
+          "target": "リーリャ",
+          "mentioned": "初星カレー（激辛）"
+        },
+        {
+          "startSec": 105,
+          "speaker": "広",
+          "target": "リーリャ",
+          "mentioned": "学食のメニュー"
+        },
+        {
+          "startSec": 120,
+          "speaker": "リーリヤ",
+          "target": "篠澤広",
+          "mentioned": "学食のメニュー、初星カレー"
+        },
+        {
+          "startSec": 125,
+          "speaker": "広",
+          "target": "リーリヤ",
+          "mentioned": "激辛カレー、学食の利用頻度"
+        },
+        {
+          "startSec": 132,
+          "speaker": "リーリヤ",
+          "target": "広",
+          "mentioned": "好きな食べ物"
+        },
+        {
+          "startSec": 136,
+          "speaker": "広",
+          "target": "リーリヤ",
+          "mentioned": "咲季のペースト料理"
+        },
+        {
+          "startSec": 145,
+          "speaker": "リーリヤ",
+          "target": "広",
+          "mentioned": "ペースト料理の好みの理由"
+        },
+        {
+          "startSec": 156,
+          "speaker": "広",
+          "target": "リーリヤ",
+          "mentioned": "効率性"
+        },
+        {
+          "startSec": 157,
+          "speaker": "リーリヤ",
+          "target": "広",
+          "mentioned": "効率性"
+        },
+        {
+          "startSec": 165,
+          "speaker": "広",
+          "target": "リーリヤ",
+          "mentioned": "効率の味"
+        },
+        {
+          "startSec": 172,
+          "speaker": "広",
+          "target": "リーリヤ",
+          "mentioned": "ペーストのレシピ"
         }
       ]
     },
@@ -3151,13 +4974,373 @@
       ]
     },
     {
+      "videoId": "RATEQ3G72JU",
+      "title": "【学マス】SSRサポカ『小悪魔になっちゃえ♪』コミュまとめ",
+      "category": "support",
+      "durationSeconds": 296,
+      "processedSeconds": 296,
+      "status": "partial",
+      "updatedAt": "2026-12-29T02:12:22+00:00",
+      "gapCount": 3,
+      "participantRefs": [
+        {
+          "startSec": 1,
+          "speaker": "咲季",
+          "target": "リーリヤ・清夏",
+          "mentioned": "ハロウィンイベント用の仮装"
+        },
+        {
+          "startSec": 5,
+          "speaker": "リーリヤ",
+          "target": "自分自身・咲季・清夏",
+          "mentioned": "どういう仮装が良いか"
+        },
+        {
+          "startSec": 7,
+          "speaker": "清夏",
+          "target": "リーリヤ・咲季",
+          "mentioned": "小悪魔系"
+        },
+        {
+          "startSec": 12,
+          "speaker": "リーリヤ",
+          "target": "清夏の提案",
+          "mentioned": "角付きカチューシャ"
+        },
+        {
+          "startSec": 17,
+          "speaker": "清夏",
+          "target": "衣装の組み合わせ",
+          "mentioned": "黒いミニドレスと背中の羽根"
+        },
+        {
+          "startSec": 22,
+          "speaker": "リーリヤ",
+          "target": "衣装制作の分担",
+          "mentioned": "自分が衣装制作をする件と羽根の素材"
+        },
+        {
+          "startSec": 29,
+          "speaker": "咲季",
+          "target": "リーリヤと清夏",
+          "mentioned": "2人の会話がやけにスムーズであること"
+        },
+        {
+          "startSec": 34,
+          "speaker": "リーリヤ",
+          "target": "咲季の指摘",
+          "mentioned": "気のせいだと思うこと"
+        },
+        {
+          "startSec": 39,
+          "speaker": "清夏",
+          "target": "咲季の質問",
+          "mentioned": "咲季にその理由を話そうとすること"
+        },
+        {
+          "startSec": 44,
+          "speaker": "リーリヤ",
+          "target": "清夏",
+          "mentioned": "清夏が話し出すのを止めようと焦ること"
+        },
+        {
+          "startSec": 48,
+          "speaker": "清夏",
+          "target": "リーリヤの慌てぶり",
+          "mentioned": "リーリヤがそんなに慌てている理由"
+        },
+        {
+          "startSec": 51,
+          "speaker": "リーリヤ",
+          "target": "清夏と咲季",
+          "mentioned": "コスプレのことがみんなには秘密であること"
+        },
+        {
+          "startSec": 55,
+          "speaker": "清夏",
+          "target": "リーリヤの発言",
+          "mentioned": "秘密だったことの失念と隠すようなことではないという認識"
+        },
+        {
+          "startSec": 60,
+          "speaker": "咲季",
+          "target": "あなたたち",
+          "mentioned": "秘密"
+        },
+        {
+          "startSec": 62,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "リーリヤのいつものやつ"
+        },
+        {
+          "startSec": 69,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "こすぷれ"
+        },
+        {
+          "startSec": 73,
+          "speaker": "リーリヤ",
+          "target": "咲季",
+          "mentioned": "アニメや漫画のキャラクター"
+        },
+        {
+          "startSec": 80,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "そんな文化"
+        },
+        {
+          "startSec": 87,
+          "speaker": "リーリヤ",
+          "target": "咲季",
+          "mentioned": "咲季ちゃん"
+        },
+        {
+          "startSec": 92,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "望むところ"
+        },
+        {
+          "startSec": 96,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "いつからコスプレを趣味にしているのか"
+        },
+        {
+          "startSec": 99,
+          "speaker": "リーリヤ",
+          "target": "咲季",
+          "mentioned": "日本"
+        },
+        {
+          "startSec": 104,
+          "speaker": "リーリヤ",
+          "target": "咲季",
+          "mentioned": "スウェーデン"
+        },
+        {
+          "startSec": 111,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "問題"
+        },
+        {
+          "startSec": 113,
+          "speaker": "リーリヤ",
+          "target": "咲季",
+          "mentioned": "家族"
+        },
+        {
+          "startSec": 116,
+          "speaker": "リーリヤ",
+          "target": "咲季",
+          "mentioned": "衣装の調達"
+        },
+        {
+          "startSec": 120,
+          "speaker": "リーリヤ",
+          "target": "家族に見られること",
+          "mentioned": "家族にコスプレを見られること"
+        },
+        {
+          "startSec": 123,
+          "speaker": "リーリヤ",
+          "target": "向こうでの衣装調達の難しさ",
+          "mentioned": "向こうでの衣装の調達"
+        },
+        {
+          "startSec": 128,
+          "speaker": "清夏",
+          "target": "ベースになる素材が売っている場所",
+          "mentioned": "ベースになる素材"
+        },
+        {
+          "startSec": 132,
+          "speaker": "咲季",
+          "target": "リーリヤと清夏のコスプレ事情",
+          "mentioned": "リーリヤだけの趣味、清夏"
+        },
+        {
+          "startSec": 137,
+          "speaker": "清夏",
+          "target": "自分の役割",
+          "mentioned": "リーリヤのコスプレのお手伝い"
+        },
+        {
+          "startSec": 141,
+          "speaker": "リーリヤ",
+          "target": "清夏と自分の役割分担",
+          "mentioned": "清夏のメイク、衣装の自作"
+        },
+        {
+          "startSec": 147,
+          "speaker": "清夏",
+          "target": "リーリヤのメイクの腕前",
+          "mentioned": "最近の上達"
+        },
+        {
+          "startSec": 151,
+          "speaker": "リーリヤ",
+          "target": "清夏の優しさへの感謝",
+          "mentioned": "清ちゃんが根気強く教えてくれること"
+        },
+        {
+          "startSec": 157,
+          "speaker": "咲季",
+          "target": "コスプレ用メイクの特徴",
+          "mentioned": "普通のメイクとの違い"
+        },
+        {
+          "startSec": 162,
+          "speaker": "清夏",
+          "target": "二次元のキャラを再現するメイクのコツ",
+          "mentioned": "二次元のキャラ、ハイライトやシャドウ"
+        },
+        {
+          "startSec": 172,
+          "speaker": "清夏",
+          "target": "写真を見せること",
+          "mentioned": "写真"
+        },
+        {
+          "startSec": 180,
+          "speaker": "清夏",
+          "target": "リーリヤ",
+          "mentioned": "写真"
+        },
+        {
+          "startSec": 183,
+          "speaker": "咲季",
+          "target": "清夏が示した写真",
+          "mentioned": "写真の衣装"
+        },
+        {
+          "startSec": 185,
+          "speaker": "リーリヤ",
+          "target": "清夏",
+          "mentioned": "清夏の写真"
+        },
+        {
+          "startSec": 188,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "ハロウィンイベントの仮装"
+        },
+        {
+          "startSec": 193,
+          "speaker": "リーリヤ",
+          "target": "咲季",
+          "mentioned": "仮装のコツの質問"
+        },
+        {
+          "startSec": 197,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "専門家の意見・衣装の制作"
+        },
+        {
+          "startSec": 201,
+          "speaker": "リーリヤ",
+          "target": "咲季",
+          "mentioned": "衣装の制作"
+        },
+        {
+          "startSec": 204,
+          "speaker": "清夏",
+          "target": "リーリヤ",
+          "mentioned": "衣装やメイクと意識の問題"
+        },
+        {
+          "startSec": 208,
+          "speaker": "リーリヤ",
+          "target": "咲季・清夏",
+          "mentioned": "演じる側のコツとキャラクターの気持ち"
+        },
+        {
+          "startSec": 216,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "演劇みたいな感覚"
+        },
+        {
+          "startSec": 219,
+          "speaker": "清夏",
+          "target": "リーリヤ",
+          "mentioned": "コスプレ衣装を着た時のリーリヤの大胆さ"
+        },
+        {
+          "startSec": 240,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "演劇のような感覚"
+        },
+        {
+          "startSec": 242,
+          "speaker": "清夏",
+          "target": "リーリヤ",
+          "mentioned": "コスプレ衣装を着た時の変化"
+        },
+        {
+          "startSec": 245,
+          "speaker": "リーリヤ",
+          "target": "清夏",
+          "mentioned": "キャラクターの性格次第であること"
+        },
+        {
+          "startSec": 248,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "コスプレのイベントの有無"
+        },
+        {
+          "startSec": 251,
+          "speaker": "リーリヤ",
+          "target": "咲季",
+          "mentioned": "イベントに参加したことがないことと今後の活動"
+        },
+        {
+          "startSec": 259,
+          "speaker": "清夏",
+          "target": "リーリヤ",
+          "mentioned": "自分の写真の腕前が良いこと"
+        },
+        {
+          "startSec": 262,
+          "speaker": "リーリヤ",
+          "target": "咲季",
+          "mentioned": "ハロウィンイベントが初めてであること"
+        },
+        {
+          "startSec": 269,
+          "speaker": "咲季",
+          "target": "リーリヤ",
+          "mentioned": "アイドル活動に趣味を活かすこと"
+        },
+        {
+          "startSec": 277,
+          "speaker": "リーリヤ",
+          "target": "咲季",
+          "mentioned": "恥ずかしさと将来の選択肢"
+        },
+        {
+          "startSec": 284,
+          "speaker": "リーリヤ",
+          "target": "咲季",
+          "mentioned": "将来の選択肢についての考え"
+        }
+      ]
+    },
+    {
       "videoId": "SOSxkVVhGBg",
       "title": "【学マス】SRサポカ『威風堂々・お昼寝タイム』コミュまとめ",
       "category": "support",
       "durationSeconds": 191,
       "processedSeconds": 191,
       "status": "partial",
-      "updatedAt": "2026-12-28T06:34:16+00:00",
+      "updatedAt": "2026-12-29T02:12:40+00:00",
       "gapCount": 12,
       "participantRefs": [
         {
@@ -3329,10 +5512,10 @@
       "title": "【メタモルフォーゼ】氷渡香名江  楽曲コミュまとめ【学マス】",
       "category": "music",
       "durationSeconds": 525,
-      "processedSeconds": 120,
+      "processedSeconds": 345,
       "status": "partial",
-      "updatedAt": "2026-12-28T06:46:38+00:00",
-      "gapCount": 17,
+      "updatedAt": "2026-12-29T02:06:40+00:00",
+      "gapCount": 37,
       "participantRefs": [
         {
           "startSec": 60,
@@ -3411,6 +5594,138 @@
           "speaker": "プロデューサー",
           "target": "篠名江",
           "mentioned": "楽曲の咀嚼"
+        },
+        {
+          "startSec": 301,
+          "speaker": "千奈",
+          "target": "こちらの黄色のカーディガン",
+          "mentioned": "こちらの黄色のカーディガン"
+        },
+        {
+          "startSec": 306,
+          "speaker": "千奈",
+          "target": "黄色のカーディガン",
+          "mentioned": "カーディガン"
+        },
+        {
+          "startSec": 310,
+          "speaker": "プロデューサー",
+          "target": "千奈の提案",
+          "mentioned": "パステルカラーのパーカー"
+        },
+        {
+          "startSec": 314,
+          "speaker": "千奈",
+          "target": "プロデューサーの提案したパーカー",
+          "mentioned": "ハートのデザイン"
+        },
+        {
+          "startSec": 319,
+          "speaker": "千奈",
+          "target": "パーカーのデザイン",
+          "mentioned": "ハートのデザイン"
+        },
+        {
+          "startSec": 328,
+          "speaker": "プロデューサー",
+          "target": "試着の目的",
+          "mentioned": "それを確かめるための視察"
+        },
+        {
+          "startSec": 338,
+          "speaker": "千奈",
+          "target": "試着の状況",
+          "mentioned": "たくさん試したこと"
+        },
+        {
+          "startSec": 342,
+          "speaker": "千奈",
+          "target": "春名江の感想",
+          "mentioned": "気になるもの"
+        },
+        {
+          "startSec": 354,
+          "speaker": "千奈",
+          "target": "春名江の様子",
+          "mentioned": "普段とは違う一面"
+        },
+        {
+          "startSec": 361,
+          "speaker": "プロデューサー",
+          "target": "千歳",
+          "mentioned": "衣"
+        },
+        {
+          "startSec": 363,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "お嬢様"
+        },
+        {
+          "startSec": 367,
+          "speaker": "プロデューサー",
+          "target": "氷浪香名江",
+          "mentioned": "ライブ、衣"
+        },
+        {
+          "startSec": 378,
+          "speaker": "プロデューサー",
+          "target": "氷浪香名江",
+          "mentioned": "メイド服"
+        },
+        {
+          "startSec": 404,
+          "speaker": "プロデューサー",
+          "target": "氷浪香名江",
+          "mentioned": "一般市民"
+        },
+        {
+          "startSec": 417,
+          "speaker": "プロデューサー",
+          "target": "氷浪香名江",
+          "mentioned": "氷浪さん"
+        },
+        {
+          "startSec": 423,
+          "speaker": "プロデューサー",
+          "target": "篠N江",
+          "mentioned": "篠N江の可愛らしい面"
+        },
+        {
+          "startSec": 428,
+          "speaker": "プロデューサー",
+          "target": "篠N江",
+          "mentioned": "お世辞"
+        },
+        {
+          "startSec": 438,
+          "speaker": "プロデューサー",
+          "target": "篠N江",
+          "mentioned": "出番"
+        },
+        {
+          "startSec": 442,
+          "speaker": "篠N江",
+          "target": "自分",
+          "mentioned": "歌声と衣装"
+        },
+        {
+          "startSec": 449,
+          "speaker": "篠N江",
+          "target": "自分",
+          "mentioned": "ミスと正しさ"
+        },
+        {
+          "startSec": 487,
+          "speaker": "プロデューサー",
+          "target": "篠名江",
+          "mentioned": "倉本さんのアイデア"
+        },
+        {
+          "startSec": 504,
+          "speaker": "プロデューサー",
+          "target": "篠名江",
+          "mentioned": "変身した氷漬音名"
         }
       ]
     },
@@ -5227,6 +7542,804 @@
       ]
     },
     {
+      "videoId": "V7axsa6t9rU",
+      "title": "【学マス】氷渡香名江エピソード０ １～５話まとめ",
+      "category": "affection",
+      "durationSeconds": 2145,
+      "processedSeconds": 900,
+      "status": "partial",
+      "updatedAt": "2026-12-29T02:28:33+00:00",
+      "gapCount": 50,
+      "participantRefs": [
+        {
+          "startSec": 15,
+          "speaker": "プロデューサー",
+          "target": "倉本千奈",
+          "mentioned": "入学試験最下位の令嬢、倉本千奈さん"
+        },
+        {
+          "startSec": 22,
+          "speaker": "プロデューサー",
+          "target": "倉本千奈",
+          "mentioned": "倉本千奈、歌もダンスもだめ、転んで泥まみれ"
+        },
+        {
+          "startSec": 34,
+          "speaker": "プロデューサー",
+          "target": "倉本千奈",
+          "mentioned": "笑顔で夢を追いかけられる裏"
+        },
+        {
+          "startSec": 38,
+          "speaker": "プロデューサー",
+          "target": "倉本千奈",
+          "mentioned": "彼女に付き従うひとつの影"
+        },
+        {
+          "startSec": 120,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "自分の顔"
+        },
+        {
+          "startSec": 122,
+          "speaker": "プロデューサー",
+          "target": "香名江",
+          "mentioned": "倉本さん、撮影開始"
+        },
+        {
+          "startSec": 124,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "先生、練習したポーズ"
+        },
+        {
+          "startSec": 131,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "ポーズ"
+        },
+        {
+          "startSec": 139,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": ""
+        },
+        {
+          "startSec": 142,
+          "speaker": "プロデューサー",
+          "target": "香名江",
+          "mentioned": "氷渡さん"
+        },
+        {
+          "startSec": 145,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "可愛い"
+        },
+        {
+          "startSec": 147,
+          "speaker": "プロデューサー",
+          "target": "香名江",
+          "mentioned": "可愛いとつぶやいた"
+        },
+        {
+          "startSec": 151,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": ""
+        },
+        {
+          "startSec": 157,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "カニさんポーズ"
+        },
+        {
+          "startSec": 162,
+          "speaker": "プロデューサー",
+          "target": "香名江",
+          "mentioned": "ファンの反応"
+        },
+        {
+          "startSec": 169,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "お嬢様、お茶"
+        },
+        {
+          "startSec": 181,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "お嬢様"
+        },
+        {
+          "startSec": 187,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "わたくし"
+        },
+        {
+          "startSec": 196,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "お嬢様"
+        },
+        {
+          "startSec": 199,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "香名江"
+        },
+        {
+          "startSec": 205,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "香名江, 先生"
+        },
+        {
+          "startSec": 210,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "お嬢様"
+        },
+        {
+          "startSec": 218,
+          "speaker": "千奈",
+          "target": "プロデューサー",
+          "mentioned": "香名江"
+        },
+        {
+          "startSec": 223,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "母, 倉本家"
+        },
+        {
+          "startSec": 240,
+          "speaker": "香名江",
+          "target": "お嬢様",
+          "mentioned": "お嬢様"
+        },
+        {
+          "startSec": 246,
+          "speaker": "香名江",
+          "target": "お嬢様",
+          "mentioned": "お嬢様、撮影"
+        },
+        {
+          "startSec": 257,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "モデル姿"
+        },
+        {
+          "startSec": 264,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "写真、大旦那様"
+        },
+        {
+          "startSec": 271,
+          "speaker": "千奈",
+          "target": "先生",
+          "mentioned": "モデル姿"
+        },
+        {
+          "startSec": 279,
+          "speaker": "プロデューサー",
+          "target": "千奈",
+          "mentioned": "仕上がり"
+        },
+        {
+          "startSec": 280,
+          "speaker": "千奈",
+          "target": "先生",
+          "mentioned": "次"
+        },
+        {
+          "startSec": 290,
+          "speaker": "香名江",
+          "target": "お嬢様",
+          "mentioned": "お嬢様"
+        },
+        {
+          "startSec": 360,
+          "speaker": "プロデューサー",
+          "target": "倉本さん",
+          "mentioned": "倉本さんは公演に向けて特訓中だ。"
+        },
+        {
+          "startSec": 364,
+          "speaker": "プロデューサー",
+          "target": "自分自身",
+          "mentioned": "だが俺は、重要なプレゼンが入って同行が適わず――"
+        },
+        {
+          "startSec": 371,
+          "speaker": "プロデューサー",
+          "target": "氷渡さん",
+          "mentioned": "そこで今日は、同行する氷渡さんに学校に来てもらい、"
+        },
+        {
+          "startSec": 378,
+          "speaker": "プロデューサー",
+          "target": "トレーナー",
+          "mentioned": "トレーナーも交えて、最終打ち合わせをする予定だ。"
+        },
+        {
+          "startSec": 385,
+          "speaker": "プロデューサー",
+          "target": "氷渡さん",
+          "mentioned": "――ん？ あのメイド服は……氷渡さん？"
+        },
+        {
+          "startSec": 391,
+          "speaker": "香名江",
+          "target": "レッスン内容",
+          "mentioned": "……ターンの後は、素早く重心を……"
+        },
+        {
+          "startSec": 398,
+          "speaker": "プロデューサー",
+          "target": "氷渡さんの動き",
+          "mentioned": "(え……？ あの動き、素人のそれじゃない)"
+        },
+        {
+          "startSec": 404,
+          "speaker": "香名江",
+          "target": "ダンスのポイント",
+          "mentioned": "指先を意識して、視線は斜めに上。"
+        },
+        {
+          "startSec": 410,
+          "speaker": "プロデューサー",
+          "target": "氷渡さんの重心移動",
+          "mentioned": "(無駄のない重心移動。基礎が十分にできている……)"
+        },
+        {
+          "startSec": 416,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "……っ！？ ……いつからそこに。"
+        },
+        {
+          "startSec": 420,
+          "speaker": "プロデューサー",
+          "target": "葛城リーリヤ",
+          "mentioned": "ステージ"
+        },
+        {
+          "startSec": 427,
+          "speaker": "葛城リーリヤ",
+          "target": "プロデューサー",
+          "mentioned": "ここ"
+        },
+        {
+          "startSec": 431,
+          "speaker": "プロデューサー",
+          "target": "葛城リーリヤ",
+          "mentioned": "ここ"
+        },
+        {
+          "startSec": 435,
+          "speaker": "葛城リーリヤ",
+          "target": "プロデューサー",
+          "mentioned": "打ち合わせ"
+        },
+        {
+          "startSec": 442,
+          "speaker": "プロデューサー",
+          "target": "葛城リーリヤ",
+          "mentioned": "アイドル"
+        },
+        {
+          "startSec": 447,
+          "speaker": "葛城リーリヤ",
+          "target": "プロデューサー",
+          "mentioned": "従者"
+        },
+        {
+          "startSec": 452,
+          "speaker": "プロデューサー",
+          "target": "葛城リーリヤ",
+          "mentioned": "同行"
+        },
+        {
+          "startSec": 458,
+          "speaker": "葛城リーリヤ",
+          "target": "プロデューサー",
+          "mentioned": "ファンクラブ"
+        },
+        {
+          "startSec": 485,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "昨日の広島観光"
+        },
+        {
+          "startSec": 488,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "旅のしおり"
+        },
+        {
+          "startSec": 492,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "役立てたこと"
+        },
+        {
+          "startSec": 496,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "ライブへの不安"
+        },
+        {
+          "startSec": 503,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "千奈の様子"
+        },
+        {
+          "startSec": 507,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "今日のステージ"
+        },
+        {
+          "startSec": 512,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "周囲への迷惑"
+        },
+        {
+          "startSec": 519,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "千奈の資質"
+        },
+        {
+          "startSec": 522,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "千奈の努力"
+        },
+        {
+          "startSec": 530,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "弱音を吐いたこと"
+        },
+        {
+          "startSec": 537,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "今後の意気込み"
+        },
+        {
+          "startSec": 540,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "ライブとサイン会"
+        },
+        {
+          "startSec": 544,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "お嬢様の晴れ舞台"
+        },
+        {
+          "startSec": 555,
+          "speaker": "香名江",
+          "target": "電話の相手",
+          "mentioned": "氷渡"
+        },
+        {
+          "startSec": 566,
+          "speaker": "香名江",
+          "target": "電話の相手",
+          "mentioned": "承知"
+        },
+        {
+          "startSec": 570,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "電話の件"
+        },
+        {
+          "startSec": 573,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "サイン会の特典"
+        },
+        {
+          "startSec": 578,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "特典未着の報告"
+        },
+        {
+          "startSec": 579,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "配送事故"
+        },
+        {
+          "startSec": 583,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "渋滞"
+        },
+        {
+          "startSec": 587,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "特典をお渡しできない状況"
+        },
+        {
+          "startSec": 594,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "自分で取りに行くこと"
+        },
+        {
+          "startSec": 598,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "香名江が取りに行くこと"
+        },
+        {
+          "startSec": 600,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "衣装の受け取り"
+        },
+        {
+          "startSec": 603,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "衣装の受け取り"
+        },
+        {
+          "startSec": 604,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "ライブへの集中"
+        },
+        {
+          "startSec": 608,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "香名江の申し出"
+        },
+        {
+          "startSec": 610,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "千奈の依頼"
+        },
+        {
+          "startSec": 618,
+          "speaker": "香名江",
+          "target": "",
+          "mentioned": "ライブの開始"
+        },
+        {
+          "startSec": 629,
+          "speaker": "香名江",
+          "target": "",
+          "mentioned": "自身の走る様子"
+        },
+        {
+          "startSec": 635,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "千奈のステージの様子"
+        },
+        {
+          "startSec": 642,
+          "speaker": "香名江",
+          "target": "",
+          "mentioned": "自身の走る様子"
+        },
+        {
+          "startSec": 663,
+          "speaker": "香名江",
+          "target": "",
+          "mentioned": ""
+        },
+        {
+          "startSec": 667,
+          "speaker": "香名江",
+          "target": "",
+          "mentioned": ""
+        },
+        {
+          "startSec": 690,
+          "speaker": "香名江",
+          "target": "",
+          "mentioned": ""
+        },
+        {
+          "startSec": 698,
+          "speaker": "香名江",
+          "target": "",
+          "mentioned": ""
+        },
+        {
+          "startSec": 704,
+          "speaker": "香名江",
+          "target": "",
+          "mentioned": ""
+        },
+        {
+          "startSec": 712,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "香名江"
+        },
+        {
+          "startSec": 722,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "香名江"
+        },
+        {
+          "startSec": 728,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "香名江"
+        },
+        {
+          "startSec": 734,
+          "speaker": "香名江",
+          "target": "お嬢様",
+          "mentioned": "お嬢様"
+        },
+        {
+          "startSec": 738,
+          "speaker": "なし",
+          "target": "ライブ・サイン会",
+          "mentioned": "ライブ終演後、サイン会"
+        },
+        {
+          "startSec": 739,
+          "speaker": "千奈",
+          "target": "ライブの成果",
+          "mentioned": "ライブ"
+        },
+        {
+          "startSec": 748,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "香名江"
+        },
+        {
+          "startSec": 753,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "あの子"
+        },
+        {
+          "startSec": 760,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "お待たせ"
+        },
+        {
+          "startSec": 763,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "香名江"
+        },
+        {
+          "startSec": 765,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "特典"
+        },
+        {
+          "startSec": 770,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "本当によかった"
+        },
+        {
+          "startSec": 775,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "汗、息"
+        },
+        {
+          "startSec": 782,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "広島でのイベント"
+        },
+        {
+          "startSec": 799,
+          "speaker": "プロデューサー",
+          "target": "千奈",
+          "mentioned": "ファンクラブのツアー報告、サイン会"
+        },
+        {
+          "startSec": 807,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "香名江のサポート"
+        },
+        {
+          "startSec": 840,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "サイン会"
+        },
+        {
+          "startSec": 843,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "自身の評判"
+        },
+        {
+          "startSec": 848,
+          "speaker": "プロデューサー",
+          "target": "氷渡",
+          "mentioned": "これまでの助け"
+        },
+        {
+          "startSec": 851,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "お嬢様を守る務め"
+        },
+        {
+          "startSec": 859,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "広島公演の感想"
+        },
+        {
+          "startSec": 866,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "先生と一緒の遠征"
+        },
+        {
+          "startSec": 875,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "一緒にいくこと"
+        },
+        {
+          "startSec": 882,
+          "speaker": "プロデューサー",
+          "target": "内心",
+          "mentioned": "氷渡からの信頼"
+        },
+        {
+          "startSec": 890,
+          "speaker": "香名江",
+          "target": "お嬢様",
+          "mentioned": "お嬢様の当選"
+        },
+        {
+          "startSec": 901,
+          "speaker": "香名江",
+          "target": "旦那様",
+          "mentioned": "お嬢様"
+        },
+        {
+          "startSec": 908,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "香名江、別の人物"
+        },
+        {
+          "startSec": 915,
+          "speaker": "香名江",
+          "target": "旦那様",
+          "mentioned": "お嬢様、選挙資金、根回し"
+        },
+        {
+          "startSec": 921,
+          "speaker": "香名江",
+          "target": "旦那様",
+          "mentioned": "お嬢様の道"
+        },
+        {
+          "startSec": 927,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "香名江、自分"
+        },
+        {
+          "startSec": 941,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "香名江"
+        },
+        {
+          "startSec": 943,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "お嬢様"
+        },
+        {
+          "startSec": 948,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "勝利、猛特訓"
+        },
+        {
+          "startSec": 953,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "特訓"
+        },
+        {
+          "startSec": 965,
+          "speaker": "千奈",
+          "target": "",
+          "mentioned": "自分の足元"
+        },
+        {
+          "startSec": 972,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "遠心力"
+        },
+        {
+          "startSec": 978,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "軸"
+        },
+        {
+          "startSec": 988,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "香名江のダンス"
+        },
+        {
+          "startSec": 994,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "トレーナーの動き"
+        },
+        {
+          "startSec": 999,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "本物のアイドル"
+        },
+        {
+          "startSec": 1004,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "自分自身"
+        },
+        {
+          "startSec": 1010,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "お手本"
+        },
+        {
+          "startSec": 1014,
+          "speaker": "香名江",
+          "target": "千奈",
+          "mentioned": "サビ前のステップ"
+        },
+        {
+          "startSec": 1018,
+          "speaker": "千奈",
+          "target": "香名江",
+          "mentioned": "勝負"
+        }
+      ]
+    },
+    {
       "videoId": "VtWUgrCPi68",
       "title": "【学マス】SSRサポカ『みんなも読んでみてっ！』コミュまとめ",
       "category": "support",
@@ -5947,7 +9060,7 @@
       "durationSeconds": 1210,
       "processedSeconds": 1210,
       "status": "partial",
-      "updatedAt": "2026-12-28T06:47:17+00:00",
+      "updatedAt": "2026-12-29T02:02:27+00:00",
       "gapCount": 114,
       "participantRefs": [
         {
@@ -7279,13 +10392,175 @@
       ]
     },
     {
+      "videoId": "biRJNdLAt5k",
+      "title": "【学マス】SRサポカ『冬のお姫様と王子様』コミュまとめ",
+      "category": "support",
+      "durationSeconds": 190,
+      "processedSeconds": 130,
+      "status": "partial",
+      "updatedAt": "2026-12-29T02:21:05+00:00",
+      "gapCount": 6,
+      "participantRefs": [
+        {
+          "startSec": 62,
+          "speaker": "麻央",
+          "target": "リーリャ",
+          "mentioned": "前のシーン"
+        },
+        {
+          "startSec": 71,
+          "speaker": "リーリャ",
+          "target": "麻央",
+          "mentioned": "王子様な麻央先輩"
+        },
+        {
+          "startSec": 77,
+          "speaker": "リーリャ",
+          "target": "",
+          "mentioned": "セリフ"
+        },
+        {
+          "startSec": 79,
+          "speaker": "麻央",
+          "target": "リーリャ",
+          "mentioned": "練習"
+        },
+        {
+          "startSec": 82,
+          "speaker": "リーリャ",
+          "target": "麻央",
+          "mentioned": "麻央先輩"
+        },
+        {
+          "startSec": 94,
+          "speaker": "麻央",
+          "target": "リーリャ",
+          "mentioned": ""
+        },
+        {
+          "startSec": 95,
+          "speaker": "麻央",
+          "target": "リーリャ",
+          "mentioned": "リーリャの演技"
+        },
+        {
+          "startSec": 106,
+          "speaker": "麻央",
+          "target": "リーリャ",
+          "mentioned": "演技の経験"
+        },
+        {
+          "startSec": 117,
+          "speaker": "麻央",
+          "target": "リーリャ",
+          "mentioned": "お芝居"
+        },
+        {
+          "startSec": 120,
+          "speaker": "リーリヤ",
+          "target": "麻央",
+          "mentioned": "麻央"
+        },
+        {
+          "startSec": 127,
+          "speaker": "麻央",
+          "target": "リーリヤ",
+          "mentioned": "アニメのミュージカル"
+        },
+        {
+          "startSec": 130,
+          "speaker": "リーリヤ",
+          "target": "麻央",
+          "mentioned": "シルヴェスタの舞台"
+        },
+        {
+          "startSec": 139,
+          "speaker": "麻央",
+          "target": "リーリヤ",
+          "mentioned": "お前の望む世界"
+        },
+        {
+          "startSec": 143,
+          "speaker": "リーリヤ",
+          "target": "麻央",
+          "mentioned": "シルヴェスタのロゥ"
+        },
+        {
+          "startSec": 145,
+          "speaker": "麻央",
+          "target": "リーリヤ",
+          "mentioned": "シルヴェスタの舞台"
+        },
+        {
+          "startSec": 151,
+          "speaker": "リーリヤ",
+          "target": "麻央",
+          "mentioned": "シルヴェスタの舞台"
+        },
+        {
+          "startSec": 157,
+          "speaker": "麻央",
+          "target": "リーリヤ",
+          "mentioned": "演技の相性"
+        },
+        {
+          "startSec": 162,
+          "speaker": "リーリヤ",
+          "target": "麻央",
+          "mentioned": "今の発言"
+        },
+        {
+          "startSec": 165,
+          "speaker": "麻央",
+          "target": "リーリヤ",
+          "mentioned": "王子様"
+        },
+        {
+          "startSec": 171,
+          "speaker": "リーリヤ",
+          "target": "麻央",
+          "mentioned": "麻央の王子様ぶり"
+        },
+        {
+          "startSec": 174,
+          "speaker": "麻央",
+          "target": "リーリヤ",
+          "mentioned": "お礼"
+        },
+        {
+          "startSec": 177,
+          "speaker": "麻央",
+          "target": "リーリヤ",
+          "mentioned": "本物のお姫様"
+        },
+        {
+          "startSec": 180,
+          "speaker": "麻央",
+          "target": "リーリヤ",
+          "mentioned": "自身"
+        },
+        {
+          "startSec": 182,
+          "speaker": "麻央",
+          "target": "リーリヤ",
+          "mentioned": "リーリヤ"
+        },
+        {
+          "startSec": 186,
+          "speaker": "リーリヤ",
+          "target": "麻央",
+          "mentioned": "自身"
+        }
+      ]
+    },
+    {
       "videoId": "dWSYuaOiKxk",
       "title": "【学マス】イベントコミュ『乖轟 』side 有村麻央 全話まとめ",
       "category": "event",
       "durationSeconds": 711,
       "processedSeconds": 711,
       "status": "partial",
-      "updatedAt": "2026-12-28T06:39:45+00:00",
+      "updatedAt": "2026-12-29T01:59:53+00:00",
       "gapCount": 43,
       "participantRefs": [
         {
@@ -7837,6 +11112,234 @@
       ]
     },
     {
+      "videoId": "de7U-TiKmKY",
+      "title": "【学マス】SSRサポカ『これがあのかぼちゃ・・・』コミュまとめ",
+      "category": "support",
+      "durationSeconds": 286,
+      "processedSeconds": 240,
+      "status": "partial",
+      "updatedAt": "2026-12-29T02:05:24+00:00",
+      "gapCount": 6,
+      "participantRefs": [
+        {
+          "startSec": 0,
+          "speaker": "手毬",
+          "target": "咲季",
+          "mentioned": "咲季"
+        },
+        {
+          "startSec": 3,
+          "speaker": "手毬",
+          "target": "集合場所",
+          "mentioned": "集合場所"
+        },
+        {
+          "startSec": 9,
+          "speaker": "咲季",
+          "target": "手毬",
+          "mentioned": "手毬"
+        },
+        {
+          "startSec": 12,
+          "speaker": "手毬",
+          "target": "咲季",
+          "mentioned": "咲季"
+        },
+        {
+          "startSec": 16,
+          "speaker": "手毬",
+          "target": "咲季",
+          "mentioned": "咲季"
+        },
+        {
+          "startSec": 21,
+          "speaker": "咲季",
+          "target": "手毬",
+          "mentioned": "手毬"
+        },
+        {
+          "startSec": 29,
+          "speaker": "手毬",
+          "target": "咲季",
+          "mentioned": "咲季"
+        },
+        {
+          "startSec": 31,
+          "speaker": "咲季",
+          "target": "手毬",
+          "mentioned": "手毬"
+        },
+        {
+          "startSec": 42,
+          "speaker": "手毬",
+          "target": "咲季",
+          "mentioned": "咲季"
+        },
+        {
+          "startSec": 51,
+          "speaker": "咲季",
+          "target": "手毬",
+          "mentioned": "手毬"
+        },
+        {
+          "startSec": 60,
+          "speaker": "咲季",
+          "target": "手毬",
+          "mentioned": "かぼちゃの収穫量"
+        },
+        {
+          "startSec": 63,
+          "speaker": "咲季",
+          "target": "手毬",
+          "mentioned": "かぼちゃパーティー"
+        },
+        {
+          "startSec": 70,
+          "speaker": "手毬",
+          "target": "咲季",
+          "mentioned": "かぼちゃの煮つけ"
+        },
+        {
+          "startSec": 77,
+          "speaker": "咲季",
+          "target": "手毬",
+          "mentioned": "かぼちゃの煮つけ"
+        },
+        {
+          "startSec": 83,
+          "speaker": "手毬",
+          "target": "咲季",
+          "mentioned": "咲季の家のハロウィン"
+        },
+        {
+          "startSec": 89,
+          "speaker": "咲季",
+          "target": "手毬",
+          "mentioned": "祖父母が用意した衣装"
+        },
+        {
+          "startSec": 93,
+          "speaker": "咲季",
+          "target": "手毬",
+          "mentioned": "写真撮影"
+        },
+        {
+          "startSec": 99,
+          "speaker": "手毬",
+          "target": "咲季",
+          "mentioned": "咲季の話に対する感想"
+        },
+        {
+          "startSec": 102,
+          "speaker": "咲季",
+          "target": "手毬",
+          "mentioned": "家族の自慢"
+        },
+        {
+          "startSec": 104,
+          "speaker": "手毬",
+          "target": "咲季と妹",
+          "mentioned": "姉妹の様子と家族の愛情"
+        },
+        {
+          "startSec": 109,
+          "speaker": "咲季",
+          "target": "手毬",
+          "mentioned": "手毬の発言の意図"
+        },
+        {
+          "startSec": 111,
+          "speaker": "手毬",
+          "target": "咲季と家族",
+          "mentioned": "家族の愛情と成長記録"
+        },
+        {
+          "startSec": 127,
+          "speaker": "咲季",
+          "target": "手紙の内容",
+          "mentioned": "姉妹の身体データ、家庭、写真"
+        },
+        {
+          "startSec": 141,
+          "speaker": "咲季",
+          "target": "手紙の書き手",
+          "mentioned": "うちの家族"
+        },
+        {
+          "startSec": 162,
+          "speaker": "咲季",
+          "target": "家族と自身",
+          "mentioned": "家族全員、私と佑芽"
+        },
+        {
+          "startSec": 180,
+          "speaker": "咲季",
+          "target": "手毬",
+          "mentioned": "手毬と自分の仲"
+        },
+        {
+          "startSec": 183,
+          "speaker": "咲季",
+          "target": "手毬",
+          "mentioned": "手毬の到着と味見"
+        },
+        {
+          "startSec": 190,
+          "speaker": "手毬",
+          "target": "咲季",
+          "mentioned": "かぼちゃのスープ"
+        },
+        {
+          "startSec": 196,
+          "speaker": "手毬",
+          "target": "咲季",
+          "mentioned": "スープの感想"
+        },
+        {
+          "startSec": 202,
+          "speaker": "咲季",
+          "target": "手毬",
+          "mentioned": "手毬の反応への感想"
+        },
+        {
+          "startSec": 206,
+          "speaker": "咲季",
+          "target": "手毬",
+          "mentioned": "ハロウィンの仮装について"
+        },
+        {
+          "startSec": 210,
+          "speaker": "手毬",
+          "target": "美鈴",
+          "mentioned": "美鈴の家と一緒に何かをやったこと"
+        },
+        {
+          "startSec": 216,
+          "speaker": "咲季",
+          "target": "手毬と美鈴",
+          "mentioned": "2人が幼馴染であること"
+        },
+        {
+          "startSec": 220,
+          "speaker": "手毬",
+          "target": "咲季",
+          "mentioned": "仮装の勝負をした過去のエピソード"
+        },
+        {
+          "startSec": 228,
+          "speaker": "手毬",
+          "target": "父親",
+          "mentioned": "プリンセスの仮装を父親に勧められたこと"
+        },
+        {
+          "startSec": 236,
+          "speaker": "咲季",
+          "target": "手毬",
+          "mentioned": "手毬の弁解への理解"
+        }
+      ]
+    },
+    {
       "videoId": "f1Vp4qkSoHE",
       "title": "【学マス】SSRサポカ『足を引っ張るなよ』コミュまとめ",
       "category": "support",
@@ -8047,7 +11550,7 @@
       "durationSeconds": 187,
       "processedSeconds": 187,
       "status": "partial",
-      "updatedAt": "2026-12-28T00:04:17+00:00",
+      "updatedAt": "2026-12-29T02:10:09+00:00",
       "gapCount": 6,
       "participantRefs": [
         {
@@ -9023,9 +12526,9 @@
       "title": "【学マス】氷渡香名江 親愛度コミュ 1～10話まとめ",
       "category": "affection",
       "durationSeconds": 4299,
-      "processedSeconds": 4239,
+      "processedSeconds": 4299,
       "status": "partial",
-      "updatedAt": "2026-12-28T17:50:13+00:00",
+      "updatedAt": "2026-12-29T02:28:06+00:00",
       "gapCount": 222,
       "participantRefs": [
         {
@@ -11609,6 +15112,42 @@
           "mentioned": ""
         },
         {
+          "startSec": 4080,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "自身のアイドルとしての経験"
+        },
+        {
+          "startSec": 4083,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "どのようなアイドルになりたいか"
+        },
+        {
+          "startSec": 4090,
+          "speaker": "プロデューサー",
+          "target": "香名江",
+          "mentioned": "今のままで構わないこと、今後の輝きについて"
+        },
+        {
+          "startSec": 4095,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "未熟ゆえの迷惑、光のまぶしさに対する恐れ"
+        },
+        {
+          "startSec": 4102,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "いつかお姫様と同じ景色を見られること、そのそばにいること"
+        },
+        {
+          "startSec": 4112,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "そんな夢を胸に歩んでいくこと、プロデューサーと共に進むこと"
+        },
+        {
           "startSec": 4200,
           "speaker": "",
           "target": "",
@@ -11645,11 +15184,726 @@
       "title": "【学マス】イベントコミュ『さいごの文化祭 』全話まとめ",
       "category": "event",
       "durationSeconds": 1609,
-      "processedSeconds": 60,
+      "processedSeconds": 1020,
       "status": "partial",
-      "updatedAt": "2026-12-28T17:50:28+00:00",
-      "gapCount": 39,
-      "participantRefs": []
+      "updatedAt": "2026-12-29T02:28:22+00:00",
+      "gapCount": 96,
+      "participantRefs": [
+        {
+          "startSec": 11,
+          "speaker": "莉波",
+          "target": "本人",
+          "mentioned": "進路希望調査票"
+        },
+        {
+          "startSec": 14,
+          "speaker": "莉波",
+          "target": "本人",
+          "mentioned": "初星学園、100プロ所属審査"
+        },
+        {
+          "startSec": 21,
+          "speaker": "莉波",
+          "target": "本人",
+          "mentioned": "100プロ、本所属、アイドルへの道"
+        },
+        {
+          "startSec": 29,
+          "speaker": "莉波",
+          "target": "本人",
+          "mentioned": "本所属のチャンス、9月と1月"
+        },
+        {
+          "startSec": 33,
+          "speaker": "莉波",
+          "target": "本人",
+          "mentioned": "仮所属、レッスン"
+        },
+        {
+          "startSec": 42,
+          "speaker": "莉波",
+          "target": "本人",
+          "mentioned": "未来を決める大事なこと"
+        },
+        {
+          "startSec": 59,
+          "speaker": "莉波",
+          "target": "本人",
+          "mentioned": "文化祭"
+        },
+        {
+          "startSec": 65,
+          "speaker": "莉波",
+          "target": "文化祭",
+          "mentioned": "例年との比較"
+        },
+        {
+          "startSec": 103,
+          "speaker": "莉波",
+          "target": "初星学園の文化祭",
+          "mentioned": "ミニライブ、寸劇、コント"
+        },
+        {
+          "startSec": 117,
+          "speaker": "ことね",
+          "target": "副会長",
+          "mentioned": "副会長の登場"
+        },
+        {
+          "startSec": 126,
+          "speaker": "ことね",
+          "target": "瑠衣の発言",
+          "mentioned": "飲食系のバイト"
+        },
+        {
+          "startSec": 133,
+          "speaker": "莉波",
+          "target": "ことねの言葉、ステージの飾り付け、バルーンアート",
+          "mentioned": "本舗、バルーンアート"
+        },
+        {
+          "startSec": 140,
+          "speaker": "ことね",
+          "target": "莉波の質問",
+          "mentioned": "清夏、リーリヤ"
+        },
+        {
+          "startSec": 144,
+          "speaker": "清夏",
+          "target": "自分の作った飾り",
+          "mentioned": "ぬいぐるみ"
+        },
+        {
+          "startSec": 150,
+          "speaker": "リーリヤ",
+          "target": "清夏の作った飾り",
+          "mentioned": "清夏ちゃん"
+        },
+        {
+          "startSec": 154,
+          "speaker": "清夏",
+          "target": "リーリヤの恐竜の飾り",
+          "mentioned": "リーリヤの恐竜"
+        },
+        {
+          "startSec": 158,
+          "speaker": "リーリヤ",
+          "target": "自分の作ったトイプードル",
+          "mentioned": "トイプードル"
+        },
+        {
+          "startSec": 162,
+          "speaker": "清夏",
+          "target": "リーリヤのトイプードル",
+          "mentioned": "トイプードル"
+        },
+        {
+          "startSec": 170,
+          "speaker": "ことね",
+          "target": "咲季と月村の居場所と活動",
+          "mentioned": "ショーの稽古、麻央先輩"
+        },
+        {
+          "startSec": 180,
+          "speaker": "ことね",
+          "target": "麻央先輩",
+          "mentioned": "演劇とコント"
+        },
+        {
+          "startSec": 187,
+          "speaker": "ことね",
+          "target": "先輩たち",
+          "mentioned": "ステージ"
+        },
+        {
+          "startSec": 192,
+          "speaker": "莉波",
+          "target": "ことね",
+          "mentioned": ""
+        },
+        {
+          "startSec": 197,
+          "speaker": "莉波",
+          "target": "文化祭前の雰囲気",
+          "mentioned": "文化祭"
+        },
+        {
+          "startSec": 209,
+          "speaker": "莉波",
+          "target": "1年生のときの思い出",
+          "mentioned": "ホラーハウス"
+        },
+        {
+          "startSec": 215,
+          "speaker": "莉央",
+          "target": "ゾンビのパフォーマンス",
+          "mentioned": "ゾンビ"
+        },
+        {
+          "startSec": 219,
+          "speaker": "莉波",
+          "target": "茜ちゃんと麻央",
+          "mentioned": "大喧嘩"
+        },
+        {
+          "startSec": 224,
+          "speaker": "莉央",
+          "target": "姫崎",
+          "mentioned": "迷惑"
+        },
+        {
+          "startSec": 234,
+          "speaker": "莉波",
+          "target": "莉央の発言",
+          "mentioned": "プロ試験と選抜試験と冬のH.I.F."
+        },
+        {
+          "startSec": 242,
+          "speaker": "莉波",
+          "target": "凛",
+          "mentioned": ""
+        },
+        {
+          "startSec": 250,
+          "speaker": "麻央",
+          "target": "土方",
+          "mentioned": ""
+        },
+        {
+          "startSec": 265,
+          "speaker": "麻央",
+          "target": "土方",
+          "mentioned": ""
+        },
+        {
+          "startSec": 277,
+          "speaker": "莉波",
+          "target": "凛",
+          "mentioned": ""
+        },
+        {
+          "startSec": 286,
+          "speaker": "莉波",
+          "target": "凛",
+          "mentioned": ""
+        },
+        {
+          "startSec": 291,
+          "speaker": "麻央",
+          "target": "凛",
+          "mentioned": ""
+        },
+        {
+          "startSec": 300,
+          "speaker": "麻央",
+          "target": "莉波",
+          "mentioned": "3年生の状況"
+        },
+        {
+          "startSec": 301,
+          "speaker": "麻央",
+          "target": "莉波",
+          "mentioned": "3年生の教師や状況"
+        },
+        {
+          "startSec": 303,
+          "speaker": "麻央",
+          "target": "莉波",
+          "mentioned": "莉波たちの実行委員の仕事"
+        },
+        {
+          "startSec": 307,
+          "speaker": "莉波",
+          "target": "麻央と燕ちゃん",
+          "mentioned": "執事さん"
+        },
+        {
+          "startSec": 311,
+          "speaker": "麻央",
+          "target": "莉波",
+          "mentioned": "莉波の執事役"
+        },
+        {
+          "startSec": 314,
+          "speaker": "莉波",
+          "target": "麻央",
+          "mentioned": "男装"
+        },
+        {
+          "startSec": 319,
+          "speaker": "麻央",
+          "target": "莉波",
+          "mentioned": "演技のコツ"
+        },
+        {
+          "startSec": 322,
+          "speaker": "莉波",
+          "target": "麻央",
+          "mentioned": "1年生への演劇の指導"
+        },
+        {
+          "startSec": 327,
+          "speaker": "麻央",
+          "target": "莉波",
+          "mentioned": "稽古してきたこと"
+        },
+        {
+          "startSec": 330,
+          "speaker": "麻央",
+          "target": "後輩たち",
+          "mentioned": "3年生としての心構え"
+        },
+        {
+          "startSec": 337,
+          "speaker": "莉波",
+          "target": "麻央",
+          "mentioned": "麻央の進路希望"
+        },
+        {
+          "startSec": 341,
+          "speaker": "麻央",
+          "target": "莉波",
+          "mentioned": "9月の100プロ所属審査"
+        },
+        {
+          "startSec": 346,
+          "speaker": "麻央",
+          "target": "莉波",
+          "mentioned": "本所属"
+        },
+        {
+          "startSec": 351,
+          "speaker": "莉波",
+          "target": "麻央",
+          "mentioned": "麻央の言葉への返答"
+        },
+        {
+          "startSec": 356,
+          "speaker": "麻央",
+          "target": "生徒A",
+          "mentioned": "塗ったばかりの看板"
+        },
+        {
+          "startSec": 363,
+          "speaker": "前波",
+          "target": "飯塚",
+          "mentioned": ""
+        },
+        {
+          "startSec": 421,
+          "speaker": "莉波",
+          "target": "篠沢",
+          "mentioned": "切磋琢磨したライバル、嘘"
+        },
+        {
+          "startSec": 424,
+          "speaker": "莉波",
+          "target": "篠沢",
+          "mentioned": "生きる道"
+        },
+        {
+          "startSec": 434,
+          "speaker": "篠沢",
+          "target": "自身",
+          "mentioned": "毎日の自主レッスン、ライブの予定"
+        },
+        {
+          "startSec": 441,
+          "speaker": "篠沢",
+          "target": "自身",
+          "mentioned": "仕事、文化祭の要望書、進路の調査票"
+        },
+        {
+          "startSec": 456,
+          "speaker": "篠沢",
+          "target": "自身",
+          "mentioned": "外からの声に対する反応"
+        },
+        {
+          "startSec": 466,
+          "speaker": "星南",
+          "target": "篠沢",
+          "mentioned": "夜までの校舎"
+        },
+        {
+          "startSec": 471,
+          "speaker": "莉波",
+          "target": "星南",
+          "mentioned": "作業の遅れているクラスの監督"
+        },
+        {
+          "startSec": 476,
+          "speaker": "星南",
+          "target": "莉波",
+          "mentioned": "ここの鍵"
+        },
+        {
+          "startSec": 480,
+          "speaker": "莉波",
+          "target": "生徒",
+          "mentioned": "ここ、ここの鍵"
+        },
+        {
+          "startSec": 483,
+          "speaker": "莉波",
+          "target": "相手不明",
+          "mentioned": "初星の文化祭"
+        },
+        {
+          "startSec": 494,
+          "speaker": "莉波",
+          "target": "蓮",
+          "mentioned": "生徒会としての大仕事"
+        },
+        {
+          "startSec": 509,
+          "speaker": "莉波",
+          "target": "蓮",
+          "mentioned": "初星学園"
+        },
+        {
+          "startSec": 515,
+          "speaker": "莉波",
+          "target": "初星学園",
+          "mentioned": "初星学園"
+        },
+        {
+          "startSec": 527,
+          "speaker": "莉波",
+          "target": "みんな",
+          "mentioned": "夜食のおにぎり"
+        },
+        {
+          "startSec": 533,
+          "speaker": "千奈",
+          "target": "莉波",
+          "mentioned": "莉波お姉様"
+        },
+        {
+          "startSec": 540,
+          "speaker": "莉波",
+          "target": "メンバー全員",
+          "mentioned": "夜食のおにぎり"
+        },
+        {
+          "startSec": 542,
+          "speaker": "千奈",
+          "target": "莉波",
+          "mentioned": "おにぎり"
+        },
+        {
+          "startSec": 548,
+          "speaker": "莉波",
+          "target": "メンバー全員",
+          "mentioned": "おにぎりの具の種類"
+        },
+        {
+          "startSec": 557,
+          "speaker": "千奈",
+          "target": "瑠衣",
+          "mentioned": "差し入れの礼と遅れの詫び"
+        },
+        {
+          "startSec": 570,
+          "speaker": "莉波",
+          "target": "千奈と美鈴",
+          "mentioned": "謎解きイベントの担当"
+        },
+        {
+          "startSec": 577,
+          "speaker": "千奈",
+          "target": "莉波",
+          "mentioned": "イベントのブラッシュアップ"
+        },
+        {
+          "startSec": 583,
+          "speaker": "広",
+          "target": "千奈たち",
+          "mentioned": "プラネタリウムの期待値"
+        },
+        {
+          "startSec": 592,
+          "speaker": "広",
+          "target": "瑠衣たち",
+          "mentioned": "未完成の体験の提案"
+        },
+        {
+          "startSec": 597,
+          "speaker": "莉波",
+          "target": "広",
+          "mentioned": "体験の誘いへの返答"
+        },
+        {
+          "startSec": 660,
+          "speaker": "莉波",
+          "target": "冬の大三角",
+          "mentioned": "シリウス、ベテルギウス、プロキオン"
+        },
+        {
+          "startSec": 663,
+          "speaker": "莉波",
+          "target": "一番星",
+          "mentioned": "金星"
+        },
+        {
+          "startSec": 668,
+          "speaker": "莉波",
+          "target": "一番星",
+          "mentioned": "一番星"
+        },
+        {
+          "startSec": 678,
+          "speaker": "莉波",
+          "target": "プラネタリウム",
+          "mentioned": "プラネタリウム"
+        },
+        {
+          "startSec": 682,
+          "speaker": "星南",
+          "target": "一番星のライブの演出",
+          "mentioned": "歴代の一番星のライブ"
+        },
+        {
+          "startSec": 688,
+          "speaker": "莉波",
+          "target": "夜の校舎",
+          "mentioned": "夜の校舎"
+        },
+        {
+          "startSec": 693,
+          "speaker": "星南",
+          "target": "夜の校舎の印象",
+          "mentioned": "普段見慣れている校舎"
+        },
+        {
+          "startSec": 698,
+          "speaker": "星南",
+          "target": "1年生の頃の思い出",
+          "mentioned": "1年生の頃"
+        },
+        {
+          "startSec": 703,
+          "speaker": "莉波",
+          "target": "当時の思い出",
+          "mentioned": "当時"
+        },
+        {
+          "startSec": 706,
+          "speaker": "莉波",
+          "target": "当時の思い出の状況",
+          "mentioned": "お菓子、アイドルの曲"
+        },
+        {
+          "startSec": 711,
+          "speaker": "星南",
+          "target": "莉波の当時のはしゃぎぶり",
+          "mentioned": "星南、莉波"
+        },
+        {
+          "startSec": 715,
+          "speaker": "莉波",
+          "target": "文化祭の準備期間",
+          "mentioned": "文化祭の当日"
+        },
+        {
+          "startSec": 720,
+          "speaker": "莉波",
+          "target": "姫崎",
+          "mentioned": "文化祭"
+        },
+        {
+          "startSec": 722,
+          "speaker": "莉波",
+          "target": "莉波",
+          "mentioned": "莉波自身の気持ち"
+        },
+        {
+          "startSec": 724,
+          "speaker": "莉波",
+          "target": "莉波自身",
+          "mentioned": "過去の文化祭の時期の心境"
+        },
+        {
+          "startSec": 729,
+          "speaker": "莉波",
+          "target": "姫崎",
+          "mentioned": "姫崎の名前"
+        },
+        {
+          "startSec": 730,
+          "speaker": "莉波",
+          "target": "姫崎",
+          "mentioned": "文化祭の本番"
+        },
+        {
+          "startSec": 738,
+          "speaker": "莉波",
+          "target": "姫崎",
+          "mentioned": "文化祭"
+        },
+        {
+          "startSec": 745,
+          "speaker": "莉波",
+          "target": "姫崎",
+          "mentioned": "1年生の頃の心境"
+        },
+        {
+          "startSec": 753,
+          "speaker": "莉波",
+          "target": "先輩たち",
+          "mentioned": "先輩たちのようなアイドルへの憧れ"
+        },
+        {
+          "startSec": 762,
+          "speaker": "莉波",
+          "target": "姫崎",
+          "mentioned": "初星での3年間"
+        },
+        {
+          "startSec": 770,
+          "speaker": "莉波",
+          "target": "莉波自身",
+          "mentioned": "プロの試験への挑戦"
+        },
+        {
+          "startSec": 775,
+          "speaker": "莉波",
+          "target": "姫崎",
+          "mentioned": "9月のプロ試験と本所属"
+        },
+        {
+          "startSec": 782,
+          "speaker": "燕",
+          "target": "篠沢",
+          "mentioned": "9月のプロ試験で本所属を決めること"
+        },
+        {
+          "startSec": 793,
+          "speaker": "燕",
+          "target": "篠沢",
+          "mentioned": "篠沢自身の進路"
+        },
+        {
+          "startSec": 813,
+          "speaker": "燕",
+          "target": "篠沢",
+          "mentioned": "篠沢のこれまでの努力と、それを見ていること"
+        },
+        {
+          "startSec": 821,
+          "speaker": "燕",
+          "target": "篠沢",
+          "mentioned": "決めるのは篠沢自身であること"
+        },
+        {
+          "startSec": 868,
+          "speaker": "手毬",
+          "target": "姫崎浪波",
+          "mentioned": "おはようございます"
+        },
+        {
+          "startSec": 876,
+          "speaker": "手毬",
+          "target": "姫崎浪波",
+          "mentioned": "ミニライブ"
+        },
+        {
+          "startSec": 883,
+          "speaker": "手毬",
+          "target": "姫崎浪波",
+          "mentioned": "自分の歌"
+        },
+        {
+          "startSec": 892,
+          "speaker": "手毬",
+          "target": "姫崎浪波",
+          "mentioned": "姫崎側の状況"
+        },
+        {
+          "startSec": 902,
+          "speaker": "莉波",
+          "target": "霧",
+          "mentioned": "トラブル"
+        },
+        {
+          "startSec": 912,
+          "speaker": "莉波",
+          "target": "霧",
+          "mentioned": "クラスの出し物"
+        },
+        {
+          "startSec": 925,
+          "speaker": "莉波",
+          "target": "燕ちゃんと星南会長",
+          "mentioned": "ライブ"
+        },
+        {
+          "startSec": 940,
+          "speaker": "莉波",
+          "target": "霧",
+          "mentioned": "任せること"
+        },
+        {
+          "startSec": 1020,
+          "speaker": "莉波",
+          "target": "100プロのスカウト",
+          "mentioned": "100プロのスカウト"
+        },
+        {
+          "startSec": 1025,
+          "speaker": "莉波",
+          "target": "麻央",
+          "mentioned": "茜ちゃん"
+        },
+        {
+          "startSec": 1029,
+          "speaker": "莉波",
+          "target": "夏のサマーライブ",
+          "mentioned": "麻央、アザッシィ先輩、サマーライブ"
+        },
+        {
+          "startSec": 1037,
+          "speaker": "莉波",
+          "target": "過去の思い出",
+          "mentioned": "麻央、アザッシィ先輩"
+        },
+        {
+          "startSec": 1046,
+          "speaker": "莉波",
+          "target": "話しかけてきた人物",
+          "mentioned": ""
+        },
+        {
+          "startSec": 1057,
+          "speaker": "莉波",
+          "target": "人物の依頼",
+          "mentioned": ""
+        },
+        {
+          "startSec": 1065,
+          "speaker": "莉波",
+          "target": "十王星南の特設ステージの観覧チケット",
+          "mentioned": "十王星南の特設ステージ、観覧チケット"
+        },
+        {
+          "startSec": 1075,
+          "speaker": "莉波",
+          "target": "目の前の人物",
+          "mentioned": "この人"
+        },
+        {
+          "startSec": 1100,
+          "speaker": "篠波",
+          "target": "十王社長",
+          "mentioned": "星南会長のお父さん"
+        },
+        {
+          "startSec": 1109,
+          "speaker": "篠波",
+          "target": "十王社長",
+          "mentioned": "100プロダクションの社長"
+        }
+      ]
     },
     {
       "videoId": "q8sxF6SvOTI",
@@ -12628,10 +16882,10 @@
       "title": "【学マス】イベントコミュ『ワタシ、小悪魔♡ 』全話まとめ",
       "category": "event",
       "durationSeconds": 1576,
-      "processedSeconds": 1396,
+      "processedSeconds": 1576,
       "status": "partial",
-      "updatedAt": "2026-12-28T17:50:03+00:00",
-      "gapCount": 50,
+      "updatedAt": "2026-12-29T02:07:27+00:00",
+      "gapCount": 52,
       "participantRefs": [
         {
           "startSec": 3,
@@ -13528,34 +17782,166 @@
           "mentioned": "小悪魔キャラの台詞"
         },
         {
-          "startSec": 1086,
+          "startSec": 1083,
           "speaker": "咲季",
-          "target": "莉莉亞・姉ちゃん",
-          "mentioned": "莉莉亞"
+          "target": "リーリヤと梅",
+          "mentioned": "お姉ちゃん、リーリヤちゃん、梅ちゃん"
         },
         {
-          "startSec": 1092,
+          "startSec": 1089,
           "speaker": "咲季",
-          "target": "スタッフ",
-          "mentioned": "うまくいかない"
+          "target": "自身",
+          "mentioned": "自分"
         },
         {
-          "startSec": 1095,
-          "speaker": "咲季",
-          "target": "莉莉亞",
-          "mentioned": "演技"
+          "startSec": 1098,
+          "speaker": "リーリヤ",
+          "target": "咲季",
+          "mentioned": "芯ちゃん"
         },
         {
-          "startSec": 1101,
+          "startSec": 1102,
           "speaker": "咲季",
-          "target": "莉莉亞",
-          "mentioned": "コンセプト"
+          "target": "リーリヤと梅",
+          "mentioned": "自分"
         },
         {
-          "startSec": 1112,
-          "speaker": "咲季",
-          "target": "莉莉亞",
-          "mentioned": "お母さん役"
+          "startSec": 1105,
+          "speaker": "リーリヤ",
+          "target": "咲季と梅",
+          "mentioned": "梅ちゃん、咲季ちゃん"
+        },
+        {
+          "startSec": 1121,
+          "speaker": "リーリヤ",
+          "target": "梅",
+          "mentioned": "適性"
+        },
+        {
+          "startSec": 1130,
+          "speaker": "リーリヤ",
+          "target": "咲季",
+          "mentioned": "芯ちゃん、意見"
+        },
+        {
+          "startSec": 1140,
+          "speaker": "リーリヤ",
+          "target": "佑芽",
+          "mentioned": "佑芽の意見"
+        },
+        {
+          "startSec": 1143,
+          "speaker": "リーリヤ",
+          "target": "佑芽",
+          "mentioned": "相手のイメージ"
+        },
+        {
+          "startSec": 1149,
+          "speaker": "リーリヤ",
+          "target": "佐季",
+          "mentioned": "会話する相手"
+        },
+        {
+          "startSec": 1158,
+          "speaker": "リーリヤ",
+          "target": "佐季",
+          "mentioned": "佑芽の好きな人"
+        },
+        {
+          "startSec": 1179,
+          "speaker": "リーリヤ",
+          "target": "佐季",
+          "mentioned": "甘え上手、小悪魔"
+        },
+        {
+          "startSec": 1189,
+          "speaker": "リーリヤ",
+          "target": "佐季",
+          "mentioned": "佑芽の誘惑"
+        },
+        {
+          "startSec": 1200,
+          "speaker": "佑芽",
+          "target": "",
+          "mentioned": ""
+        },
+        {
+          "startSec": 1202,
+          "speaker": "佑芽",
+          "target": "リーリヤ",
+          "mentioned": "リーリヤ"
+        },
+        {
+          "startSec": 1204,
+          "speaker": "リーリヤ",
+          "target": "佑芽",
+          "mentioned": "佑芽"
+        },
+        {
+          "startSec": 1205,
+          "speaker": "佑芽",
+          "target": "リーリヤ",
+          "mentioned": "リーリヤ"
+        },
+        {
+          "startSec": 1208,
+          "speaker": "佑芽",
+          "target": "リーリヤ",
+          "mentioned": "リーリヤ"
+        },
+        {
+          "startSec": 1214,
+          "speaker": "佑芽",
+          "target": "",
+          "mentioned": ""
+        },
+        {
+          "startSec": 1223,
+          "speaker": "佑芽",
+          "target": "リーリヤ",
+          "mentioned": "リーリヤ"
+        },
+        {
+          "startSec": 1226,
+          "speaker": "リーリヤ",
+          "target": "佑芽",
+          "mentioned": "佑芽"
+        },
+        {
+          "startSec": 1229,
+          "speaker": "佑芽",
+          "target": "リーリヤ",
+          "mentioned": "リーリヤ"
+        },
+        {
+          "startSec": 1235,
+          "speaker": "リーリヤ",
+          "target": "佑芽",
+          "mentioned": "佑芽"
+        },
+        {
+          "startSec": 1241,
+          "speaker": "佑芽",
+          "target": "",
+          "mentioned": ""
+        },
+        {
+          "startSec": 1245,
+          "speaker": "佑芽",
+          "target": "",
+          "mentioned": ""
+        },
+        {
+          "startSec": 1250,
+          "speaker": "リーリヤ",
+          "target": "佑芽",
+          "mentioned": "佑芽"
+        },
+        {
+          "startSec": 1256,
+          "speaker": "リーリヤ",
+          "target": "佑芽",
+          "mentioned": "佑芽"
         },
         {
           "startSec": 1260,
@@ -13756,6 +18142,78 @@
           "mentioned": "咲季"
         },
         {
+          "startSec": 1440,
+          "speaker": "リーリヤ",
+          "target": "咲季",
+          "mentioned": "咲季"
+        },
+        {
+          "startSec": 1446,
+          "speaker": "莉波",
+          "target": "リーリヤ",
+          "mentioned": "お姉ちゃん"
+        },
+        {
+          "startSec": 1450,
+          "speaker": "リーリヤ",
+          "target": "莉波",
+          "mentioned": "大好き"
+        },
+        {
+          "startSec": 1452,
+          "speaker": "莉波",
+          "target": "リーリヤ",
+          "mentioned": "そうだったの"
+        },
+        {
+          "startSec": 1457,
+          "speaker": "リーリヤ",
+          "target": "莉波",
+          "mentioned": "咲季ちゃん"
+        },
+        {
+          "startSec": 1461,
+          "speaker": "リーリヤ",
+          "target": "莉波",
+          "mentioned": "莉波"
+        },
+        {
+          "startSec": 1467,
+          "speaker": "莉波",
+          "target": "リーリヤ",
+          "mentioned": "そうだな"
+        },
+        {
+          "startSec": 1471,
+          "speaker": "莉波",
+          "target": "リーリヤ",
+          "mentioned": "楽しいとき"
+        },
+        {
+          "startSec": 1478,
+          "speaker": "リーリヤ",
+          "target": "莉波",
+          "mentioned": "莉波"
+        },
+        {
+          "startSec": 1480,
+          "speaker": "莉波",
+          "target": "リーリヤ",
+          "mentioned": "家族"
+        },
+        {
+          "startSec": 1485,
+          "speaker": "莉波",
+          "target": "リーリヤ",
+          "mentioned": "助ける"
+        },
+        {
+          "startSec": 1494,
+          "speaker": "リーリヤ",
+          "target": "莉波",
+          "mentioned": "莉波"
+        },
+        {
           "startSec": 1500,
           "speaker": "リーリヤ",
           "target": "",
@@ -13816,10 +18274,10 @@
           "mentioned": "リーリヤ"
         },
         {
-          "startSec": 1570,
-          "speaker": "リーリヤ",
-          "target": "玖珂",
-          "mentioned": ""
+          "startSec": 1563,
+          "speaker": "咲季",
+          "target": "莉莉亞",
+          "mentioned": "莉莉亞"
         }
       ]
     },

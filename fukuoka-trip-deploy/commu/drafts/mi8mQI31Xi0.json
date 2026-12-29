@@ -12482,9 +12482,19 @@
           "transport": "interactions",
           "fps": 2,
           "status": "model_reviewed"
+        },
+        {
+          "at": "2026-12-29T02:18:53+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "failed",
+          "reason": "temporary_unavailable (503)"
         }
       ],
-      "lastAttemptDay": "2026-12-27"
+      "lastAttemptDay": "2026-12-28"
     },
     "2760": {
       "startSec": 2760,
@@ -12797,7 +12807,7 @@
           ]
         }
       ],
-      "wordingVersion": 2,
+      "wordingVersion": 3,
       "status": "needs_recheck",
       "attempts": [
         {
@@ -12808,9 +12818,18 @@
           "transport": "interactions",
           "fps": 2,
           "status": "needs_recheck"
+        },
+        {
+          "at": "2026-12-29T02:07:27+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "retry_not_improved"
         }
       ],
-      "lastAttemptDay": "2026-12-27"
+      "lastAttemptDay": "2026-12-28"
     },
     "2820": {
       "startSec": 2820,
@@ -13730,9 +13749,18 @@
           "transport": "interactions",
           "fps": 3,
           "status": "retry_not_improved"
+        },
+        {
+          "at": "2026-12-29T02:10:09+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "retry_not_improved"
         }
       ],
-      "lastAttemptDay": "2026-12-27"
+      "lastAttemptDay": "2026-12-28"
     },
     "3000": {
       "startSec": 3000,
@@ -14041,7 +14069,7 @@
           ]
         }
       ],
-      "wordingVersion": 2,
+      "wordingVersion": 3,
       "status": "needs_recheck",
       "attempts": [
         {
@@ -14052,9 +14080,18 @@
           "transport": "interactions",
           "fps": 2,
           "status": "needs_recheck"
+        },
+        {
+          "at": "2026-12-29T02:04:48+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "retry_not_improved"
         }
       ],
-      "lastAttemptDay": "2026-12-27"
+      "lastAttemptDay": "2026-12-28"
     },
     "3060": {
       "startSec": 3060,
@@ -14268,9 +14305,10 @@
           "speakerBasis": "screen_label",
           "wordingBasis": "screen_audio_agree",
           "speechKind": "speech",
-          "phraseKind": "none",
-          "phrase": "",
-          "verification": "model_candidate"
+          "phraseKind": "other",
+          "phrase": "はい。あなたを見て言った、あの言葉です。",
+          "verification": "model_candidate",
+          "phraseScope": "sentence"
         },
         {
           "startSec": 3083,
@@ -14368,9 +14406,10 @@
           "speakerBasis": "screen_label",
           "wordingBasis": "screen_audio_agree",
           "speechKind": "speech",
-          "phraseKind": "none",
-          "phrase": "",
-          "verification": "model_candidate"
+          "phraseKind": "other",
+          "phrase": "あっ……",
+          "verification": "model_candidate",
+          "phraseScope": "sentence"
         },
         {
           "startSec": 3103,
@@ -14414,7 +14453,7 @@
         }
       ],
       "gaps": [],
-      "wordingVersion": 2,
+      "wordingVersion": 3,
       "status": "model_reviewed",
       "attempts": [
         {
@@ -14425,9 +14464,18 @@
           "transport": "interactions",
           "fps": 2,
           "status": "model_reviewed"
+        },
+        {
+          "at": "2026-12-29T02:15:47+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "needs_recheck"
         }
       ],
-      "lastAttemptDay": "2026-12-27"
+      "lastAttemptDay": "2026-12-28"
     },
     "3120": {
       "startSec": 3120,
@@ -16826,9 +16874,18 @@
           "transport": "interactions",
           "fps": 2,
           "status": "needs_recheck"
+        },
+        {
+          "at": "2026-12-29T02:11:26+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "retry_not_improved"
         }
       ],
-      "lastAttemptDay": "2026-12-27"
+      "lastAttemptDay": "2026-12-28"
     },
     "3720": {
       "startSec": 3720,
@@ -17184,9 +17241,18 @@
           "transport": "interactions",
           "fps": 2,
           "status": "needs_recheck"
+        },
+        {
+          "at": "2026-12-29T02:12:51+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "retry_not_improved"
         }
       ],
-      "lastAttemptDay": "2026-12-27"
+      "lastAttemptDay": "2026-12-28"
     },
     "3780": {
       "startSec": 3780,
@@ -17503,9 +17569,18 @@
           "transport": "interactions",
           "fps": 2,
           "status": "needs_recheck"
+        },
+        {
+          "at": "2026-12-29T02:14:50+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "retry_not_improved"
         }
       ],
-      "lastAttemptDay": "2026-12-27"
+      "lastAttemptDay": "2026-12-28"
     },
     "3840": {
       "startSec": 3840,
@@ -17856,9 +17931,19 @@
           "transport": "interactions",
           "fps": 2,
           "status": "needs_recheck"
+        },
+        {
+          "at": "2026-12-29T02:16:29+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "failed",
+          "reason": "temporary_unavailable (503)"
         }
       ],
-      "lastAttemptDay": "2026-12-27"
+      "lastAttemptDay": "2026-12-28"
     },
     "3900": {
       "startSec": 3900,
@@ -18897,25 +18982,225 @@
           "transport": "interactions",
           "fps": 2,
           "status": "needs_recheck"
+        },
+        {
+          "at": "2026-12-29T02:18:20+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "retry_not_improved"
         }
       ],
-      "lastAttemptDay": "2026-12-27"
+      "lastAttemptDay": "2026-12-28"
     },
     "4080": {
       "startSec": 4080,
       "endSec": 4140,
       "clipStartSec": 4077,
       "clipEndSec": 4143,
-      "status": "failed",
-      "gaps": [
+      "coverage": [
         {
           "startSec": 4080,
+          "endSec": 4090,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 4090,
+          "endSec": 4100,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 4100,
+          "endSec": 4110,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 4110,
+          "endSec": 4120,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 4120,
+          "endSec": 4130,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 4130,
+          "endSec": 4140,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 4080,
+          "endSec": 4083,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "自身のアイドルとしての経験",
+          "scene": "アイドルについての自認を語る場面",
+          "location": "屋内",
+          "storyTime": "日常の会話",
+          "paraphrase": "ようやくステージに立てるようになったばかりのひよこであると自己紹介する。",
+          "visualCue": "目を閉じている",
+          "tone": "丁寧で控えめな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "香名江",
+          "audioSummary": "ようやくステージに立てるようになったひよこと自己紹介する",
+          "audioCue": "落ち着いた丁寧なトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 4083,
+          "endSec": 4089,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "どのようなアイドルになりたいか",
+          "scene": "どのようなアイドルになりたいか問われてそれすら曖昧だと答える場面",
+          "location": "屋内",
+          "storyTime": "日常の会話",
+          "paraphrase": "どのようなアイドルになりたいかすらも曖昧であると心情を吐露する。",
+          "visualCue": "目を開けて正面を見る",
+          "tone": "不安げで思案するような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "香名江",
+          "audioSummary": "どのようなアイドルになりたいかすらも曖昧だと語る",
+          "audioCue": "少し言い淀みを含んだ声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 4090,
+          "endSec": 4095,
+          "speaker": "プロデューサー",
+          "target": "香名江",
+          "mentioned": "今のままで構わないこと、今後の輝きについて",
+          "scene": "香名江の曖昧な状態を受け止め、今後の伴走を語る場面",
+          "location": "屋内",
+          "storyTime": "日常の会話",
+          "paraphrase": "いまはそれで構わない、いつかあなただけの輝きを見つけられるはずだと伝える。",
+          "visualCue": "腕を組んで佇む姿",
+          "tone": "励ますような優しい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "いまはそれで構わないと話し相手を肯定する",
+          "audioCue": "温かみのある優しいトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 4095,
+          "endSec": 4102,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "未熟ゆえの迷惑、光のまぶしさに対する恐れ",
+          "scene": "プロデューサーの言葉を受けて自身の未熟さと不安を語る場面",
+          "location": "屋内",
+          "storyTime": "日常の会話",
+          "paraphrase": "未熟ゆえに迷惑をかけるかもしれない、高く飛ぶほど光のまぶしさにひるんでしまうかもしれないと語る。",
+          "visualCue": "目を閉じて話す",
+          "tone": "遠慮がちで恐縮した口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "香名江",
+          "audioSummary": "未熟ゆえに迷惑をかけたりひるんだりすると語る",
+          "audioCue": "少し切なそうなトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 4102,
+          "endSec": 4112,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "いつかお姫様と同じ景色を見られること、そのそばにいること",
+          "scene": "将来の理想とプロデューサーへの思いを語る場面",
+          "location": "屋内",
+          "storyTime": "日常の会話",
+          "paraphrase": "いつか天上でのお姫様と同じ景色が見られ、そのそばで輝かせられる自分でありたいと願う。",
+          "visualCue": "手を胸元に当てて微笑む",
+          "tone": "前向きで祈るような口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "香名江",
+          "audioSummary": "いつかお姫様と同じ景色が見られるようになりたいと願う",
+          "audioCue": "希望を込めた優しい声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 4112,
+          "endSec": 4130,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "そんな夢を胸に歩んでいくこと、プロデューサーと共に進むこと",
+          "scene": "プロデューサーと共に夢に向かって歩み出す決意を語る場面",
+          "location": "屋内",
+          "storyTime": "日常の会話",
+          "paraphrase": "そんな夢を胸に、プロデューサーと共にこれからも歩んでまいりますと締めくくる。",
+          "visualCue": "穏やかな笑顔で胸元に手を当てる",
+          "tone": "決意に満ちた丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "香名江",
+          "audioSummary": "プロデューサーと共に夢に向かって歩んでいくと誓う",
+          "audioCue": "明るく力強いトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 4130,
           "endSec": 4140,
           "reasons": [
-            "temporary_unavailable"
+            "dialogue_without_evidence"
           ]
         }
       ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
       "attempts": [
         {
           "at": "2026-12-28T06:43:09+00:00",
@@ -18926,9 +19211,18 @@
           "fps": 2,
           "status": "failed",
           "reason": "temporary_unavailable (503)"
+        },
+        {
+          "at": "2026-12-29T01:59:06+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "needs_recheck"
         }
       ],
-      "lastAttemptDay": "2026-12-27"
+      "lastAttemptDay": "2026-12-28"
     },
     "4140": {
       "startSec": 4140,
@@ -19105,9 +19399,18 @@
           "transport": "interactions",
           "fps": 2,
           "status": "needs_recheck"
+        },
+        {
+          "at": "2026-12-29T02:21:19+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "retry_not_improved"
         }
       ],
-      "lastAttemptDay": "2026-12-27"
+      "lastAttemptDay": "2026-12-28"
     },
     "4200": {
       "startSec": 4200,
@@ -19330,9 +19633,18 @@
           "transport": "interactions",
           "fps": 2,
           "status": "needs_recheck"
+        },
+        {
+          "at": "2026-12-29T02:22:54+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "retry_not_improved"
         }
       ],
-      "lastAttemptDay": "2026-12-27"
+      "lastAttemptDay": "2026-12-28"
     },
     "4260": {
       "startSec": 4260,
@@ -19440,13 +19752,23 @@
           "transport": "interactions",
           "fps": 2,
           "status": "needs_recheck"
+        },
+        {
+          "at": "2026-12-29T02:27:06+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "failed",
+          "reason": "temporary_unavailable (503)"
         }
       ],
-      "lastAttemptDay": "2026-12-27"
+      "lastAttemptDay": "2026-12-28"
     }
   },
   "status": "partial",
-  "updatedAt": "2026-12-28T17:50:13+00:00",
+  "updatedAt": "2026-12-29T02:28:06+00:00",
   "gaps": [
     {
       "startSec": 0,
@@ -20904,10 +21226,10 @@
       ]
     },
     {
-      "startSec": 4080,
+      "startSec": 4130,
       "endSec": 4140,
       "reasons": [
-        "temporary_unavailable"
+        "dialogue_without_evidence"
       ]
     },
     {
@@ -21017,5 +21339,5 @@
       ]
     }
   ],
-  "processedSeconds": 4239
+  "processedSeconds": 4299
 }

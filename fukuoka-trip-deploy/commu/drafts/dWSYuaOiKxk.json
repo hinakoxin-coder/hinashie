@@ -6,7 +6,7 @@
   "category": "event",
   "url": "https://www.youtube.com/watch?v=dWSYuaOiKxk",
   "model": "gemini-3.5-flash-lite",
-  "parserVersion": "2026-12-28-v6",
+  "parserVersion": "2026-12-28-v9",
   "windows": {
     "0": {
       "startSec": 0,
@@ -832,9 +832,19 @@
           "transport": "interactions",
           "fps": 3,
           "status": "needs_recheck"
+        },
+        {
+          "at": "2026-12-29T01:57:40+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "failed",
+          "reason": "temporary_unavailable (503)"
         }
       ],
-      "lastAttemptDay": "2026-12-27"
+      "lastAttemptDay": "2026-12-28"
     },
     "120": {
       "startSec": 120,
@@ -2857,9 +2867,18 @@
           "transport": "interactions",
           "fps": 3,
           "status": "retry_not_improved"
+        },
+        {
+          "at": "2026-12-29T01:59:42+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "retry_not_improved"
         }
       ],
-      "lastAttemptDay": "2026-12-27"
+      "lastAttemptDay": "2026-12-28"
     },
     "540": {
       "startSec": 540,
@@ -3783,7 +3802,7 @@
     }
   },
   "status": "partial",
-  "updatedAt": "2026-12-28T06:39:45+00:00",
+  "updatedAt": "2026-12-29T01:59:53+00:00",
   "gaps": [
     {
       "startSec": 0,

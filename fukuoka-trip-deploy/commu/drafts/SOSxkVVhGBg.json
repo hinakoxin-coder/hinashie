@@ -6,7 +6,7 @@
   "category": "support",
   "url": "https://www.youtube.com/watch?v=SOSxkVVhGBg",
   "model": "gemini-3.5-flash-lite",
-  "parserVersion": "2026-12-28-v6",
+  "parserVersion": "2026-12-28-v9",
   "windows": {
     "0": {
       "startSec": 0,
@@ -854,7 +854,7 @@
         }
       ],
       "gaps": [],
-      "wordingVersion": 2,
+      "wordingVersion": 3,
       "status": "model_reviewed",
       "attempts": [
         {
@@ -865,9 +865,18 @@
           "transport": "interactions",
           "fps": 2,
           "status": "model_reviewed"
+        },
+        {
+          "at": "2026-12-29T02:12:22+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "retry_not_improved"
         }
       ],
-      "lastAttemptDay": "2026-12-27"
+      "lastAttemptDay": "2026-12-28"
     },
     "180": {
       "startSec": 180,
@@ -965,7 +974,7 @@
     }
   },
   "status": "partial",
-  "updatedAt": "2026-12-28T06:34:16+00:00",
+  "updatedAt": "2026-12-29T02:12:40+00:00",
   "gaps": [
     {
       "startSec": 0,

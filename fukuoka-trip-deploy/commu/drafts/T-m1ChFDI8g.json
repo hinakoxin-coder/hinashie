@@ -6,7 +6,7 @@
   "category": "music",
   "url": "https://www.youtube.com/watch?v=T-m1ChFDI8g",
   "model": "gemini-3.5-flash-lite",
-  "parserVersion": "2026-12-28-v6",
+  "parserVersion": "2026-12-28-v9",
   "windows": {
     "0": {
       "startSec": 0,
@@ -33,9 +33,19 @@
           "fps": 2,
           "status": "failed",
           "reason": "temporary_unavailable (503)"
+        },
+        {
+          "at": "2026-12-29T02:01:36+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "failed",
+          "reason": "temporary_unavailable (503)"
         }
       ],
-      "lastAttemptDay": "2026-12-27"
+      "lastAttemptDay": "2026-12-28"
     },
     "60": {
       "startSec": 60,
@@ -707,10 +717,1494 @@
         }
       ],
       "lastAttemptDay": "2026-12-27"
+    },
+    "180": {
+      "startSec": 180,
+      "endSec": 240,
+      "clipStartSec": 177,
+      "clipEndSec": 243,
+      "status": "failed",
+      "gaps": [
+        {
+          "startSec": 180,
+          "endSec": 240,
+          "reasons": [
+            "temporary_unavailable"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "at": "2026-12-29T01:56:22+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "failed",
+          "reason": "temporary_unavailable (503)"
+        }
+      ],
+      "lastAttemptDay": "2026-12-28"
+    },
+    "240": {
+      "startSec": 240,
+      "endSec": 300,
+      "clipStartSec": 237,
+      "clipEndSec": 303,
+      "status": "failed",
+      "gaps": [
+        {
+          "startSec": 240,
+          "endSec": 300,
+          "reasons": [
+            "temporary_unavailable"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "at": "2026-12-29T01:58:33+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "failed",
+          "reason": "temporary_unavailable (503)"
+        }
+      ],
+      "lastAttemptDay": "2026-12-28"
+    },
+    "300": {
+      "startSec": 300,
+      "endSec": 360,
+      "clipStartSec": 297,
+      "clipEndSec": 363,
+      "coverage": [
+        {
+          "startSec": 300,
+          "endSec": 310,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 310,
+          "endSec": 320,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 320,
+          "endSec": 330,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 330,
+          "endSec": 340,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 340,
+          "endSec": 350,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 350,
+          "endSec": 360,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 301,
+          "endSec": 303,
+          "speaker": "千奈",
+          "target": "こちらの黄色のカーディガン",
+          "mentioned": "こちらの黄色のカーディガン",
+          "scene": "衣類を試着して選ぶ場面",
+          "location": "店舗内",
+          "storyTime": "試着中",
+          "paraphrase": "千奈が黄色のカーディガンを提案する",
+          "visualCue": "穏やかな笑顔で両手を胸元に添える",
+          "tone": "丁寧語、提案の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "千奈",
+          "audioSummary": "こちらの黄色のカーディガンはいかがでしょうか",
+          "audioCue": "丁寧で明るいトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 306,
+          "endSec": 308,
+          "speaker": "千奈",
+          "target": "黄色のカーディガン",
+          "mentioned": "カーディガン",
+          "scene": "衣類を試着して選ぶ場面",
+          "location": "店舗内",
+          "storyTime": "試着中",
+          "paraphrase": "千奈がカーディガンを勧める言葉を続ける",
+          "visualCue": "少し身を乗り出すような姿勢",
+          "tone": "丁寧語、問いかけ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "千奈",
+          "audioSummary": "いかがでしょうか",
+          "audioCue": "語尾が上がる",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 310,
+          "endSec": 313,
+          "speaker": "プロデューサー",
+          "target": "千奈の提案",
+          "mentioned": "パステルカラーのパーカー",
+          "scene": "衣類を試着して選ぶ場面",
+          "location": "店舗内",
+          "storyTime": "試着中",
+          "paraphrase": "プロデューサーが賛意を示しつつ別のパステルカラーのパーカーを提案する",
+          "visualCue": "話者表示のみ変化",
+          "tone": "丁寧語、提案",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "いいかもしれませんねあちらのパステルカラーのパーカーは",
+          "audioCue": "落ち着いたトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 314,
+          "endSec": 319,
+          "speaker": "千奈",
+          "target": "プロデューサーの提案したパーカー",
+          "mentioned": "ハートのデザイン",
+          "scene": "衣類を試着して選ぶ場面",
+          "location": "店舗内",
+          "storyTime": "試着中",
+          "paraphrase": "千奈がそのパーカーの上品さとハートのデザインの遊び心を評価する",
+          "visualCue": "手を組んで嬉しそうに微笑む",
+          "tone": "丁寧語、賛嘆",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "千奈",
+          "audioSummary": "上品で素敵ですねこちらのハートのデザインも遊び心があるのでなくて",
+          "audioCue": "弾むような声色",
+          "phraseKind": "other",
+          "phrase": "上品で素敵ですね。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 319,
+          "endSec": 322,
+          "speaker": "千奈",
+          "target": "パーカーのデザイン",
+          "mentioned": "ハートのデザイン",
+          "scene": "衣類を試着して選ぶ場面",
+          "location": "店舗内",
+          "storyTime": "試着中",
+          "paraphrase": "千奈がデザインの良さについてさらに語る",
+          "visualCue": "目を閉じて笑顔を保つ",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "千奈",
+          "audioSummary": "こちらのはあとのでざいんもあそびごころがあるのではなくて",
+          "audioCue": "少し早口になる",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 322,
+          "endSec": 327,
+          "speaker": "春名江",
+          "target": "自分が試着している服",
+          "mentioned": "どれも似合うかどうか",
+          "scene": "衣類を試着して選ぶ場面",
+          "location": "店舗内",
+          "storyTime": "試着中",
+          "paraphrase": "春名江がどれも自分に似合うか不安だと戸惑う",
+          "visualCue": "少し視線を伏せて困惑した表情",
+          "tone": "敬語、自己への疑問",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "春名江",
+          "audioSummary": "どれもその私に似合うのでしょうか",
+          "audioCue": "ためらいがちな口調",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 328,
+          "endSec": 330,
+          "speaker": "プロデューサー",
+          "target": "試着の目的",
+          "mentioned": "それを確かめるための視察",
+          "scene": "衣類を試着して選ぶ場面",
+          "location": "店舗内",
+          "storyTime": "試着中",
+          "paraphrase": "プロデューサーがそれを確かめるための視察だと答える",
+          "visualCue": "画面にテキストと背景が表示される",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "それを確かめるための視察です",
+          "audioCue": "落ち着いたトーン",
+          "phraseKind": "other",
+          "phrase": "それを確かめるための、視察です。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 330,
+          "endSec": 336,
+          "speaker": "春名江",
+          "target": "プロデューサーの言葉",
+          "mentioned": "試着への挑戦",
+          "scene": "衣類を試着して選ぶ場面",
+          "location": "店舗内",
+          "storyTime": "試着中",
+          "paraphrase": "春名江がプロデューサーの言葉に同意し、試着に挑戦すると言う",
+          "visualCue": "穏やかに微笑んで胸に手を当てる",
+          "tone": "丁寧語、決意",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "春名江",
+          "audioSummary": "おっしゃる通りでは試着に挑戦してみます",
+          "audioCue": "前向きなトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 338,
+          "endSec": 342,
+          "speaker": "千奈",
+          "target": "試着の状況",
+          "mentioned": "たくさん試したこと",
+          "scene": "衣類を試着して選ぶ場面",
+          "location": "店舗内",
+          "storyTime": "試着後",
+          "paraphrase": "千奈が十分にたくさん試着したと振り返る",
+          "visualCue": "胸の前で手を合わせて感心した様子",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "千奈",
+          "audioSummary": "たくさん試しましたわね",
+          "audioCue": "少し息を整えるような声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 342,
+          "endSec": 346,
+          "speaker": "千奈",
+          "target": "春名江の感想",
+          "mentioned": "気になるもの",
+          "scene": "衣類を試着して選ぶ場面",
+          "location": "店舗内",
+          "storyTime": "試着後",
+          "paraphrase": "千奈が春名江に気になるものがあったか尋ねる",
+          "visualCue": "髪を軽く触る仕草",
+          "tone": "丁寧語、質問",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "千奈",
+          "audioSummary": "いかがでしたか春名江気になるものはありました",
+          "audioCue": "問いかけるようなトーン",
+          "phraseKind": "other",
+          "phrase": "気になるものはありました？",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 347,
+          "endSec": 354,
+          "speaker": "春名江",
+          "target": "着慣れない服",
+          "mentioned": "どれがいいかさっぱり分からないこと",
+          "scene": "衣類を試着して選ぶ場面",
+          "location": "店舗内",
+          "storyTime": "試着後",
+          "paraphrase": "春名江が着慣れない服ばかりでどれが良いか分からないと答える",
+          "visualCue": "目を伏せて困ったように微笑む",
+          "tone": "丁寧語、吐露",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "春名江",
+          "audioSummary": "着慣れないものばかりで自分ではどれがいいのかさっぱりです",
+          "audioCue": "困惑を含んだトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 354,
+          "endSec": 359,
+          "speaker": "千奈",
+          "target": "春名江の様子",
+          "mentioned": "普段とは違う一面",
+          "scene": "衣類を試着して選ぶ場面",
+          "location": "店舗内",
+          "storyTime": "試着後",
+          "paraphrase": "千奈が普段と違う春名江の一面が見えたとプロデューサーに話す",
+          "visualCue": "嬉しそうに顔を少し傾ける",
+          "tone": "丁寧語、呼びかけ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "千奈",
+          "audioSummary": "でも普段の春名江とは違う一面が見えた気がしますわねえ先生",
+          "audioCue": "親しみを込めたトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 322,
+          "endSec": 327,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 330,
+          "endSec": 336,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 347,
+          "endSec": 354,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-29T02:00:27+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-28"
+    },
+    "360": {
+      "startSec": 360,
+      "endSec": 420,
+      "clipStartSec": 357,
+      "clipEndSec": 423,
+      "coverage": [
+        {
+          "startSec": 360,
+          "endSec": 370,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 370,
+          "endSec": 380,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 380,
+          "endSec": 390,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 390,
+          "endSec": 400,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 400,
+          "endSec": 410,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 410,
+          "endSec": 420,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 360,
+          "endSec": 361,
+          "speaker": "千歳",
+          "target": "プロデューサー",
+          "mentioned": "香名江",
+          "scene": "ショップで香名江の普段と違う一面について語る",
+          "location": "ショップ",
+          "storyTime": "日中",
+          "paraphrase": "香名江の普段とは違う一面が見えたとプロデューサーに語りかける",
+          "visualCue": "真ん中の画面で千歳が微笑みながら話している",
+          "tone": "丁寧語、感嘆の語尾",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "千歳",
+          "audioSummary": "普段の香名江とは違う一面が見えたと話す",
+          "audioCue": "明るく柔らかい口調",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 361,
+          "endSec": 362,
+          "speaker": "プロデューサー",
+          "target": "千歳",
+          "mentioned": "衣",
+          "scene": "衣装デザインの参考について話す",
+          "location": "ショップ",
+          "storyTime": "日中",
+          "paraphrase": "衣の衣装デザインの参考にすると答える",
+          "visualCue": "テキストウィンドウにプロデューサーの台詞が表示されている",
+          "tone": "丁寧語、肯定の返答",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "衣の衣装デザインの参考にすると話す",
+          "audioCue": "落ち着いたトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 363,
+          "endSec": 366,
+          "speaker": "香名江",
+          "target": "プロデューサー",
+          "mentioned": "お嬢様",
+          "scene": "衣装の着用感とお客様への納得感について意見を述べる",
+          "location": "ショップ",
+          "storyTime": "日中",
+          "paraphrase": "お嬢様にもご納得いただけるものとしてプロデューサーにお願いしたいと伝える",
+          "visualCue": "中央の画面で香名江が穏やかな表情で正面を向いている",
+          "tone": "丁寧語、依頼の口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "香名江",
+          "audioSummary": "お客様にもご納得いただけるようにお願いすると話す",
+          "audioCue": "丁寧で落ち着いた声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 367,
+          "endSec": 369,
+          "speaker": "プロデューサー",
+          "target": "氷浪香名江",
+          "mentioned": "ライブ、衣",
+          "scene": "ライブ直前の衣装の感触について尋ねる",
+          "location": "ステージ裏",
+          "storyTime": "日中",
+          "paraphrase": "いよいよライブであることを告げ、衣装に袖を通した気持ちを尋ねる",
+          "visualCue": "中央の画面でステージ衣装の氷浪香名江が立っている",
+          "tone": "丁寧語、問いかけ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "ライブ直前の衣装の感想を尋ねる",
+          "audioCue": "穏やかな語りかけ",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 370,
+          "endSec": 377,
+          "speaker": "氷浪香名江",
+          "target": "プロデューサー",
+          "mentioned": "衣装",
+          "scene": "ライブの衣装を着たときの不思議な感覚について語る",
+          "location": "ステージ裏",
+          "storyTime": "日中",
+          "paraphrase": "不思議な感覚であり、この衣装を着ていると妙に肩の力が抜けると答える",
+          "visualCue": "中央の画面で氷浪香名江が目を閉じながら話している",
+          "tone": "丁寧語、実感を込めた口調",
+          "uncertainty": "画面の名前欄と話者名の照合未完了",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "香名江",
+          "audioSummary": "不思議な感覚で肩の力が抜けると話す",
+          "audioCue": "しっとりとした落ち着いた声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 378,
+          "endSec": 381,
+          "speaker": "プロデューサー",
+          "target": "氷浪香名江",
+          "mentioned": "メイド服",
+          "scene": "いつものメイド服との違いについて尋ねる",
+          "location": "ステージ裏",
+          "storyTime": "日中",
+          "paraphrase": "いつものメイド服とはやはり違うかと尋ねる",
+          "visualCue": "中央の画面でプロデューサーの台詞が表示されている",
+          "tone": "丁寧語、疑問形",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "いつものメイド服との違いを尋ねる",
+          "audioCue": "問いかけるようなトーン",
+          "phraseKind": "other",
+          "phrase": "いつものメイド服とは、やはり違いますか？",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 381,
+          "endSec": 389,
+          "speaker": "氷浪香名江",
+          "target": "プロデューサー",
+          "mentioned": "従者",
+          "scene": "いつものメイド服と現在の衣装の違いや心構えを説明する",
+          "location": "ステージ裏",
+          "storyTime": "日中",
+          "paraphrase": "例えるなら従者としての鎧であり、気が引き締まり姿勢が正されると説明する",
+          "visualCue": "中央の画面で氷浪香名江が考え込むような仕草をしている",
+          "tone": "丁寧語、比喩表現",
+          "uncertainty": "画面の名前欄と話者名の照合未完了",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "香名江",
+          "audioSummary": "従者としての鎧のように気が引き締まると話す",
+          "audioCue": "真面目な口調",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 389,
+          "endSec": 398,
+          "speaker": "氷浪香名江",
+          "target": "プロデューサー",
+          "mentioned": "主",
+          "scene": "主を支えるための心構えと今回の衣装のギャップについて語る",
+          "location": "ステージ裏",
+          "storyTime": "日中",
+          "paraphrase": "主を支えるために常に気を張っていなければならないが、今回の衣装はいい意味で気が抜けると話す",
+          "visualCue": "中央の画面で氷浪香名江が胸元に手を当てて話している",
+          "tone": "丁寧語、対比の説明",
+          "uncertainty": "画面の名前欄と話者名の照合未完了",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "香名江",
+          "audioSummary": "主を支えるために気を張る必要があるが、この衣装は気が抜けると話す",
+          "audioCue": "少し柔らかい声色",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 404,
+          "endSec": 407,
+          "speaker": "プロデューサー",
+          "target": "氷浪香名江",
+          "mentioned": "一般市民",
+          "scene": "一般市民の感覚と現在の衣装について語る",
+          "location": "ステージ裏",
+          "storyTime": "日中",
+          "paraphrase": "一般市民の感覚からすればこちらの方が普段着だと伝える",
+          "visualCue": "中央の画面でプロデューサーの台詞が表示されている",
+          "tone": "丁寧語、意見の提示",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "一般市民の感覚ならこちらが普段着だと話す",
+          "audioCue": "納得したようなトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 407,
+          "endSec": 416,
+          "speaker": "氷浪香名江",
+          "target": "プロデューサー",
+          "mentioned": "衣装",
+          "scene": "自身の格好と特別感のある衣装について語る",
+          "location": "ステージ裏",
+          "storyTime": "日中",
+          "paraphrase": "自身にとっては着慣れない格好だが、特別感という意味では立派な衣装と言えるかもしれないと語る",
+          "visualCue": "中央の画面で氷浪香名江が少し照れたような表情を見せる",
+          "tone": "丁寧語、自己評価",
+          "uncertainty": "画面の名前欄と話者名の照合未完了",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "香名江",
+          "audioSummary": "着慣れない格好だが特別感のある立派な衣装だと話す",
+          "audioCue": "控えめで優しい声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 417,
+          "endSec": 420,
+          "speaker": "プロデューサー",
+          "target": "氷浪香名江",
+          "mentioned": "氷浪さん",
+          "scene": "氷浪香名江の可愛らしい一面について語る",
+          "location": "ステージ裏",
+          "storyTime": "日中",
+          "paraphrase": "氷浪さんの可愛らしい面がよく引き出されていると思うと伝える",
+          "visualCue": "中央の画面でプロデューサーの台詞が表示されている",
+          "tone": "丁寧語、褒め言葉",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "氷浪さんの可愛らしい面が引き出されていると話す",
+          "audioCue": "肯定的なトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 370,
+          "endSec": 380,
+          "reasons": [
+            "model_uncertainty",
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 380,
+          "endSec": 390,
+          "reasons": [
+            "model_uncertainty",
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 390,
+          "endSec": 400,
+          "reasons": [
+            "model_uncertainty",
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 400,
+          "endSec": 410,
+          "reasons": [
+            "model_uncertainty",
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 410,
+          "endSec": 420,
+          "reasons": [
+            "model_uncertainty",
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 360,
+          "endSec": 361,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 370,
+          "endSec": 377,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 381,
+          "endSec": 389,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 389,
+          "endSec": 398,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 407,
+          "endSec": 416,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-29T02:03:26+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-28"
+    },
+    "420": {
+      "startSec": 420,
+      "endSec": 480,
+      "clipStartSec": 417,
+      "clipEndSec": 483,
+      "coverage": [
+        {
+          "startSec": 420,
+          "endSec": 430,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 430,
+          "endSec": 440,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 440,
+          "endSec": 450,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 450,
+          "endSec": 460,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 460,
+          "endSec": 470,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 470,
+          "endSec": 480,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 420,
+          "endSec": 421,
+          "speaker": "篠N江",
+          "target": "衣装",
+          "mentioned": "衣装",
+          "scene": "ライブ直前の衣装についての会話",
+          "location": "ステージ裏",
+          "storyTime": "ライブ直前",
+          "paraphrase": "特別な衣装とは、立派な衣装と言えるかもしれないと語る。",
+          "visualCue": "直立し、前方を向いて話す",
+          "tone": "落ち着いた丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "篠N江",
+          "audioSummary": "特別な衣装は立派な衣装と言えるかもしれないと話す",
+          "audioCue": "落ち着いたトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 423,
+          "endSec": 425,
+          "speaker": "プロデューサー",
+          "target": "篠N江",
+          "mentioned": "篠N江の可愛らしい面",
+          "scene": "ライブ直前の衣装についての会話",
+          "location": "ステージ裏",
+          "storyTime": "ライブ直前",
+          "paraphrase": "篠N江の可愛らしい面がよく引き出されていると評価する。",
+          "visualCue": "なし",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "氷遭さんの可愛らしい面がよく引き出されていると思うと述べる",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 426,
+          "endSec": 428,
+          "speaker": "篠N江",
+          "target": "プロデューサー",
+          "mentioned": "お世辞",
+          "scene": "ライブ直前の衣装についての会話",
+          "location": "ステージ裏",
+          "storyTime": "ライブ直前",
+          "paraphrase": "お世辞は不要であると否定する。",
+          "visualCue": "胸元に手を当てて伏し目がちになる",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "篠N江",
+          "audioSummary": "お世辞は不要であると伝える",
+          "audioCue": "少し言い淀む",
+          "phraseKind": "other",
+          "phrase": "……お世辞は不要です。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 428,
+          "endSec": 429,
+          "speaker": "プロデューサー",
+          "target": "篠N江",
+          "mentioned": "お世辞",
+          "scene": "ライブ直前の衣装についての会話",
+          "location": "ステージ裏",
+          "storyTime": "ライブ直前",
+          "paraphrase": "お世辞ではないと伝える。",
+          "visualCue": "なし",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "お世辞ではないと否定する",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 429,
+          "endSec": 432,
+          "speaker": "篠N江",
+          "target": "プロデューサー",
+          "mentioned": "ライブ直前の心構え",
+          "scene": "ライブ直前の衣装についての会話",
+          "location": "ステージ裏",
+          "storyTime": "ライブ直前",
+          "paraphrase": "ライブの直前に不用意に心構えを乱さないでほしいと求める。",
+          "visualCue": "指を口元に当てて戸惑った表情をする",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "篠N江",
+          "audioSummary": "ライブの直前に不用意に心を乱さないでほしいと頼む",
+          "audioCue": "やや困惑した口調",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 433,
+          "endSec": 437,
+          "speaker": "篠N江",
+          "target": "自分",
+          "mentioned": "どきどきと緊張",
+          "scene": "ライブ直前の衣装についての会話",
+          "location": "ステージ裏",
+          "storyTime": "ライブ直前",
+          "paraphrase": "どきどきしているのが緊張なのか何なのか分からなくなると述べる。",
+          "visualCue": "目を伏せて考え込むような表情をする",
+          "tone": "独白調の丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "篠N江",
+          "audioSummary": "どきどきしているのが緊張なのか分からなくなると語る",
+          "audioCue": "言い淀みを含む",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 438,
+          "endSec": 441,
+          "speaker": "プロデューサー",
+          "target": "篠N江",
+          "mentioned": "出番",
+          "scene": "ライブ直前の衣装についての会話",
+          "location": "ステージ裏",
+          "storyTime": "ライブ直前",
+          "paraphrase": "失礼したとし、そろそろ出番だと促す。",
+          "visualCue": "なし",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "失礼したと述べ、そろそろ出番だと伝える",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 442,
+          "endSec": 448,
+          "speaker": "篠N江",
+          "target": "自分",
+          "mentioned": "歌声と衣装",
+          "scene": "ライブ直前の衣装についての会話",
+          "location": "ステージ裏",
+          "storyTime": "ライブ直前",
+          "paraphrase": "歌声が聞こえ、以前の自分ならひるんでいたと回想する。",
+          "visualCue": "両手を合わせて穏やかな表情をする",
+          "tone": "回想の丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "recollection",
+          "speakerScreenLabel": "篠N江",
+          "audioSummary": "歌声が聞こえ、以前の自分ならひるんでいたと振り返る",
+          "audioCue": "回想するような落ち着いた声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 449,
+          "endSec": 459,
+          "speaker": "篠N江",
+          "target": "自分",
+          "mentioned": "ミスと正しさ",
+          "scene": "ライブ直前の衣装についての会話",
+          "location": "ステージ裏",
+          "storyTime": "ライブ直前",
+          "paraphrase": "ミスをしないことだけを考えて正しさを追求していたと過去を語る。",
+          "visualCue": "目を閉じて真剣な表情をする",
+          "tone": "回想の丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "recollection",
+          "speakerScreenLabel": "篠N江",
+          "audioSummary": "ミスをしないことだけを考えて正しさを追求していたと話す",
+          "audioCue": "真剣なトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 460,
+          "endSec": 467,
+          "speaker": "篠N江",
+          "target": "自分",
+          "mentioned": "歌と衣装",
+          "scene": "ライブ直前の衣装についての会話",
+          "location": "ステージ裏",
+          "storyTime": "ライブ直前",
+          "paraphrase": "何度も歌を口ずさみ、衣装を纏ってより自由でよいのだと思えるようになったと語る。",
+          "visualCue": "手を胸元に当てて微笑む",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "篠N江",
+          "audioSummary": "歌を何度も口ずさみ、衣装を纏って自由でよいと思えるようになったと述べる",
+          "audioCue": "前向きなトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 468,
+          "endSec": 480,
+          "speaker": "篠N江",
+          "target": "自分",
+          "mentioned": "お嬢様と木漏れ日",
+          "scene": "ライブ直前の衣装についての会話",
+          "location": "ステージ裏",
+          "storyTime": "ライブ直前",
+          "paraphrase": "お嬢様という太陽が照る中、木漏れ日だけでは満足せず満足できずと心情を述べる。",
+          "visualCue": "優しい笑顔を見せる",
+          "tone": "丁寧語",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "篠N江",
+          "audioSummary": "お嬢様という太陽が照り、木漏れ日だけでは満足できなかったと語る",
+          "audioCue": "穏やかな語り",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 420,
+          "endSec": 421,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 426,
+          "endSec": 428,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 429,
+          "endSec": 432,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 433,
+          "endSec": 437,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 460,
+          "endSec": 467,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 468,
+          "endSec": 480,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-29T02:05:10+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-28"
+    },
+    "480": {
+      "startSec": 480,
+      "endSec": 525,
+      "clipStartSec": 477,
+      "clipEndSec": 525,
+      "coverage": [
+        {
+          "startSec": 480,
+          "endSec": 490,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 490,
+          "endSec": 500,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 500,
+          "endSec": 510,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 510,
+          "endSec": 520,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 520,
+          "endSec": 525,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 480,
+          "endSec": 487,
+          "speaker": "篠名江",
+          "target": "お嬢様",
+          "mentioned": "木陰",
+          "scene": "アイドルとしての自己認識について話している場面",
+          "location": "ステージ",
+          "storyTime": "不明",
+          "paraphrase": "お嬢様という太陽が作り出す木陰で満足せず、木陰から飛び出してみようと考えたという話。",
+          "visualCue": "微笑みながら胸に手を当てるポーズ",
+          "tone": "丁寧で穏やかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "篠名江",
+          "audioSummary": "木陰から飛び出してみようと考えた話をする",
+          "audioCue": "落ち着いたトーンで丁寧に語りかける",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 487,
+          "endSec": 491,
+          "speaker": "プロデューサー",
+          "target": "篠名江",
+          "mentioned": "倉本さんのアイデア",
+          "scene": "これまでの成長について振り返る場面",
+          "location": "ステージ",
+          "storyTime": "不明",
+          "paraphrase": "最初は暗唱できなかったものも自分のものになり、倉本さんのアイデアも生きているとプロデューサーが語る。",
+          "visualCue": "直立して前を向く",
+          "tone": "肯定するような丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "最初はできなかったことも自分のものになったと褒める",
+          "audioCue": "穏やかで肯定的な声色",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 491,
+          "endSec": 499,
+          "speaker": "篠名江",
+          "target": "お嬢様",
+          "mentioned": "自分",
+          "scene": "プロデューサーの言葉に対する受け答えの場面",
+          "location": "ステージ",
+          "storyTime": "不明",
+          "paraphrase": "お嬢様が自分のことを本当によく見てくれていると嬉しそうに語る。",
+          "visualCue": "目を伏せて微笑む",
+          "tone": "感心したような柔らかい口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "篠名江",
+          "audioSummary": "お嬢様が自分のことをよく見てくれていると話す",
+          "audioCue": "笑い声から始まり、嬉しそうな声色になる",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 499,
+          "endSec": 504,
+          "speaker": "篠名江",
+          "target": "お嬢様",
+          "mentioned": "期待",
+          "scene": "相手の期待に応えたい思いを語る場面",
+          "location": "ステージ",
+          "storyTime": "不明",
+          "paraphrase": "お嬢様からの期待を無下にするわけにはいかないと真摯に述べる。",
+          "visualCue": "真剣な表情で前を見つめる",
+          "tone": "真剣で落ち着いた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "篠名江",
+          "audioSummary": "期待を無下にするわけにはいかないと伝える",
+          "audioCue": "真面目で決意を含んだトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 504,
+          "endSec": 508,
+          "speaker": "プロデューサー",
+          "target": "篠名江",
+          "mentioned": "変身した氷漬音名",
+          "scene": "次のパフォーマンスへ促す場面",
+          "location": "ステージ",
+          "storyTime": "不明",
+          "paraphrase": "変身した氷漬音名を存分に魅せつけてほしいとプロデューサーが促す。",
+          "visualCue": "両手を軽く組んで立つ",
+          "tone": "促すような丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "プロデューサー",
+          "audioSummary": "変身した氷漬音名を存分に魅せてほしいと伝える",
+          "audioCue": "期待を込めた明るい声色",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 508,
+          "endSec": 513,
+          "speaker": "篠名江",
+          "target": "プロデューサー",
+          "mentioned": "歌、ステージ",
+          "scene": "これからのステージに向けた意気込みを語る場面",
+          "location": "ステージ",
+          "storyTime": "不明",
+          "paraphrase": "自分のための歌とステージであると語る。",
+          "visualCue": "顎に手を添えて考えるようなポーズ",
+          "tone": "決意を込めた穏やかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "篠名江",
+          "audioSummary": "自分のための歌とステージについて語る",
+          "audioCue": "しっとりとした語り口",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 513,
+          "endSec": 521,
+          "speaker": "篠名江",
+          "target": "プロデューサー",
+          "mentioned": "新しい私",
+          "scene": "用意してもらった新しいアイドルとしての姿を披露する場面",
+          "location": "ステージ",
+          "storyTime": "不明",
+          "paraphrase": "プロデューサーが用意してくれた、アイドルとしての新しい私をこれから披露すると告げる。",
+          "visualCue": "両手を胸に当てて誇らしげに微笑む",
+          "tone": "丁寧で前向きな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "篠名江",
+          "audioSummary": "用意してくれた新しい私をこれから披露すると告げる",
+          "audioCue": "自信に満ちた明るい声色",
+          "phraseKind": "ending",
+          "phrase": "これより、披露して参ります。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 480,
+          "endSec": 487,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 491,
+          "endSec": 499,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 499,
+          "endSec": 504,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 508,
+          "endSec": 513,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 513,
+          "endSec": 521,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-29T02:06:33+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-28"
     }
   },
   "status": "partial",
-  "updatedAt": "2026-12-28T06:46:38+00:00",
+  "updatedAt": "2026-12-29T02:06:40+00:00",
   "gaps": [
     {
       "startSec": 0,
@@ -793,44 +2287,189 @@
       "startSec": 180,
       "endSec": 240,
       "reasons": [
-        "not_processed"
+        "temporary_unavailable"
       ]
     },
     {
       "startSec": 240,
       "endSec": 300,
       "reasons": [
-        "not_processed"
+        "temporary_unavailable"
       ]
     },
     {
-      "startSec": 300,
-      "endSec": 360,
+      "startSec": 322,
+      "endSec": 327,
       "reasons": [
-        "not_processed"
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 330,
+      "endSec": 336,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 347,
+      "endSec": 354,
+      "reasons": [
+        "unresolved_speaker"
       ]
     },
     {
       "startSec": 360,
+      "endSec": 361,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 370,
+      "endSec": 380,
+      "reasons": [
+        "model_uncertainty",
+        "speaker_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 370,
+      "endSec": 377,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 380,
+      "endSec": 390,
+      "reasons": [
+        "model_uncertainty",
+        "speaker_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 381,
+      "endSec": 389,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 389,
+      "endSec": 398,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 390,
+      "endSec": 400,
+      "reasons": [
+        "model_uncertainty",
+        "speaker_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 400,
+      "endSec": 410,
+      "reasons": [
+        "model_uncertainty",
+        "speaker_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 407,
+      "endSec": 416,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 410,
       "endSec": 420,
       "reasons": [
-        "not_processed"
+        "model_uncertainty",
+        "speaker_unconfirmed"
       ]
     },
     {
       "startSec": 420,
+      "endSec": 421,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 426,
+      "endSec": 428,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 429,
+      "endSec": 432,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 433,
+      "endSec": 437,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 460,
+      "endSec": 467,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 468,
       "endSec": 480,
       "reasons": [
-        "not_processed"
+        "unresolved_speaker"
       ]
     },
     {
       "startSec": 480,
-      "endSec": 525,
+      "endSec": 487,
       "reasons": [
-        "not_processed"
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 491,
+      "endSec": 499,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 499,
+      "endSec": 504,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 508,
+      "endSec": 513,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 513,
+      "endSec": 521,
+      "reasons": [
+        "unresolved_speaker"
       ]
     }
   ],
-  "processedSeconds": 120
+  "processedSeconds": 345
 }

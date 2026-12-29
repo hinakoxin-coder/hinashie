@@ -6,23 +6,427 @@
   "category": "support",
   "url": "https://www.youtube.com/watch?v=5K5VXP5dHh4",
   "model": "gemini-3.5-flash-lite",
-  "parserVersion": "2026-12-28-v6",
+  "parserVersion": "2026-12-28-v9",
   "windows": {
     "0": {
       "startSec": 0,
       "endSec": 60,
       "clipStartSec": 0,
       "clipEndSec": 63,
-      "status": "failed",
+      "coverage": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 1,
+          "endSec": 7,
+          "speaker": "篠宮 咲季",
+          "target": "姫崎 莉波",
+          "mentioned": "血糊",
+          "scene": "衣装準備について莉波に出来栄えを見せている",
+          "location": "部室",
+          "storyTime": "日中",
+          "paraphrase": "咲季が血糊を塗った衣装を莉波に見せ、いい感じにできたと伝えている。",
+          "visualCue": "笑顔、少し身体を動かす",
+          "tone": "元気、満足げ、親しみやすい",
+          "uncertainty": "画面の名前欄と話者名の照合未完了",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "咲季",
+          "audioSummary": "血糊を塗った衣装の出来栄えに満足感を示す",
+          "audioCue": "弾んだ声、笑い声混じり",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 8,
+          "endSec": 9,
+          "speaker": "篠宮 咲季",
+          "target": "姫崎 莉波",
+          "mentioned": "姫崎先輩",
+          "scene": "作成した衣装の評価を求めている",
+          "location": "部室",
+          "storyTime": "日中",
+          "paraphrase": "咲季が莉波に対して作成した衣装の感想を尋ねている。",
+          "visualCue": "両手を胸元で軽く合わせる",
+          "tone": "期待を込めた口調",
+          "uncertainty": "画面の名前欄と話者名の照合未完了",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "咲季",
+          "audioSummary": "莉波に衣装の出来栄えについてどう思うか問いかける",
+          "audioCue": "やや上ずった声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 10,
+          "endSec": 17,
+          "speaker": "姫崎 莉波",
+          "target": "篠宮 咲季",
+          "mentioned": "咲季ちゃん",
+          "scene": "咲季から見せられた衣装を確認している",
+          "location": "部室",
+          "storyTime": "日中",
+          "paraphrase": "莉波が衣装を確認し、咲季の手際の良さを褒めている。",
+          "visualCue": "考え込むような仕草、微笑み",
+          "tone": "穏やか、褒めるような口調",
+          "uncertainty": "画面の名前欄と話者名の照合未完了",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "莉波",
+          "audioSummary": "衣装を確認し咲季の手際の良さを称賛する",
+          "audioCue": "落ち着いた優しい声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 17,
+          "endSec": 20,
+          "speaker": "篠宮 咲季",
+          "target": "姫崎 莉波",
+          "mentioned": "",
+          "scene": "莉波からの褒め言葉にお礼を伝えている",
+          "location": "部室",
+          "storyTime": "日中",
+          "paraphrase": "咲季が褒められて照れながらも感謝の気持ちを伝えている。",
+          "visualCue": "照れ笑い、俯く",
+          "tone": "照れくさそう、明るい",
+          "uncertainty": "画面の名前欄と話者名の照合未完了",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "咲季",
+          "audioSummary": "褒められて感謝の言葉を述べる",
+          "audioCue": "嬉しそうな笑い声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 20,
+          "endSec": 21,
+          "speaker": "姫崎 莉波",
+          "target": "篠宮 咲季",
+          "mentioned": "ゾンビ",
+          "scene": "咲季の衣装のモチーフについて推測している",
+          "location": "部室",
+          "storyTime": "日中",
+          "paraphrase": "莉波が衣装のテーマがゾンビの仮装ではないかと尋ねている。",
+          "visualCue": "胸元に手を当てる",
+          "tone": "疑問形、穏やか",
+          "uncertainty": "画面の名前欄と話者名の照合未完了",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "莉波",
+          "audioSummary": "衣装のモチーフがゾンビではないかと問いかける",
+          "audioCue": "探るような柔らかい声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 22,
+          "endSec": 34,
+          "speaker": "篠宮 咲季",
+          "target": "姫崎 莉波",
+          "mentioned": "パフォーマンス、ゾンビ",
+          "scene": "ゾンビの仮装を選んだ理由を説明している",
+          "location": "部室",
+          "storyTime": "日中",
+          "paraphrase": "咲季が、パフォーマンスで激しく動くため破れにくく誤魔化しやすいゾンビを選んだと説明している。",
+          "visualCue": "説明するような手のジェスチャー",
+          "tone": "真面目、納得させるような口調",
+          "uncertainty": "画面の名前欄と話者名の照合未完了",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "咲季",
+          "audioSummary": "パフォーマンスでの動きやすさと破れにくさを考慮してゾンビにしたと説明する",
+          "audioCue": "ハキハキとした説明口調",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 34,
+          "endSec": 40,
+          "speaker": "姫崎 莉波",
+          "target": "篠宮 咲季",
+          "mentioned": "咲季ちゃん",
+          "scene": "咲季のゾンビ衣装の理由に納得している",
+          "location": "部室",
+          "storyTime": "日中",
+          "paraphrase": "莉波が咲季の理由に納得し、咲季ちゃんのゾンビか、と受け止めている。",
+          "visualCue": "指をあごに当てる",
+          "tone": "理解を示す口調",
+          "uncertainty": "画面の名前欄と話者名の照合未完了",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "莉波",
+          "audioSummary": "理由に納得して復唱する",
+          "audioCue": "感心したような落ち着いた声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 41,
+          "endSec": 50,
+          "speaker": "篠宮 咲季",
+          "target": "姫崎 莉波",
+          "mentioned": "お菓子",
+          "scene": "ゾンビ仮装のポーズや台詞を実演している",
+          "location": "部室",
+          "storyTime": "日中",
+          "paraphrase": "咲季がゾンビになりきって、お菓子をくれないと襲うという台詞を実演している。",
+          "visualCue": "両手を握ってガオーのポーズ、笑顔",
+          "tone": "ユーモラス、元気",
+          "uncertainty": "画面の名前欄と話者名の照合未完了",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "咲季",
+          "audioSummary": "お菓子をねだるゾンビの真似をして見せる",
+          "audioCue": "元気いっぱいの演技した声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 51,
+          "endSec": 56,
+          "speaker": "姫崎 莉波",
+          "target": "篠宮 咲季",
+          "mentioned": "",
+          "scene": "咲季の仮装や振る舞いに対して感想を述べている",
+          "location": "部室",
+          "storyTime": "日中",
+          "paraphrase": "莉波が、逃げられる気がしないなと冗談めかして感想を漏らしている。",
+          "visualCue": "考え込むようなポーズ",
+          "tone": "からかうような、優しい口調",
+          "uncertainty": "画面の名前欄と話者名の照合未完了",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "莉波",
+          "audioSummary": "逃げられない気がしないなと呟く",
+          "audioCue": "少し困ったような笑みを含んだ声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 57,
+          "endSec": 60,
+          "speaker": "篠宮 咲季",
+          "target": "姫崎 莉波",
+          "mentioned": "姫崎先輩",
+          "scene": "話題を切り替えて莉波の衣装について尋ねている",
+          "location": "部室",
+          "storyTime": "日中",
+          "paraphrase": "咲季が今度は莉波に対して、何を作っているのかと尋ねている。",
+          "visualCue": "片手を広げて尋ねる仕草",
+          "tone": "好奇心旺盛、尋ねる口調",
+          "uncertainty": "画面の名前欄と話者名の照合未完了",
+          "speakerBasis": "unclear",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "咲季",
+          "audioSummary": "莉波が何を作っているのか質問する",
+          "audioCue": "気になった様子の明るい声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
       "gaps": [
         {
           "startSec": 0,
+          "endSec": 10,
+          "reasons": [
+            "model_uncertainty",
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "reasons": [
+            "model_uncertainty",
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "reasons": [
+            "model_uncertainty",
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "reasons": [
+            "model_uncertainty",
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "reasons": [
+            "model_uncertainty",
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 50,
           "endSec": 60,
           "reasons": [
-            "temporary_unavailable"
+            "model_uncertainty",
+            "speaker_unconfirmed"
+          ]
+        },
+        {
+          "startSec": 1,
+          "endSec": 7,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 8,
+          "endSec": 9,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 10,
+          "endSec": 17,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 17,
+          "endSec": 20,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 20,
+          "endSec": 21,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 22,
+          "endSec": 34,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 34,
+          "endSec": 40,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 41,
+          "endSec": 50,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 51,
+          "endSec": 56,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 57,
+          "endSec": 60,
+          "reasons": [
+            "unresolved_speaker"
           ]
         }
       ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
       "attempts": [
         {
           "at": "2026-12-28T06:43:32+00:00",
@@ -33,9 +437,18 @@
           "fps": 2,
           "status": "failed",
           "reason": "temporary_unavailable (503)"
+        },
+        {
+          "at": "2026-12-29T01:59:53+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "needs_recheck"
         }
       ],
-      "lastAttemptDay": "2026-12-27"
+      "lastAttemptDay": "2026-12-28"
     },
     "60": {
       "startSec": 60,
@@ -575,16 +988,116 @@
       "endSec": 198,
       "clipStartSec": 177,
       "clipEndSec": 198,
-      "status": "failed",
+      "coverage": [
+        {
+          "startSec": 180,
+          "endSec": 190,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 190,
+          "endSec": 198,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 180,
+          "endSec": 185,
+          "speaker": "莉央",
+          "target": "沙莉",
+          "mentioned": "お菓子と勝負",
+          "scene": "ハロウィンの仮装姿でどちらがお菓子をたくさんもらえるか勝負を持ちかける",
+          "location": "屋外の広場",
+          "storyTime": "ハロウィン",
+          "paraphrase": "どちらがお菓子を多くもらえるか勝負しようと沙莉に提案する",
+          "visualCue": "笑顔で両手を添える",
+          "tone": "親しげで挑発的な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "莉央",
+          "audioSummary": "お姉ちゃん、どっちがお菓子たくさんもらえるか、勝負する？",
+          "audioCue": "明るく弾んだトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 186,
+          "endSec": 194,
+          "speaker": "莉央",
+          "target": "沙莉",
+          "mentioned": "本気の勝負",
+          "scene": "沙莉の提案を受けて本気で勝負を受けると宣言する",
+          "location": "屋外の広場",
+          "storyTime": "ハロウィン",
+          "paraphrase": "面白そうだと応じ、本気で勝負しようと意気込む",
+          "visualCue": "髪を触りながら得意げな表情をする",
+          "tone": "勝ち気で楽しげな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "莉央",
+          "audioSummary": "面白そうね。そういうことなら、ちょっと本気を出しちゃうか。勝負よ、沙莉。",
+          "audioCue": "自信に満ちた笑い声混じりの発声",
+          "phraseKind": "address",
+          "phrase": "勝負よ、沙莉。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 194,
+          "endSec": 198,
+          "speaker": "莉波",
+          "target": "沙莉",
+          "mentioned": "沙莉の様子と写真撮影",
+          "scene": "沙莉の様子を微笑ましく思いながら後でゾンビの写真を見せてもらおうと考える",
+          "location": "室内",
+          "storyTime": "ハロウィン",
+          "paraphrase": "沙莉の仲の良さを微笑みつつ、後でゾンビの写真を撮ってもらおうと回想する",
+          "visualCue": "胸元に手を当てて優しく微笑む",
+          "tone": "穏やかで親愛に満ちた内省的な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "recollection",
+          "speakerScreenLabel": "莉波",
+          "audioSummary": "ふふ、仲いいなあ……。沙莉、元気かな。あとでゾンビの写真、見せよっと。",
+          "audioCue": "優しく語りかけるような独白",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
       "gaps": [
         {
           "startSec": 180,
-          "endSec": 198,
+          "endSec": 185,
           "reasons": [
-            "temporary_unavailable"
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 186,
+          "endSec": 194,
+          "reasons": [
+            "unresolved_speaker"
           ]
         }
       ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
       "attempts": [
         {
           "at": "2026-12-28T06:46:38+00:00",
@@ -595,19 +1108,139 @@
           "fps": 2,
           "status": "failed",
           "reason": "temporary_unavailable (503)"
+        },
+        {
+          "at": "2026-12-29T02:02:58+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 3,
+          "status": "needs_recheck"
         }
       ],
-      "lastAttemptDay": "2026-12-27"
+      "lastAttemptDay": "2026-12-28"
     }
   },
   "status": "partial",
-  "updatedAt": "2026-12-28T06:46:54+00:00",
+  "updatedAt": "2026-12-29T02:03:05+00:00",
   "gaps": [
     {
       "startSec": 0,
+      "endSec": 10,
+      "reasons": [
+        "model_uncertainty",
+        "speaker_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 1,
+      "endSec": 7,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 8,
+      "endSec": 9,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 10,
+      "endSec": 20,
+      "reasons": [
+        "model_uncertainty",
+        "speaker_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 10,
+      "endSec": 17,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 17,
+      "endSec": 20,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 20,
+      "endSec": 30,
+      "reasons": [
+        "model_uncertainty",
+        "speaker_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 20,
+      "endSec": 21,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 22,
+      "endSec": 34,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 30,
+      "endSec": 40,
+      "reasons": [
+        "model_uncertainty",
+        "speaker_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 34,
+      "endSec": 40,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 40,
+      "endSec": 50,
+      "reasons": [
+        "model_uncertainty",
+        "speaker_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 41,
+      "endSec": 50,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 50,
       "endSec": 60,
       "reasons": [
-        "temporary_unavailable"
+        "model_uncertainty",
+        "speaker_unconfirmed"
+      ]
+    },
+    {
+      "startSec": 51,
+      "endSec": 56,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 57,
+      "endSec": 60,
+      "reasons": [
+        "unresolved_speaker"
       ]
     },
     {
@@ -619,11 +1252,18 @@
     },
     {
       "startSec": 180,
-      "endSec": 198,
+      "endSec": 185,
       "reasons": [
-        "temporary_unavailable"
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 186,
+      "endSec": 194,
+      "reasons": [
+        "unresolved_speaker"
       ]
     }
   ],
-  "processedSeconds": 120
+  "processedSeconds": 198
 }

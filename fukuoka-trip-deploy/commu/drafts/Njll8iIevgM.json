@@ -1,0 +1,1183 @@
+{
+  "schemaVersion": 1,
+  "videoId": "Njll8iIevgM",
+  "title": "【学マス】SRサポカ『激辛！初星カレー！！』コミュまとめ",
+  "durationSeconds": 199,
+  "category": "support",
+  "url": "https://www.youtube.com/watch?v=Njll8iIevgM",
+  "model": "gemini-3.5-flash-lite",
+  "parserVersion": "2026-12-28-v9",
+  "windows": {
+    "0": {
+      "startSec": 0,
+      "endSec": 60,
+      "clipStartSec": 0,
+      "clipEndSec": 63,
+      "coverage": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 1,
+          "endSec": 8,
+          "speaker": "リーリャ",
+          "target": "初星カレー《激辛》",
+          "mentioned": "初星カレーの激辛",
+          "scene": "学食で幻の学食メニューである初星カレーの激辛に挑戦しようと決意している場面",
+          "location": "学園の食堂",
+          "storyTime": "昼食時",
+          "paraphrase": "今日こそ幻の学食メニューである初星カレーの激辛に挑戦してみようと意気込んでいる。",
+          "visualCue": "首をかしげながら真剣な表情で話している",
+          "tone": "真剣で少し不安げな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "リーリャ",
+          "audioSummary": "今日こそ幻の学食メニュー初星カレー激辛に挑戦してみようと話す",
+          "audioCue": "少し緊張した面持ちで慎重に発話している",
+          "phraseKind": "self",
+          "phrase": "今日こそ、挑戦してみよう。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 9,
+          "endSec": 11,
+          "speaker": "リーリャ",
+          "target": "初星カレー《激辛》",
+          "mentioned": "初星カレー《激辛》",
+          "scene": "学食のメニュー名を確認している場面",
+          "location": "学園の食堂",
+          "storyTime": "昼食時",
+          "paraphrase": "メニューの名前が初星カレーの激辛であることを改めて確認している。",
+          "visualCue": "真剣な表情でメニュー名を見つめている",
+          "tone": "緊張感のある落ち着いた声",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "リーリャ",
+          "audioSummary": "初星カレー激辛とメニュー名を口にする",
+          "audioCue": "ハキハキとした調子でメニュー名を読み上げる",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 11,
+          "endSec": 13,
+          "speaker": "広",
+          "target": "リーリャの選択",
+          "mentioned": "選択",
+          "scene": "リーリャの選択に対して広範な評価を下している場面",
+          "location": "学園の食堂",
+          "storyTime": "昼食時",
+          "paraphrase": "その選択を良い選択だと評価している。",
+          "visualCue": "穏やかな笑顔で頷いている",
+          "tone": "穏やかで肯定的な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "広",
+          "audioSummary": "いい選択だと声をかける",
+          "audioCue": "優しく肯定するような落ち着いた声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 13,
+          "endSec": 15,
+          "speaker": "リーリャ",
+          "target": "篠澤広",
+          "mentioned": "篠澤さん",
+          "scene": "突然声をかけられて驚きながら相手の名前を呼ぶ場面",
+          "location": "学園の食堂",
+          "storyTime": "昼食時",
+          "paraphrase": "突然現れた篠澤広の名前を呼んで驚きを示している。",
+          "visualCue": "驚いた表情で両手を胸の前にあてている",
+          "tone": "驚愕と戸惑いを含んだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "リーリャ",
+          "audioSummary": "わっ、篠澤さんと驚きの声を上げる",
+          "audioCue": "驚きを含んだ高い声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 16,
+          "endSec": 24,
+          "speaker": "広",
+          "target": "初星カレーの辛さの種類",
+          "mentioned": "初星カレーの辛さ",
+          "scene": "定番メニューの初星カレーの辛さのバリエーションについて説明している場面",
+          "location": "学園の食堂",
+          "storyTime": "昼食時",
+          "paraphrase": "定番メニューの初星カレーには甘口、中辛、辛口、激辛があると説明している。",
+          "visualCue": "落ち着いた表情で手を軽く添えて話している",
+          "tone": "冷静で丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "広",
+          "audioSummary": "初星カレーの4つの辛さのバリエーションを説明する",
+          "audioCue": "淡々と分かりやすく説明する口調",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 25,
+          "endSec": 37,
+          "speaker": "広",
+          "target": "初星カレー《激辛》の特徴",
+          "mentioned": "激辛の特殊性",
+          "scene": "激辛カレーが常軌を逸した辛さであり月に3食しか注文されない魔の料理であると説明している場面",
+          "location": "学園の食堂",
+          "storyTime": "昼食時",
+          "paraphrase": "激辛は他の味と違い常軌を逸した辛さのため恐れられており、月に3食しか注文されない魔の料理だと語っている。",
+          "visualCue": "真剣な表情で指を立てながら解説している",
+          "tone": "真面目かつ淡々とした口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "広",
+          "audioSummary": "激辛が恐れられている魔の料理であると説明する",
+          "audioCue": "少し強調するように区切りながら話す",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 38,
+          "endSec": 44,
+          "speaker": "広",
+          "target": "激辛カレーの注文実績",
+          "mentioned": "激辛を注文している人物",
+          "scene": "月に3食注文される激辛のうち2食を自分が注文していると明かす場面",
+          "location": "学園の食堂",
+          "storyTime": "昼食時",
+          "paraphrase": "その月に3食のうち2食を注文しているのは自分自身であると告げている。",
+          "visualCue": "胸に手を当てて自分を指し示すように話している",
+          "tone": "静かな自信を含んだ口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "広",
+          "audioSummary": "そのうちの2食を注文しているのは自分だと明かす",
+          "audioCue": "少し誇らしげな落ち着いた声",
+          "phraseKind": "self",
+          "phrase": "その中の2食を注文しているのは、わたし。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 44,
+          "endSec": 46,
+          "speaker": "リーリャ",
+          "target": "広の発言",
+          "mentioned": "驚きの事実",
+          "scene": "広の意外な発言を聞いて納得しつつ驚いている場面",
+          "location": "学園の食堂",
+          "storyTime": "昼食時",
+          "paraphrase": "広の発言を聞いてその事実に関心し驚きを示している。",
+          "visualCue": "驚いた表情から納得したように両手を合わせる",
+          "tone": "驚きと感心を交えた丁寧な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "リーリャ",
+          "audioSummary": "そうなんですねと驚きと納得の声を出す",
+          "audioCue": "驚きが混ざった柔らかい口調",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 47,
+          "endSec": 50,
+          "speaker": "広",
+          "target": "リーリャの好み",
+          "mentioned": "激辛を好きになること",
+          "scene": "リーリャにも激辛を好きになってほしいと伝えている場面",
+          "location": "学園の食堂",
+          "storyTime": "昼食時",
+          "paraphrase": "リーリャも激辛の味を好きになってくれたら嬉しいと伝えている。",
+          "visualCue": "優しく微笑みながら相手を見つめている",
+          "tone": "親愛の情を含んだ柔らかな口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "広",
+          "audioSummary": "激辛を好きになってくれるとうれしいと伝える",
+          "audioCue": "優しく語りかけるような穏やかな声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 51,
+          "endSec": 56,
+          "speaker": "リーリャ",
+          "target": "広との共闘",
+          "mentioned": "篠澤さんと一緒なら",
+          "scene": "広と一緒に挑戦することで自分も勇気が湧くと答えている場面",
+          "location": "学園の食堂",
+          "storyTime": "昼食時",
+          "paraphrase": "篠澤さんと一緒なら自分にも勇気が湧くと意気込んでいる。",
+          "visualCue": "嬉しそうに両手を胸元で組んで話している",
+          "tone": "前向きで少し気合の入った口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "リーリャ",
+          "audioSummary": "篠澤さんと一緒なら自分も勇気が出ると応じる",
+          "audioCue": "少し緊張しつつも前向きで明るい声調",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 0,
+          "endSec": 10,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 10,
+          "endSec": 20,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 20,
+          "endSec": 30,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 30,
+          "endSec": 40,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 40,
+          "endSec": 50,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 50,
+          "endSec": 60,
+          "reasons": [
+            "invalid_evidence_range_or_shape"
+          ]
+        },
+        {
+          "startSec": 1,
+          "endSec": 8,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 9,
+          "endSec": 11,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 13,
+          "endSec": 15,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 44,
+          "endSec": 46,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 51,
+          "endSec": 56,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-29T02:22:19+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-28"
+    },
+    "60": {
+      "startSec": 60,
+      "endSec": 120,
+      "clipStartSec": 57,
+      "clipEndSec": 123,
+      "coverage": [
+        {
+          "startSec": 60,
+          "endSec": 70,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 70,
+          "endSec": 80,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 80,
+          "endSec": 90,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 90,
+          "endSec": 100,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 100,
+          "endSec": 110,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 110,
+          "endSec": 120,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 61,
+          "endSec": 64,
+          "speaker": "リーリャ",
+          "target": "篠澤広",
+          "mentioned": "篠澤さんと一緒",
+          "scene": "学食のメニューについて話している場面",
+          "location": "学食",
+          "storyTime": "昼食時",
+          "paraphrase": "篠澤さんと一緒なら自分も勇気が出ると話す。",
+          "visualCue": "両手を合わせて微笑む",
+          "tone": "敬語、明るく前向き",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "リーリャ",
+          "audioSummary": "篠澤さんと一緒なら自分も勇気があると話す",
+          "audioCue": "明るく柔らかい声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 64,
+          "endSec": 71,
+          "speaker": "広",
+          "target": "リーリャ",
+          "mentioned": "初星カレー",
+          "scene": "激辛カレーを食べることを勧めている場面",
+          "location": "学食",
+          "storyTime": "昼食時",
+          "paraphrase": "一口食べて悶絶し、流れる汗を楽しもうと勧める。",
+          "visualCue": "目を閉じて両手で頬を押さえる",
+          "tone": "常体、穏やか",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "広",
+          "audioSummary": "一口食べて汗を流すことを楽しもうと勧める",
+          "audioCue": "優しく語りかけるような声",
+          "phraseKind": "other",
+          "phrase": "一口食べて、悶絶して……流れる汗を、楽しもう。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 71,
+          "endSec": 74,
+          "speaker": "リーリャ",
+          "target": "広",
+          "mentioned": "激辛カレー",
+          "scene": "激辛カレーに対して不安を感じている場面",
+          "location": "学食",
+          "storyTime": "昼食時",
+          "paraphrase": "やはり少し怖いかもしれないと躊躇する。",
+          "visualCue": "指を口元に当てて困惑した表情",
+          "tone": "敬語、ためらいがち",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "リーリャ",
+          "audioSummary": "やっぱり少し怖いかもしれないとためらう",
+          "audioCue": "言い淀む声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 76,
+          "endSec": 83,
+          "speaker": "リーリャ",
+          "target": "広",
+          "mentioned": "初星カレー（激辛）",
+          "scene": "激辛カレーを食べる決意をする場面",
+          "location": "学食",
+          "storyTime": "昼食時",
+          "paraphrase": "これが初星カレー激辛かと言い、いただきますと宣言する。",
+          "visualCue": "手を合わせてからスプーンを持つ",
+          "tone": "敬語、緊張と決意",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "リーリャ",
+          "audioSummary": "これが初星カレー激辛かと確認していただきますと言う",
+          "audioCue": "緊張気味のトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 84,
+          "endSec": 89,
+          "speaker": "リーリャ",
+          "target": "広",
+          "mentioned": "初星カレー（激辛）",
+          "scene": "激辛カレーを食べた直後の場面",
+          "location": "学食",
+          "storyTime": "昼食時",
+          "paraphrase": "一口食べて衝撃を受け、辛いと叫ぶ。",
+          "visualCue": "口を押さえて目を丸くする",
+          "tone": "動揺、激しい感情",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "リーリャ",
+          "audioSummary": "カレーを食べて辛いと絶叫する",
+          "audioCue": "驚きと苦悶の叫び声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 89,
+          "endSec": 97,
+          "speaker": "広",
+          "target": "リーリャ",
+          "mentioned": "初星カレー（激辛）",
+          "scene": "辛がるリーリャに感想を伝える場面",
+          "location": "学食",
+          "storyTime": "昼食時",
+          "paraphrase": "辛いが美味しく、ちょうど月2で食べたくなる味だと評する。",
+          "visualCue": "青ざめた顔で胸に手を当てる",
+          "tone": "常体、独特のこだわり",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "広",
+          "audioSummary": "美味しいし月2で食べたくなる味だと勧める",
+          "audioCue": "落ち着いたトーン",
+          "phraseKind": "other",
+          "phrase": "でも、おいしい。ちょうど月2で食べたたくなる味。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 97,
+          "endSec": 104,
+          "speaker": "リーリャ",
+          "target": "広",
+          "mentioned": "初星カレー（激辛）",
+          "scene": "辛さに耐えながら食べる決意をする場面",
+          "location": "学食",
+          "storyTime": "昼食時",
+          "paraphrase": "辛さに泣きながらも最後まで頑張って食べると答える。",
+          "visualCue": "涙を浮かべて胸の前で手を握る",
+          "tone": "敬語、泣き声",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "リーリャ",
+          "audioSummary": "泣きながらも頑張って食べると伝える",
+          "audioCue": "泣き声混じりの発話",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 105,
+          "endSec": 110,
+          "speaker": "広",
+          "target": "リーリャ",
+          "mentioned": "学食のメニュー",
+          "scene": "学食の好みのメニューについて尋ねる場面",
+          "location": "学食",
+          "storyTime": "昼食時",
+          "paraphrase": "学食のメニューで何が好きか尋ねる。",
+          "visualCue": "手を軽く動かしながら話す",
+          "tone": "常体、問いかけ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "広",
+          "audioSummary": "学食のメニューで何が好きか尋ねる",
+          "audioCue": "平坦なトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 110,
+          "endSec": 117,
+          "speaker": "リーリャ",
+          "target": "広",
+          "mentioned": "初星定食《魚》",
+          "scene": "自分の好きな学食メニューを答える場面",
+          "location": "学食",
+          "storyTime": "昼食時",
+          "paraphrase": "初星定食魚を頼むことが多く、旬の焼き魚がお気に入りだと答える。",
+          "visualCue": "人差し指を頬に当てて考えるポーズ",
+          "tone": "敬語、説明口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "リーリャ",
+          "audioSummary": "初星定食の魚を頼むことが多いと答える",
+          "audioCue": "丁寧なトーン",
+          "phraseKind": "self",
+          "phrase": "わたしは初星定食《魚》を、頼むことが多いかなぁ。",
+          "phraseScope": "sentence",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        },
+        {
+          "startSec": 117,
+          "endSec": 120,
+          "speaker": "リーリャ",
+          "target": "広",
+          "mentioned": "初星カレー",
+          "scene": "篠澤広の好みを尋ねる場面",
+          "location": "学食",
+          "storyTime": "昼食時",
+          "paraphrase": "篠澤さんは初星カレーなのかと問いかける。",
+          "visualCue": "目を伏せがちに相手を見つめる",
+          "tone": "敬語、問いかけ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "リーリャ",
+          "audioSummary": "篠澤さんは初星カレーなのかと尋ねる",
+          "audioCue": "疑問形のトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate",
+          "reviewHold": "unresolved_speaker"
+        }
+      ],
+      "gaps": [
+        {
+          "startSec": 61,
+          "endSec": 64,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 71,
+          "endSec": 74,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 76,
+          "endSec": 83,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 84,
+          "endSec": 89,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 97,
+          "endSec": 104,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 110,
+          "endSec": 117,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        },
+        {
+          "startSec": 117,
+          "endSec": 120,
+          "reasons": [
+            "unresolved_speaker"
+          ]
+        }
+      ],
+      "wordingVersion": 3,
+      "status": "needs_recheck",
+      "attempts": [
+        {
+          "at": "2026-12-29T02:26:39+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "needs_recheck"
+        }
+      ],
+      "lastAttemptDay": "2026-12-28"
+    },
+    "120": {
+      "startSec": 120,
+      "endSec": 180,
+      "clipStartSec": 117,
+      "clipEndSec": 183,
+      "coverage": [
+        {
+          "startSec": 120,
+          "endSec": 130,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 130,
+          "endSec": 140,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 140,
+          "endSec": 150,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 150,
+          "endSec": 160,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 160,
+          "endSec": 170,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        },
+        {
+          "startSec": 170,
+          "endSec": 180,
+          "frames": "readable",
+          "audio": "clear",
+          "dialogue": "present",
+          "note": ""
+        }
+      ],
+      "evidence": [
+        {
+          "startSec": 120,
+          "endSec": 122,
+          "speaker": "リーリヤ",
+          "target": "篠澤広",
+          "mentioned": "学食のメニュー、初星カレー",
+          "scene": "学食で昼食を取りながら会話する場面",
+          "location": "学食",
+          "storyTime": "昼食時",
+          "paraphrase": "リーリヤが篠澤さんのお気に入りの学食メニューは初星カレーかと尋ねている",
+          "visualCue": "真ん中の画面でリーリヤが微かに身を乗り出して話している",
+          "tone": "丁寧語、穏やか",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "リーリヤ",
+          "audioSummary": "篠澤さんは初星カレーですかと尋ねている",
+          "audioCue": "丁寧で穏やかな口調",
+          "phraseKind": "other",
+          "phrase": "篠澤さんは、初星カレー……ですか？",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 125,
+          "endSec": 127,
+          "speaker": "広",
+          "target": "リーリヤ",
+          "mentioned": "激辛カレー、学食の利用頻度",
+          "scene": "学食でリーリヤの質問に答える場面",
+          "location": "学食",
+          "storyTime": "昼食時",
+          "paraphrase": "広は初星カレーの激辛を選んでおり、学食以外の食事も多いため学食はたまにしか利用しないと答える",
+          "visualCue": "左の画面で右手を額にかざすポーズ、中央の画面で広の立ち絵が表示",
+          "tone": "常体、淡々とした口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "広",
+          "audioSummary": "うん激辛、他のメニューはたまに程度と答えている",
+          "audioCue": "淡々とした口調",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 132,
+          "endSec": 135,
+          "speaker": "リーリヤ",
+          "target": "広",
+          "mentioned": "好きな食べ物",
+          "scene": "広の好物について話題を展開する場面",
+          "location": "学食",
+          "storyTime": "昼食時",
+          "paraphrase": "リーリヤがどんな食べ物が好きか尋ねている",
+          "visualCue": "中央の画面でリーリヤが両手を軽く組んで話す",
+          "tone": "丁寧語、尋ねる口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "リーリヤ",
+          "audioSummary": "どんな食べ物が好きか尋ねている",
+          "audioCue": "興味津々な様子で尋ねる口調",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 136,
+          "endSec": 141,
+          "speaker": "広",
+          "target": "リーリヤ",
+          "mentioned": "咲季のペースト料理",
+          "scene": "自分の好きな食べ物について答える場面",
+          "location": "学食",
+          "storyTime": "昼食時",
+          "paraphrase": "広は咲季のペースト料理が好きだと答え、最近は進化しているが少し寂しい気持ちもあると語る",
+          "visualCue": "中央の画面で広に視点が変わる",
+          "tone": "常体、やや言い淀みがある",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "広",
+          "audioSummary": "咲季のペースト料理が好きだと答えている",
+          "audioCue": "少し言い淀みつつ話す",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 145,
+          "endSec": 149,
+          "speaker": "リーリヤ",
+          "target": "広",
+          "mentioned": "ペースト料理の好みの理由",
+          "scene": "咲季のペースト料理について驚きつつ理由を尋ねる場面",
+          "location": "学食",
+          "storyTime": "昼食時",
+          "paraphrase": "リーリヤがいいことだねと応じた後、ペースト料理のどんなところが好きなのかと尋ねている",
+          "visualCue": "中央の画面でリーリヤがうなずきながら話す",
+          "tone": "丁寧語、感心する口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "リーリヤ",
+          "audioSummary": "ペースト料理のどんなところが好きか尋ねている",
+          "audioCue": "感心したような口調",
+          "phraseKind": "other",
+          "phrase": "ペースト料理のどんなところが好きだったんですか？",
+          "phraseScope": "sentence",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 156,
+          "endSec": 161,
+          "speaker": "広",
+          "target": "リーリヤ",
+          "mentioned": "効率性",
+          "scene": "ペースト料理の魅力を説明する場面",
+          "location": "学食",
+          "storyTime": "昼食時",
+          "paraphrase": "広は「効率性」と答え、必要な栄養を最小限の口の動きで得られるところだと説明する",
+          "visualCue": "中央の画面で広の立ち絵が映る",
+          "tone": "常体、真面目な口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "広",
+          "audioSummary": "効率性と答え、栄養と口の動きの少なさを語る",
+          "audioCue": "真面目なトーン",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 157,
+          "endSec": 160,
+          "speaker": "リーリヤ",
+          "target": "広",
+          "mentioned": "効率性",
+          "scene": "広の返答を受けて戸惑う場面",
+          "location": "学食",
+          "storyTime": "昼食時",
+          "paraphrase": "リーリヤが広の「効率性」という言葉を復唱し、驚いている",
+          "visualCue": "中央の画面でリーリヤがわずかに身を引く",
+          "tone": "丁寧語、戸惑い",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "リーリヤ",
+          "audioSummary": "こ効率性と復唱している",
+          "audioCue": "戸惑いを含んだ声",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 165,
+          "endSec": 169,
+          "speaker": "広",
+          "target": "リーリヤ",
+          "mentioned": "効率の味",
+          "scene": "効率性についての感想を深掘りして伝える場面",
+          "location": "学食",
+          "storyTime": "昼食時",
+          "paraphrase": "あのパサパサしたペーストを噛むたびに効率の味がしたと語る",
+          "visualCue": "中央の画面で広の表情が変化する",
+          "tone": "常体、回想めいた口調",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "広",
+          "audioSummary": "パサパサしたペーストを噛むたびに効率の味がしたと述べている",
+          "audioCue": "穏やかに語る口調",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        },
+        {
+          "startSec": 172,
+          "endSec": 178,
+          "speaker": "広",
+          "target": "リーリヤ",
+          "mentioned": "ペーストのレシピ",
+          "scene": "今後の提案をする場面",
+          "location": "学食",
+          "storyTime": "昼食時",
+          "paraphrase": "またあのペーストを作ってほしいと咲季にお願いしてみようかなと話す",
+          "visualCue": "中央の画面で広の立ち絵が表示される",
+          "tone": "常体、思案げ",
+          "uncertainty": "",
+          "speakerBasis": "screen_label",
+          "wordingBasis": "screen_audio_agree",
+          "speechKind": "speech",
+          "speakerScreenLabel": "広",
+          "audioSummary": "またあのペーストを作ってほしいと咲季にお願いしてみようかと話している",
+          "audioCue": "思案げな口調",
+          "phraseKind": "none",
+          "phrase": "",
+          "verification": "model_candidate"
+        }
+      ],
+      "gaps": [],
+      "wordingVersion": 3,
+      "status": "model_reviewed",
+      "attempts": [
+        {
+          "at": "2026-12-29T02:28:44+00:00",
+          "quotaDate": "2026-12-28",
+          "parserVersion": "2026-12-28-v9",
+          "model": "gemini-3.5-flash-lite",
+          "transport": "interactions",
+          "fps": 2,
+          "status": "model_reviewed"
+        }
+      ],
+      "lastAttemptDay": "2026-12-28"
+    }
+  },
+  "status": "partial",
+  "updatedAt": "2026-12-29T02:28:53+00:00",
+  "gaps": [
+    {
+      "startSec": 0,
+      "endSec": 10,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 1,
+      "endSec": 8,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 9,
+      "endSec": 11,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 10,
+      "endSec": 20,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 13,
+      "endSec": 15,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 20,
+      "endSec": 30,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 30,
+      "endSec": 40,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 40,
+      "endSec": 50,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 44,
+      "endSec": 46,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 50,
+      "endSec": 60,
+      "reasons": [
+        "invalid_evidence_range_or_shape"
+      ]
+    },
+    {
+      "startSec": 51,
+      "endSec": 56,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 61,
+      "endSec": 64,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 71,
+      "endSec": 74,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 76,
+      "endSec": 83,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 84,
+      "endSec": 89,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 97,
+      "endSec": 104,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 110,
+      "endSec": 117,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 117,
+      "endSec": 120,
+      "reasons": [
+        "unresolved_speaker"
+      ]
+    },
+    {
+      "startSec": 180,
+      "endSec": 199,
+      "reasons": [
+        "not_processed"
+      ]
+    }
+  ],
+  "processedSeconds": 180
+}
