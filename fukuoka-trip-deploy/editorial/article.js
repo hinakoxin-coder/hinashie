@@ -20,6 +20,22 @@ function renderCastAge(host,article){
  function draw(){tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));const q=search.value.trim().toLocaleLowerCase('ja');const people=article.people.filter(p=>(filter==='all'||p.status===filter)&&[p.name,p.basis,p.birthday].join(' ').toLocaleLowerCase('ja').includes(q));results.textContent=people.length+' / '+article.people.length+'名を表示';area.replaceChildren();if(!people.length){area.append(make('p','ed-age-empty','条件に一致する声優はいません。'));return;}if(mode==='age'){people.sort((a,b)=>(ageAt(a.birthDate,asOf)??-1)-(ageAt(b.birthDate,asOf)??-1)||a.name.localeCompare(b.name,'ja'));for(const p of people)area.append(personCard(p));}else{const years=[...new Set(people.map(p=>p.year))].sort((a,b)=>b-a);for(const year of years){const section=make('section','ed-age-year');const title=make('h2','ed-age-year-heading',year+'年度生まれ');section.append(title);const grid=make('div','ed-age-year-grid');people.filter(p=>p.year===year).forEach(p=>grid.append(personCard(p)));section.append(grid);area.append(section);}}}
  search.addEventListener('input',draw);draw();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&todayJst()!==asOf)location.reload();});const note=make('p','ed-age-footnote',article.note||'');host.append(note);
 }
+function renderEditorialProse(host,source){
+ const blocks=String(source||'').split(/\\n\\s*\\n/).map(x=>x.trim()).filter(Boolean);
+ const bullet=/^[・•●]\\s*/;
+ for(const block of blocks){
+  const lines=block.split('\\n');
+  const allBullets=lines.every(line=>bullet.test(line.trim()));
+  if(allBullets){
+   const list=document.createElement('ul');list.className='ed-reading-list';
+   for(const line of lines){const li=document.createElement('li');li.textContent=line.trim().replace(bullet,'');list.append(li);}
+   host.append(list);continue;
+  }
+  const paragraph=document.createElement('p');paragraph.className='ed-reading-paragraph';
+  if(lines.length===1&&(/^(つまり|だから|この楽曲は|二人が目指しているのは|ここで初めて)/.test(block)||/という意味。$/.test(block)))paragraph.classList.add('ed-reading-emphasis');
+  paragraph.textContent=block;host.append(paragraph);
+ }
+}
 function renderLyricsAnalysis(host,article){
  const wrapper=document.createElement('div');wrapper.className='ed-lyrics-article';
  const player=document.createElement('section');player.className='ed-song-player';player.setAttribute('aria-label','楽曲プレイヤー');
@@ -41,7 +57,7 @@ function renderLyricsAnalysis(host,article){
   article.sections.slice(chapter.start,chapter.end).forEach(part=>{
    const passage=document.createElement('div');passage.className='ed-essay-passage';
    const lyrics=document.createElement('blockquote');lyrics.className='ed-essay-quote';lyrics.textContent=part.lyrics;passage.append(lyrics);
-   const analysis=document.createElement('div');analysis.className='ed-essay-prose';analysis.textContent=part.analysis;passage.append(analysis);
+   const analysis=document.createElement('div');analysis.className='ed-essay-prose';renderEditorialProse(analysis,part.analysis);passage.append(analysis);
    group.append(passage);
   });
   wrapper.append(group);
@@ -49,7 +65,7 @@ function renderLyricsAnalysis(host,article){
  host.append(wrapper);
 }
 const getJson=async path=>{const response=await fetch(path,{cache:'no-cache'});if(!response.ok)throw Error('HTTP '+response.status);return response.json();};
-Promise.all([getJson('editorial/articles.json?v=20261230-12'),getJson('content-tags.json')]).then(([data,taxonomy])=>{
+Promise.all([getJson('editorial/articles.json?v=20261230-16'),getJson('content-tags.json')]).then(([data,taxonomy])=>{
  const a=Array.isArray(data.articles)&&data.articles.find(x=>x.id===id);
  if(!a){status.textContent='記事が見つかりません。';return;}
  status.remove();const fallback=document.getElementById('articleStaticFallback');if(fallback)fallback.remove();document.title=a.title+'｜初星学園プロデューサー手帳';
