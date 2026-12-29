@@ -9,7 +9,7 @@ function renderCastAge(host,article){
  const todayJst=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  const ageAt=(birth,date)=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(birth||''))return null;const [y,m,d]=birth.split('-').map(Number),[ty,tm,td]=date.split('-').map(Number);return ty-y-(tm<m||(tm===m&&td<d)?1:0);};
  const asOf=todayJst();
- const intro=make('div','ed-age-notice','現在の年齢は '+asOf.replaceAll('-','.')+'（日本時間）時点で生年月日から自動計算しています。生年には推定を含み、年齢も推定値となる場合があります。情報区分・根拠は2026年11月26日の調査資料に基づき、一次資料による独立検証は未実施です。');host.append(intro);
+ const intro=make('div','ed-age-notice','現在の年齢は '+asOf.replaceAll('-','.')+'（日本時間）時点で生年月日から自動計算しています。生年には推定を含み、年齢も推定値となる場合があります。公表済み・調査による確定・ほぼ確定・未確定を区別して掲載しています。');host.append(intro);
  const tools=make('div','ed-age-tools');const tabs=make('div','ed-age-tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','表示方法');const results=make('p','ed-age-count');const search=make('input','ed-age-search');search.type='search';search.placeholder='声優名・根拠を検索';search.setAttribute('aria-label','声優名・根拠を検索');tools.append(search,tabs,results);host.append(tools);
  const area=make('div','ed-age-results');host.append(area);let mode='year',filter='all';
  for(const [key,label] of [['year','学年別'],['age','年齢順']]){const b=make('button','ed-chip',label);b.type='button';b.setAttribute('aria-pressed',String(mode===key));b.addEventListener('click',()=>{mode=key;draw();});tabs.append(b);b.dataset.mode=key;}
@@ -72,8 +72,7 @@ Promise.all([getJson('editorial/articles.json?v=20261230-2'),getJson('content-ta
    }catch(_){}
   }
   section.append(ul);root.append(section);
- }else{
-  const note=document.createElement('p');note.className='ed-source-empty';note.textContent='出典リンクは未登録です。記載内容の独立した検証は完了していません。';root.append(note);
+
  }
 }).catch(()=>{status.textContent='記事を読み込めませんでした。';});
 })();
