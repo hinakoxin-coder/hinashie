@@ -71,3 +71,12 @@ test("reader preserves each turn once and anchors analyses to exact evidence",()
  assert.equal(plan.sections[1].rows[0].id,"d");
  assert.deepEqual(plan.unlinked.map(n=>n.id),["other"]);
 });
+
+test("personal commu ownership is not inferred from its participants",()=>{
+ const people={characters:[{id:"a",name:"花海咲季"},{id:"b",name:"秦谷美鈴"},{id:"producer",name:"プロデューサー"}]};
+ const v={category:"music",title:"【海奏ララバイ】秦谷美鈴 楽曲コミュ",cast:["a","b"],commuPlaylists:[{title:"『秦谷美鈴』楽曲コミュまとめ",category:"music"}]};
+ assert.equal(M.commuOwner(v,people),"b");
+ assert.equal(M.commuOwner({...v,title:"花海咲季 楽曲コミュ"},people),null);
+ assert.equal(M.commuOwner({...v,category:"support"},people),null);
+ assert.equal(M.commuOwner({...v,title:"海奏ララバイ",commuPlaylists:[]},people),null);
+});

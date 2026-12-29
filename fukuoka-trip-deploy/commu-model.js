@@ -332,6 +332,40 @@
     const found=refs.map(ref=>note.refs.find(r=>r.id===ref.id&&r.fingerprint===ref.fingerprint&&r.speakerId===subject&&reliable(r)));
     return found.every(Boolean)?found:[];
   }
+  // Navigation taxonomy is separate from observed participants. The owner of a
+  // personal commu must be explicit in metadata rather than guessed from dialogue.
+  function commuOwner(v,people){
+    if(!["affection","music"].includes(v.category))return null;
+    const roster=people.characters.filter(p=>p.id!=="producer");
+    if(roster.some(p=>p.id===v.ownerId))return v.ownerId;
+    const names=raw=>roster.filter(p=>normalize(raw).includes(normalize(p.name))).map(p=>p.id);
+    const playlists=[...new Set((v.commuPlaylists||[]).filter(p=>p.category===v.category).flatMap(p=>names(p.title)))];
+    const title=names(v.title);
+    if(playlists.length===1&&(!title.length||title.includes(playlists[0])))return playlists[0];
+    return !playlists.length&&title.length===1?title[0]:null;
+  }
+  function browseTitle(v,ownerName){
+    const title=String(v.title||"");
+    if(v.category==="music"){
+      const match=[...title.matchAll(/【([^】]+)】/g)].find(m=>!["学マス","アイドルマスター","初星コミュ"].includes(m[1]));
+      if(match)return match[1];
+    }
+    if(v.category==="support"||v.category==="event"){
+      const m=title.match(/『([^』]+)』/);if(m)return m[1].trim()+(v.category==="event"&&/side\s+/i.test(title)?" · "+title.match(/side\s+(.+?)\s*(?:全話|まとめ|$)/i)?.[1]?.trim():"");
+    }
+    return title.replace(/【学マス】|【アイドルマスター】|【初星コミュ】/g,"").replace(ownerName||"\u0000","").trim()||title;
+  }
+  function commuBrowseEntries(lib,people,inventory,drafts=[]){
+    const map=new Map(),draftMap=new Map(drafts.map(d=>[d.videoId,d])),all=byId(people.characters);
+    for(const v of inventory||[])if(categories.has(v.category)&&v.videoId)map.set(v.videoId,{...v});
+    for(const b of lib.books.values())if(!map.has(b.sourceVideoId))map.set(b.sourceVideoId,{videoId:b.sourceVideoId,title:draftMap.get(b.sourceVideoId)?.title||b.title,category:b.category,durationSeconds:b.durationSeconds,ownerId:b.ownerId});
+    return [...map.values()].map(v=>{
+      const book=lib.books.get(v.videoId),draft=draftMap.get(v.videoId),source={...v,ownerId:v.ownerId||book?.ownerId,title:v.title||draft?.title||book?.title};
+      const ownerId=commuOwner(source,people),raw=String(source.title||"").normalize("NFKC"),step=source.category==="affection"?Number(raw.match(/STEP\s*([1-4])\b/i)?.[1]||book?.chronology?.step||0):0;
+      return {...source,ownerId,book,step:step||null,prologue:source.category==="affection"&&/エピソード\s*0/.test(raw),
+        title:browseTitle(source,all.get(ownerId)?.name),cast:book?.cast||[],readable:!!(book?.rows.length||book?.manual),processed:!!(book?.rows.length||draft?.processedSeconds)};
+    });
+  }
   const profileSections=[
     {id:"basic",label:"基本プロフィール"},{id:"traits",label:"性格・価値観"},
     {id:"daily",label:"趣味・日常"},{id:"idol",label:"アイドル活動"},{id:"relationships",label:"人間関係"}
@@ -463,5 +497,5 @@
     }
     return [...forms.values()].sort((a,b)=>a.from.localeCompare(b.from)||a.to.localeCompare(b.to)||a.form.localeCompare(b.form));
   }
-  return Object.freeze({profileSections,profileFacts,chronology,chronological,conversationRows,readerSections,correctObservation,pairDirectory,pairPerspective,addressEntries,world,worldLabel,chapterOrder,isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
+  return Object.freeze({commuOwner,commuBrowseEntries,profileSections,profileFacts,chronology,chronological,conversationRows,readerSections,correctObservation,pairDirectory,pairPerspective,addressEntries,world,worldLabel,chapterOrder,isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
 });

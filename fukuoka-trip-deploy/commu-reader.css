@@ -176,3 +176,74 @@
  .commu-shell .commu-person-card strong{font-size:13px}
  .commu-shell .commu-person-card small{font-size:10px}
 }
+
+/* Commu bookshelf: four equal destinations and distinct idol ownership. */
+.browse-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0 28px}
+.commu-shell .browse-tile{position:relative;display:grid;grid-template-columns:54px minmax(0,1fr) 20px;gap:4px 14px;align-items:center;padding:20px;border:1px solid #d5e3e9;border-radius:15px;text-decoration:none;color:#28485c;background:#fff;overflow:hidden;transition:transform .15s,border-color .15s}
+.commu-shell .browse-tile:hover{transform:translateY(-2px);border-color:#7da8bd}
+.browse-tile-mark{grid-row:1/3;width:54px;height:54px;display:grid;place-items:center;border-radius:14px;font-size:16px;font-weight:800;letter-spacing:.06em;background:#e9eef9;color:#5669a2}
+.browse-tile.main .browse-tile-mark{background:#e0f2ec;color:#337766}
+.browse-tile.support .browse-tile-mark{background:#e9e5f6;color:#795e9e}
+.browse-tile.event .browse-tile-mark{background:#faeadb;color:#a26932}
+.browse-tile strong{font-size:19px;line-height:1.3;align-self:end}
+.browse-tile small{font-size:12px;color:#647f90;align-self:start}
+.browse-tile-arrow{grid-column:3;grid-row:1/3;font-size:25px;color:#6e98aa}
+.browse-mode-tabs,.browse-kind-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0 22px;background:#e5eff3;border:1px solid #d1e2e9;padding:5px;border-radius:12px}
+.commu-shell .browse-mode-tabs .browse-mode,.commu-shell .browse-kind{padding:12px 5px;text-align:center;text-decoration:none;line-height:1.4;font-size:14px;font-weight:750;color:#516e80;border-radius:8px}
+.commu-shell .browse-mode-tabs .browse-mode.active,.commu-shell .browse-kind.active{background:#fff;color:#254e64;box-shadow:0 1px 4px #284b631d}
+.commu-shell .browse-mode-tabs .browse-mode:hover,.commu-shell .browse-kind:hover{background:#f6fbfc}
+.browse-kind-tabs{grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px}
+.browse-title h2{font-size:20px;margin:0 0 12px}
+.browse-controls{display:flex;align-items:center;gap:14px;margin:15px 0}
+.browse-controls .browse-search{flex:1;min-width:0;margin:0}
+.browse-ready{font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:6px;color:#557483;cursor:pointer}
+.browse-ready input{accent-color:#367d9c}
+.browse-record-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.commu-shell .browse-record{display:grid;gap:10px;grid-template-rows:auto 1fr auto;border-radius:12px;padding:13px 14px;box-shadow:none;min-height:110px;transition:background .15s,transform .15s}
+.commu-shell .browse-record:hover{background:#f1f8fa;transform:translateY(-1px)}
+.browse-record-top,.browse-record-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.browse-record-type{font-size:11px;color:#688395;font-weight:700}
+.commu-shell .browse-record h3{font-weight:800;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.browse-cast{display:flex;gap:3px;min-height:26px;align-items:center}
+.browse-cast .commu-avatar{width:25px;height:25px;border-radius:7px;font-size:10px}
+.browse-arrow{color:#7799aa;font-size:23px;line-height:1}
+.browse-more{display:block;margin:14px auto;padding:10px 24px;background:#fff;color:#315970;border:1px solid #c2d9e2;border-radius:9px;cursor:pointer;font-weight:700}
+.browse-more[hidden]{display:none}
+.browse-idol-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin:15px 0}
+.commu-shell .browse-idol-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;padding:10px 12px 12px;border-radius:13px;border:1px solid #d5e4eb;box-shadow:0 2px 4px #476d8410;background:#fff;text-decoration:none;color:var(--ink)}
+.browse-idol-card:hover{background:#f1f8fb;border-color:#8cb8cc}
+.browse-idol-card>.commu-avatar{grid-column:1/-1;aspect-ratio:1;width:100%;height:auto;border-radius:10px}
+.browse-idol-card>strong{grid-column:1/-1;line-height:1.3;font-size:15px;overflow-wrap:anywhere}
+.browse-idol-card>small{color:#678292;font-size:11px}
+.browse-owner{display:flex;align-items:center;gap:17px;padding:19px;border:1px solid #d6e5ec;border-radius:15px;background:linear-gradient(110deg,#fff,#e9f4f7)}
+.browse-owner>.commu-avatar{width:70px;height:70px;border-radius:12px}
+.commu-shell .browse-owner h2{font-size:24px;font-weight:820}
+.browse-step{margin-bottom:24px}
+.commu-shell .browse-step h2{font-size:16px;color:#41667b;margin:8px 0 11px}
+.browse-filter-block{margin:12px 0 15px}
+.browse-people-strip{display:flex;gap:7px;overflow-x:auto;padding:5px 2px 9px;scrollbar-width:thin}
+.commu-shell .browse-filter-person{display:grid;justify-items:center;gap:4px;align-items:center;padding:5px 7px;min-width:62px;flex:0 0 auto;border:1px solid #d4e4eb;border-radius:10px;background:#fff;color:#466477;cursor:pointer;font-size:10px}
+.browse-filter-person .commu-avatar,.browse-all-icon{width:35px;height:35px;font-size:12px;border-radius:8px}
+.browse-all-icon{display:grid;place-items:center;color:#346881;font-weight:800}
+.commu-shell .browse-filter-person[aria-pressed="true"]{background:#e1f0f6;border-color:#3c8bab;color:#225970;box-shadow:0 0 0 1px #3c8bab}
+@media(max-width:760px){
+ .browse-mode-grid{gap:8px;margin:12px 0 20px}
+ .commu-shell .browse-tile{display:grid;grid-template-columns:1fr auto;padding:12px;gap:5px}
+ .browse-tile-mark{grid-row:auto;width:38px;height:38px;font-size:12px;border-radius:9px;grid-column:1/-1}
+ .browse-tile strong{font-size:14px;grid-column:1}
+ .browse-tile small{font-size:10px;grid-column:1}
+ .browse-tile-arrow{grid-column:2;grid-row:2/4}
+ .commu-shell .browse-mode-tabs .browse-mode{font-size:11px;padding:9px 2px}
+ .browse-mode-tabs{gap:3px}
+ .browse-controls{flex-wrap:wrap;gap:8px}
+ .browse-controls .browse-search{flex-basis:100%}
+ .browse-record-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .commu-shell .browse-record{padding:10px;gap:6px;min-height:100px}
+ .commu-shell .browse-record h3{font-size:14px}
+ .browse-record-type{font-size:10px}
+ .browse-record-top{flex-wrap:wrap;gap:4px}
+ .browse-idol-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .commu-shell .browse-idol-card{padding:7px;gap:4px}
+ .browse-idol-card>strong{font-size:12px}
+ .browse-idol-card>small{font-size:10px}
+}

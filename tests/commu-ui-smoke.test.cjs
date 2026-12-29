@@ -30,19 +30,14 @@ async function render(query="",fixtures={}){
   return {app,document};
 }
 const cls=(app,name)=>app.walk().filter(e=>e.className.split(" ").includes(name));
-test("list renders five categories, four people, real filters and search",async()=>{
+test("commu home presents four equal categories and global search",async()=>{
   const {app}=await render("?view=episodes",{"commu/knowledge-index.json":{rows:[],topics:[]}});
-  assert.equal(cls(app,"commu-card").length,1);
-  const filters=cls(app,"commu-filters")[0];
-  assert.equal(filters.walk().filter(e=>e.type==="checkbox").length,9);
-  const box=filters.walk().find(e=>e.type==="checkbox"&&e.value==="support");
-  box.checked=true;box.listeners.change();
+  assert.equal(cls(app,"browse-tile").length,4);
+  assert.deepEqual(cls(app,"browse-tile").map(e=>new URLSearchParams(e.href.split("?")[1]).get("category")),["idol","hatsuboshi","support","event"]);
   assert.equal(cls(app,"commu-card").length,0);
-  box.checked=false;box.listeners.change();
-  assert.equal(cls(app,"commu-card").length,1);
-  const search=filters.walk().find(e=>e.type==="search");
-  search.value="寝具";search.listeners.input();
-  assert.equal(cls(app,"commu-card").length,1);
+  const search=cls(app,"browse-search")[0];
+  search.value="海奏ララバイ";search.listeners.input();
+  assert.ok(cls(app,"commu-card").some(e=>e.href.includes("-RXnJy-lTLQ")));
   search.value="未登録の字";search.listeners.input();
   assert.equal(cls(app,"commu-card").length,0);
 });
@@ -117,8 +112,8 @@ test("default commu list, people directory and unprocessed video detail have dis
   const home=await render("",fixtures);
   assert.deepEqual(cls(home.app,"commu-tab").map(e=>e.textContent),["コミュ","人物"]);
   assert.equal(cls(home.app,"commu-category-card").length,0);
-  assert.equal(cls(home.app,"commu-card").length>0,true);
-  assert.equal(cls(home.app,"commu-refinements")[0].open,false);
+  assert.equal(cls(home.app,"commu-card").length,0);
+  assert.equal(cls(home.app,"browse-tile").length,4);
   assert.equal(cls(home.app,"commu-queue-item").length,0);
   const people=await render("?view=people",fixtures);
   assert.equal(cls(people.app,"commu-person-card").length,18);
@@ -381,4 +376,26 @@ test("Lullaby profile data are atomic, sourced, filterable; no stale seed or gue
  profile.entries.find(f=>f.id==="saki-veil-bedtime").evidenceRefs[0].fingerprint="stale";
  const {app:stale}=await render("?character=saki",{"commu/profile-facts.json":profile});
  assert.ok(!cls(stale,"profile-fact").some(f=>f.textContent.includes("悩みから一時的に離れ、眠りにつける")));
+});
+
+test("idol navigation distinguishes owners from participants and other categories",async()=>{
+  const {app}=await render("?view=episodes&category=idol");
+  assert.ok(cls(app,"browse-idol-card").some(e=>e.href.includes("owner=misuzu")));
+  assert.ok(!cls(app,"browse-idol-card").some(e=>e.href.includes("owner=producer")));
+  const music=(await render("?view=episodes&category=idol&owner=misuzu&kind=music")).app;
+  assert.ok(cls(music,"browse-record").some(e=>e.textContent.includes("海奏ララバイ")));
+  assert.ok(cls(music,"browse-record").some(e=>e.textContent.includes("未解析")));
+  assert.ok(!cls(music,"browse-record").some(e=>e.textContent.includes("どたばた")));
+  const saki=(await render("?view=episodes&category=idol&owner=saki&kind=music")).app;
+  assert.ok(!cls(saki,"browse-record").some(e=>e.textContent.includes("海奏ララバイ")));
+  const affection=(await render("?view=episodes&category=idol&owner=kanae&kind=affection")).app;
+  assert.ok(cls(affection,"browse-step").some(e=>e.textContent.includes("エピソード0")));
+  assert.ok(cls(affection,"browse-record").some(e=>e.textContent.includes("1～10話")));
+  const support=(await render("?view=episodes&category=support")).app;
+  const button=cls(support,"browse-filter-person").find(e=>e["aria-label"]==="秦谷美鈴");
+  button.listeners.click();
+  assert.ok(cls(support,"browse-record").length>0);
+  assert.ok(cls(support,"browse-record").every(e=>e.walk().some(x=>x.title==="秦谷美鈴")||e.textContent.includes("サポート")));
+  assert.ok(!cls(support,"browse-record").some(e=>e.textContent.includes("未解析")));
+  assert.equal(button["aria-pressed"],"true");
 });

@@ -177,7 +177,8 @@
       toc.replaceChildren($("h2","","場面の目次"),...links);
     };
     search.addEventListener("input",paint);paint();
-    const header=add($("header","reader-header"),add($("div","reader-title-line"),$("h1","reader-title",title)),
+    const browsing=commuBack(videoId,category);
+    const header=add($("header","reader-header"),browsing,add($("div","reader-title-line"),$("h1","reader-title",title)),
       meta(badge(categoryName(category)),sourceBadge,$("span","",M.time(duration)),link("元動画 ↗",M.videoUrl(videoId),"commu-source-link",true)),
       summary?para(summary,"reader-lead"):null,
       add($("div","reader-header-bottom"),add($("div","commu-tags"),...cast.filter(id=>personMap.has(id)).map(personChip)),alternate));
@@ -419,27 +420,114 @@
         add($("div","story-source"),link(label,M.videoUrl(id,0),"story-source-link",true),badge("解析待ち","partial")))),
       note("作中の前後関係は明示された場面のみ記録します。"));
   }
-  function renderEpisodes(initialCategory){
-    dashboard("episodes","コミュ一覧","");
-    const catSet=new Set(initialCategory?[initialCategory]:[]),personSet=new Set();
-    const filters=$("section","commu-panel commu-filters");
-    const search=$("input","commu-search");search.type="search";search.id="commu-search";search.placeholder="コミュ名・発言の要旨・人物・タグ";
-    search.setAttribute("aria-label","コミュ検索");
-    const list=$("div","story-grid"),bar=$("div","commu-result-bar");
-    function paint(){
+  const browseModes=[
+    ["idol","アイドルコミュ","親愛度・楽曲","in"],["hatsuboshi","初星コミュ","メインストーリー","main"],
+    ["support","サポートコミュ","サポートカード","support"],["event","イベントコミュ","イベントストーリー","event"]
+  ];
+  function browseUrl(mode,owner,kind,person){
+    const p=new URLSearchParams({view:"episodes"});
+    if(mode)p.set("category",mode);
+    if(owner)p.set("owner",owner);
+    if(kind)p.set("kind",kind);
+    if(person)p.set("person",person);
+    return "story-lab.html?"+p.toString();
+  }
+  function commuBack(videoId,category){
+    const v=M.commuBrowseEntries(library,people,inventoryRows(),draftRows()).find(v=>v.videoId===videoId);
+    const personal=["affection","music"].includes(category);
+    return link("‹ "+(personal&&v?.ownerId?name(v.ownerId)+"の"+categoryName(category)+"コミュ":personal?"アイドルコミュ":categoryName(category)+"コミュ"),
+      personal?browseUrl("idol",v?.ownerId,category):browseUrl(category),"profile-back");
+  }
+  function browseCard(v){
+    const b=v.book,href=b?.manual&&!b.processedSeconds?bookUrl(b):"story-lab.html?draft="+encodeURIComponent(v.videoId);
+    const status=v.readable?"部分記録":v.processed?"解析候補":"未解析";
+    const cast=v.cast.filter(id=>personMap.has(id)&&id!=="producer").slice(0,4);
+    return add(link("",href,"commu-card browse-record"),add($("div","browse-record-top"),$("span","browse-record-type",categoryName(v.category)),badge(status,v.readable?"":"partial")),
+      $("h3","",v.title),add($("div","browse-record-bottom"),add($("div","browse-cast"),...cast.map(id=>{const icon=charIcon(id);icon.title=name(id);return icon;})),$("span","browse-arrow","›")));
+  }
+  function browseMenu(mode){
+    return add($("nav",mode?"browse-mode-tabs":"browse-mode-grid"),...browseModes.map(([id,label,desc,style])=>{
+      const a=link("",browseUrl(id),mode?"browse-mode":"browse-mode browse-tile "+style);
+      if(mode===id){a.setAttribute("aria-current","page");a.className+=" active";}
+      return mode?add(a,$("span","",label)):add(a,add($("div","browse-tile-mark"),$("span","",{"idol":"ID","hatsuboshi":"ST","support":"SP","event":"EV"}[id])),$("strong","",label),$("small","",desc),$("span","browse-tile-arrow","›"));
+    }));
+  }
+  function renderEpisodes(initialCategory,params=new URLSearchParams()){
+    const mode=["affection","music"].includes(initialCategory)?"idol":browseModes.some(x=>x[0]===initialCategory)?initialCategory:null;
+    const owner=personMap.has(params.get("owner"))&&params.get("owner")!=="producer"?params.get("owner"):null;
+    const kind=["affection","music"].includes(params.get("kind"))?params.get("kind"):initialCategory==="music"?"music":"affection";
+    const records=M.commuBrowseEntries(library,people,inventoryRows(),draftRows());
+    dashboard("episodes","コミュ","");
+    add(app,browseMenu(mode));
+    const search=$("input","commu-search browse-search");search.type="search";search.setAttribute("aria-label","コミュ検索");search.placeholder="コミュ名・人物・内容を検索";
+    const result=$("div","browse-results"),bar=$("div","commu-result-bar");
+    const hasQuery=(v,q)=>!q||[v.title,v.book?.title,...v.cast.map(name),v.ownerId?name(v.ownerId):"",...(v.book?.rows||[]).flatMap(r=>[r.text,r.phrase,r.tone]),...(v.book?.notes||[]).map(n=>n.title)].some(x=>M.normalize(x).includes(q));
+    const readyFirst=(a,b)=>Number(b.readable)-Number(a.readable)||String(b.publishedAt||b.book?.publishedDate||"").localeCompare(String(a.publishedAt||a.book?.publishedDate||""));
+    let limit=24,person=personMap.has(params.get("person"))?params.get("person"):null;
+    const ready=$("input");ready.type="checkbox";ready.checked=false;
+    const more=$("button","browse-more","さらに表示");more.type="button";
+    const controls=add($("div","browse-controls"),search,add($("label","browse-ready"),ready,$("span","","読めるコミュのみ")));
+    const searchResults=(base,groupSteps=false)=>{
       const q=M.normalize(search.value);
-      const manual=new Set(M.filterEpisodes(catalog,people,episodes,search.value).map(e=>e.id));
-      const hits=allBooks().filter(b=>(!catSet.size||catSet.has(b.category))&&(!personSet.size||b.cast.some(id=>personSet.has(id)))&&
-        (!q||manual.has(b.id)||[b.title,...b.cast.map(name),...b.notes.map(n=>n.title),...b.rows.flatMap(r=>[r.text,r.phrase,r.tone])].some(x=>M.normalize(x).includes(q))));
-      bar.textContent=hits.length+"件 / 整理済み "+library.books.size+"件";
-      list.replaceChildren(...(hits.length?hits.map(readingCard):[empty("この条件で整理済みのコミュはまだありません。")]));
+      const hits=base.filter(v=>(!ready.checked||v.readable)&&(!person||v.cast.includes(person))&&hasQuery(v,q));
+      if(groupSteps)hits.sort((a,b)=>(a.prologue?0:a.step||5)-(b.prologue?0:b.step||5)||String(a.title).localeCompare(String(b.title),"ja",{numeric:true}));
+      else if(mode==="hatsuboshi")hits.sort((a,b)=>M.chapterOrder({title:a.title,sourceVideoId:a.videoId})-M.chapterOrder({title:b.title,sourceVideoId:b.videoId}));
+      else hits.sort(readyFirst);
+      bar.textContent=hits.length+"件";
+      const subset=hits.slice(0,limit);
+      if(groupSteps){
+        const groups=groupBy(subset,v=>v.prologue?"エピソード0":v.step?"STEP "+v.step:"話数・STEP未分類");
+        result.replaceChildren(...[...groups].map(([label,items])=>add($("section","browse-step"),$("h2","",label),add($("div","browse-record-grid"),...items.map(browseCard)))),...(!hits.length?[empty("該当するコミュはまだ登録されていません。")]:[]));
+      }else result.replaceChildren(add($("div","browse-record-grid"),...subset.map(browseCard)),...(!hits.length?[empty("該当するコミュはまだ登録されていません。")]:[]));
+      more.hidden=hits.length<=limit;
+    };
+    let paint;
+    if(!mode){
+      ready.checked=true;
+      paint=()=>{if(!M.normalize(search.value)){result.replaceChildren();bar.textContent="";more.hidden=true;return;}searchResults(records);};
+      add(app,controls,bar,result,more);
+    }else if(mode==="idol"&&!owner){
+      const idols=people.characters.filter(p=>!["producer","shuka"].includes(p.id)||records.some(v=>v.ownerId===p.id));
+      const grid=$("div","browse-idol-grid"),unknown=records.filter(v=>["affection","music"].includes(v.category)&&!v.ownerId);
+      // Search in this directory only.
+      const paintIdols=()=>{
+        const q=M.normalize(search.value);
+        const visible=idols.filter(p=>!q||[p.name,...p.aliases].some(x=>M.normalize(x).includes(q))||records.some(v=>v.ownerId===p.id&&hasQuery(v,q)));
+        grid.replaceChildren(...visible.map(p=>{
+          const mine=records.filter(v=>v.ownerId===p.id),count=mine.filter(v=>v.readable).length;
+          const a=link("",browseUrl("idol",p.id,kind),"browse-idol-card");
+          return add(a,charIcon(p.id),$("strong","",p.name),$("small","",count?count+"件の記録":"解析待ち"),$("span","browse-arrow","›"));
+        }),...(!visible.length?[empty("該当する人物はいません。")]:[]));
+      };
+      search.placeholder="アイドル・コミュ名を検索";search.addEventListener("input",paintIdols);paintIdols();
+      add(app,add($("div","browse-title"),$("h2","","アイドルを選ぶ")),search,grid,
+        unknown.length?add($("details","profile-library"),$("summary","","人物未分類のアイドルコミュ"),add($("div","browse-record-grid"),...unknown.map(browseCard))):null);
+      return;
+    }else if(mode==="idol"){
+      const base=records.filter(v=>v.ownerId===owner&&v.category===kind);
+      add(app,link("‹ アイドル一覧",browseUrl("idol",null,kind),"profile-back"),
+        add($("div","browse-owner"),charIcon(owner),add($("div"),$("h2","",name(owner)),link("人物プロフィール",M.characterUrl(owner),"profile-external"))),
+        add($("nav","browse-kind-tabs"),...["affection","music"].map(k=>{
+          const a=link(k==="affection"?"親愛度コミュ":"楽曲コミュ",browseUrl("idol",owner,k),"browse-kind");
+          if(k===kind){a.className+=" active";a.setAttribute("aria-current","page");}return a;
+        })),controls,bar,result,more);
+      paint=()=>searchResults(base,kind==="affection");
+    }else{
+      const base=records.filter(v=>v.category===mode),strip=$("div","browse-people-strip");
+      strip.setAttribute("aria-label","関連人物で絞り込む");
+      const options=people.characters.filter(p=>p.id!=="producer"&&base.some(v=>v.cast.includes(p.id)));
+      const buttons=[];
+      for(const p of [null,...options]){
+        const b=$("button","browse-filter-person");b.type="button";b.setAttribute("aria-label",p?p.name:"すべての人物");b.setAttribute("aria-pressed",String((p?.id||null)===person));
+        add(b,p?charIcon(p.id):$("span","browse-all-icon","ALL"),$("span","",p?p.name:"すべて"));
+        b.addEventListener("click",()=>{person=p?.id||null;limit=24;for(const [button,id] of buttons)button.setAttribute("aria-pressed",String(id===person));paint();});
+        buttons.push([b,p?.id||null]);strip.append(b);
+      }
+      add(app,add($("div","browse-title"),$("h2","",browseModes.find(x=>x[0]===mode)[1])),controls,
+        options.length?add($("div","browse-filter-block"),strip,note("関連人物は取得済みの登場・言及情報で絞り込みます。")):null,bar,result,more);
+      paint=()=>searchResults(base);
     }
-    const categoryGroup=add($("fieldset"),$("legend","","コミュの種類"),add($("div","commu-filter-row"),...catalog.categories.map(c=>choice(c.id,c.label,catSet,paint))));
-    const personGroup=add($("fieldset"),$("legend","","登場・言及人物（根拠登録済み）"),add($("div","commu-filter-row"),...confirmedPeople().map(p=>choice(p.id,p.name,personSet,paint,true))));
-    const refinements=add($("details","commu-refinements"),$("summary","","種類・人物で絞り込む"),categoryGroup,personGroup);refinements.open=Boolean(initialCategory);
-    add(filters,search,refinements);
-    search.addEventListener("input",paint);paint();
-    add(app,filters,bar,list);
+    search.addEventListener("input",()=>{limit=24;paint();});ready.addEventListener("change",()=>{limit=24;paint();});more.addEventListener("click",()=>{limit+=24;paint();});paint();
   }
   function renderPeople(){
     dashboard("people","人物一覧","");
@@ -474,7 +562,8 @@
     app.replaceChildren();
     const header=add($("header","profile-hero"),charIcon(id),add($("div","profile-hero-content"),
       $("h1","",p.name),para("コミュから分かった人物像","profile-subtitle"),
-      p.legacyProfileVerified&&p.legacyId?link("基本のキャラクター情報","idol.html?idol="+encodeURIComponent(p.legacyId),"profile-external"):null));
+      p.legacyProfileVerified&&p.legacyId?link("基本のキャラクター情報","idol.html?idol="+encodeURIComponent(p.legacyId),"profile-external"):null,
+      M.commuBrowseEntries(library,people,inventoryRows(),draftRows()).some(v=>v.ownerId===id)?link("アイドルコミュ",browseUrl("idol",id,"music"),"profile-external"):null));
     const videos=new Map();
     for(const f of facts)for(const r of f.refs)videos.set(r.videoId,library.books.get(r.videoId)?.title||r.title||"コミュ");
     const sourceFilter=$("select","profile-filter");sourceFilter.setAttribute("aria-label","コミュで絞り込む");
@@ -720,7 +809,7 @@
     const v=inventoryRows().find(v=>v.videoId===id);
     if(!d){
       dashboard("episodes",v?.title??"自動解析記録","動画メタデータ");
-      add(app,link("← コミュ一覧",viewUrl("episodes")),add($("div","commu-panel"),meta(badge(categoryName(v?.category)),badge("未解析","partial")),para("この動画の発言・描写・関係性はまだ解析されていません。"),v?note("公開 "+(v.publishedAt?.slice(0,10)??"不明")+" ／ "+M.time(v.durationSeconds)):null,link("原動画を見る ↗",M.videoUrl(id),"commu-source-link",true)),section("発言・映像の観察候補",empty("解析が進むとここに出典付き情報が表示されます。")));return;
+      add(app,commuBack(id,v?.category),add($("div","commu-panel"),meta(badge(categoryName(v?.category)),badge("未解析","partial")),para("この動画の発言・描写・関係性はまだ解析されていません。"),v?note("公開 "+(v.publishedAt?.slice(0,10)??"不明")+" ／ "+M.time(v.durationSeconds)):null,link("原動画を見る ↗",M.videoUrl(id),"commu-source-link",true)),section("発言・映像の観察候補",empty("解析が進むとここに出典付き情報が表示されます。")));return;
     }
     document.title=(d.title||v?.title||"コミュ")+"｜ストーリー研究室";
     const observationsList=observations(d),book=library.books.get(id),ep=episodes.find(e=>e.source.videoId===id);
@@ -769,13 +858,13 @@
     else{
       const v=p.get("view");
       if(v==="episodes"&&location.hash==="#inventory")renderCollection();
-      else if(v==="episodes")renderEpisodes(p.get("category"));
+      else if(v==="episodes")renderEpisodes(p.get("category"),p);
       else if(v==="people")renderPeople();
       else if(v==="relationships")renderRelationships(p);
       else if(v==="addresses")renderAddresses(p);
       else if(v==="knowledge")await renderKnowledge(p);
       else if(v==="collection")renderCollection();
-      else renderEpisodes(p.get("category"));
+      else renderEpisodes(p.get("category"),p);
       if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
     }
     add(app,utilityNav());
