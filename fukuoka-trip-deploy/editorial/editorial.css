@@ -178,9 +178,10 @@ body.editorial-page{background:linear-gradient(145deg,#fff 0%,#f3f9fc 58%,#fff7f
 .ed-age-results .ed-person-head{gap:10px;align-items:center}
 .ed-age-results .ed-person-head h3{font-size:clamp(1.03rem,1.8vw,1.22rem);font-weight:850;letter-spacing:0;color:#1b2e4e}
 .ed-age-results .ed-person-age{font-size:clamp(1rem,1.7vw,1.17rem);font-weight:900;color:#1b2e4e;white-space:normal;text-align:right}
-.ed-age-results .ed-person-avatar{flex:0 0 25px;width:25px;height:25px;border:0;border-radius:0;background:transparent;overflow:visible}
-.ed-age-results .ed-person-avatar::before{content:"✦";color:var(--cast-accent);font-size:27px;line-height:1;display:block}
-.ed-age-results .ed-person-avatar-fallback,.ed-age-results .ed-person-avatar-image{display:none}
+.ed-age-results .ed-person-avatar{flex:0 0 42px;width:42px;height:42px;border:2px solid color-mix(in srgb,var(--cast-accent) 45%,white);border-radius:50%;background:color-mix(in srgb,var(--cast-accent) 13%,white);overflow:hidden}
+.ed-age-results .ed-person-avatar::before{content:none}
+.ed-age-results .ed-person-avatar-fallback{display:block}
+.ed-age-results .ed-person-avatar-image{display:block}
 .ed-age-results .ed-person-meta{margin:3px 0 0 35px;gap:7px;font-size:.78rem}
 .ed-age-results .ed-person-badge{border-radius:5px;padding:2px 7px;font-size:.7rem}
 .ed-age-results .ed-person-basis{margin:7px 0 0 35px;font-size:.88rem;line-height:1.7;color:#4a576b;overflow-wrap:anywhere}
