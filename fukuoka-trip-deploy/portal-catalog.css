@@ -1,0 +1,18 @@
+/* Shared portal catalog components for VIDEO and TOOLS */
+.pc-shell{max-width:1240px;margin:auto;padding:clamp(80px,9vw,130px) clamp(20px,5vw,78px) 90px}
+.pc-head{display:flex;justify-content:space-between;align-items:end;gap:20px;padding-bottom:25px;border-bottom:1px solid #d8e1ec}
+.pc-kicker{font:800 11px Manrope,sans-serif;letter-spacing:.14em;color:#8a7185}
+.pc-head h1{font:800 clamp(36px,5vw,65px)/1 Manrope,sans-serif;letter-spacing:-.045em;color:#1a2b48;margin:12px 0 8px}
+.pc-head p,.pc-intro{color:#647a94;font-size:14px;line-height:1.9}
+.pc-back{color:#315c88;font-size:13px;font-weight:800;text-decoration:none;white-space:nowrap}
+.pc-section{margin-top:36px}.pc-section h2{font-size:1.35rem;color:#1c3150;margin:0 0 12px}
+.pc-panel{padding:24px;background:#fff;border:1px solid #dfe6ef;border-radius:16px}
+.pc-video{aspect-ratio:16/9;width:100%;display:block;border:0;border-radius:12px;background:#17233a}
+.pc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pc-action{display:inline-flex;padding:10px 15px;border:1px solid #cbd8e8;border-radius:9px;text-decoration:none;color:#244c77;font-weight:800;font-size:13px}
+.pc-action:hover,.pc-card:hover{border-color:#9bb6d1;background:#f6f9fd}
+.pc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.pc-card{display:block;padding:23px;border:1px solid #dfe6ef;border-radius:15px;background:#fff;text-decoration:none;color:#233654;transition:border-color .2s,background .2s}
+.pc-card strong{display:block;font-size:1.15rem;margin:7px 0}.pc-card span{font:800 11px Manrope,sans-serif;letter-spacing:.1em;color:#6d86a3}.pc-card p{margin:0;color:#62758d;font-size:13px;line-height:1.8}
+.pc-note{color:#708198;font-size:12px;line-height:1.8;margin:14px 0 0}
+@media(max-width:650px){.pc-shell{padding:80px 18px 60px}.pc-head{align-items:start}.pc-panel{padding:12px}.pc-head h1{font-size:38px}}
