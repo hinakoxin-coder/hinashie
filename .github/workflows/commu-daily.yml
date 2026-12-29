@@ -3,6 +3,9 @@ on:
   schedule:
     # Keep advancing the same daily queue, including after rate limits or outages.
     - cron: '20 * * * *'
+  push:
+    branches: [main]
+    paths: ['docs/commu-step3-pilot-request.json']
   workflow_dispatch:
     inputs:
       smoke:
@@ -43,7 +46,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           # User confirmed on 2026-12-28 that billing is disabled. Set to false if the project changes.
           COMMU_FREE_TIER_CONFIRMED: ${{ vars.COMMU_FREE_TIER_CONFIRMED || 'true' }}
-          STEP3_PILOT: ${{ github.event_name == 'workflow_dispatch' && inputs.step3_pilot }}
+          STEP3_PILOT: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.step3_pilot) }}
           SMOKE: ${{ github.event_name == 'workflow_dispatch' && inputs.smoke }}
         run: |
           if [ "$STEP3_PILOT" = "true" ]; then
@@ -56,7 +59,7 @@ jobs:
       - name: Preserve inventory, drafts and quota even on API failure
         if: always() && steps.collect.outcome != 'skipped'
         env:
-          STEP3_PILOT: ${{ github.event_name == 'workflow_dispatch' && inputs.step3_pilot }}
+          STEP3_PILOT: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.step3_pilot) }}
           TARGET_BRANCH: ${{ github.ref_name }}
         run: |
           case "$TARGET_BRANCH" in main|feature/commu-story-db) ;; *) exit 1 ;; esac
