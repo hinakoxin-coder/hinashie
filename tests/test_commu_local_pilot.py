@@ -52,6 +52,28 @@ class PilotTests(unittest.TestCase):
         review["observations"][0]["sampleTimes"]=[99]
         with self.assertRaises(ValueError):p.attach_visual_review(r,review,"hash",{"a"})
 
+    def test_independent_frame_text_review_does_not_overwrite_ocr(self):
+        r=detect([(40,40,0),(40,40,0)])
+        t=r["turns"][0]
+        t["sourceFrame"]=0
+        review={"sourceSha256":"hash","observations":[{"turnId":t["id"],
+            "sourceFrame":0,"originalSec":.01,"screenLabel":"A","speakerId":"a",
+            "textObserved":"First!","status":"frame_read_candidate"}]}
+        p.attach_frame_text_review(r,review,"hash",NAMES)
+        self.assertEqual(t["textRaw"],"First")
+        self.assertEqual(r["frameTextReview"]["readableCount"],1)
+        self.assertEqual(r["frameTextReview"]["initialMatches"],0)
+        self.assertIsNone(r["frameTextReview"]["dialogueCompleteness"])
+        with self.assertRaises(ValueError):p.attach_frame_text_review(r,review,"other",NAMES)
+        review["observations"][0]["speakerId"]="b"
+        with self.assertRaises(ValueError):p.attach_frame_text_review(r,review,"hash",NAMES)
+        review["observations"][0]["speakerId"]="a"
+        review["observations"][0]["status"]="punctuation_unresolved"
+        with self.assertRaises(ValueError):p.attach_frame_text_review(r,review,"hash",NAMES)
+        review["observations"][0]["textObserved"]=None
+        p.attach_frame_text_review(r,review,"hash",NAMES)
+        self.assertEqual(r["frameTextReview"]["readableCount"],0)
+
     def test_ocr_tsv_literal_quote_and_no_header(self):
         data=b'noise\n5\t1\t2\t3\t4\t1\t0\t0\t10\t10\t90\t"word\n5\t1\t2\t3\t4\t2\t0\t0\t10\t10\t80\tend\n'
         self.assertEqual(p.parse_tesseract_tsv(data),{"text":'"word end',"confidence":80})
