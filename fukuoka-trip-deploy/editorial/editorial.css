@@ -201,3 +201,24 @@ body.editorial-page{background:linear-gradient(145deg,#fff 0%,#f3f9fc 58%,#fff7f
  .ed-age-results .ed-person-age{font-size:.96rem}
  .ed-age-results .ed-person-meta,.ed-age-results .ed-person-basis{margin-left:33px}
 }
+
+
+/* Reusable lyrics + commentary article layout */
+.ed-lyrics-article{display:grid;gap:22px}
+.ed-song-player{padding:20px;border:1px solid var(--ed-line);border-radius:18px;background:var(--ed-paper)}
+.ed-song-player h2{font-size:1.05rem;margin:0 0 14px}
+.ed-song-player>a{display:inline-block;margin-top:12px}
+.ed-song-video{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#17233a;display:block}
+.ed-lyrics-toolbar{display:flex;justify-content:flex-end}
+.ed-lyrics-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:16px;border:1px solid var(--ed-line);border-radius:16px;background:var(--ed-paper)}
+.ed-lyrics-index a{padding:8px 10px;background:#f4f6fa;border-radius:8px;font-size:.83rem;text-decoration:none}
+.ed-lyric-part{scroll-margin-top:90px;padding:20px 0;border-bottom:1px solid var(--ed-line)}
+.ed-lyric-part>h2{font-size:1.1rem;line-height:1.5;margin:0 0 14px}
+.ed-lyric-lines{background:linear-gradient(120deg,#f1f5fd,#f8f5fc);border-left:4px solid #7997c8;padding:18px 22px;border-radius:0 12px 12px 0}
+.ed-lyric-label{display:block;font-size:.76rem;font-weight:800;color:#51658a;letter-spacing:.08em;margin-bottom:9px}
+.ed-lyric-lines p{white-space:pre-wrap;margin:0;line-height:2;font-weight:700}
+.ed-lyric-analysis{padding:16px 5px 0}
+.ed-lyric-analysis h3{font-size:.87rem;color:#91623d;margin:0 0 12px}
+.ed-lyric-prose{white-space:pre-wrap;line-height:1.95;overflow-wrap:anywhere}
+.ed-lyrics-only .ed-lyric-analysis{display:none}
+@media(max-width:650px){.ed-lyrics-index{grid-template-columns:1fr}.ed-lyric-part{padding:12px 0}.ed-lyric-lines{padding:15px}.ed-lyric-prose{line-height:1.85}}
