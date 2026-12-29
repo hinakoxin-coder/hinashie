@@ -206,6 +206,22 @@
         "claim:music-misuzu-kaisou-lullaby:c03"
       ],
       "sourceNote": "ユーザー提供の内容。旧解析の人物訂正箇所、原映像未再確認。"
+    },
+    {
+      "id": "misuzu-next-song-active-request",
+      "subjectId": "misuzu",
+      "section": "idol",
+      "label": "楽曲への希望",
+      "statement": "次の楽曲について自分から強い希望を伝える。次の段階に向けた準備を手間に感じつつ、楽しみな面もあると話す。",
+      "basis": "reported",
+      "relatedIds": [],
+      "evidenceRefs": [
+        {
+          "id": "episode:music-misuzu-kaisou-lullaby:e01",
+          "fingerprint": "046eea4262eb08f7"
+        }
+      ],
+      "replaces": []
     }
   ]
 }

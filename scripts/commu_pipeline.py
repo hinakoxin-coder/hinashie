@@ -1189,6 +1189,7 @@ def main():
     parser.add_argument("--max-requests",type=int)
     parser.add_argument("--max-runtime",type=int,default=2100)
     parser.add_argument("--reuse-inventory",action="store_true")
+    parser.add_argument("--inventory-only",action="store_true",help="Collect source metadata without any video analysis API")
     parser.add_argument("--max-seconds",type=int,default=MAX_DAY_SECONDS)
     args=parser.parse_args()
     if (args.max_requests is not None and args.max_requests<1) or args.max_runtime<1 or not 1<=args.max_seconds<=MAX_DAY_SECONDS: parser.error("invalid local budget")
@@ -1222,9 +1223,10 @@ def main():
                                max_requests=args.max_requests,max_seconds=args.max_seconds,max_runtime=min(args.max_runtime,600),start_sec=args.step3_start,end_sec=args.step3_end,window_sec=args.step3_window)
         print(json.dumps({k:report[k] for k in ("status","attempted")},ensure_ascii=False))
         return 0 if report["status"]=="ready_for_benchmark" else 1
-    report=run(args.root,YouTube(yt) if yt else None,Transport(key,model) if key and free else None,
+    report=run(args.root,YouTube(yt) if yt else None,Transport(key,model) if key and free and not args.inventory_only else None,
                max_requests=args.max_requests,max_seconds=args.max_seconds,smoke=args.smoke,max_runtime=args.max_runtime,refresh=not args.reuse_inventory)
     print(json.dumps({k:report[k] for k in ("inventoryStatus","analysisStatus","attempted","saved","errors")},ensure_ascii=False))
+    if args.inventory_only:return 0 if report["inventoryStatus"] in ("complete","missing_youtube_key") else 1
     return 0 if report["inventoryStatus"]=="complete" and report["analysisStatus"] not in ("stopped_on_error","not_enabled_or_key_missing") else 1
 
 if __name__=="__main__": sys.exit(main())

@@ -1,19 +1,19 @@
-name: Commu collection and multimodal evidence
+name: Commu inventory and knowledge update
 on:
   schedule:
-    # Keep advancing the same daily queue, including after rate limits or outages.
     - cron: '20 * * * *'
-  push:
-    branches: [main]
-    paths: ['docs/commu-step3-pilot-request.json']
   workflow_dispatch:
     inputs:
+      gemini:
+        description: "Optional Gemini analysis (not required by the database)"
+        type: boolean
+        default: false
       smoke:
-        description: "Analyze only the first pending 60-second segment of the pilot"
+        description: "Optional single Gemini request"
         type: boolean
         default: false
       step3_pilot:
-        description: "Isolated 270-second STEP3 benchmark (max 5 requests; no draft changes)"
+        description: "Explicit isolated STEP3 recovery; never automatic"
         type: boolean
         default: false
 permissions:
@@ -35,65 +35,49 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Validate coverage and UI before accessing APIs
+      - name: Validate import and UI
+        id: validate
         run: |
-          python -m unittest discover -s tests -p test_commu_pipeline.py -v
+          python -m unittest discover -s tests -p 'test_commu_pipeline.py'
+          python -m unittest discover -s tests -p 'test_commu_ingest.py'
           node --test tests/commu-model.test.cjs tests/commu-ui-smoke.test.cjs
-      - name: Discover public videos and analyze source windows
-        id: collect
+      - name: Refresh inventory (without Gemini)
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python scripts/commu_pipeline.py --inventory-only --reuse-inventory
+      - name: Optional video provider
+        if: github.event_name == 'workflow_dispatch' && (inputs.gemini || inputs.smoke || inputs.step3_pilot)
+        continue-on-error: true
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          # User confirmed on 2026-12-28 that billing is disabled. Set to false if the project changes.
           COMMU_FREE_TIER_CONFIRMED: ${{ vars.COMMU_FREE_TIER_CONFIRMED || 'true' }}
-          STEP3_SCHEDULE: ${{ github.event_name == 'schedule' }}
-          STEP3_PUSH: ${{ github.event_name == 'push' }}
-          STEP3_PILOT: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.step3_pilot) }}
-          SMOKE: ${{ github.event_name == 'workflow_dispatch' && inputs.smoke }}
+          PILOT: ${{ inputs.step3_pilot }}
+          SMOKE: ${{ inputs.smoke }}
         run: |
-          request=docs/commu-step3-pilot-request.json
-          if { [ "$STEP3_SCHEDULE" = "true" ] || [ "$STEP3_PUSH" = "true" ]; } && [ -f "$request" ] &&
-             [ "$(python -c 'import json; print(json.load(open("docs/commu-step3-pilot-request.json")).get("mode",""))')" = "recovery" ]; then
-            # Persist recovery state even when a failing provider returns no evidence.
-            echo "pilot_only=true" >> "$GITHUB_OUTPUT"
-            recovery=$(python scripts/commu_pipeline.py --step3-recovery "$request")
-            echo "$recovery"
-            if [ "$STEP3_PUSH" = "true" ] || [ "$(python -c 'import json,sys; print(str(json.load(sys.stdin)["handled"]).lower())' <<< "$recovery")" = "true" ]; then
-              exit 0
-            fi
-            echo "pilot_only=false" >> "$GITHUB_OUTPUT"
-          fi
-          if [ "$STEP3_PILOT" = "true" ]; then
-            echo "pilot_only=true" >> "$GITHUB_OUTPUT"
-            start=0; end=270; window=60
-            if [ "$STEP3_PUSH" = "true" ]; then
-              read -r start end window < <(python -c 'import json; r=json.load(open("docs/commu-step3-pilot-request.json")); print(r.get("startSec",0),r.get("endSec",270),r.get("windowSec",60))')
-            fi
-            python scripts/commu_pipeline.py --step3-pilot --step3-start "$start" --step3-end "$end" --step3-window "$window"
-          elif [ "$SMOKE" = "true" ]; then
+          if [ "$PILOT" = true ]; then
+            python scripts/commu_pipeline.py --step3-recovery docs/commu-step3-pilot-request.json
+          elif [ "$SMOKE" = true ]; then
             python scripts/commu_pipeline.py --smoke
           else
-            python scripts/commu_pipeline.py --reuse-inventory --max-runtime 2100
+            python scripts/commu_pipeline.py --reuse-inventory --max-runtime 1200 --max-requests 5
           fi
-      - name: Preserve inventory, drafts and quota even on API failure
-        if: always() && steps.collect.outcome != 'skipped'
+      - name: Rebuild and persist knowledge independently of video provider
+        if: always() && !cancelled() && steps.validate.outcome == 'success'
         env:
-          STEP3_PILOT: ${{ steps.collect.outputs.pilot_only == 'true' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.step3_pilot) }}
           TARGET_BRANCH: ${{ github.ref_name }}
         run: |
           case "$TARGET_BRANCH" in main|feature/commu-story-db) ;; *) exit 1 ;; esac
-          if [ "$STEP3_PILOT" != "true" ]; then python scripts/commu_knowledge.py; fi
+          python scripts/commu_knowledge.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          paths="quota.json step3-recovery-state.json"
-          if [ "$STEP3_PILOT" != "true" ]; then paths="inventory.json run-latest.json quota.json step3-recovery-state.json diagnostic.json media-diagnostic.json knowledge-index.json knowledge-manifest.json knowledge-batches drafts"; fi
-          for path in $paths; do
+          for path in inventory.json run-latest.json quota.json step3-recovery-state.json knowledge-index.json knowledge-manifest.json knowledge-batches drafts; do
             if [ -e "fukuoka-trip-deploy/commu/$path" ]; then
               git add "fukuoka-trip-deploy/commu/$path"
             fi
           done
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Record commu inventory and evidence analysis"
+          git commit -m "Update commu inventory and independent knowledge index"
           git pull --rebase origin "$TARGET_BRANCH"
           git push origin "HEAD:$TARGET_BRANCH"
       - name: Upload diagnostic results
@@ -104,10 +88,7 @@ jobs:
           path: |
             fukuoka-trip-deploy/commu/run-latest.json
             fukuoka-trip-deploy/commu/quota.json
-            fukuoka-trip-deploy/commu/diagnostic.json
-            fukuoka-trip-deploy/commu/media-diagnostic.json
             fukuoka-trip-deploy/commu/step3-pilot.json
             fukuoka-trip-deploy/commu/step3-recovery-state.json
           if-no-files-found: warn
           retention-days: 14
-

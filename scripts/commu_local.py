@@ -50,15 +50,19 @@ def segments(samples):
         yield start,last
 
 
-def read_name(image):
+def read_text(image, mode=7):
     grey=cv2.cvtColor(image,cv2.COLOR_BGR2GRAY)
     _,buf=cv2.imencode('.png',cv2.resize(grey,None,fx=2,fy=2))
-    p=subprocess.run(['tesseract','stdin','stdout','-l','jpn','--psm','7'],
+    p=subprocess.run(['tesseract','stdin','stdout','-l','jpn','--psm',str(mode)],
                      input=buf.tobytes(),capture_output=True,timeout=15,check=True)
-    return ''.join(p.stdout.decode().split())[:50]
+    return ''.join(p.stdout.decode().split())
+
+def read_name(image):
+    return read_text(image)[:50]
 
 
-def scan(path,roi,limit,name_roi=None):
+def scan(path,roi,limit,name_roi=None,ocr_text=False):
+    if ocr_text and not name_roi:raise ValueError("本文OCRには名前欄の指定も必要です")
     cap=cv2.VideoCapture(str(path))
     fps=cap.get(cv2.CAP_PROP_FPS)
     if not cap.isOpened() or not fps>0:raise ValueError('動画を開けません')
@@ -81,10 +85,12 @@ def scan(path,roi,limit,name_roi=None):
             if name_roi:
                 cap.set(cv2.CAP_PROP_POS_MSEC,b*1000)
                 ok,f=cap.read()
-                if ok:row['speakerScreenLabel']=read_name(crop(f,name_roi))
+                if ok:
+                    row['speakerScreenLabel']=read_name(crop(f,name_roi))
+                    if ocr_text:row['privateText']=read_text(crop(f,roi),6)
             rows.append(row)
         return {'schemaVersion':1,'source':'local_video','status':'needs_review',
-                'dialogueRegion':roi,'nameRegion':name_roi,'candidates':rows}
+                'dialogueRegion':roi,'nameRegion':name_roi,'privateTextIncluded':ocr_text,'candidates':rows}
     finally:cap.release()
 
 
@@ -100,6 +106,7 @@ if __name__=='__main__':
     p.add_argument('--region',type=region,help='left,top,right,bottom as fractions')
     p.add_argument('--name-region',type=region)
     p.add_argument('--seconds',type=float,default=120)
+    p.add_argument('--ocr-text',action='store_true',help='PRIVATE output only; do not commit raw OCR')
     p.add_argument('--out',type=Path,required=True)
     a=p.parse_args()
     if not a.video.is_file() or a.seconds<0 or a.out.exists():p.error('入力、秒数、出力先の重複を確認してください')
@@ -113,6 +120,7 @@ if __name__=='__main__':
         cv2.destroyAllWindows()
         if not r or not b:p.error('範囲が未選択です')
         a.region=(x/w,y/h,(x+r)/w,(y+b)/h)
-    report=scan(a.video,a.region,a.seconds,a.name_region)
+    if a.ocr_text and (not a.name_region or 'fukuoka-trip-deploy' in a.out.resolve().parts):p.error('本文OCRは名前欄の指定と公開フォルダ外の保存先が必要です')
+    report=scan(a.video,a.region,a.seconds,a.name_region,a.ocr_text)
     with a.out.open('x',encoding='utf8') as f:json.dump(report,f,ensure_ascii=False,indent=2)
     print(len(report['candidates']),'件の切り替わり候補')

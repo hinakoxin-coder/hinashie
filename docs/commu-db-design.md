@@ -211,3 +211,16 @@ YouTube Data APIで743投稿（743件の詳細解決）を取得。短編やコ�
 - 120秒は旧試験での中断地点。旧方式は645秒を処理済み。改良版は collectUnseenFirst 指定で120〜270秒を先に候補取得し、終了後に保存した短区間の位置に戻る。前半の再取得、失敗回数・待機時刻のリセットは行わない。後半での途中失敗も成功済みの次から再開。構造検査と意味の確認は独立を維持し、自動で本番に採用しない。
 - scripts/commu_local.bat と commu_local.py を同じフォルダに置く。Windows の Python 3.11 を使い、初回だけ専用仮想環境に OpenCV と NumPy を導入。自分で録画した動画や利用許可のあるローカル・Drive同期動画を選択し、台詞本文欄を囲む。明るい背景の暗い文字を想定。既定は冒頭120秒を毎秒4回サンプリングし、時刻候補を %LOCALAPPDATA%/Hatsuboshi/review に保存。元動画・台詞の全文を送信、公開しない。名前欄のみの任意OCRは日本語対応Tesseractを別途導入し --name-region を指定する。候補は常に要確認。背景の変化、タイプ演出、短い切替、同一文の再表示、音声だけの発言には限界がある。
 - CLI で再利用する場合は python scripts/commu_local.py input.mp4 --region 0.1,0.75,0.9,0.9 --seconds 0 --out review.json のように指定する。数値は左・上・右・下の画面比率例。0秒指定は全編。公開DBへの投入、字幕生成や意味の要約は行わない。テストは python -m unittest discover -s tests -p "test_commu*.py" で実行。
+
+## APIに依存しない通常運用（v23、v14〜v22の自動STEP3再試行方針を置換）
+- Geminiは必須ではない。定時ActionsはYouTubeのメタデータ収集とローカルの知識索引再構築のみ。Geminiと隔離STEP3復旧は手動ワークフローの明示入力時だけ実行する。503の状態・試験成果物・quotaは消去しない。通常運用において503が続いても知識更新は止まらない。未解析映像が自動で読めることを意味しない。
+- 独立経路: 利用者自身の録画・アクセス許可のある保存済み動画（Drive同期フォルダを含む）→ OpenCVの切替検出 → 日本語Tesseractで名前と本文の私的OCR → 必要ならローカルOllama（127.0.0.1のみ）で短い独自要旨・事実候補を生成 → commu_ingest.py → 従来のコミュ/人物/関係性/出典データ。生のOCR・歌詞・逐語台本・動画はGitHubに入れない。歌唱や不明行は要旨化対象外。ローカルモデル・OCRが未設定でも、既に得た独自要旨JSONから直接取り込める。
+- 新規取得源は既存の動画インベントリから動画ID・カテゴリ・長さを取得。録画が公開動画と同一秒刻みであること（必要なら実測offset）を実行者が指定。対応不明は登録しない。話者は人物マスターの一意一致・利用者指定P名のみ。未判読候補は保留。時刻順、未知ID、根拠の当事者、関係先、参照整合をチェックし、再実行では同じ根拠・プロフィールを重複登録しない。旧観察・旧プロフィール・手動訂正は消さない。出力は候補であり全編・音声の検証済みではない。
+- Windowsでローカル実行: Python 3.11+、opencv-python/numpy、PATH上の日本語対応Tesseract（jpn）、Ollamaと手元の日本語対応モデルが必要。別途ダウンロードや課金APIは自動で行わない。動画URLだけから自動取得する経路ではなく、許可済みのローカル/同期済みファイルを読む。モデル未導入なら要旨取込だけ使える。
+- 一括処理: 公開フォルダ外にジョブJSONを作成し、動画・名前欄・本文欄・元動画時刻の対応・モデル名を指定する。例（数値は動画に合わせて設定する）:
+  ```json
+  {"jobs":[{"videoId":"-RXnJy-lTLQ","file":"D:/Drive/recording.mp4","dialogueRegion":[0.1,0.75,0.9,0.95],"nameRegion":[0.1,0.65,0.3,0.75],"offset":0,"alignment":"same_video_seconds","model":"手元で導入済みのモデル名","playerLabel":"なとの","seconds":0}]}
+  ```
+  `python scripts/commu_batch.py D:/private/jobs.json --cache D:/private/commu-cache` で候補だけ作る。確認後に `--apply` を足せば、候補要旨を既存サイト用ファイルへ反映。一度設定した録画・座標・モデル・結果はキャッシュで再利用し、失敗した録画だけ保留して他の録画を処理。Gitへの反映は変更された公開DBファイルのみ。私的ファイルはコミットしない。
+- 直接要旨取込: `python scripts/commu_ingest.py import D:/private/summary.json` で検証、`--apply` で反映。schemaVersion=1, videoId, alignment='same_video_seconds', contentType='original_summaries', turns[{id,startSec,endSec,speakerId,summary,targetIds?,mentionedIds?}], facts[{subjectId,section,label,statement,basis,relatedIds,turnIds}]。分類は5つ、根拠はturnIdsから現行ID/fingerprintへ変換。プロフィールの意味の正しさの判定は別、不明な情報を自動で補完しない。
+- 旧120秒の非公開基準23件を別の一時DBに投入し、人物3属性・4出典参照を既存JSモデルで正常に表示できることを確認。これはデータ導線の実測であって、新規OCR/ローカルLLMの実映像精度評価でも、本物のYouTube時刻への照合でもない。基準データを公開していない。この実行環境には日本語OCRデータ・ローカルモデル・使用可能な実録画がないため、新しい映像の実処理は未検証。今後は実録画1本で確認すればよく、STEP3全体の反復を必要としない。

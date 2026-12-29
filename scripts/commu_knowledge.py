@@ -16,7 +16,7 @@ TOPICS={
  "speech":("話し方・口癖",r"口癖|口調|話し方|呼称|自称|一人称")
 }
 def read(path,default):
- try:return json.loads(path.read_text())
+ try:return json.loads(path.read_text(encoding="utf-8"))
  except FileNotFoundError:return default
 def norm(s):return "".join(unicodedata.normalize("NFKC",str(s or "")).split()).casefold()
 def generate(root=ROOT):
@@ -83,11 +83,11 @@ def publish_batches(index,root=ROOT):
   # One evidence per line; connector readers can page without reading the full source.
   header='{"videoId":'+json.dumps(vid)+',\n"digest":'+json.dumps(digest)+',\n"rows":\n[\n'
   lines=',\n'.join(json.dumps(r,ensure_ascii=False,separators=(",",":")) for r in rows)
-  (batches/(vid+".json")).write_text(header+lines+'\n]}\n')
+  (batches/(vid+".json")).write_text(header+lines+'\n]}\n',encoding='utf-8')
  for path in batches.glob("*.json"):
   if path.stem not in grouped:path.unlink()
- (root/"knowledge-manifest.json").write_text(json.dumps({"schemaVersion":1,"videos":manifest},ensure_ascii=False,indent=2)+"\n")
+ (root/"knowledge-manifest.json").write_text(json.dumps({"schemaVersion":1,"videos":manifest},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__":
  index=generate()
- (ROOT/"knowledge-index.json").write_text(json.dumps(index,ensure_ascii=False,separators=(",",":"))+"\n")
+ (ROOT/"knowledge-index.json").write_text(json.dumps(index,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
  publish_batches(index)
