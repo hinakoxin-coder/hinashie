@@ -150,6 +150,7 @@
   function renderReader({title,summary,videoId,category,rows,notes,mode,cast,sourceBadge,duration,alternate,supplements,phraseList}){
     const plan=M.readerSections(rows,notes),search=$("input","commu-search reader-search");
     search.type="search";search.placeholder="発言・人物・場面を検索";search.setAttribute("aria-label","コミュ内検索");
+    search.value=window.history?.state?.shelf?.query||"";remember=()=>({query:search.value});
     const list=$("div","reader-flow"),toc=$("nav","reader-toc"),count=$("div","reader-counter");
     toc.setAttribute("aria-label","場面の目次");
     const paint=()=>{
@@ -374,13 +375,26 @@
     return personMap.has(id)?personChip(id):add($("span","commu-person-chip"),charIcon(id),$("span","",label||"話者未確認"));
   };
   const categoryMeta={hatsuboshi:["初星","学校生活・メインストーリー"],affection:["親愛度","アイドルとPの物語"],event:["イベント","季節・公演・特別企画"],music:["楽曲","新曲制作や楽曲の背景"],support:["サポート","日常・仲間との交流"],unknown:["分類保留","出典やコミュ種別が未確定"]};
+  const jacketKey=t=>M.normalize(t).replace(/[「」『』]/g,"");
+  const jackets=new Map([...(window.SETLIST_SOURCE?.songs||[]),...(window.ARCHIVE_SONG_META?.songs||[])]
+    .filter(x=>x.image&&/^(song-jackets|tier-assets)\//.test(x.image)).map(x=>[jacketKey(x.title),x.image]));
+  function cover(title,cls){
+    const src=jackets.get(jacketKey(title));if(!src)return null;
+    const img=$("img",cls);img.alt="";img.loading=cls==="tile-art"?"eager":"lazy";
+    img.addEventListener("error",()=>{img.parentElement?.classList.remove("with-cover");img.remove();});img.src=src;return img;
+  }
+  function tint(el,id){
+    const color=window.IDOL_ICON_DATA?.[name(id)]?.color;
+    if(/^#[a-f0-9]{6}$/i.test(color))el.setAttribute("style","--member:"+color);
+    return el;
+  }
   function nav(current){
     const bar=$("nav","commu-tabs");bar.setAttribute("aria-label","ストーリー研究室");
     const active=["people","relationships","addresses"].includes(current)?"people":"episodes";
     for(const [id,label] of [["episodes","コミュ"],["people","人物"]]){
       const a=link(label,viewUrl(id),"commu-tab");
       if(id===active){a.setAttribute("aria-current","page");a.className+=" active";}bar.append(a);
-    }return bar;
+    }return add($("div","archive-bar"),link("ストーリー研究室",viewUrl("episodes"),"archive-brand"),bar);
   }
   function utilityNav(){
     return add($("div","commu-utility"),link("根拠検索",viewUrl("knowledge")),link("収集・解析状況",viewUrl("collection")));
@@ -388,11 +402,11 @@
   function peopleTools(){
     return add($("div","commu-subnav"),link("人物一覧",viewUrl("people")),link("関係性を調べる",viewUrl("relationships")),link("呼称表",viewUrl("addresses")));
   }
-  const spoiler=()=>add($("div","commu-spoiler"),$("strong","","ネタバレあり"),$("span","","ゲーム内のストーリーを含みます。確認済みの根拠とAI候補を区別しています。"));
+  const spoiler=()=>note("ネタバレ・未確認の解析候補を含みます。");
   const stat=(num,label,caption)=>add($("div","commu-stat"),$("span","commu-stat-label",label),$("strong","commu-stat-num",typeof num==="number"?fmt(num):num),$("small","",caption));
   function dashboard(current,title,description){
     app.replaceChildren();
-    add(app,nav(current),add($("header","commu-masthead"),add($("div","commu-masthead-inner"),$("h1","",title),description?para(description):null),link("手帳トップ","../index.html","commu-home-link")),spoiler());
+    add(app,nav(current),add($("header","commu-masthead"),add($("div","commu-masthead-inner"),$("h1","",title),description?para(description):null),spoiler()));
   }
   function categoryCards(){
     return add($("div","commu-category-grid"),...catalog.categories.map(c=>{
@@ -405,7 +419,7 @@
   function personCard(p){
     const n=M.profileFacts(library,people,episodes,p.id,profileData).length;
     const a=link("",M.characterUrl(p.id),"commu-person-card");
-    return add(a,charIcon(p.id),add($("div","commu-person-card-text"),$("strong","",p.name),$("small","",n?n+"件のプロフィール情報":"情報収集待ち")),$("span","commu-person-arrow","›"));
+    return add(tint(a,p.id),charIcon(p.id),add($("div","commu-person-card-text"),$("strong","",p.name),$("small","",n?n+"件のプロフィール情報":"情報収集待ち")),$("span","commu-person-arrow","›"));
   }
   function choice(value,label,set,onChange,withIcon=false){
     const input=$("input");input.type="checkbox";input.value=value;input.checked=set.has(value);
@@ -421,8 +435,8 @@
       note("作中の前後関係は明示された場面のみ記録します。"));
   }
   const browseModes=[
-    ["idol","アイドルコミュ","親愛度・楽曲","in"],["hatsuboshi","初星コミュ","メインストーリー","main"],
-    ["support","サポートコミュ","サポートカード","support"],["event","イベントコミュ","イベントストーリー","event"]
+    ["idol","アイドルコミュ","親愛度・楽曲","in","VEIL"],["hatsuboshi","初星コミュ","メインストーリー","main","初星体操第一"],
+    ["support","サポートコミュ","サポートカード","support","ときめきエモーション"],["event","イベントコミュ","イベント別・サイドストーリー","event","Star-mine"]
   ];
   function browseUrl(mode,owner,kind,person){
     const p=new URLSearchParams({view:"episodes"});
@@ -435,21 +449,22 @@
   function commuBack(videoId,category){
     const v=M.commuBrowseEntries(library,people,inventoryRows(),draftRows()).find(v=>v.videoId===videoId);
     const personal=["affection","music"].includes(category);
-    return link("‹ "+(personal&&v?.ownerId?name(v.ownerId)+"の"+categoryName(category)+"コミュ":personal?"アイドルコミュ":categoryName(category)+"コミュ"),
+    return link("‹ "+(personal&&v?.ownerId?name(v.ownerId)+"の"+categoryName(category):personal?"アイドルコミュ":categoryName(category)),
       personal?browseUrl("idol",v?.ownerId,category):browseUrl(category),"profile-back");
   }
   function browseCard(v){
     const b=v.book,href=b?.manual&&!b.processedSeconds?bookUrl(b):"story-lab.html?draft="+encodeURIComponent(v.videoId);
     const status=v.readable?"部分記録":v.processed?"解析候補":"未解析";
     const cast=v.cast.filter(id=>personMap.has(id)&&id!=="producer").slice(0,4);
-    return add(link("",href,"commu-card browse-record"),add($("div","browse-record-top"),$("span","browse-record-type",categoryName(v.category)),badge(status,v.readable?"":"partial")),
+    const art=v.category==="music"?cover(v.title,"record-art"):null;
+    return add(link("",href,"commu-card browse-record"+(art?" with-cover":"")),art,add($("div","browse-record-top"),$("span","browse-record-type",categoryName(v.category)),badge(status,v.readable?"":"partial")),
       $("h3","",v.title),add($("div","browse-record-bottom"),add($("div","browse-cast"),...cast.map(id=>{const icon=charIcon(id);icon.title=name(id);return icon;})),$("span","browse-arrow","›")));
   }
   function browseMenu(mode){
-    return add($("nav",mode?"browse-mode-tabs":"browse-mode-grid"),...browseModes.map(([id,label,desc,style])=>{
+    return add($("nav",mode?"browse-mode-tabs":"browse-mode-grid"),...browseModes.map(([id,label,desc,style,art])=>{
       const a=link("",browseUrl(id),mode?"browse-mode":"browse-mode browse-tile "+style);
       if(mode===id){a.setAttribute("aria-current","page");a.className+=" active";}
-      return mode?add(a,$("span","",label)):add(a,add($("div","browse-tile-mark"),$("span","",{"idol":"ID","hatsuboshi":"ST","support":"SP","event":"EV"}[id])),$("strong","",label),$("small","",desc),$("span","browse-tile-arrow","›"));
+      return mode?add(a,$("span","",label)):add(a,cover(art,"tile-art"),add($("div","tile-copy"),$("strong","",label),$("small","",desc)),$("span","browse-tile-arrow","→"));
     }));
   }
   function renderEpisodes(initialCategory,params=new URLSearchParams()){
@@ -457,7 +472,9 @@
     const owner=personMap.has(params.get("owner"))&&params.get("owner")!=="producer"?params.get("owner"):null;
     const kind=["affection","music"].includes(params.get("kind"))?params.get("kind"):initialCategory==="music"?"music":"affection";
     const records=M.commuBrowseEntries(library,people,inventoryRows(),draftRows());
-    dashboard("episodes","コミュ","");
+    dashboard("episodes",mode==="idol"?owner?"アイドルコミュ":"アイドルを選ぶ":mode?browseModes.find(x=>x[0]===mode)[1]:"コミュを探す","");
+    app.className="commu-shell "+(!mode?"archive-home":mode==="idol"&&!owner?"archive-portraits":"archive-list");
+    if(owner)tint(app,owner);
     add(app,browseMenu(mode));
     const search=$("input","commu-search browse-search");search.type="search";search.setAttribute("aria-label","コミュ検索");search.placeholder="コミュ名・人物・内容を検索";
     const result=$("div","browse-results"),bar=$("div","commu-result-bar");
@@ -465,6 +482,9 @@
     const readyFirst=(a,b)=>Number(b.readable)-Number(a.readable)||String(b.publishedAt||b.book?.publishedDate||"").localeCompare(String(a.publishedAt||a.book?.publishedDate||""));
     let limit=24,person=personMap.has(params.get("person"))?params.get("person"):null;
     const ready=$("input");ready.type="checkbox";ready.checked=false;
+    const saved=window.history?.state?.shelf;
+    remember=()=>({query:search.value,ready:ready.checked,person,limit});
+    if(saved){search.value=saved.query;limit=saved.limit;person=saved.person;ready.checked=saved.ready;}
     const more=$("button","browse-more","さらに表示");more.type="button";
     const controls=add($("div","browse-controls"),search,add($("label","browse-ready"),ready,$("span","","読めるコミュのみ")));
     const searchResults=(base,groupSteps=false)=>{
@@ -483,7 +503,7 @@
     };
     let paint;
     if(!mode){
-      ready.checked=true;
+      ready.checked=saved?.ready??true;
       paint=()=>{if(!M.normalize(search.value)){result.replaceChildren();bar.textContent="";more.hidden=true;return;}searchResults(records);};
       add(app,controls,bar,result,more);
     }else if(mode==="idol"&&!owner){
@@ -495,12 +515,13 @@
         const visible=idols.filter(p=>!q||[p.name,...p.aliases].some(x=>M.normalize(x).includes(q))||records.some(v=>v.ownerId===p.id&&hasQuery(v,q)));
         grid.replaceChildren(...visible.map(p=>{
           const mine=records.filter(v=>v.ownerId===p.id),count=mine.filter(v=>v.readable).length;
-          const a=link("",browseUrl("idol",p.id,kind),"browse-idol-card");
-          return add(a,charIcon(p.id),$("strong","",p.name),$("small","",count?count+"件の記録":"解析待ち"),$("span","browse-arrow","›"));
+          const first=mine.some(v=>v.category===kind)?kind:mine[0]?.category||kind;
+          const a=tint(link("",browseUrl("idol",p.id,first),"browse-idol-card"),p.id);
+          return add(a,charIcon(p.id),$("strong","",p.name),$("small","",count?count+"件の記録":mine.length?"解析待ち":"未登録"),$("span","browse-arrow","›"));
         }),...(!visible.length?[empty("該当する人物はいません。")]:[]));
       };
       search.placeholder="アイドル・コミュ名を検索";search.addEventListener("input",paintIdols);paintIdols();
-      add(app,add($("div","browse-title"),$("h2","","アイドルを選ぶ")),search,grid,
+      add(app,search,grid,
         unknown.length?add($("details","profile-library"),$("summary","","人物未分類のアイドルコミュ"),add($("div","browse-record-grid"),...unknown.map(browseCard))):null);
       return;
     }else if(mode==="idol"){
@@ -523,7 +544,7 @@
         b.addEventListener("click",()=>{person=p?.id||null;limit=24;for(const [button,id] of buttons)button.setAttribute("aria-pressed",String(id===person));paint();});
         buttons.push([b,p?.id||null]);strip.append(b);
       }
-      add(app,add($("div","browse-title"),$("h2","",browseModes.find(x=>x[0]===mode)[1])),controls,
+      add(app,controls,
         options.length?add($("div","browse-filter-block"),strip,note("関連人物は取得済みの登場・言及情報で絞り込みます。")):null,bar,result,more);
       paint=()=>searchResults(base);
     }
@@ -532,6 +553,7 @@
   function renderPeople(){
     dashboard("people","人物一覧","");
     const search=$("input","commu-search");search.type="search";search.placeholder="人物名・愛称を検索";search.setAttribute("aria-label","人物検索");
+    search.value=window.history?.state?.shelf?.query||"";remember=()=>({query:search.value});
     const list=$("div","commu-people-grid"),bar=$("div","commu-result-bar");
     const paint=()=>{
       const q=M.normalize(search.value),all=[...people.characters].sort((a,b)=>booksFor(b.id).length-booksFor(a.id).length);
@@ -560,8 +582,9 @@
     const p=personMap.get(id),view=M.perspective(library,id),facts=M.profileFacts(library,people,episodes,id,profileData);
     document.title=p.name+"｜ストーリー研究室";
     app.replaceChildren();
+    tint(app,id);
     const header=add($("header","profile-hero"),charIcon(id),add($("div","profile-hero-content"),
-      $("h1","",p.name),para("コミュから分かった人物像","profile-subtitle"),
+      $("h1","",p.name),
       p.legacyProfileVerified&&p.legacyId?link("基本のキャラクター情報","idol.html?idol="+encodeURIComponent(p.legacyId),"profile-external"):null,
       M.commuBrowseEntries(library,people,inventoryRows(),draftRows()).some(v=>v.ownerId===id)?link("アイドルコミュ",browseUrl("idol",id,"music"),"profile-external"):null));
     const videos=new Map();
@@ -570,7 +593,8 @@
     for(const [value,label] of [["","すべてのコミュ"],...videos]){
       const option=$("option","",label);option.value=value;sourceFilter.append(option);
     }
-    sourceFilter.value="";
+    sourceFilter.value=window.history?.state?.shelf?.source||"";
+    remember=()=>({source:sourceFilter.value});
     const result=$("div","profile-facts");
     const count=$("span","profile-count");
     const paint=()=>{
@@ -838,11 +862,19 @@
     }));
     const errors=M.validate(catalog,people,episodes);if(errors.length)throw Error("データ検証失敗: "+errors.join(" / "));
     personMap=M.byId(people.characters);episodeMap=M.byId(episodes);catalogMap=M.byId(catalog.episodes);
-    const p=new URLSearchParams(location.search),id=p.get("commu"),character=p.get("character")==="shika"?"shuka":p.get("character");
+
     const [index,analysis,corrections,releases,profiles]=await Promise.all([optionalJSON("commu/knowledge-index.json"),optionalJSON("commu/knowledge-notes.json"),optionalJSON("commu/identity-corrections.json"),optionalJSON("commu/release-dates.json"),optionalJSON("commu/profile-facts.json")]);
     profileData={entries:[...(profiles?.entries||[]),...(analysis?.profileEntries||[]).filter(e=>e.basis!=="user_reported")]};
     identityRules=corrections?.rules||[];
     library=M.organize(catalog,people,index,analysis,draftRows(),new Set(inventoryRows().map(v=>v.videoId)),identityRules,releases?.videos||{});
+    await route();
+    installNavigation();
+  }
+  let remember=null;
+  async function route(){
+    const p=new URLSearchParams(location.search),id=p.get("commu"),character=p.get("character")==="shika"?"shuka":p.get("character");
+    app.className="commu-shell";app.removeAttribute?.("style");remember=null;
+    document.title="ストーリー研究室｜初星学園プロデューサー手帳";
     if(p.has("draft")){
       await renderDraft(p.get("draft"));
       add(app,utilityNav());
@@ -868,6 +900,37 @@
       if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
     }
     add(app,utilityNav());
+  }
+  function installNavigation(){
+    if(!window.history)return;
+    const save=()=>history.replaceState({...history.state,shelf:remember?.(),y:scrollY,x:app.querySelector(".browse-people-strip")?.scrollLeft||0},"");
+    let pending=false;
+    async function show(restoring){
+      if(pending){location.reload();return;}
+      pending=true;
+      const update=async()=>{
+        await route();
+        const strip=app.querySelector(".browse-people-strip");if(strip)strip.scrollLeft=history.state?.x||0;
+        if(!location.hash)scrollTo({top:restoring?history.state?.y||0:0,behavior:"instant"});
+        if(!restoring){const h=app.querySelector("h1");if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
+      };
+      try{
+        if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches)
+          await document.startViewTransition(update).updateCallbackDone;
+        else await update();
+      }catch{location.reload();}finally{pending=false;}
+    }
+    history.scrollRestoration="manual";
+    let current=location.search;
+    app.addEventListener("click",e=>{
+      const a=e.target.closest("a[href]");if(!a||a.target||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      const url=new URL(a.href);if(url.origin!==location.origin||url.pathname!==location.pathname||url.search===location.search)return;
+      e.preventDefault();if(pending)return;
+      save();
+      if(a.classList.contains("profile-back")&&history.state?.previous===url.search){history.back();return;}
+      history.pushState({previous:location.search},"",url);current=url.search;show(false);
+    });
+    window.addEventListener("popstate",()=>{if(current!==location.search){current=location.search;show(true);}});
   }
   main().catch(error=>{app.replaceChildren(hero("ストーリー研究室","データを読み込めませんでした。"),para(error.message,"commu-error"),link("一覧を再読み込み","story-lab.html"));});
 })();
