@@ -71,3 +71,8 @@ node fukuoka-trip-deploy/editorial/publish-approved.cjs path/to/approved-draft.j
 ```
 
 既存の `prepare-article.cjs` による承認・出典チェック、記事台帳の整合性チェック、XカードHTMLの生成・照合を連続実行する。失敗時は記事台帳を元に戻す。**実行だけではGitHubへのpush・公開は行わない**。生成差分の確認・コミット・デプロイが必要。承認情報は真正性を証明する仕組みではないため、信頼できる実行者が入力を確認すること。AIによる外部資料の自動収集・照合はこのスクリプトには含まれない。
+
+## AI下書き生成（実装済み・設定が必要）
+GitHub Actions `Draft FEATURES article with AI` を手動実行し、`topic` を指定する。リポジトリの Actions secret `OPENAI_API_KEY` が必要。任意のモデルは `EDITORIAL_AI_MODEL` で設定可能（標準は `gpt-4.1-mini`）。AIは既存のカテゴリ・タグから記事JSONを生成し、Actions artifact `features-ai-draft` に7日間保存する。リポジトリへの書き込み権限は与えない。
+
+**制限:** この生成ステップにはWeb調査・資料取得機能がない。モデルが作った出典情報は採用せず、`sources: []` に初期化する。記事は `review.approved=false` のため掲載不可。実際の資料調査・出典照合・承認・掲載処理の連携は未実装。生成はAPI利用料が発生し得る。
