@@ -62,3 +62,12 @@ AIによる記事の下書き生成、編集画面、レビュー承認、GitHub
 
 ## X共有カードの自動同期
 `main` の `editorial/articles.json` を更新すると GitHub Actions `Generate FEATURES social cards` が静的HTMLを再生成し、差分があれば `editorial/share/*.html` を自動コミットする。画像は記事の `thumbnail.src` を再利用する。出典・画像の検証に失敗した場合はコミットしない。GitHub Actions にリポジトリの Contents write 権限が必要。ブランチ保護で直接 push を禁止している場合は失敗するため、ワークフローの実行結果を確認する。X側のクロール・キャッシュ更新は別であり、カードの表示を保証するものではない。
+
+## 承認済み記事の一括掲載準備
+AIが生成した下書きJSONは `review.approved=false` のまま保存する。確認後に承認情報を記入したJSONについて、リポジトリ内で次を実行する。
+
+```sh
+node fukuoka-trip-deploy/editorial/publish-approved.cjs path/to/approved-draft.json
+```
+
+既存の `prepare-article.cjs` による承認・出典チェック、記事台帳の整合性チェック、XカードHTMLの生成・照合を連続実行する。失敗時は記事台帳を元に戻す。**実行だけではGitHubへのpush・公開は行わない**。生成差分の確認・コミット・デプロイが必要。承認情報は真正性を証明する仕組みではないため、信頼できる実行者が入力を確認すること。AIによる外部資料の自動収集・照合はこのスクリプトには含まれない。
