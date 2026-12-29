@@ -7213,7 +7213,7 @@ window.LIVE_HISTORY = {
       "date": "2025-01-25",
       "dateLabel": "2025.01.25 SAT",
       "venue": "",
-      "sourceUrl": "",
+      "sourceUrl": "https://www.youtube.com/watch?v=BE_xZWJy6QM",
       "sourceType": "user-supplied",
       "external": true,
       "externalLabel": "ゲスト・外部公演",
