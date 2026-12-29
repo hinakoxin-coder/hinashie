@@ -23,6 +23,7 @@ Promise.all([getJson('editorial/articles.json'),getJson('content-tags.json')]).t
  if(!a){status.textContent='記事が見つかりません。';return;}
  status.remove();document.title=a.title+'｜初星学園プロデューサー手帳';
  const h=document.createElement('h1');h.textContent=a.title;root.append(h);
+ if(a.publishedAt){const date=document.createElement('time');date.className='ed-published';date.dateTime=a.publishedAt;date.textContent='公開日 '+a.publishedAt.replaceAll('-','.');root.append(date);}
  if(a.summary){const p=document.createElement('p');p.textContent=a.summary;root.append(p);}
  if(Array.isArray(a.tagIds)&&Array.isArray(taxonomy.tags)){
    const dictionary=new Map(taxonomy.tags.filter(t=>typeof t.id==='string'&&typeof t.label==='string').map(t=>[t.id,t]));
