@@ -1,6 +1,6 @@
 (()=>{"use strict";
 const $=id=>document.getElementById(id), search=$("videoSearch"), results=$("videoResults"), browse=$("browseView"), watch=$("watchView"), player=$("videoPlayer");
-let data, videos=[], mode="all", current=null, category="", library="home", activeList=null, queue=[], dialogVideo=null;
+let data, videos=[], mode="all", current=null, category="", library="home", activeList=null, queue=[], dialogVideo=null, appliedQuery="";
 const storageKey="hatsuboshi.video.library.v1";
 let personal={favorites:[],lists:[]};
 let storageOk=true;
@@ -11,8 +11,9 @@ function savePersonal(){try{localStorage.setItem(storageKey,JSON.stringify(perso
 function notifySaved(message){toast(savePersonal()?message:"この画面内に反映しました（端末への保存不可）");}
 function toggleFavorite(id){const i=personal.favorites.indexOf(id);if(i<0)personal.favorites.unshift(id);else personal.favorites.splice(i,1);notifySaved(i<0?"お気に入りに追加":"お気に入りから削除");refreshPersonal();}
 function refreshPersonal(){render();if(searchDialog.open)renderSearch();if(current){$("watchActions").replaceChildren(actions(current));$("relatedVideos").replaceChildren(...related(current).map(x=>card(x,true)));}}
-function switchLibrary(next){library=next;activeList=null;category="";Object.values(selected).forEach(s=>s.clear());mode="all";document.querySelectorAll("#videoModes button").forEach(b=>{b.classList.toggle("is-active",b.dataset.mode==="all");b.setAttribute("aria-pressed",String(b.dataset.mode==="all"));});closeWatch(false);render();}
-function renderLibrary(){document.querySelectorAll("#libraryTabs button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.library===library)));const panel=$("personalLists");panel.hidden=library!=="lists";panel.replaceChildren();$("storageNotice").hidden=storageOk&&library==="home";$("storageNotice").textContent=storageOk?"お気に入り・マイリストはこのブラウザに保存されます。":"ブラウザへの保存が利用できません。";
+function resetFilters(){appliedQuery="";category="";Object.values(selected).forEach(s=>s.clear());mode="all";$("videoModeSelect").value="all";}
+function switchLibrary(next){library=next;activeList=null;resetFilters();closeWatch(false);render();}
+function renderLibrary(){document.querySelectorAll("#libraryTabs [data-library]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.library===library)));const panel=$("personalLists");panel.hidden=library!=="lists";panel.replaceChildren();$("storageNotice").hidden=storageOk&&library==="home";$("storageNotice").textContent=storageOk?"お気に入り・マイリストはこのブラウザに保存されます。":"ブラウザへの保存が利用できません。";
  if(library!=="lists")return;
  const header=el("div","video-list-heading");header.append(el("h3","","マイリスト"));const create=el("button","ed-chip","+ 新規作成");create.type="button";create.onclick=()=>openListDialog(null);header.append(create);panel.append(header);
  const row=el("div","video-list-row");for(const l of personal.lists){const b=el("button","video-list-pill",l.name+" · "+l.ids.filter(id=>videos.some(v=>v.id===id)).length);b.type="button";b.setAttribute("aria-pressed",String(activeList===l.id));b.onclick=()=>{activeList=l.id;render();};row.append(b);}panel.append(row);
@@ -24,11 +25,11 @@ function createList(name){name=name.trim();if(!name)return;if(personal.lists.som
 function actions(v){const row=el("div","video-action-row");const fav=el("button","video-action video-favorite");fav.type="button";const on=personal.favorites.includes(v.id);fav.textContent=(on?"♥":"♡")+" お気に入り";fav.setAttribute("aria-pressed",String(on));fav.setAttribute("aria-label",(on?"お気に入りから削除：":"お気に入りに追加：")+v.title);fav.onclick=()=>toggleFavorite(v.id);const list=el("button","video-action","＋ リスト");list.type="button";list.setAttribute("aria-label","リストに追加："+v.title);list.onclick=()=>openListDialog(v);row.append(fav,list);return row;}
 
 const searchDialog=$("videoSearchDialog"),toggle=$("searchToggle");
-let searchHistory=[],returnToSearch=false;
+let searchHistory=[];const castDialog=$("castDialog");
 try{const h=JSON.parse(localStorage.getItem("hatsuboshi.video.search.v1")||"[]");if(Array.isArray(h))searchHistory=h.filter(x=>typeof x==="string").slice(0,12);}catch{}
 function persistHistory(){try{localStorage.setItem("hatsuboshi.video.search.v1",JSON.stringify(searchHistory));}catch{}}
 function rememberSearch(){const q=search.value.trim();if(!q)return;searchHistory=[q,...searchHistory.filter(x=>x!==q)].slice(0,12);persistHistory();}
-function setSearch(open,focus=false){if(open){if(!searchDialog.open)searchDialog.showModal();toggle.setAttribute("aria-expanded","true");renderSearch();if(focus)search.focus({preventScroll:true});}else if(searchDialog.open)searchDialog.close();}
+function setSearch(open,focus=false){if(open){if(!searchDialog.open){search.value=appliedQuery;searchDialog.showModal();}toggle.setAttribute("aria-expanded","true");renderSearch();if(focus)search.focus({preventScroll:true});}else if(searchDialog.open)searchDialog.close();}
 searchDialog.addEventListener("close",()=>toggle.setAttribute("aria-expanded","false"));
 toggle.addEventListener("click",()=>setSearch(true,true));$("searchClose").onclick=()=>setSearch(false);
 const selected={cast:new Set(),program:new Set(),genre:new Set()};
@@ -39,37 +40,35 @@ const categoryFor=v=>v.category||data.playlists.find(p=>v.playlistIds?.includes(
 const vals=(v,type)=>type==="cast"?v.cast||[]:type==="category"?[categoryFor(v)]:[v[type]].filter(Boolean);
 const dateValue=v=>{const official=Date.parse(v.publishedAt||v.publishedDate||"");if(Number.isFinite(official))return official;const age=v.observedUploadAge,observed=Date.parse(age?.observedAt||"");if(Number.isFinite(observed)&&Number.isFinite(age.days))return observed-age.days*86400000;for(const key of ["playlistAddedAt","firstSeenAt"]){const t=Date.parse(v[key]||"");if(Number.isFinite(t))return t;}return -Infinity;};
 function sortRecent(list){return list.map((v,i)=>({v,i})).sort((a,b)=>dateValue(b.v)-dateValue(a.v)||a.i-b.i).map(x=>x.v);}
-function renderCategories(){
- const bar=$("categoryStrip");const prior=bar.scrollLeft;bar.replaceChildren();
- const present=new Set(videos.map(categoryFor));
- for(const name of ["",...categoryNames.filter(x=>present.has(x)),...[...present].filter(x=>!categoryNames.includes(x))]){
- const button=el("button","catalog-category-chip",name||"すべて");button.type="button";button.setAttribute("aria-pressed",String(category===name));button.onclick=()=>{category=name;closeWatch(false);render();};bar.append(button);
- }bar.scrollLeft=prior;
-}
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!==undefined)node.textContent=txt;return node;};
 const getProgram=v=>data.playlists.find(p=>v.playlistIds.includes(p.id));
-function addTag(type,value){search.value="#"+value;rememberSearch();setSearch(true,false);}
+function addTag(type,value){applySearch("#"+value);}
 function chip(type,value){const b=el("button","catalog-tag ed-chip","#"+value);b.type="button";b.onclick=()=>addTag(type,value);return b;}
+function castEntries(){const names=[...new Set(videos.flatMap(v=>v.cast||[]))],registry=window.HATSUBOSHI_CAST||[];return [...registry.filter(c=>names.includes(c.name)),...names.filter(n=>!registry.some(c=>c.name===n)).map(name=>({name}))];}
+function castAvatar(c){const ring=el("span","video-cast-ring"),placeholder=el("span","video-cast-initial",c.name.slice(0,2));ring.append(placeholder);if(c.icon){const img=el("img","");img.src=c.icon;img.alt="";img.loading="lazy";img.onerror=()=>img.remove();ring.append(img);}return ring;}
+function selectCast(name){library="home";activeList=null;resetFilters();if(name)selected.cast.add(name);castDialog.close();closeWatch(false);render();window.scrollTo({top:0,behavior:"auto"});}
+function renderCast(){const strip=$("castStrip");strip.replaceChildren();const term=norm($("castSearch").value).trim();for(const c of castEntries().filter(c=>norm(c.name).includes(term))){const b=el("button","video-cast-person");b.type="button";b.setAttribute("aria-label",c.name+" の動画を見る");const on=selected.cast.has(c.name);b.setAttribute("aria-pressed",String(on));const copy=el("span","video-cast-person-copy");copy.append(el("strong","",c.name),el("small","",videos.filter(v=>v.cast.includes(c.name)).length+" 本の動画"));b.append(castAvatar(c),copy,el("span","video-cast-person-arrow",on?"✓":"›"));b.onclick=()=>selectCast(c.name);strip.append(b);}if(!strip.childElementCount)strip.append(el("p","feed-empty","該当する声優がいません。"));}
 function renderFilters(){
- const strip=$("castStrip");const previous=strip.scrollLeft;strip.replaceChildren();
- const names=[...new Set(videos.flatMap(v=>v.cast||[]))],registry=window.HATSUBOSHI_CAST||[];
- const entries=[...registry.filter(c=>names.includes(c.name)),...names.filter(n=>!registry.some(c=>c.name===n)).map(name=>({name}))];
- for(const c of entries){const button=el("button","video-cast-avatar");button.type="button";button.setAttribute("aria-label",c.name+" で絞り込む");button.setAttribute("aria-pressed",String(selected.cast.has(c.name)));const ring=el("span","video-cast-ring"),placeholder=el("span","video-cast-initial",c.name.slice(0,2));ring.append(placeholder);if(c.icon){const img=el("img","");img.src=c.icon;img.alt="";img.loading="lazy";img.onerror=()=>img.remove();ring.append(img);}button.append(ring,el("span","video-cast-name",c.name));button.onclick=()=>{if(selected.cast.has(c.name))selected.cast.delete(c.name);else selected.cast.add(c.name);render();};strip.append(button);}
- strip.scrollLeft=previous;$("castClear").disabled=!selected.cast.size;
- const genreStrip=$("genreStrip");const old=genreStrip.scrollLeft;genreStrip.replaceChildren();for(const name of ["",...new Set(videos.map(v=>v.genre).filter(Boolean))]){const b=el("button","catalog-category-chip",name||"全ジャンル");b.type="button";b.setAttribute("aria-pressed",String(name?selected.genre.has(name):!selected.genre.size));b.onclick=()=>{selected.genre.clear();if(name)selected.genre.add(name);render();};genreStrip.append(b);}genreStrip.scrollLeft=old;
+ const label=$("activeFilterLabel"),active=$("activeFilter"),cast=[...selected.cast][0];active.hidden=!appliedQuery&&!cast;label.replaceChildren();
+ if(cast){const entry=castEntries().find(c=>c.name===cast)||{name:cast};label.append(castAvatar(entry),el("strong","",cast));}
+ else if(appliedQuery)label.append(el("span","video-filter-search-mark","⌕"),el("strong","",appliedQuery));
+ const strip=$("genreStrip"),old=strip.scrollLeft;strip.replaceChildren();
+ const special=["ライブ映像","ライブ特典","イベント・舞台裏"],present=new Set(videos.map(categoryFor)),genres=[...new Set(videos.filter(v=>!special.includes(categoryFor(v))).map(v=>v.genre).filter(Boolean))];
+ const options=[{label:"すべて",kind:"all",value:""},...special.filter(c=>present.has(c)).map(c=>({label:c,kind:"category",value:c})),...genres.map(g=>({label:g==="特典・おまけ"?"特典・おまけ":g,kind:"genre",value:g}))];
+ for(const o of options){const b=el("button","catalog-category-chip",o.label);b.type="button";const on=o.kind==="all"?!category&&!selected.genre.size:o.kind==="category"?category===o.value:selected.genre.has(o.value);b.setAttribute("aria-pressed",String(on));b.onclick=()=>{category="";selected.genre.clear();if(o.kind==="category")category=o.value;if(o.kind==="genre")selected.genre.add(o.value);render();};strip.append(b);}strip.scrollLeft=old;
 }
-function searchMatches(){const terms=norm(search.value).trim().split(/\s+/).map(t=>t.replace(/^#/,"")).filter(Boolean);if(!terms.length)return [];return sortRecent(videos.filter(v=>{const fields=[v.title,v.description,...v.cast,v.program,v.genre,categoryFor(v),v.publishedDate,v.publishedDate?.replaceAll("-","/"),v.eventDate,v.eventDate?.replaceAll("-","/"),...(v.chapters||[]).map(c=>c.title)];return terms.every(t=>norm(fields.join(" ")).includes(t));}));}
-function runSearch(q){search.value=q;rememberSearch();renderSearch();}
+function matchQuery(v,q){const terms=norm(q).trim().split(/\s+/).map(t=>t.replace(/^#/,"")).filter(Boolean);const fields=[v.title,v.description,...v.cast,v.program,v.genre,categoryFor(v),v.publishedDate,v.publishedDate?.replaceAll("-","/"),v.eventDate,v.eventDate?.replaceAll("-","/"),...(v.chapters||[]).map(c=>c.title)];return terms.every(t=>norm(fields.join(" ")).includes(t));}
+function applySearch(q){q=q.trim();library="home";activeList=null;resetFilters();appliedQuery=q;search.value=q;if(q)rememberSearch();search.blur();setSearch(false);closeWatch(false);render();window.scrollTo({top:0,behavior:"auto"});}
+function runSearch(q){applySearch(q);}
 function renderSearch(){
- if(!data)return;const q=search.value.trim(),h=$("searchHistory"),suggest=$("searchSuggestions"),out=$("searchResults");h.replaceChildren();suggest.replaceChildren();out.replaceChildren();
- if(!q){if(searchHistory.length){const head=el("div","video-filter-heading");head.append(el("h3","","最近の検索"));const clear=el("button","video-filter-clear","履歴を消去");clear.type="button";clear.onclick=()=>{searchHistory=[];persistHistory();renderSearch();};head.append(clear);h.append(head);for(const term of searchHistory){const row=el("div","video-history-row");const b=el("button","video-history-term","◷  "+term);b.type="button";b.onclick=()=>runSearch(term);const x=el("button","video-history-remove","×");x.type="button";x.setAttribute("aria-label",term+" を履歴から削除");x.onclick=()=>{searchHistory=searchHistory.filter(t=>t!==term);persistHistory();renderSearch();};row.append(b,x);h.append(row);}}
- for(const type of Object.keys(types)){const sec=el("section","video-search-suggest");sec.append(el("h3","",types[type]));const row=el("div","ed-categories");for(const name of new Set(videos.flatMap(v=>vals(v,type)))){const b=el("button","video-search-tag","#"+name);b.type="button";b.onclick=()=>runSearch("#"+name);row.append(b);}sec.append(row);suggest.append(sec);}$("searchCount").textContent="";return;}
- const matches=searchMatches();$("searchCount").textContent=matches.length+" 件の動画";if(!matches.length)out.append(el("p","feed-empty","該当する動画がありません。"));else out.append(...matches.map(v=>card(v)));
+ if(!data)return;const q=search.value.trim(),h=$("searchHistory"),suggest=$("searchSuggestions");h.replaceChildren();suggest.replaceChildren();
+ if(!q&&searchHistory.length){const head=el("div","video-filter-heading");head.append(el("h3","","最近の検索"));const clear=el("button","video-filter-clear","履歴を消去");clear.type="button";clear.onclick=()=>{searchHistory=[];persistHistory();renderSearch();};head.append(clear);h.append(head);for(const term of searchHistory){const row=el("div","video-history-row");const b=el("button","video-history-term","◷  "+term);b.type="button";b.onclick=()=>runSearch(term);const x=el("button","video-history-remove","×");x.type="button";x.setAttribute("aria-label",term+" を履歴から削除");x.onclick=()=>{searchHistory=searchHistory.filter(t=>t!==term);persistHistory();renderSearch();};row.append(b,x);h.append(row);}}
+ for(const type of Object.keys(types)){const names=[...new Set(videos.flatMap(v=>vals(v,type)))].filter(name=>!q||norm(name).includes(norm(q).replace(/^#/,"")));if(!names.length)continue;const sec=el("section","video-search-suggest");sec.append(el("h3","",types[type]));const row=el("div","ed-categories");for(const name of names){const b=el("button","video-search-tag","#"+name);b.type="button";b.onclick=()=>runSearch("#"+name);row.append(b);}sec.append(row);suggest.append(sec);}$("searchCount").textContent=q?videos.filter(v=>matchQuery(v,q)).length+" 件の動画が見つかりました":"";
 }
 function displayDate(v){const raw=v.publishedDate||v.publishedAt;if(raw){const day=v.publishedDate||new Date(raw).toLocaleDateString("sv-SE",{timeZone:"Asia/Tokyo"});const date=el("time","catalog-video-date","投稿日 "+day.replaceAll("-","/"));date.dateTime=day;return date;}const age=v.observedUploadAge;return el("span","catalog-video-date",age?.label?"投稿日 "+age.label+"（確認時）":"投稿日未確認");}
 function eventDate(v){return v.eventDate?el("span","catalog-video-date","配信日 "+v.eventDate.replaceAll("-","/")):null;}
-function filtered(){return sortRecent(videos.filter(v=>(library==="home"||library==="favorites"&&personal.favorites.includes(v.id)||library==="lists"&&personal.lists.some(l=>l.id===activeList&&l.ids.includes(v.id)))&&(!category||categoryFor(v)===category)&&Object.keys(types).every(type=>!selected[type].size||vals(v,type).some(val=>selected[type].has(val)))));}
-function setMode(next){mode=next;document.querySelectorAll("#videoModes button").forEach(b=>{const on=b.dataset.mode===mode;b.classList.toggle("is-active",on);b.setAttribute("aria-pressed",String(on));});closeWatch(false);render();}
+function filtered(){return sortRecent(videos.filter(v=>(library==="home"||library==="favorites"&&personal.favorites.includes(v.id)||library==="lists"&&personal.lists.some(l=>l.id===activeList&&l.ids.includes(v.id)))&&matchQuery(v,appliedQuery)&&(!category||categoryFor(v)===category)&&Object.keys(types).every(type=>!selected[type].size||vals(v,type).some(val=>selected[type].has(val)))));}
+function setMode(next){mode=next;$("videoModeSelect").value=next;closeWatch(false);render();}
 function makeThumb(v){const media=el("button","catalog-thumb");media.type="button";media.setAttribute("aria-label",v.title+" を見る");media.addEventListener("click",()=>openVideo(v));const img=el("img","");img.src="https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg";img.alt="";img.loading="lazy";img.addEventListener("error",()=>{img.hidden=true;media.classList.add("catalog-thumb-fallback");});media.append(img,el("span","catalog-play-mark","▶"));if(v.duration)media.append(el("span","catalog-duration",v.duration));return media;}
 function card(v,compact=false){
  const article=el("article",compact?"catalog-related-card":"catalog-feed-card");article.style.setProperty("--program-color",getProgram(v)?.color||"#7ba9c1");
@@ -85,7 +84,7 @@ function group(title,items,type=null){
  const grid=el("div","catalog-feed-grid");grid.append(...items.map(v=>card(v)));section.append(head,grid);return section;
 }
 function render(){
- renderLibrary();renderFilters();renderCategories();const found=filtered();$("videoEmpty").textContent=library==="favorites"?"お気に入りの動画はまだありません。♡ を押して保存できます。":library==="lists"?(activeList?"リストに動画がありません。動画の＋リストから追加できます。":"マイリストを選択するか、新しく作成してください。"):"該当する動画がありません。検索条件を変えてみてください。";$("feedPlay").disabled=!found.length;$("videoCount").textContent=found.length+" / "+videos.length+" 本";$("videoEmpty").hidden=found.length>0;results.replaceChildren();
+ renderLibrary();renderFilters();const found=filtered();$("videoEmpty").textContent=library==="favorites"?"お気に入りの動画はまだありません。♡ を押して保存できます。":library==="lists"?(activeList?"リストに動画がありません。動画の＋リストから追加できます。":"マイリストを選択するか、新しく作成してください。"):"該当する動画がありません。検索条件を変えてみてください。";$("feedPlay").disabled=!found.length;$("videoCount").textContent=found.length+" / "+videos.length+" 本";$("videoEmpty").hidden=found.length>0;results.replaceChildren();
  if(!found.length)return;
  if(mode==="all"){const grid=el("div","catalog-feed-grid");grid.append(...found.map(v=>card(v)));results.append(grid);return;}
  const groups=new Map();found.forEach(v=>vals(v,mode).forEach(name=>{if(!groups.has(name))groups.set(name,[]);groups.get(name).push(v);}));
@@ -99,7 +98,7 @@ function related(v){
  return videos.filter(x=>x.id!==v.id).sort((a,b)=>rank(b)-rank(a)).slice(0,12);
 }
 function openVideo(v,auto=true,start=0,preserveQueue=false){
- if(!preserveQueue){const fromSearch=searchDialog.open;returnToSearch=fromSearch;queue=fromSearch?searchMatches():filtered();if(!queue.some(x=>x.id===v.id))queue=sortRecent(videos);if(fromSearch){rememberSearch();setSearch(false);}}
+ if(!preserveQueue){queue=filtered();if(!queue.some(x=>x.id===v.id))queue=sortRecent(videos);}
  current=v;watch.hidden=false;browse.hidden=true;$("videoTitle").textContent=v.title;player.title=v.title;
  const date=$("watchDate");date.replaceChildren(displayDate(v));const event=eventDate(v);if(event)date.append(event);
  $("watchActions").replaceChildren(actions(v));
@@ -117,9 +116,11 @@ async function init(){
   videos=[...new Map(data.videos.filter(v=>/^[\w-]{11}$/.test(v.id)&&v.availability!=="removed").map(v=>[v.id,v])).values()];
   $("videoSources").replaceChildren(...data.playlists.map(p=>{const a=el("a","portal-link",p.title+" ↗");a.href="https://www.youtube.com/playlist?list="+p.id;a.target="_blank";a.rel="noopener noreferrer";return a;}));
   $("videoSyncStatus").textContent="最終照合："+data.checkedAt+" ／ "+data.playlists.length+" 再生リスト・"+videos.length+" 本"+(videos.some(v=>!v.publishedAt&&!v.publishedDate)?" ／ 投稿日未取得の動画は確認時の相対日付・登録順で表示":"");
-  search.addEventListener("input",renderSearch);$("videoReset").onclick=()=>{search.value="";renderSearch();search.focus();};$("videoSearchForm").onsubmit=e=>{e.preventDefault();rememberSearch();renderSearch();search.blur();};$("castClear").onclick=()=>{selected.cast.clear();render();};$("watchBack").onclick=()=>{const back=returnToSearch;returnToSearch=false;closeWatch();if(back)setSearch(true,false);};
-  document.querySelectorAll("#videoModes button").forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
-  document.querySelectorAll("#libraryTabs button").forEach(b=>b.onclick=()=>switchLibrary(b.dataset.library));
+  search.addEventListener("input",renderSearch);$("videoReset").onclick=()=>{search.value="";renderSearch();search.focus();};$("videoSearchForm").onsubmit=e=>{e.preventDefault();applySearch(search.value);};
+  $("castOpen").onclick=()=>{$("castSearch").value="";renderCast();castDialog.showModal();$("castOpen").setAttribute("aria-expanded","true");};$("castClose").onclick=()=>castDialog.close();castDialog.addEventListener("close",()=>$("castOpen").setAttribute("aria-expanded","false"));$("castSearch").addEventListener("input",renderCast);
+  $("clearFilter").onclick=()=>{appliedQuery="";selected.cast.clear();search.value="";render();};$("watchBack").onclick=()=>closeWatch();
+  $("videoModeSelect").onchange=()=>setMode($("videoModeSelect").value);
+  document.querySelectorAll("#libraryTabs [data-library]").forEach(b=>b.onclick=()=>switchLibrary(b.dataset.library));
   $("listClose").onclick=()=>$("listDialog").close();$("listCreateForm").onsubmit=e=>{e.preventDefault();createList($("listName").value);};
   function step(delta){if(!current)return;const index=queue.findIndex(x=>x.id===current.id);if(queue[index+delta])openVideo(queue[index+delta],true,0,true);}
   $("feedPlay").onclick=()=>{const first=filtered()[0];if(first)openVideo(first);};$("watchPrev").onclick=()=>step(-1);$("watchNext").onclick=()=>step(1);
@@ -129,4 +130,5 @@ async function init(){
 }
 init();
 })();
+
 
