@@ -1,4 +1,8 @@
 window.LIVE_VIEWING_VIDEOS=Object.freeze({
+ gakuen_debut_uijin_addition_day:'YQiOrE2MAkM',
+ gakuen_debut_uijin_addition_night:'f5KaLYjScPA',
+ gakuen_2ndperiod_day1:'1UKXHgqxMww',
+ gakuen_1stperiod_hs_day2:'alcxyFy9vAo',
  lisani_live_2025_saturday_gakumas:'BE_xZWJy6QM',
  gakuen_debut_uijin_shibuya_day:'aIEek2CduhY',
  gakuen_debut_uijin_shibuya_night:'9Dh5GoOWxU0',
