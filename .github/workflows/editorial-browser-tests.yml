@@ -9,6 +9,7 @@ on:
       - 'fukuoka-trip-deploy/content-tags.json'
       - 'fukuoka-trip-deploy/site-nav.js'
       - 'tests/editorial.spec.cjs'
+      - 'tests/editorial-static.cjs'
       - '.github/workflows/editorial-browser-tests.yml'
   workflow_dispatch:
 jobs:
@@ -20,6 +21,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Static integrity checks
+        run: node tests/editorial-static.cjs
       - run: npm install --no-save --no-package-lock @playwright/test@1.58.2
       - run: npx playwright install --with-deps chromium
       - name: Start local site
