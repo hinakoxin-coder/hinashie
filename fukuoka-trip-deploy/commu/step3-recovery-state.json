@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "requestId": "step3-20261229-automatic-v1",
+  "status": "waiting",
+  "stage": "probe",
+  "nextStartSec": 20,
+  "probeWindowSec": 20,
+  "probeParts": {},
+  "nextAttemptAt": "2026-12-29T07:45:00+00:00",
+  "expiresAt": "2026-12-31T07:45:00+00:00",
+  "failures": 0,
+  "batches": 0,
+  "requests": 0,
+  "runs": [],
+  "transport": "generateContent",
+  "alternateDisabled": false
+}
