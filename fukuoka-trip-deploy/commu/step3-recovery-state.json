@@ -6,11 +6,11 @@
   "nextStartSec": 20,
   "probeWindowSec": 10,
   "probeParts": {},
-  "nextAttemptAt": "2026-12-29T13:05:18+00:00",
+  "nextAttemptAt": "2026-12-29T14:19:30+00:00",
   "expiresAt": "2026-12-31T07:45:00+00:00",
-  "failures": 1,
-  "batches": 2,
-  "requests": 2,
+  "failures": 2,
+  "batches": 3,
+  "requests": 3,
   "runs": [
     {
       "runId": "52492527709",
@@ -38,10 +38,23 @@
       "attempted": 1,
       "status": "stopped_on_error",
       "error": "temporary_unavailable (503)"
+    },
+    {
+      "runId": "52519099834",
+      "at": "2026-12-29T12:19:30+00:00",
+      "parserVersion": "2026-12-29-turn-pilot-v2",
+      "transport": "interactions",
+      "stage": "probe",
+      "requestedStartSec": 20,
+      "completed": [],
+      "attempted": 1,
+      "status": "stopped_on_error",
+      "error": "temporary_unavailable (503)"
     }
   ],
-  "transport": "interactions",
+  "transport": "generateContent",
   "alternateDisabled": false,
   "structuralProbePassed": false,
-  "updatedAt": "2026-12-29T12:05:22+00:00"
+  "updatedAt": "2026-12-29T12:19:32+00:00",
+  "earlyProbeVersion": "2026-12-29-turn-pilot-v2"
 }
