@@ -34,6 +34,24 @@ def detect(items):
 
 
 class PilotTests(unittest.TestCase):
+    def test_sampled_visual_review_keeps_identity_and_action_separate(self):
+        r=detect([(160,40,0),(160,40,0)])
+        t=r["turns"][0]
+        review={"sourceSha256":"hash","observations":[
+            {"id":"label","turnId":t["id"],"sampleTimes":[.01],"kind":"screen_label",
+             "screenLabel":"friend","characterCandidateId":"a"},
+            {"id":"action","turnId":t["id"],"sampleTimes":[.02,.03],"kind":"visible_action",
+             "description":"raises hand","characterCandidateId":"a"}]}
+        p.attach_visual_review(r,review,"hash",{"a","b"})
+        self.assertIsNone(t["speakerId"])
+        self.assertEqual(t["textRaw"],"First")
+        self.assertEqual(len(r["actions"]),1)
+        self.assertEqual(r["visualReview"]["scope"],"sampled_frames_only")
+        self.assertEqual(r["visualReview"]["observations"][0]["screenLabel"],"friend")
+        with self.assertRaises(ValueError):p.attach_visual_review(r,review,"other",{"a"})
+        review["observations"][0]["sampleTimes"]=[99]
+        with self.assertRaises(ValueError):p.attach_visual_review(r,review,"hash",{"a"})
+
     def test_ocr_tsv_literal_quote_and_no_header(self):
         data=b'noise\n5\t1\t2\t3\t4\t1\t0\t0\t10\t10\t90\t"word\n5\t1\t2\t3\t4\t2\t0\t0\t10\t10\t80\tend\n'
         self.assertEqual(p.parse_tesseract_tsv(data),{"text":'"word end',"confidence":80})
