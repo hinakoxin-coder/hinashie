@@ -1,0 +1,42 @@
+name: Generate FEATURES social cards
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'fukuoka-trip-deploy/editorial/articles.json'
+      - 'fukuoka-trip-deploy/editorial/generate-share-pages.cjs'
+      - '.github/workflows/editorial-social-cards.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: editorial-social-cards-main
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate article catalog before generation
+        run: node fukuoka-trip-deploy/editorial/validate-catalog.cjs
+      - name: Generate static X cards
+        run: node fukuoka-trip-deploy/editorial/generate-share-pages.cjs
+      - name: Verify generated cards
+        run: node fukuoka-trip-deploy/editorial/generate-share-pages.cjs --check
+      - name: Commit generated HTML only
+        run: |
+          git add -- 'fukuoka-trip-deploy/editorial/share/*.html'
+          if git diff --cached --quiet; then
+            echo 'Social cards are already current.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore(editorial): sync generated social card pages'
+          git push origin HEAD:main
