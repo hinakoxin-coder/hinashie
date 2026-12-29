@@ -20,7 +20,7 @@
     'idol.html': ['アイドル','idol'],
     'producer-select.html': ['出演者選択','produce'],
     'setlist-predict.html': ['セトリ予想','setlist'],
-    'live-archive.html': ['ライブ履歴','archive'],
+    'live-archive.html': ['ライブ映像','archive'],
     'hatsuboshi-charts.html': ['人気楽曲ランキング','charts'],
     'music-directory.html': ['楽曲一覧','charts'],
     'tier-maker.html': ['ティア表スタジオ','play'],
@@ -102,10 +102,10 @@
         </section>
 
         <section class="ph-nav-group">
-          <div class="ph-nav-group-label">LIVE</div>
+          <div class="ph-nav-group-label">MOVIE</div>
           <a class="ph-nav-item" data-active="${active('archive')}" href="${internal('live-archive.html')}">
             <span class="ph-nav-icon">◫</span>
-            <span class="ph-nav-copy"><b>過去公演アーカイブ</b><em>セトリ・楽曲ごとの披露履歴</em></span>
+            <span class="ph-nav-copy"><b>ライブ映像</b><em>セトリ・楽曲ごとの披露履歴</em></span>
             <span class="ph-nav-arrow">›</span>
           </a>
           <a class="ph-nav-item" data-active="${active('charts')}" href="${internal('music-directory.html')}">
@@ -206,10 +206,10 @@
           <a data-active="${active('risk')}" href="${internal('risk.html')}">🛡️ <b>リスク</b></a>
           <a class="ph-global-performer" data-active="${active('produce')}" href="${internal('producer-select.html')}">✦ <b>IDOL / CAST</b></a>
           <details class="ph-global-live" data-active="${liveActive}">
-            <summary>🎤 <b>LIVE</b><span>⌄</span></summary>
+            <summary>🎤 <b>MOVIE</b><span>⌄</span></summary>
             <div class="ph-global-live-menu">
               <a data-active="${active('archive')}" href="${internal('live-archive.html')}">
-                <span>◫</span><div><b>過去公演アーカイブ</b><small>セトリ・披露履歴を見る</small></div><i>›</i>
+                <span>◫</span><div><b>ライブ映像</b><small>セトリ・披露履歴を見る</small></div><i>›</i>
               </a>
               <a data-active="${active('charts')}" href="${internal('music-directory.html')}">
                 <span>↗</span><div><b>楽曲一覧</b><small>楽曲・作曲者・人気ランキング</small></div><i>›</i>
@@ -313,8 +313,8 @@
         
       </div></details>
       <a data-active="${chartsActive}" href="${internal('music-directory.html')}"><b>MUSIC</b><small>楽曲一覧</small></a>
-      <details class="ph-global-live" data-active="${active('archive')}"><summary><b>LIVE</b><span>⌄</span><small>ライブ</small></summary><div class="ph-global-live-menu">
-        <a href="${internal('live-archive.html')}"><span>◫</span><div><b>過去公演アーカイブ・視聴</b></div><i>›</i></a>
+      <details class="ph-global-live" data-active="${active('archive')}"><summary><b>MOVIE</b><span>⌄</span><small>ライブ映像</small></summary><div class="ph-global-live-menu">
+        <a href="${internal('live-archive.html')}"><span>◫</span><div><b>ライブ映像</b></div><i>›</i></a>
       </div></details>
       <a data-active="${active('story')}" href="${internal('story-lab.html')}"><b>STORY</b><small>コミュ研究</small></a>
       <details class="ph-global-play" data-active="${['play','setlist'].includes(pageKey)}"><summary><b>PLAY</b><span>⌄</span><small>遊ぶ</small></summary><div class="ph-global-live-menu">
@@ -357,7 +357,7 @@
     menu.className = 'ph-editorial-menu';
     menu.setAttribute('aria-label','サイトメニュー');
     const labels = {
-      'アイドル':'IDOL','キャスト':'CAST','過去公演アーカイブ・視聴':'LIVE',
+      'アイドル':'IDOL','キャスト':'CAST','ライブ映像':'MOVIE',
       'セットリスト予想':'SETLIST','ティア表スタジオ':'TIER'
     };
     const add = (source, title, subtitle) => {
