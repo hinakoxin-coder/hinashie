@@ -60,8 +60,8 @@ test("detail renders evidence, claim separation, source timestamp and unknown st
 test("character route displays derived claims and rejects unknown ids",async()=>{
   const view=await render("?character=misuzu");
   assert.ok(view.app.textContent.includes("秦谷美鈴"));
-  assert.ok(view.app.textContent.includes("人物の関係性"));
-  assert.ok(cls(view.app,"commu-claim").length>=5);
+  assert.ok(view.app.textContent.includes("人間関係"));
+  assert.ok(cls(view.app,"profile-fact").length>=5);
   for(const [query,message] of [["?commu=missing","コミュが見つかりません"],["?character=missing","人物が見つかりません"]]){
     const {app}=await render(query);assert.ok(app.textContent.includes(message));
   }
@@ -228,7 +228,7 @@ test("automatic books join across videos and keep only current source links",()=
   assert.deepEqual(M.moments(lib.books.get("one")).map(x=>x.part),[0]);
 });
 
-test("a person can compare works by role and open later excerpts within the same video",async()=>{
+test("detailed source search retains later excerpts and profile links to it",async()=>{
   const id="-RXnJy-lTLQ";
   const rows=[1,290,558].map((startSec,i)=>({videoId:id,title:"確認",id:"r"+i,category:"music",startSec,endSec:startSec+4,
     speakerId:"misuzu",targetIds:[],mentionedIds:[],speakerBasis:"screen_label",wordingBasis:"screen_audio_agree",
@@ -242,22 +242,18 @@ test("a person can compare works by role and open later excerpts within the same
   rest.open=true;rest.listeners.toggle();rest.listeners.toggle();
   assert.equal(cls(app,"commu-wording").length,3);
   const person=(await render("?character=misuzu",fixture)).app;
-  const pick=label=>cls(person,"story-pick").find(x=>x.textContent===label).listeners.click();
-  pick("本人への発言");
-  assert.ok(person.textContent.includes("この条件の記録はまだありません"));
-  pick("本人のセリフ");
-  assert.ok(person.textContent.includes("このコミュの該当箇所 · 3件"));
+  assert.ok(person.walk().some(e=>e.href==="story-lab.html?view=knowledge&person=misuzu"));
+  assert.equal(cls(person,"story-pick").length,0);
 });
 
 test("encyclopedia navigation, icon-based speakers and grouped first reference",async()=>{
   const {app}=await render("?character=temari");
-  assert.equal(cls(app,"wiki-toc").length,1);
+  assert.equal(cls(app,"profile-hero").length,1);
   assert.ok(!app.walk().some(x=>x.href?.includes("&world=")));
-  const cards=cls(app,"story-insight");
-  assert.ok(cards.some(c=>cls(c,"story-source").length>0));
+  const cards=cls(app,"profile-fact");
+  assert.ok(cards.some(c=>cls(c,"profile-source").length>0));
   for(const c of cards){
-    const refs=cls(c,"story-source");
-    const urls=refs.map(r=>r.walk().find(x=>x.className==="story-source-link").href.split("#")[0]);
+    const urls=cls(c,"profile-source").map(x=>x.href.split("#")[0]);
     assert.equal(new Set(urls).size,urls.length);
   }
   const {app:search}=await render("?view=knowledge&person=temari");
@@ -273,7 +269,7 @@ test("corrected Shuka profile and old URL use the tier icon; erroneous character
   for(const query of ["?character=shuka","?character=shika"]){
     const {app}=await render(query);
     assert.ok(app.textContent.includes("村雨愁佳"));
-    assert.ok(cls(app,"commu-profile")[0].walk().some(e=>e.tagName==="img"&&e.src==="idol-icons/shuka.webp"));
+    assert.ok(cls(app,"profile-hero")[0].walk().some(e=>e.tagName==="img"&&e.src==="idol-icons/shuka.webp"));
   }
   const {app}=await render("?view=people");
   assert.ok(!app.walk().some(e=>e.href==="story-lab.html?character=shika"));
@@ -316,7 +312,7 @@ test("chronological records and unfiltered pair directory retain multiple source
   const {app}=await render("?view=relationships");
   assert.ok(cls(app,"wiki-pair-card").length>5);
   const person=(await render("?character=misuzu")).app;
-  assert.ok(cls(person,"wiki-timeline-event").length>2);
+  assert.ok(cls(person,"profile-work").length>2);
   assert.doesNotMatch(person.textContent,/本人が呼ぶ名前/);
 });
 
@@ -356,14 +352,33 @@ test("new reader renders automatic turns once, source navigation and inline anal
  search.value="";search.listeners.input();assert.equal(cls(app,"reader-turn").length,turns.length);
 });
 
-test("primary navigation has two destinations; person has three semantic groups",async()=>{
+test("primary navigation has two destinations; person uses sourced profile groups",async()=>{
  for(const q of ["","?view=episodes","?view=people","?view=relationships","?view=addresses","?view=knowledge","?view=collection","?draft=-RXnJy-lTLQ","?commu=music-misuzu-kaisou-lullaby","?character=misuzu"]){
    const {app}=await render(q);
    assert.deepEqual(cls(app,"commu-tab").map(e=>e.textContent),["コミュ","人物"],q);
    assert.ok(cls(app,"commu-utility")[0].walk().some(e=>e.href==="story-lab.html?view=collection"),q);
  }
  const {app}=await render("?character=misuzu");
- assert.deepEqual(cls(app,"person-toc")[0].children.map(e=>e.textContent),["人物の特徴","関係性","関連コミュ"]);
- assert.deepEqual(cls(app,"person-group").map(e=>e.id),["wiki-traits","wiki-relations","wiki-stories"]);
- assert.ok(cls(app,"person-group")[1].walk().some(e=>e.href?.includes("view=relationships&from=misuzu")));
+ assert.ok(cls(app,"profile-group").length>0);
+ assert.ok(cls(app,"profile-group").every(e=>M.profileSections.some(g=>"wiki-"+g.id===e.id)));
+ assert.ok(cls(app,"profile-fact").some(e=>e.walk().some(x=>x.href?.includes("view=relationships&from=misuzu"))));
+});
+
+test("Lullaby profile data are atomic, sourced, filterable; no stale seed or guesses",async()=>{
+ const {app}=await render("?character=saki");
+ const filter=cls(app,"profile-filter")[0];filter.value="-RXnJy-lTLQ";filter.listeners.change();
+ const facts=cls(app,"profile-fact");
+ assert.equal(facts.length,3);
+ assert.ok(facts.some(f=>f.textContent.includes("VEIL")&&f.walk().some(e=>e.href==="story-lab.html?commu=music-misuzu-kaisou-lullaby#evidence-e03")));
+ assert.ok(facts.some(f=>f.textContent.includes("お昼寝友達")));
+ assert.equal(facts.filter(f=>f.textContent.includes("VEIL")).length,1);
+ const misuzu=(await render("?character=misuzu")).app;
+ const mf=cls(misuzu,"profile-filter")[0];mf.value="-RXnJy-lTLQ";mf.listeners.change();
+ const m=cls(misuzu,"profile-fact");
+ assert.ok(m.some(f=>f.textContent.includes("戸惑い")&&f.textContent.includes("考察候補")));
+ assert.ok(m.some(f=>f.textContent.includes("愁佳先輩")&&f.walk().some(e=>e.href==="story-lab.html?commu=music-misuzu-kaisou-lullaby#evidence-e05")));
+ const profile=JSON.parse(fs.readFileSync(path.join(dir,"commu","profile-facts.json")));
+ profile.entries.find(f=>f.id==="saki-veil-bedtime").evidenceRefs[0].fingerprint="stale";
+ const {app:stale}=await render("?character=saki",{"commu/profile-facts.json":profile});
+ assert.ok(!cls(stale,"profile-fact").some(f=>f.textContent.includes("悩みから一時的に離れ、眠りにつける")));
 });

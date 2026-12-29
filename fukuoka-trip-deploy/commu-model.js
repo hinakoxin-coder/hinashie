@@ -332,6 +332,61 @@
     const found=refs.map(ref=>note.refs.find(r=>r.id===ref.id&&r.fingerprint===ref.fingerprint&&r.speakerId===subject&&reliable(r)));
     return found.every(Boolean)?found:[];
   }
+  const profileSections=[
+    {id:"basic",label:"基本プロフィール"},{id:"traits",label:"性格・価値観"},
+    {id:"daily",label:"趣味・日常"},{id:"idol",label:"アイドル活動"},{id:"relationships",label:"人間関係"}
+  ];
+  const profileSectionFor=topic=>({family:"basic",values:"traits",speech:"traits",preferences:"daily",ability:"idol",relationship:"relationships",address:"relationships"}[topic]||"traits");
+  const profileTopicLabel=topic=>({family:"背景・家族",values:"考え方",speech:"話し方",preferences:"好み・日常",ability:"得意分野",relationship:"関わり方",address:"呼称"}[topic]||"発言・描写");
+  // The profile entry is the unit of display, not a conversation article. Only
+  // explicit subjects are used, and every extracted statement retains exact evidence.
+  function profileFacts(lib,people,episodes,id,profileData){
+    const known=byId(people.characters), out=[], seen=new Set(), replaced=new Set();
+    const push=f=>{
+      if(!nonempty(f.statement)||!f.refs.length&&!f.manualSource)return;
+      const key=normalize(f.statement)+"|"+f.section;
+      if(seen.has(key))return;seen.add(key);out.push(f);
+    };
+    const exactRefs=(refs,allowUserReport=false)=>{
+      if(!Array.isArray(refs)||!refs.length)return [];
+      const found=refs.map(r=>lib.rowMap.get(r.id));
+      return found.every((r,i)=>r&&r.fingerprint===refs[i].fingerprint&&refs[i].fingerprint&&(reliable(r)||allowUserReport&&r.episodeId&&r.verification==="disputed"&&!r.reviewHold))?found:[];
+    };
+    for(const e of profileData?.entries||[]){
+      if(e.subjectId!==id||!profileSections.some(s=>s.id===e.section)||!nonempty(e.label)||!nonempty(e.statement)||
+        !["reported","observed","interpretation","user_reported"].includes(e.basis)||!Array.isArray(e.relatedIds)||e.relatedIds.some(x=>!known.has(x)||x===id))continue;
+      const refs=exactRefs(e.evidenceRefs,e.basis==="user_reported"&&nonempty(e.sourceNote));
+      if(!refs.length||!refs.some(r=>rowPeople(r).includes(id)))continue;
+      push({...e,refs});
+      for(const k of e.replaces||[])replaced.add(k);
+    }
+    for(const ep of episodes)for(const c of ep.claims){
+      const key="claim:"+ep.id+":"+c.id;
+      if(replaced.has(key)||c.reviewStatus==="disputed"||c.subjectId!==id)continue;
+      const refs=c.evidenceIds.map(eid=>ep.evidence.find(e=>e.id===eid)).filter(Boolean);
+      if(!refs.length||refs.some(r=>r.verification==="disputed"))continue;
+      const rows=refs.map(r=>({id:"episode:"+ep.id+":"+r.id,episodeId:ep.id,anchor:"evidence-"+r.id,videoId:ep.source.videoId,startSec:r.startSec,verification:r.verification}));
+      const section=/制作|歌|表現|主体性/.test(c.topic)?"idol":c.objectId?"relationships":"traits";
+      push({id:key,section,label:c.topic,statement:c.statement,basis:c.kind==="inference"?"interpretation":c.kind==="observed_fact"?"observed":"reported",relatedIds:c.objectId&&c.objectId!==id?[c.objectId]:[],refs:rows});
+    }
+    for(const n of lib.notes||[]){
+      const topic=n.topic,section=profileSectionFor(topic);
+      for(const d of n.directions||[]){
+        const key="note:"+n.id+":"+d.subjectId+":"+d.objectId;
+        if(replaced.has(key)||d.subjectId!==id||!known.has(d.objectId)||!nonempty(d.summary))continue;
+        const refs=scopedRefs(n,d.evidenceRefs,id);if(!refs.length)continue;
+        push({id:key,section,label:profileTopicLabel(topic),statement:d.summary,basis:"interpretation",relatedIds:[d.objectId],refs});
+      }
+      // A multi-person summary without an explicit owner is not a profile fact.
+      if((n.subjectId===id||n.characterIds?.length===1&&n.characterIds[0]===id)&&!n.directions?.length&&n.refs.every(reliable))
+        push({id:"note:"+n.id,section,label:profileTopicLabel(topic),statement:n.summary,basis:"interpretation",relatedIds:[],refs:n.refs});
+    }
+    for(const n of lib.manualConversations||[])for(const d of n.directions||[]){
+      if(d.subjectId!==id)continue;
+      push({id:"manual:"+n.id+":"+id,section:"relationships",label:"関わり方",statement:d.summary,basis:"interpretation",relatedIds:[d.objectId],refs:[],manualSource:n.source.label});
+    }
+    return out;
+  }
   function pairDirectory(lib){
     const map=new Map();
     for(const r of lib.rows){
@@ -408,5 +463,5 @@
     }
     return [...forms.values()].sort((a,b)=>a.from.localeCompare(b.from)||a.to.localeCompare(b.to)||a.form.localeCompare(b.form));
   }
-  return Object.freeze({chronology,chronological,conversationRows,readerSections,correctObservation,pairDirectory,pairPerspective,addressEntries,world,worldLabel,chapterOrder,isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
+  return Object.freeze({profileSections,profileFacts,chronology,chronological,conversationRows,readerSections,correctObservation,pairDirectory,pairPerspective,addressEntries,world,worldLabel,chapterOrder,isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
 });

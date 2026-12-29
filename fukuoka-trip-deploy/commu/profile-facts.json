@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "saki-nap-friend",
+      "subjectId": "saki",
+      "section": "relationships",
+      "label": "交友関係",
+      "statement": "美鈴とはお昼寝友達。昼寝場所や寝具の情報を交換している。",
+      "basis": "reported",
+      "relatedIds": [
+        "misuzu"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "episode:music-misuzu-kaisou-lullaby:e02",
+          "fingerprint": "090cb0ae86b5dba8"
+        }
+      ],
+      "replaces": [
+        "claim:music-misuzu-kaisou-lullaby:c01"
+      ]
+    },
+    {
+      "id": "saki-veil-bedtime",
+      "subjectId": "saki",
+      "section": "daily",
+      "label": "睡眠前の習慣",
+      "statement": "寝る前に美鈴の「VEIL」を聴いている。悩みから一時的に離れ、眠りにつけると話す。",
+      "basis": "reported",
+      "relatedIds": [
+        "misuzu"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "episode:music-misuzu-kaisou-lullaby:e03",
+          "fingerprint": "9cd58935244a44e6"
+        }
+      ],
+      "replaces": [
+        "claim:music-misuzu-kaisou-lullaby:c02",
+        "note:saki-misuzu-rest:saki:misuzu"
+      ]
+    },
+    {
+      "id": "saki-rest-attitude",
+      "subjectId": "saki",
+      "section": "traits",
+      "label": "周囲からの評価",
+      "statement": "美鈴から、休むときには徹底して休む姿勢を高く評価されている。",
+      "basis": "reported",
+      "relatedIds": [
+        "misuzu"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "episode:music-misuzu-kaisou-lullaby:e02",
+          "fingerprint": "090cb0ae86b5dba8"
+        }
+      ],
+      "replaces": []
+    },
+    {
+      "id": "misuzu-nap-friend",
+      "subjectId": "misuzu",
+      "section": "relationships",
+      "label": "交友関係",
+      "statement": "咲季とはお昼寝友達。昼寝場所や寝具の情報を交換し、咲季の休息への姿勢を好意的に評価している。",
+      "basis": "reported",
+      "relatedIds": [
+        "saki"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "episode:music-misuzu-kaisou-lullaby:e02",
+          "fingerprint": "090cb0ae86b5dba8"
+        }
+      ],
+      "replaces": [
+        "claim:music-misuzu-kaisou-lullaby:c01",
+        "note:saki-misuzu-rest:misuzu:saki"
+      ]
+    },
+    {
+      "id": "misuzu-veil-response",
+      "subjectId": "misuzu",
+      "section": "idol",
+      "label": "歌への思い",
+      "statement": "「VEIL」が睡眠前に聴かれていることを知り、歌が自分の望む形で受け取られることを願っている。",
+      "basis": "reported",
+      "relatedIds": [],
+      "evidenceRefs": [
+        {
+          "id": "episode:music-misuzu-kaisou-lullaby:e04",
+          "fingerprint": "298083c436753b1f"
+        }
+      ],
+      "replaces": [
+        "claim:music-misuzu-kaisou-lullaby:c06"
+      ]
+    },
+    {
+      "id": "misuzu-veil-hesitation",
+      "subjectId": "misuzu",
+      "section": "idol",
+      "label": "歌への思い",
+      "statement": "「VEIL」が睡眠導入に使われていることに、少し戸惑いがあると読み取れる。",
+      "basis": "interpretation",
+      "relatedIds": [],
+      "evidenceRefs": [
+        {
+          "id": "episode:music-misuzu-kaisou-lullaby:e04",
+          "fingerprint": "298083c436753b1f"
+        }
+      ],
+      "replaces": []
+    },
+    {
+      "id": "misuzu-lullaby-purpose",
+      "subjectId": "misuzu",
+      "section": "idol",
+      "label": "楽曲制作",
+      "statement": "就寝前に自分の歌を聴く人たちのため、眠りへ導く曲「海奏ララバイ」を作りたいと考えた。",
+      "basis": "reported",
+      "relatedIds": [],
+      "evidenceRefs": [
+        {
+          "id": "episode:music-misuzu-kaisou-lullaby:e04",
+          "fingerprint": "298083c436753b1f"
+        }
+      ],
+      "replaces": []
+    },
+    {
+      "id": "misuzu-shuka-advice",
+      "subjectId": "misuzu",
+      "section": "relationships",
+      "label": "相談相手",
+      "statement": "海奏ララバイの制作にあたり、愁佳先輩に相談した。",
+      "basis": "user_reported",
+      "relatedIds": [
+        "shuka"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "episode:music-misuzu-kaisou-lullaby:e05",
+          "fingerprint": "c1088f16b82c18f6"
+        }
+      ],
+      "replaces": [
+        "claim:music-misuzu-kaisou-lullaby:c03"
+      ],
+      "sourceNote": "ユーザー提供の内容。旧解析の人物訂正箇所、原映像未再確認。"
+    },
+    {
+      "id": "misuzu-representative-song",
+      "subjectId": "misuzu",
+      "section": "idol",
+      "label": "楽曲の自己評価",
+      "statement": "「VEIL」を自分の代表曲と認識し、「海奏ララバイ」もそれに劣らない特別な曲と評価している。",
+      "basis": "reported",
+      "relatedIds": [],
+      "evidenceRefs": [
+        {
+          "id": "episode:music-misuzu-kaisou-lullaby:e10",
+          "fingerprint": "8dbb1afd219ec735"
+        }
+      ],
+      "replaces": [
+        "claim:music-misuzu-kaisou-lullaby:c05"
+      ]
+    },
+    {
+      "id": "misuzu-lullaby-sleep",
+      "subjectId": "misuzu",
+      "section": "daily",
+      "label": "歌と睡眠",
+      "statement": "海奏ララバイを歌うと、自分も眠気を感じると話している。",
+      "basis": "reported",
+      "relatedIds": [],
+      "evidenceRefs": [
+        {
+          "id": "episode:music-misuzu-kaisou-lullaby:e09",
+          "fingerprint": "aa46460891716ace"
+        }
+      ],
+      "replaces": []
+    },
+    {
+      "id": "shuka-misuzu-advice",
+      "subjectId": "shuka",
+      "section": "relationships",
+      "label": "制作の助言",
+      "statement": "美鈴から海奏ララバイの制作について相談を受けた。",
+      "basis": "user_reported",
+      "relatedIds": [
+        "misuzu"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "episode:music-misuzu-kaisou-lullaby:e05",
+          "fingerprint": "c1088f16b82c18f6"
+        }
+      ],
+      "replaces": [
+        "claim:music-misuzu-kaisou-lullaby:c03"
+      ],
+      "sourceNote": "ユーザー提供の内容。旧解析の人物訂正箇所、原映像未再確認。"
+    }
+  ]
+}
