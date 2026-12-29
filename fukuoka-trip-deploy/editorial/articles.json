@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "articles": [],
+  "categories": [
+    {"id":"analysis","label":"考察"},
+    {"id":"feature","label":"特集"},
+    {"id":"photo","label":"フォトアーカイブ"},
+    {"id":"report","label":"レポート"}
+  ]
+}
