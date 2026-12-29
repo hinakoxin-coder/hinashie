@@ -150,3 +150,13 @@ body.editorial-page{background:linear-gradient(145deg,#fff 0%,#f3f9fc 58%,#fff7f
 .ed-card:hover .ed-card-image{transform:scale(1.035)}
 @media(max-width:700px){.ed-hero.portal-head h1{font-size:34px}.ed-hero.portal-head{align-items:end}.ed-shell.portal-section{padding:76px 20px 70px}.ed-intro.page-intro{margin:20px 0 26px}}
 @media(prefers-reduced-motion:reduce){.ed-chip,.ed-tag-chip,.ed-card,.ed-card-image{transition:none}.ed-chip:hover,.ed-tag-chip:hover,.ed-card:hover{transform:none}.ed-card:hover .ed-card-image{transform:none}}
+
+/* Shared source provenance component for every FEATURES article. */
+.ed-sources-intro,.ed-source-note{color:var(--ed-muted,#68738a);font-size:.9rem;line-height:1.8}
+.ed-source-list{list-style:none;padding:0;margin:16px 0;display:grid;gap:12px}
+.ed-source-item{padding:16px 18px;border:1px solid var(--ed-line,#e4e5e8);border-radius:12px;background:#fff}
+.ed-source-item>a{font-weight:750;overflow-wrap:anywhere}
+.ed-source-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.ed-source-chip{display:inline-flex;padding:3px 9px;border:1px solid #dce3ec;border-radius:6px;background:#f4f7fa;color:#52617b;font-size:.74rem;font-weight:700}
+.ed-source-note{margin:9px 0 0}
+.ed-source-empty{margin:28px 0;padding:13px 16px;border-left:3px solid #c49a62;background:#fff8ed;color:#715737;font-size:.88rem}
