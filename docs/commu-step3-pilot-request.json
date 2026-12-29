@@ -1,1 +1,1 @@
-{"requestedAt":"2026-12-29","purpose":"resume after temporary 503","startSec":60,"maxWindows":4}
+{"requestedAt":"2026-12-29","purpose":"targeted dialogue separation check","startSec":20,"endSec":40,"windowSec":20,"maxWindows":1}
