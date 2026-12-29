@@ -32,6 +32,46 @@ class FakeGemini:
         if self.fail:raise m.ApiFailure(429,"quota_or_rate_limit")
         return result(w)
 class TestPipeline(unittest.TestCase):
+    def test_step3_independent_turn_counts_and_order(self):
+        w=m.windows(645)[0]
+        raw=result(w)
+        raw["evidence"][0].update(startSec=1,endSec=5,dialogueStart=True)
+        for c in raw["coverage"]:
+            c["dialogueStarts"]=1 if c["startSec"]==0 else 0
+            c["dialogue"]="present" if c["startSec"]==0 else "none"
+        out=m.validate_step3(raw,w)
+        self.assertEqual(out["turnCoverage"][0]["recordedStarts"],1)
+        self.assertTrue(out["evidence"][0]["dialogueStart"])
+        raw["coverage"][0]["dialogueStarts"]=3
+        raw["evidence"].extend([dict(raw["evidence"][0],startSec=8,endSec=9),dict(raw["evidence"][0])])
+        out=m.validate_step3(raw,w)
+        self.assertIn("duplicate_turn",{r for g in out["gaps"] for r in g["reasons"]})
+        self.assertIn("turn_order_wrong",{r for g in out["gaps"] for r in g["reasons"]})
+        self.assertEqual(out["status"],"needs_recheck")
+        raw["coverage"][0]["dialogueStarts"]=4
+        self.assertIn("turn_count_mismatch",{r for g in m.validate_step3(raw,w)["gaps"] for r in g["reasons"]})
+
+    def test_step3_isolated_five_windows_and_shared_quota(self):
+        class PilotGemini(FakeGemini):
+            def analyze(self,v,w,recheck=False):
+                assert w["step3Pilot"] and not recheck
+                r=result(w);r["evidence"][0]["dialogueStart"]=True
+                for c in r["coverage"]:c["dialogueStarts"]=int(c["startSec"]==w["startSec"]-w["clipStartSec"])
+                return r
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            p=root/"drafts"/(V+".json");m.write(p,m.empty_draft(video()))
+            before=p.read_bytes()
+            report=m.run_step3_pilot(root,PilotGemini())
+            self.assertEqual(report["status"],"ready_for_benchmark")
+            self.assertEqual(report["attempted"],5)
+            self.assertEqual(m.read(root/"quota.json",{})["requests"],5)
+            self.assertEqual(p.read_bytes(),before)
+            self.assertFalse((root/"run-latest.json").exists())
+            self.assertEqual(m.run_step3_pilot(root,PilotGemini(),max_requests=5)["attempted"],0)
+            ledger=m.read(root/"quota.json",{});ledger["providerDailyLimit"]=True;m.write(root/"quota.json",ledger)
+            self.assertEqual(m.run_step3_pilot(root,PilotGemini())["status"],"provider_daily_limit")
+
     def test_observation_first_prompt_and_truncation_hold(self):
         w=m.windows(645)[0]
         prompt=m.build_prompt(video(),w)

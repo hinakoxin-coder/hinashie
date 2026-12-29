@@ -27,6 +27,8 @@ MODEL = "gemini-helium"
 FALLBACK_MODEL = "gemini-3.8-flash"
 LITE_MODEL = "gemini-3.5-flash-lite"
 VERSION = "2026-12-28-v9"
+STEP3_VERSION = "2026-12-29-turn-pilot-v1"
+STEP3_END = 270
 VIDEO_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
 CATEGORIES = {
     "hatsuboshi": r"初星コミュ|初星編|初星学園コミュ",
@@ -283,7 +285,23 @@ EVIDENCE_SCHEMA = obj({"startSec":I,"endSec":I,"speaker":S,"speakerScreenLabel":
     "phrase":S,"phraseScope":string_enum("sentence","excerpt","none"),"phraseKind":string_enum("self","address","ending","habit","hesitation","other","none"),"uncertainty":S})
 SCHEMA = obj({"coverage":{"type":"array","items":COVERAGE_SCHEMA},"evidence":{"type":"array","items":EVIDENCE_SCHEMA}})
 
+STEP3_SCHEMA = obj({"coverage":{"type":"array","items":obj({**COVERAGE_SCHEMA["properties"],"dialogueStarts":I})},
+                    "evidence":{"type":"array","items":obj({**EVIDENCE_SCHEMA["properties"],"dialogueStart":{"type":"boolean"}})}})
+
+def build_step3_prompt(video,w):
+    off=w["clipStartSec"]
+    expected=[(a-off,b-off) for a,b in bins(w)]
+    return f"""学園アイドルマスターの映像観察。JSONのみ、日本語。クリップ相対秒 {w['startSec']-off}〜{w['endSec']-off} が担当範囲。前後は文脈だけ。
+1. まず画面の名前欄と台詞欄の切替を順に追う。10秒ごとに発言開始数 dialogueStarts を独立に数える（選択肢・独白・音声のみの発言も含む、演出や表示途中の文字増加は含めない）。不確かなら -1。担当開始前から続く発言は数えない。coverage は各相対区間 {expected} を返す。
+2. 各発言開始を1件の evidence にする。短い相づちや同じ人の次の台詞も別件。10秒区間単位の要約や複数発言の結合は禁止。開始順、整数の相対秒、担当範囲に収める（開始が範囲外なら記録しない）。行動だけの観察は speechKind=action とする。選択肢は話者なし、speechKind=action、dialogueStarts に含める。選択肢以外の行動は数えない。dialogueStart は発言・独白・選択肢なら true、それ以外の行動のみ false。
+3. 毎回現在の画面の実際の名前欄だけを speakerScreenLabel に書き、speaker は同じ表記。画面に立っている人物・会話で呼ばれた人物・前の発言者を話者と推測しない。読めなければ空欄、speaker=不明、speakerBasis=unclear。名前が表示されない音声のみの発言も人物不明なら不明。target（話しかける相手）と mentioned（言及先）は根拠がある場合のみ、推測しない。
+4. paraphrase は台詞の転載ではなく発言ごとの具体的な独自要旨（220文字以内）。誰が何を言ったか、条件・否定・理由・固有名詞・問いと答えを保持。一般的な人物評や別の発言を混ぜない。scene はその会話の議題、tone は観察可能な呼称・口調、visualCue は見えた動作のみ。思い込みで補わない。作中時点・場所は明示された場合のみ。
+5. 画面と音声は独立に確認する。audioSummary は聞こえた内容の独自要旨40文字以内、audioCue は声の特徴40文字以内。確認できない時は空欄。両方一致=screen_audio_agree、画面だけ=screen_only、音声のみ=audio_only、相違=conflict。相違や判読不可は uncertainty に書く。音声を画面から補わない。
+6. phrase は明瞭な画面から関係性の根拠となる短い一節（24文字以内、20秒に最大1件、計3件まで）。確実な場合のみ、他は空・none。連続台本・全文・歌詞・音楽は抽出しない。
+7. 最後に coverage の開始数と各区間の evidence 開始数を照合。足りない時は再確認し、読めない箇所は missingDetail に時間と理由を記す。数を合わせるために発言を作らない。問題なしなら missingDetail/uncertainty は空文字。"""
+
 def build_prompt(video, w, recheck=False):
+    if w.get("step3Pilot"): return build_step3_prompt(video,w)
     off=w["clipStartSec"]
     expected=[(a-off,b-off) for a,b in bins(w)]
     hints=w.get("sampleTimes",[])
@@ -313,7 +331,7 @@ class Gemini:
             {"type":"video","uri":video["url"],"processing":{"type":"static","start_offset":str(w["clipStartSec"])+"s",
               "end_offset":str(w["clipEndSec"])+"s","fps":3 if recheck else 2,"content_layers":["frames","audio"]}},
             {"type":"text","text":build_prompt(video,w,recheck)}],
-            "response_format":{"type":"text","mime_type":"application/json","schema":SCHEMA}}
+            "response_format":{"type":"text","mime_type":"application/json","schema":STEP3_SCHEMA if w.get("step3Pilot") else SCHEMA}}
         result=request_json("https://generativelanguage.googleapis.com/v1beta/interactions",
              headers={"x-goog-api-key":self.key,"Content-Type":"application/json","Api-Revision":"2026-05-20"},data=req)
         if result.get("status")!="completed": raise ApiFailure("incomplete","model_incomplete")
@@ -342,7 +360,7 @@ class GenerateContentGemini(Gemini):
         part={"fileData":{"fileUri":video["url"],"mimeType":"video/mp4"},"mediaProcessing":"STATIC",
               "videoMetadata":{"startOffset":str(w["clipStartSec"])+"s","endOffset":str(w["clipEndSec"])+"s",
                               "fps":3 if recheck else 2,"contentLayers":["FRAMES","AUDIO"]}}
-        try:return json.loads(self.content([part,{"text":build_prompt(video,w,recheck)}],SCHEMA))
+        try:return json.loads(self.content([part,{"text":build_prompt(video,w,recheck)}],STEP3_SCHEMA if w.get("step3Pilot") else SCHEMA))
         except ValueError:raise ApiFailure("json","model_invalid_json") from None
 
 def run_diagnostic(root,gemini,max_requests=5):
@@ -598,6 +616,101 @@ def validate_result(raw,w):
     if not selected and any(e["speechKind"]=="speech" for e in evidence) and not gaps:
         gaps.append({"startSec":a,"endSec":b,"reasons":["wording_sample_missing"]})
     return {"coverage":coverage,"evidence":evidence,"gaps":gaps,"wordingVersion":3,"status":"needs_recheck" if gaps else "model_reviewed"}
+
+def validate_step3(raw,w):
+    """Retain normal validation; independent count/order checks never invent missing turns."""
+    out=validate_result(raw,w)
+    offset=w["clipStartSec"]
+    expected=bins(w)
+    counts={}
+    for c in raw["coverage"]:
+        if isinstance(c,dict) and type(c.get("startSec")) is int and type(c.get("endSec")) is int:
+            k=(c["startSec"]+offset,c["endSec"]+offset)
+            counts[k]=c.get("dialogueStarts") if k not in counts else None
+    starts=[]; seen=set(); prev=None; issues={}
+    def flag(at,reason):
+        for a,b in expected:
+            if a<=at<b:issues.setdefault((a,b),set()).add(reason);break
+    for e in raw["evidence"]:
+        if not isinstance(e,dict) or type(e.get("startSec")) is not int or type(e.get("endSec")) is not int:continue
+        a,b=e["startSec"]+offset,e["endSec"]+offset
+        if not w["startSec"]<=a<b<=w["endSec"]:continue
+        if prev is not None and a<prev:flag(a,"turn_order_wrong");flag(prev,"turn_order_wrong")
+        prev=a
+        key=(a,b,str(e.get("speaker")),str(e.get("paraphrase")))
+        if key in seen:
+            flag(a,"duplicate_turn")
+        seen.add(key)
+        if type(e.get("dialogueStart")) is not bool:
+            flag(a,"turn_kind_unconfirmed")
+        elif e["dialogueStart"]:
+            starts.append(a)
+        elif e.get("speechKind")!="action":
+            flag(a,"turn_kind_conflict")
+    kinds={}
+    for e in raw["evidence"]:
+        if isinstance(e,dict) and type(e.get("startSec")) is int and type(e.get("endSec")) is int:
+            k=(e["startSec"]+offset,e["endSec"]+offset,str(e.get("speaker")), str(e.get("paraphrase")))
+            if type(e.get("dialogueStart")) is bool:kinds[k]=e["dialogueStart"]
+    for e in out["evidence"]:
+        k=(e["startSec"],e["endSec"],e["speaker"],e["paraphrase"])
+        if k in kinds:e["dialogueStart"]=kinds[k]
+    metrics=[]
+    for a,b in expected:
+        declared=counts.get((a,b))
+        actual=sum(a<=t<b for t in starts)
+        if type(declared) is not int or declared<0:flag(a,"turn_count_unconfirmed")
+        elif declared!=actual:flag(a,"turn_count_mismatch")
+        metrics.append({"startSec":a,"endSec":b,"declaredStarts":declared if type(declared) is int and declared>=0 else None,"recordedStarts":actual})
+    for (a,b),reasons in sorted(issues.items()):
+        out["gaps"].append({"startSec":a,"endSec":b,"reasons":sorted(reasons)})
+    out["turnCoverage"]=metrics
+    if issues:out["status"]="needs_recheck"
+    return out
+
+def run_step3_pilot(root,gemini,*,max_requests=None,max_seconds=MAX_DAY_SECONDS,max_runtime=600):
+    """One isolated five-window pilot, sharing the production ledger, never replacing drafts."""
+    path=root/"step3-pilot.json"
+    ledger_path=root/"quota.json"
+    report={"parserVersion":STEP3_VERSION,"videoId":PILOT,"startSec":0,"endSec":STEP3_END,
+            "startedAt":now(),"status":"not_run","windows":{},"attempted":0}
+    started=time.monotonic()
+    quota_day=day()
+    try:
+        if not gemini:report["status"]="not_enabled_or_key_missing";return report
+        report["model"]=gemini.model
+        report["transport"]=getattr(gemini,"transport","interactions")
+        draft=read(root/"drafts"/(PILOT+".json"),{})
+        if draft.get("videoId")!=PILOT or draft.get("url")!="https://www.youtube.com/watch?v="+PILOT or draft.get("durationSeconds",0)<STEP3_END:
+            report["status"]="source_unconfirmed";return report
+        active=read(ledger_path,{})
+        if active.get("quotaDate")==quota_day and active.get("providerDailyLimit"):
+            report["status"]="provider_daily_limit";return report
+        people=read(root/"characters.json",{}).get("characters",[])
+        for w in windows(STEP3_END):
+            if day()!=quota_day or time.monotonic()-started>=max_runtime:
+                report["status"]="local_budget_reached";return report
+            clip=w["clipEndSec"]-w["clipStartSec"]
+            if not reserve(ledger_path,clip,clip,max_requests,max_seconds):
+                report["status"]="local_budget_reached";return report
+            report["attempted"]+=1
+            try:
+                extracted=validate_step3(gemini.analyze(draft,{**w,"step3Pilot":True}),w)
+                check_speakers(extracted,people)
+                report["windows"][str(w["startSec"])]={**w,**extracted}
+                write(path,report)
+            except ApiFailure as exc:
+                report["status"]="stopped_on_error";report["error"]=str(exc)
+                if str(exc)=="daily_quota (429)":
+                    active=read(ledger_path,{});active["providerDailyLimit"]=True;write(ledger_path,active)
+                    report["status"]="provider_daily_limit"
+                return report
+        report["status"]="ready_for_benchmark"
+        return report
+    finally:
+        report["finishedAt"]=now()
+        write(path,report)
+
 
 def apply_identity_corrections(extracted,video_id,rules):
     """Apply only user-indicated source-specific identity corrections; retain the uncertainty."""
@@ -901,6 +1014,7 @@ def main():
     parser.add_argument("--root",type=Path,default=ROOT)
     parser.add_argument("--media-diagnostic",action="store_true",help="one separate inline vs plain YouTube probe")
     parser.add_argument("--diagnostic",action="store_true",help="one alternate-transport diagnostic")
+    parser.add_argument("--step3-pilot",action="store_true",help="isolated first-episode turn extraction; no production draft writes")
     parser.add_argument("--smoke",action="store_true",help="one window of pilot, not complete analysis")
     parser.add_argument("--max-requests",type=int)
     parser.add_argument("--max-runtime",type=int,default=2100)
@@ -924,6 +1038,11 @@ def main():
     media=read(args.root/"media-diagnostic.json",{})
     model=LITE_MODEL if media.get("urlStatus")=="response_accepted" else choose_model(args.root)
     if model==LITE_MODEL:Transport=Gemini
+    if args.step3_pilot:
+        report=run_step3_pilot(args.root,Transport(key,model) if key and free else None,
+                               max_requests=args.max_requests,max_seconds=args.max_seconds,max_runtime=min(args.max_runtime,600))
+        print(json.dumps({k:report[k] for k in ("status","attempted")},ensure_ascii=False))
+        return 0 if report["status"]=="ready_for_benchmark" else 1
     report=run(args.root,YouTube(yt) if yt else None,Transport(key,model) if key and free else None,
                max_requests=args.max_requests,max_seconds=args.max_seconds,smoke=args.smoke,max_runtime=args.max_runtime,refresh=not args.reuse_inventory)
     print(json.dumps({k:report[k] for k in ("inventoryStatus","analysisStatus","attempted","saved","errors")},ensure_ascii=False))
