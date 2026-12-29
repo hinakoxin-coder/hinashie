@@ -10,6 +10,8 @@
     'events.html': ['スケジュール','events'],
     'information.html': ['お知らせ','info'],
     'editorial.html': ['FEATURES','editorial'],
+    'video.html': ['動画','archive'],
+    'tools.html': ['ツール','play'],
     'editorial-article.html': ['FEATURES','editorial'],
     'schedule.html': ['スケジュール','schedule'],
     'checklist.html': ['持ち物チェック','checklist'],
