@@ -470,3 +470,19 @@ test("recording opens with a readable summary and sourced dialogue excerpts",asy
  assert.ok(cls(app,"reader-turn-text").some(e=>e.textContent.includes("どの曲？")));
  assert.ok(!app.textContent.includes("肯定の返事をする"));
 });
+
+test("recording-only source opens without a fictitious YouTube URL",async()=>{
+ const catalog=JSON.parse(fs.readFileSync(path.join(dir,"commu/catalog.json"),"utf8"));
+ const template=JSON.parse(fs.readFileSync(path.join(dir,"commu",catalog.episodes[0].file),"utf8"));
+ const rec=structuredClone(template.recording);
+ delete rec.privateDialogue;delete rec.excerpts;delete rec.readingNotes;delete rec.highlights;
+ const id="local-test-source",vid="recording-test-story",dur=rec.durationSeconds;
+ const meta={...catalog.episodes[0],id,sourceKind:"recording",sourceVideoId:vid,file:"episodes/"+id+".json",durationSeconds:dur,title:"録画のみのコミュ"};
+ catalog.episodes.push(meta);
+ const ep={...template,id,source:{...template.source,videoId:vid,kind:"recording",url:null,durationSeconds:dur},coverage:{status:"partial",durationSeconds:dur,intervals:[{startSec:0,endSec:dur,status:"not_fully_verified"}],gaps:[]},evidence:[],claims:[],recording:rec};
+ const {app}=await render("?commu="+id,{"commu/catalog.json":catalog,["commu/"+meta.file]:ep});
+ assert.ok(app.textContent.includes("録画のみのコミュ"));
+ assert.ok(app.textContent.includes("出典：提供録画"));
+ assert.equal(cls(app,"reader-turn").length,rec.turns.length);
+ assert.ok(!app.walk().some(x=>x.href?.includes("youtube.com/watch?v="+vid)));
+});

@@ -47,7 +47,12 @@
       if(e.characterIds.some(x=>e.mentionedIds.includes(x)))err("appearance/mention overlap "+e.id);
       const dur=ep.source.durationSeconds;
       if(!integer(dur)||dur<=0||dur!==e.durationSeconds||ep.source.videoId!==e.sourceVideoId||ep.source.publishedDate!==e.publishedDate)err("source metadata "+ep.id);
-      try{if(videoUrl(ep.source.videoId)!==ep.source.url)err("noncanonical source URL "+ep.id);}catch{err("bad source URL "+ep.id);}
+      if(ep.source.kind==="recording"){
+        if(e.sourceKind!=="recording"||!/^recording-[a-z0-9][a-z0-9_-]{3,59}$/.test(ep.source.videoId)||ep.source.url!==null||!ep.recording||ep.recording.durationSeconds!==dur||ep.evidence.length||ep.claims.length)err("invalid independent source "+ep.id);
+      }else{
+        if(e.sourceKind==="recording")err("source kind mismatch "+ep.id);
+        try{if(videoUrl(ep.source.videoId)!==ep.source.url)err("noncanonical source URL "+ep.id);}catch{err("bad source URL "+ep.id);}
+      }
       if(ep.coverage.durationSeconds!==dur||!["partial","complete"].includes(ep.coverage.status))err("coverage "+ep.id);
       let cursor=0;
       for(const range of ep.coverage.intervals){

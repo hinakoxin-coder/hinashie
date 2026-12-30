@@ -9,7 +9,7 @@ from pathlib import Path
 from commu_knowledge import ROOT, read
 from commu_pipeline import write
 from commu_ingest import import_bundle, summarize, source_metadata, stable, get_people
-from commu_source import source_id, resolve, probe
+from commu_source import source_id, resolve, probe, is_recording_source
 from commu_review import apply_review, template
 
 def file_digest(path):
@@ -28,6 +28,7 @@ def run_queue(root, jobs, cache, apply=False, scan_fn=None, summarize_fn=summari
             vid=source_id(job)
             alignment=job.get("alignment")
             if alignment not in ("same_video_seconds","recording_seconds"):raise ValueError("Explicit source alignment required")
+            if is_recording_source(vid) and alignment!="recording_seconds":raise ValueError("Recording source requires recording alignment")
             _,meta,_=source_metadata(root,vid)
             resume=job.get("resumeKey")
             if resume is not None:
@@ -40,14 +41,16 @@ def run_queue(root, jobs, cache, apply=False, scan_fn=None, summarize_fn=summari
             else:
                 path=resolve(job,cache)
                 digest=file_digest(path)
+            if job.get("expectedSha256") and digest!=job["expectedSha256"]:raise ValueError("Recording bytes differ from registered source")
             recording=None
             offset=job.get("offset",0)
             if type(offset) is not int:raise ValueError("Integer offset required")
             if alignment=="recording_seconds":
                 if offset!=0:raise ValueError("Independent recording offset must be zero")
                 duration=saved["recording"]["durationSeconds"] if resume else math.ceil(probe(path)[0])
+                if is_recording_source(vid) and duration!=meta["durationSeconds"]:raise ValueError("Recording source duration mismatch")
                 recording={"id":job["recordingId"],"label":job["recordingLabel"],"durationSeconds":duration,"sourceSha256":digest}
-            elif not resume and not job.get("file"):
+            elif not resume and not (job.get("file") or job.get("fileCandidates")):
                 # An incomplete download cannot quietly be treated as a full source.
                 duration=probe(path)[0]
                 if abs(duration-meta["durationSeconds"])>2:raise ValueError("Source duration mismatch")

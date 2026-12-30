@@ -24,7 +24,17 @@ def video_id(value):
     if len(candidates)!=1 or not VIDEO_ID.fullmatch(candidates[0]):raise ValueError("Invalid video ID")
     return candidates[0]
 
+RECORDING_SOURCE_ID = re.compile(r"^recording-[a-z0-9][a-z0-9_-]{3,59}$")
+
+def is_recording_source(value):
+    return isinstance(value,str) and bool(RECORDING_SOURCE_ID.fullmatch(value))
+
 def source_id(job):
+    if job.get("recordingSourceId"):
+        value=job["recordingSourceId"]
+        if not is_recording_source(value) or job.get("videoId") or job.get("youtubeUrl"):
+            raise ValueError("Recording source ID must be independent of YouTube")
+        return value
     values=[video_id(job[k]) for k in ("videoId","youtubeUrl") if job.get(k)]
     if not values or len(set(values))!=1:raise ValueError("Conflicting/missing source ID")
     return values[0]
@@ -39,10 +49,19 @@ def probe(path,runner=subprocess.run):
 
 def resolve(job,cache,runner=subprocess.run,probe_fn=probe):
     vid=source_id(job)
-    if job.get("file"):
-        path=Path(job["file"]).expanduser().resolve()
-        if not path.is_file():raise FileNotFoundError("Local or synced recording not found")
-        return path
+    # Ordered alternatives, e.g. local file and Drive for desktop's synced copy.
+    # Explicit local inputs never fall through to a remote download.
+    files=job.get("fileCandidates",[])
+    if not isinstance(files,list) or any(not isinstance(p,str) or not p.strip() for p in files):
+        raise ValueError("Invalid file candidates")
+    if job.get("file"):files=[job["file"],*files]
+    if files:
+        for name in files:
+            path=Path(name).expanduser().resolve()
+            if path.is_file():return path
+        raise FileNotFoundError("Local or synced recording not found")
+    if is_recording_source(vid):
+        raise FileNotFoundError("Recording source requires local or synced video")
     if job.get("downloadAuthorized") is not True:
         raise PermissionError("Supply a local export or explicitly confirm authorized video-only download")
     if job.get("alignment")!="same_video_seconds" or job.get("offset",0)!=0:

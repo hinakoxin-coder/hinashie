@@ -100,7 +100,7 @@
     document.title=item.title+"｜ストーリー研究室";
     app.replaceChildren();
     const recording=new URLSearchParams(location.search).get("recording"), rec=ep.recording;
-    if(rec&&recording===rec.id){
+    if(rec&&(recording===rec.id||ep.source.kind==="recording")){
       const rows=M.recordingRows(ep,item,people);
       const unlocked=rec.privateDialogue?await unlockDialogue(ep,rec):null;
       const full=!!unlocked?.turns;
@@ -121,7 +121,7 @@
       }
       renderReader({title:item.title+"｜"+rec.label,summary:rec.lead||item.summary,videoId:ep.source.videoId,category:item.category,rows,notes,mode:"recording",full,rec,unlockError:!!unlocked?.error,
         cast:item.characterIds,sourceBadge:badge(full?"画面セリフ":rec.excerpts?"要旨・セリフ抜粋":"提供録画・画面要旨","partial"),duration:rec.durationSeconds,
-        alternate:link("従来のYouTube解析を見る",M.detailUrl(ep.id),"reader-switch"),
+        alternate:ep.source.kind==="recording"?null:link("従来のYouTube解析を見る",M.detailUrl(ep.id),"reader-switch"),
         supplements:add($("details","reader-disclosure"),$("summary","","出典・検証状況"),para(rec.note))});
       return;
     }
@@ -256,7 +256,7 @@
     }
     const browsing=commuBack(videoId,category);
     const header=add($("header","reader-header"),browsing,add($("div","reader-title-line"),$("h1","reader-title",title)),
-      meta(badge(categoryName(category)),sourceBadge,$("span","",M.time(duration)),link("元動画 ↗",M.videoUrl(videoId),"commu-source-link",true)),
+      meta(badge(categoryName(category)),sourceBadge,$("span","",M.time(duration)),/^recording-[a-z0-9][a-z0-9_-]{3,59}$/.test(videoId)?note("出典：提供録画"):link("元動画 ↗",M.videoUrl(videoId),"commu-source-link",true)),
       summary?para(summary,"reader-lead"):null,
       add($("div","reader-header-bottom"),add($("div","commu-tags"),...cast.filter(id=>personMap.has(id)).map(personChip)),alternate));
     const sourceNotice=full?"録画の画面から読み取ったセリフです。音声未照合。※は判読保留。時刻は録画内のものです。":unlockError?"専用リンクを確認できませんでした。要旨と抜粋を表示しています。":rec?.excerpts?"発言全体を「 」で囲んだ箇所は画面セリフの抜粋です。ほかは要旨です。音声との一致・抜け漏れは未確定。":mode==="recording"?"提供録画の画面を基に整理した発言要旨です。音声との一致・抜け漏れは未確定。時刻は提供録画のものです。":mode==="curated"?"整理済みの場面のみ。全編の会話ではありません。":"AI候補の発言要旨・描写。未取得や誤認の可能性があり、元動画と照合できます。";

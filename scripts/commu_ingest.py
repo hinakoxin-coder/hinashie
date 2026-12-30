@@ -38,7 +38,9 @@ def get_people(root):
 
 
 def source_metadata(root, vid):
-    if not isinstance(vid,str) or not VIDEO_ID.fullmatch(vid):
+    from commu_source import is_recording_source
+    local=is_recording_source(vid)
+    if not local and (not isinstance(vid,str) or not VIDEO_ID.fullmatch(vid)):
         raise ValueError("Invalid YouTube ID")
     catalog = read(root/"catalog.json", {})
     matching = [e for e in catalog["episodes"] if e["sourceVideoId"] == vid]
@@ -47,7 +49,10 @@ def source_metadata(root, vid):
         meta = matching[0]
         ep = read(root/meta["file"], {})
         return catalog, meta, ep
-    matches = [v for v in read(root/"inventory.json", {}).get("videos",[]) if v["videoId"]==vid]
+    if local:
+        matches=[v for v in read(root/"recording-sources.json",{}).get("sources",[]) if v["id"]==vid]
+    else:
+        matches = [v for v in read(root/"inventory.json", {}).get("videos",[]) if v["videoId"]==vid]
     if len(matches)!=1: raise ValueError("Register source in inventory first")
     v=matches[0]
     if v.get("category") not in CATEGORIES or not isinstance(v.get("durationSeconds"),int) or v["durationSeconds"]<1:
@@ -65,6 +70,10 @@ def source_metadata(root, vid):
         "coverage":{"status":"partial","durationSeconds":duration,"intervals":[{"startSec":0,"endSec":duration,"status":"not_fully_verified"}],
                     "gaps":[{"startSec":0,"endSec":duration,"reasons":["全編の網羅性・音声未確認"],"status":"needs_recheck"}]},
         "evidence":[],"claims":[]}
+    if local:
+        source.update(kind="recording",url=None,channelId="",channelName="提供録画")
+        meta["sourceKind"]="recording"
+        ep["analysis"]["note"]="提供録画の候補。未確認の発言や区間があり得る。"
     catalog["episodes"].append(meta)
     return catalog, meta, ep
 
@@ -108,6 +117,7 @@ def import_bundle(root,bundle,apply=False):
         return import_recording(root,bundle,apply)
     people=get_people(root)
     catalog,meta,ep=source_metadata(root,bundle["videoId"])
+    if meta.get("sourceKind")=="recording":raise ValueError("Recording-only source requires recording alignment")
     turns,facts=validate_bundle(bundle,people,meta["durationSeconds"])
     prior={e["id"]:e for e in ep["evidence"]}
     # Stable content-addressed evidence; changed evidence never silently rewrites an old citation.
@@ -164,6 +174,8 @@ def import_recording(root,bundle,apply=False):
     people=get_people(root)
     catalog,meta,ep=source_metadata(root,bundle["videoId"])
     r=recording_metadata(bundle)
+    if meta.get("sourceKind")=="recording" and r["durationSeconds"]!=meta["durationSeconds"]:
+        raise ValueError("Recording source duration mismatch")
     turns,facts=validate_bundle(bundle,people,r["durationSeconds"])
     prior=ep.get("recording")
     # Legacy hand-edited recordings have no digest: never overwrite them.
