@@ -78,12 +78,11 @@ function filtered(){return sortRecent(videos.filter(v=>(library==="home"||librar
 function makeThumb(v,compact=false){
  const media=el("button","catalog-thumb");media.type="button";media.setAttribute("aria-label",v.title+" を見る");media.addEventListener("click",()=>openVideo(v,true,0,compact));
  const img=el("img","");img.alt="";img.loading="lazy";
- const candidates=[
-  "https://i.ytimg.com/vi/"+v.id+"/maxresdefault.jpg",
-  "https://i.ytimg.com/vi/"+v.id+"/sddefault.jpg",
-  "https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg",
-  "https://i.ytimg.com/vi/"+v.id+"/mqdefault.jpg"
- ];
+ // YouTube can replace a video's thumbnail without changing its image URL.
+ // Prefer the catalog's explicit thumbnail and bypass stale browser/CDN caches.
+ const base="https://i.ytimg.com/vi/"+v.id+"/";
+ const candidates=[v.thumbnailUrl,base+"maxresdefault.jpg",base+"sddefault.jpg",base+"hqdefault.jpg",base+"mqdefault.jpg"]
+  .filter(Boolean).map(url=>url+(url.includes("?")?"&":"?")+"v="+Date.now());
  let index=0;
  const next=()=>{if(index<candidates.length){img.src=candidates[index++];}else{img.hidden=true;media.classList.add("catalog-thumb-fallback");}};
  img.addEventListener("error",next);
