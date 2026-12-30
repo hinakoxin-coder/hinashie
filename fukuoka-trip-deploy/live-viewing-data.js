@@ -104,6 +104,9 @@ expectedTitles.gakuen_debut_uijin_addition_day=["初","Campus mode!!","The Rolli
 // Viewer-provided timestamps: Tokyo additional nighttime performance.
 timed.gakuen_debut_uijin_addition_night=[["0:00","Overture"],["1:27"],["6:45"],["11:01","MC1・自己紹介"],["17:12"],["20:35"],["25:25"],["30:46","MC2"],["40:46"],["44:44"],["47:48"],["52:47","MC3"],["59:59"],["1:03:41"],["1:07:07"],["1:10:50"],["1:14:11","MC4"],["1:25:35"],["1:30:03","アンコール"],["1:31:57"],["1:35:55","最後の挨拶"],["1:47:42"],["1:52:55","エンディング・終演"]];
 expectedTitles.gakuen_debut_uijin_addition_night=["初","Campus mode!!","The Rolling Riceball","ツキノカメ","小さな野望","Our Chant","グースーピー","Superlative","ヨルニテ","Choo Choo Choo","金の斧、銀の斧、エメラルドの斧","ENDLESS DANCE","White Night! White Wish!","Star-mine","初"];
+// Viewer-provided timestamps: 2nd Period DAY1.
+timed.gakuen_2ndperiod_day1=[["0:00","Overture"],["2:00"],["6:06"],["10:31"],["13:31"],["17:36"],["21:15","MC1"],["33:05"],["36:51"],["40:12"],["43:54"],["47:21"],["51:45","MC2"],["56:05"],["1:01:14"],["1:04:50"],["1:09:49"],["1:14:41"],["1:19:14"],["1:22:20","MC3"],["1:30:28"],["1:34:37"],["1:39:10"],["1:42:41"],["1:46:18"],["1:50:04"],["1:54:43","MC4"],["1:59:38"],["2:02:58"],["2:07:31"],["2:10:43"],["2:14:31"],["2:18:35","MC5"],["2:25:03"],["2:30:00","アンコール"],["2:31:55","告知"],["2:36:35"],["2:40:32"],["2:44:18","最後の挨拶"],["3:00:39"],["3:05:53","エンディング・終演"]];
+expectedTitles.gakuen_2ndperiod_day1=["Love & Joy","36℃ U･B･U","Wildest Flower","自己肯定感爆上げ↑↑しゅきしゅきソング","ガラクタロード","ミラクルナナウ(ﾟ∀ﾟ)！","ENDLESS DANCE","理論武装して","みちなるひろがる","雨上がりのアイリス","見て","ときめきエモーション","空と約束","桜フォトグラフ","赤裸々","SUGAR FLAVOR","Star-mine","冠菊","サンフェーデッド","三分半の創世","VEIL","Atmosphere","ナイワ","一体いつから","仮装狂騒曲","真っ白いページと水彩の主人公","キミとセミブルー","Campus mode!!","古今東西ちょちょいのちょい","標","初"];
 window.LIVE_VIEWING_UNRECORDED=Object.freeze({lisani_live_2025_saturday_gakumas:['アイヴイ']});
 window.LIVE_VIEWING_CHAPTERS=timed;
 window.LIVE_VIEWING_VALID=(eventId)=>{const e=window.LIVE_HISTORY?.events.find(x=>x.id===eventId),expected=expectedTitles[eventId];return Boolean(e&&expected&&e.setlist.length===expected.length&&e.setlist.every((row,i)=>row.title===expected[i]))};
@@ -141,6 +144,7 @@ window.LIVE_VIEWING_PROGRAM=Object.freeze({
 
 /* Recording annotations belong to a specific video/performance, not the song master. */
 window.LIVE_VIEWING_ANNOTATIONS=Object.freeze({
+ gakuen_2ndperiod_day1:{24:{title:'一体いつから',types:['video-distortion']}},
  gakuen_1stperiod_ss_day1:{13:{title:'初',types:['video-distortion']}},
  gakuen_1stperiod_ss_day2:{20:{title:'極光',types:['video-distortion']}}
 });
