@@ -3,6 +3,6 @@ const dateValue=v=>{const official=Date.parse(v.publishedAt||v.publishedDate||""
 function sortRecent(list){return list.map((v,i)=>({v,i})).sort((a,b)=>dateValue(b.v)-dateValue(a.v)||a.i-b.i).map(x=>x.v);}
 function catalogVideos(data){return [...new Map(data.videos.filter(v=>/^[\w-]{11}$/.test(v.id)&&v.availability!=="removed").map(v=>[v.id,v])).values()];}
 async function load(){const response=await fetch("video-data.json?v="+Date.now(),{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);return response.json();}
-function thumbnail(v){return "https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg";}
+function thumbnail(v){const url="https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg";return v.id==="1HpesVsNsQM"?url+"?refresh=20261231":url;}
 window.HATSUBOSHI_VIDEO_CATALOG=Object.freeze({load,catalogVideos,sortRecent,thumbnail});
 })();
