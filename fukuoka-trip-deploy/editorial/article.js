@@ -81,8 +81,31 @@ function renderLyricsAnalysis(host,article){
  }
  host.append(wrapper);
 }
+function renderPhotoArchive(host,a){
+ const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
+ const safe=(url,domains)=>{try{const u=new URL(url);return u.protocol==='https:'&&domains.includes(u.hostname)?u.href:null;}catch{return null;}};
+ const link=(url,label,domains,cls)=>{const href=safe(url,domains);if(!href)return null;const n=node('a',cls,label);n.href=href;n.target='_blank';n.rel='noopener noreferrer';return n;};
+ const wrapper=node('div','ed-photo-feature');host.closest('.ed-shell')?.classList.add('ed-photo-shell');
+ const section=(title)=>{const s=node('section','ed-photo-section');s.append(node('h2','',title));wrapper.append(s);return s;};
+ const profile=section('プロフィール'),list=node('dl','ed-photo-profile');
+ for(const item of a.profile||[]){const row=node('div','');row.append(node('dt','',item.label),node('dd','',item.value));list.append(row);}profile.append(list);
+ if(a.profileNote)profile.append(node('p','ed-photo-note',a.profileNote));
+ const history=section('活動年表'),timeline=node('ol','ed-photo-timeline');
+ for(const item of a.timeline||[]){const li=node('li','');const t=node('time','',item.date.replaceAll('-','.'));t.dateTime=item.date;const content=node('div','');content.append(node('h3','',item.title),node('p','',item.text));const source=link(item.url,'公式投稿を見る',['x.com'],'ed-photo-source');if(source)content.append(source);li.append(t,content);timeline.append(li);}history.append(timeline);
+ const gallery=section('フォトギャラリー');
+ if(a.galleryNote)gallery.append(node('p','ed-photo-note',a.galleryNote));
+ const insta=node('div','ed-instagram-gallery');
+ for(const item of a.officialInstagram||[]){const href=safe(item.url,['www.instagram.com','instagram.com']);if(!href)continue;const card=node('article','ed-ig-card');const u=new URL(href);if(/^\/p\/[A-Za-z0-9_-]+\/$/.test(u.pathname)){const frame=node('iframe','ed-ig-frame');frame.src=u.origin+u.pathname+'embed/';frame.title=item.label;frame.loading='lazy';frame.referrerPolicy='strict-origin-when-cross-origin';card.append(frame);}const source=link(href,item.label+'（元投稿）',['www.instagram.com','instagram.com'],'ed-photo-source');if(source)card.append(source);insta.append(card);}if(insta.childElementCount)gallery.append(insta);
+ const grid=node('div','ed-photo-grid'),items=(a.gallery||[]).filter(p=>safe(p.src,['pbs.twimg.com'])&&safe(p.url,['x.com']));const dialog=node('dialog','ed-photo-lightbox');dialog.setAttribute('aria-label','写真を拡大');
+ const close=node('button','ed-photo-close','×'),prev=node('button','ed-photo-prev','‹'),next=node('button','ed-photo-next','›'),large=node('img','ed-photo-large'),caption=node('div','ed-photo-caption');for(const [b,title] of [[close,'閉じる'],[prev,'前の写真'],[next,'次の写真']]){b.type='button';b.setAttribute('aria-label',title);}dialog.append(close,prev,large,next,caption);let index=0;
+ const draw=i=>{if(!items.length)return;index=(i+items.length)%items.length;const item=items[index];large.src=item.src;large.alt=item.caption+'の公式写真';caption.replaceChildren(node('span','',item.date+'　'+item.caption+'　'+(index+1)+' / '+items.length));const source=link(item.url,'公式X',['x.com'],'ed-photo-source');if(source)caption.append(source);};
+ items.forEach((item,i)=>{const card=node('figure','ed-photo-card'),b=node('button','ed-photo-zoom'),img=node('img','');b.type='button';b.setAttribute('aria-label',item.date+'の写真を拡大');img.src=item.src;img.alt=item.caption+'の公式写真';img.loading='lazy';img.decoding='async';img.addEventListener('error',()=>{img.hidden=true;b.textContent='画像は元投稿で確認できます';},{once:true});b.append(img);b.addEventListener('click',()=>{draw(i);dialog.showModal();});const cap=node('figcaption','');cap.append(node('span','',item.date.replaceAll('-','.')+'　'+item.caption));const source=link(item.url,'公式X',['x.com'],'ed-photo-source');if(source)cap.append(source);if(item.position)cap.append(node('small','', '写真位置（提供者注記）：'+item.position));card.append(b,cap);grid.append(card);});
+ close.addEventListener('click',()=>dialog.close());prev.addEventListener('click',()=>draw(index-1));next.addEventListener('click',()=>draw(index+1));dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')draw(index-1);if(e.key==='ArrowRight')draw(index+1);});gallery.append(grid,dialog);
+ const movie=section('保存写真・映像');const archive=link(a.archiveUrl,a.archiveLabel||'アーカイブを見る',[new URL(a.archiveUrl).hostname],'ed-photo-archive-link');if(archive)movie.append(archive);movie.append(node('p','ed-photo-note','提供写真と保存映像を本人限定ページで閲覧できます。'));
+ host.append(wrapper);
+}
 const getJson=async path=>{const response=await fetch(path,{cache:'no-cache'});if(!response.ok)throw Error('HTTP '+response.status);return response.json();};
-Promise.all([getJson('editorial/articles.json?v=20261230-16'),getJson('content-tags.json')]).then(([data,taxonomy])=>{
+Promise.all([getJson('editorial/articles.json?v=20261231-1'),getJson('content-tags.json')]).then(([data,taxonomy])=>{
  const a=Array.isArray(data.articles)&&data.articles.find(x=>x.id===id);
  if(!a){status.textContent='記事が見つかりません。';return;}
  status.remove();const fallback=document.getElementById('articleStaticFallback');if(fallback)fallback.remove();document.title=a.title+'｜初星学園プロデューサー手帳';
@@ -110,7 +133,7 @@ Promise.all([getJson('editorial/articles.json?v=20261230-16'),getJson('content-t
    }
    if(region.childElementCount)root.append(region);
  }
- if(a.format==='cast-age' && Array.isArray(a.people)){renderCastAge(root,a);}else if(a.format==='lyrics-analysis' && Array.isArray(a.sections)){renderLyricsAnalysis(root,a);}else{const body=document.createElement('div');body.className='ed-body';body.textContent=a.body||'本文は準備中です。';root.append(body);}
+ if(a.format==='cast-age' && Array.isArray(a.people)){renderCastAge(root,a);}else if(a.format==='lyrics-analysis' && Array.isArray(a.sections)){renderLyricsAnalysis(root,a);}else if(a.format==='photo-archive'){renderPhotoArchive(root,a);}else{const body=document.createElement('div');body.className='ed-body';body.textContent=a.body||'本文は準備中です。';root.append(body);}
  if(Array.isArray(a.sources)&&a.sources.length){
   const section=document.createElement('section');section.className='ed-sources';section.setAttribute('aria-label','出典と検証状況');
   const title=document.createElement('h2');title.textContent='出典・参考資料';section.append(title);

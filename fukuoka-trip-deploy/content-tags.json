@@ -75,6 +75,14 @@
       "aliases": [
         "雑談"
       ]
+    },
+    {
+      "id": "topic-maid-cafe",
+      "dimension": "topic",
+      "label": "メイドカフェ",
+      "aliases": [
+        "あっとほぉーむカフェ"
+      ]
     }
   ]
 }

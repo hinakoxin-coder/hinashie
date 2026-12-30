@@ -2,6 +2,719 @@
   "schemaVersion": 1,
   "articles": [
     {
+      "id": "rokujo-cafe-archive",
+      "title": "まぼろしのメイド、ろくじょう。",
+      "summary": "あっとほぉーむカフェにいた「ろくじょう」さんとは？ 2020年から2022年の公式投稿と写真を振り返るファン特集。",
+      "category": "feature",
+      "categoryLabel": "特集",
+      "publishedAt": "2026-12-31",
+      "tagIds": [
+        "topic-maid-cafe"
+      ],
+      "body": "2020年から2022年にかけて、あっとほぉーむカフェの公式SNSで紹介された「ろくじょう」さん。公開されたお給仕の思い出を、写真とともに振り返ります。",
+      "sources": [
+        {
+          "label": "2020-02-06｜初お給仕（本店7階）",
+          "url": "https://x.com/athome_cafe/status/1225287005782695936",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "新人として初お給仕を告知。平安時代から転生したというお屋敷での設定を紹介。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2020-02-10｜開店告知（本店7階）",
+          "url": "https://x.com/athome_cafe/status/1226691341813346305",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "開店メンバーに掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2020-02-13｜開店告知（本店7階）",
+          "url": "https://x.com/athome_cafe/status/1227779930928246784",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "バレンタインキャンペーンの開店メンバーに新人として掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2020-02-15｜開店告知（本店5階）",
+          "url": "https://x.com/athome_cafe/status/1228491552214769664",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "ありなフェア初日の開店メンバーに新人として掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2020-02-17｜開店告知（ドンキ店）",
+          "url": "https://x.com/athome_cafe/status/1229226370959462400",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "開店メンバーとして掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2020-02-22｜開店告知（本店7階）",
+          "url": "https://x.com/athome_cafe/status/1231073799178604544",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "新人として開店メンバーに掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2020-02-27｜コスデー（本店7階相当（第7派出所））",
+          "url": "https://x.com/athome_cafe/status/1232853626885791744",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "ポリスをテーマにした開店メンバーの記録。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2020-02-29｜開店告知（本店5階）",
+          "url": "https://x.com/athome_cafe/status/1233560975715864576",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "新人として開店メンバーに掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2020-03-02｜開店告知（本店7階）",
+          "url": "https://x.com/athome_cafe/status/1234299393991294976",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "開店メンバーとして掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2020-05-23｜個人番組初配信",
+          "url": "https://x.com/athome_cafe/status/1264088772909641728",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "個人名義番組『六畳半神話大系』初配信を公式が放送中と告知。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2020-08-23｜配信告知",
+          "url": "https://x.com/athome_cafe/status/1297362932247023617",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "ニコ生のお試し公開配信を当日15時から予定。ペット用おやつを試食する企画。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2020-10-07｜卒業発表（本店7階）",
+          "url": "https://x.com/athome_cafe/status/1313708472836317185",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "2020年10月6日付で卒業したと10月7日に公式発表。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2021-12-21｜初お給仕（本店4階）",
+          "url": "https://x.com/athome_cafe/status/1473172028060737536",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "新人として再び初お給仕の告知。再加入・異動等の理由は未確認。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2021-12-24｜開店告知（本店4階）",
+          "url": "https://x.com/athome_cafe/status/1474201628853288960",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "クリスマスイブの開店メンバーに掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2021-12-27｜開店告知（本店4階）",
+          "url": "https://x.com/athome_cafe/status/1475287524356812805",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "しゅわ卒業日の開店メンバーに掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-01-02｜開店告知（本店6階）",
+          "url": "https://x.com/athome_cafe/status/1477447070059757568",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "開店メンバーとして掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-01-04｜開店告知（ドンキ店）",
+          "url": "https://x.com/athome_cafe/status/1478187024482193408",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "開店メンバーとして掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-01-08｜開店告知（ドンキ店）",
+          "url": "https://x.com/athome_cafe/status/1479623539800289280",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "開店メンバーとして掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-01-15｜開店告知（本店3階）",
+          "url": "https://x.com/athome_cafe/status/1482155921493037056",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "開店メンバーとして掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-01-18｜コスデー（本店7階）",
+          "url": "https://x.com/athome_cafe/status/1483328415025356800",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "いもうとをテーマにしたコスデー告知の新人メイドとして掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-01-23｜イベント・開店告知（ドンキ店）",
+          "url": "https://x.com/athome_cafe/status/1485062533065379840",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "あいらBDSPお給仕の日の開店メンバーに掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-01-30｜開店告知（本店6階）",
+          "url": "https://x.com/athome_cafe/status/1487591493368164354",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "開店メンバーとして掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-02-05｜イベント・開店告知（ドンキ店）",
+          "url": "https://x.com/athome_cafe/status/1489768726375579650",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "れなちBDSPお給仕の日の開店メンバーとして掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-02-06｜開店告知（ドンキ店）",
+          "url": "https://x.com/athome_cafe/status/1490130142521610240",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "もゆる1周年SPお給仕の開店メンバーに掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-02-13｜開店告知（ACZ店L）",
+          "url": "https://x.com/athome_cafe/status/1492668213267959810",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "開店メンバーとして掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-02-15｜閉店告知（ACZ店L）",
+          "url": "https://x.com/athome_cafe/status/1493566013992239107",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "閉店メンバーとして掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-02-18｜開店告知（ACZ店R）",
+          "url": "https://x.com/athome_cafe/status/1494493853755523072",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "開店メンバーとして掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-02-19｜開店告知（ACZ店L）",
+          "url": "https://x.com/athome_cafe/status/1494841868563419137",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "開店メンバーとして掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-02-20｜開店告知（ACZ店L）",
+          "url": "https://x.com/athome_cafe/status/1495210093444726786",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "開店メンバーとして掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-02-26｜開店告知（ACZ店R）",
+          "url": "https://x.com/athome_cafe/status/1497382183929249797",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "開店メンバーとして掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-02-27｜開店告知（ACZ店R）",
+          "url": "https://x.com/athome_cafe/status/1497749546683699200",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "のんの2周年SPお給仕の開店メンバーに掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-03-03｜閉店告知（ACZ店L）",
+          "url": "https://x.com/athome_cafe/status/1499366521990230019",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "こぐま誕生日の閉店メンバーに掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-03-04｜閉店告知（ACZ店L）",
+          "url": "https://x.com/athome_cafe/status/1499733267385577472",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "閉店メンバーとして掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-03-11｜閉店告知（ACZ店R）",
+          "url": "https://x.com/athome_cafe/status/1502264028047220743",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "閉店メンバーとして掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-03-12｜イベント・閉店告知（ACZ店R）",
+          "url": "https://x.com/athome_cafe/status/1502621316683567108",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "ぴよりんへのお祝いに触れた閉店メンバー記録。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-03-13｜開店告知（ACZ店L）",
+          "url": "https://x.com/athome_cafe/status/1502811225457315842",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "開店メンバーに掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-03-31｜映像公開予告（ACZ店）",
+          "url": "https://x.com/athome_cafe/status/1509523445683425289",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "あいこめSP動画企画Part53の4月2日公開を予告。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-04-01｜閉店告知（ACZ店L）",
+          "url": "https://x.com/athome_cafe/status/1509882249013080064",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "閉店メンバーとして掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-04-02｜映像公開（ACZ店）",
+          "url": "https://x.com/athome_cafe/status/1510248246735560710",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "あいこめSP動画企画Part53を公開。公式YouTubeリンクあり。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-04-03｜閉店告知（ACZ店R）",
+          "url": "https://x.com/athome_cafe/status/1510606769869176835",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "閉店メンバーとして掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-04-10｜閉店告知（ACZ店L）",
+          "url": "https://x.com/athome_cafe/status/1513144594724454403",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "翌日のチャイナコスデー予告を伴う閉店メンバー投稿。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-04-11｜コスデー・閉店告知（ACZ店L）",
+          "url": "https://x.com/athome_cafe/status/1513508678472974336",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "あっと飯店の閉店時メンバーとして掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-04-17｜閉店告知（ACZ店L）",
+          "url": "https://x.com/athome_cafe/status/1515684495797927945",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "閉店メンバーとして掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-04-18｜閉店告知（ACZ店R）",
+          "url": "https://x.com/athome_cafe/status/1516040715914321920",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "閉店メンバーとして掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-04-21｜閉店告知（ACZ店R）",
+          "url": "https://x.com/athome_cafe/status/1517134277456334855",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "閉店メンバーとして掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-04-25｜閉店告知（ACZ店R）",
+          "url": "https://x.com/athome_cafe/status/1518577782317789186",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "閉店メンバーとして掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-04-28｜閉店告知（ACZ店L）",
+          "url": "https://x.com/athome_cafe/status/1519671467390410752",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "閉店メンバーとして掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-05-02｜閉店告知（ACZ店R）",
+          "url": "https://x.com/athome_cafe/status/1521115866284556289",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "閉店メンバーとして掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-05-04｜閉店告知（ACZ店L）",
+          "url": "https://x.com/athome_cafe/status/1521843723075997698",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "閉店メンバーとして掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-05-07｜開店告知（ACZ店L）",
+          "url": "https://x.com/athome_cafe/status/1522747144972959744",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "開店メンバーとして掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-05-09｜閉店告知（ACZ店L）",
+          "url": "https://x.com/athome_cafe/status/1523649910729744392",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "閉店メンバーとして掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-05-12｜コスデー・閉店告知（ACZ店R）",
+          "url": "https://x.com/athome_cafe/status/1524740373440249860",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "アメリカンダイナーコスデーの閉店メンバーとして掲載。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-05-17｜ブロマイド販売（ACZ店）",
+          "url": "https://x.com/athome_cafe/status/1526540557438296069",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "新作ブロマイド『AKIBAカルチャーズZONE店 Vol.2』の販売対象に掲載。5月27日まで。今回確認した販売告知の中で最古。",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "label": "2022-07-06｜卒業発表（ACZ店）",
+          "url": "https://x.com/athome_cafe/status/1544517555716784129",
+          "kind": "primary",
+          "verification": "verified",
+          "note": "7月6日付で卒業したことを公式が発表。",
+          "accessedAt": "2026-12-31"
+        }
+      ],
+      "format": "photo-archive",
+      "thumbnail": {
+        "src": "editorial/images/rokujo-cafe-archive.jpg",
+        "alt": "2022年4月の公式映像企画の写真",
+        "position": "center 40%",
+        "credit": "あっとほぉーむカフェ公式X（2022年4月2日）"
+      },
+      "profile": [
+        {
+          "label": "活動名",
+          "value": "ろくじょう"
+        },
+        {
+          "label": "初お給仕の記録",
+          "value": "2020年2月6日／本店7階"
+        },
+        {
+          "label": "再び初お給仕の告知",
+          "value": "2021年12月21日／本店4階"
+        },
+        {
+          "label": "卒業の記録",
+          "value": "2020年10月6日・2022年7月6日"
+        },
+        {
+          "label": "主な活動記録",
+          "value": "本店・ドンキ店・ACZ店"
+        }
+      ],
+      "profileNote": "同じ活動名の公開記録を整理したものです。2期の関係や卒業・復帰の理由は未確認で、連続在籍期間とは扱いません。",
+      "timeline": [
+        {
+          "date": "2020-02-06",
+          "title": "初お給仕",
+          "text": "新人として初お給仕を告知。平安時代から転生したというお屋敷での設定を紹介。",
+          "url": "https://x.com/athome_cafe/status/1225287005782695936"
+        },
+        {
+          "date": "2020-05-23",
+          "title": "個人番組初配信",
+          "text": "個人名義番組『六畳半神話大系』初配信を公式が放送中と告知。",
+          "url": "https://x.com/athome_cafe/status/1264088772909641728"
+        },
+        {
+          "date": "2020-08-23",
+          "title": "配信告知",
+          "text": "ニコ生のお試し公開配信を当日15時から予定。ペット用おやつを試食する企画。",
+          "url": "https://x.com/athome_cafe/status/1297362932247023617"
+        },
+        {
+          "date": "2020-10-07",
+          "title": "卒業発表",
+          "text": "2020年10月6日付で卒業したと10月7日に公式発表。",
+          "url": "https://x.com/athome_cafe/status/1313708472836317185"
+        },
+        {
+          "date": "2021-12-21",
+          "title": "初お給仕",
+          "text": "新人として再び初お給仕の告知。再加入・異動等の理由は未確認。",
+          "url": "https://x.com/athome_cafe/status/1473172028060737536"
+        },
+        {
+          "date": "2022-02-13",
+          "title": "開店告知",
+          "text": "開店メンバーとして掲載。",
+          "url": "https://x.com/athome_cafe/status/1492668213267959810"
+        },
+        {
+          "date": "2022-04-02",
+          "title": "映像公開",
+          "text": "あいこめSP動画企画Part53を公開。公式YouTubeリンクあり。",
+          "url": "https://x.com/athome_cafe/status/1510248246735560710"
+        },
+        {
+          "date": "2022-04-11",
+          "title": "コスデー・閉店告知",
+          "text": "あっと飯店の閉店時メンバーとして掲載。",
+          "url": "https://x.com/athome_cafe/status/1513508678472974336"
+        },
+        {
+          "date": "2022-05-12",
+          "title": "コスデー・閉店告知",
+          "text": "アメリカンダイナーコスデーの閉店メンバーとして掲載。",
+          "url": "https://x.com/athome_cafe/status/1524740373440249860"
+        },
+        {
+          "date": "2022-05-17",
+          "title": "ブロマイド販売",
+          "text": "新作ブロマイド『AKIBAカルチャーズZONE店 Vol.2』の販売対象に掲載。5月27日まで。今回確認した販売告知の中で最古。",
+          "url": "https://x.com/athome_cafe/status/1526540557438296069"
+        },
+        {
+          "date": "2022-07-06",
+          "title": "卒業発表",
+          "text": "7月6日付で卒業したことを公式が発表。",
+          "url": "https://x.com/athome_cafe/status/1544517555716784129"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "https://pbs.twimg.com/media/EQEYCVOU4AAgbqe.jpg",
+          "url": "https://x.com/athome_cafe/status/1225287005782695936",
+          "date": "2020-02-06",
+          "caption": "本店7階",
+          "position": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/EQYVRPCU0AIsmsl.jpg",
+          "url": "https://x.com/athome_cafe/status/1226691341813346305",
+          "date": "2020-02-10",
+          "caption": "本店7階",
+          "position": "真ん中上段ろくじょうさん"
+        },
+        {
+          "src": "https://pbs.twimg.com/media/EQnzVfYUYAAAb52.jpg",
+          "url": "https://x.com/athome_cafe/status/1227779930928246784",
+          "date": "2020-02-13",
+          "caption": "本店7階",
+          "position": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/ERWnF3UU0AAHqqe.jpg",
+          "url": "https://x.com/athome_cafe/status/1231073799178604544",
+          "date": "2020-02-22",
+          "caption": "本店7階",
+          "position": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/ERv51StUwAArWwx.jpg",
+          "url": "https://x.com/athome_cafe/status/1232853626885791744",
+          "date": "2020-02-27",
+          "caption": "本店7階相当（第7派出所）",
+          "position": "ろくじょうさん一番左"
+        },
+        {
+          "src": "https://pbs.twimg.com/media/ESEcv5CU8AA3jLw.jpg",
+          "url": "https://x.com/athome_cafe/status/1234299393991294976",
+          "date": "2020-03-02",
+          "caption": "本店7階",
+          "position": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/FHHCJUvaMAEiwtm.jpg",
+          "url": "https://x.com/athome_cafe/status/1473172028060737536",
+          "date": "2021-12-21",
+          "caption": "本店4階",
+          "position": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/FJGs9MnVkAI--dG.jpg",
+          "url": "https://x.com/athome_cafe/status/1482155921493037056",
+          "date": "2022-01-15",
+          "caption": "本店3階",
+          "position": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/FJXXVRaUYAA2Kw0.jpg",
+          "url": "https://x.com/athome_cafe/status/1483328415025356800",
+          "date": "2022-01-18",
+          "caption": "本店7階",
+          "position": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/FJwAfnhaMAAk6fm.jpg",
+          "url": "https://x.com/athome_cafe/status/1485062533065379840",
+          "date": "2022-01-23",
+          "caption": "ドンキ店",
+          "position": "ろくじょうさん上段一番右"
+        },
+        {
+          "src": "https://pbs.twimg.com/media/FNkdKw4aQAEvbCb.jpg",
+          "url": "https://x.com/athome_cafe/status/1502264028047220743",
+          "date": "2022-03-11",
+          "caption": "ACZ店R",
+          "position": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/FNsO18PaIAAr82o.jpg",
+          "url": "https://x.com/athome_cafe/status/1502811225457315842",
+          "date": "2022-03-13",
+          "caption": "ACZ店L",
+          "position": "ろくじょうさん一番左"
+        },
+        {
+          "src": "https://pbs.twimg.com/media/FPQt5tqacAcHyff.jpg",
+          "url": "https://x.com/athome_cafe/status/1509882249013080064",
+          "date": "2022-04-01",
+          "caption": "ACZ店L",
+          "position": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/FPVz8zcUYAEE-JT.jpg",
+          "url": "https://x.com/athome_cafe/status/1510248246735560710",
+          "date": "2022-04-02",
+          "caption": "ACZ店",
+          "position": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/FPVz8zaVUAY1YSH.jpg",
+          "url": "https://x.com/athome_cafe/status/1510248246735560710",
+          "date": "2022-04-02",
+          "caption": "ACZ店",
+          "position": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/FPVz8zhVgAckMct.jpg",
+          "url": "https://x.com/athome_cafe/status/1510248246735560710",
+          "date": "2022-04-02",
+          "caption": "ACZ店",
+          "position": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/FPVz8z5VgAQ0Jjw.jpg",
+          "url": "https://x.com/athome_cafe/status/1510248246735560710",
+          "date": "2022-04-02",
+          "caption": "ACZ店",
+          "position": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/FRMScVGacAAyUva.jpg",
+          "url": "https://x.com/athome_cafe/status/1518577782317789186",
+          "date": "2022-04-25",
+          "caption": "ACZ店R",
+          "position": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/FRb1JPuacAYTDZq.jpg",
+          "url": "https://x.com/athome_cafe/status/1519671467390410752",
+          "date": "2022-04-28",
+          "caption": "ACZ店L",
+          "position": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/FRwW0RjaIAIaC7q.jpg",
+          "url": "https://x.com/athome_cafe/status/1521115866284556289",
+          "date": "2022-05-02",
+          "caption": "ACZ店R",
+          "position": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/FSUXg-_akAAZ50O.jpg",
+          "url": "https://x.com/athome_cafe/status/1523649910729744392",
+          "date": "2022-05-09",
+          "caption": "ACZ店L",
+          "position": ""
+        },
+        {
+          "src": "https://pbs.twimg.com/media/FSj3SPBakAAt9vH.jpg",
+          "url": "https://x.com/athome_cafe/status/1524740373440249860",
+          "date": "2022-05-12",
+          "caption": "ACZ店R",
+          "position": ""
+        }
+      ],
+      "officialInstagram": [
+        {
+          "url": "https://www.instagram.com/p/CahShrGlk7h/",
+          "label": "2022.02.28 公式Instagram"
+        },
+        {
+          "url": "https://www.instagram.com/p/CcIRgs7pUzl/",
+          "label": "2022.04.09 公式Instagram"
+        }
+      ],
+      "archiveUrl": "https://rokujo-memories-archive.yugiyunu1231.chatgpt.site",
+      "archiveLabel": "保存した写真・動画を見る（本人限定）",
+      "galleryNote": "公式Xの公開画像を表示しています。Instagramの提供写真8枚と提供動画は本人限定版に収録しています。"
+    },
+    {
       "id": "gakumas-cast-age-2026",
       "title": "学マス声優 年齢・学年データベース",
       "summary": "キャスト14名の生年月日から現在の年齢を自動計算。学年別・年齢順の切り替えや、情報の確度別の絞り込みに対応。",
