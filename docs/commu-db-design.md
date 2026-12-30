@@ -257,3 +257,8 @@ YouTube Data APIで743投稿（743件の詳細解決）を取得。短編やコ�
 - 独立録画は alignment="recording_seconds", recordingId, recordingLabel, offset=0 を指定。実録画長を取得し、YouTubeの秒数へ誤変換せず、従来の episode.recording と profile-facts.json へ登録。話者・順序・属性の根拠参照を検査。既登録の別録画、および変更された同一根拠は無断上書きしない。同じ登録を2回実行しても重複しない。現行データモデルは1コミュまとめ動画につき独立録画1件なので、別話追加は別途複数録画対応が必要。
 - 例：許可済み録画のファイルを用意し、公開フォルダ外の manifest.json に {"jobs":[{"youtubeUrl":"https://www.youtube.com/watch?v=登録済み動画ID","file":"D:/Drive/recording.mp4","alignment":"recording_seconds","recordingId":"episode-1","recordingLabel":"第1話","offset":0}]}。python scripts/commu_batch.py manifest.json --cache D:/private/commu-cache。初回はOCRのみ、reviewFileを必要に応じて追加し、ローカルモデル名（model）を設定して再実行、確認後 --apply。YouTubeまとめ動画と同一時刻の録画なら alignment="same_video_seconds" と実測offsetを指定する。
 - 保存済み「楽しく悩もう」20件・人物8項目を別の一時DBで新インポーターに2回投入し、出典リンク、独立時刻、重複なしを実測。再OCRは実施していない。旧データは変更しない。新規の未検証録画は未取得（提供されたDriveフォルダは既存録画1件のみ）。直接YouTube取得、新規動画の精度、Ollamaの意味抽出実行は未実証。
+
+## v30 STEP3 未検証時間帯の選択処理（2026-12-30）
+- 指定された海奏ララバイまとめ動画 `-RXnJy-lTLQ` の直接取得を試した。証明書検証を無効化せずシステム信頼ストアを利用（yt-dlp no-certifi）。メタデータは取得できたが映像取得はHTTP 403。通常ブラウザーでも2:00で読み込みが止まり、実映像を確認できなかった。Geminiの503とは別問題。認証・制限の迂回はしない。実動画120秒以降の検証・公開更新は未達。
+- FFmpegの既定縦長スキャナーに --start / --end と、キューの startSec / endSec を追加。絶対録画時刻を維持し、処理済み区間を再走査しない。区間・モデルの異なるOCRキャッシュは混同しない。独自テキストの8秒合成動画で2〜6秒の区間を実走査し、2.00〜3.75、4.00〜5.75の二候補のみ抽出した。これは範囲処理の試験であり、ララバイの実際の精度試験ではない。
+- 許可済みの元動画と同じ時刻の録画を使う場合は manifest に file、alignment="same_video_seconds"、startSec=120 を指定。別話を切り出した録画なら recording_seconds と録画内時刻を使う。横長・レターボックスや別レイアウトの自動判定は未検証。

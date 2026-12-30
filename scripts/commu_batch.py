@@ -45,11 +45,15 @@ def run_queue(root, jobs, cache, apply=False, scan_fn=None, summarize_fn=summari
             if any(regions):
                 for rect in regions:
                     if rect is None or len(rect)!=4 or not (0<=rect[0]<rect[2]<=1 and 0<=rect[1]<rect[3]<=1):raise ValueError("Invalid region")
-            elif job.get("seconds",0):raise ValueError("Default layout scans the full recording")
+            elif job.get("seconds",0):raise ValueError("Use startSec/endSec for default layout")
+            start,end=job.get("startSec",0),job.get("endSec")
+            if type(start) not in (int,float) or not math.isfinite(start) or start<0 or (end is not None and (type(end) not in (int,float) or not math.isfinite(end) or end<=start)):raise ValueError("Invalid scan window")
+            if (start or end is not None) and (all(regions) or scan_fn is not None):raise ValueError("Window support requires default layout scanner")
             backend=job.get("ocrBackend","rapid")
             if backend not in ("rapid","tesseract"):raise ValueError("Unknown OCR backend")
             # Prior successful v4 cache retained for explicitly supplied regions.
             key=stable(digest,regions,job.get("seconds",0),"ocr-v4",backend,job.get("playerLabel")) if all(regions) else stable(digest,"portrait-v1","ocr-v5",backend,job.get("playerLabel"))
+            if start or end is not None:key=stable(key,start,end)
             ocr_path=cache/(key+".ocr.json")
             if not ocr_path.exists():
                 if job.get("ocrCheckpoint"):
@@ -65,7 +69,7 @@ def run_queue(root, jobs, cache, apply=False, scan_fn=None, summarize_fn=summari
                 else:
                     from commu_ffmpeg import scan_report
                     scan=scan_report(path,backend_name=backend,player_label=job.get("playerLabel"),
-                                     review_dir=cache/(key+".review-frames"),people=list(get_people(root).values()))
+                                     review_dir=cache/(key+".review-frames"),people=list(get_people(root).values()),start=start,end=end)
                 if not isinstance(scan.get("candidates"),list):raise ValueError("Invalid OCR output")
                 write(ocr_path,scan)
             scan=read(ocr_path,{})

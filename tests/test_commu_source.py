@@ -1,4 +1,5 @@
 import json
+from unittest.mock import patch
 from pathlib import Path
 import sys,tempfile,unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
@@ -75,3 +76,17 @@ class SourceTest(unittest.TestCase):
             report=ingest.summarize(root,scan_data,VID,"test",root/"summary.json",chat=lambda *args:self.fail("held row must not reach model"))
             self.assertEqual(report["held"],["t-0"])
             self.assertEqual(report["turns"],[])
+
+    def test_window_cache_separation(self):
+        with tempfile.TemporaryDirectory() as p:
+            root=Path(p);fixture(root);file=root/"input.mp4";file.write_bytes(b"recording")
+            job={"youtubeUrl":"https://youtu.be/"+VID,"file":str(file),"alignment":"same_video_seconds"}
+            with patch("commu_ffmpeg.scan_report",return_value={"candidates":[]}) as scanner:
+                jobs=[dict(job,startSec=20,endSec=40),dict(job,startSec=20,endSec=40),dict(job,startSec=40),dict(job,startSec=40,endSec=20)]
+                reports=batch.run_queue(root,jobs,root/"cache")
+                self.assertEqual(scanner.call_count,2)
+                self.assertEqual(scanner.call_args_list[0].kwargs["start"],20)
+                self.assertEqual(scanner.call_args_list[0].kwargs["end"],40)
+                self.assertEqual(reports[0]["cacheKey"],reports[1]["cacheKey"])
+                self.assertNotEqual(reports[0]["cacheKey"],reports[2]["cacheKey"])
+                self.assertEqual(reports[3]["status"],"needs_attention")

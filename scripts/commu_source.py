@@ -54,7 +54,7 @@ def resolve(job,cache,runner=subprocess.run,probe_fn=probe):
         _,audio=probe_fn(final)
         if audio:raise ValueError("Cached download contains audio")
         return final
-    cmd=[sys.executable,"-m","yt_dlp","--ignore-config","--no-playlist","--no-cookies","--no-cookies-from-browser",
+    cmd=[sys.executable,"-m","yt_dlp","--ignore-config","--compat-options","no-certifi","--no-playlist","--no-cookies","--no-cookies-from-browser",
          "--no-cache-dir","--no-progress","--no-mtime","--retries","2","--fragment-retries","2","--socket-timeout","15",
          "--format","bv[ext=mp4][acodec=none]","--output",str(final),"--continue",
          "--","https://www.youtube.com/watch?v="+vid]

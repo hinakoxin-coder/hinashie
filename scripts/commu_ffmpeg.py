@@ -1,5 +1,5 @@
 """Headless, local screen OCR of a portrait recording, with no external API."""
-import argparse, io, json, os, subprocess
+import argparse, io, json, math, os, subprocess
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
@@ -15,13 +15,18 @@ def mask(img, size):
 def overlap(a,b):
     return np.count_nonzero(a&b)/max(1,np.count_nonzero(a))
 
-def scan(video, fps=4):
+def scan(video, fps=4, start=0, end=None):
+    if not 1<=fps<=12 or not math.isfinite(start) or start<0 or (end is not None and (not math.isfinite(end) or end<=start)):raise ValueError("Invalid scan window")
     # Both regions are relative to the portrait display; no identity or dialogue assumptions.
     meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height','-of','json',str(video)]))['streams'][0]
     w,h=meta['width'],meta['height']
     x,y=int(w*.055)//2*2,int(h*.710)//2*2
     cw,ch=int(w*.89)//2*2,int(h*.175)//2*2
-    cmd=['ffmpeg','-v','error','-threads','2','-i',str(video),'-an','-vf',f'fps={fps},crop={cw}:{ch}:{x}:{y},format=gray','-f','rawvideo','-']
+    cmd=['ffmpeg','-v','error','-threads','2']
+    if start:cmd+=['-ss',str(start)]
+    cmd+=['-i',str(video)]
+    if end is not None:cmd+=['-t',str(end-start)]
+    cmd+=['-an','-vf',f'fps={fps},crop={cw}:{ch}:{x}:{y},format=gray','-f','rawvideo','-']
     proc=subprocess.Popen(cmd,stdout=subprocess.PIPE)
     samples=[]; prev=None; current=None; pending=None
     def box(im,a,b,c,d):return im.crop((int(cw*a),int(ch*b),int(cw*c),int(ch*d)))
@@ -34,7 +39,7 @@ def scan(video, fps=4):
             name=box(im,.025,.005,.37,.18)
             body=box(im,.045,.30,.97,.96)
             m=mask(body,(512,96)); n=mask(name,(256,40))
-            t=i/fps;i+=1
+            t=round(start+i/fps,3);i+=1
             if m.sum()<65 or n.sum()<12:
                 if current and t-current[1]>=.75:
                     samples.append(current);current=prev=pending=None
@@ -70,11 +75,11 @@ def ocr(sample):
         return result
     return dict(startSec=a,sampleSec=b,nameOptions=opts(name,7),bodyOptions=opts(body,6))
 
-def scan_report(video,fps=4,backend_name='rapid',player_label=None,model=None,frames=None,review_dir=None,people=None):
-    samples=scan(video,fps)
+def scan_report(video,fps=4,backend_name='rapid',player_label=None,model=None,frames=None,review_dir=None,people=None,start=0,end=None):
+    samples=scan(video,fps,start,end)
     if frames:
         frames.mkdir(parents=True,exist_ok=True)
-        for i,(start,end,n,b) in enumerate(samples):
+        for i,(_a,_b,n,b) in enumerate(samples):
             im=Image.new('L',(b.width,n.height+b.height),255);im.paste(n);im.paste(b,(0,n.height));im.save(frames/f'{i:03d}.png')
     os.environ.setdefault('OMP_THREAD_LIMIT','1')
     if people is None:
@@ -95,7 +100,7 @@ def scan_report(video,fps=4,backend_name='rapid',player_label=None,model=None,fr
         reconcile(rows,people)
         backend={'name':'tesseract'}
     data=dict(schemaVersion=1,source='local_video',status='needs_review',privateTextIncluded=True,candidates=rows,backend=backend,
-              reviewCount=sum(bool(r.get('requiresReview')) for r in rows))
+              reviewCount=sum(bool(r.get('requiresReview')) for r in rows),window={"startSec":start,"endSec":end})
     if review_dir:
         review_dir.mkdir(parents=True,exist_ok=True)
         for i,((start,end,n,b),r) in enumerate(zip(samples,rows)):
@@ -108,6 +113,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('video',type=Path);p.add_argument('out',type=Path)
     p.add_argument('--fps',type=int,default=4);p.add_argument('--frames',type=Path)
+    p.add_argument('--start',type=float,default=0);p.add_argument('--end',type=float)
     p.add_argument('--backend',choices=['rapid','tesseract'],default='rapid')
     p.add_argument('--player-label')
     p.add_argument('--model',type=Path,help='Optional compatible local PP-OCRv6 medium model')
@@ -118,7 +124,7 @@ def main():
     for dest in (a.frames,a.review_dir):
         if dest and 'fukuoka-trip-deploy' in dest.resolve().parts:p.error('Private crops must stay outside publication directory')
     if a.transcript and any(a.out.with_suffix(ext).exists() for ext in ('.txt','.csv','.json')):p.error('Transcript already exists')
-    data=scan_report(a.video,a.fps,a.backend,a.player_label,a.model,a.frames,a.review_dir)
+    data=scan_report(a.video,a.fps,a.backend,a.player_label,a.model,a.frames,a.review_dir,start=a.start,end=a.end)
     rows=data['candidates']
     a.out.parent.mkdir(parents=True,exist_ok=True)
     if a.transcript:
