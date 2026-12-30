@@ -420,7 +420,8 @@
       "tagSource": "manual",
       "chapters": [],
       "category": "イベント・舞台裏",
-      "firstSeenAt": "2026-12-30"
+      "publishedDate": "2026-12-30",
+      "publishedDateSource": "user-provided"
     },
     {
       "id": "Lyh1lb1dNCU",
@@ -435,7 +436,8 @@
       "tagSource": "manual",
       "chapters": [],
       "category": "イベント・舞台裏",
-      "firstSeenAt": "2026-12-30"
+      "publishedDate": "2026-12-30",
+      "publishedDateSource": "user-provided"
     }
   ]
 }
