@@ -1,4 +1,5 @@
 window.LIVE_VIEWING_VIDEOS=Object.freeze({
+ gakuen_gkmas_musicfestival_day2:'ceR6xE6y94g',
  gakuen_debut_uijin_addition_day:'YQiOrE2MAkM',
  gakuen_debut_uijin_addition_night:'f5KaLYjScPA',
  gakuen_2ndperiod_day1:'1UKXHgqxMww',
