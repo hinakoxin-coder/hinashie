@@ -422,8 +422,22 @@ test("unlocked reader shows only exact dialogue, separate analysis and persisten
  const app=opened.app;
  assert.deepEqual(cls(app,"reader-turn-text").map(x=>x.textContent),texts);
  assert.equal(cls(app,"reader-turn").length,48);
- assert.ok(cls(app,"dialogue-fact").length>=4);
- assert.equal(cls(cls(app,"dialogue-list")[0],"dialogue-fact").length,0);
+ const list=cls(app,"dialogue-list")[0],points=cls(list,"dialogue-point");
+ assert.equal(points.length,5);
+ for(const p of ep.recording.commentaryPoints){
+   const card=points.find(x=>x.id==="point-episode-1-"+p.id);
+   const end=p.evidenceRefs.at(-1).id;
+   assert.ok(list.children.indexOf(card)>list.children.findIndex(x=>x.id==="recording-"+end));
+   assert.equal(cls(card,"point-body")[0].textContent,p.body);
+   assert.equal(cls(card,"reader-turn-text").length,0);
+   assert.ok(cls(card,"point-facet").every(x=>x.href.includes("character=")));
+   assert.equal(cls(card,"reader-ref").length,p.evidenceRefs.length);
+ }
+ assert.ok(cls(app,"reader-turn").every(x=>!cls(x,"dialogue-point").length));
+ const search=cls(app,"reader-search")[0];
+ search.value="理想の休み方";search.listeners.input();
+ assert.ok(cls(list,"dialogue-point").some(p=>p.id==="point-episode-1-nap-friends"));
+ assert.ok(list.children.some(x=>x.id==="recording-turn-000021"));
  assert.ok(!app.walk().some(e=>e.type==="file"));
  assert.ok(cls(app,"reader-turn").every(x=>x.walk().every(e=>!e.href?.includes("&t="))));
  const again=await render("?commu="+ep.id,fixtures,{storage});

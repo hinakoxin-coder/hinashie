@@ -127,6 +127,25 @@
         raw:{verification:"candidate",sourceSignals:{wording:"screen_only"}},curated:true};
     });
   }
+  // Interpretive paragraphs are distinct from atomic profile facts and screen text.
+  // Stale or unknown citations suppress the point instead of guessing its location.
+  function recordingPoints(ep,meta,people,recordingId){
+    const rec=recordingList(ep).find(r=>r.id===recordingId);
+    if(!rec||!Array.isArray(rec.commentaryPoints))return [];
+    const known=byId(people.characters),rows=recordingRows(ep,meta,people,recordingId);
+    const byTurn=new Map(rec.turns.map((t,i)=>[t.id,rows[i]])),seen=new Set();
+    return rec.commentaryPoints.flatMap(p=>{
+      if(!validId(p.id)||seen.has(p.id)||!nonempty(p.title)||!nonempty(p.body)||
+        !["reported","observed","interpretation"].includes(p.basis)||!Array.isArray(p.facets)||!p.facets.length||
+        p.facets.some(f=>!known.has(f.characterId)||!profileSections.some(s=>s.id===f.section)||!nonempty(f.label))||
+        !Array.isArray(p.evidenceRefs)||!p.evidenceRefs.length)return [];
+      const refs=p.evidenceRefs.map(ref=>byTurn.get(ref.id)?.fingerprint===ref.fingerprint?byTurn.get(ref.id):null);
+      if(!refs.every(Boolean)||new Set(refs.map(r=>r.id)).size!==refs.length)return [];
+      seen.add(p.id);
+      refs.sort((a,b)=>rows.indexOf(a)-rows.indexOf(b));
+      return [{...p,anchor:"point-"+recordingId+"-"+p.id,refs}];
+    });
+  }
   function filterEpisodes(catalog, people, episodes, query="",categoryIds=[],characterIds=[]){
     const q=normalize(query), names=byId(people.characters), details=byId(episodes);
     return catalog.episodes.filter(e=>{
@@ -553,5 +572,5 @@
     }
     return [...forms.values()].sort((a,b)=>a.from.localeCompare(b.from)||a.to.localeCompare(b.to)||a.form.localeCompare(b.form));
   }
-  return Object.freeze({recordingList,partProgress,recordingRows,commuOwner,commuBrowseEntries,profileSections,profileFacts,chronology,chronological,conversationRows,readerSections,correctObservation,pairDirectory,pairPerspective,addressEntries,world,worldLabel,chapterOrder,isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
+  return Object.freeze({recordingList,partProgress,recordingRows,recordingPoints,commuOwner,commuBrowseEntries,profileSections,profileFacts,chronology,chronological,conversationRows,readerSections,correctObservation,pairDirectory,pairPerspective,addressEntries,world,worldLabel,chapterOrder,isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
 });

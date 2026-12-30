@@ -28,7 +28,7 @@
   }
   const eligible=v=>v.commuEligible===true||(v.commuEligible==null&&catalog?.categories.some(c=>c.id===v.category)&&!v.possibleClip&&!/切り抜き|shorts|ショート|パロディ|名場面|反応集|ホーム会話/i.test(v.title??"")&&(v.durationSeconds==null||v.durationSeconds>=90)&&v.availability==="public");
   const link=(label,url,css="commu-link",external=false)=>{const a=$("a",css,label);a.href=url;if(external){a.target="_blank";a.rel="noopener noreferrer";}return a;};
-  const fetchJSON=async path=>{const r=await fetch(path+"?v=36",{cache:"no-cache"});if(!r.ok)throw Error("HTTP "+r.status+" – "+path);return r.json();};
+  const fetchJSON=async path=>{const r=await fetch(path+"?v=37",{cache:"no-cache"});if(!r.ok)throw Error("HTTP "+r.status+" – "+path);return r.json();};
   const para=(text,cls="")=>$("p",cls,text);
   const tags=items=>add($("div","commu-tags"),...items.map(t=>$("span","commu-tag",t)));
   const note=text=>para(text,"commu-note");
@@ -116,9 +116,10 @@
     const recordings=M.recordingList(ep).sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}));
     // Source rows remain available for citations, but their summaries never enter
     // the dialogue list. Only decrypted screen text or explicitly saved excerpts.
-    const allRows=[],dialogue=[],unlockedIds=new Set();
+    const allRows=[],dialogue=[],points=[],unlockedIds=new Set();
     for(const rec of recordings){
       const rows=M.recordingRows(ep,item,people,rec.id);
+      points.push(...M.recordingPoints(ep,item,people,rec.id));
       const opened=await unlockDialogue(ep,rec);
       if(opened?.turns)unlockedIds.add(rec.id);
       rows.forEach((r,i)=>{
@@ -131,17 +132,13 @@
     const full=unlockedIds.size===recordings.length;
     const progress=M.partProgress(item,ep);
     const rowOrder=new Map(allRows.map((r,i)=>[r.id,i]));
-    const rowById=new Map(allRows.map(r=>[r.id,r]));
-    const facts=profileData.entries.flatMap(f=>{
-      const refs=f.evidenceRefs?.map(ref=>rowById.get(ref.id)?.fingerprint===ref.fingerprint?rowById.get(ref.id):null);
-      return refs?.length&&refs.every(Boolean)?[{...f,refs}]:[];
-    }).sort((a,b)=>Math.min(...a.refs.map(r=>rowOrder.get(r.id)))-Math.min(...b.refs.map(r=>rowOrder.get(r.id))));
+    points.sort((a,b)=>rowOrder.get(a.refs.at(-1).id)-rowOrder.get(b.refs.at(-1).id));
     const header=add($("header","reader-header dialogue-header"),commuBack(item.sourceVideoId,item.category),
       $("h1","reader-title",item.title),meta(badge(categoryName(item.category)),badge(full?"画面セリフ":"セリフ抜粋・未表示","partial"),
         ep.source.kind==="recording"?note("出典：提供録画"):link("元動画 ↗",M.videoUrl(item.sourceVideoId),"commu-source-link",true)),
       episodeProgress(progress,ep.id,null,true),
       add($("div","commu-tags"),...item.characterIds.filter(id=>personMap.has(id)).map(personChip)),
-      add($("nav","dialogue-nav"),link("セリフ","#dialogue-list"),link("考察ポイント","#dialogue-analysis")));
+      add($("nav","dialogue-nav"),link("セリフ","#dialogue-list"),link("考察ポイント",points.length?"#"+points[0].anchor:"#dialogue-list")));
     const search=$("input","commu-search reader-search");search.type="search";search.placeholder="セリフ・人物を検索";search.setAttribute("aria-label","セリフ検索");
     search.value=window.history?.state?.shelf?.query||"";remember=()=>({query:search.value});
     const count=$("span","reader-counter"),list=$("div","reader-scene dialogue-list");
@@ -150,29 +147,60 @@
       add($("div","reader-turn-body"),add($("div","reader-speaker"),speakerChip(r.speakerId,r.speakerName),
         r.excerpt?badge("抜粋","partial"):null,r.level==="high"?badge("話者・判読保留","partial"):null),
         para(r.text,"reader-turn-text")));
+    const visibleIds=new Set(dialogue.map(r=>r.id));
+    const citedIds=new Set(points.flatMap(p=>p.refs.map(r=>r.id)));
+    function pointCard(p){
+      const first=p.refs[0],last=p.refs.at(-1);
+      const available=p.refs.filter(r=>visibleIds.has(r.id));
+      const range=M.time(first.startSec)+" – "+M.time(last.endSec);
+      const chips=p.facets.map(f=>add(link("",M.characterUrl(f.characterId),"point-facet"),$("strong","",name(f.characterId)),
+        $("span","",M.profileSections.find(s=>s.id===f.section)?.label+" / "+f.label)));
+      return add(Object.assign($("aside","dialogue-point"),{id:p.anchor}),
+        add($("div","point-heading"),$("span","point-label","POINT"),$("span","point-basis",p.basis==="interpretation"?"考察":p.basis==="observed"?"描写から分かること":"発言から分かること")),
+        $("h3","point-title",p.title),
+        add($("div","point-facets"),...chips),
+        para(p.body,"point-body"),
+        add($("div","point-sources"),$("span","point-source-label","根拠セリフ"),
+          available.length?link(range,"#"+available[0].anchor,"point-range"):note(range+"（原文未表示）"),
+          $("span","point-source-count",p.refs.length+"件"+(available.length!==p.refs.length?"・表示 "+available.length+"件":""))),
+        available.length?add($("details","point-detail"),$("summary","","根拠の発言へ移動"),add($("div","reader-ref-list"),...available.map(r=>link(M.time(r.startSec)+" "+r.speakerName,"#"+r.anchor,"reader-ref")))):null);
+    }
+    const showLine=r=>{
+      const el=renderLine(r);
+      if(citedIds.has(r.id))el.className+=" point-evidence";
+      return el;
+    };
+    const unavailable=$("div","point-unavailable");
     const paint=()=>{
-      const q=M.normalize(search.value),shown=dialogue.filter(r=>!q||M.normalize(r.text+" "+r.speakerName).includes(q));
-      list.replaceChildren(...(shown.length?shown.map(renderLine):[empty(dialogue.length?"該当するセリフがありません。":"表示できるセリフはまだありません。")]));
+      const q=M.normalize(search.value);
+      const matched=new Set(dialogue.filter(r=>!q||M.normalize(r.text+" "+r.speakerName).includes(q)).map(r=>r.id));
+      const pointMatch=p=>!q||M.normalize([p.title,p.body,...p.facets.flatMap(f=>[name(f.characterId),f.label,M.profileSections.find(s=>s.id===f.section)?.label])].join(" ")).includes(q);
+      // When searching for a point, reveal its actual source interval instead of a disconnected card.
+      const selected=points.filter(p=>pointMatch(p)||p.refs.some(r=>matched.has(r.id)));
+      for(const p of selected)if(q){
+        const a=rowOrder.get(p.refs[0].id),b=rowOrder.get(p.refs.at(-1).id);
+        for(const r of dialogue)if(rowOrder.get(r.id)>=a&&rowOrder.get(r.id)<=b)matched.add(r.id);
+      }
+      const shown=dialogue.filter(r=>matched.has(r.id));
+      const at=new Map(),held=[];
+      for(const p of selected){
+        const refs=p.refs.filter(r=>matched.has(r.id));
+        if(!refs.length){if(pointMatch(p)&&!p.refs.some(r=>visibleIds.has(r.id)))held.push(p);continue;}
+        const last=refs.at(-1).id;
+        if(!at.has(last))at.set(last,[]);
+        at.get(last).push(p);
+      }
+      const content=shown.flatMap(r=>[showLine(r),...(at.get(r.id)||[]).map(pointCard)]);
+      list.replaceChildren(...(content.length?content:[empty(dialogue.length?"該当するセリフがありません。":"表示できるセリフはまだありません。")]));
+      unavailable.replaceChildren(...(held.length?[$("h2","","原文未表示の考察"),...held.map(pointCard)]:[]));
       count.textContent=shown.length+" / "+dialogue.length+"件";
     };
+    search.placeholder="セリフ・人物・考察テーマを検索";search.setAttribute("aria-label","セリフ・考察検索");
     search.addEventListener("input",paint);paint();
-    const notice=full?note("録画から読み取った画面セリフ。音声との一致・抜け漏れは未確定。※は判読保留。"):note("原文の閲覧用リンクでセリフを表示できます。ここでは取得済みの抜粋のみを表示し、未表示のセリフを要約で埋めません。");
-    const body=add(Object.assign($("section","dialogue-section"),{id:"dialogue-list"}),$("h2","",full?"セリフ":"セリフ（抜粋）"),notice,
-      add($("div","reader-toolbar"),search,count),list);
-    const visibleIds=new Set(dialogue.map(r=>r.id));
-    const groups=new Map();
-    for(const f of facts){
-      if(!groups.has(f.subjectId))groups.set(f.subjectId,[]);
-      groups.get(f.subjectId).push(f);
-    }
-    const analysis=add(Object.assign($("section","dialogue-analysis"),{id:"dialogue-analysis"}),$("h2","","考察ポイント"),
-      ...[...groups].map(([id,items])=>add($("div","dialogue-fact-group"),add($("h3",""),personChip(id)),...items.map(f=>{
-        const refs=f.refs.filter(r=>visibleIds.has(r.id));
-        return add($("article","dialogue-fact"),$("span","dialogue-fact-label",f.label),para(f.statement),
-          refs.length?add($("div","reader-ref-list"),...refs.map(r=>link(M.time(r.startSec),"#"+r.anchor,"reader-ref"))):note("参照セリフ未表示"));
-      }))));
-    if(!facts.length)analysis.append(empty("考察は整理中です。"));
-    add(app,nav("episodes"),header,body,analysis);
+    const notice=full?note("画面セリフと考察を区別して表示。※は判読保留。音声との一致・抜け漏れは未確定。"):note("原文の閲覧用リンクでセリフを表示できます。ここでは取得済みの抜粋のみを表示し、未表示のセリフを要約で埋めません。");
+    const body=add(Object.assign($("section","dialogue-section"),{id:"dialogue-list"}),$("h2","",full?"セリフ・考察ポイント":"セリフ（抜粋）・考察ポイント"),notice,
+      add($("div","reader-toolbar"),search,count),list,unavailable,points.length?null:note("考察ポイントは整理中です。"));
+    add(app,nav("episodes"),header,body);
     if(location.hash&&!location.hash.startsWith("#read="))requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
   }
   async function renderDetail(item,ep){

@@ -1273,6 +1273,245 @@
       "turn-000052": "ずいぶん傲慢だけれど、気持ちは分かる。では、どんな曲を？",
       "turn-000053": "ファンが安心して眠れる子守歌がほしい。",
       "turn-000054": "今度は美鈴自身の望みどおりに、咲季にもみんなにも、自分の歌で眠ってほしい。"
-    }
+    },
+    "commentaryPoints": [
+      {
+        "id": "next-song",
+        "title": "自分から次の楽曲を望む美鈴",
+        "body": "次の段階へ向かう準備を手間に感じている一方で、美鈴は楽曲について自分から強く希望を伝えている。準備を楽しみにする面もあるため、単に面倒なことを避けるだけではなく、自分が何を歌いたいかには積極的に関わろうとする姿勢がうかがえる。",
+        "basis": "interpretation",
+        "facets": [
+          {
+            "characterId": "misuzu",
+            "section": "idol",
+            "label": "楽曲制作への姿勢"
+          },
+          {
+            "characterId": "misuzu",
+            "section": "traits",
+            "label": "主体性"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "id": "turn-000006",
+            "fingerprint": "e6dbbd321c3f6077"
+          },
+          {
+            "id": "turn-000007",
+            "fingerprint": "6ea07d904597c48e"
+          },
+          {
+            "id": "turn-000009",
+            "fingerprint": "0edcf31bb95aba34"
+          },
+          {
+            "id": "turn-000013",
+            "fingerprint": "f2aedbaf5c18b82e"
+          }
+        ]
+      },
+      {
+        "id": "producer-attention",
+        "title": "自分を見てくれているプロデューサー",
+        "body": "プロデューサーが咲季との昼寝について知っていたことで、美鈴は自分のことをよく見ていると感心している。アイドルとしての活動だけでなく日常の交友関係まで把握されていることが、美鈴にとってプロデューサーへの信頼を示す一つの手掛かりになっている。",
+        "basis": "interpretation",
+        "facets": [
+          {
+            "characterId": "misuzu",
+            "section": "relationships",
+            "label": "プロデューサーへの信頼"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "id": "turn-000018",
+            "fingerprint": "4237579f38433d13"
+          },
+          {
+            "id": "turn-000019",
+            "fingerprint": "6f7e18846a260400"
+          },
+          {
+            "id": "turn-000020",
+            "fingerprint": "df660deb100e9406"
+          }
+        ]
+      },
+      {
+        "id": "nap-friends",
+        "title": "休むことが二人の接点になっている",
+        "body": "咲季と美鈴はお昼寝友達で、昼寝場所や寝具の情報を交換している。美鈴は普段の咲季とは相性がよくないと感じながらも、休日の咲季とは気が合い、休むときにも全力を尽くす姿勢を理想的に捉えている。相性は一面的ではなく、休息を大事にする点では互いに通じるものがあるという関係性が見えてくる。",
+        "basis": "interpretation",
+        "facets": [
+          {
+            "characterId": "saki",
+            "section": "relationships",
+            "label": "美鈴との交友関係"
+          },
+          {
+            "characterId": "misuzu",
+            "section": "relationships",
+            "label": "咲季との相性"
+          },
+          {
+            "characterId": "misuzu",
+            "section": "daily",
+            "label": "理想の休み方"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "id": "turn-000018",
+            "fingerprint": "4237579f38433d13"
+          },
+          {
+            "id": "turn-000021",
+            "fingerprint": "7d74012b362f46a9"
+          },
+          {
+            "id": "turn-000022",
+            "fingerprint": "820828ed11151643"
+          },
+          {
+            "id": "turn-000023",
+            "fingerprint": "ce4018387b558665"
+          },
+          {
+            "id": "turn-000024",
+            "fingerprint": "f95bf9b7861d5cee"
+          },
+          {
+            "id": "turn-000025",
+            "fingerprint": "6e47b40ea9c6047e"
+          },
+          {
+            "id": "turn-000027",
+            "fingerprint": "40ca50a92dbd3e5e"
+          }
+        ]
+      },
+      {
+        "id": "veil-bedtime",
+        "title": "咲季にとってのVEILは休息のための曲",
+        "body": "美鈴は寝つきをよくするために自分の歌が聴かれていると聞き、最初は喜ぶが、曲名がVEILだと知ると本当に眠れるのかと聞き返す。咲季には忘れてはいけないと思う悩みがある一方、考え続けると質の高い睡眠が取れないという考えがある。彼女にとって美鈴の歌は、悩みを一時的に手放して休息へ移る助けになっている。",
+        "basis": "interpretation",
+        "facets": [
+          {
+            "characterId": "saki",
+            "section": "daily",
+            "label": "睡眠前の習慣"
+          },
+          {
+            "characterId": "saki",
+            "section": "traits",
+            "label": "悩みとの向き合い方"
+          },
+          {
+            "characterId": "misuzu",
+            "section": "idol",
+            "label": "歌の受け取られ方"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "id": "turn-000033",
+            "fingerprint": "f3bd161d30041fd3"
+          },
+          {
+            "id": "turn-000034",
+            "fingerprint": "177803f0b13eb322"
+          },
+          {
+            "id": "turn-000035",
+            "fingerprint": "66b2489d15acd8d1"
+          },
+          {
+            "id": "turn-000036",
+            "fingerprint": "531da44fed31cf66"
+          },
+          {
+            "id": "turn-000037",
+            "fingerprint": "d1db8d67a7478fe7"
+          },
+          {
+            "id": "turn-000038",
+            "fingerprint": "77ddf692cdf9c141"
+          },
+          {
+            "id": "turn-000039",
+            "fingerprint": "0c006df944550975"
+          },
+          {
+            "id": "turn-000040",
+            "fingerprint": "8b36d071bd3c463e"
+          },
+          {
+            "id": "turn-000041",
+            "fingerprint": "80ae8d8f3f519dff"
+          },
+          {
+            "id": "turn-000042",
+            "fingerprint": "a4103d033adc9c7e"
+          },
+          {
+            "id": "turn-000044",
+            "fingerprint": "fd1d93fc9900ce62"
+          }
+        ]
+      },
+      {
+        "id": "lullaby-purpose",
+        "title": "聴く人のために生まれた海奏ララバイ",
+        "body": "VEILが睡眠導入に使われることには少し戸惑いがあると読み取れる美鈴だが、就寝前に自分の歌を聴く人たちの存在を受け止め、眠りに導く曲を作りたいと考えている。歌がどう聴かれるかを気にかけ、自分が意図する表現と聴き手が求めるものを結びつけようとしていることが、この楽曲の制作動機につながっている。",
+        "basis": "interpretation",
+        "facets": [
+          {
+            "characterId": "misuzu",
+            "section": "idol",
+            "label": "楽曲の制作動機"
+          },
+          {
+            "characterId": "misuzu",
+            "section": "idol",
+            "label": "歌への価値観"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "id": "turn-000035",
+            "fingerprint": "66b2489d15acd8d1"
+          },
+          {
+            "id": "turn-000036",
+            "fingerprint": "531da44fed31cf66"
+          },
+          {
+            "id": "turn-000037",
+            "fingerprint": "d1db8d67a7478fe7"
+          },
+          {
+            "id": "turn-000049",
+            "fingerprint": "9ddde07c1410fac6"
+          },
+          {
+            "id": "turn-000050",
+            "fingerprint": "5d148b6cca253223"
+          },
+          {
+            "id": "turn-000051",
+            "fingerprint": "6fc09e86c00730bd"
+          },
+          {
+            "id": "turn-000053",
+            "fingerprint": "e29a5c9c604f3f05"
+          },
+          {
+            "id": "turn-000054",
+            "fingerprint": "7c03f98439af0d72"
+          }
+        ]
+      }
+    ]
   }
 }

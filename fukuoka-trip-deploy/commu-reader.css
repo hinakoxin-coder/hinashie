@@ -293,3 +293,23 @@
 .dialogue-fact-label{font-size:12px;font-weight:700;color:#a64d2a}
 .dialogue-fact p{line-height:1.7;font-size:14px}
 .reader-observation-text{font-size:15px;line-height:1.8}
+
+/* Cited analysis is a visual callout, never styled as a character's speech. */
+.dialogue-list .point-evidence{border-left:3px solid #f4c6a8}
+.dialogue-point{position:relative;display:grid;gap:9px;margin:12px 20px 20px 75px;padding:16px 18px;border:1px solid #efc8ad;border-radius:12px;background:#fff7ee;color:#3b2b24;scroll-margin-top:90px}
+.dialogue-point:before{content:"";position:absolute;width:12px;height:12px;left:22px;top:-7px;background:#fff7ee;border-left:1px solid #efc8ad;border-top:1px solid #efc8ad;transform:rotate(45deg)}
+.point-heading{display:flex;align-items:center;gap:9px}
+.point-label{font-size:12px;letter-spacing:.06em;font-weight:800;color:white;background:#ce632e;padding:3px 9px;border-radius:5px}
+.point-basis{font-size:12px;color:#89573b;font-weight:650}
+.point-title{font-size:17px;line-height:1.5;margin:0;color:#55331f}
+.point-facets{display:flex;flex-wrap:wrap;gap:5px}
+.point-facet{display:flex;flex-wrap:wrap;gap:4px;background:#fff;border:1px solid #efd9c8;border-radius:5px;padding:4px 7px;font-size:11px;color:#875f48}
+.point-facet{text-decoration:none}.point-facet:hover{border-color:#ce632e}.point-facet strong{color:#85451f}
+.point-body{font-size:14px;line-height:1.85;color:#43362e}
+.point-sources{display:flex;align-items:center;flex-wrap:wrap;gap:8px;border-top:1px dashed #e9cdb7;padding-top:8px;font-size:12px}
+.point-source-label{font-weight:700;color:#85573d}.point-range{font-weight:750;color:#a74b24;font-variant-numeric:tabular-nums}
+.point-source-count,.point-detail{font-size:12px;color:#8b7465}
+.point-detail summary{cursor:pointer}.point-people{display:flex;flex-wrap:wrap;gap:6px}
+.point-unavailable:empty{display:none}.point-unavailable .dialogue-point{margin-left:0;margin-right:0}
+.dialogue-point:target{outline:2px solid #e08d61;outline-offset:2px}
+@media(max-width:760px){.dialogue-point{margin:10px 9px 16px 17px;padding:13px 12px}.point-title{font-size:16px}.point-body{font-size:14px}}

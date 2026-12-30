@@ -91,3 +91,11 @@ test("Lullaby registers three parts without claiming all turns are verified",()=
  assert.equal(M.partProgress(meta,both).available,2);
  assert.ok(M.recordingRows(both,meta,people,"episode-2")[0].id.includes(":episode-2:"));
 });
+test("commentary points require current source fingerprints and valid character facets",()=>{
+ const meta=catalog.episodes.find(e=>e.id==="music-misuzu-kaisou-lullaby");
+ const ep=structuredClone(episodes.find(e=>e.id===meta.id));
+ assert.equal(M.recordingPoints(ep,meta,people,"episode-1").length,5);
+ ep.recording.commentaryPoints[0].evidenceRefs[0].fingerprint="stale";
+ ep.recording.commentaryPoints[1].facets[0].characterId="unknown";
+ assert.equal(M.recordingPoints(ep,meta,people,"episode-1").length,3);
+});

@@ -75,3 +75,16 @@ class Ingest(unittest.TestCase):
                 self.assertTrue(r[1]["applied"])
             self.assertEqual(len(calls),1)
 if __name__=="__main__":unittest.main()
+
+class CommentaryPointTest(unittest.TestCase):
+    def test_coherent_point_saved_with_fingerprints_and_no_duplicate(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);fixture(root)
+            data=bundle();data.update(alignment="recording_seconds",recording={"id":"episode-1","label":"第1話","durationSeconds":12,"sourceSha256":"a"*64})
+            data["points"]=[{"title":"散歩を通じた交流","body":"二人は散歩を楽しみ、次の休日も誘っている。趣味が交流の接点となっている。","basis":"interpretation","facets":[{"characterId":"a","section":"relationships","label":"乙との交流"}],"turnIds":["a1","a2"]}]
+            m.import_bundle(root,data,True);m.import_bundle(root,data,True)
+            rec=m.source_metadata(root,VID)[2]["recording"]
+            self.assertEqual(len(rec["commentaryPoints"]),1)
+            self.assertEqual([r["fingerprint"] for r in rec["commentaryPoints"][0]["evidenceRefs"]],[r["fingerprint"] for r in rec["turns"]])
+            data["points"][0]["turnIds"]=["unsupported"]
+            with self.assertRaises(ValueError):m.import_bundle(root,data,True)
