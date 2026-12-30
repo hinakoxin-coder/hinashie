@@ -1,4 +1,9 @@
 window.LIVE_VIEWING_VIDEOS=Object.freeze({
+ idolmaster_idolworld2025_day1:'Xkurxtz7ocA',
+ gakuen_debut_ubugoe_nagoya:'kd6QIRb6n_g',
+ gakuen_debut_ubugoe_umeda_day:'lU3Kl-1VolM',
+ gakuen_debut_ubugoe_umeda_night:'M8Gpe7hLFgs',
+ gakuen_debut_ubugoe_shibuya_day:'FaT1aVNjTz4',
  gakuen_gkmas_musicfestival_day2:'ceR6xE6y94g',
  gakuen_debut_uijin_addition_day:'YQiOrE2MAkM',
  gakuen_debut_uijin_addition_night:'f5KaLYjScPA',
