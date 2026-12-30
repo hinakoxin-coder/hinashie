@@ -462,7 +462,10 @@
       "availability": "listed",
       "tagSource": "manual",
       "chapters": [],
-      "category": "映像特典"
+      "category": "映像特典",
+      "publishedDate": "2026-12-31",
+      "publishedDateSource": "youtube-video-metadata",
+      "duration": "11:34"
     },
     {
       "id": "Wp5gvLeHoRo",
