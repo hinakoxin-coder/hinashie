@@ -29,7 +29,7 @@
       "evidenceCount": 22,
       "lastObservationSec": 180,
       "digest": "c4066852afea66021352ae50f5def174e1aa4762d0f9f2b3b82cbbebc5d9ebda",
-      "reviewedDigest": null,
+      "reviewedDigest": "c4066852afea66021352ae50f5def174e1aa4762d0f9f2b3b82cbbebc5d9ebda",
       "path": "knowledge-batches/38d2YdbcQ-4.json",
       "rowsStartLine": 5
     },
@@ -125,7 +125,7 @@
       "evidenceCount": 52,
       "lastObservationSec": 284,
       "digest": "9666ecb2c6c6d50144d1ec8a0acb68103e107a736e000d1a112d447429542154",
-      "reviewedDigest": null,
+      "reviewedDigest": "9666ecb2c6c6d50144d1ec8a0acb68103e107a736e000d1a112d447429542154",
       "path": "knowledge-batches/Dq57Xx52J8c.json",
       "rowsStartLine": 5
     },
@@ -285,7 +285,7 @@
       "evidenceCount": 35,
       "lastObservationSec": 508,
       "digest": "70f7a461386c311b269ed673c8c3b61c868dc7555fbb4c05aeac7763327894e0",
-      "reviewedDigest": null,
+      "reviewedDigest": "70f7a461386c311b269ed673c8c3b61c868dc7555fbb4c05aeac7763327894e0",
       "path": "knowledge-batches/T-m1ChFDI8g.json",
       "rowsStartLine": 5
     },
@@ -333,7 +333,7 @@
       "evidenceCount": 131,
       "lastObservationSec": 1020,
       "digest": "a7ccbc3b2d9a3c4190d2d64a9f9d1954d898acb7ea3eeebc3976c81019c55bab",
-      "reviewedDigest": null,
+      "reviewedDigest": "a7ccbc3b2d9a3c4190d2d64a9f9d1954d898acb7ea3eeebc3976c81019c55bab",
       "path": "knowledge-batches/V7axsa6t9rU.json",
       "rowsStartLine": 5
     },
@@ -525,7 +525,7 @@
       "evidenceCount": 441,
       "lastObservationSec": 4260,
       "digest": "2d64de67504cc99c39535d46847fdc83311bbff33d1e893ff85c1e1eb1254304",
-      "reviewedDigest": null,
+      "reviewedDigest": "2d64de67504cc99c39535d46847fdc83311bbff33d1e893ff85c1e1eb1254304",
       "path": "knowledge-batches/mi8mQI31Xi0.json",
       "rowsStartLine": 5
     },
@@ -541,7 +541,7 @@
       "evidenceCount": 119,
       "lastObservationSec": 1117,
       "digest": "d94b7355f14fa251d55e44a154f9eca659f7038e24645319bb87771f587a6aad",
-      "reviewedDigest": null,
+      "reviewedDigest": "d94b7355f14fa251d55e44a154f9eca659f7038e24645319bb87771f587a6aad",
       "path": "knowledge-batches/mx31EEKsxdQ.json",
       "rowsStartLine": 5
     },
@@ -589,7 +589,7 @@
       "evidenceCount": 232,
       "lastObservationSec": 1572,
       "digest": "3b3d93958148b062e447ae551db3d3128be313957d8a74e7a0c90b85fd629ed7",
-      "reviewedDigest": "bab936d13a7ca2be964e71c98e3de64e7f7a8c43039b726697f24812f24079dc",
+      "reviewedDigest": "3b3d93958148b062e447ae551db3d3128be313957d8a74e7a0c90b85fd629ed7",
       "path": "knowledge-batches/qaJrhLL_dro.json",
       "rowsStartLine": 5
     },
