@@ -96,12 +96,29 @@
     return add($("section","story-highlights"),...rec.highlights.map(([title,body,first,last])=>
       add($("article"),$("h3","",title),para(body),link("会話へ →","#recording-"+first,"commu-link"))));
   }
+  function episodeProgress(progress,episodeId,selected,compact=false){
+    if(!progress)return null;
+    const {available,total,percent,parts}=progress;
+    const bar=add($("div","episode-progress-track"),...parts.map(p=>{
+      const node=$("span",p.available?"has-recording":"");node.title=p.label+"："+(p.available?"収録あり":"未収録");return node;
+    }));
+    bar.setAttribute("role","progressbar");bar.setAttribute("aria-label","収録話数");bar.setAttribute("aria-valuemin","0");bar.setAttribute("aria-valuemax",String(total));bar.setAttribute("aria-valuenow",String(available));
+    const panel=add($("div","episode-progress"+(compact?" episode-progress-compact":"")),meta($("strong","","収録 "+available+" / "+total+"話"),$("span","",percent+"%"),available<total?badge("未完了","partial"):badge("全話収録・精度別途確認","partial")),bar);
+    if(!compact)panel.append(add($("div","episode-part-list"),...parts.map(p=>{
+      const state=p.available?"収録あり・照合中":"未収録";
+      const el=p.available?link("",M.detailUrl(episodeId)+"&recording="+encodeURIComponent(p.id),"episode-part"+(selected===p.id?" current":"")):$("div","episode-part unavailable");
+      if(selected===p.id)el.setAttribute("aria-current","page");
+      return add(el,$("strong","",p.label),$("small","",state),p.available?$("span","",p.turnCount+"件"):null);
+    })),note("収録話数の進捗です。セリフの完全一致や全編の検証完了を示すものではありません。"));
+    return panel;
+  }
   async function renderDetail(item,ep){
     document.title=item.title+"｜ストーリー研究室";
     app.replaceChildren();
-    const recording=new URLSearchParams(location.search).get("recording"), rec=ep.recording;
+    const recording=new URLSearchParams(location.search).get("recording"), recordings=M.recordingList(ep),rec=recording?recordings.find(r=>r.id===recording):recordings[0];
+    const progress=M.partProgress(item,ep);
     if(rec&&(recording===rec.id||ep.source.kind==="recording")){
-      const rows=M.recordingRows(ep,item,people);
+      const rows=M.recordingRows(ep,item,people,rec.id);
       const unlocked=rec.privateDialogue?await unlockDialogue(ep,rec):null;
       const full=!!unlocked?.turns;
       rows.forEach((r,i)=>{
@@ -120,7 +137,7 @@
         notes.push({id:"recording-fact-"+f.id,kind:f.section==="relationships"?"relationship":"character",title:name(f.subjectId)+" · "+f.label,summary:f.statement,refIds:refs.map(r=>r.id),source:{refs,characterIds:[f.subjectId,...f.relatedIds]}});
       }
       renderReader({title:item.title+"｜"+rec.label,summary:rec.lead||item.summary,videoId:ep.source.videoId,category:item.category,rows,notes,mode:"recording",full,rec,unlockError:!!unlocked?.error,
-        cast:item.characterIds,sourceBadge:badge(full?"画面セリフ":rec.excerpts?"要旨・セリフ抜粋":"提供録画・画面要旨","partial"),duration:rec.durationSeconds,
+        partPanel:episodeProgress(progress,ep.id,rec.id),cast:item.characterIds,sourceBadge:badge(full?"画面セリフ":rec.excerpts?"要旨・セリフ抜粋":"提供録画・画面要旨","partial"),duration:rec.durationSeconds,
         alternate:ep.source.kind==="recording"?null:link("従来のYouTube解析を見る",M.detailUrl(ep.id),"reader-switch"),
         supplements:add($("details","reader-disclosure"),$("summary","","出典・検証状況"),para(rec.note))});
       return;
@@ -141,7 +158,7 @@
       note("別の解析記録から取得した候補です。整理済みの発言と同一であるとは限りません。"),
       ...excerpts.map(e=>add($("div","reader-extra"),meta(link(M.time(e.startSec),M.videoUrl(ep.source.videoId,e.startSec),"commu-timestamp",true),speakerChip(null,e.speaker)),wording(e)))):null;
     renderReader({title:item.title,summary:item.summary,videoId:ep.source.videoId,category:item.category,
-      rows,notes,mode:"curated",cast:item.characterIds,sourceBadge:statusBadge(item.reviewStatus),duration:ep.source.durationSeconds,
+      rows,notes,mode:"curated",partPanel:episodeProgress(progress,ep.id,null),cast:item.characterIds,sourceBadge:statusBadge(item.reviewStatus),duration:ep.source.durationSeconds,
       alternate:rec?link((rec.excerpts?"第1話の会話とセリフを読む":rec.label+"の会話を読む")+"（"+rec.turns.length+"件）",M.detailUrl(ep.id)+"&recording="+rec.id,"reader-switch"):draft?link("自動解析の会話を読む →","story-lab.html?draft="+encodeURIComponent(ep.source.videoId),"reader-switch"):null,
       supplements,phraseList});
   }
@@ -200,7 +217,7 @@
       add($("div","reader-turn-body"),add($("div","reader-speaker"),who,!r.sourceTimeline&&r.targetIds?.length?add($("span","reader-recipient"),$("span","","→"),...r.targetIds.map(personChip)):e.target?note("→ "+e.target):null,r.level==="high"?badge("確認待ち","partial"):null),
         para(r.text,"reader-turn-text"),r.sourceTimeline?null:detail));
   }
-  function renderReader({title,summary,videoId,category,rows,notes,mode,cast,sourceBadge,duration,alternate,supplements,phraseList,full=false,rec=null,unlockError=false}){
+  function renderReader({title,summary,videoId,category,rows,notes,mode,cast,sourceBadge,duration,alternate,supplements,phraseList,full=false,rec=null,unlockError=false,partPanel=null}){
     const plan=M.readerSections(rows,notes),search=$("input","commu-search reader-search");
     search.type="search";search.placeholder="発言・人物・場面を検索";search.setAttribute("aria-label","コミュ内検索");
     search.value=window.history?.state?.shelf?.query||"";remember=()=>({query:search.value});
@@ -257,7 +274,7 @@
     const browsing=commuBack(videoId,category);
     const header=add($("header","reader-header"),browsing,add($("div","reader-title-line"),$("h1","reader-title",title)),
       meta(badge(categoryName(category)),sourceBadge,$("span","",M.time(duration)),/^recording-[a-z0-9][a-z0-9_-]{3,59}$/.test(videoId)?note("出典：提供録画"):link("元動画 ↗",M.videoUrl(videoId),"commu-source-link",true)),
-      summary?para(summary,"reader-lead"):null,
+      summary?para(summary,"reader-lead"):null,partPanel,
       add($("div","reader-header-bottom"),add($("div","commu-tags"),...cast.filter(id=>personMap.has(id)).map(personChip)),alternate));
     const sourceNotice=full?"録画の画面から読み取ったセリフです。音声未照合。※は判読保留。時刻は録画内のものです。":unlockError?"専用リンクを確認できませんでした。要旨と抜粋を表示しています。":rec?.excerpts?"発言全体を「 」で囲んだ箇所は画面セリフの抜粋です。ほかは要旨です。音声との一致・抜け漏れは未確定。":mode==="recording"?"提供録画の画面を基に整理した発言要旨です。音声との一致・抜け漏れは未確定。時刻は提供録画のものです。":mode==="curated"?"整理済みの場面のみ。全編の会話ではありません。":"AI候補の発言要旨・描写。未取得や誤認の可能性があり、元動画と照合できます。";
     const others=plan.unlinked.length?add($("details","reader-disclosure"),$("summary","","別の根拠に基づく考察 "+plan.unlinked.length+"件"),
@@ -534,7 +551,7 @@
     const cast=v.cast.filter(id=>personMap.has(id)&&id!=="producer").slice(0,4);
     const art=v.category==="music"?cover(v.title,"record-art"):null;
     return add(link("",href,"commu-card browse-record"+(art?" with-cover":"")),art,add($("div","browse-record-top"),$("span","browse-record-type",categoryName(v.category)),badge(status,v.readable?"":"partial")),
-      $("h3","",v.title),add($("div","browse-record-bottom"),add($("div","browse-cast"),...cast.map(id=>{const icon=charIcon(id);icon.title=name(id);return icon;})),$("span","browse-arrow","›")));
+      $("h3","",v.title),episodeProgress(b?.partProgress,b?.id,null,true),add($("div","browse-record-bottom"),add($("div","browse-cast"),...cast.map(id=>{const icon=charIcon(id);icon.title=name(id);return icon;})),$("span","browse-arrow","›")));
   }
   function privateReview(){
     const file=$("input"),status=$("p","commu-note"),output=$("div","private-results");

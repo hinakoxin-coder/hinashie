@@ -48,7 +48,8 @@
       "publishedDate": "2026-12-15",
       "reviewStatus": "partial",
       "file": "episodes/music-misuzu-kaisou-lullaby.json",
-      "summary": "新曲制作を通じて、美鈴が自分の歌の聴かれ方と表現への関わり方を考える。"
+      "summary": "新曲制作を通じて、美鈴が自分の歌の聴かれ方と表現への関わり方を考える。",
+      "partCount": 3
     },
     {
       "id": "support-tanoshiku-nayamou",

@@ -177,9 +177,16 @@ def import_recording(root,bundle,apply=False):
     if meta.get("sourceKind")=="recording" and r["durationSeconds"]!=meta["durationSeconds"]:
         raise ValueError("Recording source duration mismatch")
     turns,facts=validate_bundle(bundle,people,r["durationSeconds"])
-    prior=ep.get("recording")
+    recordings=[v for v in [ep.get("recording"),*ep.get("additionalRecordings",[])] if v]
+    prior=next((v for v in recordings if v["id"]==r["id"]),None)
+    count=meta.get("partCount")
+    if count is not None:
+        if type(count) is not int or count<1 or r["id"] not in {"episode-"+str(i+1) for i in range(count)}:
+            raise ValueError("Recording outside registered part count")
+    elif recordings and prior is None:
+        raise ValueError("Register episode parts before adding another recording")
     # Legacy hand-edited recordings have no digest: never overwrite them.
-    if prior and (prior.get("id")!=r["id"] or prior.get("sourceSha256")!=r["sourceSha256"]):
+    if prior and prior.get("sourceSha256")!=r["sourceSha256"]:
         raise ValueError("Existing recording has a different identity; preserve it")
     if prior and (prior["durationSeconds"]!=r["durationSeconds"] or prior["label"]!=r["label"]):
         raise ValueError("Conflicting recording metadata")
@@ -195,7 +202,13 @@ def import_recording(root,bundle,apply=False):
     recording={"schemaVersion":1,**r,"status":"screen_semantic_candidate",
                "note":"提供録画の画面要旨。音声との一致・全発言の網羅性は未検証。YouTubeの時刻とは独立。",
                "turns":sorted(merged.values(),key=lambda t:(t["startSec"],t["endSec"],t["id"])),"plots":(prior or {}).get("plots",[])}
-    ep["recording"]=recording
+    if prior and prior.get("turns")==recording["turns"]:
+        recording=prior
+    if not ep.get("recording") or ep["recording"]["id"]==r["id"]:
+        ep["recording"]=recording
+    else:
+        others=[v for v in ep.get("additionalRecordings",[]) if v["id"]!=r["id"]]
+        ep["additionalRecordings"]=sorted([*others,recording],key=lambda v:v["id"])
     cast=set(meta["characterIds"])|{t["speakerId"] for t in turns.values()}|{x for t in turns.values() for x in t["targetIds"]}
     meta["characterIds"]=sorted(cast)
     meta["mentionedIds"]=sorted((set(meta["mentionedIds"])|{x for t in turns.values() for x in t["mentionedIds"]})-cast)

@@ -263,3 +263,17 @@
 .reader-insight{margin:10px 20px 16px}
 .reader-turn .reader-turn-text{white-space:pre-line}
 .reader-turn:target{background:#fff2de;outline:2px solid #ffb67d}
+
+/* Talk coverage is distinct from OCR processing coverage. */
+.episode-progress{display:grid;gap:8px;background:#fffaf6;border:1px solid #f3ded1;border-radius:12px;padding:12px}
+.episode-progress .commu-meta{margin:0;gap:10px}
+.episode-progress-track{display:flex;gap:4px;height:8px;overflow:hidden;border-radius:8px}
+.episode-progress-track>span{flex:1;background:#e8e4e0;border-radius:4px}
+.episode-progress-track>span.has-recording{background:#ee8753}
+.episode-part-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px}
+.episode-part{display:grid;gap:3px;padding:9px;border:1px solid #ebd8ca;border-radius:8px;color:inherit;text-decoration:none;font-size:13px}
+.episode-part.current{border-color:#e37443;background:#fff0e6}
+.episode-part.unavailable{color:#817970;background:#f6f3f0}
+.episode-part small,.episode-part>span{font-size:11px}
+.episode-progress-compact{padding:6px 8px;font-size:11px;gap:5px;background:transparent}
+.episode-progress-compact .episode-progress-track{height:5px}

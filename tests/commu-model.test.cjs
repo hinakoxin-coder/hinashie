@@ -80,3 +80,14 @@ test("personal commu ownership is not inferred from its participants",()=>{
  assert.equal(M.commuOwner({...v,category:"support"},people),null);
  assert.equal(M.commuOwner({...v,title:"海奏ララバイ",commuPlaylists:[]},people),null);
 });
+test("Lullaby registers three parts without claiming all turns are verified",()=>{
+ const meta=catalog.episodes.find(e=>e.id==="music-misuzu-kaisou-lullaby");
+ const ep=episodes.find(e=>e.id===meta.id);
+ const p=M.partProgress(meta,ep);
+ assert.equal(p.total,3);assert.equal(p.available,1);assert.equal(p.percent,33);
+ assert.deepEqual(p.parts.map(p=>p.available),[true,false,false]);
+ const other=structuredClone(ep.recording);other.id="episode-2";other.label="第2話";
+ const both={...ep,additionalRecordings:[other]};
+ assert.equal(M.partProgress(meta,both).available,2);
+ assert.ok(M.recordingRows(both,meta,people,"episode-2")[0].id.includes(":episode-2:"));
+});

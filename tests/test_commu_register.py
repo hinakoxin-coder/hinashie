@@ -45,3 +45,21 @@ class Register(unittest.TestCase):
             with self.assertRaises(ValueError):source_id({"recordingSourceId":"recording-test","youtubeUrl":"https://youtu.be/testing0001"})
             with self.assertRaises(FileNotFoundError):register(root,"recording-test","test","music",[root/"absent"],Path(d)/"jobs.json")
             self.assertFalse((root/"recording-sources.json").exists())
+
+    def test_multi_part_preserves_previous_recording_and_evidence(self):
+        from commu_ingest import write
+        from test_commu_ingest import VID
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);fixture(root)
+            b=bundle();b.update(alignment="recording_seconds",recording={"id":"episode-1","label":"第1話","durationSeconds":12,"sourceSha256":"a"*64})
+            import_bundle(root,b,True)
+            cat=read(root/"catalog.json",{});cat["episodes"][0]["partCount"]=3;write(root/"catalog.json",cat)
+            first=source_metadata(root,VID)[2]["recording"]
+            b["recording"]={"id":"episode-2","label":"第2話","durationSeconds":12,"sourceSha256":"b"*64}
+            import_bundle(root,b,True);import_bundle(root,b,True)
+            ep=source_metadata(root,VID)[2]
+            self.assertEqual(ep["recording"],first)
+            self.assertEqual([r["id"] for r in ep["additionalRecordings"]],["episode-2"])
+            b["recording"]["id"]="episode-4"
+            with self.assertRaises(ValueError):import_bundle(root,b,True)
+            self.assertEqual(len(read(root/"profile-facts.json",{})["entries"]),2)

@@ -120,7 +120,7 @@ def run_queue(root, jobs, cache, apply=False, scan_fn=None, summarize_fn=summari
             report=import_bundle(root,bundle,apply)
             if recording and apply:
                 _,_,episode=source_metadata(root,vid)
-                rec=episode["recording"]
+                rec=next(r for r in [episode.get("recording"),*episode.get("additionalRecordings",[])] if r and r["id"]==recording["id"])
                 dest=cache/(stable(vid,recording["id"],digest)+".reader.json")
                 previous=read(dest,{"turns":[]})
                 texts={t["id"]:t for t in previous["turns"]}

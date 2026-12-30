@@ -45,6 +45,13 @@
       if(ep.schemaVersion!==1||!episodeReview.has(ep.reviewStatus)||ep.reviewStatus!==e.reviewStatus||!categories.has(e.category)||e.file!=="episodes/"+e.id+".json")err("episode metadata "+e.id);
       refs(e.characterIds,e.id);refs(e.mentionedIds,e.id);
       if(e.characterIds.some(x=>e.mentionedIds.includes(x)))err("appearance/mention overlap "+e.id);
+      if(e.partCount!==undefined&&(!integer(e.partCount)||e.partCount<1||e.partCount>100))err("invalid part count "+ep.id);
+      const recs=recordingList(ep),recIds=new Set();
+      for(const r of recs){
+        if(recIds.has(r.id)||e.partCount&& !Array.from({length:e.partCount},(_,i)=>"episode-"+(i+1)).includes(r.id))err("invalid recording part "+ep.id);
+        recIds.add(r.id);
+        try{recordingRows(ep,e,characterData,r.id);}catch{err("invalid recording "+ep.id);}
+      }
       const dur=ep.source.durationSeconds;
       if(!integer(dur)||dur<=0||dur!==e.durationSeconds||ep.source.videoId!==e.sourceVideoId||ep.source.publishedDate!==e.publishedDate)err("source metadata "+ep.id);
       if(ep.source.kind==="recording"){
@@ -90,8 +97,21 @@
   }
   // Provided recordings have an independent timeline. Their references are
   // intentionally not inserted into the YouTube observation index.
-  function recordingRows(ep,meta,people){
-    const r=ep.recording;if(!r)return [];
+  function recordingList(ep){
+    return [ep.recording,...(ep.additionalRecordings||[])].filter(Boolean);
+  }
+  function partProgress(meta,ep){
+    if(!integer(meta.partCount)||meta.partCount<1)return null;
+    const recordings=recordingList(ep);
+    const parts=Array.from({length:meta.partCount},(_,i)=>{
+      const id="episode-"+(i+1),r=recordings.find(r=>r.id===id&&r.turns?.length>0);
+      return {id,label:"第"+(i+1)+"話",available:!!r,turnCount:r?.turns.length||0};
+    });
+    const available=parts.filter(p=>p.available).length;
+    return {parts,available,total:parts.length,percent:Math.floor(available*100/parts.length)};
+  }
+  function recordingRows(ep,meta,people,recordingId){
+    const r=recordingId?recordingList(ep).find(r=>r.id===recordingId):recordingList(ep)[0];if(!r)return [];
     const ids=new Set(), known=byId(people.characters);let last=-1;
     if(r.schemaVersion!==1||!validId(r.id)||!nonempty(r.label)||!integer(r.durationSeconds)||r.durationSeconds<=0||r.status!=="screen_semantic_candidate"||!Array.isArray(r.turns))throw Error("Invalid recording metadata");
     return r.turns.map(t=>{
@@ -270,10 +290,13 @@
     }
     const recordings=[];
     for(const ep of episodes){
-      const b=books.get(ep.source.videoId);if(!b||!ep.recording)continue;
-      const entries=recordingRows(ep,b,people);
-      for(const r of entries)rowMap.set(r.id,r);
-      b.recordingId=ep.recording.id;recordings.push({book:b,recording:ep.recording,rows:entries});
+      const b=books.get(ep.source.videoId);if(!b)continue;
+      b.partProgress=partProgress(b,ep);
+      for(const rec of recordingList(ep)){
+        const entries=recordingRows(ep,b,people,rec.id);
+        for(const r of entries)rowMap.set(r.id,r);
+        b.recordingId??=rec.id;recordings.push({book:b,recording:rec,rows:entries});
+      }
     }
     const notes=[];
     for(const n of analysis?.entries??[]){
@@ -530,5 +553,5 @@
     }
     return [...forms.values()].sort((a,b)=>a.from.localeCompare(b.from)||a.to.localeCompare(b.to)||a.form.localeCompare(b.form));
   }
-  return Object.freeze({recordingRows,commuOwner,commuBrowseEntries,profileSections,profileFacts,chronology,chronological,conversationRows,readerSections,correctObservation,pairDirectory,pairPerspective,addressEntries,world,worldLabel,chapterOrder,isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
+  return Object.freeze({recordingList,partProgress,recordingRows,commuOwner,commuBrowseEntries,profileSections,profileFacts,chronology,chronological,conversationRows,readerSections,correctObservation,pairDirectory,pairPerspective,addressEntries,world,worldLabel,chapterOrder,isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
 });

@@ -486,3 +486,14 @@ test("recording-only source opens without a fictitious YouTube URL",async()=>{
  assert.equal(cls(app,"reader-turn").length,rec.turns.length);
  assert.ok(!app.walk().some(x=>x.href?.includes("youtube.com/watch?v="+vid)));
 });
+test("Lullaby reader shows 1 of 3 and distinguishes unrecorded episodes",async()=>{
+ const {app}=await render("?commu=music-misuzu-kaisou-lullaby&recording=episode-1");
+ const bar=cls(app,"episode-progress-track")[0];
+ assert.equal(bar["aria-valuenow"],"1");
+ assert.equal(bar["aria-valuemax"],"3");
+ assert.equal(cls(bar,"has-recording").length,1);
+ assert.equal(cls(app,"episode-part").length,3);
+ assert.equal(cls(app,"unavailable").length,2);
+ assert.ok(app.textContent.includes("収録 1 / 3話"));
+ assert.ok(app.textContent.includes("33%"));
+});
