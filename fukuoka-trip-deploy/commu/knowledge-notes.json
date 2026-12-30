@@ -128,10 +128,6 @@
           "fingerprint": "b422f67d1f323165"
         },
         {
-          "id": "draft:T5i_EWtQZjM:0:0",
-          "fingerprint": "a44e0ebc5a0f6e8c"
-        },
-        {
           "id": "draft:T5i_EWtQZjM:60:7",
           "fingerprint": "3a08d7c2f88f17d0"
         },
@@ -140,9 +136,9 @@
           "fingerprint": "e1910c30daf06dee"
         }
       ],
-      "updatedAt": "2026-12-28",
+      "updatedAt": "2026-12-30",
       "reviewStatus": "candidate",
-      "reviewNote": "抱きつく際の呼び名の伸ばし方は読み取りに不確かさが残る。",
+      "reviewNote": "勝負への返答と、姉としての自称を区別する。",
       "context": "H.I.F.での姉妹の勝負、廊下での宣戦布告と控室での会話。",
       "directions": [
         {
@@ -770,13 +766,22 @@
     {
       "id": "lilja-lead",
       "title": "リーリヤがリーダーの役割を捉え直す場面",
-      "summary": "咲季は映像から香りを想像してもらう難しさを説明し、悩むリーリヤに相談を促す。リーリヤは一人で決めなくていいと思い直して演出案を共有する。終盤では頼りなかったと自己評価するが、咲季はリーリヤの助言に感謝し、リーリヤも二人の支えに言及する。",
+      "summary": "映像で香りを伝える方法に悩むリーリヤは、咲季に相談を促され、華やかさと甘さを衣装や演出で表す案を共有する。撮影では佑芽に、語りかける相手を想像するよう勧める。佑芽はうまくいったと報告。終了後も自分を頼りなかったと評するリーリヤに、咲季は助言が役立ったと伝え、リーリヤは二人の支えに感謝する。",
       "topic": "relationship",
       "characterIds": [
         "lilja",
-        "saki"
+        "saki",
+        "ume"
       ],
       "evidenceRefs": [
+        {
+          "id": "draft:qaJrhLL_dro:600:3",
+          "fingerprint": "3c54ebfa0d55e242"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:600:4",
+          "fingerprint": "ae462f2ba8db56c4"
+        },
         {
           "id": "draft:qaJrhLL_dro:600:5",
           "fingerprint": "10c8cab294ebb643"
@@ -784,6 +789,14 @@
         {
           "id": "draft:qaJrhLL_dro:600:6",
           "fingerprint": "3a3a42ac403e87b5"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:660:0",
+          "fingerprint": "4ba04e9eb3434940"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:660:2",
+          "fingerprint": "c630c435021c1c46"
         },
         {
           "id": "draft:qaJrhLL_dro:660:3",
@@ -796,22 +809,6 @@
         {
           "id": "draft:qaJrhLL_dro:660:5",
           "fingerprint": "8423e4d410c6d9aa"
-        },
-        {
-          "id": "draft:qaJrhLL_dro:600:3",
-          "fingerprint": "3c54ebfa0d55e242"
-        },
-        {
-          "id": "draft:qaJrhLL_dro:600:4",
-          "fingerprint": "ae462f2ba8db56c4"
-        },
-        {
-          "id": "draft:qaJrhLL_dro:660:0",
-          "fingerprint": "4ba04e9eb3434940"
-        },
-        {
-          "id": "draft:qaJrhLL_dro:660:2",
-          "fingerprint": "c630c435021c1c46"
         },
         {
           "id": "draft:qaJrhLL_dro:660:6",
@@ -850,6 +847,58 @@
           "fingerprint": "01abc3b1473c2472"
         },
         {
+          "id": "draft:qaJrhLL_dro:1140:0",
+          "fingerprint": "48c11d2ffdf397f4"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1140:1",
+          "fingerprint": "2c811018c372dfcf"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:0",
+          "fingerprint": "4d3ff3c404d221f2"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:1",
+          "fingerprint": "ac61bb6ae745618e"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:2",
+          "fingerprint": "29deba38b758a9dd"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:3",
+          "fingerprint": "14cc5547d790fa2b"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:7",
+          "fingerprint": "428d845abd2620c1"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:8",
+          "fingerprint": "faa2b9599eb4c506"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:9",
+          "fingerprint": "88619be376e6b06c"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:10",
+          "fingerprint": "832ece945f24cd3f"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:11",
+          "fingerprint": "b6cac1a801969e09"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:12",
+          "fingerprint": "e52d0b49ccefe661"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:13",
+          "fingerprint": "18fb22c739498759"
+        },
+        {
           "id": "draft:qaJrhLL_dro:1260:0",
           "fingerprint": "78b3d41885254fda"
         },
@@ -866,9 +915,9 @@
           "fingerprint": "98716533b457228a"
         }
       ],
-      "updatedAt": "2026-12-29",
+      "updatedAt": "2026-12-30",
       "reviewStatus": "candidate",
-      "context": "香水コラボで、映像を通じて香りを伝える方法を相談する。",
+      "context": "香水のCMの企画、撮影中の佑芽への助言、撮影後の振り返り。",
       "directions": [
         {
           "subjectId": "saki",
@@ -945,6 +994,40 @@
             {
               "id": "draft:qaJrhLL_dro:720:10",
               "fingerprint": "01abc3b1473c2472"
+            }
+          ]
+        },
+        {
+          "subjectId": "lilja",
+          "objectId": "ume",
+          "summary": "誰に向けて演じるのかを思い浮かべる方法を勧め、撮影に向かう佑芽を励ます。",
+          "evidenceRefs": [
+            {
+              "id": "draft:qaJrhLL_dro:1140:0",
+              "fingerprint": "48c11d2ffdf397f4"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:1140:1",
+              "fingerprint": "2c811018c372dfcf"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:1200:2",
+              "fingerprint": "29deba38b758a9dd"
+            }
+          ]
+        },
+        {
+          "subjectId": "ume",
+          "objectId": "lilja",
+          "summary": "うまくいったと報告し、次は全員で撮ると伝える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:qaJrhLL_dro:1200:7",
+              "fingerprint": "428d845abd2620c1"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:1200:9",
+              "fingerprint": "88619be376e6b06c"
             }
           ]
         }
@@ -1086,11 +1169,23 @@
         {
           "id": "draft:P6h0W7O7C2w:120:0",
           "fingerprint": "d02ab7859224cb72"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:120:11",
+          "fingerprint": "35f42123e7494690"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:7",
+          "fingerprint": "7eb715df901c5cc4"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:1",
+          "fingerprint": "4a7235baddf2c6a3"
         }
       ],
-      "updatedAt": "2026-12-28",
+      "updatedAt": "2026-12-30",
       "reviewStatus": "candidate",
-      "context": "学園での呼び方を相談する場面と、掃除・食事の会話。",
+      "context": "学園での呼び方の相談、掃除と食事の場面に加え、エピソード０の撮影休憩、ライブ前の励まし、ダンス指導。",
       "directions": [
         {
           "subjectId": "kanae",
@@ -1147,19 +1242,43 @@
               "fingerprint": "03b236c290c9c8c1"
             }
           ]
+        },
+        {
+          "speakerId": "kanae",
+          "targetId": "china",
+          "form": "お嬢様",
+          "basis": "screen",
+          "evidenceRefs": [
+            {
+              "id": "draft:V7axsa6t9rU:120:11",
+              "fingerprint": "35f42123e7494690"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:480:7",
+              "fingerprint": "7eb715df901c5cc4"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:960:1",
+              "fingerprint": "4a7235baddf2c6a3"
+            }
+          ]
         }
       ]
     },
     {
       "id": "kanae-stage",
       "title": "香名江が思い描く、千奈と立つ舞台と千奈に見せる舞台",
-      "summary": "香名江は主と同じ舞台を望むことを自分に禁じ、二人で立つ夢から覚めると動揺する。合格を報告する場面では、自分も舞台を楽しめたと話し、次はもっと大きな会場で千奈にライブを見せたいと誓う。ともに立つ願いと、自分の舞台を見てほしい願いの両方がうかがえる。",
+      "summary": "千奈と舞台に立ちたい自分を戒め、同じ舞台に立つ夢にも動揺した香名江が、考査では自分のためにも必死になれると気づく。本番で緊張が笑顔に変わったと聞き、千奈はその場所を見つけたことを喜ぶ。香名江が合格報告で約束したのは、もっと大きな会場で千奈に自分のライブを見せること。",
       "topic": "values",
       "characterIds": [
         "kanae",
         "china"
       ],
       "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:2040:0",
+          "fingerprint": "f10d82c6403c3ae1"
+        },
         {
           "id": "draft:mi8mQI31Xi0:2040:4",
           "fingerprint": "d9ea78b744965508"
@@ -1177,6 +1296,34 @@
           "fingerprint": "0fff499f6330f91b"
         },
         {
+          "id": "draft:mi8mQI31Xi0:3300:0",
+          "fingerprint": "347890e2ee89fe58"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3300:1",
+          "fingerprint": "019fab9a0d631eea"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3420:1",
+          "fingerprint": "654e3d71cdbcecf7"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3420:3",
+          "fingerprint": "1b055384edbf726b"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3420:4",
+          "fingerprint": "129cb2ac5ab36a6b"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3540:1",
+          "fingerprint": "aa06ff176c9bb399"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3540:2",
+          "fingerprint": "e4ed660ddc7eb105"
+        },
+        {
           "id": "draft:mi8mQI31Xi0:3600:0",
           "fingerprint": "913aed79ba2600cf"
         },
@@ -1189,17 +1336,25 @@
           "fingerprint": "3bb351abcb5c1f13"
         },
         {
+          "id": "draft:mi8mQI31Xi0:3600:3",
+          "fingerprint": "14b350ca3f1f853a"
+        },
+        {
           "id": "draft:mi8mQI31Xi0:3600:4",
           "fingerprint": "915bff1ebba5ba56"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:5",
+          "fingerprint": "0604b22a3a3557be"
         },
         {
           "id": "draft:mi8mQI31Xi0:3600:6",
           "fingerprint": "646f190cbed76203"
         }
       ],
-      "updatedAt": "2026-12-28",
+      "updatedAt": "2026-12-30",
       "reviewStatus": "candidate",
-      "context": "千奈と同じ舞台に立つ夢、オーディションの合格報告と将来のライブについて。",
+      "context": "千奈と同じ舞台に立つ夢、考査の合格報告と将来のライブについて。",
       "directions": [
         {
           "subjectId": "kanae",
@@ -1248,7 +1403,7 @@
     {
       "id": "kanae-choice",
       "title": "香名江が自分の好みを聞かれたとき",
-      "summary": "プロデューサーに好きなものを聞かれると、香名江は言いよどむ。趣味を問われても千奈に仕えるため学んだことに話が向く。食事選びでは千奈を待たせることを気にするが、一緒に考えようと誘われ、おそろいのハンバーガーに野菜を増やすと弾んだ丁寧語で答える。好物かどうかは不明。",
+      "summary": "好物をすぐに挙げられない香名江も、休日の過ごし方ならファンクラブの運営や衣装の手入れを挙げ、音楽の話では千奈の曲を真っ先に選ぶ。別の食事選びの場面では、一緒に考えようと誘われ、おそろいのハンバーガーに野菜を増やすと答える。その一食だけで好物とは決められない。",
       "topic": "preferences",
       "characterIds": [
         "kanae",
@@ -1265,12 +1420,32 @@
           "fingerprint": "38f8310f2911bd23"
         },
         {
+          "id": "draft:mi8mQI31Xi0:1020:2",
+          "fingerprint": "01b40f4a4027e4c1"
+        },
+        {
           "id": "draft:mi8mQI31Xi0:1020:3",
           "fingerprint": "a7ed7fb4af438d02"
         },
         {
           "id": "draft:mi8mQI31Xi0:1020:4",
           "fingerprint": "f261d561e0eb6ec8"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1020:5",
+          "fingerprint": "a2aebfb1b41c4f53"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1020:6",
+          "fingerprint": "2be528bbdbccdcd6"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1020:7",
+          "fingerprint": "3f512e6a14e94a8c"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1020:8",
+          "fingerprint": "9c41e31c7bdb8e9b"
         },
         {
           "id": "draft:P6h0W7O7C2w:120:9",
@@ -1289,7 +1464,7 @@
           "fingerprint": "08600e311ab14500"
         }
       ],
-      "updatedAt": "2026-12-28",
+      "updatedAt": "2026-12-30",
       "reviewStatus": "candidate",
       "context": "香名江自身の趣味や好みを尋ねる面談と、二人で食事を選ぶ場面。"
     },
@@ -1667,8 +1842,8 @@
     },
     {
       "id": "temari-reiris",
-      "title": "手毬が胸の内で語る満足と、仲間の前での照れ",
-      "summary": "手毬は内心で自分の出来への満足とRe:IRISへの愛着を語る。別の場面では咲季から感謝を伝えられると動揺し、ことねに涙を指摘されると反論する。仲間に抱く思いを表に出すことには照れがあるようだ。",
+      "title": "咲季の感謝に戸惑い、ことねに言い返す手毬",
+      "summary": "一緒にアイドルをしてくれてありがとうと咲季に言われ、手毬は急にそんなことを言わないでほしいと返す。ことねが手毬の涙に気づくと、手毬もことねのことを言い返す。",
       "topic": "speech",
       "characterIds": [
         "temari",
@@ -1676,18 +1851,6 @@
         "kotone"
       ],
       "evidenceRefs": [
-        {
-          "id": "draft:wS0nQ3LRFLM:1440:4",
-          "fingerprint": "610dac1496a988e8"
-        },
-        {
-          "id": "draft:wS0nQ3LRFLM:1440:5",
-          "fingerprint": "3f6e9641a75b8ad0"
-        },
-        {
-          "id": "draft:wS0nQ3LRFLM:1440:6",
-          "fingerprint": "c2cd28581756b4f2"
-        },
         {
           "id": "draft:T5i_EWtQZjM:1140:3",
           "fingerprint": "fb14c434e5858153"
@@ -1705,10 +1868,10 @@
           "fingerprint": "6bfafeddbdf1a429"
         }
       ],
-      "updatedAt": "2026-12-28",
+      "updatedAt": "2026-12-30",
       "reviewStatus": "candidate",
-      "reviewNote": "内心の描写は画面のみで取得した候補。二人への実際の発言と区別する。",
-      "context": "ライブ直後の手毬の内心と、控室で仲間に感謝を伝える場面。"
+      "reviewNote": "手毬の内心は保留。",
+      "context": "三人での優勝を喜ぶ場面。"
     },
     {
       "id": "tsubame-family",
@@ -2171,33 +2334,6 @@
           ]
         }
       ]
-    },
-    {
-      "id": "misuzu-temari-reunion",
-      "title": "美鈴の部屋の思い出と、手毬が提案した次の食事",
-      "summary": "手毬は以前、美鈴の部屋で過ごしたことを振り返る。美鈴が翌週に遊ぶ予定を調整しようと柔らかく提案すると、手毬は賛成して久しぶりに鍋を食べに行こうと誘う。食事が実現したかは不明。",
-      "topic": "relationship",
-      "characterIds": [
-        "misuzu",
-        "temari"
-      ],
-      "evidenceRefs": [
-        {
-          "id": "draft:Dq57Xx52J8c:120:6",
-          "fingerprint": "a4d3a5204b306882"
-        },
-        {
-          "id": "draft:Dq57Xx52J8c:240:8",
-          "fingerprint": "e1eb577144608b65"
-        },
-        {
-          "id": "draft:Dq57Xx52J8c:240:9",
-          "fingerprint": "b9da99aa7c6f4cb4"
-        }
-      ],
-      "updatedAt": "2026-12-28",
-      "reviewStatus": "candidate",
-      "context": "以前一緒に過ごした思い出と、再び遊ぶ予定についての会話。"
     },
     {
       "id": "tsubame-mao-cooperation-tension",
@@ -2852,6 +2988,1040 @@
             {
               "id": "draft:qaJrhLL_dro:1380:9",
               "fingerprint": "cdc88ac96b514fe5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mao-festival-teaching",
+      "title": "三年生の麻央が演技を教える理由",
+      "summary": "莉波には執事役のコツを伝えると約束し、一年生にはすでに稽古をつけている。後輩への指導には卒業前に何かを残したいという思いがある。自分の進路については、合否が分からなくても九月の所属審査を受けると話す。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mx31EEKsxdQ:240:10",
+          "fingerprint": "b069263f95717bb7"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:0",
+          "fingerprint": "eeb50eab38d10699"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:1",
+          "fingerprint": "a3cb7d6d2f5055b0"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:2",
+          "fingerprint": "cf71bda5b7fc3b63"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:3",
+          "fingerprint": "544136889ca5175e"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:4",
+          "fingerprint": "c2c40c71ef2c749b"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:5",
+          "fingerprint": "1efdf09557efb203"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:6",
+          "fingerprint": "42d57cf9dac7c1de"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:7",
+          "fingerprint": "2f3946617955b7cc"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:8",
+          "fingerprint": "78b24dd497fbc1bf"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:9",
+          "fingerprint": "642f21c1d1a78b13"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:10",
+          "fingerprint": "0685b70e36c7604e"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:11",
+          "fingerprint": "f9ca91bde7a9064d"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:12",
+          "fingerprint": "5c411f7cd0bf060a"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:13",
+          "fingerprint": "dad63066b2030ab8"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "topic": "values",
+      "characterIds": [
+        "mao",
+        "rinami"
+      ],
+      "context": "文化祭の執事喫茶と後輩の舞台の準備。",
+      "directions": [
+        {
+          "subjectId": "mao",
+          "objectId": "rinami",
+          "summary": "三年生で準備にも慣れていると伝え、実行委員の仕事に専念するよう促す。男装への不安には演技を教えると応じる。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mx31EEKsxdQ:300:0",
+              "fingerprint": "eeb50eab38d10699"
+            },
+            {
+              "id": "draft:mx31EEKsxdQ:300:1",
+              "fingerprint": "a3cb7d6d2f5055b0"
+            },
+            {
+              "id": "draft:mx31EEKsxdQ:300:2",
+              "fingerprint": "cf71bda5b7fc3b63"
+            },
+            {
+              "id": "draft:mx31EEKsxdQ:300:4",
+              "fingerprint": "c2c40c71ef2c749b"
+            },
+            {
+              "id": "draft:mx31EEKsxdQ:300:6",
+              "fingerprint": "42d57cf9dac7c1de"
+            }
+          ]
+        },
+        {
+          "subjectId": "rinami",
+          "objectId": "mao",
+          "summary": "男装をする機会が少なく、うまく演じられるかと打ち明ける。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mx31EEKsxdQ:300:5",
+              "fingerprint": "1efdf09557efb203"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "china-festival-rinami",
+      "title": "千奈が夜食のお礼に添える「莉波お姉様」",
+      "summary": "文化祭の準備中、夜食を持ってきた莉波に、千奈は名前にお姉様を添えて感謝する。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mx31EEKsxdQ:480:9",
+          "fingerprint": "972c7d83db65f711"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:480:10",
+          "fingerprint": "7d3431b4adc9b2f7"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "topic": "address",
+      "characterIds": [
+        "china",
+        "rinami"
+      ],
+      "context": "夜の教室への差し入れ。",
+      "directions": [],
+      "addressForms": [
+        {
+          "speakerId": "china",
+          "targetId": "rinami",
+          "form": "莉波お姉様",
+          "basis": "summary",
+          "evidenceRefs": [
+            {
+              "id": "draft:mx31EEKsxdQ:480:10",
+              "fingerprint": "7d3431b4adc9b2f7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rinami-festival-time",
+      "title": "莉波が待ち望んだ未来と、終わってほしくなかった時間",
+      "summary": "先輩のように輝き、早くプロになりたかった莉波には、文化祭の準備がいつまでも続けばいいと思った記憶もある。星南が珍しくはしゃいでいたと覚えているのは、同級生と音楽やお菓子を楽しんだ夜だった。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mx31EEKsxdQ:660:5",
+          "fingerprint": "ab18b37b117982f8"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:660:6",
+          "fingerprint": "62c7e53a2d5aebfe"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:660:7",
+          "fingerprint": "1612a58636fe6b3f"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:660:8",
+          "fingerprint": "41443327d1e1fe0f"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:660:9",
+          "fingerprint": "797a7e8095a4fb14"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:660:10",
+          "fingerprint": "7a55aad553f4997a"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:660:11",
+          "fingerprint": "83d9e048d4e2e899"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:720:2",
+          "fingerprint": "c99e4ebd1eb54bde"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:720:4",
+          "fingerprint": "4f571095ea1a9a6d"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:720:5",
+          "fingerprint": "f64638158886a533"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:720:6",
+          "fingerprint": "7463d7e14dc7661b"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:720:7",
+          "fingerprint": "9d3d31e8ade2148b"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:720:8",
+          "fingerprint": "8f257a0d8f5c77f3"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "topic": "values",
+      "characterIds": [
+        "rinami",
+        "sena"
+      ],
+      "context": "最後の文化祭を前に、一年生のころを振り返る。",
+      "directions": [
+        {
+          "subjectId": "sena",
+          "objectId": "rinami",
+          "summary": "一年生のころの夜の作業を思い出し、莉波まで珍しくはしゃいでいたと振り返る。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mx31EEKsxdQ:660:7",
+              "fingerprint": "1612a58636fe6b3f"
+            },
+            {
+              "id": "draft:mx31EEKsxdQ:660:10",
+              "fingerprint": "7a55aad553f4997a"
+            }
+          ]
+        },
+        {
+          "subjectId": "rinami",
+          "objectId": "sena",
+          "summary": "お菓子や音楽を持ち寄った記憶を返し、準備中の楽しさを語る。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mx31EEKsxdQ:660:8",
+              "fingerprint": "41443327d1e1fe0f"
+            },
+            {
+              "id": "draft:mx31EEKsxdQ:660:9",
+              "fingerprint": "797a7e8095a4fb14"
+            },
+            {
+              "id": "draft:mx31EEKsxdQ:660:11",
+              "fingerprint": "83d9e048d4e2e899"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kanae-china-childhood",
+      "title": "千奈のいう家族同然の親しさと、香名江が語る近侍の来歴",
+      "summary": "千奈は撮影の緊張が和らぐ理由に香名江の存在を挙げ、物心ついたころから一緒だったとプロデューサーに説明する。中学までは母の手伝いで通っていたという香名江の説明から、幼いころから一緒にいた期間と住み込みの期間は区別できる。親愛度コミュで、千奈は悩みを打ち明け合った場所を覚えており、香名江も自分が慰められた日を思い出す。",
+      "evidenceRefs": [
+        {
+          "id": "draft:V7axsa6t9rU:120:11",
+          "fingerprint": "35f42123e7494690"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:180:1",
+          "fingerprint": "09e7692e0c677111"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:180:2",
+          "fingerprint": "d59a0a597315853b"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:180:3",
+          "fingerprint": "ab1f0c1fd37a9b3f"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:180:4",
+          "fingerprint": "559b69182cc3965f"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:180:5",
+          "fingerprint": "38200e0b13d2511f"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:180:6",
+          "fingerprint": "10c515b126a62131"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:180:7",
+          "fingerprint": "f83bdcaacb968c2b"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:240:0",
+          "fingerprint": "894670c5bc290124"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2880:0",
+          "fingerprint": "b3efcb19cabe7dbd"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2880:1",
+          "fingerprint": "07c3aa8956942263"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2880:2",
+          "fingerprint": "22182086580cfff8"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2880:3",
+          "fingerprint": "cc63ed8fdafb0894"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2880:4",
+          "fingerprint": "f86d8bce6a2d1564"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2880:5",
+          "fingerprint": "3206978544aa5d6c"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "topic": "family",
+      "characterIds": [
+        "china",
+        "kanae"
+      ],
+      "context": "撮影の休憩中の紹介と、考査の日に二人がそれぞれ思い出した幼少期。",
+      "directions": [
+        {
+          "subjectId": "china",
+          "objectId": "kanae",
+          "summary": "そばにいてくれると安心すると本人に伝え、プロデューサーには家族同然の存在と紹介する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:V7axsa6t9rU:180:3",
+              "fingerprint": "ab1f0c1fd37a9b3f"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:180:4",
+              "fingerprint": "559b69182cc3965f"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:180:6",
+              "fingerprint": "10c515b126a62131"
+            }
+          ]
+        },
+        {
+          "subjectId": "kanae",
+          "objectId": "china",
+          "summary": "撮影の合間に休憩を勧め、不安そうに出来を尋ねる千奈に、見ていてうれしかったと答える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:V7axsa6t9rU:120:11",
+              "fingerprint": "35f42123e7494690"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:180:2",
+              "fingerprint": "d59a0a597315853b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kanae-china-trust",
+      "title": "本番の前後で入れ替わる、相手ならできると信じる側",
+      "summary": "共演者への迷惑を心配する千奈を、香名江はこれまでの練習を見てきたと励ます。その後、特典を取りに出た香名江がまだ戻らないときには、千奈のほうが間に合わせてくれると信じて待つ。千奈の心配と信頼は同時に表れている。",
+      "evidenceRefs": [
+        {
+          "id": "draft:V7axsa6t9rU:480:3",
+          "fingerprint": "3a8adec74b0e17c4"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:4",
+          "fingerprint": "da5f4d55e85b96e8"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:5",
+          "fingerprint": "96a25a1f9209769f"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:6",
+          "fingerprint": "078bfacba2f877bb"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:7",
+          "fingerprint": "7eb715df901c5cc4"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:8",
+          "fingerprint": "49a851d3f8b5e76f"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:9",
+          "fingerprint": "b7eb02847bc7dfd7"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:10",
+          "fingerprint": "f2038799467401f5"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:4",
+          "fingerprint": "425153f5fae98321"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:5",
+          "fingerprint": "b84a7209c7d80dac"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:6",
+          "fingerprint": "bc9fcc5ecbcde8ca"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:7",
+          "fingerprint": "8f9111f28f084c6d"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:8",
+          "fingerprint": "d1e503615d134853"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:9",
+          "fingerprint": "97821a8890cfbb33"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:10",
+          "fingerprint": "a58463b913a1b57a"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:11",
+          "fingerprint": "b88f6a4d3954bc2b"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:600:2",
+          "fingerprint": "839794b2d94b4bb6"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:600:3",
+          "fingerprint": "a44c84d8d2c64571"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:720:5",
+          "fingerprint": "281c3de6f7ffaabb"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:720:6",
+          "fingerprint": "fcd34a2ffedcf9ec"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:720:7",
+          "fingerprint": "68804e8386a48a60"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:720:8",
+          "fingerprint": "cebf95cf1deb04e1"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:720:9",
+          "fingerprint": "a0c69a6f982620b4"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:720:10",
+          "fingerprint": "e79b914c7ca1a2ea"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:720:11",
+          "fingerprint": "d156ec3ed37d1517"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "topic": "relationship",
+      "characterIds": [
+        "kanae",
+        "china"
+      ],
+      "context": "広島でのライブとサイン会。",
+      "directions": [
+        {
+          "subjectId": "kanae",
+          "objectId": "china",
+          "summary": "練習を見てきたから本番を任せられると考え、特典の手配を引き受ける。",
+          "evidenceRefs": [
+            {
+              "id": "draft:V7axsa6t9rU:480:7",
+              "fingerprint": "7eb715df901c5cc4"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:480:8",
+              "fingerprint": "49a851d3f8b5e76f"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:540:10",
+              "fingerprint": "a58463b913a1b57a"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:600:2",
+              "fingerprint": "839794b2d94b4bb6"
+            }
+          ]
+        },
+        {
+          "subjectId": "china",
+          "objectId": "kanae",
+          "summary": "受け取りを託して帰りを信じ、戻った香名江の汗や息切れにも気づく。",
+          "evidenceRefs": [
+            {
+              "id": "draft:V7axsa6t9rU:600:3",
+              "fingerprint": "a44c84d8d2c64571"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:720:5",
+              "fingerprint": "281c3de6f7ffaabb"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:720:6",
+              "fingerprint": "fcd34a2ffedcf9ec"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:720:8",
+              "fingerprint": "cebf95cf1deb04e1"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:720:10",
+              "fingerprint": "e79b914c7ca1a2ea"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:720:11",
+              "fingerprint": "d156ec3ed37d1517"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kanae-turn-study",
+      "title": "トレーナーの動きを研究し、千奈に実演する香名江",
+      "summary": "香名江は千奈の足が滑った原因を勢いと軸の取り方から説明し、動いて見せる。千奈がアイドルのようだと評価した指先までの動きを、香名江自身は研究した手本の再現と捉えている。",
+      "evidenceRefs": [
+        {
+          "id": "draft:V7axsa6t9rU:960:0",
+          "fingerprint": "2a464d418dbd9089"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:1",
+          "fingerprint": "4a7235baddf2c6a3"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:2",
+          "fingerprint": "48453a2616d62a49"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:3",
+          "fingerprint": "dde42312db874ce6"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:4",
+          "fingerprint": "80dbfb0bd1945eca"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:5",
+          "fingerprint": "9e2175d53569cce2"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:6",
+          "fingerprint": "947a8fa76931f11e"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:7",
+          "fingerprint": "d321decf02c67590"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:8",
+          "fingerprint": "755c345ae5989b55"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:9",
+          "fingerprint": "3bee5ce3def07932"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "topic": "ability",
+      "characterIds": [
+        "kanae",
+        "china"
+      ],
+      "context": "千奈に頼まれたダンスの特訓。",
+      "directions": [
+        {
+          "subjectId": "china",
+          "objectId": "kanae",
+          "summary": "指先まで整った動きを見て、アイドルのようだと評する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:V7axsa6t9rU:960:3",
+              "fingerprint": "dde42312db874ce6"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:960:5",
+              "fingerprint": "9e2175d53569cce2"
+            }
+          ]
+        },
+        {
+          "subjectId": "kanae",
+          "objectId": "china",
+          "summary": "勢いと軸の問題を指摘して手本を見せ、研究した動きを再現したと説明する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:V7axsa6t9rU:960:1",
+              "fingerprint": "4a7235baddf2c6a3"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:960:2",
+              "fingerprint": "48453a2616d62a49"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:960:4",
+              "fingerprint": "80dbfb0bd1945eca"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:960:7",
+              "fingerprint": "d321decf02c67590"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "china-kanae-own-wish",
+      "title": "千奈が香名江に用意したいのは、自分で夢を選ぶ機会",
+      "summary": "香名江が練習を手伝うために研究したという踊りに、千奈は本人の興味も感じ取る。自分の命令なら従ってくれるからこそ、仕事の一つになってしまうと心配し、プロデューサーにきっかけ作りを頼む。",
+      "evidenceRefs": [
+        {
+          "id": "draft:V7axsa6t9rU:960:0",
+          "fingerprint": "2a464d418dbd9089"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:1",
+          "fingerprint": "4a7235baddf2c6a3"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:2",
+          "fingerprint": "48453a2616d62a49"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:3",
+          "fingerprint": "dde42312db874ce6"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:4",
+          "fingerprint": "80dbfb0bd1945eca"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:5",
+          "fingerprint": "9e2175d53569cce2"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:6",
+          "fingerprint": "947a8fa76931f11e"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:7",
+          "fingerprint": "d321decf02c67590"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:8",
+          "fingerprint": "755c345ae5989b55"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:9",
+          "fingerprint": "3bee5ce3def07932"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:60:0",
+          "fingerprint": "90314caf8f4c3956"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:60:1",
+          "fingerprint": "a3279c0e5727130e"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:60:2",
+          "fingerprint": "2c0eeb6f36ef5dac"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:60:3",
+          "fingerprint": "d7db6e9d45cbf2e2"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:60:4",
+          "fingerprint": "e751f3a603355fad"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:60:5",
+          "fingerprint": "70b1da43699d8550"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:120:0",
+          "fingerprint": "c40d176ecad43fac"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:120:1",
+          "fingerprint": "904411b31683d00e"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:120:4",
+          "fingerprint": "15b8a1a68894c0e9"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:120:5",
+          "fingerprint": "2971dd53c85afe2f"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:0",
+          "fingerprint": "5471149915ad3aab"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:1",
+          "fingerprint": "0dfa01df8b0fdabf"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:2",
+          "fingerprint": "4d6e91fe081333c1"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:3",
+          "fingerprint": "efaa2af03682274e"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:4",
+          "fingerprint": "540a63d1603692cc"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:5",
+          "fingerprint": "1d4fdfcf68763faa"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:6",
+          "fingerprint": "ac08badf8c045398"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:7",
+          "fingerprint": "0a02651fc1b06a80"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "topic": "values",
+      "characterIds": [
+        "china",
+        "kanae",
+        "producer"
+      ],
+      "context": "エピソード０の実演と、親愛度コミュで千奈が自主練を振り返る場面。",
+      "directions": [
+        {
+          "subjectId": "kanae",
+          "objectId": "china",
+          "summary": "千奈に動きを見せた本人は、トレーナーの手本を再現したと説明している。",
+          "evidenceRefs": [
+            {
+              "id": "draft:V7axsa6t9rU:960:4",
+              "fingerprint": "80dbfb0bd1945eca"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:960:7",
+              "fingerprint": "d321decf02c67590"
+            }
+          ]
+        },
+        {
+          "subjectId": "china",
+          "objectId": "kanae",
+          "summary": "踊りの上達や衣装を見たときの様子から、本人にも関心があるのではと考える。命令で始めさせることは避けたい。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:60:0",
+              "fingerprint": "90314caf8f4c3956"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:60:1",
+              "fingerprint": "a3279c0e5727130e"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:60:2",
+              "fingerprint": "2c0eeb6f36ef5dac"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:60:4",
+              "fingerprint": "e751f3a603355fad"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:60:5",
+              "fingerprint": "70b1da43699d8550"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:120:4",
+              "fingerprint": "15b8a1a68894c0e9"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:120:5",
+              "fingerprint": "2971dd53c85afe2f"
+            }
+          ]
+        },
+        {
+          "subjectId": "producer",
+          "objectId": "china",
+          "summary": "自分も香名江をアイドルにしたいと明かし、転入試験の難しさを説明する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:180:0",
+              "fingerprint": "5471149915ad3aab"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:180:2",
+              "fingerprint": "4d6e91fe081333c1"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:180:4",
+              "fingerprint": "540a63d1603692cc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kanae-producer-help",
+      "title": "応援より知識を求めていた香名江が、会報の共同作業を頼むまで",
+      "summary": "学ぶ意欲を褒められた香名江は、応援よりも知識がほしいと返す。後には自分の気持ちに気づかせてくれたと感謝し、もともと誰にも譲るつもりのなかった会報作りを一緒にしたいと頼む。プロデューサーも応じる。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:1620:5",
+          "fingerprint": "f916b18df42f8fab"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1620:6",
+          "fingerprint": "14e0e5601eb1e824"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1620:7",
+          "fingerprint": "e486da2d271a0413"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1620:8",
+          "fingerprint": "00466a6f08a75799"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1620:9",
+          "fingerprint": "188048d1daa7cede"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3420:3",
+          "fingerprint": "1b055384edbf726b"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3420:4",
+          "fingerprint": "129cb2ac5ab36a6b"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3420:5",
+          "fingerprint": "73bb161531262287"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3420:6",
+          "fingerprint": "46efb7ec123587f7"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3900:0",
+          "fingerprint": "6dadb17e04ac5c4f"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3900:1",
+          "fingerprint": "95846b46399aaa77"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3900:7",
+          "fingerprint": "9c43fd873c777cec"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3960:4",
+          "fingerprint": "dfef3f4622d73dbe"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3960:6",
+          "fingerprint": "176ee9c5ce3691e4"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3960:7",
+          "fingerprint": "6ae7af345ea79889"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3960:8",
+          "fingerprint": "75ba9cbb31168f97"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "topic": "relationship",
+      "characterIds": [
+        "kanae",
+        "producer"
+      ],
+      "context": "研修後のやりとり、考査の舞台裏、合格後の相談。",
+      "directions": [
+        {
+          "subjectId": "kanae",
+          "objectId": "producer",
+          "summary": "知見を求める段階から、感謝を伝え、自分の担当に加わってほしいと頼むまでになる。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:1620:8",
+              "fingerprint": "00466a6f08a75799"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:3420:4",
+              "fingerprint": "129cb2ac5ab36a6b"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:3900:0",
+              "fingerprint": "6dadb17e04ac5c4f"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:3900:7",
+              "fingerprint": "9c43fd873c777cec"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:3960:6",
+              "fingerprint": "176ee9c5ce3691e4"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:3960:7",
+              "fingerprint": "6ae7af345ea79889"
+            }
+          ]
+        },
+        {
+          "subjectId": "producer",
+          "objectId": "kanae",
+          "summary": "当初は距離があると内心で感じ、後に会報の協力を快諾する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:1620:9",
+              "fingerprint": "188048d1daa7cede"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:3960:8",
+              "fingerprint": "75ba9cbb31168f97"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "china-tutor-trust",
+      "title": "敬語のまま提案を遮る千奈が、先生に任せたこと",
+      "summary": "千奈は家庭教師を替える提案に、丁寧さを保ちながら強く反対する。今の人選を受け入れる理由に挙げたのは、曲を生かすためのプロデューサーの判断への信頼だった。",
+      "evidenceRefs": [
+        {
+          "id": "draft:38d2YdbcQ-4:120:0",
+          "fingerprint": "e73bd531b7a8b8c3"
+        },
+        {
+          "id": "draft:38d2YdbcQ-4:120:1",
+          "fingerprint": "5f03b4674901688c"
+        },
+        {
+          "id": "draft:38d2YdbcQ-4:120:2",
+          "fingerprint": "9ba8b1878b78d064"
+        },
+        {
+          "id": "draft:38d2YdbcQ-4:120:3",
+          "fingerprint": "767ec6732ce51909"
+        },
+        {
+          "id": "draft:38d2YdbcQ-4:120:4",
+          "fingerprint": "fc0bd45acda4689b"
+        },
+        {
+          "id": "draft:38d2YdbcQ-4:120:5",
+          "fingerprint": "28082d5f5de77f7d"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "topic": "relationship",
+      "characterIds": [
+        "china",
+        "producer"
+      ],
+      "context": "ガラクタロードの指導者をめぐる相談。",
+      "directions": [
+        {
+          "subjectId": "producer",
+          "objectId": "china",
+          "summary": "不安そうな様子を見て、今なら先方に負担をかけずに変更できると伝える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:38d2YdbcQ-4:120:0",
+              "fingerprint": "e73bd531b7a8b8c3"
+            },
+            {
+              "id": "draft:38d2YdbcQ-4:120:1",
+              "fingerprint": "5f03b4674901688c"
+            }
+          ]
+        },
+        {
+          "subjectId": "china",
+          "objectId": "producer",
+          "summary": "選んだ人が誰であっても、曲を輝かせるための判断だと信じて引き受ける。",
+          "evidenceRefs": [
+            {
+              "id": "draft:38d2YdbcQ-4:120:2",
+              "fingerprint": "9ba8b1878b78d064"
+            },
+            {
+              "id": "draft:38d2YdbcQ-4:120:3",
+              "fingerprint": "767ec6732ce51909"
+            },
+            {
+              "id": "draft:38d2YdbcQ-4:120:4",
+              "fingerprint": "fc0bd45acda4689b"
             }
           ]
         }
@@ -4019,8 +5189,20 @@
       "id": "perfume-leadership-aftermath",
       "videoId": "qaJrhLL_dro",
       "title": "頼りなかったという自己評価と、メンバーの感謝",
-      "summary": "撮影後、リーリヤはリーダーとして頼りなかったと振り返る。咲季は良いCMにできたと否定し、リーリヤの助言が頼りになったと感謝を伝える。リーリヤは二人が支えてくれたおかげだと返す。",
+      "summary": "撮影をやり遂げたと佑芽が喜び、リーリヤは二人に礼を言ってから、頼りないリーダーだったと振り返る。咲季はCMの出来とリーリヤの助言を挙げて反論する。リーリヤも二人に支えられたからだと返す。",
       "evidenceRefs": [
+        {
+          "id": "draft:qaJrhLL_dro:1200:11",
+          "fingerprint": "b6cac1a801969e09"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:12",
+          "fingerprint": "e52d0b49ccefe661"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:13",
+          "fingerprint": "18fb22c739498759"
+        },
         {
           "id": "draft:qaJrhLL_dro:1260:0",
           "fingerprint": "78b3d41885254fda"
@@ -4039,7 +5221,7 @@
         }
       ],
       "reviewStatus": "candidate",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-30"
     },
     {
       "id": "perfume-lilja-preference",
@@ -4082,6 +5264,1358 @@
       ],
       "reviewStatus": "candidate",
       "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "perfume-costume-photo",
+      "title": "誰が衣装を選んだのか、咲季が尋ねる",
+      "summary": "小悪魔の衣装が似合うか照れながら尋ねた咲季に、リーリヤは二人ともよく似合うと答える。咲季もリーリヤの着こなしを褒め、本人が選んだのかと聞く。リーリヤはイメージを伝え、形にしたのはデザイナーだと説明する。撮影前に記念写真を撮りたいという頼みには、咲季がすぐ応じる。",
+      "evidenceRefs": [
+        {
+          "id": "draft:qaJrhLL_dro:780:1",
+          "fingerprint": "a7914e72ac701681"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:780:2",
+          "fingerprint": "86f64aa1e8a9acc6"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:780:3",
+          "fingerprint": "a5456715bed27c91"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:780:4",
+          "fingerprint": "dd6e697e45624456"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:780:5",
+          "fingerprint": "09b73cf384c2b14e"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:780:6",
+          "fingerprint": "359958e8ae83888a"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:840:0",
+          "fingerprint": "e37d186727986250"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "qaJrhLL_dro"
+    },
+    {
+      "id": "perfume-ume-partner",
+      "title": "小悪魔を演じるとき、誰に語りかけるか",
+      "summary": "リーリヤが佑芽に勧めたのは、言葉を届ける相手を想像すること。急に恥ずかしくなったとこぼす佑芽をリーリヤが送り出す。佑芽がうまくいったと報告すると、リーリヤも喜ぶ。まだ全員での撮影が残っていると佑芽が伝え、今度は三人で力を合わせようとリーリヤが応じる。",
+      "evidenceRefs": [
+        {
+          "id": "draft:qaJrhLL_dro:1140:0",
+          "fingerprint": "48c11d2ffdf397f4"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1140:1",
+          "fingerprint": "2c811018c372dfcf"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:0",
+          "fingerprint": "4d3ff3c404d221f2"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:1",
+          "fingerprint": "ac61bb6ae745618e"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:2",
+          "fingerprint": "29deba38b758a9dd"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:3",
+          "fingerprint": "14cc5547d790fa2b"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:7",
+          "fingerprint": "428d845abd2620c1"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:8",
+          "fingerprint": "faa2b9599eb4c506"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:9",
+          "fingerprint": "88619be376e6b06c"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:10",
+          "fingerprint": "832ece945f24cd3f"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "qaJrhLL_dro"
+    },
+    {
+      "id": "festival-balloons",
+      "title": "清夏が恐竜だと思ったバルーンアート",
+      "summary": "莉波が飾り付けについて尋ねると、ことねが清夏とリーリヤの働きを紹介する。清夏が得意な腕を披露し、リーリヤが感心する。清夏もリーリヤの恐竜を褒めるが、作った本人はトイプードルだと控えめに訂正。清夏は笑いながら、かわいくできたことを喜ぶ。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mx31EEKsxdQ:120:2",
+          "fingerprint": "fffb73163b56ad98"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:120:3",
+          "fingerprint": "a2f8a1f5dcb808dd"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:120:4",
+          "fingerprint": "eef37d7703172cdf"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:120:5",
+          "fingerprint": "8917b630669d1300"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:120:6",
+          "fingerprint": "e060ec225321b8db"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:120:7",
+          "fingerprint": "95300974fd35f70c"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:120:8",
+          "fingerprint": "0a790a6454e394fe"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mx31EEKsxdQ"
+    },
+    {
+      "id": "festival-butler-coaching",
+      "title": "執事喫茶を任せた莉波も、執事を演じる",
+      "summary": "莉波が執事喫茶を任せきりにしたと謝る。麻央は準備にも慣れ、先生との交渉も順調だから実行委員の仕事に集中してほしいと返す。莉波が麻央と燕の執事姿を楽しみにすると、麻央は莉波の番も楽しみだと切り返す。男装の経験が少ないと打ち明ける莉波に、麻央は後で演技のコツを教えると約束する。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mx31EEKsxdQ:240:10",
+          "fingerprint": "b069263f95717bb7"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:0",
+          "fingerprint": "eeb50eab38d10699"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:1",
+          "fingerprint": "a3cb7d6d2f5055b0"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:2",
+          "fingerprint": "cf71bda5b7fc3b63"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:3",
+          "fingerprint": "544136889ca5175e"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:4",
+          "fingerprint": "c2c40c71ef2c749b"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:5",
+          "fingerprint": "1efdf09557efb203"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:6",
+          "fingerprint": "42d57cf9dac7c1de"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mx31EEKsxdQ"
+    },
+    {
+      "id": "festival-mao-future",
+      "title": "後輩に残したいものと、麻央自身の進路",
+      "summary": "莉波が一年生の演劇指導について聞くと、麻央は稽古を終えたばかりだと答える。三年生として後輩に何かを残したいと聞き、莉波は麻央自身の進路を尋ねる。麻央は九月の100プロ所属審査を受けると即答し、本所属を保証されていなくても挑む意志を示す。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mx31EEKsxdQ:300:7",
+          "fingerprint": "2f3946617955b7cc"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:8",
+          "fingerprint": "78b24dd497fbc1bf"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:9",
+          "fingerprint": "642f21c1d1a78b13"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:10",
+          "fingerprint": "0685b70e36c7604e"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:11",
+          "fingerprint": "f9ca91bde7a9064d"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:12",
+          "fingerprint": "5c411f7cd0bf060a"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:13",
+          "fingerprint": "dad63066b2030ab8"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mx31EEKsxdQ"
+    },
+    {
+      "id": "festival-night-food",
+      "title": "夜食を届けた莉波に、千奈が準備の手応えを話す",
+      "summary": "莉波が準備中の皆におにぎりを届け、千奈が礼を言う。莉波が謎解き企画も美鈴と担当していて大変だろうとねぎらうと、千奈は忙しくても楽しく、さらに工夫を重ねたと話す。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mx31EEKsxdQ:480:9",
+          "fingerprint": "972c7d83db65f711"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:480:10",
+          "fingerprint": "7d3431b4adc9b2f7"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:540:2",
+          "fingerprint": "978eeca531563ed4"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:540:6",
+          "fingerprint": "bec02865c15d4b1c"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:540:7",
+          "fingerprint": "830df2d0a75394f3"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mx31EEKsxdQ"
+    },
+    {
+      "id": "festival-night-memories",
+      "title": "早く三年生になりたかった莉波が、準備の夜を惜しむ",
+      "summary": "見慣れた校舎も夜は不思議だという莉波の言葉から、星南が一年生のころも遅くまで準備したと思い出す。莉波がお菓子と音楽の話をすると、星南は莉波も珍しくはしゃいでいたと返す。莉波は本番も楽しみだったが、準備の日々が続いてほしかったと明かす。早く先輩のように舞台に立ちたいと願っていたころを振り返り、三年間の短さをかみしめる。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mx31EEKsxdQ:660:5",
+          "fingerprint": "ab18b37b117982f8"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:660:6",
+          "fingerprint": "62c7e53a2d5aebfe"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:660:7",
+          "fingerprint": "1612a58636fe6b3f"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:660:8",
+          "fingerprint": "41443327d1e1fe0f"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:660:9",
+          "fingerprint": "797a7e8095a4fb14"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:660:10",
+          "fingerprint": "7a55aad553f4997a"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:660:11",
+          "fingerprint": "83d9e048d4e2e899"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:720:2",
+          "fingerprint": "c99e4ebd1eb54bde"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:720:4",
+          "fingerprint": "4f571095ea1a9a6d"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:720:5",
+          "fingerprint": "f64638158886a533"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:720:6",
+          "fingerprint": "7463d7e14dc7661b"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:720:7",
+          "fingerprint": "9d3d31e8ade2148b"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:720:8",
+          "fingerprint": "8f257a0d8f5c77f3"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mx31EEKsxdQ"
+    },
+    {
+      "id": "kanae-zero-tea",
+      "title": "撮影で緊張した千奈が、香名江を家族同然と紹介する",
+      "summary": "撮影の合間に香名江がお茶を出すと、千奈は自分がうまくできているか尋ねる。香名江が見ていて幸せだったと答えると、千奈は香名江がいると安心できると話す。プロデューサーには家族同然で、幼いころから一緒にいたと説明する。香名江の話では、中学までは母を手伝って本邸に通い、今は執事の技術を学びながら住み込みで仕えている。",
+      "evidenceRefs": [
+        {
+          "id": "draft:V7axsa6t9rU:120:11",
+          "fingerprint": "35f42123e7494690"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:180:1",
+          "fingerprint": "09e7692e0c677111"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:180:2",
+          "fingerprint": "d59a0a597315853b"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:180:3",
+          "fingerprint": "ab1f0c1fd37a9b3f"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:180:4",
+          "fingerprint": "559b69182cc3965f"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:180:5",
+          "fingerprint": "38200e0b13d2511f"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:180:6",
+          "fingerprint": "10c515b126a62131"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:180:7",
+          "fingerprint": "f83bdcaacb968c2b"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:240:0",
+          "fingerprint": "894670c5bc290124"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "V7axsa6t9rU"
+    },
+    {
+      "id": "kanae-zero-concert",
+      "title": "仲間に迷惑をかけたくない千奈に、香名江が示した根拠",
+      "summary": "広島観光のしおりを作った香名江に感謝したあと、千奈はライブへの不安を口にする。香名江に理由を問われ、一人の舞台ではないから他の人に迷惑をかけたくないと明かす。香名江は誰よりも努力する姿を見てきたから大丈夫だと励ます。千奈は弱音を少し恥じつつ、ライブもサイン会も全力で臨むと答える。",
+      "evidenceRefs": [
+        {
+          "id": "draft:V7axsa6t9rU:480:0",
+          "fingerprint": "64cbad6a5e5f988b"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:1",
+          "fingerprint": "e243a1cf23c9d439"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:2",
+          "fingerprint": "78a58fa94845acd2"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:3",
+          "fingerprint": "3a8adec74b0e17c4"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:4",
+          "fingerprint": "da5f4d55e85b96e8"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:5",
+          "fingerprint": "96a25a1f9209769f"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:6",
+          "fingerprint": "078bfacba2f877bb"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:7",
+          "fingerprint": "7eb715df901c5cc4"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:8",
+          "fingerprint": "49a851d3f8b5e76f"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:9",
+          "fingerprint": "b7eb02847bc7dfd7"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:10",
+          "fingerprint": "f2038799467401f5"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:1",
+          "fingerprint": "e04c9e90c51cf300"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "V7axsa6t9rU"
+    },
+    {
+      "id": "kanae-zero-delivery",
+      "title": "届かない特典を香名江に託し、帰りを待つ千奈",
+      "summary": "電話を終えた香名江に千奈が事情を尋ねる。サイン会の特典が別の場所に送られ、渋滞もあると聞き、千奈はファンに渡せなくなることを心配する。香名江は自分が取りに行くからライブに集中するよう促し、千奈は任せる。後で到着を案じながらも間に合うと信じて待つ千奈のもとへ、香名江が特典を持って戻る。千奈は喜び、汗と息切れに気づく。",
+      "evidenceRefs": [
+        {
+          "id": "draft:V7axsa6t9rU:540:4",
+          "fingerprint": "425153f5fae98321"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:5",
+          "fingerprint": "b84a7209c7d80dac"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:6",
+          "fingerprint": "bc9fcc5ecbcde8ca"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:7",
+          "fingerprint": "8f9111f28f084c6d"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:8",
+          "fingerprint": "d1e503615d134853"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:9",
+          "fingerprint": "97821a8890cfbb33"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:10",
+          "fingerprint": "a58463b913a1b57a"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:11",
+          "fingerprint": "b88f6a4d3954bc2b"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:600:2",
+          "fingerprint": "839794b2d94b4bb6"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:600:3",
+          "fingerprint": "a44c84d8d2c64571"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:720:5",
+          "fingerprint": "281c3de6f7ffaabb"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:720:6",
+          "fingerprint": "fcd34a2ffedcf9ec"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:720:7",
+          "fingerprint": "68804e8386a48a60"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:720:8",
+          "fingerprint": "cebf95cf1deb04e1"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:720:9",
+          "fingerprint": "a0c69a6f982620b4"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:720:10",
+          "fingerprint": "e79b914c7ca1a2ea"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:720:11",
+          "fingerprint": "d156ec3ed37d1517"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "V7axsa6t9rU"
+    },
+    {
+      "id": "kanae-zero-thanks",
+      "title": "プロデューサーのお礼に香名江が答えたこと",
+      "summary": "広島を駆けたメイドが話題になったと千奈が伝えると、香名江は恐縮する。プロデューサーが助かったと礼を言っても、香名江は千奈を守るのが自分の務めだと答える。千奈が今後の遠征にプロデューサーを誘うと、香名江も必ず同行すると宣言する。",
+      "evidenceRefs": [
+        {
+          "id": "draft:V7axsa6t9rU:840:0",
+          "fingerprint": "bcf499f6788d6f34"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:840:1",
+          "fingerprint": "936a7a2aee27e25c"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:840:2",
+          "fingerprint": "66a7840952682c99"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:840:3",
+          "fingerprint": "b5b9ea54e39efcf6"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:840:4",
+          "fingerprint": "33090132df1957b7"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:840:5",
+          "fingerprint": "91dc2004b60dfaf6"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:840:6",
+          "fingerprint": "a398fa1942cbe0f3"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:840:7",
+          "fingerprint": "a96560ecce5f0593"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "V7axsa6t9rU"
+    },
+    {
+      "id": "kanae-zero-turn",
+      "title": "千奈にはアイドルの動き、香名江には手本の再現",
+      "summary": "千奈が特訓への付き合いを求め、香名江が応じる。練習で千奈が足を滑らせると、香名江は勢いが強すぎると指摘し、軸を意識した動きを見せる。千奈は指先まで伸びた姿に感心し、トレーナーを研究したという説明を聞いても本物のアイドルのようだと褒める。香名江は手本を再現しただけだと答えて次のステップに進み、千奈は負けないと張り切る。",
+      "evidenceRefs": [
+        {
+          "id": "draft:V7axsa6t9rU:900:5",
+          "fingerprint": "3e3d02718b43c5cd"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:900:6",
+          "fingerprint": "5603da2942644c14"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:900:7",
+          "fingerprint": "2ff76bb2f6c0fdf7"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:900:8",
+          "fingerprint": "3ff1e26d5cfcce0b"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:0",
+          "fingerprint": "2a464d418dbd9089"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:1",
+          "fingerprint": "4a7235baddf2c6a3"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:2",
+          "fingerprint": "48453a2616d62a49"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:3",
+          "fingerprint": "dde42312db874ce6"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:4",
+          "fingerprint": "80dbfb0bd1945eca"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:5",
+          "fingerprint": "9e2175d53569cce2"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:6",
+          "fingerprint": "947a8fa76931f11e"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:7",
+          "fingerprint": "d321decf02c67590"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:8",
+          "fingerprint": "755c345ae5989b55"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:9",
+          "fingerprint": "3bee5ce3def07932"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "V7axsa6t9rU"
+    },
+    {
+      "id": "kanae-transfer-wish",
+      "title": "千奈が香名江にアイドルになるよう命じない理由",
+      "summary": "自主練で一緒に踊ったときの上手さや、衣装に目を輝かせた様子から、千奈は香名江自身もアイドルに興味があると考える。ただ、自分が命じればメイドの仕事になってしまう。本人が夢を見るきっかけを作りたいと相談すると、プロデューサーも踊りを見たことがあり、同じ考えだったと明かす。千奈は驚き、転入試験の相談へ進む。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:60:0",
+          "fingerprint": "90314caf8f4c3956"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:60:1",
+          "fingerprint": "a3279c0e5727130e"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:60:2",
+          "fingerprint": "2c0eeb6f36ef5dac"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:60:3",
+          "fingerprint": "d7db6e9d45cbf2e2"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:60:4",
+          "fingerprint": "e751f3a603355fad"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:60:5",
+          "fingerprint": "70b1da43699d8550"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:120:0",
+          "fingerprint": "c40d176ecad43fac"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:120:1",
+          "fingerprint": "904411b31683d00e"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:120:4",
+          "fingerprint": "15b8a1a68894c0e9"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:120:5",
+          "fingerprint": "2971dd53c85afe2f"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:0",
+          "fingerprint": "5471149915ad3aab"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:1",
+          "fingerprint": "0dfa01df8b0fdabf"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:2",
+          "fingerprint": "4d6e91fe081333c1"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:3",
+          "fingerprint": "efaa2af03682274e"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:4",
+          "fingerprint": "540a63d1603692cc"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:5",
+          "fingerprint": "1d4fdfcf68763faa"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:6",
+          "fingerprint": "ac08badf8c045398"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:7",
+          "fingerprint": "0a02651fc1b06a80"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mi8mQI31Xi0"
+    },
+    {
+      "id": "kanae-address-talk",
+      "title": "学校で名前を呼ぶ許しと、呼び慣れた「お嬢様」",
+      "summary": "長年の習慣が出たと詫びる香名江に、千奈は名前で呼んでよいと伝える。香名江は呼び捨てはとてもできないと、今までの呼び方を使う許しを求める。千奈はそれを認めるが、直後にハンカチも宿題も忘れていたと泣きつく。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:600:1",
+          "fingerprint": "dab44ca2191e21ab"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:600:2",
+          "fingerprint": "c6876ee0207da5f5"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:600:3",
+          "fingerprint": "930366c84d492b1c"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:600:4",
+          "fingerprint": "cf9b9c79dbf6f2d5"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:600:5",
+          "fingerprint": "edfce10707faeaf9"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:600:6",
+          "fingerprint": "4ee6103d8851cc60"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mi8mQI31Xi0"
+    },
+    {
+      "id": "kanae-interview-holiday",
+      "title": "好きなものを尋ねると、千奈の予定が出てくる",
+      "summary": "自分の好物が思い浮かばない香名江に、プロデューサーは自分のために料理をするかと聞く。好みを探る意図を疑われ、趣味や休日、音楽へと質問を変える。香名江は教養を身につけた理由も、会報や衣装の手入れに追われる休日も千奈を中心に説明し、音楽では千奈の曲を真っ先に挙げる。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:1020:0",
+          "fingerprint": "8fb4768c84e1000e"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1020:1",
+          "fingerprint": "38f8310f2911bd23"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1020:2",
+          "fingerprint": "01b40f4a4027e4c1"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1020:3",
+          "fingerprint": "a7ed7fb4af438d02"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1020:4",
+          "fingerprint": "f261d561e0eb6ec8"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1020:5",
+          "fingerprint": "a2aebfb1b41c4f53"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1020:6",
+          "fingerprint": "2be528bbdbccdcd6"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1020:7",
+          "fingerprint": "3f512e6a14e94a8c"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1020:8",
+          "fingerprint": "9c41e31c7bdb8e9b"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1080:0",
+          "fingerprint": "2b704570a0cf56bb"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1080:1",
+          "fingerprint": "3bd6ac86d9595c6f"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mi8mQI31Xi0"
+    },
+    {
+      "id": "kanae-interview-if",
+      "title": "メイドでなかったら、自分でアイドルを選ぶか",
+      "summary": "アイドルを人々を導く光と捉え、その位置に千奈を置く香名江に、プロデューサーはメイドでなかったら自分もアイドルをやりたいかと尋ねる。そんな自分を考えたことがないと戸惑う香名江に、高校一年生として考えるよう促すが、答えはまだ分からないというものだった。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:1140:2",
+          "fingerprint": "5c8181b35209eb0a"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1140:3",
+          "fingerprint": "d4330a24064dbc46"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1140:4",
+          "fingerprint": "742d5dbc825cdd95"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1140:5",
+          "fingerprint": "ba141520370af77c"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1140:6",
+          "fingerprint": "952ab6f8e2a678b7"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mi8mQI31Xi0"
+    },
+    {
+      "id": "kanae-hairpin-gift",
+      "title": "かつての贈り物を思い出し、今度は千奈が髪飾りを渡す",
+      "summary": "千奈が香名江からもらった髪飾りの思い出を話し、香名江は大切にしてくれたことに礼を言う。今度は千奈が遅ればせながら入学祝いにすずらんの髪飾りを用意していた。宝物にすると喜ぶ香名江に、千奈は泣いたらメイクが崩れると冗談を添える。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:1860:0",
+          "fingerprint": "028145da6d8b816c"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1860:1",
+          "fingerprint": "d90603f0a7af89bd"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1860:2",
+          "fingerprint": "485d06b39e93be56"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1860:3",
+          "fingerprint": "cb711ee530f8021c"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1860:4",
+          "fingerprint": "d7ef2587437a5a35"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1860:5",
+          "fingerprint": "8aeef244efbc5323"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1860:6",
+          "fingerprint": "c0d1550c9f2e1487"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mi8mQI31Xi0"
+    },
+    {
+      "id": "kanae-costume-praise",
+      "title": "鏡の中の姿に戸惑う香名江を、千奈が以前からきれいだったと褒める",
+      "summary": "衣装を着た自分に香名江が驚くと、千奈はスタイルや凛とした雰囲気を褒める。プロデューサーも千奈とは違う魅力を認める。香名江が本当かと聞き返すと、千奈は前からきれいだと思っていたと伝え、自分も大人っぽくしてみたいと話す。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:1920:0",
+          "fingerprint": "c86e1e79723206ec"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1920:1",
+          "fingerprint": "94fe3664f4120211"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1920:2",
+          "fingerprint": "aaf586a6dfb7c926"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1920:3",
+          "fingerprint": "7c6d5d735013a9f2"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1920:4",
+          "fingerprint": "8b45a342502c47f4"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1920:5",
+          "fingerprint": "db9c91019d57a842"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1980:1",
+          "fingerprint": "ffe3af22435218ca"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1980:2",
+          "fingerprint": "e7c7a1055bbcb500"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1980:3",
+          "fingerprint": "826e9d9159b0ddf2"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mi8mQI31Xi0"
+    },
+    {
+      "id": "kanae-kitchen",
+      "title": "手伝いたかった千奈と、気を遣わせたと悔やむ香名江",
+      "summary": "台所に立つ千奈に香名江が事情を聞く。手伝おうとして失敗したと聞き、香名江は片付けて作り直すと申し出る。かえって手間を増やしたと千奈が謝ると、香名江はそれを否定し、内心では千奈に気を遣わせたことを悔やむ。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:2520:5",
+          "fingerprint": "0fe0613e629fba2f"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2580:0",
+          "fingerprint": "a39ddacfb3337e9c"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2580:1",
+          "fingerprint": "9729e2968df471a5"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2580:2",
+          "fingerprint": "111a8079e3e14f6f"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2580:3",
+          "fingerprint": "f84b26da1092d394"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mi8mQI31Xi0"
+    },
+    {
+      "id": "kanae-exam-morning",
+      "title": "考査の朝、自分の準備を優先してと言われて",
+      "summary": "持ち物を確認する香名江に、千奈は考査の日くらい自分を優先するよう勧める。いつも朝の支度をしていると言いかけた香名江に、千奈は気持ちだけで十分だと返し、互いに頑張ろうと呼びかける。香名江は千奈が自立したら自分はどうなるのかと考え込み、考査へ足が向かなくなる。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:2820:0",
+          "fingerprint": "3dd0fa3f5f26be0c"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2820:1",
+          "fingerprint": "fbe1e750ebf03d5b"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2820:2",
+          "fingerprint": "cede258ae6bc16c2"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2820:3",
+          "fingerprint": "58e08c0fc678e8fb"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2820:4",
+          "fingerprint": "2fb9f5f7a18aa444"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2820:5",
+          "fingerprint": "52cf3701548cceab"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2820:6",
+          "fingerprint": "b809939c9a1523aa"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2820:7",
+          "fingerprint": "6e74001b1b1fce59"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mi8mQI31Xi0"
+    },
+    {
+      "id": "kanae-confidences",
+      "title": "千奈が香名江の行き先に心当たりを持っていた理由",
+      "summary": "香名江を探すプロデューサーが千奈に行き先を尋ねる。千奈は悩みがあると二人で秘密の話をした別荘の外れを挙げる。香名江も幼いころ、千奈の悩みを聞いたことと、母に叱られて泣いた自分を千奈が慰めてくれたことを思い出していた。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:2880:0",
+          "fingerprint": "b3efcb19cabe7dbd"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2880:1",
+          "fingerprint": "07c3aa8956942263"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2880:2",
+          "fingerprint": "22182086580cfff8"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2880:3",
+          "fingerprint": "cc63ed8fdafb0894"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2880:4",
+          "fingerprint": "f86d8bce6a2d1564"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2880:5",
+          "fingerprint": "3206978544aa5d6c"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mi8mQI31Xi0"
+    },
+    {
+      "id": "kanae-election-words",
+      "title": "生徒会選挙の日の言葉は誰に向けられていたのか",
+      "summary": "誰がいけないと言ったのかと問われ、香名江は答えに詰まる。プロデューサーは千奈が待っていると伝え、選挙の日に誰を見て話したかを思い出すよう促す。香名江はあの言葉が自分に向けられていたのかと驚く。後に、千奈を一番よく知っているつもりで大切な気持ちに気づけなかったと振り返る。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:3060:1",
+          "fingerprint": "3694eeb23da9e2d2"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3060:2",
+          "fingerprint": "d1fa6a8ba8737855"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3060:3",
+          "fingerprint": "17432b432cc3aa45"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3060:4",
+          "fingerprint": "b6f619b335cf26c2"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3060:5",
+          "fingerprint": "b10b678445a128f4"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3060:6",
+          "fingerprint": "ccd618b7978a1f91"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3060:7",
+          "fingerprint": "1df32ee423850214"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3060:8",
+          "fingerprint": "82f890457275d593"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3060:10",
+          "fingerprint": "5640c131a2cb171b"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3060:11",
+          "fingerprint": "8f686da7f9583419"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3060:12",
+          "fingerprint": "913dabaa9f842489"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3120:4",
+          "fingerprint": "405e885fb7ef82a1"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3120:5",
+          "fingerprint": "cba81e3b7d7448f0"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mi8mQI31Xi0"
+    },
+    {
+      "id": "kanae-stage-turn",
+      "title": "見送ってきた香名江が、自分の出番に間に合う",
+      "summary": "自分のためにも必死になれると気づいた香名江が、走って出番に間に合う。体調を案じられ、少しふらつくが準備すると答える。いつもは千奈を見送っていたと振り返る香名江に、プロデューサーは今日は自分が主役だと告げる。香名江が気持ちに気づかせてくれた礼を言うと、続きは本番の後にしようと送り出す。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:3300:0",
+          "fingerprint": "347890e2ee89fe58"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3300:1",
+          "fingerprint": "019fab9a0d631eea"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3300:2",
+          "fingerprint": "af732f9ccb8efa17"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3300:3",
+          "fingerprint": "08c5e02ee652bc13"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3300:4",
+          "fingerprint": "6d53a214ff8e976b"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3300:5",
+          "fingerprint": "626c4a05b2e9897f"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3420:1",
+          "fingerprint": "654e3d71cdbcecf7"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3420:2",
+          "fingerprint": "a51a2c5685d04a7b"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3420:3",
+          "fingerprint": "1b055384edbf726b"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3420:4",
+          "fingerprint": "129cb2ac5ab36a6b"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3420:5",
+          "fingerprint": "73bb161531262287"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3420:6",
+          "fingerprint": "46efb7ec123587f7"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3420:7",
+          "fingerprint": "cd10c91c5b175a1e"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3420:8",
+          "fingerprint": "b8c7620a01bf966a"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mi8mQI31Xi0"
+    },
+    {
+      "id": "kanae-result-talk",
+      "title": "舞台を見られなかった千奈と、次は見せたい香名江",
+      "summary": "頭が真っ白になっても必死で歌い、楽しかったと香名江が話す。プロデューサーに報告を促され、千奈に合格を伝える。千奈は祝福しつつ見られなかったことを惜しむ。緊張から笑顔に変わったと聞くと、香名江が笑える場所を見つけたことを喜ぶ。香名江は千奈の気持ちが少し分かったと話し、もっと大きな会場でライブを見せると誓う。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:3540:1",
+          "fingerprint": "aa06ff176c9bb399"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3540:2",
+          "fingerprint": "e4ed660ddc7eb105"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3540:3",
+          "fingerprint": "833b9626bd901ae7"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3540:4",
+          "fingerprint": "b2ca4cd9a1912c0c"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3540:5",
+          "fingerprint": "406fed1569981d0f"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:0",
+          "fingerprint": "913aed79ba2600cf"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:1",
+          "fingerprint": "2b15859381c9f7b5"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:2",
+          "fingerprint": "3bb351abcb5c1f13"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:3",
+          "fingerprint": "14b350ca3f1f853a"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:4",
+          "fingerprint": "915bff1ebba5ba56"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:5",
+          "fingerprint": "0604b22a3a3557be"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:6",
+          "fingerprint": "646f190cbed76203"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mi8mQI31Xi0"
+    },
+    {
+      "id": "kanae-tea-thanks",
+      "title": "もてなす未来を想像できなかった相手にお茶を淹れる",
+      "summary": "夢の入口に導いてくれたお礼に、香名江は手作りのスコーンやクリーム、ジャムを用意し、紅茶を淹れる。プロデューサーが味と香りを褒めると、香名江は喜び、以前は想像もしなかったもてなしが今はしっくりくると話す。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:3900:0",
+          "fingerprint": "6dadb17e04ac5c4f"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3900:1",
+          "fingerprint": "95846b46399aaa77"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3900:2",
+          "fingerprint": "d023dbbac0ae8c07"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3900:3",
+          "fingerprint": "b5a6648d9dc2510f"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3900:4",
+          "fingerprint": "f057c99993d1ce00"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3900:5",
+          "fingerprint": "299e607be5244de2"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3900:6",
+          "fingerprint": "ff1d17e64c977812"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3900:7",
+          "fingerprint": "9c43fd873c777cec"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mi8mQI31Xi0"
+    },
+    {
+      "id": "kanae-newsletter-team",
+      "title": "自分だけで担ってきた会報作りを一緒に",
+      "summary": "香名江がプロデューサーに相談を持ちかけ、ファンクラブの会報を一緒に作る案を出す。誰かに譲るつもりはなかったが、この相手とならと切り出すと、プロデューサーは快く引き受ける。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:3960:4",
+          "fingerprint": "dfef3f4622d73dbe"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3960:6",
+          "fingerprint": "176ee9c5ce3691e4"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3960:7",
+          "fingerprint": "6ae7af345ea79889"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3960:8",
+          "fingerprint": "75ba9cbb31168f97"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3960:9",
+          "fingerprint": "894074d5ebf143d1"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mi8mQI31Xi0"
+    },
+    {
+      "id": "kanae-future-view",
+      "title": "どんなアイドルになるかは、まだ分からない",
+      "summary": "舞台に立ち始めたばかりで、なりたいアイドル像も曖昧だと話す香名江に、プロデューサーは今はそれで構わないと応じ、いつか自分ならではの輝きが見つかると伝える。香名江は先の不安にも触れながら、いつか同じ景色を見てそばで支えたいという願いを抱いて、共に歩むと答える。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:4080:0",
+          "fingerprint": "edfe0e5b4049e243"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:4080:1",
+          "fingerprint": "8a2e5c7a0ef730ba"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:4080:2",
+          "fingerprint": "dedfb74d1130953b"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:4080:3",
+          "fingerprint": "f0346460bc229a3a"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:4080:4",
+          "fingerprint": "aa7e60ad2f5f4d3f"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:4080:5",
+          "fingerprint": "f34de22a54308047"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mi8mQI31Xi0"
+    },
+    {
+      "id": "rinchan-move-help",
+      "title": "引っ越しを手伝ってくれた人たちを振り返る",
+      "summary": "美鈴が引っ越しを手伝ってくれた人たちに感謝すると、手毬はプロデューサーがいたらもっと順調に進んだだろうかと考える。",
+      "evidenceRefs": [
+        {
+          "id": "draft:Dq57Xx52J8c:60:2",
+          "fingerprint": "0e9ed071a61729dd"
+        },
+        {
+          "id": "draft:Dq57Xx52J8c:60:3",
+          "fingerprint": "60254209e2c91049"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "Dq57Xx52J8c"
+    },
+    {
+      "id": "china-garakuta-tutor",
+      "title": "家庭教師の変更を千奈がきっぱり断った理由",
+      "summary": "千奈の不安を察したプロデューサーが、今なら先方に迷惑をかけずに家庭教師を替えられると提案する。千奈は丁寧な言葉のまま強く遮る。自分のガラクタロードを輝かせてくれるのは先生の判断だから、誰が来ても受け入れると答える。プロデューサーは千奈の成長に触れる。",
+      "evidenceRefs": [
+        {
+          "id": "draft:38d2YdbcQ-4:120:0",
+          "fingerprint": "e73bd531b7a8b8c3"
+        },
+        {
+          "id": "draft:38d2YdbcQ-4:120:1",
+          "fingerprint": "5f03b4674901688c"
+        },
+        {
+          "id": "draft:38d2YdbcQ-4:120:2",
+          "fingerprint": "9ba8b1878b78d064"
+        },
+        {
+          "id": "draft:38d2YdbcQ-4:120:3",
+          "fingerprint": "767ec6732ce51909"
+        },
+        {
+          "id": "draft:38d2YdbcQ-4:120:4",
+          "fingerprint": "fc0bd45acda4689b"
+        },
+        {
+          "id": "draft:38d2YdbcQ-4:120:5",
+          "fingerprint": "28082d5f5de77f7d"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "38d2YdbcQ-4"
+    },
+    {
+      "id": "metamorphose-outfit",
+      "title": "黄色のカーディガンから、ハートのパーカーへ",
+      "summary": "千奈が黄色いカーディガンを勧めると、プロデューサーは賛同したうえで、別の候補としてパステルカラーのパーカーを挙げる。千奈は上品な印象と、ハートの意匠の遊び心に注目する。",
+      "evidenceRefs": [
+        {
+          "id": "draft:T-m1ChFDI8g:300:0",
+          "fingerprint": "839286ba6d964ef5"
+        },
+        {
+          "id": "draft:T-m1ChFDI8g:300:1",
+          "fingerprint": "a87194532e988c35"
+        },
+        {
+          "id": "draft:T-m1ChFDI8g:300:2",
+          "fingerprint": "3787bb1ebfaf2f45"
+        },
+        {
+          "id": "draft:T-m1ChFDI8g:300:3",
+          "fingerprint": "e17690455f05f1ab"
+        },
+        {
+          "id": "draft:T-m1ChFDI8g:300:4",
+          "fingerprint": "8b2bbe8047769e33"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "T-m1ChFDI8g"
     }
   ],
   "conversationEntries": [
@@ -6166,13 +8700,25 @@
       "id": "perfume-leadership-aftermath",
       "videoId": "qaJrhLL_dro",
       "title": "頼りなかったという自己評価と、メンバーの感謝",
-      "summary": "撮影後、リーリヤはリーダーとして頼りなかったと振り返る。咲季は良いCMにできたと否定し、リーリヤの助言が頼りになったと感謝を伝える。リーリヤは二人が支えてくれたおかげだと返す。",
+      "summary": "撮影をやり遂げたと佑芽が喜び、リーリヤは二人に礼を言ってから、頼りないリーダーだったと振り返る。咲季はCMの出来とリーリヤの助言を挙げて反論する。リーリヤも二人に支えられたからだと返す。",
       "characterIds": [
         "lilja",
         "saki",
         "ume"
       ],
       "evidenceRefs": [
+        {
+          "id": "draft:qaJrhLL_dro:1200:11",
+          "fingerprint": "b6cac1a801969e09"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:12",
+          "fingerprint": "e52d0b49ccefe661"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:13",
+          "fingerprint": "18fb22c739498759"
+        },
         {
           "id": "draft:qaJrhLL_dro:1260:0",
           "fingerprint": "78b3d41885254fda"
@@ -6208,9 +8754,9 @@
         }
       ],
       "relationshipChange": "リーダー本人の自己評価とメンバーの評価に差がある。協働を通じた役割への理解が見える。",
-      "reviewNote": "未取得の撮影区間について具体的な成功内容は補完しない。",
+      "reviewNote": "咲季が感謝した助言の内容は特定しない。",
       "reviewStatus": "candidate",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-30"
     },
     {
       "id": "perfume-lilja-preference",
@@ -6315,6 +8861,2642 @@
       "reviewNote": "前段の一部に話者不整合があり、好みを尋ねた発言の正確な順序は保留。",
       "reviewStatus": "candidate",
       "updatedAt": "2026-12-29"
+    },
+    {
+      "id": "perfume-costume-photo",
+      "title": "誰が衣装を選んだのか、咲季が尋ねる",
+      "summary": "小悪魔の衣装が似合うか照れながら尋ねた咲季に、リーリヤは二人ともよく似合うと答える。咲季もリーリヤの着こなしを褒め、本人が選んだのかと聞く。リーリヤはイメージを伝え、形にしたのはデザイナーだと説明する。撮影前に記念写真を撮りたいという頼みには、咲季がすぐ応じる。",
+      "evidenceRefs": [
+        {
+          "id": "draft:qaJrhLL_dro:780:1",
+          "fingerprint": "a7914e72ac701681"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:780:2",
+          "fingerprint": "86f64aa1e8a9acc6"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:780:3",
+          "fingerprint": "a5456715bed27c91"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:780:4",
+          "fingerprint": "dd6e697e45624456"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:780:5",
+          "fingerprint": "09b73cf384c2b14e"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:780:6",
+          "fingerprint": "359958e8ae83888a"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:840:0",
+          "fingerprint": "e37d186727986250"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "qaJrhLL_dro",
+      "characterIds": [
+        "saki",
+        "lilja"
+      ],
+      "directions": [
+        {
+          "subjectId": "saki",
+          "objectId": "lilja",
+          "summary": "着こなしを褒め、衣装選びにも関わったのかと聞く。",
+          "evidenceRefs": [
+            {
+              "id": "draft:qaJrhLL_dro:780:3",
+              "fingerprint": "a5456715bed27c91"
+            }
+          ]
+        },
+        {
+          "subjectId": "lilja",
+          "objectId": "saki",
+          "summary": "似合うかを気にする咲季に、二人とも似合うと答える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:qaJrhLL_dro:780:2",
+              "fingerprint": "86f64aa1e8a9acc6"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "衣装の出来を互いに褒めるうちに、企画でリーリヤが担った範囲も話題になる。",
+      "reviewNote": "写真を撮り終えたかは不明。"
+    },
+    {
+      "id": "perfume-ume-partner",
+      "title": "小悪魔を演じるとき、誰に語りかけるか",
+      "summary": "リーリヤが佑芽に勧めたのは、言葉を届ける相手を想像すること。急に恥ずかしくなったとこぼす佑芽をリーリヤが送り出す。佑芽がうまくいったと報告すると、リーリヤも喜ぶ。まだ全員での撮影が残っていると佑芽が伝え、今度は三人で力を合わせようとリーリヤが応じる。",
+      "evidenceRefs": [
+        {
+          "id": "draft:qaJrhLL_dro:1140:0",
+          "fingerprint": "48c11d2ffdf397f4"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1140:1",
+          "fingerprint": "2c811018c372dfcf"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:0",
+          "fingerprint": "4d3ff3c404d221f2"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:1",
+          "fingerprint": "ac61bb6ae745618e"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:2",
+          "fingerprint": "29deba38b758a9dd"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:3",
+          "fingerprint": "14cc5547d790fa2b"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:7",
+          "fingerprint": "428d845abd2620c1"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:8",
+          "fingerprint": "faa2b9599eb4c506"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:9",
+          "fingerprint": "88619be376e6b06c"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:10",
+          "fingerprint": "832ece945f24cd3f"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "qaJrhLL_dro",
+      "characterIds": [
+        "lilja",
+        "ume"
+      ],
+      "directions": [
+        {
+          "subjectId": "lilja",
+          "objectId": "ume",
+          "summary": "誰に向けて演じるのかを思い浮かべる方法を勧め、撮影に向かう佑芽を励ます。",
+          "evidenceRefs": [
+            {
+              "id": "draft:qaJrhLL_dro:1140:0",
+              "fingerprint": "48c11d2ffdf397f4"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:1140:1",
+              "fingerprint": "2c811018c372dfcf"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:1200:2",
+              "fingerprint": "29deba38b758a9dd"
+            }
+          ]
+        },
+        {
+          "subjectId": "ume",
+          "objectId": "lilja",
+          "summary": "うまくいったと報告し、次は全員で撮ると伝える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:qaJrhLL_dro:1200:7",
+              "fingerprint": "428d845abd2620c1"
+            },
+            {
+              "id": "draft:qaJrhLL_dro:1200:9",
+              "fingerprint": "88619be376e6b06c"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "佑芽の撮影を後押ししたリーリヤが、成功の報告を聞き、最後は三人で力を合わせようと呼びかける。",
+      "reviewNote": "途中の宛先に表記の揺れがある。佑芽が想像した相手や成功の原因は確定しない。"
+    },
+    {
+      "id": "festival-balloons",
+      "title": "清夏が恐竜だと思ったバルーンアート",
+      "summary": "莉波が飾り付けについて尋ねると、ことねが清夏とリーリヤの働きを紹介する。清夏が得意な腕を披露し、リーリヤが感心する。清夏もリーリヤの恐竜を褒めるが、作った本人はトイプードルだと控えめに訂正。清夏は笑いながら、かわいくできたことを喜ぶ。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mx31EEKsxdQ:120:2",
+          "fingerprint": "fffb73163b56ad98"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:120:3",
+          "fingerprint": "a2f8a1f5dcb808dd"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:120:4",
+          "fingerprint": "eef37d7703172cdf"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:120:5",
+          "fingerprint": "8917b630669d1300"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:120:6",
+          "fingerprint": "e060ec225321b8db"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:120:7",
+          "fingerprint": "95300974fd35f70c"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:120:8",
+          "fingerprint": "0a790a6454e394fe"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mx31EEKsxdQ",
+      "characterIds": [
+        "rinami",
+        "kotone",
+        "sumika",
+        "lilja"
+      ],
+      "directions": [
+        {
+          "subjectId": "lilja",
+          "objectId": "sumika",
+          "summary": "清夏の腕前を褒め、自分の作品については犬を作ったと訂正する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mx31EEKsxdQ:120:5",
+              "fingerprint": "8917b630669d1300"
+            },
+            {
+              "id": "draft:mx31EEKsxdQ:120:7",
+              "fingerprint": "95300974fd35f70c"
+            }
+          ]
+        },
+        {
+          "subjectId": "sumika",
+          "objectId": "lilja",
+          "summary": "作品を恐竜と見間違えたと分かっても、そのかわいらしさを肯定する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mx31EEKsxdQ:120:6",
+              "fingerprint": "e060ec225321b8db"
+            },
+            {
+              "id": "draft:mx31EEKsxdQ:120:8",
+              "fingerprint": "0a790a6454e394fe"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "作品の見立てが食い違っても、互いに出来を褒めるやりとりが続く。",
+      "reviewNote": ""
+    },
+    {
+      "id": "festival-butler-coaching",
+      "title": "執事喫茶を任せた莉波も、執事を演じる",
+      "summary": "莉波が執事喫茶を任せきりにしたと謝る。麻央は準備にも慣れ、先生との交渉も順調だから実行委員の仕事に集中してほしいと返す。莉波が麻央と燕の執事姿を楽しみにすると、麻央は莉波の番も楽しみだと切り返す。男装の経験が少ないと打ち明ける莉波に、麻央は後で演技のコツを教えると約束する。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mx31EEKsxdQ:240:10",
+          "fingerprint": "b069263f95717bb7"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:0",
+          "fingerprint": "eeb50eab38d10699"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:1",
+          "fingerprint": "a3cb7d6d2f5055b0"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:2",
+          "fingerprint": "cf71bda5b7fc3b63"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:3",
+          "fingerprint": "544136889ca5175e"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:4",
+          "fingerprint": "c2c40c71ef2c749b"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:5",
+          "fingerprint": "1efdf09557efb203"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:6",
+          "fingerprint": "42d57cf9dac7c1de"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mx31EEKsxdQ",
+      "characterIds": [
+        "rinami",
+        "mao",
+        "tsubame"
+      ],
+      "directions": [
+        {
+          "subjectId": "mao",
+          "objectId": "rinami",
+          "summary": "三年生で準備にも慣れていると伝え、実行委員の仕事に専念するよう促す。男装への不安には演技を教えると応じる。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mx31EEKsxdQ:300:0",
+              "fingerprint": "eeb50eab38d10699"
+            },
+            {
+              "id": "draft:mx31EEKsxdQ:300:1",
+              "fingerprint": "a3cb7d6d2f5055b0"
+            },
+            {
+              "id": "draft:mx31EEKsxdQ:300:2",
+              "fingerprint": "cf71bda5b7fc3b63"
+            },
+            {
+              "id": "draft:mx31EEKsxdQ:300:4",
+              "fingerprint": "c2c40c71ef2c749b"
+            },
+            {
+              "id": "draft:mx31EEKsxdQ:300:6",
+              "fingerprint": "42d57cf9dac7c1de"
+            }
+          ]
+        },
+        {
+          "subjectId": "rinami",
+          "objectId": "mao",
+          "summary": "男装をする機会が少なく、うまく演じられるかと打ち明ける。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mx31EEKsxdQ:300:5",
+              "fingerprint": "1efdf09557efb203"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "分担の相談から、莉波自身が役を演じるための具体的な助けに話が進む。燕は話題に上った人物。",
+      "reviewNote": "冒頭で麻央の名前が出るが、謝罪の宛先は確定しない。"
+    },
+    {
+      "id": "festival-mao-future",
+      "title": "後輩に残したいものと、麻央自身の進路",
+      "summary": "莉波が一年生の演劇指導について聞くと、麻央は稽古を終えたばかりだと答える。三年生として後輩に何かを残したいと聞き、莉波は麻央自身の進路を尋ねる。麻央は九月の100プロ所属審査を受けると即答し、本所属を保証されていなくても挑む意志を示す。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mx31EEKsxdQ:300:7",
+          "fingerprint": "2f3946617955b7cc"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:8",
+          "fingerprint": "78b24dd497fbc1bf"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:9",
+          "fingerprint": "642f21c1d1a78b13"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:10",
+          "fingerprint": "0685b70e36c7604e"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:11",
+          "fingerprint": "f9ca91bde7a9064d"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:12",
+          "fingerprint": "5c411f7cd0bf060a"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:13",
+          "fingerprint": "dad63066b2030ab8"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mx31EEKsxdQ",
+      "characterIds": [
+        "rinami",
+        "mao"
+      ],
+      "directions": [
+        {
+          "subjectId": "rinami",
+          "objectId": "mao",
+          "summary": "後輩への指導に続いて、卒業を控えた麻央本人の希望を尋ねる。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mx31EEKsxdQ:300:7",
+              "fingerprint": "2f3946617955b7cc"
+            },
+            {
+              "id": "draft:mx31EEKsxdQ:300:10",
+              "fingerprint": "0685b70e36c7604e"
+            }
+          ]
+        },
+        {
+          "subjectId": "mao",
+          "objectId": "rinami",
+          "summary": "後輩に経験を伝えたい気持ちと、自分も審査に挑む決意を話す。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mx31EEKsxdQ:300:8",
+              "fingerprint": "78b24dd497fbc1bf"
+            },
+            {
+              "id": "draft:mx31EEKsxdQ:300:9",
+              "fingerprint": "642f21c1d1a78b13"
+            },
+            {
+              "id": "draft:mx31EEKsxdQ:300:11",
+              "fingerprint": "f9ca91bde7a9064d"
+            },
+            {
+              "id": "draft:mx31EEKsxdQ:300:12",
+              "fingerprint": "5c411f7cd0bf060a"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "進路を明言したのは麻央。莉波の進路や審査結果はこの返答からは決まらない。",
+      "reviewNote": ""
+    },
+    {
+      "id": "festival-night-food",
+      "title": "夜食を届けた莉波に、千奈が準備の手応えを話す",
+      "summary": "莉波が準備中の皆におにぎりを届け、千奈が礼を言う。莉波が謎解き企画も美鈴と担当していて大変だろうとねぎらうと、千奈は忙しくても楽しく、さらに工夫を重ねたと話す。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mx31EEKsxdQ:480:9",
+          "fingerprint": "972c7d83db65f711"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:480:10",
+          "fingerprint": "7d3431b4adc9b2f7"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:540:2",
+          "fingerprint": "978eeca531563ed4"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:540:6",
+          "fingerprint": "bec02865c15d4b1c"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:540:7",
+          "fingerprint": "830df2d0a75394f3"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mx31EEKsxdQ",
+      "characterIds": [
+        "rinami",
+        "china",
+        "misuzu"
+      ],
+      "directions": [
+        {
+          "subjectId": "china",
+          "objectId": "rinami",
+          "summary": "礼を述べ、準備の大変さと楽しさの両方を伝える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mx31EEKsxdQ:480:10",
+              "fingerprint": "7d3431b4adc9b2f7"
+            },
+            {
+              "id": "draft:mx31EEKsxdQ:540:7",
+              "fingerprint": "830df2d0a75394f3"
+            }
+          ]
+        },
+        {
+          "subjectId": "rinami",
+          "objectId": "china",
+          "summary": "掛け持ちの負担を気遣う。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mx31EEKsxdQ:540:6",
+              "fingerprint": "bec02865c15d4b1c"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "莉波のねぎらいに、千奈は自分たちの工夫を挙げて応じる。美鈴は話題に上った人物。",
+      "reviewNote": "宛先が一致しない謝罪や体験の誘いは保留。"
+    },
+    {
+      "id": "festival-night-memories",
+      "title": "早く三年生になりたかった莉波が、準備の夜を惜しむ",
+      "summary": "見慣れた校舎も夜は不思議だという莉波の言葉から、星南が一年生のころも遅くまで準備したと思い出す。莉波がお菓子と音楽の話をすると、星南は莉波も珍しくはしゃいでいたと返す。莉波は本番も楽しみだったが、準備の日々が続いてほしかったと明かす。早く先輩のように舞台に立ちたいと願っていたころを振り返り、三年間の短さをかみしめる。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mx31EEKsxdQ:660:5",
+          "fingerprint": "ab18b37b117982f8"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:660:6",
+          "fingerprint": "62c7e53a2d5aebfe"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:660:7",
+          "fingerprint": "1612a58636fe6b3f"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:660:8",
+          "fingerprint": "41443327d1e1fe0f"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:660:9",
+          "fingerprint": "797a7e8095a4fb14"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:660:10",
+          "fingerprint": "7a55aad553f4997a"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:660:11",
+          "fingerprint": "83d9e048d4e2e899"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:720:2",
+          "fingerprint": "c99e4ebd1eb54bde"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:720:4",
+          "fingerprint": "4f571095ea1a9a6d"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:720:5",
+          "fingerprint": "f64638158886a533"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:720:6",
+          "fingerprint": "7463d7e14dc7661b"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:720:7",
+          "fingerprint": "9d3d31e8ade2148b"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:720:8",
+          "fingerprint": "8f257a0d8f5c77f3"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mx31EEKsxdQ",
+      "characterIds": [
+        "rinami",
+        "sena"
+      ],
+      "directions": [
+        {
+          "subjectId": "sena",
+          "objectId": "rinami",
+          "summary": "一年生のころの夜の作業を思い出し、莉波まで珍しくはしゃいでいたと振り返る。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mx31EEKsxdQ:660:7",
+              "fingerprint": "1612a58636fe6b3f"
+            },
+            {
+              "id": "draft:mx31EEKsxdQ:660:10",
+              "fingerprint": "7a55aad553f4997a"
+            }
+          ]
+        },
+        {
+          "subjectId": "rinami",
+          "objectId": "sena",
+          "summary": "お菓子や音楽を持ち寄った記憶を返し、準備中の楽しさを語る。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mx31EEKsxdQ:660:8",
+              "fingerprint": "41443327d1e1fe0f"
+            },
+            {
+              "id": "draft:mx31EEKsxdQ:660:9",
+              "fingerprint": "797a7e8095a4fb14"
+            },
+            {
+              "id": "draft:mx31EEKsxdQ:660:11",
+              "fingerprint": "83d9e048d4e2e899"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "星南が外から見ていた莉波のはしゃぎぶりに、莉波自身がその時間を惜しんでいたという回想が重なる。",
+      "reviewNote": "直後の所属審査に関する応答は話者・宛先の表記が揺れるため保留。"
+    },
+    {
+      "id": "kanae-zero-tea",
+      "title": "撮影で緊張した千奈が、香名江を家族同然と紹介する",
+      "summary": "撮影の合間に香名江がお茶を出すと、千奈は自分がうまくできているか尋ねる。香名江が見ていて幸せだったと答えると、千奈は香名江がいると安心できると話す。プロデューサーには家族同然で、幼いころから一緒にいたと説明する。香名江の話では、中学までは母を手伝って本邸に通い、今は執事の技術を学びながら住み込みで仕えている。",
+      "evidenceRefs": [
+        {
+          "id": "draft:V7axsa6t9rU:120:11",
+          "fingerprint": "35f42123e7494690"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:180:1",
+          "fingerprint": "09e7692e0c677111"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:180:2",
+          "fingerprint": "d59a0a597315853b"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:180:3",
+          "fingerprint": "ab1f0c1fd37a9b3f"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:180:4",
+          "fingerprint": "559b69182cc3965f"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:180:5",
+          "fingerprint": "38200e0b13d2511f"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:180:6",
+          "fingerprint": "10c515b126a62131"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:180:7",
+          "fingerprint": "f83bdcaacb968c2b"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:240:0",
+          "fingerprint": "894670c5bc290124"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "V7axsa6t9rU",
+      "characterIds": [
+        "china",
+        "kanae",
+        "producer"
+      ],
+      "directions": [
+        {
+          "subjectId": "china",
+          "objectId": "kanae",
+          "summary": "そばにいてくれると安心すると本人に伝え、プロデューサーには家族同然の存在と紹介する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:V7axsa6t9rU:180:3",
+              "fingerprint": "ab1f0c1fd37a9b3f"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:180:4",
+              "fingerprint": "559b69182cc3965f"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:180:6",
+              "fingerprint": "10c515b126a62131"
+            }
+          ]
+        },
+        {
+          "subjectId": "kanae",
+          "objectId": "china",
+          "summary": "撮影の合間に休憩を勧め、不安そうに出来を尋ねる千奈に、見ていてうれしかったと答える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:V7axsa6t9rU:120:11",
+              "fingerprint": "35f42123e7494690"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:180:2",
+              "fingerprint": "d59a0a597315853b"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "千奈は今の安心感を、幼いころから続く親しさと結びつけて紹介する。香名江は自分が担ってきた仕事から二人の来歴を語る。",
+      "reviewNote": ""
+    },
+    {
+      "id": "kanae-zero-concert",
+      "title": "仲間に迷惑をかけたくない千奈に、香名江が示した根拠",
+      "summary": "広島観光のしおりを作った香名江に感謝したあと、千奈はライブへの不安を口にする。香名江に理由を問われ、一人の舞台ではないから他の人に迷惑をかけたくないと明かす。香名江は誰よりも努力する姿を見てきたから大丈夫だと励ます。千奈は弱音を少し恥じつつ、ライブもサイン会も全力で臨むと答える。",
+      "evidenceRefs": [
+        {
+          "id": "draft:V7axsa6t9rU:480:0",
+          "fingerprint": "64cbad6a5e5f988b"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:1",
+          "fingerprint": "e243a1cf23c9d439"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:2",
+          "fingerprint": "78a58fa94845acd2"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:3",
+          "fingerprint": "3a8adec74b0e17c4"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:4",
+          "fingerprint": "da5f4d55e85b96e8"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:5",
+          "fingerprint": "96a25a1f9209769f"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:6",
+          "fingerprint": "078bfacba2f877bb"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:7",
+          "fingerprint": "7eb715df901c5cc4"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:8",
+          "fingerprint": "49a851d3f8b5e76f"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:9",
+          "fingerprint": "b7eb02847bc7dfd7"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:10",
+          "fingerprint": "f2038799467401f5"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:1",
+          "fingerprint": "e04c9e90c51cf300"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "V7axsa6t9rU",
+      "characterIds": [
+        "china",
+        "kanae"
+      ],
+      "directions": [
+        {
+          "subjectId": "china",
+          "objectId": "kanae",
+          "summary": "楽しかった観光の話から、共演者に迷惑をかけるのが怖いという相談に移る。",
+          "evidenceRefs": [
+            {
+              "id": "draft:V7axsa6t9rU:480:0",
+              "fingerprint": "64cbad6a5e5f988b"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:480:1",
+              "fingerprint": "e243a1cf23c9d439"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:480:3",
+              "fingerprint": "3a8adec74b0e17c4"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:480:5",
+              "fingerprint": "96a25a1f9209769f"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:480:6",
+              "fingerprint": "078bfacba2f877bb"
+            }
+          ]
+        },
+        {
+          "subjectId": "kanae",
+          "objectId": "china",
+          "summary": "努力を見てきたことを根拠に励まし、本番を楽しみにしていると伝える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:V7axsa6t9rU:480:4",
+              "fingerprint": "da5f4d55e85b96e8"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:480:7",
+              "fingerprint": "7eb715df901c5cc4"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:480:8",
+              "fingerprint": "49a851d3f8b5e76f"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:540:1",
+              "fingerprint": "e04c9e90c51cf300"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "不安の理由を言葉にした千奈が、励ましを受けて本番への意気込みを語る。",
+      "reviewNote": ""
+    },
+    {
+      "id": "kanae-zero-delivery",
+      "title": "届かない特典を香名江に託し、帰りを待つ千奈",
+      "summary": "電話を終えた香名江に千奈が事情を尋ねる。サイン会の特典が別の場所に送られ、渋滞もあると聞き、千奈はファンに渡せなくなることを心配する。香名江は自分が取りに行くからライブに集中するよう促し、千奈は任せる。後で到着を案じながらも間に合うと信じて待つ千奈のもとへ、香名江が特典を持って戻る。千奈は喜び、汗と息切れに気づく。",
+      "evidenceRefs": [
+        {
+          "id": "draft:V7axsa6t9rU:540:4",
+          "fingerprint": "425153f5fae98321"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:5",
+          "fingerprint": "b84a7209c7d80dac"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:6",
+          "fingerprint": "bc9fcc5ecbcde8ca"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:7",
+          "fingerprint": "8f9111f28f084c6d"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:8",
+          "fingerprint": "d1e503615d134853"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:9",
+          "fingerprint": "97821a8890cfbb33"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:10",
+          "fingerprint": "a58463b913a1b57a"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:11",
+          "fingerprint": "b88f6a4d3954bc2b"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:600:2",
+          "fingerprint": "839794b2d94b4bb6"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:600:3",
+          "fingerprint": "a44c84d8d2c64571"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:720:5",
+          "fingerprint": "281c3de6f7ffaabb"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:720:6",
+          "fingerprint": "fcd34a2ffedcf9ec"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:720:7",
+          "fingerprint": "68804e8386a48a60"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:720:8",
+          "fingerprint": "cebf95cf1deb04e1"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:720:9",
+          "fingerprint": "a0c69a6f982620b4"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:720:10",
+          "fingerprint": "e79b914c7ca1a2ea"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:720:11",
+          "fingerprint": "d156ec3ed37d1517"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "V7axsa6t9rU",
+      "characterIds": [
+        "china",
+        "kanae"
+      ],
+      "directions": [
+        {
+          "subjectId": "kanae",
+          "objectId": "china",
+          "summary": "配送の問題を説明し、引き取りを買って出て千奈には本番への集中を促す。",
+          "evidenceRefs": [
+            {
+              "id": "draft:V7axsa6t9rU:540:5",
+              "fingerprint": "b84a7209c7d80dac"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:540:7",
+              "fingerprint": "8f9111f28f084c6d"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:540:8",
+              "fingerprint": "d1e503615d134853"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:540:10",
+              "fingerprint": "a58463b913a1b57a"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:600:2",
+              "fingerprint": "839794b2d94b4bb6"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:720:9",
+              "fingerprint": "a0c69a6f982620b4"
+            }
+          ]
+        },
+        {
+          "subjectId": "china",
+          "objectId": "kanae",
+          "summary": "受け取りを託して帰りを信じ、戻った香名江の汗や息切れにも気づく。",
+          "evidenceRefs": [
+            {
+              "id": "draft:V7axsa6t9rU:600:3",
+              "fingerprint": "a44c84d8d2c64571"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:720:5",
+              "fingerprint": "281c3de6f7ffaabb"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:720:6",
+              "fingerprint": "fcd34a2ffedcf9ec"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:720:8",
+              "fingerprint": "cebf95cf1deb04e1"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:720:10",
+              "fingerprint": "e79b914c7ca1a2ea"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:720:11",
+              "fingerprint": "d156ec3ed37d1517"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "頼みを引き受けた香名江と、まだ戻らない段階で信頼を口にする千奈。到着後には千奈の注意が香名江の体調にも向く。",
+      "reviewNote": "移動中の心情や、ファンへの配布完了は補わない。"
+    },
+    {
+      "id": "kanae-zero-thanks",
+      "title": "プロデューサーのお礼に香名江が答えたこと",
+      "summary": "広島を駆けたメイドが話題になったと千奈が伝えると、香名江は恐縮する。プロデューサーが助かったと礼を言っても、香名江は千奈を守るのが自分の務めだと答える。千奈が今後の遠征にプロデューサーを誘うと、香名江も必ず同行すると宣言する。",
+      "evidenceRefs": [
+        {
+          "id": "draft:V7axsa6t9rU:840:0",
+          "fingerprint": "bcf499f6788d6f34"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:840:1",
+          "fingerprint": "936a7a2aee27e25c"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:840:2",
+          "fingerprint": "66a7840952682c99"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:840:3",
+          "fingerprint": "b5b9ea54e39efcf6"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:840:4",
+          "fingerprint": "33090132df1957b7"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:840:5",
+          "fingerprint": "91dc2004b60dfaf6"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:840:6",
+          "fingerprint": "a398fa1942cbe0f3"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:840:7",
+          "fingerprint": "a96560ecce5f0593"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "V7axsa6t9rU",
+      "characterIds": [
+        "china",
+        "kanae",
+        "producer"
+      ],
+      "directions": [
+        {
+          "subjectId": "kanae",
+          "objectId": "producer",
+          "summary": "礼には及ばないと答え、次の遠征にも同行すると伝える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:V7axsa6t9rU:840:3",
+              "fingerprint": "b5b9ea54e39efcf6"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:840:6",
+              "fingerprint": "a398fa1942cbe0f3"
+            }
+          ]
+        },
+        {
+          "subjectId": "producer",
+          "objectId": "kanae",
+          "summary": "助けに感謝する一方、まだ信頼を得るには時間がかかると内心で考える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:V7axsa6t9rU:840:2",
+              "fingerprint": "66a7840952682c99"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:840:7",
+              "fingerprint": "a96560ecce5f0593"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "プロデューサーの自己評価から、香名江が実際にどこまで彼を信頼しているかは決められない。",
+      "reviewNote": ""
+    },
+    {
+      "id": "kanae-zero-turn",
+      "title": "千奈にはアイドルの動き、香名江には手本の再現",
+      "summary": "千奈が特訓への付き合いを求め、香名江が応じる。練習で千奈が足を滑らせると、香名江は勢いが強すぎると指摘し、軸を意識した動きを見せる。千奈は指先まで伸びた姿に感心し、トレーナーを研究したという説明を聞いても本物のアイドルのようだと褒める。香名江は手本を再現しただけだと答えて次のステップに進み、千奈は負けないと張り切る。",
+      "evidenceRefs": [
+        {
+          "id": "draft:V7axsa6t9rU:900:5",
+          "fingerprint": "3e3d02718b43c5cd"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:900:6",
+          "fingerprint": "5603da2942644c14"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:900:7",
+          "fingerprint": "2ff76bb2f6c0fdf7"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:900:8",
+          "fingerprint": "3ff1e26d5cfcce0b"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:0",
+          "fingerprint": "2a464d418dbd9089"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:1",
+          "fingerprint": "4a7235baddf2c6a3"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:2",
+          "fingerprint": "48453a2616d62a49"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:3",
+          "fingerprint": "dde42312db874ce6"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:4",
+          "fingerprint": "80dbfb0bd1945eca"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:5",
+          "fingerprint": "9e2175d53569cce2"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:6",
+          "fingerprint": "947a8fa76931f11e"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:7",
+          "fingerprint": "d321decf02c67590"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:8",
+          "fingerprint": "755c345ae5989b55"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:9",
+          "fingerprint": "3bee5ce3def07932"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "V7axsa6t9rU",
+      "characterIds": [
+        "china",
+        "kanae"
+      ],
+      "directions": [
+        {
+          "subjectId": "china",
+          "objectId": "kanae",
+          "summary": "指先まで整った動きを見て、アイドルのようだと評する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:V7axsa6t9rU:960:3",
+              "fingerprint": "dde42312db874ce6"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:960:5",
+              "fingerprint": "9e2175d53569cce2"
+            }
+          ]
+        },
+        {
+          "subjectId": "kanae",
+          "objectId": "china",
+          "summary": "勢いと軸の問題を指摘して手本を見せ、研究した動きを再現したと説明する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:V7axsa6t9rU:960:1",
+              "fingerprint": "4a7235baddf2c6a3"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:960:2",
+              "fingerprint": "48453a2616d62a49"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:960:4",
+              "fingerprint": "80dbfb0bd1945eca"
+            },
+            {
+              "id": "draft:V7axsa6t9rU:960:7",
+              "fingerprint": "d321decf02c67590"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "教わっていた千奈が香名江の動きを評価し、対抗心も見せる。香名江がアイドルを目指すと決めた場面ではない。",
+      "reviewNote": ""
+    },
+    {
+      "id": "kanae-transfer-wish",
+      "title": "千奈が香名江にアイドルになるよう命じない理由",
+      "summary": "自主練で一緒に踊ったときの上手さや、衣装に目を輝かせた様子から、千奈は香名江自身もアイドルに興味があると考える。ただ、自分が命じればメイドの仕事になってしまう。本人が夢を見るきっかけを作りたいと相談すると、プロデューサーも踊りを見たことがあり、同じ考えだったと明かす。千奈は驚き、転入試験の相談へ進む。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:60:0",
+          "fingerprint": "90314caf8f4c3956"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:60:1",
+          "fingerprint": "a3279c0e5727130e"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:60:2",
+          "fingerprint": "2c0eeb6f36ef5dac"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:60:3",
+          "fingerprint": "d7db6e9d45cbf2e2"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:60:4",
+          "fingerprint": "e751f3a603355fad"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:60:5",
+          "fingerprint": "70b1da43699d8550"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:120:0",
+          "fingerprint": "c40d176ecad43fac"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:120:1",
+          "fingerprint": "904411b31683d00e"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:120:4",
+          "fingerprint": "15b8a1a68894c0e9"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:120:5",
+          "fingerprint": "2971dd53c85afe2f"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:0",
+          "fingerprint": "5471149915ad3aab"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:1",
+          "fingerprint": "0dfa01df8b0fdabf"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:2",
+          "fingerprint": "4d6e91fe081333c1"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:3",
+          "fingerprint": "efaa2af03682274e"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:4",
+          "fingerprint": "540a63d1603692cc"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:5",
+          "fingerprint": "1d4fdfcf68763faa"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:6",
+          "fingerprint": "ac08badf8c045398"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:7",
+          "fingerprint": "0a02651fc1b06a80"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mi8mQI31Xi0",
+      "characterIds": [
+        "china",
+        "kanae",
+        "producer"
+      ],
+      "directions": [
+        {
+          "subjectId": "china",
+          "objectId": "kanae",
+          "summary": "踊りの上達や衣装を見たときの様子から、本人にも関心があるのではと考える。命令で始めさせることは避けたい。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:60:0",
+              "fingerprint": "90314caf8f4c3956"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:60:1",
+              "fingerprint": "a3279c0e5727130e"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:60:2",
+              "fingerprint": "2c0eeb6f36ef5dac"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:60:4",
+              "fingerprint": "e751f3a603355fad"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:60:5",
+              "fingerprint": "70b1da43699d8550"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:120:4",
+              "fingerprint": "15b8a1a68894c0e9"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:120:5",
+              "fingerprint": "2971dd53c85afe2f"
+            }
+          ]
+        },
+        {
+          "subjectId": "producer",
+          "objectId": "china",
+          "summary": "自分も香名江をアイドルにしたいと明かし、転入試験の難しさを説明する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:180:0",
+              "fingerprint": "5471149915ad3aab"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:180:2",
+              "fingerprint": "4d6e91fe081333c1"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:180:4",
+              "fingerprint": "540a63d1603692cc"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "千奈が気づいた可能性をプロデューサーも認め、二人で準備を考え始める。香名江自身の希望はまだ確認されていない。",
+      "reviewNote": "千奈による回想と、相談相手の返答を区別。"
+    },
+    {
+      "id": "kanae-address-talk",
+      "title": "学校で名前を呼ぶ許しと、呼び慣れた「お嬢様」",
+      "summary": "長年の習慣が出たと詫びる香名江に、千奈は名前で呼んでよいと伝える。香名江は呼び捨てはとてもできないと、今までの呼び方を使う許しを求める。千奈はそれを認めるが、直後にハンカチも宿題も忘れていたと泣きつく。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:600:1",
+          "fingerprint": "dab44ca2191e21ab"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:600:2",
+          "fingerprint": "c6876ee0207da5f5"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:600:3",
+          "fingerprint": "930366c84d492b1c"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:600:4",
+          "fingerprint": "cf9b9c79dbf6f2d5"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:600:5",
+          "fingerprint": "edfce10707faeaf9"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:600:6",
+          "fingerprint": "4ee6103d8851cc60"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mi8mQI31Xi0",
+      "characterIds": [
+        "kanae",
+        "china"
+      ],
+      "directions": [
+        {
+          "subjectId": "china",
+          "objectId": "kanae",
+          "summary": "名前で呼ぶことを許し、香名江がためらうと希望を受け入れる。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:600:2",
+              "fingerprint": "c6876ee0207da5f5"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:600:4",
+              "fingerprint": "cf9b9c79dbf6f2d5"
+            }
+          ]
+        },
+        {
+          "subjectId": "kanae",
+          "objectId": "china",
+          "summary": "呼び捨てへの強い抵抗を表し、従来の敬称を願い出る。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:600:1",
+              "fingerprint": "dab44ca2191e21ab"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:600:3",
+              "fingerprint": "930366c84d492b1c"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "千奈が許可しても呼称はすぐには変わらず、二人はいつもの忘れ物の話に戻る。",
+      "reviewNote": ""
+    },
+    {
+      "id": "kanae-interview-holiday",
+      "title": "好きなものを尋ねると、千奈の予定が出てくる",
+      "summary": "自分の好物が思い浮かばない香名江に、プロデューサーは自分のために料理をするかと聞く。好みを探る意図を疑われ、趣味や休日、音楽へと質問を変える。香名江は教養を身につけた理由も、会報や衣装の手入れに追われる休日も千奈を中心に説明し、音楽では千奈の曲を真っ先に挙げる。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:1020:0",
+          "fingerprint": "8fb4768c84e1000e"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1020:1",
+          "fingerprint": "38f8310f2911bd23"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1020:2",
+          "fingerprint": "01b40f4a4027e4c1"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1020:3",
+          "fingerprint": "a7ed7fb4af438d02"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1020:4",
+          "fingerprint": "f261d561e0eb6ec8"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1020:5",
+          "fingerprint": "a2aebfb1b41c4f53"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1020:6",
+          "fingerprint": "2be528bbdbccdcd6"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1020:7",
+          "fingerprint": "3f512e6a14e94a8c"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1020:8",
+          "fingerprint": "9c41e31c7bdb8e9b"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1080:0",
+          "fingerprint": "2b704570a0cf56bb"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1080:1",
+          "fingerprint": "3bd6ac86d9595c6f"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mi8mQI31Xi0",
+      "characterIds": [
+        "kanae",
+        "producer",
+        "china"
+      ],
+      "directions": [
+        {
+          "subjectId": "producer",
+          "objectId": "kanae",
+          "summary": "料理から趣味、休日、音楽へと問いを変える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:1020:1",
+              "fingerprint": "38f8310f2911bd23"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:1020:3",
+              "fingerprint": "a7ed7fb4af438d02"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:1020:5",
+              "fingerprint": "a2aebfb1b41c4f53"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:1020:7",
+              "fingerprint": "3f512e6a14e94a8c"
+            }
+          ]
+        },
+        {
+          "subjectId": "kanae",
+          "objectId": "producer",
+          "summary": "好物には言いよどむが、休日にしていることや好きな曲には具体例が続く。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:1020:0",
+              "fingerprint": "8fb4768c84e1000e"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:1020:4",
+              "fingerprint": "f261d561e0eb6ec8"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:1020:6",
+              "fingerprint": "2be528bbdbccdcd6"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:1020:8",
+              "fingerprint": "9c41e31c7bdb8e9b"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "質問を変えると、すぐに答えにくいことと、詳しく語れることの差が見えてくる。",
+      "reviewNote": ""
+    },
+    {
+      "id": "kanae-interview-if",
+      "title": "メイドでなかったら、自分でアイドルを選ぶか",
+      "summary": "アイドルを人々を導く光と捉え、その位置に千奈を置く香名江に、プロデューサーはメイドでなかったら自分もアイドルをやりたいかと尋ねる。そんな自分を考えたことがないと戸惑う香名江に、高校一年生として考えるよう促すが、答えはまだ分からないというものだった。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:1140:2",
+          "fingerprint": "5c8181b35209eb0a"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1140:3",
+          "fingerprint": "d4330a24064dbc46"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1140:4",
+          "fingerprint": "742d5dbc825cdd95"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1140:5",
+          "fingerprint": "ba141520370af77c"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1140:6",
+          "fingerprint": "952ab6f8e2a678b7"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mi8mQI31Xi0",
+      "characterIds": [
+        "kanae",
+        "producer",
+        "china"
+      ],
+      "directions": [
+        {
+          "subjectId": "producer",
+          "objectId": "kanae",
+          "summary": "従者の役割をいったん外し、高校一年生としての希望を尋ねる。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:1140:3",
+              "fingerprint": "d4330a24064dbc46"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:1140:5",
+              "fingerprint": "ba141520370af77c"
+            }
+          ]
+        },
+        {
+          "subjectId": "kanae",
+          "objectId": "producer",
+          "summary": "仮定そのものに戸惑い、まだ分からないと答える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:1140:4",
+              "fingerprint": "742d5dbc825cdd95"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:1140:6",
+              "fingerprint": "952ab6f8e2a678b7"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "千奈への憧れを語ることはできても、自分の進路への答えは保留する。拒絶とまでは言えない。",
+      "reviewNote": ""
+    },
+    {
+      "id": "kanae-hairpin-gift",
+      "title": "かつての贈り物を思い出し、今度は千奈が髪飾りを渡す",
+      "summary": "千奈が香名江からもらった髪飾りの思い出を話し、香名江は大切にしてくれたことに礼を言う。今度は千奈が遅ればせながら入学祝いにすずらんの髪飾りを用意していた。宝物にすると喜ぶ香名江に、千奈は泣いたらメイクが崩れると冗談を添える。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:1860:0",
+          "fingerprint": "028145da6d8b816c"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1860:1",
+          "fingerprint": "d90603f0a7af89bd"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1860:2",
+          "fingerprint": "485d06b39e93be56"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1860:3",
+          "fingerprint": "cb711ee530f8021c"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1860:4",
+          "fingerprint": "d7ef2587437a5a35"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1860:5",
+          "fingerprint": "8aeef244efbc5323"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1860:6",
+          "fingerprint": "c0d1550c9f2e1487"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mi8mQI31Xi0",
+      "characterIds": [
+        "china",
+        "kanae"
+      ],
+      "directions": [
+        {
+          "subjectId": "china",
+          "objectId": "kanae",
+          "summary": "以前もらった髪飾りの話から、香名江への入学祝いを差し出す。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:1860:0",
+              "fingerprint": "028145da6d8b816c"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:1860:2",
+              "fingerprint": "485d06b39e93be56"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:1860:4",
+              "fingerprint": "d7ef2587437a5a35"
+            }
+          ]
+        },
+        {
+          "subjectId": "kanae",
+          "objectId": "china",
+          "summary": "贈った品を大切にしてくれたことに感謝し、自分が受け取った品も宝物にすると返す。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:1860:1",
+              "fingerprint": "d90603f0a7af89bd"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:1860:5",
+              "fingerprint": "8aeef244efbc5323"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "同じ髪飾りという贈り物をめぐり、贈り手と受け手が入れ替わる。",
+      "reviewNote": ""
+    },
+    {
+      "id": "kanae-costume-praise",
+      "title": "鏡の中の姿に戸惑う香名江を、千奈が以前からきれいだったと褒める",
+      "summary": "衣装を着た自分に香名江が驚くと、千奈はスタイルや凛とした雰囲気を褒める。プロデューサーも千奈とは違う魅力を認める。香名江が本当かと聞き返すと、千奈は前からきれいだと思っていたと伝え、自分も大人っぽくしてみたいと話す。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:1920:0",
+          "fingerprint": "c86e1e79723206ec"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1920:1",
+          "fingerprint": "94fe3664f4120211"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1920:2",
+          "fingerprint": "aaf586a6dfb7c926"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1920:3",
+          "fingerprint": "7c6d5d735013a9f2"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1920:4",
+          "fingerprint": "8b45a342502c47f4"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1920:5",
+          "fingerprint": "db9c91019d57a842"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1980:1",
+          "fingerprint": "ffe3af22435218ca"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1980:2",
+          "fingerprint": "e7c7a1055bbcb500"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1980:3",
+          "fingerprint": "826e9d9159b0ddf2"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mi8mQI31Xi0",
+      "characterIds": [
+        "kanae",
+        "china",
+        "producer"
+      ],
+      "directions": [
+        {
+          "subjectId": "china",
+          "objectId": "kanae",
+          "summary": "衣装を着た姿を褒め、以前からきれいだと思っていたと明かす。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:1920:1",
+              "fingerprint": "94fe3664f4120211"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:1920:3",
+              "fingerprint": "7c6d5d735013a9f2"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:1980:2",
+              "fingerprint": "e7c7a1055bbcb500"
+            }
+          ]
+        },
+        {
+          "subjectId": "producer",
+          "objectId": "kanae",
+          "summary": "千奈とは異なる魅力があると評する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:1920:4",
+              "fingerprint": "8b45a342502c47f4"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "千奈が憧れを口にする一方で、香名江は褒め言葉を聞き返している。自信が定着したかは分からない。",
+      "reviewNote": ""
+    },
+    {
+      "id": "kanae-kitchen",
+      "title": "手伝いたかった千奈と、気を遣わせたと悔やむ香名江",
+      "summary": "台所に立つ千奈に香名江が事情を聞く。手伝おうとして失敗したと聞き、香名江は片付けて作り直すと申し出る。かえって手間を増やしたと千奈が謝ると、香名江はそれを否定し、内心では千奈に気を遣わせたことを悔やむ。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:2520:5",
+          "fingerprint": "0fe0613e629fba2f"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2580:0",
+          "fingerprint": "a39ddacfb3337e9c"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2580:1",
+          "fingerprint": "9729e2968df471a5"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2580:2",
+          "fingerprint": "111a8079e3e14f6f"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2580:3",
+          "fingerprint": "f84b26da1092d394"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mi8mQI31Xi0",
+      "characterIds": [
+        "china",
+        "kanae"
+      ],
+      "directions": [
+        {
+          "subjectId": "china",
+          "objectId": "kanae",
+          "summary": "助けるつもりが手間を増やしたと謝る。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:2580:0",
+              "fingerprint": "a39ddacfb3337e9c"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:2580:2",
+              "fingerprint": "111a8079e3e14f6f"
+            }
+          ]
+        },
+        {
+          "subjectId": "kanae",
+          "objectId": "china",
+          "summary": "後を引き受け、千奈には謝る必要がないと返す。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:2580:1",
+              "fingerprint": "9729e2968df471a5"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:2580:3",
+              "fingerprint": "f84b26da1092d394"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "相手の負担を減らしたい気持ちが、双方の申し訳なさにつながる。香名江の後悔は内心の描写。",
+      "reviewNote": ""
+    },
+    {
+      "id": "kanae-exam-morning",
+      "title": "考査の朝、自分の準備を優先してと言われて",
+      "summary": "持ち物を確認する香名江に、千奈は考査の日くらい自分を優先するよう勧める。いつも朝の支度をしていると言いかけた香名江に、千奈は気持ちだけで十分だと返し、互いに頑張ろうと呼びかける。香名江は千奈が自立したら自分はどうなるのかと考え込み、考査へ足が向かなくなる。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:2820:0",
+          "fingerprint": "3dd0fa3f5f26be0c"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2820:1",
+          "fingerprint": "fbe1e750ebf03d5b"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2820:2",
+          "fingerprint": "cede258ae6bc16c2"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2820:3",
+          "fingerprint": "58e08c0fc678e8fb"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2820:4",
+          "fingerprint": "2fb9f5f7a18aa444"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2820:5",
+          "fingerprint": "52cf3701548cceab"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2820:6",
+          "fingerprint": "b809939c9a1523aa"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2820:7",
+          "fingerprint": "6e74001b1b1fce59"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mi8mQI31Xi0",
+      "characterIds": [
+        "kanae",
+        "china"
+      ],
+      "directions": [
+        {
+          "subjectId": "china",
+          "objectId": "kanae",
+          "summary": "考査に臨む香名江を気遣い、朝の世話を遠慮する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:2820:2",
+              "fingerprint": "cede258ae6bc16c2"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:2820:4",
+              "fingerprint": "2fb9f5f7a18aa444"
+            }
+          ]
+        },
+        {
+          "subjectId": "kanae",
+          "objectId": "china",
+          "summary": "いつもの役割を断られ、千奈が自立した先の自分の立場に不安を抱く。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:2820:3",
+              "fingerprint": "58e08c0fc678e8fb"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:2820:5",
+              "fingerprint": "52cf3701548cceab"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:2820:6",
+              "fingerprint": "b809939c9a1523aa"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "千奈の励ましと、香名江が内心で受け止めた意味が食い違う。千奈が近侍を辞めさせたわけではない。",
+      "reviewNote": ""
+    },
+    {
+      "id": "kanae-confidences",
+      "title": "千奈が香名江の行き先に心当たりを持っていた理由",
+      "summary": "香名江を探すプロデューサーが千奈に行き先を尋ねる。千奈は悩みがあると二人で秘密の話をした別荘の外れを挙げる。香名江も幼いころ、千奈の悩みを聞いたことと、母に叱られて泣いた自分を千奈が慰めてくれたことを思い出していた。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:2880:0",
+          "fingerprint": "b3efcb19cabe7dbd"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2880:1",
+          "fingerprint": "07c3aa8956942263"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2880:2",
+          "fingerprint": "22182086580cfff8"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2880:3",
+          "fingerprint": "cc63ed8fdafb0894"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2880:4",
+          "fingerprint": "f86d8bce6a2d1564"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2880:5",
+          "fingerprint": "3206978544aa5d6c"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mi8mQI31Xi0",
+      "characterIds": [
+        "china",
+        "kanae",
+        "producer"
+      ],
+      "directions": [
+        {
+          "subjectId": "china",
+          "objectId": "producer",
+          "summary": "二人で悩みを話してきた場所を行き先の候補として伝える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:2880:2",
+              "fingerprint": "22182086580cfff8"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:2880:3",
+              "fingerprint": "cc63ed8fdafb0894"
+            }
+          ]
+        },
+        {
+          "subjectId": "kanae",
+          "objectId": "china",
+          "summary": "千奈の悩みを聞いたことと、逆に自分が慰められたことを思い返す。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:2880:4",
+              "fingerprint": "f86d8bce6a2d1564"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:2880:5",
+              "fingerprint": "3206978544aa5d6c"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "幼いころの支え合いが、千奈にとって今の香名江の居場所を考える手がかりになる。",
+      "reviewNote": "香名江の回想は千奈への直接の返事ではない。"
+    },
+    {
+      "id": "kanae-election-words",
+      "title": "生徒会選挙の日の言葉は誰に向けられていたのか",
+      "summary": "誰がいけないと言ったのかと問われ、香名江は答えに詰まる。プロデューサーは千奈が待っていると伝え、選挙の日に誰を見て話したかを思い出すよう促す。香名江はあの言葉が自分に向けられていたのかと驚く。後に、千奈を一番よく知っているつもりで大切な気持ちに気づけなかったと振り返る。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:3060:1",
+          "fingerprint": "3694eeb23da9e2d2"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3060:2",
+          "fingerprint": "d1fa6a8ba8737855"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3060:3",
+          "fingerprint": "17432b432cc3aa45"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3060:4",
+          "fingerprint": "b6f619b335cf26c2"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3060:5",
+          "fingerprint": "b10b678445a128f4"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3060:6",
+          "fingerprint": "ccd618b7978a1f91"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3060:7",
+          "fingerprint": "1df32ee423850214"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3060:8",
+          "fingerprint": "82f890457275d593"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3060:10",
+          "fingerprint": "5640c131a2cb171b"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3060:11",
+          "fingerprint": "8f686da7f9583419"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3060:12",
+          "fingerprint": "913dabaa9f842489"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3120:4",
+          "fingerprint": "405e885fb7ef82a1"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3120:5",
+          "fingerprint": "cba81e3b7d7448f0"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mi8mQI31Xi0",
+      "characterIds": [
+        "kanae",
+        "producer",
+        "china"
+      ],
+      "directions": [
+        {
+          "subjectId": "producer",
+          "objectId": "kanae",
+          "summary": "禁止した人を問い、千奈が言葉を向けた相手を考え直すよう促す。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:3060:1",
+              "fingerprint": "3694eeb23da9e2d2"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:3060:3",
+              "fingerprint": "17432b432cc3aa45"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:3060:5",
+              "fingerprint": "b10b678445a128f4"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:3060:7",
+              "fingerprint": "1df32ee423850214"
+            }
+          ]
+        },
+        {
+          "subjectId": "kanae",
+          "objectId": "china",
+          "summary": "千奈から自分へ向けた言葉だった可能性に気づき、その思いを見落としていたと悔やむ。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:3060:10",
+              "fingerprint": "5640c131a2cb171b"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:3120:5",
+              "fingerprint": "cba81e3b7d7448f0"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "香名江は自分を縛っていた前提を問い直し、過去の千奈の言葉を自分にも関わるものとして受け止める。",
+      "reviewNote": "回想中の話者表記が不安定なため、当時の言葉は引用しない。"
+    },
+    {
+      "id": "kanae-stage-turn",
+      "title": "見送ってきた香名江が、自分の出番に間に合う",
+      "summary": "自分のためにも必死になれると気づいた香名江が、走って出番に間に合う。体調を案じられ、少しふらつくが準備すると答える。いつもは千奈を見送っていたと振り返る香名江に、プロデューサーは今日は自分が主役だと告げる。香名江が気持ちに気づかせてくれた礼を言うと、続きは本番の後にしようと送り出す。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:3300:0",
+          "fingerprint": "347890e2ee89fe58"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3300:1",
+          "fingerprint": "019fab9a0d631eea"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3300:2",
+          "fingerprint": "af732f9ccb8efa17"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3300:3",
+          "fingerprint": "08c5e02ee652bc13"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3300:4",
+          "fingerprint": "6d53a214ff8e976b"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3300:5",
+          "fingerprint": "626c4a05b2e9897f"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3420:1",
+          "fingerprint": "654e3d71cdbcecf7"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3420:2",
+          "fingerprint": "a51a2c5685d04a7b"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3420:3",
+          "fingerprint": "1b055384edbf726b"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3420:4",
+          "fingerprint": "129cb2ac5ab36a6b"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3420:5",
+          "fingerprint": "73bb161531262287"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3420:6",
+          "fingerprint": "46efb7ec123587f7"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3420:7",
+          "fingerprint": "cd10c91c5b175a1e"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3420:8",
+          "fingerprint": "b8c7620a01bf966a"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mi8mQI31Xi0",
+      "characterIds": [
+        "kanae",
+        "producer",
+        "china"
+      ],
+      "directions": [
+        {
+          "subjectId": "producer",
+          "objectId": "kanae",
+          "summary": "体力を気遣い、今日は主役として舞台に立つのだと背中を押す。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:3300:4",
+              "fingerprint": "6d53a214ff8e976b"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:3420:3",
+              "fingerprint": "1b055384edbf726b"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:3420:6",
+              "fingerprint": "46efb7ec123587f7"
+            }
+          ]
+        },
+        {
+          "subjectId": "kanae",
+          "objectId": "producer",
+          "summary": "自分の中にあった気持ちに気づかせてくれたことに感謝する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:3420:4",
+              "fingerprint": "129cb2ac5ab36a6b"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:3420:5",
+              "fingerprint": "73bb161531262287"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "人を見送る役目を振り返った香名江が、自分が送り出される側に立つ。",
+      "reviewNote": ""
+    },
+    {
+      "id": "kanae-result-talk",
+      "title": "舞台を見られなかった千奈と、次は見せたい香名江",
+      "summary": "頭が真っ白になっても必死で歌い、楽しかったと香名江が話す。プロデューサーに報告を促され、千奈に合格を伝える。千奈は祝福しつつ見られなかったことを惜しむ。緊張から笑顔に変わったと聞くと、香名江が笑える場所を見つけたことを喜ぶ。香名江は千奈の気持ちが少し分かったと話し、もっと大きな会場でライブを見せると誓う。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:3540:1",
+          "fingerprint": "aa06ff176c9bb399"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3540:2",
+          "fingerprint": "e4ed660ddc7eb105"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3540:3",
+          "fingerprint": "833b9626bd901ae7"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3540:4",
+          "fingerprint": "b2ca4cd9a1912c0c"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3540:5",
+          "fingerprint": "406fed1569981d0f"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:0",
+          "fingerprint": "913aed79ba2600cf"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:1",
+          "fingerprint": "2b15859381c9f7b5"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:2",
+          "fingerprint": "3bb351abcb5c1f13"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:3",
+          "fingerprint": "14b350ca3f1f853a"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:4",
+          "fingerprint": "915bff1ebba5ba56"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:5",
+          "fingerprint": "0604b22a3a3557be"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:6",
+          "fingerprint": "646f190cbed76203"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mi8mQI31Xi0",
+      "characterIds": [
+        "kanae",
+        "china",
+        "producer"
+      ],
+      "directions": [
+        {
+          "subjectId": "china",
+          "objectId": "kanae",
+          "summary": "合格だけでなく、本人が笑顔になれる場所を見つけたことを祝う。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:3600:1",
+              "fingerprint": "2b15859381c9f7b5"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:3600:4",
+              "fingerprint": "915bff1ebba5ba56"
+            }
+          ]
+        },
+        {
+          "subjectId": "kanae",
+          "objectId": "china",
+          "summary": "自分も舞台の楽しさを味わい、今度は千奈に見せたいと約束する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:3600:2",
+              "fingerprint": "3bb351abcb5c1f13"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:3600:3",
+              "fingerprint": "14b350ca3f1f853a"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:3600:5",
+              "fingerprint": "0604b22a3a3557be"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:3600:6",
+              "fingerprint": "646f190cbed76203"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "舞台に立った経験を通して千奈の気持ちへの理解が生まれ、次の目標を本人に伝える。大きな会場での実現はこれからの話。",
+      "reviewNote": ""
+    },
+    {
+      "id": "kanae-tea-thanks",
+      "title": "もてなす未来を想像できなかった相手にお茶を淹れる",
+      "summary": "夢の入口に導いてくれたお礼に、香名江は手作りのスコーンやクリーム、ジャムを用意し、紅茶を淹れる。プロデューサーが味と香りを褒めると、香名江は喜び、以前は想像もしなかったもてなしが今はしっくりくると話す。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:3900:0",
+          "fingerprint": "6dadb17e04ac5c4f"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3900:1",
+          "fingerprint": "95846b46399aaa77"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3900:2",
+          "fingerprint": "d023dbbac0ae8c07"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3900:3",
+          "fingerprint": "b5a6648d9dc2510f"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3900:4",
+          "fingerprint": "f057c99993d1ce00"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3900:5",
+          "fingerprint": "299e607be5244de2"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3900:6",
+          "fingerprint": "ff1d17e64c977812"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3900:7",
+          "fingerprint": "9c43fd873c777cec"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mi8mQI31Xi0",
+      "characterIds": [
+        "kanae",
+        "producer"
+      ],
+      "directions": [
+        {
+          "subjectId": "kanae",
+          "objectId": "producer",
+          "summary": "夢へのきっかけをくれたことに、手作りのお菓子と紅茶で感謝を表す。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:3900:0",
+              "fingerprint": "6dadb17e04ac5c4f"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:3900:1",
+              "fingerprint": "95846b46399aaa77"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:3900:2",
+              "fingerprint": "d023dbbac0ae8c07"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:3900:3",
+              "fingerprint": "b5a6648d9dc2510f"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:3900:7",
+              "fingerprint": "9c43fd873c777cec"
+            }
+          ]
+        },
+        {
+          "subjectId": "producer",
+          "objectId": "kanae",
+          "summary": "もてなしに礼を言い、味と香りを具体的に褒める。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:3900:4",
+              "fingerprint": "f057c99993d1ce00"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:3900:5",
+              "fingerprint": "299e607be5244de2"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "香名江自身が、以前は想像しなかった関わり方を自然に感じると述べる。",
+      "reviewNote": ""
+    },
+    {
+      "id": "kanae-newsletter-team",
+      "title": "自分だけで担ってきた会報作りを一緒に",
+      "summary": "香名江がプロデューサーに相談を持ちかけ、ファンクラブの会報を一緒に作る案を出す。誰かに譲るつもりはなかったが、この相手とならと切り出すと、プロデューサーは快く引き受ける。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:3960:4",
+          "fingerprint": "dfef3f4622d73dbe"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3960:6",
+          "fingerprint": "176ee9c5ce3691e4"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3960:7",
+          "fingerprint": "6ae7af345ea79889"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3960:8",
+          "fingerprint": "75ba9cbb31168f97"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3960:9",
+          "fingerprint": "894074d5ebf143d1"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mi8mQI31Xi0",
+      "characterIds": [
+        "kanae",
+        "producer"
+      ],
+      "directions": [
+        {
+          "subjectId": "kanae",
+          "objectId": "producer",
+          "summary": "自分で担ってきた仕事を一緒にしてほしいと提案する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:3960:4",
+              "fingerprint": "dfef3f4622d73dbe"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:3960:6",
+              "fingerprint": "176ee9c5ce3691e4"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:3960:7",
+              "fingerprint": "6ae7af345ea79889"
+            }
+          ]
+        },
+        {
+          "subjectId": "producer",
+          "objectId": "kanae",
+          "summary": "会報を一緒に作る提案を受け入れる。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:3960:8",
+              "fingerprint": "75ba9cbb31168f97"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "自分の担当を守ってきた香名江から協力を求める。実際に会報が完成したかは不明。",
+      "reviewNote": ""
+    },
+    {
+      "id": "kanae-future-view",
+      "title": "どんなアイドルになるかは、まだ分からない",
+      "summary": "舞台に立ち始めたばかりで、なりたいアイドル像も曖昧だと話す香名江に、プロデューサーは今はそれで構わないと応じ、いつか自分ならではの輝きが見つかると伝える。香名江は先の不安にも触れながら、いつか同じ景色を見てそばで支えたいという願いを抱いて、共に歩むと答える。",
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:4080:0",
+          "fingerprint": "edfe0e5b4049e243"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:4080:1",
+          "fingerprint": "8a2e5c7a0ef730ba"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:4080:2",
+          "fingerprint": "dedfb74d1130953b"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:4080:3",
+          "fingerprint": "f0346460bc229a3a"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:4080:4",
+          "fingerprint": "aa7e60ad2f5f4d3f"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:4080:5",
+          "fingerprint": "f34de22a54308047"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "mi8mQI31Xi0",
+      "characterIds": [
+        "kanae",
+        "producer"
+      ],
+      "directions": [
+        {
+          "subjectId": "producer",
+          "objectId": "kanae",
+          "summary": "すぐに答えを出す必要はないと伝える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:4080:2",
+              "fingerprint": "dedfb74d1130953b"
+            }
+          ]
+        },
+        {
+          "subjectId": "kanae",
+          "objectId": "producer",
+          "summary": "将来像の曖昧さを認めながら、これからも一緒に進む意思を伝える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:mi8mQI31Xi0:4080:1",
+              "fingerprint": "8a2e5c7a0ef730ba"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:4080:3",
+              "fingerprint": "f0346460bc229a3a"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:4080:4",
+              "fingerprint": "aa7e60ad2f5f4d3f"
+            },
+            {
+              "id": "draft:mi8mQI31Xi0:4080:5",
+              "fingerprint": "f34de22a54308047"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "具体的なアイドル像は未定のまま、活動を続ける意思は明確に伝えている。",
+      "reviewNote": ""
+    },
+    {
+      "id": "rinchan-move-help",
+      "title": "引っ越しを手伝ってくれた人たちを振り返る",
+      "summary": "美鈴が引っ越しを手伝ってくれた人たちに感謝すると、手毬はプロデューサーがいたらもっと順調に進んだだろうかと考える。",
+      "evidenceRefs": [
+        {
+          "id": "draft:Dq57Xx52J8c:60:2",
+          "fingerprint": "0e9ed071a61729dd"
+        },
+        {
+          "id": "draft:Dq57Xx52J8c:60:3",
+          "fingerprint": "60254209e2c91049"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "Dq57Xx52J8c",
+      "characterIds": [
+        "misuzu",
+        "temari",
+        "producer"
+      ],
+      "directions": [],
+      "relationshipChange": "美鈴が実際に受けた助けについて話したのに対し、手毬が持ち出したのは仮定の話。",
+      "reviewNote": "この後の応答は人物訂正待ち。"
+    },
+    {
+      "id": "china-garakuta-tutor",
+      "title": "家庭教師の変更を千奈がきっぱり断った理由",
+      "summary": "千奈の不安を察したプロデューサーが、今なら先方に迷惑をかけずに家庭教師を替えられると提案する。千奈は丁寧な言葉のまま強く遮る。自分のガラクタロードを輝かせてくれるのは先生の判断だから、誰が来ても受け入れると答える。プロデューサーは千奈の成長に触れる。",
+      "evidenceRefs": [
+        {
+          "id": "draft:38d2YdbcQ-4:120:0",
+          "fingerprint": "e73bd531b7a8b8c3"
+        },
+        {
+          "id": "draft:38d2YdbcQ-4:120:1",
+          "fingerprint": "5f03b4674901688c"
+        },
+        {
+          "id": "draft:38d2YdbcQ-4:120:2",
+          "fingerprint": "9ba8b1878b78d064"
+        },
+        {
+          "id": "draft:38d2YdbcQ-4:120:3",
+          "fingerprint": "767ec6732ce51909"
+        },
+        {
+          "id": "draft:38d2YdbcQ-4:120:4",
+          "fingerprint": "fc0bd45acda4689b"
+        },
+        {
+          "id": "draft:38d2YdbcQ-4:120:5",
+          "fingerprint": "28082d5f5de77f7d"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "38d2YdbcQ-4",
+      "characterIds": [
+        "china",
+        "producer"
+      ],
+      "directions": [
+        {
+          "subjectId": "producer",
+          "objectId": "china",
+          "summary": "不安そうな様子を見て、今なら先方に負担をかけずに変更できると伝える。",
+          "evidenceRefs": [
+            {
+              "id": "draft:38d2YdbcQ-4:120:0",
+              "fingerprint": "e73bd531b7a8b8c3"
+            },
+            {
+              "id": "draft:38d2YdbcQ-4:120:1",
+              "fingerprint": "5f03b4674901688c"
+            }
+          ]
+        },
+        {
+          "subjectId": "china",
+          "objectId": "producer",
+          "summary": "選んだ人が誰であっても、曲を輝かせるための判断だと信じて引き受ける。",
+          "evidenceRefs": [
+            {
+              "id": "draft:38d2YdbcQ-4:120:2",
+              "fingerprint": "9ba8b1878b78d064"
+            },
+            {
+              "id": "draft:38d2YdbcQ-4:120:3",
+              "fingerprint": "767ec6732ce51909"
+            },
+            {
+              "id": "draft:38d2YdbcQ-4:120:4",
+              "fingerprint": "fc0bd45acda4689b"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "千奈が拒んだのは人選を変えること。誰に教わるか分からないまま、今の人選を自分で選び直す。",
+      "reviewNote": "家庭教師の正体とその後のレッスンは未確認。"
+    },
+    {
+      "id": "metamorphose-outfit",
+      "title": "黄色のカーディガンから、ハートのパーカーへ",
+      "summary": "千奈が黄色いカーディガンを勧めると、プロデューサーは賛同したうえで、別の候補としてパステルカラーのパーカーを挙げる。千奈は上品な印象と、ハートの意匠の遊び心に注目する。",
+      "evidenceRefs": [
+        {
+          "id": "draft:T-m1ChFDI8g:300:0",
+          "fingerprint": "839286ba6d964ef5"
+        },
+        {
+          "id": "draft:T-m1ChFDI8g:300:1",
+          "fingerprint": "a87194532e988c35"
+        },
+        {
+          "id": "draft:T-m1ChFDI8g:300:2",
+          "fingerprint": "3787bb1ebfaf2f45"
+        },
+        {
+          "id": "draft:T-m1ChFDI8g:300:3",
+          "fingerprint": "e17690455f05f1ab"
+        },
+        {
+          "id": "draft:T-m1ChFDI8g:300:4",
+          "fingerprint": "8b2bbe8047769e33"
+        }
+      ],
+      "updatedAt": "2026-12-30",
+      "reviewStatus": "candidate",
+      "videoId": "T-m1ChFDI8g",
+      "characterIds": [
+        "china",
+        "producer"
+      ],
+      "directions": [
+        {
+          "subjectId": "producer",
+          "objectId": "china",
+          "summary": "千奈の案に賛同し、もう一つの候補を示す。",
+          "evidenceRefs": [
+            {
+              "id": "draft:T-m1ChFDI8g:300:2",
+              "fingerprint": "3787bb1ebfaf2f45"
+            }
+          ]
+        },
+        {
+          "subjectId": "china",
+          "objectId": "producer",
+          "summary": "提案された服の上品さと遊び心の両方を評価する。",
+          "evidenceRefs": [
+            {
+              "id": "draft:T-m1ChFDI8g:300:3",
+              "fingerprint": "e17690455f05f1ab"
+            },
+            {
+              "id": "draft:T-m1ChFDI8g:300:4",
+              "fingerprint": "8b2bbe8047769e33"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "候補を出し合い、色から細部のデザインへと話が進む。採用された衣装や香名江本人の好みは分からない。",
+      "reviewNote": ""
     }
   ],
   "manualConversations": [
@@ -6391,12 +11573,24 @@
     "9QlWh1X9F0U": "1c6b9cc15786d5ea77464a5d8d1f4595852d1c35c4b749ca1bd67aed284beaac",
     "dWSYuaOiKxk": "03a6715cac1e400e1f34798ba17e68921676512013522592c3ec6e13b58723ee",
     "YN9CA0t0X4g": "b9d91ccc9a34fd48939e2c1c2e420267d25ead2ed1c52ba3a17df81e1bbaa980",
-    "qaJrhLL_dro": "bab936d13a7ca2be964e71c98e3de64e7f7a8c43039b726697f24812f24079dc"
+    "qaJrhLL_dro": "3b3d93958148b062e447ae551db3d3128be313957d8a74e7a0c90b85fd629ed7",
+    "mx31EEKsxdQ": "d94b7355f14fa251d55e44a154f9eca659f7038e24645319bb87771f587a6aad",
+    "V7axsa6t9rU": "a7ccbc3b2d9a3c4190d2d64a9f9d1954d898acb7ea3eeebc3976c81019c55bab",
+    "Dq57Xx52J8c": "9666ecb2c6c6d50144d1ec8a0acb68103e107a736e000d1a112d447429542154",
+    "mi8mQI31Xi0": "2d64de67504cc99c39535d46847fdc83311bbff33d1e893ff85c1e1eb1254304",
+    "38d2YdbcQ-4": "c4066852afea66021352ae50f5def174e1aa4762d0f9f2b3b82cbbebc5d9ebda",
+    "T-m1ChFDI8g": "70f7a461386c311b269ed673c8c3b61c868dc7555fbb4c05aeac7763327894e0"
   },
   "conversationProcessedSources": {
     "9QlWh1X9F0U": "1c6b9cc15786d5ea77464a5d8d1f4595852d1c35c4b749ca1bd67aed284beaac",
     "dWSYuaOiKxk": "03a6715cac1e400e1f34798ba17e68921676512013522592c3ec6e13b58723ee",
     "YN9CA0t0X4g": "b9d91ccc9a34fd48939e2c1c2e420267d25ead2ed1c52ba3a17df81e1bbaa980",
-    "qaJrhLL_dro": "bab936d13a7ca2be964e71c98e3de64e7f7a8c43039b726697f24812f24079dc"
+    "qaJrhLL_dro": "3b3d93958148b062e447ae551db3d3128be313957d8a74e7a0c90b85fd629ed7",
+    "mx31EEKsxdQ": "d94b7355f14fa251d55e44a154f9eca659f7038e24645319bb87771f587a6aad",
+    "V7axsa6t9rU": "a7ccbc3b2d9a3c4190d2d64a9f9d1954d898acb7ea3eeebc3976c81019c55bab",
+    "Dq57Xx52J8c": "9666ecb2c6c6d50144d1ec8a0acb68103e107a736e000d1a112d447429542154",
+    "mi8mQI31Xi0": "2d64de67504cc99c39535d46847fdc83311bbff33d1e893ff85c1e1eb1254304",
+    "38d2YdbcQ-4": "c4066852afea66021352ae50f5def174e1aa4762d0f9f2b3b82cbbebc5d9ebda",
+    "T-m1ChFDI8g": "70f7a461386c311b269ed673c8c3b61c868dc7555fbb4c05aeac7763327894e0"
   }
 }
