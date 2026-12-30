@@ -46,6 +46,13 @@
         "川村玲奈"
       ],
       "color": "#7aaec1"
+    },
+    {
+      "id": "PLFMdgh7XrhoM",
+      "title": "ひなこつー",
+      "short": "ひなこつー",
+      "cast": [],
+      "color": "#8c9bc1"
     }
   ],
   "videos": [
@@ -399,6 +406,34 @@
       },
       "publishedDate": "2026-12-14",
       "publishedDateSource": "youtube-watch-details"
+    },
+    {
+      "id": "Y9zDX_M4hZo",
+      "title": "タイトル未確認",
+      "cast": [],
+      "program": "未分類",
+      "genre": "番組本編",
+      "playlistIds": [
+        "PLFMdgh7XrhoM"
+      ],
+      "availability": "listed",
+      "tagSource": "manual",
+      "chapters": [],
+      "category": "番組・配信"
+    },
+    {
+      "id": "Lyh1lb1dNCU",
+      "title": "タイトル未確認",
+      "cast": [],
+      "program": "未分類",
+      "genre": "番組本編",
+      "playlistIds": [
+        "PLFMdgh7XrhoM"
+      ],
+      "availability": "listed",
+      "tagSource": "manual",
+      "chapters": [],
+      "category": "番組・配信"
     }
   ]
 }
