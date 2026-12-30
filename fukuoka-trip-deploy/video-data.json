@@ -454,7 +454,7 @@
       "publishedDate": "2026-12-31",
       "publishedDateSource": "youtube-video-metadata",
       "duration": "11:34",
-      "thumbnailUrl": "https://i.ytimg.com/vi/KefNgi1rTM0/hq720.jpg"
+      "thumbnailUrl": "https://i.ytimg.com/vi/KefNgi1rTM0/hqdefault.jpg?sqp=-oaymwEmCKgBEF5IWvKriqkDGQgBFQAAiEIYAdgBAeIBCggYEAIYBjgBQAE=&rs=AOn4CLD95eNro0tMP7WH_y7gEJEZRXcxzA"
     },
     {
       "id": "Wp5gvLeHoRo",
@@ -479,7 +479,10 @@
       "tagSource": "manual",
       "chapters": [],
       "category": "映像特典",
-      "thumbnailUrl": "https://i.ytimg.com/vi/1HpesVsNsQM/hq720.jpg"
+      "thumbnailUrl": "https://i.ytimg.com/vi/1HpesVsNsQM/hqdefault.jpg?sqp=-oaymwEmCKgBEF5IWvKriqkDGQgBFQAAiEIYAdgBAeIBCggYEAIYBjgBQAE=&rs=AOn4CLAWKdivsuu0_q6Ooqs9rsJ1_PQQlA",
+      "publishedDate": "2026-12-31",
+      "publishedDateSource": "youtube-video-metadata",
+      "duration": "12:31"
     }
   ]
 }
