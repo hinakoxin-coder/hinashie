@@ -7212,7 +7212,7 @@ window.LIVE_HISTORY = {
       "day": "小鹿なお（月村手毬役）from 初星学園",
       "date": "2025-01-25",
       "dateLabel": "2025.01.25 SAT",
-      "venue": "",
+      "venue": "日本武道館",
       "sourceUrl": "https://www.youtube.com/watch?v=BE_xZWJy6QM",
       "sourceType": "user-supplied",
       "external": true,
