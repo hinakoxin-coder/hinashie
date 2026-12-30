@@ -43,8 +43,7 @@ const norm=s=>String(s||"").normalize("NFKC").toLocaleLowerCase("ja");
 const categoryNames=["番組・配信","ライブ映像","ライブ特典","イベント・舞台裏","その他"];
 const categoryFor=v=>v.category||data.playlists.find(p=>v.playlistIds?.includes(p.id))?.category||(v.genre==="イベント"?"イベント・舞台裏":"番組・配信");
 const vals=(v,type)=>type==="cast"?v.cast||[]:type==="category"?[categoryFor(v)]:[v[type]].filter(Boolean);
-const dateValue=v=>{const official=Date.parse(v.publishedAt||v.publishedDate||"");if(Number.isFinite(official))return official;const age=v.observedUploadAge,observed=Date.parse(age?.observedAt||"");if(Number.isFinite(observed)&&Number.isFinite(age.days))return observed-age.days*86400000;for(const key of ["playlistAddedAt","firstSeenAt"]){const t=Date.parse(v[key]||"");if(Number.isFinite(t))return t;}return -Infinity;};
-function sortRecent(list){return list.map((v,i)=>({v,i})).sort((a,b)=>dateValue(b.v)-dateValue(a.v)||a.i-b.i).map(x=>x.v);}
+const {sortRecent}=window.HATSUBOSHI_VIDEO_CATALOG;
 const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(txt!==undefined)node.textContent=txt;return node;};
 const getProgram=v=>data.playlists.find(p=>v.playlistIds.includes(p.id));
 function addTag(type,value){if(type==="program"){selectProgram(value);return;}applySearch("#"+value);}
@@ -76,7 +75,7 @@ function renderSearch(){
 function displayDate(v){const raw=v.publishedDate||v.publishedAt;if(raw){const day=v.publishedDate||new Date(raw).toLocaleDateString("sv-SE",{timeZone:"Asia/Tokyo"});const date=el("time","catalog-video-date","投稿日 "+day.replaceAll("-","/"));date.dateTime=day;return date;}const age=v.observedUploadAge;return el("span","catalog-video-date",age?.label?"投稿日 "+age.label+"（確認時）":"投稿日未確認");}
 function eventDate(v){return v.eventDate?el("span","catalog-video-date","配信日 "+v.eventDate.replaceAll("-","/")):null;}
 function filtered(){return sortRecent(videos.filter(v=>(library==="home"||library==="favorites"&&personal.favorites.includes(v.id)||library==="lists"&&personal.lists.some(l=>l.id===activeList&&l.ids.includes(v.id)))&&(!unwatchedOnly||!watched.has(v.id))&&matchQuery(v,appliedQuery)&&(!category||categoryFor(v)===category)&&Object.keys(types).every(type=>!selected[type].size||vals(v,type).some(val=>selected[type].has(val)))));}
-function makeThumb(v,compact=false){const media=el("button","catalog-thumb");media.type="button";media.setAttribute("aria-label",v.title+" を見る");media.addEventListener("click",()=>openVideo(v,true,0,compact));const img=el("img","");img.src="https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg";img.alt="";img.loading="lazy";img.addEventListener("error",()=>{img.hidden=true;media.classList.add("catalog-thumb-fallback");});media.append(img,el("span","catalog-play-mark","▶"));if(v.duration)media.append(el("span","catalog-duration",v.duration));return media;}
+function makeThumb(v,compact=false){const media=el("button","catalog-thumb");media.type="button";media.setAttribute("aria-label",v.title+" を見る");media.addEventListener("click",()=>openVideo(v,true,0,compact));const img=el("img","");img.src=window.HATSUBOSHI_VIDEO_CATALOG.thumbnail(v);img.alt="";img.loading="lazy";img.addEventListener("error",()=>{img.hidden=true;media.classList.add("catalog-thumb-fallback");});media.append(img,el("span","catalog-play-mark","▶"));if(v.duration)media.append(el("span","catalog-duration",v.duration));return media;}
 function card(v,compact=false){
  const article=el("article",compact?"catalog-related-card":"catalog-feed-card");article.style.setProperty("--program-color",getProgram(v)?.color||"#7ba9c1");
  const body=el("div","catalog-card-body");
@@ -116,8 +115,8 @@ function openVideo(v,auto=true,start=0,preserveQueue=false){
 }
 async function init(){
  try{
-  const response=await fetch("video-data.json",{cache:"no-cache"});if(!response.ok)throw Error("HTTP "+response.status);data=await response.json();
-  videos=[...new Map(data.videos.filter(v=>/^[\w-]{11}$/.test(v.id)&&v.availability!=="removed").map(v=>[v.id,v])).values()];
+  data=await window.HATSUBOSHI_VIDEO_CATALOG.load();
+  videos=window.HATSUBOSHI_VIDEO_CATALOG.catalogVideos(data);
   $("videoSources").replaceChildren(...data.playlists.map(p=>{const a=el("a","portal-link",p.title+" ↗");a.href="https://www.youtube.com/playlist?list="+p.id;a.target="_blank";a.rel="noopener noreferrer";return a;}));
   $("videoSyncStatus").textContent="最終照合："+data.checkedAt+" ／ "+data.playlists.length+" 再生リスト・"+videos.length+" 本"+(videos.some(v=>!v.publishedAt&&!v.publishedDate)?" ／ 投稿日未取得の動画は確認時の相対日付・登録順で表示":"");
   search.addEventListener("input",renderSearch);$("videoReset").onclick=()=>{search.value="";renderSearch();search.focus();};$("videoSearchForm").onsubmit=e=>{e.preventDefault();applySearch(search.value);};
