@@ -98,6 +98,9 @@ expectedTitles.gakuen_gkmas_undokai_day2=["標","初星体操第一","古今東�
 expectedTitles.hosobu_public_recording_2025_part1=["Ride on Beat","極光","Howling over the World","標"];
 timed.lisani_live_2025_saturday_gakumas=[['0:00'],[null],[ '4:54' ]];
 expectedTitles.lisani_live_2025_saturday_gakumas=['冠菊','アイヴイ','Luna say maybe'];
+// Verified viewer-provided video timestamps: Tokyo additional daytime performance.
+timed.gakuen_debut_uijin_addition_day=[["0:00","Overture"],["1:27"],["6:45"],["11:02","MC1・自己紹介"],["17:55"],["21:17"],["26:03"],["31:24","MC2"],["40:06"],["43:58"],["47:01"],["51:59","MC3"],["57:43"],["1:03:01"],["1:07:26"],["1:11:08"],["1:14:29","MC4"],["1:21:06"],["1:25:38","アンコール"],["1:27:05"],["1:31:03","最後の挨拶"],["1:39:18"],["1:44:33","エンディング・終演"]];
+expectedTitles.gakuen_debut_uijin_addition_day=["初","Campus mode!!","The Rolling Riceball","ツキノカメ","小さな野望","Our Chant","グースーピー","Superlative","たいせつなもの","Cosmetic","金の斧、銀の斧、エメラルドの斧 (新曲)","ENDLESS DANCE","White Night! White Wish!","Star-mine","初"];
 window.LIVE_VIEWING_UNRECORDED=Object.freeze({lisani_live_2025_saturday_gakumas:['アイヴイ']});
 window.LIVE_VIEWING_CHAPTERS=timed;
 window.LIVE_VIEWING_VALID=(eventId)=>{const e=window.LIVE_HISTORY?.events.find(x=>x.id===eventId),expected=expectedTitles[eventId];return Boolean(e&&expected&&e.setlist.length===expected.length&&e.setlist.every((row,i)=>row.title===expected[i]))};
