@@ -31,7 +31,7 @@ def run_queue(root, jobs, cache, apply=False, scan_fn=None, summarize_fn=summari
             for rect in regions:
                 if len(rect)!=4 or not (0<=rect[0]<rect[2]<=1 and 0<=rect[1]<rect[3]<=1):raise ValueError("Invalid region")
             # No network download. Reuse completed OCR when the recording and crop are identical.
-            key=stable(file_digest(path),regions,job.get("seconds",0),"ocr-v2")
+            key=stable(file_digest(path),regions,job.get("seconds",0),"ocr-v3")
             ocr_path=cache/(key+".ocr.json")
             if not ocr_path.exists():
                 write(ocr_path,scan_fn(path,regions[0],job.get("seconds",0),regions[1],True))

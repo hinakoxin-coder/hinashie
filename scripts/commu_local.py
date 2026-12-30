@@ -73,17 +73,17 @@ def check_ocr():
     if "jpn" not in p.stdout.splitlines():raise RuntimeError("Japanese OCR data (jpn.traineddata) missing")
 
 
-def read_text(image,mode=7):
+def read_options(image,mode):
+    from commu_reconcile import recognize
     grey=cv2.cvtColor(image,cv2.COLOR_BGR2GRAY)
-    # Scale to a useful pixel height; avoid enlarging a full-HD crop without bound.
-    scale=min(3,max(1,96/grey.shape[0]))
-    _,buf=cv2.imencode('.png',cv2.resize(grey,None,fx=scale,fy=scale,interpolation=cv2.INTER_CUBIC))
-    p=subprocess.run([tesseract_exe(),'stdin','stdout','-l','jpn','--psm',str(mode)],
-                     input=buf.tobytes(),capture_output=True,timeout=30,check=True)
-    text=' '.join(p.stdout.decode('utf-8').split())
-    # Remove artificial OCR spaces between Japanese glyphs, but retain Latin word spaces.
-    jp=r'[\u3000-\u30ff\u3400-\u9fff\uff00-\uffef]'
-    return re.sub(r'(?<='+jp+r') +(?='+jp+r')','',text).strip()
+    variants=[grey,cv2.threshold(grey,0,255,cv2.THRESH_BINARY+cv2.THRESH_OTSU)[1],
+              cv2.resize(grey,None,fx=1.6,fy=1.6,interpolation=cv2.INTER_CUBIC)]
+    return [recognize(tesseract_exe(),cv2.imencode('.png',v)[1].tobytes(),mode) for v in variants]
+
+
+def read_text(image,mode=7):
+    from commu_reconcile import select
+    return select(read_options(image,mode))[0]
 
 
 def read_name(image):
@@ -116,12 +116,20 @@ def scan(path,roi,limit,name_roi=None,ocr_text=False):
                 cap.set(cv2.CAP_PROP_POS_MSEC,b*1000)
                 ok,f=cap.read()
                 if ok:
-                    row['speakerScreenLabel']=read_name(crop(f,name_roi))
-                    if ocr_text:row['privateText']=read_text(crop(f,roi),6)
+                    if ocr_text:
+                        row['nameOptions']=read_options(crop(f,name_roi),7)
+                        row['bodyOptions']=read_options(crop(f,roi),6)
+                    else:row['speakerScreenLabel']=read_name(crop(f,name_roi))
                 else:row['reviewHold']='frame_unreadable'
-                if not row['speakerScreenLabel'] or (ocr_text and not row.get('privateText')):
+                if not ocr_text and not row['speakerScreenLabel']:
                     row['reviewHold']='ocr_missing'
             rows.append(row)
+        if ocr_text:
+            from commu_reconcile import reconcile
+            directory=Path(__file__).resolve().parent
+            db=next((x for x in [directory/'characters.json',directory.parent/'fukuoka-trip-deploy/commu/characters.json'] if x.is_file()),None)
+            people=json.loads(db.read_text(encoding='utf8'))['characters'] if db else []
+            reconcile([r for r in rows if 'bodyOptions' in r],people)
         return {'schemaVersion':1,'source':'local_video','status':'needs_review',
                 'dialogueRegion':roi,'nameRegion':name_roi,'privateTextIncluded':ocr_text,'candidates':rows}
     finally:cap.release()

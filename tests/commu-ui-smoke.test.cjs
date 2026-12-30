@@ -411,3 +411,17 @@ test("idol navigation distinguishes owners from participants and other categorie
  assert.ok(pair.textContent.includes("普段の咲季とは相性がよくない"));
  assert.ok(pair.walk().some(e=>e.href?.includes("recording=episode-1#recording-turn-000022")));
  });
+test("local transcript requires every matching source row and is reversible",async()=>{
+ const {app}=await render("?commu=music-misuzu-kaisou-lullaby&recording=episode-1");
+ const ep=JSON.parse(fs.readFileSync(path.join(dir,"commu/episodes/music-misuzu-kaisou-lullaby.json")));
+ const data={schemaVersion:1,episodeId:ep.id,recordingId:ep.recording.id,turns:ep.recording.turns.map(t=>({...t,text:"私用テスト"+t.id}))};
+ const input=app.walk().find(e=>e.type==="file");
+ input.files=[{size:5000,text:async()=>JSON.stringify(data)}];
+ await input.listeners.change();
+ assert.ok(app.textContent.includes("私用テストturn-000002"));
+ app.walk().find(e=>e.textContent==="要旨に戻す").listeners.click();
+ assert.ok(!app.textContent.includes("私用テスト"));
+ data.turns[3].fingerprint="invalid";await input.listeners.change();
+ assert.ok(!app.textContent.includes("私用テスト"));
+ assert.ok(app.textContent.includes("一致するJSON"));
+});

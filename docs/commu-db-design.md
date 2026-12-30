@@ -236,3 +236,8 @@ YouTube Data APIで743投稿（743件の詳細解決）を取得。短編やコ�
 - episode.recording (schemaVersion 1) は独立した録画時間軸、録画ラベル、durationSeconds、turns（ID、録画時刻、話者、相手、言及、要旨、場面、fingerprint）、任意の plots を持つ。YouTube索引に混入させず、プロフィール用の根拠参照は recording:episodeId:recordingId:turnId と fingerprint を検証する。録画の行は元YouTubeの誤ったシークリンクを作らない。従来のYouTube閲覧・根拠を保持する。
 - 人物プロフィールは既存12項目に2項目を追加して計14項目。画面確認に基づく根拠へ一部を差し替え、提供録画の出典と未確定状態を明示。人物同士の関係性ページにも録画の根拠付きプロフィールを表示。
 - Driveの1.2GB提供録画のダウンロードはブラウザーで転送を完了できず、実録画への新規OCR評価は未達。既存基準データの再確認は繰り返さない。画面による要旨整理と原文OCRの検証は別工程。STEP3の実動画精度を完了扱いにしない。
+
+## v26 実録画OCRの再処理と私用の会話表示（2026-12-30）
+- scripts/commu_reconcile.py は実録画由来の visualSpans の名前欄と本文のOCR候補を再処理する。基準文・話者の正解・turns は選択に使わない。短区間と読取不能は shortSpans に保留。新規動画は commu_local.py が3種類の画像から候補を作る。クレジット・API不要。
+- ララバイ第1話の保存済みOCRで調整・評価。48件を基準順で取得、既知話者47件一致、別名1件は保留。本文の空白除去・NFKC一致は前半19/22、後半21/25、計40/47。横線の判読保留1件を分母から除外。同じ録画で調整した値であり、未知動画の精度や動画からの再抽出、未記録発言の不存在を保証しない。
+- 私用JSONは schemaVersion 1、episodeId、recordingId、turns（id、fingerprint、speakerId、text）。公開側の全行と照合してブラウザ内で一時表示する。原文、個人名、録画、OCRキャッシュはGitに入れない。

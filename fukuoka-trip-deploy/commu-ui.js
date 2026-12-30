@@ -197,16 +197,38 @@
       toc.replaceChildren($("h2","","場面の目次"),...links);
     };
     search.addEventListener("input",paint);paint();
+    let privateTools=null;
+    if(mode==="recording"){
+      const file=$("input"),message=$("span","commu-note"),reset=$("button","reader-switch","要旨に戻す");
+      file.type="file";file.accept=".json";file.setAttribute("aria-label","私用の会話JSONを選択");
+      reset.type="button";reset.hidden=true;
+      const original=rows.map(r=>r.text);
+      const restore=()=>{rows.forEach((r,i)=>r.text=original[i]);reset.hidden=true;file.value="";message.textContent="";paint();};
+      reset.addEventListener("click",restore);
+      file.addEventListener("change",async()=>{
+        const f=file.files?.[0];if(!f)return;
+        try{
+          if(f.size>4000000)throw Error();
+          const data=JSON.parse(await f.text());
+          if(data.schemaVersion!==1||!Array.isArray(data.turns)||data.turns.length!==rows.length||
+             !rows.every((r,i)=>{const t=data.turns[i];return t&&r.id===["recording",data.episodeId,data.recordingId,t.id].join(":")&&
+               t.fingerprint===r.fingerprint&&t.speakerId===r.speakerId&&typeof t.text==="string"&&t.text.trim()&&t.text.length<2000;}))throw Error();
+          rows.forEach((r,i)=>r.text=data.turns[i].text);
+          reset.hidden=false;message.textContent="私用の画面セリフを表示中（音声未照合）";paint();
+        }catch{restore();message.textContent="この録画の出典と一致するJSONを選択してください。";}
+      });
+      privateTools=add($("details","reader-disclosure"),$("summary","","私用のセリフを読み込む"),note("会話JSONはこの画面だけで使用します。再読み込みで要旨に戻ります。"),file,message,reset);
+    }
     const browsing=commuBack(videoId,category);
     const header=add($("header","reader-header"),browsing,add($("div","reader-title-line"),$("h1","reader-title",title)),
       meta(badge(categoryName(category)),sourceBadge,$("span","",M.time(duration)),link("元動画 ↗",M.videoUrl(videoId),"commu-source-link",true)),
       summary?para(summary,"reader-lead"):null,
       add($("div","reader-header-bottom"),add($("div","commu-tags"),...cast.filter(id=>personMap.has(id)).map(personChip)),alternate));
-    const sourceNotice=mode==="recording"?"提供録画の画面を基に整理した発言要旨です。原文の自動OCR精度・音声との一致・抜け漏れは未確定。時刻は提供録画のものです。":mode==="curated"?"整理済みの場面のみ。全編の会話ではありません。":"AI候補の発言要旨・描写。未取得や誤認の可能性があり、元動画と照合できます。";
+    const sourceNotice=mode==="recording"?"提供録画の画面を基に整理した発言要旨です。音声との一致・抜け漏れは未確定。時刻は提供録画のものです。":mode==="curated"?"整理済みの場面のみ。全編の会話ではありません。":"AI候補の発言要旨・描写。未取得や誤認の可能性があり、元動画と照合できます。";
     const others=plan.unlinked.length?add($("details","reader-disclosure"),$("summary","","別の根拠に基づく考察 "+plan.unlinked.length+"件"),
       note("この表示中の発言とは直接ひも付いていません。出典リンクから確認できます。"),...plan.unlinked.map(n=>readerAnnotation(n,rows,videoId))):null;
     add(app,nav("episodes"),header,add($("div","reader-intro"),$("strong","","会話の流れ"),para(sourceNotice)),add($("div","reader-layout"),
-      add($("aside","reader-sidebar"),toc,supplements,phraseList),add($("div","reader-main"),add($("div","reader-toolbar"),search,count),list,others)));
+      add($("aside","reader-sidebar"),toc,supplements,phraseList),add($("div","reader-main"),privateTools,add($("div","reader-toolbar"),search,count),list,others)));
     if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
   }
   const viewUrl=(v)=>"story-lab.html?view="+v;
