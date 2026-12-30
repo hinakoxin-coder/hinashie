@@ -438,7 +438,11 @@
       "availability": "listed",
       "tagSource": "manual",
       "chapters": [],
-      "category": "映像特典"
+      "category": "映像特典",
+      "publishedDate": "2026-12-31",
+      "publishedDateSource": "youtube-video-metadata",
+      "duration": "17:28",
+      "thumbnailUrl": "https://i.ytimg.com/vi/gu-wcJ0g1Rc/hqdefault.jpg?sqp=-oaymwFACKgBEF5IWvKriqkDMwgBFQAAiEIYAdgBAeIBCggYEAIYBjgBQAHwAQH4Af4OgAK4CIoCDAgAEAEYaSBpKGkwDw==&rs=AOn4CLCOvjXmMldgIOd8BNifC50mQ6nphw"
     },
     {
       "id": "KefNgi1rTM0",
@@ -466,7 +470,11 @@
       "availability": "listed",
       "tagSource": "manual",
       "chapters": [],
-      "category": "イベント・舞台裏"
+      "category": "イベント・舞台裏",
+      "publishedDate": "2026-12-31",
+      "publishedDateSource": "youtube-video-metadata",
+      "duration": "17:16",
+      "thumbnailUrl": "https://i.ytimg.com/vi/Wp5gvLeHoRo/hqdefault.jpg?sqp=-oaymwFACKgBEF5IWvKriqkDMwgBFQAAiEIYAdgBAeIBCggYEAIYBjgBQAHwAQH4Af4OgAK4CIoCDAgAEAEYYSBhKGEwDw==&rs=AOn4CLDBtXYtXPsDLcCMOrFp8Xb4VpCM5w"
     },
     {
       "id": "1HpesVsNsQM",
