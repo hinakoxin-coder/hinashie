@@ -101,6 +101,9 @@ expectedTitles.lisani_live_2025_saturday_gakumas=['冠菊','アイヴイ','Luna 
 // Verified viewer-provided video timestamps: Tokyo additional daytime performance.
 timed.gakuen_debut_uijin_addition_day=[["0:00","Overture"],["1:27"],["6:45"],["11:02","MC1・自己紹介"],["17:55"],["21:17"],["26:03"],["31:24","MC2"],["40:06"],["43:58"],["47:01"],["51:59","MC3"],["57:43"],["1:03:01"],["1:07:26"],["1:11:08"],["1:14:29","MC4"],["1:21:06"],["1:25:38","アンコール"],["1:27:05"],["1:31:03","最後の挨拶"],["1:39:18"],["1:44:33","エンディング・終演"]];
 expectedTitles.gakuen_debut_uijin_addition_day=["初","Campus mode!!","The Rolling Riceball","ツキノカメ","小さな野望","Our Chant","グースーピー","Superlative","たいせつなもの","Cosmetic","金の斧、銀の斧、エメラルドの斧 (新曲)","ENDLESS DANCE","White Night! White Wish!","Star-mine","初"];
+// Viewer-provided timestamps: Tokyo additional nighttime performance.
+timed.gakuen_debut_uijin_addition_night=[["0:00","Overture"],["1:27"],["6:45"],["11:01","MC1・自己紹介"],["17:12"],["20:35"],["25:25"],["30:46","MC2"],["40:46"],["44:44"],["47:48"],["52:47","MC3"],["59:59"],["1:03:41"],["1:07:07"],["1:10:50"],["1:14:11","MC4"],["1:25:35"],["1:30:03","アンコール"],["1:31:57"],["1:35:55","最後の挨拶"],["1:47:42"],["1:52:55","エンディング・終演"]];
+expectedTitles.gakuen_debut_uijin_addition_night=["初","Campus mode!!","The Rolling Riceball","ツキノカメ","小さな野望","Our Chant","グースーピー","Superlative","ヨルニテ","Choo Choo Choo","金の斧、銀の斧、エメラルドの斧","ENDLESS DANCE","White Night! White Wish!","Star-mine","初"];
 window.LIVE_VIEWING_UNRECORDED=Object.freeze({lisani_live_2025_saturday_gakumas:['アイヴイ']});
 window.LIVE_VIEWING_CHAPTERS=timed;
 window.LIVE_VIEWING_VALID=(eventId)=>{const e=window.LIVE_HISTORY?.events.find(x=>x.id===eventId),expected=expectedTitles[eventId];return Boolean(e&&expected&&e.setlist.length===expected.length&&e.setlist.every((row,i)=>row.title===expected[i]))};
