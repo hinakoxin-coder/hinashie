@@ -120,7 +120,7 @@ test("default commu list, people directory and unprocessed video detail have dis
   assert.ok(people.app.textContent.includes("情報収集待ち"));
   const p=await render("?character=temari",fixtures);
   assert.ok(p.app.textContent.includes("月村手毬"));
-  assert.ok(p.app.textContent.includes("まだ根拠付き"));
+  assert.ok(p.app.textContent.includes("湯葉鍋"));
   const d=await render("?draft=abcdefghijk",fixtures);
   assert.ok(d.app.textContent.includes("未処理の動画"));
   assert.ok(d.app.textContent.includes("まだ解析されていません"));
@@ -424,4 +424,14 @@ test("local transcript requires every matching source row and is reversible",asy
  data.turns[3].fingerprint="invalid";await input.listeners.change();
  assert.ok(!app.textContent.includes("私用テスト"));
  assert.ok(app.textContent.includes("一致するJSON"));
+});
+
+test("second independent recording is routed under its actual title and profile facts cite it",async()=>{
+ const {app}=await render("?commu=support-tanoshiku-nayamou&recording=episode-1");
+ assert.ok(app.textContent.includes("楽しく悩もう"));
+ assert.ok(app.textContent.includes("湯葉鍋"));
+ assert.ok(app.textContent.includes("花海ファーム"));
+ const p=await render("?character=kotone");
+ assert.ok(p.app.textContent.includes("価格"));
+ assert.ok(p.app.walk().some(e=>e.href?.includes("support-tanoshiku-nayamou&recording=episode-1#recording-turn-")));
 });

@@ -49,6 +49,25 @@
       "reviewStatus": "partial",
       "file": "episodes/music-misuzu-kaisou-lullaby.json",
       "summary": "新曲制作を通じて、美鈴が自分の歌の聴かれ方と表現への関わり方を考える。"
+    },
+    {
+      "id": "support-tanoshiku-nayamou",
+      "category": "support",
+      "title": "楽しく悩もう",
+      "characterIds": [
+        "misuzu",
+        "temari",
+        "kotone"
+      ],
+      "mentionedIds": [
+        "saki"
+      ],
+      "sourceVideoId": "i0XucgiSHts",
+      "durationSeconds": 187,
+      "publishedDate": "2026-12-15",
+      "reviewStatus": "partial",
+      "file": "episodes/support-tanoshiku-nayamou.json",
+      "summary": "美鈴、手毬、ことねが湯葉鍋を囲み、咲季から分けてもらう野菜へのお礼を考える。"
     }
   ]
 }

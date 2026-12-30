@@ -14,7 +14,7 @@ test("5 classification axes, exact or multi selection, character and evidence qu
   assert.equal(catalog.categories.length,5);
   assert.equal(M.filterEpisodes(catalog,people,episodes,"昼寝",["music"],["saki"]).length,1);
   assert.equal(M.filterEpisodes(catalog,people,episodes,"寝具",[],["misuzu"]).length,1);
-  assert.equal(M.filterEpisodes(catalog,people,episodes,"",["support"],[]).length,0);
+  assert.equal(M.filterEpisodes(catalog,people,episodes,"",["support"],[]).length,1);
   assert.equal(M.filterEpisodes(catalog,people,episodes,"絶対にない文言",[],[]).length,0);
   assert.equal(M.characterClaims(episodes,"shuka").length,1);
 });

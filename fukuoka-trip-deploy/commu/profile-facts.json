@@ -376,6 +376,238 @@
       ],
       "replaces": [],
       "sourceNote": "提供録画の画面要旨（音声・OCR未再照合）"
+    },
+    {
+      "id": "tanoshiku-nayamou-01-01",
+      "subjectId": "misuzu",
+      "section": "daily",
+      "label": "料理",
+      "statement": "花海ファームの質の良い野菜を使いこなすため料理を練習中。湯葉鍋を作り、ことねにも率直な感想を求めた。",
+      "basis": "reported",
+      "relatedIds": [
+        "saki",
+        "kotone"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "recording:support-tanoshiku-nayamou:episode-1:turn-000004",
+          "fingerprint": "8da29f09633c6349"
+        },
+        {
+          "id": "recording:support-tanoshiku-nayamou:episode-1:turn-000008",
+          "fingerprint": "be7a879b7c5b810e"
+        },
+        {
+          "id": "recording:support-tanoshiku-nayamou:episode-1:turn-000009",
+          "fingerprint": "a4a958d2dbb20b80"
+        },
+        {
+          "id": "recording:support-tanoshiku-nayamou:episode-1:turn-000010",
+          "fingerprint": "26ef66fe347a87a9"
+        },
+        {
+          "id": "recording:support-tanoshiku-nayamou:episode-1:turn-000011",
+          "fingerprint": "7cbab3cc6ae32050"
+        },
+        {
+          "id": "recording:support-tanoshiku-nayamou:episode-1:turn-000012",
+          "fingerprint": "bd9fbd20b7678368"
+        }
+      ],
+      "replaces": [],
+      "sourceNote": "提供録画の画面照合・要旨（音声未照合）"
+    },
+    {
+      "id": "tanoshiku-nayamou-01-02",
+      "subjectId": "misuzu",
+      "section": "relationships",
+      "label": "お礼の提案",
+      "statement": "咲季から野菜をもらうことに恐縮することねに、みんなでお礼をしようと提案した。",
+      "basis": "observed",
+      "relatedIds": [
+        "kotone",
+        "saki"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "recording:support-tanoshiku-nayamou:episode-1:turn-000013",
+          "fingerprint": "ba979bc8c92176fe"
+        },
+        {
+          "id": "recording:support-tanoshiku-nayamou:episode-1:turn-000014",
+          "fingerprint": "d4a8d26a3a95873a"
+        },
+        {
+          "id": "recording:support-tanoshiku-nayamou:episode-1:turn-000017",
+          "fingerprint": "84fed90712a97f78"
+        }
+      ],
+      "replaces": [],
+      "sourceNote": "提供録画の画面照合・要旨（音声未照合）"
+    },
+    {
+      "id": "tanoshiku-nayamou-01-03",
+      "subjectId": "temari",
+      "section": "relationships",
+      "label": "美鈴の料理",
+      "statement": "美鈴が作った湯葉鍋を先に味見しており、ことねにおいしさを自信満々に伝えた。",
+      "basis": "observed",
+      "relatedIds": [
+        "misuzu",
+        "kotone"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "recording:support-tanoshiku-nayamou:episode-1:turn-000004",
+          "fingerprint": "8da29f09633c6349"
+        },
+        {
+          "id": "recording:support-tanoshiku-nayamou:episode-1:turn-000005",
+          "fingerprint": "a3a887c8e83823bc"
+        },
+        {
+          "id": "recording:support-tanoshiku-nayamou:episode-1:turn-000006",
+          "fingerprint": "1a570f04158c04b3"
+        },
+        {
+          "id": "recording:support-tanoshiku-nayamou:episode-1:turn-000007",
+          "fingerprint": "60953e668103bacf"
+        }
+      ],
+      "replaces": [],
+      "sourceNote": "提供録画の画面照合・要旨（音声未照合）"
+    },
+    {
+      "id": "tanoshiku-nayamou-01-04",
+      "subjectId": "temari",
+      "section": "relationships",
+      "label": "咲季の祖父母への感謝",
+      "statement": "咲季の祖父母に野菜のお礼のメッセージを送りたいと話した。",
+      "basis": "reported",
+      "relatedIds": [
+        "saki"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "recording:support-tanoshiku-nayamou:episode-1:turn-000017",
+          "fingerprint": "84fed90712a97f78"
+        },
+        {
+          "id": "recording:support-tanoshiku-nayamou:episode-1:turn-000018",
+          "fingerprint": "3314e564ace225e4"
+        }
+      ],
+      "replaces": [],
+      "sourceNote": "提供録画の画面照合・要旨（音声未照合）"
+    },
+    {
+      "id": "tanoshiku-nayamou-01-05",
+      "subjectId": "kotone",
+      "section": "traits",
+      "label": "人からの厚意",
+      "statement": "咲季にもらう野菜の価格を自分で調べ、気軽には受け取れないと感じている。",
+      "basis": "reported",
+      "relatedIds": [
+        "saki"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "recording:support-tanoshiku-nayamou:episode-1:turn-000010",
+          "fingerprint": "26ef66fe347a87a9"
+        },
+        {
+          "id": "recording:support-tanoshiku-nayamou:episode-1:turn-000013",
+          "fingerprint": "ba979bc8c92176fe"
+        },
+        {
+          "id": "recording:support-tanoshiku-nayamou:episode-1:turn-000014",
+          "fingerprint": "d4a8d26a3a95873a"
+        }
+      ],
+      "replaces": [],
+      "sourceNote": "提供録画の画面照合・要旨（音声未照合）"
+    },
+    {
+      "id": "tanoshiku-nayamou-01-06",
+      "subjectId": "kotone",
+      "section": "relationships",
+      "label": "手毬とのやりとり",
+      "statement": "野菜をもらう際、手毬はことねが気にしすぎと指摘し、ことねは手毬が気にしなさすぎだと返した。",
+      "basis": "observed",
+      "relatedIds": [
+        "temari"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "recording:support-tanoshiku-nayamou:episode-1:turn-000014",
+          "fingerprint": "d4a8d26a3a95873a"
+        },
+        {
+          "id": "recording:support-tanoshiku-nayamou:episode-1:turn-000015",
+          "fingerprint": "4c0f39db47bd1330"
+        },
+        {
+          "id": "recording:support-tanoshiku-nayamou:episode-1:turn-000016",
+          "fingerprint": "bd8db1442e64c0de"
+        }
+      ],
+      "replaces": [],
+      "sourceNote": "提供録画の画面照合・要旨（音声未照合）"
+    },
+    {
+      "id": "tanoshiku-nayamou-01-07",
+      "subjectId": "saki",
+      "section": "relationships",
+      "label": "野菜のお裾分け",
+      "statement": "ことねによると、咲季は花海ファームの野菜をいつも快く分けてくれる。美鈴もその野菜を料理に使っている。",
+      "basis": "reported",
+      "relatedIds": [
+        "misuzu",
+        "kotone"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "recording:support-tanoshiku-nayamou:episode-1:turn-000008",
+          "fingerprint": "be7a879b7c5b810e"
+        },
+        {
+          "id": "recording:support-tanoshiku-nayamou:episode-1:turn-000010",
+          "fingerprint": "26ef66fe347a87a9"
+        },
+        {
+          "id": "recording:support-tanoshiku-nayamou:episode-1:turn-000011",
+          "fingerprint": "7cbab3cc6ae32050"
+        },
+        {
+          "id": "recording:support-tanoshiku-nayamou:episode-1:turn-000012",
+          "fingerprint": "bd9fbd20b7678368"
+        },
+        {
+          "id": "recording:support-tanoshiku-nayamou:episode-1:turn-000013",
+          "fingerprint": "ba979bc8c92176fe"
+        }
+      ],
+      "replaces": [],
+      "sourceNote": "提供録画の画面照合・要旨（音声未照合）"
+    },
+    {
+      "id": "tanoshiku-nayamou-01-08",
+      "subjectId": "saki",
+      "section": "basic",
+      "label": "家族",
+      "statement": "手毬が咲季の祖父母への感謝のメッセージを提案した。",
+      "basis": "reported",
+      "relatedIds": [
+        "temari"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "recording:support-tanoshiku-nayamou:episode-1:turn-000018",
+          "fingerprint": "3314e564ace225e4"
+        }
+      ],
+      "replaces": [],
+      "sourceNote": "提供録画の画面照合・要旨（音声未照合）"
     }
   ]
 }

@@ -1,0 +1,375 @@
+{
+  "schemaVersion": 1,
+  "id": "support-tanoshiku-nayamou",
+  "source": {
+    "videoId": "i0XucgiSHts",
+    "title": "【学マス】SRサポカ『楽しく悩もう』コミュまとめ",
+    "publishedDate": "2026-12-15",
+    "durationSeconds": 187,
+    "url": "https://www.youtube.com/watch?v=i0XucgiSHts",
+    "channelId": "",
+    "channelName": ""
+  },
+  "storyContext": {
+    "time": null,
+    "route": null,
+    "location": null
+  },
+  "reviewStatus": "partial",
+  "analysis": {
+    "date": "2026-12-30",
+    "methods": [
+      "ローカル画面OCR",
+      "抽出された20件の名前・本文の画面照合"
+    ],
+    "note": "提供録画に表示された「楽しく悩もう／『鍋』端会議」を独立した時系列で整理。YouTubeまとめ動画との時刻照合は未実施。"
+  },
+  "coverage": {
+    "status": "partial",
+    "durationSeconds": 187,
+    "intervals": [
+      {
+        "startSec": 0,
+        "endSec": 187,
+        "status": "not_fully_verified"
+      }
+    ],
+    "gaps": [
+      {
+        "startSec": 0,
+        "endSec": 187,
+        "reasons": [
+          "全編の網羅性・音声未確認"
+        ],
+        "status": "needs_recheck"
+      }
+    ]
+  },
+  "evidence": [],
+  "claims": [],
+  "recording": {
+    "schemaVersion": 1,
+    "id": "episode-1",
+    "label": "第1話 「鍋」端会議",
+    "durationSeconds": 97,
+    "status": "screen_semantic_candidate",
+    "note": "提供録画96.267秒の画面をローカルOCRで走査。設定画面を除く20件の抽出フレームを目視照合。短時間表示の発言の網羅性や音声との一致は未確定。YouTubeとの時刻は別。",
+    "turns": [
+      {
+        "id": "turn-000001",
+        "startSec": 2,
+        "endSec": 5,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "kotone"
+        ],
+        "mentionedIds": [],
+        "summary": "ことねを迎える。",
+        "scene": "鍋を囲む三人",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "a8b679815dfd9b63"
+      },
+      {
+        "id": "turn-000002",
+        "startSec": 4,
+        "endSec": 7,
+        "speakerId": "temari",
+        "targetIds": [
+          "kotone"
+        ],
+        "mentionedIds": [],
+        "summary": "ことねを歓迎する。",
+        "scene": "鍋を囲む三人",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "c6488985d6161e96"
+      },
+      {
+        "id": "turn-000003",
+        "startSec": 6,
+        "endSec": 13,
+        "speakerId": "kotone",
+        "targetIds": [
+          "misuzu",
+          "temari"
+        ],
+        "mentionedIds": [],
+        "summary": "訪問し、料理の香りに喜ぶ。",
+        "scene": "鍋を囲む三人",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "c4e2b45aeb957d24"
+      },
+      {
+        "id": "turn-000004",
+        "startSec": 12,
+        "endSec": 17,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "kotone"
+        ],
+        "mentionedIds": [],
+        "summary": "湯葉鍋を用意したことを伝え、口に合うか気遣う。",
+        "scene": "鍋を囲む三人",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "8da29f09633c6349"
+      },
+      {
+        "id": "turn-000005",
+        "startSec": 16,
+        "endSec": 21,
+        "speakerId": "temari",
+        "targetIds": [
+          "kotone"
+        ],
+        "mentionedIds": [],
+        "summary": "鍋の味に自信を見せる。",
+        "scene": "鍋を囲む三人",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "a3a887c8e83823bc"
+      },
+      {
+        "id": "turn-000006",
+        "startSec": 20,
+        "endSec": 24,
+        "speakerId": "kotone",
+        "targetIds": [
+          "temari"
+        ],
+        "mentionedIds": [],
+        "summary": "手毬が得意げになっている理由を尋ねる。",
+        "scene": "鍋を囲む三人",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "1a570f04158c04b3"
+      },
+      {
+        "id": "turn-000007",
+        "startSec": 23,
+        "endSec": 27,
+        "speakerId": "temari",
+        "targetIds": [
+          "kotone"
+        ],
+        "mentionedIds": [],
+        "summary": "先に味見をしていたと明かす。",
+        "scene": "鍋を囲む三人",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "60953e668103bacf"
+      },
+      {
+        "id": "turn-000008",
+        "startSec": 26,
+        "endSec": 35,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "kotone"
+        ],
+        "mentionedIds": [],
+        "summary": "良い野菜を使いこなすために調理を練習していると説明する。",
+        "scene": "花海ファームの野菜",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "be7a879b7c5b810e"
+      },
+      {
+        "id": "turn-000009",
+        "startSec": 34,
+        "endSec": 39,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "kotone"
+        ],
+        "mentionedIds": [],
+        "summary": "ことねに率直な料理の感想を求める。",
+        "scene": "花海ファームの野菜",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "a4a958d2dbb20b80"
+      },
+      {
+        "id": "turn-000010",
+        "startSec": 38,
+        "endSec": 47,
+        "speakerId": "kotone",
+        "targetIds": [
+          "misuzu"
+        ],
+        "mentionedIds": [
+          "saki"
+        ],
+        "summary": "感想を伝えることを引き受け、野菜の出所が咲季の家か確認する。",
+        "scene": "花海ファームの野菜",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "26ef66fe347a87a9"
+      },
+      {
+        "id": "turn-000011",
+        "startSec": 46,
+        "endSec": 54,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "kotone"
+        ],
+        "mentionedIds": [
+          "saki"
+        ],
+        "summary": "咲季の家の野菜だと認め、ことねが弁当に使うか尋ねる。",
+        "scene": "花海ファームの野菜",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "7cbab3cc6ae32050"
+      },
+      {
+        "id": "turn-000012",
+        "startSec": 53,
+        "endSec": 56,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "kotone"
+        ],
+        "mentionedIds": [
+          "saki"
+        ],
+        "summary": "野菜の出所が花海ファームだと補足する。",
+        "scene": "花海ファームの野菜",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "bd9fbd20b7678368"
+      },
+      {
+        "id": "turn-000013",
+        "startSec": 55,
+        "endSec": 63,
+        "speakerId": "kotone",
+        "targetIds": [
+          "misuzu",
+          "temari"
+        ],
+        "mentionedIds": [
+          "saki"
+        ],
+        "summary": "咲季はいつも気前よく野菜を分けてくれると話す。",
+        "scene": "花海ファームの野菜",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "ba979bc8c92176fe"
+      },
+      {
+        "id": "turn-000014",
+        "startSec": 62,
+        "endSec": 70,
+        "speakerId": "kotone",
+        "targetIds": [
+          "misuzu",
+          "temari"
+        ],
+        "mentionedIds": [
+          "saki"
+        ],
+        "summary": "野菜の価格を調べ、高価なものを気軽に受け取ることに抵抗を感じていると話す。",
+        "scene": "花海ファームの野菜",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "d4a8d26a3a95873a"
+      },
+      {
+        "id": "turn-000015",
+        "startSec": 69,
+        "endSec": 72,
+        "speakerId": "temari",
+        "targetIds": [
+          "kotone"
+        ],
+        "mentionedIds": [],
+        "summary": "ことねが気を遣いすぎているのではないかと指摘する。",
+        "scene": "花海ファームの野菜",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "4c0f39db47bd1330"
+      },
+      {
+        "id": "turn-000016",
+        "startSec": 71,
+        "endSec": 75,
+        "speakerId": "kotone",
+        "targetIds": [
+          "temari"
+        ],
+        "mentionedIds": [],
+        "summary": "手毬は反対に気にしなさすぎると返す。",
+        "scene": "花海ファームの野菜",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "bd8db1442e64c0de"
+      },
+      {
+        "id": "turn-000017",
+        "startSec": 74,
+        "endSec": 79,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "kotone",
+          "temari"
+        ],
+        "mentionedIds": [
+          "saki"
+        ],
+        "summary": "皆で咲季の家にお礼をする案を出す。",
+        "scene": "お返しの相談",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "84fed90712a97f78"
+      },
+      {
+        "id": "turn-000018",
+        "startSec": 79,
+        "endSec": 85,
+        "speakerId": "temari",
+        "targetIds": [
+          "misuzu",
+          "kotone"
+        ],
+        "mentionedIds": [
+          "saki"
+        ],
+        "summary": "提案に賛成し、咲季の祖父母へ感謝を伝えたいと言う。",
+        "scene": "お返しの相談",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "3314e564ace225e4"
+      },
+      {
+        "id": "turn-000019",
+        "startSec": 84,
+        "endSec": 90,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "kotone",
+          "temari"
+        ],
+        "mentionedIds": [],
+        "summary": "鍋ができるので食べながら相談しようと促す。",
+        "scene": "お返しの相談",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "d697da1a72c0ae16"
+      },
+      {
+        "id": "turn-000020",
+        "startSec": 89,
+        "endSec": 96,
+        "speakerId": "kotone",
+        "targetIds": [
+          "misuzu",
+          "temari"
+        ],
+        "mentionedIds": [],
+        "summary": "空腹を伝え、食事を始める。",
+        "scene": "お返しの相談",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "dc052403fcb40b1d"
+      }
+    ],
+    "plots": [
+      {
+        "title": "鍋を囲む三人",
+        "summary": "美鈴が湯葉鍋を用意し、手毬は味見を済ませている。ことねを迎える。"
+      },
+      {
+        "title": "花海ファームの野菜",
+        "summary": "美鈴は良質な野菜の調理を練習中。ことねは咲季からの厚意に恐縮している。"
+      },
+      {
+        "title": "お返しの相談",
+        "summary": "美鈴が皆でお礼をする案を出し、手毬も咲季の祖父母に感謝を伝えたいと賛成する。"
+      }
+    ]
+  }
+}
