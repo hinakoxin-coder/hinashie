@@ -501,6 +501,62 @@
     return add(link("",href,"commu-card browse-record"+(art?" with-cover":"")),art,add($("div","browse-record-top"),$("span","browse-record-type",categoryName(v.category)),badge(status,v.readable?"":"partial")),
       $("h3","",v.title),add($("div","browse-record-bottom"),add($("div","browse-cast"),...cast.map(id=>{const icon=charIcon(id);icon.title=name(id);return icon;})),$("span","browse-arrow","›")));
   }
+  function privateReview(){
+    const file=$("input"),status=$("p","commu-note"),output=$("div","private-results");
+    file.type="file";file.accept=".json";file.setAttribute("aria-label","解析結果を選択");
+    status.setAttribute("role","status");
+    file.addEventListener("change",async()=>{
+      const f=file.files?.[0];if(!f)return;
+      output.replaceChildren();status.textContent="";
+      try{
+        if(f.size>32000000)throw Error();
+        const data=JSON.parse(await f.text()),rows=data.candidates,review=data.review;
+        if(data.schemaVersion!==1||!Array.isArray(rows)||!rows.length||rows.length>10000||
+          !rows.every((r,i)=>Number.isFinite(r.startSec)&&r.startSec>=0&&(!i||r.startSec>=rows[i-1].startSec)&&
+          (r.privateText==null||typeof r.privateText==="string")&&(r.speakerScreenLabel==null||typeof r.speakerScreenLabel==="string")))throw Error();
+        const edits=new Map((review?.rows||[]).map(r=>[r.index,r]));
+        const filter=$("input"),query=$("input","commu-search"),list=$("div","reader-flow"),count=$("span","reader-counter");
+        filter.type="checkbox";query.type="search";query.placeholder="名前・セリフを検索";query.setAttribute("aria-label",query.placeholder);
+        const save=$("button","reader-switch","修正ファイルを保存");save.type="button";
+        save.addEventListener("click",()=>{
+          const url=URL.createObjectURL(new Blob([JSON.stringify(review,null,2)],{type:"application/json"}));
+          const a=link("",url);a.download="commu-review.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+        });
+        const paint=()=>{
+          const q=M.normalize(query.value);let shown=0,pending=0;
+          list.replaceChildren();
+          rows.forEach((r,i)=>{
+            const edit=edits.get(i),flag=edit?edit.action==="pending":r.requiresReview||!r.speakerId||r.match===false||r.flags?.length>0;
+            if(flag)pending++;
+            const who=edit?.speakerScreenLabel??r.speakerScreenLabel,body=edit?.privateText??r.privateText;
+            if((filter.checked&&!flag)||q&&!M.normalize([who,body].join(" ")).includes(q))return;
+            shown++;
+            const card=add($("article","reader-turn"),$("span","commu-timestamp",M.time(r.startSec)));
+            const content=add($("div","reader-turn-body"),meta($("strong","",who||"話者不明"),flag?badge("要確認","partial"):edit?badge(edit.action==="exclude"?"除外":"確認済み"):null),para(body||"判読不能","reader-turn-text"));
+            if(edit){
+              const speaker=$("input"),text=$("textarea"),action=$("select");
+              speaker.value=who||"";text.value=body||"";text.rows=3;
+              for(const [el,label] of [[speaker,"画面の名前"],[text,"画面のセリフ"],[action,"確認結果"]])el.setAttribute("aria-label",label);
+              for(const [id,label] of [["pending","保留"],["confirm","画面と照合済み"],["exclude","会話から除外"]])add(action,Object.assign($("option","",label),{value:id}));
+              action.value=edit.action;
+              const update=$("button","reader-switch","変更を反映");update.type="button";
+              update.addEventListener("click",()=>{
+                if(action.value==="confirm"&&(!speaker.value.trim()||!text.value.trim())){status.textContent="名前とセリフの両方が必要です。";return;}
+                Object.assign(edit,{speakerScreenLabel:speaker.value,privateText:text.value,action:action.value});paint();
+                status.textContent="変更を反映しました。終了前に修正ファイルを保存してください。";
+              });
+              add(content,add($("details","reader-disclosure"),$("summary","","修正する"),speaker,text,action,update));
+            }
+            add(list,add(card,content));
+          });
+          count.textContent=shown+" / "+rows.length+"件 · 要確認 "+pending+"件";
+        };
+        filter.addEventListener("change",paint);query.addEventListener("input",paint);
+        add(output,query,meta(add($("label"),filter,$("span",""," 要確認のみ")),count,review?save:null),list);paint();
+      }catch{output.replaceChildren();status.textContent="解析ツールの .work.json またはOCR結果のJSONを選んでください。";}
+    });
+    return add($("details","reader-disclosure private-ocr"),$("summary","","私用のセリフを確認する"),note("解析結果はこの画面でのみ開きます。修正には .work.json を使用します。"),file,status,output);
+  }
   function browseMenu(mode){
     return add($("nav",mode?"browse-mode-tabs":"browse-mode-grid"),...browseModes.map(([id,label,desc,style,art])=>{
       const a=link("",browseUrl(id),mode?"browse-mode":"browse-mode browse-tile "+style);
@@ -517,6 +573,7 @@
     app.className="commu-shell "+(!mode?"archive-home":mode==="idol"&&!owner?"archive-portraits":"archive-list");
     if(owner)tint(app,owner);
     add(app,browseMenu(mode));
+    if(!mode)add(app,privateReview());
     const search=$("input","commu-search browse-search");search.type="search";search.setAttribute("aria-label","コミュ検索");search.placeholder="コミュ名・人物・内容を検索";
     const result=$("div","browse-results"),bar=$("div","commu-result-bar");
     const hasQuery=(v,q)=>!q||[v.title,v.book?.title,...v.cast.map(name),v.ownerId?name(v.ownerId):"",...(v.book?.rows||[]).flatMap(r=>[r.text,r.phrase,r.tone]),...(v.book?.notes||[]).map(n=>n.title)].some(x=>M.normalize(x).includes(q));
@@ -880,6 +937,7 @@
       add(app,commuBack(id,v?.category),add($("div","commu-panel"),meta(badge(categoryName(v?.category)),badge("未解析","partial")),para("この動画の発言・描写・関係性はまだ解析されていません。"),v?note("公開 "+(v.publishedAt?.slice(0,10)??"不明")+" ／ "+M.time(v.durationSeconds)):null,link("原動画を見る ↗",M.videoUrl(id),"commu-source-link",true)),section("発言・映像の観察候補",empty("解析が進むとここに出典付き情報が表示されます。")));return;
     }
     document.title=(d.title||v?.title||"コミュ")+"｜ストーリー研究室";
+    const held=Object.values(d.windows||{}).flatMap(w=>(w.evidence||[]).map(e=>M.correctObservation(e,d.videoId,identityRules)).filter(e=>e.reviewHold));
     const observationsList=observations(d),book=library.books.get(id),ep=episodes.find(e=>e.source.videoId===id);
     const seenTimes=new Set();
     const rows=observationsList.map(({e,w,i})=>{
@@ -891,6 +949,12 @@
         speakerName:e.speaker,targetIds:current?indexed.targetIds:[],mentionedIds:current?indexed.mentionedIds:[],
         scene:e.scene,text:e.paraphrase,kind:e.speechKind,raw:e,level:draftAmbiguity(e,w)};
     });
+    for(const [i,e] of held.entries()){
+      const base="line-"+e.startSec,anchor=seenTimes.has(base)?base+"-hold-"+i:base;seenTimes.add(base);
+      const reason=typeof e.reviewHold==="string"&&/[ぁ-龠]/.test(e.reviewHold)?e.reviewHold:"画面での照合が必要です";
+      rows.push({id:"held:"+i,anchor,startSec:e.startSec,endSec:e.endSec,kind:"speech",speakerName:"話者保留",text:"要確認 · "+reason,level:"high",raw:{reviewHold:true,wordingBasis:"unclear"}});
+    }
+    rows.sort((a,b)=>a.startSec-b.startSec);
     renderReader({title:book?.title||d.title||v?.title||"コミュ",summary:book?.summary,videoId:id,category:d.category??v?.category,
       rows,notes:readerAnnotations(book,null),mode:"draft",cast:book?.cast||[],sourceBadge:badge("AI候補","partial"),duration:d.durationSeconds,
       alternate:ep?link("整理済みの根拠を見る →",M.detailUrl(ep.id),"reader-switch"):null,
@@ -909,7 +973,7 @@
 
     const [index,analysis,corrections,releases,profiles]=await Promise.all([optionalJSON("commu/knowledge-index.json"),optionalJSON("commu/knowledge-notes.json"),optionalJSON("commu/identity-corrections.json"),optionalJSON("commu/release-dates.json"),optionalJSON("commu/profile-facts.json")]);
     profileData={entries:[...(profiles?.entries||[]),...(analysis?.profileEntries||[]).filter(e=>e.basis!=="user_reported")]};
-    identityRules=corrections?.rules||[];
+    identityRules=[...(corrections?.rules||[]),...(corrections?.holds||[]).map(r=>({...r,hold:true}))];
     library=M.organize(catalog,people,index,analysis,draftRows(),new Set(inventoryRows().map(v=>v.videoId)),identityRules,releases?.videos||{},episodes);
     await route();
     installNavigation();

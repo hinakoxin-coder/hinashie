@@ -608,6 +608,99 @@
       ],
       "replaces": [],
       "sourceNote": "提供録画の画面照合・要旨（音声未照合）"
+    },
+    {
+      "id": "misuzu-p-trust",
+      "subjectId": "misuzu",
+      "section": "relationships",
+      "label": "プロデューサーへの信頼",
+      "statement": "プロデューサーが咲季との昼寝のことまで知っていて、自分のことをよく見ていると感心した。",
+      "basis": "reported",
+      "relatedIds": [
+        "producer"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000018",
+          "fingerprint": "4237579f38433d13"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000019",
+          "fingerprint": "6f7e18846a260400"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000020",
+          "fingerprint": "df660deb100e9406"
+        }
+      ],
+      "replaces": [],
+      "sourceNote": "提供録画・画面要旨"
+    },
+    {
+      "id": "misuzu-veil-surprise",
+      "subjectId": "misuzu",
+      "section": "idol",
+      "label": "眠る前の一曲",
+      "statement": "寝つきをよくするために自分の歌を聴くと聞いて、最初は喜んだ。曲名が「VEIL」だと分かると、本当に眠れるのかと咲季に聞き返した。",
+      "basis": "reported",
+      "relatedIds": [
+        "saki"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000033",
+          "fingerprint": "f3bd161d30041fd3"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000034",
+          "fingerprint": "177803f0b13eb322"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000035",
+          "fingerprint": "66b2489d15acd8d1"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000036",
+          "fingerprint": "531da44fed31cf66"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000037",
+          "fingerprint": "d1db8d67a7478fe7"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000038",
+          "fingerprint": "77ddf692cdf9c141"
+        }
+      ],
+      "replaces": [],
+      "sourceNote": "提供録画・画面要旨"
+    },
+    {
+      "id": "misuzu-saki-rest",
+      "subjectId": "misuzu",
+      "section": "daily",
+      "label": "理想の休み方",
+      "statement": "美鈴が理想的だと感じるのは、普段は勤勉で、休むときにも全力を尽くす咲季の姿勢。",
+      "basis": "reported",
+      "relatedIds": [
+        "saki"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000021",
+          "fingerprint": "7d74012b362f46a9"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000022",
+          "fingerprint": "820828ed11151643"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000023",
+          "fingerprint": "ce4018387b558665"
+        }
+      ],
+      "replaces": [],
+      "sourceNote": "提供録画・画面要旨"
     }
   ]
 }

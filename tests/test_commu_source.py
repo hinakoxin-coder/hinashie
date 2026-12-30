@@ -90,3 +90,42 @@ class SourceTest(unittest.TestCase):
                 self.assertEqual(reports[0]["cacheKey"],reports[1]["cacheKey"])
                 self.assertNotEqual(reports[0]["cacheKey"],reports[2]["cacheKey"])
                 self.assertEqual(reports[3]["status"],"needs_attention")
+
+    def test_resume_after_source_removed_and_model_failure(self):
+        with tempfile.TemporaryDirectory() as p:
+            root=Path(p);fixture(root);file=root/"input.mp4";file.write_bytes(b"recording")
+            job={"videoId":VID,"file":str(file),"alignment":"recording_seconds","recordingId":"episode-1","recordingLabel":"第1話","model":"local"}
+            def fail(*args,**kwargs):raise TimeoutError()
+            def scan(*args):return {"candidates":[{"speakerScreenLabel":"甲","speakerId":"a","privateText":"原文","startSec":1,"sampleSec":3,"requiresReview":True}]}
+            with patch("commu_batch.probe",return_value=(10,False)):
+                first=batch.run_queue(root,[job],root/"cache",False,scan,fail)[0]
+            self.assertTrue(first["ocrSaved"])
+            file.unlink()
+            work=ingest.read(root/"cache"/first["workFile"],{})
+            review=work["review"];review["rows"][0]["action"]="confirm"
+            ingest.write(root/"fix.json",review)
+            job.update(resumeKey=first["cacheKey"],reviewFile=str(root/"fix.json"))
+            def summarize(*args,**kw):
+                return ingest.summarize(*args,**kw,chat=lambda m,p:{"turns":[{"id":p["turns"][0]["id"],"summary":"要旨"}],"facts":[]})
+            result=batch.run_queue(root,[job],root/"cache",True,None,summarize)[0]
+            self.assertTrue(result["readerComplete"])
+            reader=ingest.read(root/"cache"/result["readerFile"],{})
+            self.assertEqual(reader["turns"][0]["text"],"原文")
+            ep=ingest.source_metadata(root,VID)[2]
+            self.assertNotIn("原文",str(ep))
+            self.assertEqual(reader["turns"][0]["fingerprint"],ep["recording"]["turns"][0]["fingerprint"])
+            (root/"cache"/(first["cacheKey"]+".ocr.json")).write_text("{}")
+            self.assertEqual(batch.run_queue(root,[job],root/"cache")[0]["status"],"needs_attention")
+
+    def test_window_turn_ids_and_same_second_order(self):
+        with tempfile.TemporaryDirectory() as p:
+            root=Path(p);fixture(root)
+            def chat(m,payload):
+                return {"turns":[{"id":t["id"],"summary":"整理済み"+t["text"]} for t in reversed(payload["turns"])],"facts":[]}
+            out=[]
+            for a in [20,40]:
+                scan={"window":{"startSec":a,"endSec":a+20},"candidates":[{"speakerScreenLabel":"甲","privateText":str(i),"startSec":a+i/4,"sampleSec":a+i/4} for i in range(2)]}
+                rows=ingest.summarize(root,scan,VID,"local",root/str(a),chat=chat)["turns"]
+                self.assertEqual([r["summary"] for r in rows],["整理済み0","整理済み1"])
+                out.extend(r["id"] for r in rows)
+            self.assertEqual(len(set(out)),4)

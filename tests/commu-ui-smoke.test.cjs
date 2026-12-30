@@ -335,7 +335,7 @@ test("new reader renders automatic turns once, source navigation and inline anal
  const id="-RXnJy-lTLQ",draft=JSON.parse(fs.readFileSync(path.join(dir,"commu","drafts",id+".json")));
  const {app}=await render("?draft="+id);
  const turns=cls(app,"reader-turn");
- assert.equal(turns.length,Object.values(draft.windows).reduce((sum,w)=>sum+(w.evidence||[]).filter(e=>!e.reviewHold).length,0));
+ assert.equal(turns.length,Object.values(draft.windows).reduce((sum,w)=>sum+(w.evidence||[]).length,0));
  assert.equal(new Set(turns.map(e=>e.id)).size,turns.length);
  assert.ok(cls(app,"reader-toc-link").length>1);
  assert.ok(cls(app,"reader-scene").some(s=>cls(s,"reader-analysis").length>0));
@@ -434,4 +434,31 @@ test("second independent recording is routed under its actual title and profile 
  const p=await render("?character=kotone");
  assert.ok(p.app.textContent.includes("価格"));
  assert.ok(p.app.walk().some(e=>e.href?.includes("support-tanoshiku-nayamou&recording=episode-1#recording-turn-")));
+});
+
+test("conflicting identities retain their place without attributing dialogue",async()=>{
+ const {app}=await render("?draft=-RXnJy-lTLQ");
+ for(const sec of [180,278,372,420,474,589]){
+   const line=cls(app,"reader-turn").find(e=>e.id==="line-"+sec);
+   assert.ok(line.textContent.includes("話者保留"));
+   assert.ok(!/紫雲|稔仁|影佳|莉季/.test(line.textContent));
+ }
+});
+
+test("private work file edits only the pending row and preserves order",async()=>{
+ const {app}=await render("?view=episodes");
+ const panel=cls(app,"private-ocr")[0],file=panel.walk().find(e=>e.type==="file");
+ const data={schemaVersion:1,candidates:[{startSec:2,speakerId:"saki",privateText:"先の行"},{startSec:4,requiresReview:true,privateText:"後の行"}],review:{rows:[{index:1,action:"pending",privateText:"後の行"}]}};
+ file.files=[{size:400,text:async()=>JSON.stringify(data)}];await file.listeners.change();
+ assert.equal(cls(panel,"reader-turn").length,2);
+ const filter=panel.walk().find(e=>e.type==="checkbox");filter.checked=true;filter.listeners.change();
+ assert.equal(cls(panel,"reader-turn").length,1);
+ const card=cls(panel,"reader-turn")[0];
+ card.walk().find(e=>e.tagName==="input").value="美鈴";
+ card.walk().find(e=>e.tagName==="textarea").value="修正後";
+ card.walk().find(e=>e.tagName==="select").value="confirm";
+ card.walk().find(e=>e.tagName==="button").listeners.click();
+ assert.equal(cls(panel,"reader-turn").length,0);
+ filter.checked=false;filter.listeners.change();
+ assert.ok(cls(panel,"reader-turn")[1].textContent.includes("修正後"));
 });

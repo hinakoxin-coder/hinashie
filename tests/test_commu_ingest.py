@@ -66,7 +66,7 @@ class Ingest(unittest.TestCase):
             video=root/"recording.mp4";video.write_bytes(b"test")
             job={"videoId":VID,"file":str(video),"dialogueRegion":[0,.5,1,.9],"nameRegion":[0,.4,.2,.5],"seconds":0,"offset":0,"model":"local","alignment":"same_video_seconds"}
             calls=[]
-            def scan(*a):calls.append(1);return {"candidates":[]}
+            def scan(*a):calls.append(1);return {"candidates":[{"speakerId":"a","startSec":2,"sampleSec":4,"privateText":"確認"}]}
             def summarize(*a):return bundle()
             jobs=[{**job,"file":str(root/"missing.mp4")},job]
             for _ in range(2):

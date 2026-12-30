@@ -172,10 +172,12 @@
     return (x.date||"9999").localeCompare(y.date||"9999")||String(a.sourceVideoId).localeCompare(String(b.sourceVideoId));
   }
   function correctObservation(e,videoId,rules=[]){
+    const hold=rules.find(r=>r.hold&&r.videoId===videoId&&e.startSec>=r.startSec&&e.startSec<r.endSec&&Object.hasOwn(r.labels,e.startSec)&&r.labels[e.startSec]===(e.speakerName??e.speaker));
+    if(hold)return {...e,reviewHold:hold.reason};
     if(e.identityCorrection)return e;
     const out={...e}, raw={};
     for(const rule of rules){
-      if(rule.videoId!==videoId||e.startSec<rule.startSec||e.startSec>=rule.endSec)continue;
+      if(rule.hold||rule.videoId!==videoId||e.startSec<rule.startSec||e.startSec>=rule.endSec)continue;
       for(const key of ["speaker","target","mentioned"]){
         const field=Object.hasOwn(out,key+"Name")?key+"Name":key, old=out[field];
         if(old&&Object.hasOwn(rule.replacements,old)){raw[key]=old;out[field]=rule.replacements[old];}

@@ -23,21 +23,31 @@ def run_queue(root, jobs, cache, apply=False, scan_fn=None, summarize_fn=summari
     reports=[]
     for job in jobs:
         vid=job.get("videoId")
+        progress={}
         try:
             vid=source_id(job)
             alignment=job.get("alignment")
             if alignment not in ("same_video_seconds","recording_seconds"):raise ValueError("Explicit source alignment required")
             _,meta,_=source_metadata(root,vid)
-            path=resolve(job,cache)
-            digest=file_digest(path)
+            resume=job.get("resumeKey")
+            if resume is not None:
+                import re
+                if not isinstance(resume,str) or not re.fullmatch("[a-f0-9]{20}",resume):raise ValueError("Invalid resume key")
+                saved=read(cache/(resume+".source.json"),{})
+                if saved.get("videoId")!=vid or saved.get("alignment")!=alignment or saved.get("offset")!=job.get("offset",0):
+                    raise ValueError("Checkpoint source mismatch")
+                digest=saved["sourceSha256"]
+            else:
+                path=resolve(job,cache)
+                digest=file_digest(path)
             recording=None
             offset=job.get("offset",0)
             if type(offset) is not int:raise ValueError("Integer offset required")
             if alignment=="recording_seconds":
                 if offset!=0:raise ValueError("Independent recording offset must be zero")
-                duration=math.ceil(probe(path)[0])
+                duration=saved["recording"]["durationSeconds"] if resume else math.ceil(probe(path)[0])
                 recording={"id":job["recordingId"],"label":job["recordingLabel"],"durationSeconds":duration,"sourceSha256":digest}
-            elif not job.get("file"):
+            elif not resume and not job.get("file"):
                 # An incomplete download cannot quietly be treated as a full source.
                 duration=probe(path)[0]
                 if abs(duration-meta["durationSeconds"])>2:raise ValueError("Source duration mismatch")
@@ -55,6 +65,9 @@ def run_queue(root, jobs, cache, apply=False, scan_fn=None, summarize_fn=summari
             key=stable(digest,regions,job.get("seconds",0),"ocr-v4",backend,job.get("playerLabel")) if all(regions) else stable(digest,"portrait-v1","ocr-v5",backend,job.get("playerLabel"))
             if start or end is not None:key=stable(key,start,end)
             ocr_path=cache/(key+".ocr.json")
+            binding={"videoId":vid,"alignment":alignment,"offset":offset,"sourceSha256":digest,"recording":recording}
+            if resume and (key!=resume or not ocr_path.is_file() or any(saved.get(k)!=v for k,v in binding.items()) or file_digest(ocr_path)!=saved.get("ocrSha256")):
+                raise ValueError("Checkpoint mismatch")
             if not ocr_path.exists():
                 if job.get("ocrCheckpoint"):
                     checkpoint=read(Path(job["ocrCheckpoint"]),{})
@@ -73,15 +86,24 @@ def run_queue(root, jobs, cache, apply=False, scan_fn=None, summarize_fn=summari
                 if not isinstance(scan.get("candidates"),list):raise ValueError("Invalid OCR output")
                 write(ocr_path,scan)
             scan=read(ocr_path,{})
+            if not resume:
+                write(cache/(key+".source.json"),{**binding,"ocrSha256":file_digest(ocr_path)})
             review_path=cache/(key+".review.json")
             if not review_path.exists():write(review_path,template(scan,digest))
             if job.get("reviewFile"):
                 review=read(Path(job["reviewFile"]),{})
                 scan=apply_review(root,scan,review,digest,job.get("playerLabel"))
+            work=cache/(key+".work.json")
+            review_data=review if job.get("reviewFile") else template(scan,digest)
+            write(work,{"schemaVersion":1,"candidates":[{field:r.get(field) for field in ("startSec","sampleSec","speakerId","speakerScreenLabel","privateText","requiresReview")} for r in scan["candidates"]],"review":review_data})
+            progress={"cacheKey":key,"workFile":work.name,"ocrSaved":True}
             unreviewed=sum(bool(r.get("requiresReview")) and not r.get("excluded") for r in scan["candidates"])
             excluded=sum(bool(r.get("excluded")) for r in scan["candidates"])
+            if not scan["candidates"]:
+                reports.append({"videoId":vid,"status":"review_needed","reason":"no_candidates","cacheKey":key,"applied":False})
+                continue
             if not job.get("model"):
-                reports.append({"videoId":vid,"status":"ocr_ready","candidates":len(scan["candidates"]),"reviewPending":unreviewed,"excluded":excluded,"cacheKey":key,"applied":False})
+                reports.append({"videoId":vid,"status":"ocr_ready","workFile":work.name,"candidates":len(scan["candidates"]),"reviewPending":unreviewed,"excluded":excluded,"cacheKey":key,"applied":False})
                 continue
             # Review corrections must invalidate the summary, not the expensive OCR.
             summary_key=stable(key,vid,offset,job["model"],job.get("playerLabel")) if not recording and not job.get("reviewFile") else stable(key,vid,offset,job["model"],job.get("playerLabel"),recording,scan)
@@ -93,11 +115,26 @@ def run_queue(root, jobs, cache, apply=False, scan_fn=None, summarize_fn=summari
                 reports.append({"videoId":vid,"status":"review_needed","reviewPending":unreviewed,"held":len(bundle.get("held",[])),"cacheKey":key,"applied":False})
                 continue
             report=import_bundle(root,bundle,apply)
+            if recording and apply:
+                _,_,episode=source_metadata(root,vid)
+                rec=episode["recording"]
+                dest=cache/(stable(vid,recording["id"],digest)+".reader.json")
+                previous=read(dest,{"turns":[]})
+                texts={t["id"]:t for t in previous["turns"]}
+                published={t["id"]:t for t in rec["turns"]}
+                for turn in bundle["turns"]:
+                    row=published[turn["id"]]
+                    i=int(turn["id"].rsplit("-",1)[1])
+                    texts[row["id"]]={"id":row["id"],"speakerId":row["speakerId"],"fingerprint":row["fingerprint"],"text":scan["candidates"][i]["privateText"]}
+                ready=[texts[t["id"]] for t in rec["turns"] if t["id"] in texts and texts[t["id"]]["fingerprint"]==t["fingerprint"]]
+                write(dest,{"schemaVersion":1,"episodeId":episode["id"],"recordingId":rec["id"],"turns":ready})
+                report["readerComplete"]=len(ready)==len(published)
+                report["readerFile"]=dest.name
             report.update(held=len(bundle.get("held",[])),reviewPending=unreviewed,excluded=excluded,cacheKey=key)
             reports.append(report)
         except Exception as exc:
             # No exception payload or raw text in a public job report.
-            reports.append({"videoId":vid,"status":"needs_attention","errorType":type(exc).__name__})
+            reports.append({"videoId":vid,"status":"needs_attention","errorType":type(exc).__name__,**progress})
     return reports
 
 def main():

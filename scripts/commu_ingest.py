@@ -242,7 +242,10 @@ def summarize(root, scan, video_id, model, output, player_label=None, offset=0, 
     for i,r in enumerate(scan["candidates"]):
         who=lookup.get(norm(r.get("speakerScreenLabel")),set())
         a=math.floor(r["startSec"]+offset); b=math.ceil(r["sampleSec"]+offset+0.25)
-        tid="t-"+str(i)
+        window=scan.get("window") or {}
+        partial=window.get("startSec") or window.get("endSec") is not None
+        tid=("w-"+stable(window)+"-" if partial else "t-")+str(i)
+        if r.get("excluded"):continue
         if r.get("requiresReview") or len(who)!=1 or not r.get("privateText") or not 0<=a<b<=duration:
             if tid not in bundle["held"]:bundle["held"].append(tid)
             continue
@@ -261,7 +264,7 @@ def summarize(root, scan, video_id, model, output, player_label=None, offset=0, 
             summary=checked_text(t["summary"],220)
             if norm(summary)==norm(by_id[tid]["text"]):raise ValueError("Model copied source instead of summarizing")
             parsed.append({**base,"summary":summary,"targetIds":t.get("targetIds",[]),"mentionedIds":t.get("mentionedIds",[])})
-        parsed.sort(key=lambda t:(t["startSec"],t["endSec"]))
+        parsed.sort(key=lambda t:list(by_id).index(t["id"]))
         if parsed:
             candidate={**bundle,"turns":parsed,"facts":raw.get("facts",[])}
             validate_bundle(candidate,people,duration)
