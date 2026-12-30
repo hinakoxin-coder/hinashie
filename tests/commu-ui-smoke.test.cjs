@@ -37,7 +37,7 @@ test("commu home presents four equal categories and global search",async()=>{
   assert.equal(cls(app,"commu-card").length,0);
   const search=cls(app,"browse-search")[0];
   search.value="海奏ララバイ";search.listeners.input();
-  assert.ok(cls(app,"commu-card").some(e=>e.href.includes("-RXnJy-lTLQ")));
+  assert.ok(cls(app,"commu-card").some(e=>e.href.includes("-RXnJy-lTLQ")||e.href.includes("music-misuzu-kaisou-lullaby")));
   search.value="未登録の字";search.listeners.input();
   assert.equal(cls(app,"commu-card").length,0);
 });
@@ -363,8 +363,8 @@ test("Lullaby profile data are atomic, sourced, filterable; no stale seed or gue
  const {app}=await render("?character=saki");
  const filter=cls(app,"profile-filter")[0];filter.value="-RXnJy-lTLQ";filter.listeners.change();
  const facts=cls(app,"profile-fact");
- assert.equal(facts.length,3);
- assert.ok(facts.some(f=>f.textContent.includes("VEIL")&&f.walk().some(e=>e.href==="story-lab.html?commu=music-misuzu-kaisou-lullaby#evidence-e03")));
+ assert.equal(facts.length,4);
+ assert.ok(facts.some(f=>f.textContent.includes("VEIL")&&f.walk().some(e=>e.href==="story-lab.html?commu=music-misuzu-kaisou-lullaby&recording=episode-1#recording-turn-000035")));
  assert.ok(facts.some(f=>f.textContent.includes("お昼寝友達")));
  assert.equal(facts.filter(f=>f.textContent.includes("VEIL")).length,1);
  const misuzu=(await render("?character=misuzu")).app;
@@ -399,3 +399,15 @@ test("idol navigation distinguishes owners from participants and other categorie
   assert.ok(!cls(support,"browse-record").some(e=>e.textContent.includes("未解析")));
   assert.equal(button["aria-pressed"],"true");
 });
+
+ test("provided recording reader has 48 separate rows, no false YouTube seek, held identity and sourced plot",async()=>{
+ const {app}=await render("?commu=music-misuzu-kaisou-lullaby&recording=episode-1");
+ assert.equal(cls(app,"reader-turn").length,48);
+ assert.ok(app.textContent.includes("お昼寝友達（人物保留）"));
+ assert.ok(app.textContent.includes("抜け漏れは未確定"));
+ assert.ok(cls(app,"reader-turn").every(x=>x.walk().every(e=>!e.href?.includes("&t="))));
+ assert.ok(cls(app,"reader-analysis").length>=4);
+ const pair=(await render("?view=relationships&from=misuzu&to=saki")).app;
+ assert.ok(pair.textContent.includes("普段の咲季とは相性がよくない"));
+ assert.ok(pair.walk().some(e=>e.href?.includes("recording=episode-1#recording-turn-000022")));
+ });

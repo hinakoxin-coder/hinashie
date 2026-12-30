@@ -83,6 +83,25 @@
     }
     return errors;
   }
+  // Provided recordings have an independent timeline. Their references are
+  // intentionally not inserted into the YouTube observation index.
+  function recordingRows(ep,meta,people){
+    const r=ep.recording;if(!r)return [];
+    const ids=new Set(), known=byId(people.characters);let last=-1;
+    if(r.schemaVersion!==1||!validId(r.id)||!nonempty(r.label)||!integer(r.durationSeconds)||r.durationSeconds<=0||r.status!=="screen_semantic_candidate"||!Array.isArray(r.turns))throw Error("Invalid recording metadata");
+    return r.turns.map(t=>{
+      if(!validId(t.id)||ids.has(t.id)||!integer(t.startSec)||!integer(t.endSec)||t.startSec<last||t.endSec<=t.startSec||t.endSec>r.durationSeconds||
+         (t.speakerId!==null&&!known.has(t.speakerId))||!nonempty(t.summary)||!nonempty(t.scene)||!Array.isArray(t.targetIds)||!Array.isArray(t.mentionedIds)||
+         [...t.targetIds,...t.mentionedIds].some(x=>!known.has(x))||!/^[a-f0-9]{16}$/.test(t.fingerprint))throw Error("Invalid recording turn "+t.id);
+      ids.add(t.id);last=t.startSec;
+      return {id:"recording:"+ep.id+":"+r.id+":"+t.id,anchor:"recording-"+t.id,episodeId:ep.id,videoId:ep.source.videoId,
+        sourceTimeline:r.id,sourceLabel:r.label,title:meta.title,category:meta.category,startSec:t.startSec,endSec:t.endSec,speakerId:t.speakerId,
+        speakerName:t.speakerId?known.get(t.speakerId).name:t.speakerLabel||"話者不明",targetIds:t.targetIds,mentionedIds:t.mentionedIds,
+        text:t.summary,scene:t.scene,verification:"candidate",ambiguity:t.speakerId?"medium":"high",fingerprint:t.fingerprint,
+        wordingBasis:"screen_only",speakerBasis:t.speakerId?"screen_label":"unclear",tags:[],topics:[],kind:"speech",level:t.speakerId?"medium":"high",
+        raw:{verification:"candidate",sourceSignals:{wording:"screen_only"}},curated:true};
+    });
+  }
   function filterEpisodes(catalog, people, episodes, query="",categoryIds=[],characterIds=[]){
     const q=normalize(query), names=byId(people.characters), details=byId(episodes);
     return catalog.episodes.filter(e=>{
@@ -212,7 +231,7 @@
     }
     return {sections,unlinked};
   }
-  function organize(catalog,people,index,analysis,drafts,eligibleIds,rules=[],releaseMetadata={}){
+  function organize(catalog,people,index,analysis,drafts,eligibleIds,rules=[],releaseMetadata={},episodes=[]){
     const all=byId(people.characters), books=new Map(), rowMap=new Map(), rows=[];
     const register=(meta,manual)=>books.set(meta.sourceVideoId,{...meta,manual,rows:[],notes:[],article:[],conversations:[],cast:new Set([...(meta.characterIds||[]),...(meta.mentionedIds||[])])});
     for(const ep of catalog.episodes)register(ep,true);
@@ -241,6 +260,13 @@
       if(!usable(r))continue;
       b.rows.push(r);
       for(const id of rowPeople(r))if(all.has(id))b.cast.add(id);
+    }
+    const recordings=[];
+    for(const ep of episodes){
+      const b=books.get(ep.source.videoId);if(!b||!ep.recording)continue;
+      const entries=recordingRows(ep,b,people);
+      for(const r of entries)rowMap.set(r.id,r);
+      b.recordingId=ep.recording.id;recordings.push({book:b,recording:ep.recording,rows:entries});
     }
     const notes=[];
     for(const n of analysis?.entries??[]){
@@ -287,7 +313,7 @@
       b.processedSeconds=sources.get(id)?.processedSeconds||0;
       b.keyIds=new Set(b.notes.flatMap(n=>n.refs.map(r=>r.id)));
     }
-    return {books,rows,notes,rowMap,conversations,manualConversations,topics:index?.topics||[]};
+    return {books,rows,notes,rowMap,recordings,conversations,manualConversations,topics:index?.topics||[]};
   }
   // Use the original running time, not the number of observed rows. Never fill an unseen third.
   function moments(book,rows=book.rows){
@@ -497,5 +523,5 @@
     }
     return [...forms.values()].sort((a,b)=>a.from.localeCompare(b.from)||a.to.localeCompare(b.to)||a.form.localeCompare(b.form));
   }
-  return Object.freeze({commuOwner,commuBrowseEntries,profileSections,profileFacts,chronology,chronological,conversationRows,readerSections,correctObservation,pairDirectory,pairPerspective,addressEntries,world,worldLabel,chapterOrder,isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
+  return Object.freeze({recordingRows,commuOwner,commuBrowseEntries,profileSections,profileFacts,chronology,chronological,conversationRows,readerSections,correctObservation,pairDirectory,pairPerspective,addressEntries,world,worldLabel,chapterOrder,isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
 });

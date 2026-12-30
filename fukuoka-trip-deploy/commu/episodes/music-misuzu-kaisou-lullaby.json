@@ -469,5 +469,728 @@
       "date": "2026-12-28",
       "note": "ユーザー指摘：このコミュで詩花と同定した相談相手は100プロの村雨愁佳。該当区間・主張・人物リンクを訂正した。誤認した人物登録は廃止し、映像照合までは保留する。"
     }
-  ]
+  ],
+  "recording": {
+    "schemaVersion": 1,
+    "id": "episode-1",
+    "label": "第1話・提供録画",
+    "durationSeconds": 270,
+    "status": "screen_semantic_candidate",
+    "note": "提供録画の既存画面確認48件を要旨化した記録。音声との独立照合・自動OCRの精度検証・全発言の網羅性は未確定。録画の時刻はYouTubeまとめ動画の時刻とは別。",
+    "turns": [
+      {
+        "id": "turn-000002",
+        "startSec": 1,
+        "endSec": 6,
+        "speakerId": "producer",
+        "targetIds": [
+          "misuzu"
+        ],
+        "mentionedIds": [],
+        "summary": "美鈴に、新曲とそのMV制作について今回の打ち合わせで話すと告げる。",
+        "scene": "新曲の打ち合わせ",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "c6a438ee9589474f"
+      },
+      {
+        "id": "turn-000003",
+        "startSec": 5,
+        "endSec": 10,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "producer"
+        ],
+        "mentionedIds": [],
+        "summary": "議題の重要さを認める。",
+        "scene": "新曲の打ち合わせ",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "7c2fe434fcfa9f40"
+      },
+      {
+        "id": "turn-000004",
+        "startSec": 9,
+        "endSec": 15,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "producer"
+        ],
+        "mentionedIds": [],
+        "summary": "自分のアイドルとしての今後に影響するほど重大な話だと位置づける。",
+        "scene": "新曲の打ち合わせ",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "689b7fe6aaa116ce"
+      },
+      {
+        "id": "turn-000005",
+        "startSec": 14,
+        "endSec": 19,
+        "speakerId": "producer",
+        "targetIds": [
+          "misuzu"
+        ],
+        "mentionedIds": [],
+        "summary": "SyngUp!での経験を持つ美鈴が仕事の意味を理解していることを評価する。",
+        "scene": "新曲の打ち合わせ",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "8bfa4731b6c14556"
+      },
+      {
+        "id": "turn-000006",
+        "startSec": 18,
+        "endSec": 26,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "producer"
+        ],
+        "mentionedIds": [],
+        "summary": "次の成長段階に備え、複数の施策を準備している時期だと説明する。",
+        "scene": "新曲の打ち合わせ",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "e6dbbd321c3f6077"
+      },
+      {
+        "id": "turn-000007",
+        "startSec": 25,
+        "endSec": 33,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "producer"
+        ],
+        "mentionedIds": [],
+        "summary": "手間に感じる一方、楽しみな面もあると率直に明かす。",
+        "scene": "新曲の打ち合わせ",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "6ea07d904597c48e"
+      },
+      {
+        "id": "turn-000008",
+        "startSec": 33,
+        "endSec": 39,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "producer"
+        ],
+        "mentionedIds": [],
+        "summary": "今回の企画についてPに話を向け、次の問いへつなげる。",
+        "scene": "新曲の打ち合わせ",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "60168d22cd1d80a7"
+      },
+      {
+        "id": "turn-000009",
+        "startSec": 38,
+        "endSec": 44,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "producer"
+        ],
+        "mentionedIds": [],
+        "summary": "Pが自分にどのような曲を用意してくれるのか尋ねる。",
+        "scene": "新曲の打ち合わせ",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "0edcf31bb95aba34"
+      },
+      {
+        "id": "turn-000010",
+        "startSec": 43,
+        "endSec": 47,
+        "speakerId": "producer",
+        "targetIds": [
+          "misuzu"
+        ],
+        "mentionedIds": [],
+        "summary": "今回は美鈴自身から曲への希望を聞きたいと伝える。",
+        "scene": "新曲の打ち合わせ",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "390004e3c7e27500"
+      },
+      {
+        "id": "turn-000011",
+        "startSec": 47,
+        "endSec": 51,
+        "speakerId": "producer",
+        "targetIds": [
+          "misuzu"
+        ],
+        "mentionedIds": [],
+        "summary": "次に歌いたい曲についての具体的な希望があるか尋ねる。",
+        "scene": "新曲の打ち合わせ",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "2348aa5612d47373"
+      },
+      {
+        "id": "turn-000012",
+        "startSec": 50,
+        "endSec": 52,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "producer"
+        ],
+        "mentionedIds": [],
+        "summary": "質問に肯定の返事をする。",
+        "scene": "新曲の打ち合わせ",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "8fc4fd28b8c4e123"
+      },
+      {
+        "id": "turn-000013",
+        "startSec": 52,
+        "endSec": 56,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "producer"
+        ],
+        "mentionedIds": [],
+        "summary": "具体的で強い希望があると答える。",
+        "scene": "新曲の打ち合わせ",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "f2aedbaf5c18b82e"
+      },
+      {
+        "id": "turn-000014",
+        "startSec": 55,
+        "endSec": 61,
+        "speakerId": "producer",
+        "targetIds": [
+          "misuzu"
+        ],
+        "mentionedIds": [],
+        "summary": "普段より積極的な美鈴の希望に期待を示し、詳しく聞こうとする。",
+        "scene": "新曲の打ち合わせ",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "18bf63084c1e3f94"
+      },
+      {
+        "id": "turn-000015",
+        "startSec": 60,
+        "endSec": 70,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "producer"
+        ],
+        "mentionedIds": [],
+        "summary": "了承したうえで、説明をどこから始めればよいか考える。",
+        "scene": "新曲の打ち合わせ",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "462f0ce3feeedd98"
+      },
+      {
+        "id": "turn-000016",
+        "startSec": 70,
+        "endSec": 76,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "producer"
+        ],
+        "mentionedIds": [
+          "saki"
+        ],
+        "summary": "Pが花海咲季を知っているか確認する。",
+        "scene": "咲季との昼寝仲間としての交流",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "ff610a6617aaffc6"
+      },
+      {
+        "id": "turn-000017",
+        "startSec": 75,
+        "endSec": 80,
+        "speakerId": "producer",
+        "targetIds": [
+          "misuzu"
+        ],
+        "mentionedIds": [
+          "saki"
+        ],
+        "summary": "咲季は首席入学の優等生で、現在は有力な初星アイドルだと答える。",
+        "scene": "咲季との昼寝仲間としての交流",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "db49f93ebd0d1fb4"
+      },
+      {
+        "id": "turn-000018",
+        "startSec": 79,
+        "endSec": 82,
+        "speakerId": "producer",
+        "targetIds": [
+          "misuzu"
+        ],
+        "mentionedIds": [
+          "saki"
+        ],
+        "summary": "咲季は美鈴と昼寝を共にする友達でもあると付け加える。",
+        "scene": "咲季との昼寝仲間としての交流",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "4237579f38433d13"
+      },
+      {
+        "id": "turn-000019",
+        "startSec": 81,
+        "endSec": 86,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "producer"
+        ],
+        "mentionedIds": [],
+        "summary": "Pが事情を知っていることに感心する。",
+        "scene": "咲季との昼寝仲間としての交流",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "6f7e18846a260400"
+      },
+      {
+        "id": "turn-000020",
+        "startSec": 85,
+        "endSec": 91,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "producer"
+        ],
+        "mentionedIds": [],
+        "summary": "Pが自分のことをよく把握していると評する。",
+        "scene": "咲季との昼寝仲間としての交流",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "df660deb100e9406"
+      },
+      {
+        "id": "turn-000021",
+        "startSec": 90,
+        "endSec": 100,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "producer"
+        ],
+        "mentionedIds": [
+          "saki"
+        ],
+        "summary": "咲季とは昼寝仲間であり、咲季が通常は勤勉だと説明する。",
+        "scene": "咲季との昼寝仲間としての交流",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "7d74012b362f46a9"
+      },
+      {
+        "id": "turn-000022",
+        "startSec": 99,
+        "endSec": 105,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "producer"
+        ],
+        "mentionedIds": [
+          "saki"
+        ],
+        "summary": "休日になると咲季の様子が変わり、自分と気が合うと語る。",
+        "scene": "咲季との昼寝仲間としての交流",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "820828ed11151643"
+      },
+      {
+        "id": "turn-000023",
+        "startSec": 105,
+        "endSec": 114,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "producer"
+        ],
+        "mentionedIds": [
+          "saki"
+        ],
+        "summary": "休むときにも全力を尽くす咲季の姿勢を、人間として理想的だと評する。",
+        "scene": "咲季との昼寝仲間としての交流",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "ce4018387b558665"
+      },
+      {
+        "id": "turn-000024",
+        "startSec": 113,
+        "endSec": 122,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "producer"
+        ],
+        "mentionedIds": [
+          "saki"
+        ],
+        "summary": "咲季と昼寝場所を教え合い、科学的に開発された寝具の情報も教わると説明する。",
+        "scene": "咲季との昼寝仲間としての交流",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "f95bf9b7861d5cee"
+      },
+      {
+        "id": "turn-000025",
+        "startSec": 121,
+        "endSec": 128,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "producer"
+        ],
+        "mentionedIds": [
+          "saki"
+        ],
+        "summary": "力を抜いた状態の咲季との何気ない会話から多くを学べると語る。",
+        "scene": "咲季との昼寝仲間としての交流",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "6e47b40ea9c6047e"
+      },
+      {
+        "id": "turn-000026",
+        "startSec": 128,
+        "endSec": 130,
+        "speakerId": "producer",
+        "targetIds": [
+          "misuzu"
+        ],
+        "mentionedIds": [
+          "saki"
+        ],
+        "summary": "通常時の咲季とはどうなのか尋ねる。",
+        "scene": "咲季との昼寝仲間としての交流",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "2dea465ca58ae163"
+      },
+      {
+        "id": "turn-000027",
+        "startSec": 130,
+        "endSec": 132,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "producer"
+        ],
+        "mentionedIds": [
+          "saki"
+        ],
+        "summary": "通常時の咲季とは相性がよくないと率直に答える。",
+        "scene": "咲季との昼寝仲間としての交流",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "40ca50a92dbd3e5e"
+      },
+      {
+        "id": "turn-000028",
+        "startSec": 131,
+        "endSec": 134,
+        "speakerId": "producer",
+        "targetIds": [
+          "misuzu"
+        ],
+        "mentionedIds": [],
+        "summary": "その回答を予想していたように同意する。",
+        "scene": "咲季との昼寝仲間としての交流",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "919c67bab8244f6e"
+      },
+      {
+        "id": "turn-000029",
+        "startSec": 133,
+        "endSec": 138,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "producer"
+        ],
+        "mentionedIds": [],
+        "summary": "ここから本来の議題に入ると告げる。",
+        "scene": "咲季との昼寝仲間としての交流",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "fc033284f99cab82"
+      },
+      {
+        "id": "turn-000032",
+        "startSec": 139,
+        "endSec": 148,
+        "speakerId": null,
+        "targetIds": [],
+        "mentionedIds": [],
+        "summary": "最近は美鈴の歌を聴いた後に眠るようにしていると話す。",
+        "scene": "咲季と美鈴の会話",
+        "speakerStatus": "alias_first_then_saki_label_in_same_scene",
+        "speakerLabel": "お昼寝友達（人物保留）",
+        "fingerprint": "fd41583571bef2ab"
+      },
+      {
+        "id": "turn-000033",
+        "startSec": 147,
+        "endSec": 159,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "saki"
+        ],
+        "mentionedIds": [],
+        "summary": "自分の歌が寝つきを助ける用途になっていることを聞き、喜ぶ。",
+        "scene": "咲季と美鈴の会話",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "f3bd161d30041fd3"
+      },
+      {
+        "id": "turn-000034",
+        "startSec": 158,
+        "endSec": 161,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "saki"
+        ],
+        "mentionedIds": [],
+        "summary": "眠る際に聴いている曲名を尋ねる。",
+        "scene": "咲季と美鈴の会話",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "177803f0b13eb322"
+      },
+      {
+        "id": "turn-000035",
+        "startSec": 160,
+        "endSec": 163,
+        "speakerId": "saki",
+        "targetIds": [
+          "misuzu"
+        ],
+        "mentionedIds": [],
+        "summary": "聴いている曲としてVEILを挙げる。",
+        "scene": "咲季と美鈴の会話",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "66b2489d15acd8d1"
+      },
+      {
+        "id": "turn-000036",
+        "startSec": 162,
+        "endSec": 164,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "saki"
+        ],
+        "mentionedIds": [],
+        "summary": "曲名を繰り返し、驚きを示す。",
+        "scene": "咲季と美鈴の会話",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "531da44fed31cf66"
+      },
+      {
+        "id": "turn-000037",
+        "startSec": 163,
+        "endSec": 170,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "saki"
+        ],
+        "mentionedIds": [],
+        "summary": "その曲を聴いて実際に眠れるのか問い返す。",
+        "scene": "咲季と美鈴の会話",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "d1db8d67a7478fe7"
+      },
+      {
+        "id": "turn-000038",
+        "startSec": 170,
+        "endSec": 174,
+        "speakerId": "saki",
+        "targetIds": [
+          "misuzu"
+        ],
+        "mentionedIds": [],
+        "summary": "よく眠れると肯定する。",
+        "scene": "咲季と美鈴の会話",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "77ddf692cdf9c141"
+      },
+      {
+        "id": "turn-000039",
+        "startSec": 173,
+        "endSec": 184,
+        "speakerId": "saki",
+        "targetIds": [
+          "misuzu"
+        ],
+        "mentionedIds": [],
+        "summary": "忘れてしまってはいけない重要な悩みが自分にあると明かす。",
+        "scene": "咲季と美鈴の会話",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "0c006df944550975"
+      },
+      {
+        "id": "turn-000040",
+        "startSec": 183,
+        "endSec": 189,
+        "speakerId": "saki",
+        "targetIds": [
+          "misuzu"
+        ],
+        "mentionedIds": [],
+        "summary": "悩み続けている状態では質の高い睡眠を取れないと説明する。",
+        "scene": "咲季と美鈴の会話",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "8b36d071bd3c463e"
+      },
+      {
+        "id": "turn-000041",
+        "startSec": 189,
+        "endSec": 194,
+        "speakerId": "saki",
+        "targetIds": [
+          "misuzu"
+        ],
+        "mentionedIds": [],
+        "summary": "そうした時に美鈴の歌を聴く場合について話を続ける。",
+        "scene": "咲季と美鈴の会話",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "80ae8d8f3f519dff"
+      },
+      {
+        "id": "turn-000042",
+        "startSec": 193,
+        "endSec": 198,
+        "speakerId": "saki",
+        "targetIds": [
+          "misuzu"
+        ],
+        "mentionedIds": [],
+        "summary": "歌を聴くと周囲の世界が曖昧に感じられていくと説明する。",
+        "scene": "咲季と美鈴の会話",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "a4103d033adc9c7e"
+      },
+      {
+        "id": "turn-000044",
+        "startSec": 200,
+        "endSec": 211,
+        "speakerId": "saki",
+        "targetIds": [
+          "misuzu"
+        ],
+        "mentionedIds": [],
+        "summary": "悩みを短時間だけ忘れられる穏やかな眠りを得ていることについて感謝する。",
+        "scene": "咲季と美鈴の会話",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "fd1d93fc9900ce62"
+      },
+      {
+        "id": "turn-000045",
+        "startSec": 210,
+        "endSec": 215,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "saki"
+        ],
+        "mentionedIds": [],
+        "summary": "間を置きながら感謝への返答をする。画面上に映る人物は咲季だが名前欄は美鈴。",
+        "scene": "咲季と美鈴の会話",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "41f9b8d02fa7befc"
+      },
+      {
+        "id": "turn-000048",
+        "startSec": 216,
+        "endSec": 222,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "producer"
+        ],
+        "mentionedIds": [],
+        "summary": "Pに向け、明らかになった事態への驚きを示す。",
+        "scene": "新曲に込めたい思い",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "357995e25fbacad9"
+      },
+      {
+        "id": "turn-000049",
+        "startSec": 221,
+        "endSec": 230,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "producer"
+        ],
+        "mentionedIds": [],
+        "summary": "ファンが自分の歌を意外な用途で聴いていると知り、動揺する。",
+        "scene": "新曲に込めたい思い",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "9ddde07c1410fac6"
+      },
+      {
+        "id": "turn-000050",
+        "startSec": 229,
+        "endSec": 237,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "producer"
+        ],
+        "mentionedIds": [
+          "saki"
+        ],
+        "summary": "咲季だけでなく、ほかのファンも同じ用途で聴いているらしいと述べる。",
+        "scene": "新曲に込めたい思い",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "5d148b6cca253223"
+      },
+      {
+        "id": "turn-000051",
+        "startSec": 236,
+        "endSec": 248,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "producer"
+        ],
+        "mentionedIds": [],
+        "summary": "それを問題視し、自分の意図に沿った形で歌を聴いてほしいと主張する。",
+        "scene": "新曲に込めたい思い",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "6fc09e86c00730bd"
+      },
+      {
+        "id": "turn-000052",
+        "startSec": 248,
+        "endSec": 253,
+        "speakerId": "producer",
+        "targetIds": [
+          "misuzu"
+        ],
+        "mentionedIds": [],
+        "summary": "その発想を傲慢だと評しつつも気持ちは理解できると述べ、希望を確認する。",
+        "scene": "新曲に込めたい思い",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "ccdc3db178437863"
+      },
+      {
+        "id": "turn-000053",
+        "startSec": 252,
+        "endSec": 258,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "producer"
+        ],
+        "mentionedIds": [],
+        "summary": "ファンが落ち着いて眠れるようなララバイを希望する。",
+        "scene": "新曲に込めたい思い",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "e29a5c9c604f3f05"
+      },
+      {
+        "id": "turn-000054",
+        "startSec": 257,
+        "endSec": 270,
+        "speakerId": "misuzu",
+        "targetIds": [
+          "producer"
+        ],
+        "mentionedIds": [
+          "saki"
+        ],
+        "summary": "咲季やファンに、自分の望む形で自分の歌によって眠ってもらうと意思を示す。",
+        "scene": "新曲に込めたい思い",
+        "speakerStatus": "screen_label_observed",
+        "fingerprint": "7c03f98439af0d72"
+      }
+    ],
+    "plots": [
+      {
+        "title": "新曲の打ち合わせ",
+        "summary": "プロデューサーが次の楽曲への希望を聞き、美鈴は自分から明確な希望を伝えようとする。"
+      },
+      {
+        "title": "咲季との昼寝仲間としての交流",
+        "summary": "美鈴は咲季の休息への姿勢を評価し、休日の交流で学ぶことが多いと話す。普段と休日では相性が異なる。"
+      },
+      {
+        "title": "咲季と美鈴の会話",
+        "summary": "咲季が睡眠前に美鈴の楽曲を聴く理由を明かす。美鈴は選ばれた曲に驚く。"
+      },
+      {
+        "title": "新曲に込めたい思い",
+        "summary": "歌が意図しない用途で聴かれていることを知った美鈴は、眠る人のために新しい曲を作りたいと希望する。"
+      }
+    ]
+  }
 }

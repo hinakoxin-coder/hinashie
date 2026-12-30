@@ -13,13 +13,22 @@
       ],
       "evidenceRefs": [
         {
-          "id": "episode:music-misuzu-kaisou-lullaby:e02",
-          "fingerprint": "090cb0ae86b5dba8"
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000018",
+          "fingerprint": "4237579f38433d13"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000021",
+          "fingerprint": "7d74012b362f46a9"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000024",
+          "fingerprint": "f95bf9b7861d5cee"
         }
       ],
       "replaces": [
         "claim:music-misuzu-kaisou-lullaby:c01"
-      ]
+      ],
+      "sourceNote": "提供録画の画面要旨（音声・OCR未再照合）"
     },
     {
       "id": "saki-veil-bedtime",
@@ -33,14 +42,39 @@
       ],
       "evidenceRefs": [
         {
-          "id": "episode:music-misuzu-kaisou-lullaby:e03",
-          "fingerprint": "9cd58935244a44e6"
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000035",
+          "fingerprint": "66b2489d15acd8d1"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000038",
+          "fingerprint": "77ddf692cdf9c141"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000039",
+          "fingerprint": "0c006df944550975"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000040",
+          "fingerprint": "8b36d071bd3c463e"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000041",
+          "fingerprint": "80ae8d8f3f519dff"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000042",
+          "fingerprint": "a4103d033adc9c7e"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000044",
+          "fingerprint": "fd1d93fc9900ce62"
         }
       ],
       "replaces": [
         "claim:music-misuzu-kaisou-lullaby:c02",
         "note:saki-misuzu-rest:saki:misuzu"
-      ]
+      ],
+      "sourceNote": "提供録画の画面要旨（音声・OCR未再照合）"
     },
     {
       "id": "saki-rest-attitude",
@@ -54,11 +88,20 @@
       ],
       "evidenceRefs": [
         {
-          "id": "episode:music-misuzu-kaisou-lullaby:e02",
-          "fingerprint": "090cb0ae86b5dba8"
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000021",
+          "fingerprint": "7d74012b362f46a9"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000022",
+          "fingerprint": "820828ed11151643"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000023",
+          "fingerprint": "ce4018387b558665"
         }
       ],
-      "replaces": []
+      "replaces": [],
+      "sourceNote": "提供録画の画面要旨（音声・OCR未再照合）"
     },
     {
       "id": "misuzu-nap-friend",
@@ -72,14 +115,23 @@
       ],
       "evidenceRefs": [
         {
-          "id": "episode:music-misuzu-kaisou-lullaby:e02",
-          "fingerprint": "090cb0ae86b5dba8"
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000021",
+          "fingerprint": "7d74012b362f46a9"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000023",
+          "fingerprint": "ce4018387b558665"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000024",
+          "fingerprint": "f95bf9b7861d5cee"
         }
       ],
       "replaces": [
         "claim:music-misuzu-kaisou-lullaby:c01",
         "note:saki-misuzu-rest:misuzu:saki"
-      ]
+      ],
+      "sourceNote": "提供録画の画面要旨（音声・OCR未再照合）"
     },
     {
       "id": "misuzu-veil-response",
@@ -91,13 +143,22 @@
       "relatedIds": [],
       "evidenceRefs": [
         {
-          "id": "episode:music-misuzu-kaisou-lullaby:e04",
-          "fingerprint": "298083c436753b1f"
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000049",
+          "fingerprint": "9ddde07c1410fac6"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000050",
+          "fingerprint": "5d148b6cca253223"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000051",
+          "fingerprint": "6fc09e86c00730bd"
         }
       ],
       "replaces": [
         "claim:music-misuzu-kaisou-lullaby:c06"
-      ]
+      ],
+      "sourceNote": "提供録画の画面要旨（音声・OCR未再照合）"
     },
     {
       "id": "misuzu-veil-hesitation",
@@ -109,11 +170,24 @@
       "relatedIds": [],
       "evidenceRefs": [
         {
-          "id": "episode:music-misuzu-kaisou-lullaby:e04",
-          "fingerprint": "298083c436753b1f"
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000035",
+          "fingerprint": "66b2489d15acd8d1"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000036",
+          "fingerprint": "531da44fed31cf66"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000037",
+          "fingerprint": "d1db8d67a7478fe7"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000049",
+          "fingerprint": "9ddde07c1410fac6"
         }
       ],
-      "replaces": []
+      "replaces": [],
+      "sourceNote": "提供録画の画面要旨（音声・OCR未再照合）"
     },
     {
       "id": "misuzu-lullaby-purpose",
@@ -125,11 +199,16 @@
       "relatedIds": [],
       "evidenceRefs": [
         {
-          "id": "episode:music-misuzu-kaisou-lullaby:e04",
-          "fingerprint": "298083c436753b1f"
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000053",
+          "fingerprint": "e29a5c9c604f3f05"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000054",
+          "fingerprint": "7c03f98439af0d72"
         }
       ],
-      "replaces": []
+      "replaces": [],
+      "sourceNote": "提供録画の画面要旨（音声・OCR未再照合）"
     },
     {
       "id": "misuzu-shuka-advice",
@@ -217,11 +296,86 @@
       "relatedIds": [],
       "evidenceRefs": [
         {
-          "id": "episode:music-misuzu-kaisou-lullaby:e01",
-          "fingerprint": "046eea4262eb08f7"
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000006",
+          "fingerprint": "e6dbbd321c3f6077"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000007",
+          "fingerprint": "6ea07d904597c48e"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000009",
+          "fingerprint": "0edcf31bb95aba34"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000013",
+          "fingerprint": "f2aedbaf5c18b82e"
         }
       ],
-      "replaces": []
+      "replaces": [],
+      "sourceNote": "提供録画の画面要旨（音声・OCR未再照合）"
+    },
+    {
+      "id": "misuzu-saki-offday-rapport",
+      "subjectId": "misuzu",
+      "section": "relationships",
+      "label": "咲季との相性",
+      "statement": "普段の咲季とは相性がよくないが、休日は気が合い、力を抜いた咲季との会話は勉強になると話す。",
+      "basis": "reported",
+      "relatedIds": [
+        "saki"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000022",
+          "fingerprint": "820828ed11151643"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000025",
+          "fingerprint": "6e47b40ea9c6047e"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000027",
+          "fingerprint": "40ca50a92dbd3e5e"
+        }
+      ],
+      "replaces": [],
+      "sourceNote": "提供録画の画面要旨（音声・OCR未再照合）"
+    },
+    {
+      "id": "saki-sleep-and-worries",
+      "subjectId": "saki",
+      "section": "daily",
+      "label": "睡眠への考え方",
+      "statement": "忘れてはいけない悩みを抱えながらも、考え続けると質の高い睡眠が取れないと考えている。美鈴の歌で一時的に悩みを手放せると語る。",
+      "basis": "reported",
+      "relatedIds": [
+        "misuzu"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000039",
+          "fingerprint": "0c006df944550975"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000040",
+          "fingerprint": "8b36d071bd3c463e"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000041",
+          "fingerprint": "80ae8d8f3f519dff"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000042",
+          "fingerprint": "a4103d033adc9c7e"
+        },
+        {
+          "id": "recording:music-misuzu-kaisou-lullaby:episode-1:turn-000044",
+          "fingerprint": "fd1d93fc9900ce62"
+        }
+      ],
+      "replaces": [],
+      "sourceNote": "提供録画の画面要旨（音声・OCR未再照合）"
     }
   ]
 }
