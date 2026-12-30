@@ -40,7 +40,7 @@ toggle.addEventListener("click",()=>setSearch(true,true));$("searchClose").oncli
 const selected={cast:new Set(),program:new Set(),genre:new Set()};
 const types={cast:"声優",program:"番組",genre:"ジャンル"};
 const norm=s=>String(s||"").normalize("NFKC").toLocaleLowerCase("ja");
-const categoryNames=["番組・配信","ライブ映像","ライブ特典","イベント・舞台裏","その他"];
+const categoryNames=["番組・配信","ライブ映像","ライブ特典","映像特典","イベント・舞台裏","その他"];
 const categoryFor=v=>v.category||data.playlists.find(p=>v.playlistIds?.includes(p.id))?.category||(v.genre==="イベント"?"イベント・舞台裏":"番組・配信");
 const vals=(v,type)=>type==="cast"?v.cast||[]:type==="category"?[categoryFor(v)]:[v[type]].filter(Boolean);
 const {sortRecent}=window.HATSUBOSHI_VIDEO_CATALOG;
@@ -60,7 +60,7 @@ function renderFilters(){
  else if(program)label.append(el("span","video-filter-search-mark","▶"),el("strong","",program));
  else if(appliedQuery)label.append(el("span","video-filter-search-mark","⌕"),el("strong","",appliedQuery));
  const strip=$("genreStrip"),old=strip.scrollLeft;strip.replaceChildren();
- const special=["ライブ映像","ライブ特典","イベント・舞台裏"],present=new Set(videos.map(categoryFor)),genres=[...new Set(videos.filter(v=>!special.includes(categoryFor(v))).map(v=>v.genre).filter(Boolean))];
+ const special=["ライブ映像","ライブ特典","映像特典","イベント・舞台裏"],present=new Set(videos.map(categoryFor)),genres=[...new Set(videos.filter(v=>!special.includes(categoryFor(v))).map(v=>v.genre).filter(Boolean))];
  const options=[{label:"すべて",kind:"all",value:""},...special.filter(c=>present.has(c)).map(c=>({label:c,kind:"category",value:c})),...genres.map(g=>({label:g==="特典・おまけ"?"特典・おまけ":g,kind:"genre",value:g}))];
  for(const o of options){const b=el("button","catalog-category-chip",o.label);b.type="button";const on=o.kind==="all"?!category&&!selected.genre.size:o.kind==="category"?category===o.value:selected.genre.has(o.value);b.setAttribute("aria-pressed",String(on));b.onclick=()=>{category="";selected.genre.clear();if(o.kind==="category")category=o.value;if(o.kind==="genre")selected.genre.add(o.value);render();};strip.append(b);}strip.scrollLeft=old;
 }
