@@ -15,7 +15,27 @@ def mask(img, size):
 def overlap(a,b):
     return np.count_nonzero(a&b)/max(1,np.count_nonzero(a))
 
-def scan(video, fps=4, start=0, end=None):
+def track_span(spans,t,label,step):
+    # Store runs of equal frame classification, not individual frames.
+    if spans and spans[-1]["kind"]==label and abs(spans[-1]["endSec"]-t)<.002:
+        spans[-1]["endSec"]=round(t+step,3)
+    else:
+        spans.append({"startSec":t,"endSec":round(t+step,3),"kind":label})
+
+def uncovered(spans,samples,fps):
+    # A body-like mask is only a visual cue; no inference of actual speech.
+    # Compare all body-bearing sampled frames against extracted row intervals.
+    out=[];j=0
+    for span in spans:
+        if span["kind"]=="no_body_signal":continue
+        for i in range(round((span["endSec"]-span["startSec"])*fps)):
+            t=round(span["startSec"]+i/fps,3)
+            while j<len(samples) and samples[j][1]<t-.001:j+=1
+            if j==len(samples) or samples[j][0]>t+.001:
+                track_span(out,t,span["kind"],1/fps)
+    return out
+
+def scan(video, fps=4, start=0, end=None, audit=None):
     if not 1<=fps<=12 or not math.isfinite(start) or start<0 or (end is not None and (not math.isfinite(end) or end<=start)):raise ValueError("Invalid scan window")
     # Both regions are relative to the portrait display; no identity or dialogue assumptions.
     meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height','-of','json',str(video)]))['streams'][0]
@@ -40,6 +60,8 @@ def scan(video, fps=4, start=0, end=None):
             body=box(im,.045,.30,.97,.96)
             m=mask(body,(512,96)); n=mask(name,(256,40))
             t=round(start+i/fps,3);i+=1
+            if audit is not None:
+                track_span(audit,t,"no_body_signal" if m.sum()<65 else "body_without_name" if n.sum()<12 else "body_and_name",1/fps)
             if m.sum()<65 or n.sum()<12:
                 if current and t-current[1]>=.75:
                     samples.append(current);current=prev=pending=None
@@ -76,7 +98,8 @@ def ocr(sample):
     return dict(startSec=a,sampleSec=b,nameOptions=opts(name,7),bodyOptions=opts(body,6))
 
 def scan_report(video,fps=4,backend_name='rapid',player_label=None,model=None,frames=None,review_dir=None,people=None,start=0,end=None):
-    samples=scan(video,fps,start,end)
+    spans=[]
+    samples=scan(video,fps,start,end,audit=spans)
     if frames:
         frames.mkdir(parents=True,exist_ok=True)
         for i,(_a,_b,n,b) in enumerate(samples):
@@ -100,7 +123,7 @@ def scan_report(video,fps=4,backend_name='rapid',player_label=None,model=None,fr
         reconcile(rows,people)
         backend={'name':'tesseract'}
     data=dict(schemaVersion=1,source='local_video',status='needs_review',privateTextIncluded=True,candidates=rows,backend=backend,
-              reviewCount=sum(bool(r.get('requiresReview')) for r in rows),window={"startSec":start,"endSec":end})
+              reviewCount=sum(bool(r.get('requiresReview')) for r in rows),window={"startSec":start,"endSec":end},visualAudit={"fps":fps,"spans":spans,"uncoveredBodySignals":uncovered(spans,samples,fps),"status":"candidate_only"})
     if review_dir:
         review_dir.mkdir(parents=True,exist_ok=True)
         for i,((start,end,n,b),r) in enumerate(zip(samples,rows)):
