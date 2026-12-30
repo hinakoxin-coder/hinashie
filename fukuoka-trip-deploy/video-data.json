@@ -491,6 +491,25 @@
       "publishedDate": "2026-12-31",
       "publishedDateSource": "youtube-video-metadata",
       "duration": "12:31"
+    },
+    {
+      "id": "V2BDVk2YKXI",
+      "title": "【ゲスト：川村玲奈】小鹿なおの『小鹿さん！辞令です！』 第4回",
+      "duration": "55:39",
+      "cast": [
+        "小鹿なお",
+        "川村玲奈"
+      ],
+      "program": "小鹿さん！辞令です！",
+      "genre": "番組本編",
+      "playlistIds": [],
+      "availability": "listed",
+      "tagSource": "manual",
+      "chapters": [],
+      "category": "番組・配信",
+      "publishedDate": "2026-12-31",
+      "publishedDateSource": "youtube-video-metadata",
+      "thumbnailUrl": "https://i.ytimg.com/vi/V2BDVk2YKXI/hqdefault.jpg?sqp=-oaymwEmCKgBEF5IWvKriqkDGQgBFQAAiEIYAdgBAeIBCggYEAIYBjgBQAE=&rs=AOn4CLCrY69Vr6n53_DQhgQD2PtB4yyPqw"
     }
   ]
 }
