@@ -28,7 +28,7 @@
   }
   const eligible=v=>v.commuEligible===true||(v.commuEligible==null&&catalog?.categories.some(c=>c.id===v.category)&&!v.possibleClip&&!/切り抜き|shorts|ショート|パロディ|名場面|反応集|ホーム会話/i.test(v.title??"")&&(v.durationSeconds==null||v.durationSeconds>=90)&&v.availability==="public");
   const link=(label,url,css="commu-link",external=false)=>{const a=$("a",css,label);a.href=url;if(external){a.target="_blank";a.rel="noopener noreferrer";}return a;};
-  const fetchJSON=async path=>{const r=await fetch(path+"?v=19",{cache:"no-cache"});if(!r.ok)throw Error("HTTP "+r.status+" – "+path);return r.json();};
+  const fetchJSON=async path=>{const r=await fetch(path+"?v=33",{cache:"no-cache"});if(!r.ok)throw Error("HTTP "+r.status+" – "+path);return r.json();};
   const para=(text,cls="")=>$("p",cls,text);
   const tags=items=>add($("div","commu-tags"),...items.map(t=>$("span","commu-tag",t)));
   const note=text=>para(text,"commu-note");
@@ -70,12 +70,46 @@
       add($("div","commu-ref"),$("span","","根拠: "),...c.evidenceIds.map(id=>ep.evidence.find(e=>e.id===id)).filter(Boolean).sort((a,b)=>a.startSec-b.startSec).slice(0,1).map(e=>evidenceLink(ep.id,e))));
     return box;
   }
+  const dialogueKeys=new Map();
+  async function unlockDialogue(ep,rec){
+    if(!rec.privateDialogue)return null;
+    const id=ep.id+"/"+rec.id,slot="dialogue/"+id;
+    const incoming=/^#read=([A-Za-z0-9_-]{43})$/.exec(location.hash||"")?.[1];
+    let token=incoming||dialogueKeys.get(id);
+    if(!token)try{token=sessionStorage.getItem(slot);}catch{}
+    if(!token)return null;
+    const bytes=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+    try{
+      const key=await crypto.subtle.importKey("raw",bytes(token),"AES-GCM",false,["decrypt"]);
+      const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes(rec.privateDialogue.iv),additionalData:new TextEncoder().encode(id)},key,bytes(rec.privateDialogue.data));
+      const data=JSON.parse(new TextDecoder().decode(plain));
+      if(data.episodeId!==ep.id||data.recordingId!==rec.id||data.turns.length!==rec.turns.length||
+        !data.turns.every((t,i)=>t.id===rec.turns[i].id&&t.fingerprint===rec.turns[i].fingerprint&&t.speakerId===rec.turns[i].speakerId&&typeof t.text==="string"&&t.text.trim()))throw Error();
+      dialogueKeys.set(id,token);
+      try{sessionStorage.setItem(slot,token);}catch{}
+      if(incoming)history.replaceState(history.state,"",location.pathname+location.search);
+      return data;
+    }catch{return {error:true};}
+  }
+  function storyHighlights(rec){
+    if(!rec?.highlights)return null;
+    return add($("section","story-highlights"),...rec.highlights.map(([title,body,first,last])=>
+      add($("article"),$("h3","",title),para(body),link("会話へ →","#recording-"+first,"commu-link"))));
+  }
   async function renderDetail(item,ep){
     document.title=item.title+"｜ストーリー研究室";
     app.replaceChildren();
     const recording=new URLSearchParams(location.search).get("recording"), rec=ep.recording;
     if(rec&&recording===rec.id){
       const rows=M.recordingRows(ep,item,people);
+      const unlocked=rec.privateDialogue?await unlockDialogue(ep,rec):null;
+      const full=!!unlocked?.turns;
+      rows.forEach((r,i)=>{
+        const excerpt=rec.excerpts?.[rec.turns[i].id];
+        if(full)r.text=unlocked.turns[i].text;
+        else if(excerpt)r.text="「"+excerpt+"」";
+        else if(rec.readingNotes?.[rec.turns[i].id])r.text=rec.readingNotes[rec.turns[i].id];
+      });
       const notes=[];
       const sections=new Map();
       for(const row of rows){if(!sections.has(row.scene))sections.set(row.scene,[]);sections.get(row.scene).push(row);}
@@ -85,8 +119,8 @@
         if(!refs?.length||!refs.every(Boolean))continue;
         notes.push({id:"recording-fact-"+f.id,kind:f.section==="relationships"?"relationship":"character",title:name(f.subjectId)+" · "+f.label,summary:f.statement,refIds:refs.map(r=>r.id),source:{refs,characterIds:[f.subjectId,...f.relatedIds]}});
       }
-      renderReader({title:item.title+"｜"+rec.label,summary:item.summary,videoId:ep.source.videoId,category:item.category,rows,notes,mode:"recording",
-        cast:item.characterIds,sourceBadge:badge("提供録画・画面要旨","partial"),duration:rec.durationSeconds,
+      renderReader({title:item.title+"｜"+rec.label,summary:rec.lead||item.summary,videoId:ep.source.videoId,category:item.category,rows,notes,mode:"recording",full,rec,unlockError:!!unlocked?.error,
+        cast:item.characterIds,sourceBadge:badge(full?"画面セリフ":rec.excerpts?"要旨・セリフ抜粋":"提供録画・画面要旨","partial"),duration:rec.durationSeconds,
         alternate:link("従来のYouTube解析を見る",M.detailUrl(ep.id),"reader-switch"),
         supplements:add($("details","reader-disclosure"),$("summary","","出典・検証状況"),para(rec.note))});
       return;
@@ -108,7 +142,7 @@
       ...excerpts.map(e=>add($("div","reader-extra"),meta(link(M.time(e.startSec),M.videoUrl(ep.source.videoId,e.startSec),"commu-timestamp",true),speakerChip(null,e.speaker)),wording(e)))):null;
     renderReader({title:item.title,summary:item.summary,videoId:ep.source.videoId,category:item.category,
       rows,notes,mode:"curated",cast:item.characterIds,sourceBadge:statusBadge(item.reviewStatus),duration:ep.source.durationSeconds,
-      alternate:rec?link(rec.label+"の会話を読む（"+rec.turns.length+"件）",M.detailUrl(ep.id)+"&recording="+rec.id,"reader-switch"):draft?link("自動解析の会話を読む →","story-lab.html?draft="+encodeURIComponent(ep.source.videoId),"reader-switch"):null,
+      alternate:rec?link((rec.excerpts?"第1話の会話とセリフを読む":rec.label+"の会話を読む")+"（"+rec.turns.length+"件）",M.detailUrl(ep.id)+"&recording="+rec.id,"reader-switch"):draft?link("自動解析の会話を読む →","story-lab.html?draft="+encodeURIComponent(ep.source.videoId),"reader-switch"):null,
       supplements,phraseList});
   }
   // Common scene-first reader for manually organized and automatic sources.
@@ -163,10 +197,10 @@
       !curated?wording(e):null);
     return add(Object.assign($("article","reader-turn commu-evidence"),{id:r.anchor}),
       add($("div","reader-time"),r.sourceTimeline?$("span","commu-timestamp",M.time(r.startSec)):link(M.time(r.startSec),M.videoUrl(videoId,r.startSec),"commu-timestamp",true)),
-      add($("div","reader-turn-body"),add($("div","reader-speaker"),who,r.targetIds?.length?add($("span","reader-recipient"),$("span","","→"),...r.targetIds.map(personChip)):e.target?note("→ "+e.target):null,r.level==="high"?badge("確認待ち","partial"):null),
-        para(r.text,"reader-turn-text"),detail));
+      add($("div","reader-turn-body"),add($("div","reader-speaker"),who,!r.sourceTimeline&&r.targetIds?.length?add($("span","reader-recipient"),$("span","","→"),...r.targetIds.map(personChip)):e.target?note("→ "+e.target):null,r.level==="high"?badge("確認待ち","partial"):null),
+        para(r.text,"reader-turn-text"),r.sourceTimeline?null:detail));
   }
-  function renderReader({title,summary,videoId,category,rows,notes,mode,cast,sourceBadge,duration,alternate,supplements,phraseList}){
+  function renderReader({title,summary,videoId,category,rows,notes,mode,cast,sourceBadge,duration,alternate,supplements,phraseList,full=false,rec=null,unlockError=false}){
     const plan=M.readerSections(rows,notes),search=$("input","commu-search reader-search");
     search.type="search";search.placeholder="発言・人物・場面を検索";search.setAttribute("aria-label","コミュ内検索");
     search.value=window.history?.state?.shelf?.query||"";remember=()=>({query:search.value});
@@ -184,7 +218,8 @@
         for(const r of shown){
           content.push(readerTurn(r,videoId));
           for(const n of group.annotations.filter(n=>n.lastId===r.id||q&&n.refIds?.some(id=>visibleIds.has(id))&&shown[shown.length-1]===r&&!visibleIds.has(n.lastId))){
-            content.push(readerAnnotation(n,rows,videoId));
+            const annotation=readerAnnotation(n,rows,videoId);
+            content.push(mode==="recording"&&n.kind!=="plot"?add($("details","reader-insight"),$("summary","",n.title),annotation):annotation);
           }
         }
         const section=add(Object.assign($("section","reader-scene"),{id:group.id}),
@@ -198,7 +233,7 @@
     };
     search.addEventListener("input",paint);paint();
     let privateTools=null;
-    if(mode==="recording"){
+    if(mode==="recording"&&!full){
       const file=$("input"),message=$("span","commu-note"),reset=$("button","reader-switch","要旨に戻す");
       file.type="file";file.accept=".json";file.setAttribute("aria-label","私用の会話JSONを選択");
       reset.type="button";reset.hidden=true;
@@ -224,10 +259,10 @@
       meta(badge(categoryName(category)),sourceBadge,$("span","",M.time(duration)),link("元動画 ↗",M.videoUrl(videoId),"commu-source-link",true)),
       summary?para(summary,"reader-lead"):null,
       add($("div","reader-header-bottom"),add($("div","commu-tags"),...cast.filter(id=>personMap.has(id)).map(personChip)),alternate));
-    const sourceNotice=mode==="recording"?"提供録画の画面を基に整理した発言要旨です。音声との一致・抜け漏れは未確定。時刻は提供録画のものです。":mode==="curated"?"整理済みの場面のみ。全編の会話ではありません。":"AI候補の発言要旨・描写。未取得や誤認の可能性があり、元動画と照合できます。";
+    const sourceNotice=full?"録画の画面から読み取ったセリフです。音声未照合。※は判読保留。時刻は録画内のものです。":unlockError?"専用リンクを確認できませんでした。要旨と抜粋を表示しています。":rec?.excerpts?"発言全体を「 」で囲んだ箇所は画面セリフの抜粋です。ほかは要旨です。音声との一致・抜け漏れは未確定。":mode==="recording"?"提供録画の画面を基に整理した発言要旨です。音声との一致・抜け漏れは未確定。時刻は提供録画のものです。":mode==="curated"?"整理済みの場面のみ。全編の会話ではありません。":"AI候補の発言要旨・描写。未取得や誤認の可能性があり、元動画と照合できます。";
     const others=plan.unlinked.length?add($("details","reader-disclosure"),$("summary","","別の根拠に基づく考察 "+plan.unlinked.length+"件"),
       note("この表示中の発言とは直接ひも付いていません。出典リンクから確認できます。"),...plan.unlinked.map(n=>readerAnnotation(n,rows,videoId))):null;
-    add(app,nav("episodes"),header,add($("div","reader-intro"),$("strong","","会話の流れ"),para(sourceNotice)),add($("div","reader-layout"),
+    add(app,nav("episodes"),header,storyHighlights(rec),add($("div","reader-intro"),$("strong","","会話の流れ"),para(sourceNotice)),add($("div","reader-layout"),
       add($("aside","reader-sidebar"),toc,supplements,phraseList),add($("div","reader-main"),privateTools,add($("div","reader-toolbar"),search,count),list,others)));
     if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
   }

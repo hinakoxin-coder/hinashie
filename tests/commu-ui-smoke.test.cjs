@@ -462,3 +462,11 @@ test("private work file edits only the pending row and preserves order",async()=
  filter.checked=false;filter.listeners.change();
  assert.ok(cls(panel,"reader-turn")[1].textContent.includes("修正後"));
 });
+
+test("recording opens with a readable summary and sourced dialogue excerpts",async()=>{
+ const {app}=await render("?commu=music-misuzu-kaisou-lullaby&recording=episode-1");
+ assert.equal(cls(app,"story-highlights").length,1);
+ assert.ok(cls(app,"reader-turn-text").some(e=>e.textContent==="「『VEIL』よ。」"));
+ assert.ok(cls(app,"reader-turn-text").some(e=>e.textContent.includes("どの曲？")));
+ assert.ok(!app.textContent.includes("肯定の返事をする"));
+});

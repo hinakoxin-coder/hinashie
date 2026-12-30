@@ -255,3 +255,11 @@
 .private-results :is(textarea,input:not([type=checkbox]),select){width:100%;padding:10px;border:1px solid #edc9b7;border-radius:9px;background:white;color:inherit}
 .private-results .reader-switch{background:#fff3e9;color:#a93d0a;border-color:#f8ceb6;cursor:pointer}
 .private-results .reader-turn-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.story-highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px;margin:20px 0}
+.story-highlights article{padding:20px;background:#fffaf5;border-top:3px solid #ff8b4b;border-radius:4px 4px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.story-highlights h3{font-size:17px;margin:0;color:#813914}
+.story-highlights p{margin:0;font-size:14px;line-height:1.8;color:#533f37;flex:1}
+.story-highlights a,.reader-insight summary{font-size:13px;color:#a24011;font-weight:700;cursor:pointer}
+.reader-insight{margin:10px 20px 16px}
+.reader-turn .reader-turn-text{white-space:pre-line}
+.reader-turn:target{background:#fff2de;outline:2px solid #ffb67d}

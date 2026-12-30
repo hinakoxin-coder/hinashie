@@ -1177,20 +1177,102 @@
     "plots": [
       {
         "title": "新曲の打ち合わせ",
-        "summary": "プロデューサーが次の楽曲への希望を聞き、美鈴は自分から明確な希望を伝えようとする。"
+        "summary": "いつもは曲を贈ってもらう美鈴。今回は、どんな歌を歌いたいか自分から伝える番。"
       },
       {
         "title": "咲季との昼寝仲間としての交流",
-        "summary": "美鈴は咲季の休息への姿勢を評価し、休日の交流で学ぶことが多いと話す。普段と休日では相性が異なる。"
+        "summary": "休日は息がぴったり。それでも、普段の咲季とは気が合わないと美鈴は即答する。"
       },
       {
         "title": "咲季と美鈴の会話",
-        "summary": "咲季が睡眠前に美鈴の楽曲を聴く理由を明かす。美鈴は選ばれた曲に驚く。"
+        "summary": "咲季が眠る前に聴くのは「VEIL」。悩みをひととき忘れて眠れることが、咲季にはうれしい。"
       },
       {
         "title": "新曲に込めたい思い",
-        "summary": "歌が意図しない用途で聴かれていることを知った美鈴は、眠る人のために新しい曲を作りたいと希望する。"
+        "summary": "眠る前に聴いてくれる人へ、今度は眠るための歌を届けたい。それが美鈴のリクエスト。"
       }
-    ]
+    ],
+    "privateDialogue": {
+      "iv": "oS2Gok6zi4vSpAT8",
+      "data": "cdoUJPNaIPJ5UFUfs-1akvhT7m0CmSBOpGLO2BFbWwjw8vDH8vuJkMkAKVVqhPM6BGZTpOfA01S_5M2u3Ozwvb6wfkw6xitEnPVFDbrhYTerROkDGvzvypr8Ef_xCJBTMnIA6rS4JZrDrlmtfrNTObz3fbixLV1VuEMpSpc21CrTlE7zi1nSy5nIc4OMsz5Xe_0eVm_sKQtJzS-_oV2l7CoIBCBp-eEzrbcvfK7bAErSt948WcJbYWramIDb_TAyPoVRldiNb04hJ0k8YxO59McgdwkTZOnWA1M3c2hWU4E4avUYQXfsz_OPg0ZJjOhVYfyuhj6Kpr24wHdZgGsPOvoCbJvuafwdXYHAt12NmCHkF9vEzd4BLIkgJk-FLhSswdW6EVa0592d2s4G0OXuILxbGx_bszjT6ArZHThj6ceR7LxZ_C9McBEjqxyASw8nvjobaaywUVza6JOF4_sHkuXn0mKDQa4R_Sk7bliFTxX-0Wa0MdizarhihTC6wBYrtiyVIeq8wj-LdIZQtRaWOl9Z4TtV2tLDZR8boGGSPC08ESKmNLm_hYzADbnNXNGv9pUJAtXJx5BJLImm30DdFa5zcdrDPvIlevTEZ98ZsKsqYi2j45JFMBWibvgUK18wFFB7YIb2UP0dDeTkPJzPhbd7RakS5S6srDc8Zqa-O7up0Nyw7mgTS9-H_nYdOK5MutZD-GMQLBh1PInRifKlrqkUQRJqZHUf2hn-36aXqCvMGhsJ_0PcAYBYRfrlbYS-1MlxbtT1zeo6nOPi-iJ2P_XJ7PDFUM3QdDZVlbfqfj_jsiWgGi_n1FnOTPz1biXvFn-eJDKea3ZrExrbxRt_VkjZYWJIQ-A-lWbfMNllNk4565nskE1e9b6pyYbCWvpRyNyh-Y7nmmn_p9yprohIpf2ASyBA-67K1Qbok58pbro-wPi6C6YOaRqQKJEXUUNyD0z1Z3QwhufAGB7VLqLqV2zPHR2ZA9r3WKYB2KVxwj5-324hxd4B9ViFGzxS58rInafLqSs4obxe7s3ayz30Yq6M3VYFHiYs1CpNJGku4915lbknf6xQ5U4pbKX9nTVNVCO972oGUXyqUD9X3VhWMPcdg-SyZFflni7nCxcQS2c4-MSolbPEldkTuxnAX6J6puTUWoeAAt0yuP-ey0NmUlpRuivElhpbTbJoGVd3hYrg5N3kWJQYkkA-2jS9mCT7MFEHZC8S1RMivtvz9B8Iat2SfJJMrC06lLpNHm2akiV9r4eMLKstc-iEGJ6qYRX0zTvode7siTvKtnmIO7ze9dTVWt2Z2S94dYoGntc3zaL9IN7oTTtKDgOuZ561uqmB4jgnIRGE3pllAmfcJzoa0PKyyhI61nYHOja4lMw-stvraX-88hL0LQH-ULls1sOjbetARW3yjSqTkl57Up4pxm4yUjw5AsqpfzUxH_k07dGWKTOIMBpdZYs-Baey2mNfUKyLafzVu97lbPqffN0L853uDy3F1SvrRGS4gRnOWkHbvtxKUu3Cmya8Sdtu5zlexTtduXm0xQab_v9r_9rmTxQ7nS346p3KNEYGgGe_Xt9V7mp8nE8zlMYQOZweAdwMnWDUs2fNdIrpuzwYR2zVnebimNl_y0VqNC-5Ajmc_n2NzxON_wKvALNbTs0fuhupeGKbw_UxFUryyOypcLIg6YA1D-Dl50kaKrOtrOGIDiZNGinXgCqd5GCbxol3_litnMEtJ4zSgTenhWK7RMF8thscBmhpXqVCkBqj9-GCKKoS5RkRVj4dpxKd2tMmFw_XEOIbDZoyJEYR0ER1aR-2D0twEVoUZAiILMN2IFRnv0XeUFhyyrLN_ILYD7mO-5mg9EdsbrSlq6eYhwdOQ0gz2NS4lQBYZ9CTw7oxCOUNTkq2fsT7_m1oJOH_pkN7p5O5gap0-72F37VAI__hg6qrOVZUoaxrFnQvg2vkXcENZEC47LkfAhlEsSTHN29j1A_njOrJF-DYXpQMvZurWUjHZrZoBF6if6csAP8o4rA3guFJUQiVne7_cBzjYq6T_WqpqtK0yyh3T4uW8zmya0PAYDU_32yFw_0imBX_dW9QF-rZ4WoIdBulaC_EDHZMoFotSNcEvq9WFFvuYIYz6O6V9w72CGQeeliBSTvS2Xnaj8hJyHG4Ei7enj1fOqaaPqi3cgYWJgRaE0VZp_JaXT1PwtyGOdBQ2xpxTNdwzRJbhCQ7vIbGsOHTeF_jWx2pXk8kcUPY6CnbehHCCMP6fGqI_slPWBx09h4c8no1w2ldTXsX4OQrUvoLouS74ws2CAo6dwBMqTBE9cghxsMs4KkaraHN3P1ZGIycLNaHD9cPAXrKAsY-A0q-8dfiv_cTD0NQbf7YUsPjNqNqcQpbMmuo7OvhR8LJ7My93Kw-HmX1XMCp0hcCAXDokCBmrTqCzfEoL0fmT8cuCj9EFSU5UMr5Ro8meQtMuY6IwtCbbExMtrUVjU1lcNO74AEqqnJjfF8GDnQOXouo9u0naGjBj3TOKlGRT_um6aBSzt1pN9CRgx91-r-2BOn4hipOLRnw35sfsPKRUckYE_xtN6-ZYXxae8DSQif9qUPQ2pXMhve9HXtSDNB0pV0lHrVu05c3HG-ZM2v517RJye2jNs9oyrHw6JY_G5hCQgK_GXq8qp8npP02lyYYNRmU6eifIlu0XIMzwzytOYk5r1xGUfRaiq6azV93tFZIoxN08GuzFJ60U9scukfdnwOMpqpIlJD1hZqbHBDxaERGvVUCqjiLBNTtAbILSsMkgsdlLkFL-8yyZ32t2Lwtw8Afu2LmW5ttbDhAN8G7mOPugDMPCfknpEFColfI6HGTxqly-rBDVZNSz_vETgiIOQ3AYyRCESqHaiV47KOCrCVdguimT043xJkcHPVbnu5N79laImJnqCabD1I7TLa0j8A9fzX9Vymx28IVUhYKahIVn1FDBKFR-dHy9V5Y8X6UPDMNbxgMtHCib63Bpg75vknR34WsNwj2TtG_miqY-ZO71gvX5hkeoAYNoA8VSfaA7RUwEEG3EeqfrMJhbSKH2I_5PeOcfMqMIILGQAms2XXWAbg--GTjhEdYspLfju7qkojMuxRiginZq5Wm6eVHlQeRxwaHOrUCGASAsIC0o8yZmatZFfpkz-89tYpnr7T0JeB1EQEByrKUa29N1Ny9GcraVRpUWTSo2FcaYag8zjBlDNvVMzMjeXu6V06AunSwDQ5YNBqZmZBHwBQXjXShrD6I-tmqIT_Dp_EpRdnHXVP44R4-BuEBA7SITZvDR2XS1NcUmKk3wYSo8efVAe_SJOzQvLRpUXDTucAAgdbyunlOYutZkR_FeB3B_7QT8cMJB8TY9ie1IBTuZ6G7SbxZ1fxflp8TLsHZXBtRjpmacmdr_WVc8dXnzVBDcw5cVoO1aZL_81CLyKNFinFZNWWeDlvKtGnw7gFV9MGjTzf8zUGA2nCXGJ2WLqhmJ785HMpkSWbowG1MYxtvHFd2mobn_Fwpmym9SMI6tzRSzGDu8pRepKpwZ52CCkGe1Z3IVkP6n_GZXobV47xp4oJY5hSJJoQVSP6wonLhlXa4RRcf2_sl0ap0E57joyZX-SJ3PJtqzYHnc7bLT0zE1SfgYPfevXs-IVhxU-FnP6imwf3LFEn63VOX-SXf3UrX1JKTFaHbxcwLwYcQd_6HAm1dYOJ90Ik19bJAlnMS2aA6QeOlHlq0Dzl24q0Mu9r4rIrYfafxxmb-P9mEW9Vu3DuRZeE-PjcZtHsZ7S1Jr5sUrG95lx3ysPoytHyeco8Su5Gk9m6xdPnw2bfOItvOyxt459nbfocNwAj98h2Zl2PMvQEzBhGtKRYLak_2lM_Prfm3QX0vYNREJSZBxL9Jhsy9FYYpvTO-Et6ag06uMUYTPVEo47jcRSdUyj3dANN8wLefnbdl_BZbWP-BwA48an6e9EljoVOZiuJhW0h4h9-FwmtSs7hq7dmukP0fhdPtDk_LAcvtyq2uwRRAXvKMBuWjKJElXz1wNIIiU6FvTpuGLOTgOvViIX_mrzfiTmCuxBDGABbjS-rmE4ByavZSozBXzfsyxFEWm8-OIuwydHbJTHbTE-lSa3QPqVLxKtdE2fuGwhL3TbyT6vUGIXDsZS93EiXMd-4XsEDyNgMtl-QgR94TR6ymrppJ6vfUpbZc1d5SeC31_BrnQxs9PzkBznXCRt90MgdzzNlRJVQZTi135MMHFDiN4CG6tUWZr9z2GcMZKQPn1L-TXBITFDDhfOC3ENIQFI-kpkp5tEwyWiZhTup0g3t79QTrWNPj30lDfOfEFUGzzrmAbkGVxeuss8fhdxiWoyg-Fo62duwtcuJALbN2XdKNnsnKLQUu8XgMT-ILzLTjxgDrhYfXjE4lemxOFm7mAlT03kuGL7ACVdVjQRm0Mj3ZSZcgEq95Gm0k3HmY6tb_oPAxdKQMsLO8vnCJgnslp36UFP0nd0jmYkDWwN1Cub2lU5MupgK_NebnbPF_xddR3e0duspYMBO9720MLjf-JArvWn44gQBqoSrTufo7rhQ8g1jfFS-vt23_FlSKn0zPeh8orD_7rT-69Q2ORJpcCsM3LI1qVQEZ4O4UXCtiEE53agADNhh_FDFdR49spduzkVQBBO6zBSZdc5wBe6m_iR0ugzotSeMDaryc1qB73m4l_FhvfMsPy96Y1tVPg_Oz_55rtkQqWfvyPYWzILnxtQ09jau_ur5EokRv7S8qpyw0UGNrfDIcdeBcyTI40PvqqY_D6Pw2Qu_KLihkoGlT2ow4Oa5Bvey-2s3FSZuEaTe0uOShRT-T5D2FXQBj8k4kVn08LNrhtYEHMY9yLZS47wKZtIe7YZMEEDjQj-xOD4nZSzsdkBdx0RxkRrLVMgdRR7xKA31hzeDV3Sh9-plX1Xv6RuLbPjkTYBArbGBqC1qIJJKQ2KoQxWj6WhhTkgW3inD5plgR1AKnSxzc-4i1rYUQaUMQc_SmrxjOE3lKOZ9nOwmqRGi0OnHXZAZQ9pRQklz0GijP1rmzl1r4G3P2VmbRMqVlNiKnq6IW0R3xjSJYoXUW1JiBga5kCXvQDW_sZubeSkqSeMhoWUYtf84DOfn4Ms4khAoaZZLBAPCdJeI2T8VVdISnlH-_Fgq5V_hq8upGM5Uj8thR-soax8ExO4U_XcG3b4DbQypfWnzRVtkZjZFA0paNgeFUv9c2KBiyE3lWV7D-tVz_V_46hpzvU83KTgbiBMMY_QFL_FotXiOoXmIBnbgRqgeTUwWXIgilEzhUYSvaENpfCR1_c0Ute8XzytsYWBx9_87a56EAS-1Har7gjM0PC308Lv1UW3eN7qeDuXxQW7Sfix3FUu0X9_VQfT-fIldGoLKv-I62Vodm1XazBfUKnD3gSA26rXb-2C1gVHSXP4Q8P9UsES0A15nimT0c2f4phuw-RZwffZDy2IuMwxV5bu0o910rxn-6PpvxVReG3zeKvf5nE2iu_XCat9XXY8cGmdqspVVrATxrbon618CobIbgWG_SBx749GzXyH_rBnNaurWCNeyyYFtMlx5nB1kR5y_QNvuEfrYJyqDzbi_lFNqBCg3r4u9nvViCiS_jvE6QjzUGgOA5qAvyWSgM8nvYP7QHKhuEwftParvxCul41_infsIIun1FHsmoIdS9wkeH7lFYEA7y3IZll3x_35lzeJKv7WolnphqjhqeptO6wG_s7lQpmvV0cwzrr25dUKc2CMR5J-fbUGKubOcs8X0Ud7QreXnmuyqs_cdWBlkb_UzMlXcj_80yaeVoHlEo5P4-j2WOgpaMEe6DSpzPDX69rp47X9iCof5TnyC0-koTM0-MpTbhRBFk4_qdNVfG9izzikZZXVUr3KzfeX3ZXxLb-wmHT44GqBaTluAUVa5Hm28QhQCnyuDMAVOB9atkkJC711GlcsWG2r2vwIYUOJ3CbyXlyxbReaoXtQ9AwKS2lBhwg55dcABDFOF0SPSde4ChJZx_UdLHObR3uCw024jv-ABrQfrAWiotlINgLE_AxXz0Uxp5kosmI5nSEX1ZZXFEPOUE8UrsOw1yleguYZODO18LbYiw48pFDEDLhR0uyEyt7HP6iPm414E3PBjB8STN3nfHFRbFF6CYNstkCfCLKHBXea0rfC8HI5M8z8h5T8cfMA29oYRMYKHoXIzv8D_a9zfoihu-18xcnIzQtBpeXypZ8BF-WwRWhl3zNVO4ZPjUjEAcmx44T9JAY_xuxHHBFlmYITKvSDzZv20_h0ZuPEBtur5itHZpJ1m1G6JtPCrGDellWQEc8r8n7T_VcPc0TzPj6xRP-TXKv-_DJRyT2rsghZtCMDJo5X87wAN-Jc9uoBt6B5fvDnXPVRKvo1ONPEwzFaLtZEY66rFTusHXq8NWtgSPMkM1JML4H6r13QsPBE3RfIj_m5KTCMJVkn8wxdg7BlqHSZbFd_v_RxrR62IwUlVC3Q2-148x29QiBs4jV4ve4vnpq5VTnEqYIC3yzXLEhcZRTLEFhdBfRzNItrnDgeBwX9SRVpQZVigcCIv0ksIst4ncAM7WuhrFa6f4FYe_eyVzelyk3_MLxYgVqpfQHFwbFyTiCxj5ioj9BYMsNI7o6H2jmOGJkAO0Al_4ciBpFZR_lOyAAVYvdMBjTtajUX3AX6QhHpYqZeGpWJSHgceifCdDpcFTFqyoNI3qUU2CsaiFuQebsTl5T7n6BTlpoijb_amIhNWmgFfMCsrl93GS2ejKBiiTMIRZv6S8IEFet4ZYBvsVfmUG4JGpDADZB_F0XNJa9818TbktUzYxlBoZ4LuZfK_Id_C8HbDUx5wvaBYieTz3DAWHyguli7_aEydtidoNgMolyB4aE43Og7dgXF1lmZpWUWgCYhskyGmn802kFEkl58xkN2eJMykHKgcgMn1-2YDF1z7mhMOIznncGq-EVo0wEEWfohxrOU9bze8CWwSFnTLbsEbiYGX3Pu19ENCN8iHaEU5KFWXo9_fr2G3-0bd3WPoRr-hOZUx2izTZGMYEXDxkUgJXfCK0X6DxyENXjWtJct45SRcY3r0yaNqeOAbPsHWwbn5W9n1NYU43_36qVJ4KlTU7bvUU7f4inmjAWO7ZUaoMk3NLfinKiSPltRPMU5j-Sozt-dySEjREKP5ljkn1EQAKoJCIqP_iDO8SswzjqkPZJUaYyFcLZUu6y9FZE0Zuc0EixTUP2cemLd8D9MnnAYhEyLvVoZ-FamQFSmYabLMS1nnrlyHotvWGhGz_zHXGlqv0hyLF8PVzF1NNgYNWsDAMOOf41hLLnJEyMYY6wygwxYL11LlLRHKdIDmBEykOit0J3xzXPOfv2JFufC33gZFmWepk2rDnjmK9mKtSA4CxVLdN-QFBphnDqEYCJCeUReyWKV2HKP_2VoE3dpcHlMwlyhLOI9_OMDVf8AfipQE8TFrsUCyGWDSN6ZIptR5Sxzfq8023eT-bHH8iRetNUmppS69JmzGw816G68fAgsjziExUpQtCqpVpRk9HUWT_RDOB1sLkH426e3wfBKiI8Bw68UFf4CPYYaQEBYQp3YLNoMwXwaJJKfaJ8wAvKw1ou2179iCKHLw2h2FnBIQEVqMUfXaD9uJ1qOmGXs1YRF-hsnN5YkuG8iIc5u2M9vkaKSb_FzEVsvIO05TIjAef0BiA4VdWe5ISTg1o7cjqs_G6BkDR23yz50CJy_JdoOSKLtVezVEFrXnkB_YvqKFSe5GMFG-GULCNDOYHkIIJRHQNgI6uIc_iDwWZc8qovF9cc4fT7EJvA6seB7ewZhMiRnt85EQ2YrI0Z5ixMs5pqzVJ4--LDuRIFKE6H8GDFQ6jmcGsfHstXDfbqBSrKAYUfxEzMwMC_XGoY2kNRgwt-hWoLm4OhPh8HFklu7hzN5iyIt38zf2L4Hq-MkBYgoSTyosgAHaAOfffmBYBbrAFGq-JstfFbKq0DNmJBZ5I66TLrY9KESLqtrQQILA3KWPcp2WSan0BZY-US8lOysonTJHeV5JQRxWWzM72iFJgfb15NAKYLvqV0SRerzsw2grhmCEdiV9DwYS9xvmR2lQ9gCBIfeix-k2VYjTZ2C42X3DU189sKLA3Tn4IEoey6bekkeJRu618ATyMaCNS-kjkX-hDYrcIJ4C_aEfGo11WLqhZ3wTvmeBqSbG3K_5sIcW_dBpKs-1b_gKb6H-X5-r5AM0aO57uAMGj1I0aJCec2NIjSkPczuQIvnrlX5MetSK6dnszSr6Xqpm0_HS3ClrqzTrPxXYM9DiHlo7u8uoLSDhvap6GveCbYS4c00sKM3di_jXgd6J-LME0VJm5dMQYWd_q8jUdjGu62fMWDfZBNCUihr7V49zjkZ9vh1Gyc_S3uDAi3fyJ0m-_eR23bdyNc-1Z2g0Z8l2RgOITmw9Tn9ZWZCzr4F_-6bMMvLCLqiq0NNLLBxuv-ehH0A1B1-ymOW-YKk7nZnM4aSLaCABc7_S0_fYAAzApu810l6LZtDk4SItZN2--9Q7Fdoeqm53NlD34ozy1UodgRtKi9zBjF_OMWHfbi4m7BX1NxTCmeROGCMFKRf3MP1cuUBBNpyjPnTUnRXYVKoxyxg_nay6YnjLR3SLem0yKbX_UJ-Sev_NF4ncKTkC2UprQ3u0TRoeMyGSh69J7fW9mW3rTjAS8DsyQuYFDMUGFDKVbUTArBjY1an1eTPGg3Tie2EeyqvGLpG9IF2-a8J9loAZPw9oVd4pFxv6jWoclSEoZNTSaEn9X0bdBOGKCdAC3jRGnR5OwAIFLT2Y2z4_N_PTum8MLVPjfG12wIqlQqn_fI2qZvTh8EDCSApvJ81pdkPT682v937xidXK_EYrP2VLyaDGXyeOQsMMyC1exjeOm6PAyucl5F1dVITuLyhceNDdfV1EtVseK5XsRQTsybazyuGVPXKfaJoJ4lUFYf52jD6eSOp4k5xQ03M6lgkTp87rAZXyOh2nnlr7QUnt3SLZBlYbmYJSWiuAofIG4m9psvRKfapd42XJZ3iCInmM3Wi3tRANBNhDJQRbkN2IwvgvsfaDIm_nxGuMZ2CcpFwS7VPf64gnlaSsJaOPhSrXyeZvLOqireduOes37aGfiOfBRCXf_7fm_KbNn6LQNTTSPYxe6tr53AYupK8sARzxM4Mrr5XsMyxgug_1FsWTEpIbaKhE686Nvo2er6AXcDQZK517MfFvNLbXpYQsMBt1d7GBA4O1-6Iil0L_L78-Mz767O-vX-QQ1wZtD_dIxGhfvCoDhlswTngMHPT7j-qRTLwejZKhM0lQnp7x9dOgv-uIe-Anh9qTE66boh8tyOaOfNWWbF63Q3yJH4E1X5jlyJCH6-Nk0qYl5Ug73nd9sDxsWrm_cd_w9L4rTVFFIbE6mn2MacfpRhOzEowgEW1wAtBUzMeLJv_J-9TD5YLeU8NyePrzUSAhFAYGM56hpMTz4nw_4s05vT6TbgfTURaTxOdP4qGFkuG4v5cV_LXdkWGCYRJCPB98AO6ZxOlk0bbm71VmfDjvpraeQyP2pMB8I4Dfp-Br04A79SZ9lyi4175KXhNgAorUwhV66lH3dTEZts3qOovaVrpM6giNqEgG4iFheJZ3huT3r_q8Cak5zLogY2beR_Kpa-aHyMoY2Ro337WVJF6XFAIMCSdtTURr0M6Wc6u3cnjqGD6kRAza73neUTVdSQc4c2KIVtnlwAmjkzdv8fNdOUtDJ-Fvk9zWAUx9taqYk_O_-PweR-arrqHhVPXNThDCAtYez4E_s99PbrfRwBSFwXmWS9mCEwYAHUh_TwgjltXEwPIEZqBrB_8X8QxxjG2L4NBmEoi6xcjD9WRIxpU8X54w-YCrp6V-LaiS_DiGDCTBtUZmJDHJ2twp1MtoF_AFhOA5NtWG8z2SJM698x5NgX_1xlgvoFgPgdJ5X5QsvrZG7tKqKYf2J1vN0lYeqNIdaBUV3JTCFgB7A6oAASwYxaHSX7kF0MiV8DCcIS_P05fBlalx1eczoaaq01eL5OYHj-H7p6YtYxhVdLuDnMwd_LdtMXTnnBqIfefzBg6Ve5EyTTsCVBd7KMyi9d_KUWKVFAS9Uic8az4ISbtAYnsX8m5PgtUBfPLVHaSDG7Le4NhkPJWVQVwdbBl4ox-3F5XPHTS6fmJxRC4nG1NGXe7GkUIeyRj_zXeh2zJKY6WJkvvY2Xa8SzMcsQtMaDJJEyIXcggzoNi1hp2BUmJGbkrFTa-OxQ3PsoCaVhY3zHW2c_b76Sr--qX-KpVDdgi_R9_cE2jRlI48CBDo48Iv_KlJ8fqUI0WC_oA5JcXR_N0eF6KaIV2StEL8XpS7-XclnNpz8mCLH2VNdn2UPoPcwIZMUnAYEZnsXYENQtp0HHYy1dM1RI8XISdiHm2K7FErG-DB0frQ6FUvo2HxgJeK451GzxsPICfRgrJHb9c3V7MOObuGmGMx03PEqr8UoEmlWx_h_Rbp5hVKXVUKKXlJTVkC6Ig66XrtRkT7s8kgvVKOSoPIhqiabOe0_QO0t6LZyePc0TyaJ6VN59mzSqkqWXuqaz3ioaTgThVZ-PRQmev8NBimAZbhe73KRQwgSPoNIrhVVjIlSfTiMsr3gxgzbiU8ZrQ75DAzugA42YKJGrZsZkTeUWSbe0opJmfSJF0Z_Vrwc7-rmVr7Vw5NS8eWmDovVISkBkl-uSWmJ7x9fa6JqHwGzISJa18eiNtHTWMmJAOMO77g_IgXrOHB3V4J00hsRCgFdofJ4LjqQCqgjY7bOjBOYOBZ-2Ncz3OOrM2YPw8vvL9x5gpdj8RIeeIwRT02p-ngreLn9S6zNeVnXIaGtRgYJUN34Ct7iE_h91erfJ1wuPYQkRceC2g2c0nhI"
+    },
+    "lead": "咲季が眠る前に聴く曲は「VEIL」。それを知った美鈴が、新曲にどうしても叶えたい願いを込めるまで。",
+    "highlights": [
+      [
+        "お昼寝友達のふたり",
+        "咲季と美鈴は、昼寝にぴったりな場所を教え合う仲。休日は気が合うという美鈴に、普段はどうかとプロデューサーが聞く。",
+        "turn-000024",
+        "turn-000027"
+      ],
+      [
+        "寝る前に、なぜ「VEIL」？",
+        "咲季には、忘れたくない大事な悩みがある。美鈴の歌を聴くと、眠りにつく間だけその悩みから離れられる。",
+        "turn-000035",
+        "turn-000044"
+      ],
+      [
+        "美鈴が歌いたい子守歌",
+        "自分の歌で眠れると聞いて、最初はうれしかった美鈴。けれど「VEIL」で眠る人がほかにもいると知り、今度は自分からみんなを眠りに誘う歌を作ろうと決める。",
+        "turn-000050",
+        "turn-000053"
+      ]
+    ],
+    "excerpts": {
+      "turn-000027": "気が合いません。",
+      "turn-000035": "『VEIL』よ。",
+      "turn-000036": "『VEIL』！？",
+      "turn-000037": "あの……眠れるんですか……あの曲？",
+      "turn-000038": "ええ、とっても。"
+    },
+    "readingNotes": {
+      "turn-000002": "今日は新曲と、その曲を使うMVの打ち合わせ。",
+      "turn-000003": "美鈴も、これは大事な話だと感じている。",
+      "turn-000004": "これからのアイドル人生が懸かっているからだ。",
+      "turn-000005": "さすが元SyngUp!。仕事の大切さをよく分かっている。",
+      "turn-000006": "次のステップに向けて、いろいろと準備する時期だ。",
+      "turn-000007": "面倒な気持ちもあるけれど、楽しみでもある。",
+      "turn-000008": "そこで、美鈴からプロデューサーに質問がひとつ。",
+      "turn-000009": "今度はどんな曲を贈ってくれるのか。",
+      "turn-000010": "今回は美鈴のリクエストを聞きたい。",
+      "turn-000011": "次に歌ってみたい曲はある？",
+      "turn-000012": "美鈴の答えは、はい。",
+      "turn-000013": "しかも、どうしても叶えたい希望がある。",
+      "turn-000014": "いつになく積極的な美鈴。どんな希望か聞くのが楽しみだ。",
+      "turn-000015": "どこから話そうかと考えて、美鈴が切り出したのは……。",
+      "turn-000016": "花海咲季のことを知っているか、という質問。",
+      "turn-000017": "もちろん。首席で入学し、今や初星を代表するアイドルの一人。",
+      "turn-000018": "それに、美鈴のお昼寝友達。",
+      "turn-000019": "そこまで知っているなんて、と美鈴が笑う。",
+      "turn-000020": "自分のことなら何でもお見通しらしい。",
+      "turn-000021": "昼寝仲間の咲季は、普段はとても勤勉な人。",
+      "turn-000022": "ところが休日になると、驚くほど気が合う。",
+      "turn-000023": "休むときも全力。美鈴にとっては、まさに理想の人だ。",
+      "turn-000024": "昼寝にいい場所を教え合い、最新の寝具の話も咲季から聞く。",
+      "turn-000025": "ぼんやりしている咲季との雑談は、意外なほど勉強になる。",
+      "turn-000026": "それなら、普段の咲季とは？",
+      "turn-000027": "普段は気が合わない。",
+      "turn-000028": "プロデューサーの予想どおりだった。",
+      "turn-000029": "ここからが、美鈴が本当に話したかったこと。",
+      "turn-000032": "最近は美鈴の歌を聴いてから眠っている。",
+      "turn-000033": "自分の歌が寝つきの助けになっていると聞いて、美鈴は喜ぶ。",
+      "turn-000034": "ちなみに、どの曲？",
+      "turn-000035": "咲季が挙げたのは「VEIL」。",
+      "turn-000036": "美鈴は思わず曲名を聞き返す。",
+      "turn-000037": "あの曲で本当に眠れるのか。",
+      "turn-000038": "咲季はよく眠れるという。",
+      "turn-000039": "咲季には、忘れてはいけない大切な悩みがある。",
+      "turn-000040": "けれど、悩み続けたままではぐっすり眠れない。",
+      "turn-000041": "そんなときに美鈴の歌を聴くと……。",
+      "turn-000042": "周りの世界が、ぼんやりと遠のいていく。",
+      "turn-000044": "ほんの少し悩みを忘れて、安らかに眠れる。そのお礼を美鈴に伝えた。",
+      "turn-000045": "美鈴は返事に詰まってしまう。",
+      "turn-000048": "打ち合わせに戻り、美鈴はプロデューサーに驚きを訴える。",
+      "turn-000049": "自分の歌が、まさかこんなふうに聴かれていたとは。",
+      "turn-000050": "しかも、寝る前に聴くのは咲季だけではないらしい。",
+      "turn-000051": "自分の歌は、自分が望んだとおりに聴いてほしい。",
+      "turn-000052": "ずいぶん傲慢だけれど、気持ちは分かる。では、どんな曲を？",
+      "turn-000053": "ファンが安心して眠れる子守歌がほしい。",
+      "turn-000054": "今度は美鈴自身の望みどおりに、咲季にもみんなにも、自分の歌で眠ってほしい。"
+    }
   }
 }
