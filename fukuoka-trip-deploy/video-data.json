@@ -46,13 +46,6 @@
         "川村玲奈"
       ],
       "color": "#7aaec1"
-    },
-    {
-      "id": "PLFMdgh7XrhoM",
-      "title": "ひなこつー",
-      "short": "ひなこつー",
-      "cast": [],
-      "color": "#8c9bc1"
     }
   ],
   "videos": [
@@ -406,32 +399,6 @@
       },
       "publishedDate": "2026-12-14",
       "publishedDateSource": "youtube-watch-details"
-    },
-    {
-      "id": "Y9zDX_M4hZo",
-      "title": "ひなこつー",
-      "cast": [],
-      "program": "ひなこつー",
-      "genre": "番組本編",
-      "playlistIds": [
-        "PLFMdgh7XrhoM"
-      ],
-      "availability": "listed",
-      "tagSource": "manual",
-      "chapters": [],
-      "category": "番組・配信"
-    },
-    {
-      "id": "SF_a4ixB2hE",
-      "title": "【DAY1】学園アイドルマスター 初星音楽祭",
-      "cast": [],
-      "program": "学園アイドルマスター 初星音楽祭",
-      "genre": "ライブ映像",
-      "playlistIds": [],
-      "availability": "listed",
-      "tagSource": "manual",
-      "chapters": [],
-      "category": "ライブ映像"
     }
   ]
 }
