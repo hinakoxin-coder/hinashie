@@ -510,6 +510,42 @@
       "publishedDate": "2026-12-31",
       "publishedDateSource": "youtube-video-metadata",
       "thumbnailUrl": "https://i.ytimg.com/vi/V2BDVk2YKXI/hqdefault.jpg?sqp=-oaymwEmCKgBEF5IWvKriqkDGQgBFQAAiEIYAdgBAeIBCggYEAIYBjgBQAE=&rs=AOn4CLCrY69Vr6n53_DQhgQD2PtB4yyPqw"
+    },
+    {
+      "id": "HOnQdPPrnS0",
+      "title": "吹雪 - 西沢幸奏 / 伊藤舞音 (Cover)",
+      "duration": "4:32",
+      "cast": [
+        "伊藤舞音"
+      ],
+      "program": "歌ってみた",
+      "genre": "歌ってみた",
+      "playlistIds": [],
+      "availability": "listed",
+      "tagSource": "manual",
+      "chapters": [],
+      "category": "歌ってみた",
+      "publishedDate": "2026-12-31",
+      "publishedDateSource": "youtube-video-metadata",
+      "thumbnailUrl": "https://i.ytimg.com/vi/HOnQdPPrnS0/hqdefault.jpg?sqp=-oaymwEmCKgBEF5IWvKriqkDGQgBFQAAiEIYAdgBAeIBCggYEAIYBjgBQAE=&rs=AOn4CLBmfElxtVly4Obp98VLSuLaghvp-w"
+    },
+    {
+      "id": "f328AH5lpHs",
+      "title": "Honey♥Come!! - 小倉唯 / 飯田ヒカル (Cover)",
+      "duration": "4:11",
+      "cast": [
+        "飯田ヒカル"
+      ],
+      "program": "歌ってみた",
+      "genre": "歌ってみた",
+      "playlistIds": [],
+      "availability": "listed",
+      "tagSource": "manual",
+      "chapters": [],
+      "category": "歌ってみた",
+      "publishedDate": "2026-12-31",
+      "publishedDateSource": "youtube-video-metadata",
+      "thumbnailUrl": "https://i.ytimg.com/vi/f328AH5lpHs/hqdefault.jpg?sqp=-oaymwFECKgBEF5IWvKriqkDNwgBFQAAiEIYAdgBAeIBCggYEAIYBjgBQAHwAQH4Af4OgAK4CIoCDAgAEAEYfyA6KFUwD7gC9xg=&rs=AOn4CLDRUim5PO4BrlV21E6Ij3CwyHAq8g"
     }
   ]
 }
