@@ -241,3 +241,11 @@ YouTube Data APIで743投稿（743件の詳細解決）を取得。短編やコ�
 - scripts/commu_reconcile.py は実録画由来の visualSpans の名前欄と本文のOCR候補を再処理する。基準文・話者の正解・turns は選択に使わない。短区間と読取不能は shortSpans に保留。新規動画は commu_local.py が3種類の画像から候補を作る。クレジット・API不要。
 - ララバイ第1話の保存済みOCRで調整・評価。48件を基準順で取得、既知話者47件一致、別名1件は保留。本文の空白除去・NFKC一致は前半19/22、後半21/25、計40/47。横線の判読保留1件を分母から除外。同じ録画で調整した値であり、未知動画の精度や動画からの再抽出、未記録発言の不存在を保証しない。
 - 私用JSONは schemaVersion 1、episodeId、recordingId、turns（id、fingerprint、speakerId、text）。公開側の全行と照合してブラウザ内で一時表示する。原文、個人名、録画、OCRキャッシュはGitに入れない。
+
+## v27〜v28 STEP3 別録画の読み取り・日本語ONNX OCR（2026-12-30）
+- 提供録画「楽しく悩もう／『鍋』端会議」96.267秒を最後まで走査。画面のタイトルで既存インベントリ i0XucgiSHts と対応付け、YouTubeの時刻とは独立。設定画面1候補と会話20候補を抽出し、画面で文字と話者を照合して20件、人物8項目を登録。録画原本・原文の私用JSONはGitへ入れない。
+- 旧Tesseractはこの20件で話者15/20、本文NFKC/空白無視9/20。高精度版Tesseract・行分離で本文13/20。RapidOCR 3.10.1 + 日本語対応 PP-OCRv6 small（同梱ONNXのSHA256確認済み、APIなし）へ変更。名前を白/黒で独立処理し、本文は文字行ごとに切り出して2種の局所画像を認識。人物は名前マスターの一意一致だけ。本文の合成や話者の推測はしない。変種不一致・空欄・低信頼度・不明話者を requiresReview として保留。自動取込で保留行を事実へ昇格させない。
+- 既存の実映像抽出フレームの再利用で計測（別録画の新規抽出はv27、v28で再デコードは不要）。small は基準20件との時刻照合20/20、順序一致、話者20/20、本文完全一致15/20（NFKC/空白無視）、波ダッシュ同形も許容した比較17/20、8文字差/448文字（98.21%文字一致相当）。要確認6/20に同形を除く3件の不一致がすべて含まれた。設定画面1候補は会話とみなさず保留。モデル調整に使った録画での結果であり、未確認録画の短時間発言・名前・本文の完全性を保証しない。
+- CLI（FFmpeg/FFprobeとPython 3.11+）：初回に pip install -r scripts/commu_rapid_requirements.txt。python scripts/commu_ffmpeg.py recording.mp4 private/transcript.json --transcript --review-dir private/review。対応済みの縦長レイアウトを全編処理する。同じ画面の設定画面や話者不明を含む候補は残し、要確認画像だけを保存。別レイアウトは既存 commu_local.py に --backend rapid を付け、名前・本文欄を指定。Windowsの scripts/commu_rapid.bat でも動画を選択・私用出力を開ける。モデルを一回導入すれば推論時はGemini/Tesseract/インターネット不要。旧Tesseractは明示オプションで保持。Windows起動自体は未検証。
+- commu_batch.py は既定でrapidを使う（旧方式はocrBackend="tesseract"）。キャッシュにOCR版・方式・P名を含む。保存済みの正しいOCRは重複処理しない。未確認候補は requiresReview のまま私用出力に残し、画面確認後に人が確認した情報を取り込む。完全に自動で全てを確定済み扱いする機能ではない。評価は commu_ocr_metrics.py で私用基準と候補の時刻、順序、本文、話者、要確認漏れを機械比較。新規動画の取得は利用許諾された自分の録画/同期ファイルが前提。
+- 別モデル比較：同じ20件でPP-OCRv6 medium は本文・話者の完全一致件数および文字誤り数がsmallと同じ、要確認5/20。モデルサイズと処理時間が増えるため、既定はsmallを採用する。

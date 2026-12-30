@@ -90,9 +90,19 @@ def read_name(image):
     return ''.join(read_text(image).split())[:50]
 
 
-def scan(path,roi,limit,name_roi=None,ocr_text=False):
+def scan(path,roi,limit,name_roi=None,ocr_text=False,backend="tesseract",player_label=None):
     if ocr_text and not name_roi:raise ValueError("本文OCRには名前欄の指定も必要です")
-    if name_roi:check_ocr()
+    if name_roi and (backend=="tesseract" or not ocr_text):check_ocr()
+    directory=Path(__file__).resolve().parent
+    db=next((x for x in [directory/'characters.json',directory.parent/'fukuoka-trip-deploy/commu/characters.json'] if x.is_file()),None)
+    people=json.loads(db.read_text(encoding='utf8'))['characters'] if db else []
+    if player_label:
+        for person in people:
+            if person['id']=='producer':person.setdefault('aliases',[]).append(player_label)
+    engine=None
+    if ocr_text and backend=="rapid":
+        from commu_rapid import ScreenOCR
+        engine=ScreenOCR()
     cap=cv2.VideoCapture(str(path))
     fps=cap.get(cv2.CAP_PROP_FPS)
     if not cap.isOpened() or not fps>0:raise ValueError('動画を開けません')
@@ -116,7 +126,9 @@ def scan(path,roi,limit,name_roi=None,ocr_text=False):
                 cap.set(cv2.CAP_PROP_POS_MSEC,b*1000)
                 ok,f=cap.read()
                 if ok:
-                    if ocr_text:
+                    if engine:
+                        row=engine.row(a,b,cv2.cvtColor(crop(f,name_roi),cv2.COLOR_BGR2GRAY),cv2.cvtColor(crop(f,roi),cv2.COLOR_BGR2GRAY),people)
+                    elif ocr_text:
                         row['nameOptions']=read_options(crop(f,name_roi),7)
                         row['bodyOptions']=read_options(crop(f,roi),6)
                     else:row['speakerScreenLabel']=read_name(crop(f,name_roi))
@@ -124,14 +136,11 @@ def scan(path,roi,limit,name_roi=None,ocr_text=False):
                 if not ocr_text and not row['speakerScreenLabel']:
                     row['reviewHold']='ocr_missing'
             rows.append(row)
-        if ocr_text:
+        if engine is None and ocr_text:
             from commu_reconcile import reconcile
-            directory=Path(__file__).resolve().parent
-            db=next((x for x in [directory/'characters.json',directory.parent/'fukuoka-trip-deploy/commu/characters.json'] if x.is_file()),None)
-            people=json.loads(db.read_text(encoding='utf8'))['characters'] if db else []
             reconcile([r for r in rows if 'bodyOptions' in r],people)
         return {'schemaVersion':1,'source':'local_video','status':'needs_review',
-                'dialogueRegion':roi,'nameRegion':name_roi,'privateTextIncluded':ocr_text,'candidates':rows}
+                'dialogueRegion':roi,'nameRegion':name_roi,'privateTextIncluded':ocr_text,'backend':backend,'candidates':rows}
     finally:cap.release()
 
 
@@ -171,7 +180,7 @@ def export_transcript(report,path):
     # No fabricated line: empty/unreadable texts and names remain explicitly unknown.
     with path.with_suffix('.txt').open('x',encoding='utf-8-sig') as f:
         for r in rows:
-            f.write(f"[{stamp(r['startSec'])}] {r.get('speakerScreenLabel') or '【話者不明】'}：{r.get('privateText') or '【判読不能】'}\n")
+            f.write(f"[{stamp(r['startSec'])}] {r.get('speakerScreenLabel') or '【話者不明】'}：{r.get('privateText') or '【判読不能】'}{' [要確認]' if r.get('requiresReview') else ''}\n")
     with path.with_suffix('.csv').open('x',encoding='utf-8-sig',newline='') as f:
         writer=csv.writer(f);writer.writerow(['開始時刻','最終表示時刻','画面の話者名','OCR本文','判定'])
         for r in rows:writer.writerow([stamp(r['startSec']),stamp(r['sampleSec']),r.get('speakerScreenLabel',''),r.get('privateText',''),'未確認'])
@@ -188,6 +197,8 @@ def main():
     p.add_argument('--layout',type=Path,help='reuse saved body and speaker regions')
     p.add_argument('--choose-layout',action='store_true',help='choose a new layout')
     p.add_argument('--ocr-text',action='store_true',help='PRIVATE output only; do not commit raw OCR')
+    p.add_argument('--backend',choices=['rapid','tesseract'],default='tesseract')
+    p.add_argument('--player-label')
     p.add_argument('--transcript',action='store_true',help='write private TXT, CSV and JSON; implies OCR')
     p.add_argument('--out',type=Path,required=True)
     a=p.parse_args()
@@ -195,7 +206,7 @@ def main():
     if not a.video.is_file() or a.seconds<0 or a.out.exists():p.error('入力、秒数、出力先の重複を確認してください')
     if a.ocr_text and 'fukuoka-trip-deploy' in a.out.resolve().parts:p.error('本文OCRの保存先は公開フォルダ外にしてください')
     if a.transcript and any(a.out.with_suffix(x).exists() for x in ('.txt','.csv','.json')):p.error('出力ファイルが既に存在します')
-    if a.ocr_text:check_ocr()
+    if a.ocr_text and a.backend=='tesseract':check_ocr()
     if a.layout and a.layout.exists() and not a.choose_layout:
         saved=json.loads(a.layout.read_text(encoding='utf-8'))
         if not a.region:a.region=region(','.join(map(str,saved['dialogueRegion'])))
@@ -205,7 +216,7 @@ def main():
     if a.layout and (a.choose_layout or not a.layout.exists()):
         a.layout.parent.mkdir(parents=True,exist_ok=True)
         a.layout.write_text(json.dumps({'dialogueRegion':a.region,'nameRegion':a.name_region}),encoding='utf-8')
-    report=scan(a.video,a.region,a.seconds,a.name_region,a.ocr_text)
+    report=scan(a.video,a.region,a.seconds,a.name_region,a.ocr_text,a.backend,a.player_label)
     if a.transcript:export_transcript(report,a.out)
     else:
         with a.out.open('x',encoding='utf8') as f:json.dump(report,f,ensure_ascii=False,indent=2)

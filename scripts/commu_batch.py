@@ -17,6 +17,7 @@ def file_digest(path):
     return h.hexdigest()
 
 def run_queue(root, jobs, cache, apply=False, scan_fn=None, summarize_fn=summarize):
+    custom_scan=scan_fn is not None
     if scan_fn is None:
         from commu_local import scan as scan_fn
     cache.mkdir(parents=True,exist_ok=True)
@@ -31,10 +32,13 @@ def run_queue(root, jobs, cache, apply=False, scan_fn=None, summarize_fn=summari
             for rect in regions:
                 if len(rect)!=4 or not (0<=rect[0]<rect[2]<=1 and 0<=rect[1]<rect[3]<=1):raise ValueError("Invalid region")
             # No network download. Reuse completed OCR when the recording and crop are identical.
-            key=stable(file_digest(path),regions,job.get("seconds",0),"ocr-v3")
+            backend=job.get("ocrBackend","rapid")
+            if backend not in ("rapid","tesseract"):raise ValueError("Unknown OCR backend")
+            key=stable(file_digest(path),regions,job.get("seconds",0),"ocr-v4",backend,job.get("playerLabel"))
             ocr_path=cache/(key+".ocr.json")
             if not ocr_path.exists():
-                write(ocr_path,scan_fn(path,regions[0],job.get("seconds",0),regions[1],True))
+                args=(path,regions[0],job.get("seconds",0),regions[1],True)
+                write(ocr_path,scan_fn(*args) if custom_scan else scan_fn(*args,backend=backend,player_label=job.get("playerLabel")))
             bundle_path=cache/(stable(key,vid,job["offset"],job["model"],job.get("playerLabel"))+".summary.json")
             bundle=summarize_fn(root,read(ocr_path,{}),vid,job["model"],bundle_path,job.get("playerLabel"),job["offset"])
             # A failed/unknown recording doesn't hold up other recordings.

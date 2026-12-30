@@ -74,8 +74,16 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('video',type=Path);p.add_argument('out',type=Path)
     p.add_argument('--fps',type=int,default=4);p.add_argument('--frames',type=Path)
+    p.add_argument('--backend',choices=['rapid','tesseract'],default='rapid')
+    p.add_argument('--player-label')
+    p.add_argument('--model',type=Path,help='Optional compatible local PP-OCRv6 medium model')
+    p.add_argument('--review-dir',type=Path,help='Private crops for flagged turns only')
+    p.add_argument('--transcript',action='store_true',help='Write private TXT/CSV alongside JSON')
     a=p.parse_args()
     if a.out.exists() or 'fukuoka-trip-deploy' in a.out.resolve().parts:p.error('Private output only, no overwrite')
+    for dest in (a.frames,a.review_dir):
+        if dest and 'fukuoka-trip-deploy' in dest.resolve().parts:p.error('Private crops must stay outside publication directory')
+    if a.transcript and any(a.out.with_suffix(ext).exists() for ext in ('.txt','.csv','.json')):p.error('Transcript already exists')
     samples=scan(a.video,a.fps)
     print('Spans:',len(samples),flush=True)
     if a.frames:
@@ -83,8 +91,34 @@ def main():
         for i,(start,end,n,b) in enumerate(samples):
             im=Image.new('L',(b.width,n.height+b.height),255);im.paste(n);im.paste(b,(0,n.height));im.save(a.frames/f'{i:03d}.png')
     os.environ.setdefault('OMP_THREAD_LIMIT','1')
-    with ThreadPoolExecutor(max_workers=2) as pool:rows=list(pool.map(ocr,samples))
-    people=json.loads((Path(__file__).resolve().parents[1]/'fukuoka-trip-deploy/commu/characters.json').read_text(encoding='utf8'))['characters']
-    data=dict(schemaVersion=1,source='local_video',status='needs_review',privateTextIncluded=True,candidates=reconcile(rows,people))
-    a.out.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf8')
+    here=Path(__file__).resolve().parent
+    db=next((p for p in (here/'characters.json',here.parent/'fukuoka-trip-deploy/commu/characters.json') if p.is_file()),None)
+    if db is None:raise FileNotFoundError('characters.json missing')
+    people=json.loads(db.read_text(encoding='utf8'))['characters']
+    if a.player_label:
+        for person in people:
+            if person['id']=='producer':person.setdefault('aliases',[]).append(a.player_label)
+    if a.backend=='rapid':
+        from commu_rapid import ScreenOCR
+        engine=ScreenOCR(a.model)
+        rows=[engine.row(start,end,np.asarray(n),np.asarray(b),people) for start,end,n,b in samples]
+        backend={'name':'rapid','modelSha256':engine.model_digest}
+    else:
+        with ThreadPoolExecutor(max_workers=2) as pool:rows=list(pool.map(ocr,samples))
+        reconcile(rows,people)
+        backend={'name':'tesseract'}
+    data=dict(schemaVersion=1,source='local_video',status='needs_review',privateTextIncluded=True,candidates=rows,backend=backend,
+              reviewCount=sum(bool(r.get('requiresReview')) for r in rows))
+    if a.review_dir:
+        a.review_dir.mkdir(parents=True,exist_ok=True)
+        for i,((start,end,n,b),r) in enumerate(zip(samples,rows)):
+            if not r.get('requiresReview') and r.get('speakerId'):continue
+            im=Image.new('L',(b.width,n.height+b.height),255);im.paste(n);im.paste(b,(0,n.height))
+            im.save(a.review_dir/f'{i:04d}-{start:.2f}s.png')
+    a.out.parent.mkdir(parents=True,exist_ok=True)
+    if a.transcript:
+        from commu_local import export_transcript
+        export_transcript(data,a.out)
+    else:a.out.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf8')
+    print(f"{len(rows)} candidates; {data['reviewCount']} flagged; candidate results only")
 if __name__=='__main__':main()

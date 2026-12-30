@@ -176,7 +176,7 @@ def summarize(root, scan, video_id, model, output, player_label=None, offset=0, 
         who=lookup.get(norm(r.get("speakerScreenLabel")),set())
         a=math.floor(r["startSec"]+offset); b=math.ceil(r["sampleSec"]+offset+0.25)
         tid="t-"+str(i)
-        if len(who)!=1 or not r.get("privateText") or not 0<=a<b<=duration:
+        if r.get("requiresReview") or len(who)!=1 or not r.get("privateText") or not 0<=a<b<=duration:
             if tid not in bundle["held"]:bundle["held"].append(tid)
             continue
         candidates.append({"id":tid,"startSec":a,"endSec":b,"speakerId":next(iter(who)),"text":r["privateText"]})
