@@ -79,6 +79,7 @@ function makeThumb(v,compact=false){
  const media=el("button","catalog-thumb");media.type="button";media.setAttribute("aria-label",v.title+" を見る");media.addEventListener("click",()=>openVideo(v,true,0,compact));
  const img=el("img","");img.alt="";img.loading="lazy";
  const candidates=[
+  ...(v.id==="f328AH5lpHs"?["https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg?updated=20261231"]:[]),
   "https://i.ytimg.com/vi/"+v.id+"/maxresdefault.jpg",
   "https://i.ytimg.com/vi/"+v.id+"/sddefault.jpg",
   "https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg",
