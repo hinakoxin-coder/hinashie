@@ -4,7 +4,7 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from PIL import Image, ImageFilter, ImageOps
-from commu_reconcile import recognize, reconcile
+from commu_reconcile import recognize, reconcile, key
 
 def mask(img, size):
     small=img.resize(size)
@@ -35,7 +35,7 @@ def uncovered(spans,samples,fps):
                 track_span(out,t,span["kind"],1/fps)
     return out
 
-def scan(video, fps=4, start=0, end=None, audit=None):
+def scan(video, fps=4, start=0, end=None, audit=None, recovery=False):
     if not 1<=fps<=12 or not math.isfinite(start) or start<0 or (end is not None and (not math.isfinite(end) or end<=start)):raise ValueError("Invalid scan window")
     # Both regions are relative to the portrait display; no identity or dialogue assumptions.
     meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height','-of','json',str(video)]))['streams'][0]
@@ -62,11 +62,17 @@ def scan(video, fps=4, start=0, end=None, audit=None):
             t=round(start+i/fps,3);i+=1
             if audit is not None:
                 track_span(audit,t,"no_body_signal" if m.sum()<65 else "body_without_name" if n.sum()<12 else "body_and_name",1/fps)
-            if m.sum()<65 or n.sum()<12:
+            if m.sum()<65 or (not recovery and n.sum()<12):
                 if current and t-current[1]>=.75:
                     samples.append(current);current=prev=pending=None
                 continue
-            changed=prev is not None and (overlap(prev[0],m)<.54 or min(overlap(prev[1],n),overlap(n,prev[1]))<.63)
+            name_changed=False
+            if prev is not None:
+                if recovery and (prev[1].sum()<12 or n.sum()<12):
+                    name_changed=(prev[1].sum()<12)!=(n.sum()<12)
+                else:
+                    name_changed=min(overlap(prev[1],n),overlap(n,prev[1]))<.63
+            changed=prev is not None and (overlap(prev[0],m)<.54 or name_changed)
             if changed:
                 if pending is None or overlap(pending[1],m)<.54:
                     pending=(t,m,n,name,body);continue
@@ -76,6 +82,11 @@ def scan(video, fps=4, start=0, end=None, audit=None):
             else:current=(current[0],t,name,body)
             prev=(m,n);pending=None
         if current:samples.append(current)
+        # A last, very short changed panel used to disappear at EOF. Only keep it
+        # in the targeted recovery pass; it must remain a review candidate.
+        if recovery and pending:
+            t,_,_,n,b=pending
+            samples.append((t,t,n,b))
     finally:
         proc.stdout.close()
         if proc.wait()!=0:raise RuntimeError('FFmpeg decode failed')
@@ -97,9 +108,81 @@ def ocr(sample):
         return result
     return dict(startSec=a,sampleSec=b,nameOptions=opts(name,7),bodyOptions=opts(body,6))
 
+def recovery_windows(gaps,start,end,max_windows=24,max_seconds=120):
+    """Only rescan intervals containing previously uncovered glyph signals.
+    Limit runtime; leave any remaining intervals explicit rather than claiming success.
+    """
+    merged=[]
+    for g in gaps:
+        a=max(start,g["startSec"]);b=min(end,g["endSec"]) if end is not None else g["endSec"]
+        if b<=a:continue
+        if merged and a<=merged[-1][1]+.001:merged[-1]=(merged[-1][0],max(merged[-1][1],b))
+        else:merged.append((a,b))
+    selected=[];deferred=[];used=0
+    for a,b in merged:
+        length=b-a
+        if len(selected)>=max_windows or used+length>max_seconds:
+            deferred.append({"startSec":a,"endSec":b})
+        else:
+            selected.append({"startSec":a,"endSec":b});used+=length
+    return selected,deferred
+
+def recover_samples(video,primary,gaps,start,end,fps):
+    chosen,deferred=recovery_windows(gaps,start,end)
+    recovered=[];failures=[]
+    for span in chosen:
+        a,b=span["startSec"],span["endSec"]
+        try:
+            recovered.extend(scan(video,max(8,fps),a,b,recovery=True))
+        except (OSError,RuntimeError,subprocess.SubprocessError) as exc:
+            failures.append({**span,"errorType":type(exc).__name__})
+    merged=sorted([*[(x,False) for x in primary],*[(x,True) for x in recovered]],key=lambda x:(x[0][0],x[0][1]))
+    return merged,{"attempted":chosen,"deferred":deferred,"failures":failures,"recoveredCandidates":len(recovered)}
+
+def tesseract_ready():
+    try:
+        r=subprocess.run([os.environ.get("COMMU_TESSERACT","tesseract"),"--list-langs"],capture_output=True,text=True,timeout=10,check=True)
+        return "jpn" in r.stdout.splitlines()
+    except (OSError,subprocess.SubprocessError):
+        return False
+
+def mark_tesseract(row):
+    flags=row.setdefault("flags",[])
+    if not row.get("speakerId") and "check_label" not in flags:flags.append("check_label")
+    if not row.get("privateText") and "blank" not in flags:flags.append("blank")
+    row["requiresReview"]=bool(flags)
+    if flags:row["reviewHold"]="needs_screen_review"
+
+def supplement_flagged(rows,samples,people,limit=24):
+    """An independent Japanese OCR pass only for flagged primary candidates.
+    Never substitute guessed names or overwrite an existing reading.
+    """
+    pending=[i for i,r in enumerate(rows) if r.get("requiresReview")]
+    if not pending:return {"status":"not_needed","checked":0,"deferred":0}
+    if not tesseract_ready():return {"status":"unavailable","checked":0,"deferred":len(pending)}
+    checked=0;failed=0
+    for i in pending[:limit]:
+        r=rows[i]
+        try:
+            alt=ocr(samples[i]);reconcile([alt],people);mark_tesseract(alt)
+        except (OSError,subprocess.SubprocessError):
+            failed+=1;continue
+        checked+=1
+        agrees=bool(r.get("privateText") and key(r["privateText"])==key(alt["privateText"]) and r.get("speakerId") and r["speakerId"]==alt["speakerId"])
+        r["secondaryOcr"]={"backend":"tesseract","privateText":alt["privateText"],"speakerId":alt["speakerId"],"speakerScreenLabel":alt["speakerScreenLabel"],"flags":alt["flags"],"agrees":agrees}
+        # A blank primary can gain a candidate text, but still requires review.
+        if not r.get("privateText") and alt["privateText"]:
+            r["privateText"]=alt["privateText"];r["flags"].append("secondary_text_candidate")
+        if agrees and not alt["requiresReview"] and set(r.get("flags",[]))=={"low_confidence"}:
+            r["flags"]=[];r["requiresReview"]=False;r["reviewHold"]="dual_ocr_candidate"
+    return {"status":"partial" if failed or len(pending)>limit else "checked","checked":checked,"failed":failed,"deferred":max(0,len(pending)-limit)}
+
 def scan_report(video,fps=4,backend_name='rapid',player_label=None,model=None,frames=None,review_dir=None,people=None,start=0,end=None):
     spans=[]
-    samples=scan(video,fps,start,end,audit=spans)
+    primary=scan(video,fps,start,end,audit=spans)
+    gaps=uncovered(spans,primary,fps)
+    merged,recovery_report=recover_samples(video,primary,gaps,start,end,fps)
+    samples=[sample for sample,_ in merged]
     if frames:
         frames.mkdir(parents=True,exist_ok=True)
         for i,(_a,_b,n,b) in enumerate(samples):
@@ -121,9 +204,15 @@ def scan_report(video,fps=4,backend_name='rapid',player_label=None,model=None,fr
     else:
         with ThreadPoolExecutor(max_workers=2) as pool:rows=list(pool.map(ocr,samples))
         reconcile(rows,people)
+        for row in rows:mark_tesseract(row)
         backend={'name':'tesseract'}
+    for row,(_,recovered) in zip(rows,merged):
+        if recovered:
+            row.setdefault("flags",[]).append("recovered_uncovered_interval")
+            row["requiresReview"]=True;row["reviewHold"]="needs_screen_review"
+    secondary=supplement_flagged(rows,samples,people) if backend_name=="rapid" else {"status":"not_needed","checked":0}
     data=dict(schemaVersion=1,source='local_video',status='needs_review',privateTextIncluded=True,candidates=rows,backend=backend,
-              reviewCount=sum(bool(r.get('requiresReview')) for r in rows),window={"startSec":start,"endSec":end},visualAudit={"fps":fps,"spans":spans,"uncoveredBodySignals":uncovered(spans,samples,fps),"status":"candidate_only"})
+              reviewCount=sum(bool(r.get('requiresReview')) for r in rows),window={"startSec":start,"endSec":end},visualAudit={"fps":fps,"spans":spans,"uncoveredBodySignals":gaps,"recovery":recovery_report,"secondaryOcr":secondary,"status":"candidate_only"})
     if review_dir:
         review_dir.mkdir(parents=True,exist_ok=True)
         for i,((start,end,n,b),r) in enumerate(zip(samples,rows)):

@@ -99,14 +99,22 @@ def run_queue(root, jobs, cache, apply=False, scan_fn=None, summarize_fn=summari
             work=cache/(key+".work.json")
             review_data=review if job.get("reviewFile") else template(scan,digest)
             write(work,{"schemaVersion":1,"candidates":[{field:r.get(field) for field in ("startSec","sampleSec","speakerId","speakerScreenLabel","privateText","requiresReview")} for r in scan["candidates"]],"review":review_data})
-            progress={"cacheKey":key,"workFile":work.name,"ocrSaved":True}
+            audit=scan.get("visualAudit") or {}
+            recovery=audit.get("recovery") or {}
+            diagnostics={"uncoveredIntervals":len(audit.get("uncoveredBodySignals",[])),
+                         "recoveredCandidates":recovery.get("recoveredCandidates",0),
+                         "deferredIntervals":len(recovery.get("deferred",[])),
+                         "failedRecoveryIntervals":len(recovery.get("failures",[])),
+                         "secondaryOcr":audit.get("secondaryOcr",{}).get("status","not_run"),
+                         "coverageVerified":False}
+            progress={"cacheKey":key,"workFile":work.name,"ocrSaved":True,"scanDiagnostics":diagnostics}
             unreviewed=sum(bool(r.get("requiresReview")) and not r.get("excluded") for r in scan["candidates"])
             excluded=sum(bool(r.get("excluded")) for r in scan["candidates"])
             if not scan["candidates"]:
-                reports.append({"videoId":vid,"status":"review_needed","reason":"no_candidates","cacheKey":key,"applied":False})
+                reports.append({"videoId":vid,"status":"review_needed","reason":"no_candidates","cacheKey":key,"applied":False,"scanDiagnostics":diagnostics})
                 continue
             if not job.get("model"):
-                reports.append({"videoId":vid,"status":"ocr_ready","workFile":work.name,"candidates":len(scan["candidates"]),"reviewPending":unreviewed,"excluded":excluded,"cacheKey":key,"applied":False})
+                reports.append({"videoId":vid,"status":"ocr_ready","workFile":work.name,"candidates":len(scan["candidates"]),"reviewPending":unreviewed,"excluded":excluded,"cacheKey":key,"applied":False,"scanDiagnostics":diagnostics})
                 continue
             # Review corrections must invalidate the summary, not the expensive OCR.
             summary_key=stable(key,vid,offset,job["model"],job.get("playerLabel")) if not recording and not job.get("reviewFile") else stable(key,vid,offset,job["model"],job.get("playerLabel"),recording,scan)
@@ -133,7 +141,7 @@ def run_queue(root, jobs, cache, apply=False, scan_fn=None, summarize_fn=summari
                 write(dest,{"schemaVersion":1,"episodeId":episode["id"],"recordingId":rec["id"],"turns":ready})
                 report["readerComplete"]=len(ready)==len(published)
                 report["readerFile"]=dest.name
-            report.update(held=len(bundle.get("held",[])),reviewPending=unreviewed,excluded=excluded,cacheKey=key)
+            report.update(held=len(bundle.get("held",[])),reviewPending=unreviewed,excluded=excluded,cacheKey=key,scanDiagnostics=diagnostics)
             reports.append(report)
         except Exception as exc:
             # No exception payload or raw text in a public job report.
