@@ -1304,8 +1304,8 @@
         "date": "2027-01-10",
         "title": "北海道ベストフレンドパーク",
         "url": "https://lunafield.jp/hbfp2027/",
-        "status": "pending",
-        "reason": "受付開始・締切の公式確認が必要"
+        "status": "partial",
+        "reason": "公式抽選受付9/23 12:00〜9/28・受付終了を12/30確認。締切時刻・追加募集は未確認。"
       },
       {
         "eventId": "event-7-2027-01-10",
@@ -1313,7 +1313,7 @@
         "title": "朗読劇「君と続きを書く、君の続きを読む」教室篇",
         "url": "https://musicrayn.com/s/mra/news/detail/10076",
         "status": "partial",
-        "reason": "確認済み受付あり。追加・未確認の受付枠を再確認"
+        "reason": "公式先行に加え一般販売12/12 10:00〜1/16 22:00を登録。12/30時点で予定枚数終了。実際の終了日・追加販売は未確認。"
       },
       {
         "eventId": "event-8-2027-01-17",
@@ -1321,7 +1321,7 @@
         "title": "朗読劇「君と続きを書く、君の続きを読む」教室篇",
         "url": "https://musicrayn.com/s/mra/news/detail/10076",
         "status": "partial",
-        "reason": "確認済み受付あり。追加・未確認の受付枠を再確認"
+        "reason": "公式先行に加え一般販売12/12 10:00〜1/16 22:00を登録。12/30時点で予定枚数終了。実際の終了日・追加販売は未確認。"
       },
       {
         "eventId": "event-9-2027-02-14",
@@ -2091,5 +2091,23 @@
       "googleBrowser": "成功。本人投稿の開催告知を検索画面で確認。原文ページ直接取得は未確認。",
       "searchUrl": "https://www.google.com/search?q=花岩香奈+イベント&tbs=qdr:d&hl=ja"
     }
+  },
+  "dailyFollowup20261230": {
+    "checkedOn": "2026-12-30",
+    "scope": "朝の自動実行で報告された2イベントの公式受付差分を再照合。全16キャストの巡回完了ではない。",
+    "eventsAlreadyRegistered": 3,
+    "recordsAdded": 2,
+    "recordsCorrected": 3,
+    "sourceUrls": [
+      "https://lunafield.jp/hbfp2027/",
+      "https://lunafield.jp/hbfp2027/notes.php",
+      "https://lunafield.jp/hbfp2027/apply-info.php",
+      "https://musicrayn.com/s/mra/news/detail/10076",
+      "https://l-tike.com/order/?gLcode=34923",
+      "https://cdn.l-tike.com/play/mevent/?mid=799551"
+    ],
+    "pending": [
+      "追加受付の有無・札幌抽選締切時刻・朗読劇実販売終了日・残りキャストの全検索"
+    ]
   }
 }
