@@ -277,3 +277,19 @@
 .episode-part small,.episode-part>span{font-size:11px}
 .episode-progress-compact{padding:6px 8px;font-size:11px;gap:5px;background:transparent}
 .episode-progress-compact .episode-progress-track{height:5px}
+
+/* Dialogue is original screen text only; interpretation is a separate section. */
+.dialogue-header{margin-bottom:16px}
+.dialogue-nav{display:flex;gap:10px;margin-top:4px}
+.dialogue-nav>a{flex:1;text-align:center;padding:9px 10px;border:1px solid #ebd3c5;border-radius:8px;background:#fff;color:#a64d2a;font-weight:700;text-decoration:none}
+.dialogue-section,.dialogue-analysis{display:grid;gap:12px;scroll-margin-top:90px;margin-top:20px}
+.dialogue-section>h2,.dialogue-analysis>h2{font-size:20px;color:var(--ink)}
+.dialogue-list{overflow:visible}
+.dialogue-list .reader-turn-text{white-space:pre-wrap}
+.dialogue-fact-group{display:grid;gap:0;border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px 16px}
+.dialogue-fact-group>h3{margin:0 0 5px}
+.dialogue-fact{padding:12px 0;border-bottom:1px solid var(--line);display:grid;gap:5px}
+.dialogue-fact:last-child{border-bottom:0}
+.dialogue-fact-label{font-size:12px;font-weight:700;color:#a64d2a}
+.dialogue-fact p{line-height:1.7;font-size:14px}
+.reader-observation-text{font-size:15px;line-height:1.8}

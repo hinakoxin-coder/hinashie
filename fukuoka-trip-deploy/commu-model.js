@@ -119,7 +119,7 @@
          (t.speakerId!==null&&!known.has(t.speakerId))||!nonempty(t.summary)||!nonempty(t.scene)||!Array.isArray(t.targetIds)||!Array.isArray(t.mentionedIds)||
          [...t.targetIds,...t.mentionedIds].some(x=>!known.has(x))||!/^[a-f0-9]{16}$/.test(t.fingerprint))throw Error("Invalid recording turn "+t.id);
       ids.add(t.id);last=t.startSec;
-      return {id:"recording:"+ep.id+":"+r.id+":"+t.id,anchor:"recording-"+t.id,episodeId:ep.id,videoId:ep.source.videoId,
+      return {id:"recording:"+ep.id+":"+r.id+":"+t.id,anchor:"recording-"+(r.id==="episode-1"?"":r.id+"-")+t.id,episodeId:ep.id,videoId:ep.source.videoId,
         sourceTimeline:r.id,sourceLabel:r.label,title:meta.title,category:meta.category,startSec:t.startSec,endSec:t.endSec,speakerId:t.speakerId,
         speakerName:t.speakerId?known.get(t.speakerId).name:t.speakerLabel||"話者不明",targetIds:t.targetIds,mentionedIds:t.mentionedIds,
         text:t.summary,scene:t.scene,verification:"candidate",ambiguity:t.speakerId?"medium":"high",fingerprint:t.fingerprint,

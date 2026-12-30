@@ -18,15 +18,27 @@ class Element {
   walk(){return [this,...this.children.flatMap(c=>typeof c.walk==="function"?c.walk():[])];}
   scrollIntoView(){}
 }
-async function render(query="",fixtures={}){
+const {randomBytes,createCipheriv,webcrypto}=require("node:crypto");
+const testKey=randomBytes(32);
+function sealFixture(ep,rec,texts){
+ const payload={schemaVersion:1,episodeId:ep.id,recordingId:rec.id,turns:rec.turns.map((t,i)=>({id:t.id,speakerId:t.speakerId,fingerprint:t.fingerprint,text:texts[i]}))};
+ const iv=randomBytes(12),cipher=createCipheriv("aes-256-gcm",testKey,iv);
+ cipher.setAAD(Buffer.from(ep.id+"/"+rec.id));
+ const encrypted=Buffer.concat([cipher.update(JSON.stringify(payload)),cipher.final(),cipher.getAuthTag()]);
+ rec.privateDialogue={iv:iv.toString("base64url"),data:encrypted.toString("base64url")};
+}
+async function render(query="",fixtures={},options={}){
   const app=new Element("main");app.id="commu-app";
   const document={title:"",createElement:t=>new Element(t),getElementById:id=>app.walk().find(el=>el.id===id)};
-  const context={document,window:{CommuModel:M},URLSearchParams,location:{search:query,hash:""},fetch:async raw=>{const p=raw.split("?")[0];return {ok:true,json:async()=>Object.hasOwn(fixtures,p)?fixtures[p]:JSON.parse(fs.readFileSync(path.join(dir,p),"utf8"))}},requestAnimationFrame:fn=>fn()};
+  const storage=options.storage||new Map();
+  const localStorage={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)};
+  const context={document,window:{CommuModel:M},URLSearchParams,crypto:webcrypto,atob,TextDecoder,TextEncoder,localStorage,sessionStorage:localStorage,location:{search:query,hash:options.hash||""},fetch:async raw=>{const p=raw.split("?")[0];return {ok:true,json:async()=>Object.hasOwn(fixtures,p)?fixtures[p]:JSON.parse(fs.readFileSync(path.join(dir,p),"utf8"))}},requestAnimationFrame:fn=>fn()};
   vm.runInNewContext(fs.readFileSync(path.join(dir,"cast-directory.js"),"utf8"),context);
   vm.runInNewContext(fs.readFileSync(path.join(dir,"idol-icon-data.js"),"utf8"),context);
   vm.runInNewContext(fs.readFileSync(path.join(dir,"idol-extra-icon-data.js"),"utf8"),context);
   vm.runInNewContext(source,context);
   for(let i=0;i<5;i++)await new Promise(resolve=>setImmediate(resolve));
+  if(options.hash||storage.size)for(let i=0;i<40&&!app.children.length;i++)await new Promise(resolve=>setTimeout(resolve,5));
   return {app,document};
 }
 const cls=(app,name)=>app.walk().filter(e=>e.className.split(" ").includes(name));
@@ -42,7 +54,7 @@ test("commu home presents four equal categories and global search",async()=>{
   assert.equal(cls(app,"commu-card").length,0);
 });
 test("detail renders evidence, claim separation, source timestamp and unknown story context",async()=>{
-  const {app}=await render("?commu=music-misuzu-kaisou-lullaby");
+  const {app}=await render("?commu=music-misuzu-kaisou-lullaby&mode=analysis");
   assert.equal(cls(app,"commu-evidence").length,11);
   assert.equal(cls(app,"commu-claim").length,6);
   assert.equal(cls(app,"inference").length,1);
@@ -63,7 +75,7 @@ test("character route displays derived claims and rejects unknown ids",async()=>
 });
 
 test("pilot explicitly displays modality gaps and source recheck link",async()=>{
-  const {app}=await render("?commu=music-misuzu-kaisou-lullaby");
+  const {app}=await render("?commu=music-misuzu-kaisou-lullaby&mode=analysis");
   assert.ok(app.textContent.includes("曖昧度 中"));
   assert.ok(!app.textContent.includes("再照合未実施"));
   assert.ok(app.textContent.includes("再確認が必要な区間"));
@@ -156,7 +168,7 @@ test("screen wording is separate from summaries and searchable by exact phrase a
  const ev={startSec:61,endSec:67,speaker:"テスト人物",phrase:"えっ、わたし……？",tone:"言い直している",speakerBasis:"screen_label",wordingBasis:"screen_only",phraseKind:"hesitation",paraphrase:"テスト要旨"};
  const draft={videoId:id,durationSeconds:645,processedSeconds:60,windows:{"60":{startSec:60,evidence:[ev]}}};
  const fixture={["commu/drafts/"+id+".json"]:draft};
- const ep=await render("?commu=music-misuzu-kaisou-lullaby",fixture);
+ const ep=await render("?commu=music-misuzu-kaisou-lullaby&mode=analysis",fixture);
  assert.ok(ep.app.textContent.includes(ev.phrase));
  assert.ok(ep.app.walk().some(e=>e.href==="https://www.youtube.com/watch?v=-RXnJy-lTLQ&t=61s"));
  const view=await render("?draft="+id,fixture);
@@ -293,13 +305,13 @@ test("address matrix uses provenance, all people and no filters",async()=>{
 
 test("community outline is sourced, rejects stale fingerprints and shows separate character analysis",async()=>{
   const data=JSON.parse(fs.readFileSync(path.join(dir,"commu","knowledge-notes.json")));
-  const {app}=await render("?commu=music-misuzu-kaisou-lullaby");
+  const {app}=await render("?commu=music-misuzu-kaisou-lullaby&mode=analysis");
   assert.ok(cls(app,"wiki-scene").length>=2);
   assert.match(app.textContent,/眠りに寄り添う曲を作りたい/);
   assert.match(app.textContent,/整理済みの場面のみ/);
   const entry=data.episodeEntries.find(n=>n.id==="lullaby-purpose");
   entry.evidenceRefs[0].fingerprint="stale";
-  const invalid=(await render("?commu=music-misuzu-kaisou-lullaby",{"commu/knowledge-notes.json":data})).app;
+  const invalid=(await render("?commu=music-misuzu-kaisou-lullaby&mode=analysis",{"commu/knowledge-notes.json":data})).app;
   assert.doesNotMatch(invalid.textContent,/眠りに寄り添う曲を作りたい/);
 });
 
@@ -400,32 +412,37 @@ test("idol navigation distinguishes owners from participants and other categorie
   assert.equal(button["aria-pressed"],"true");
 });
 
- test("provided recording reader has 48 separate rows, no false YouTube seek, held identity and sourced plot",async()=>{
- const {app}=await render("?commu=music-misuzu-kaisou-lullaby&recording=episode-1");
+test("unlocked reader shows only exact dialogue, separate analysis and persistent access",async()=>{
+ const keyPath="commu/episodes/music-misuzu-kaisou-lullaby.json";
+ const ep=JSON.parse(fs.readFileSync(path.join(dir,keyPath)));
+ const texts=ep.recording.turns.map((t,i)=>"画面原文テスト "+i);
+ sealFixture(ep,ep.recording,texts);
+ const storage=new Map(),fixtures={[keyPath]:ep};
+ const opened=await render("?commu="+ep.id,fixtures,{hash:"#read="+testKey.toString("base64url"),storage});
+ const app=opened.app;
+ assert.deepEqual(cls(app,"reader-turn-text").map(x=>x.textContent),texts);
  assert.equal(cls(app,"reader-turn").length,48);
- assert.ok(app.textContent.includes("お昼寝友達（人物保留）"));
- assert.ok(app.textContent.includes("抜け漏れは未確定"));
+ assert.ok(cls(app,"dialogue-fact").length>=4);
+ assert.equal(cls(cls(app,"dialogue-list")[0],"dialogue-fact").length,0);
+ assert.ok(!app.walk().some(e=>e.type==="file"));
  assert.ok(cls(app,"reader-turn").every(x=>x.walk().every(e=>!e.href?.includes("&t="))));
- assert.ok(cls(app,"reader-analysis").length>=4);
+ const again=await render("?commu="+ep.id,fixtures,{storage});
+ assert.deepEqual(cls(again.app,"reader-turn-text").map(x=>x.textContent),texts);
  const pair=(await render("?view=relationships&from=misuzu&to=saki")).app;
  assert.ok(pair.textContent.includes("普段の咲季とは相性がよくない"));
  assert.ok(pair.walk().some(e=>e.href?.includes("recording=episode-1#recording-turn-000022")));
- });
-test("local transcript requires every matching source row and is reversible",async()=>{
- const {app}=await render("?commu=music-misuzu-kaisou-lullaby&recording=episode-1");
- const ep=JSON.parse(fs.readFileSync(path.join(dir,"commu/episodes/music-misuzu-kaisou-lullaby.json")));
- const data={schemaVersion:1,episodeId:ep.id,recordingId:ep.recording.id,turns:ep.recording.turns.map(t=>({...t,text:"私用テスト"+t.id}))};
- const input=app.walk().find(e=>e.type==="file");
- input.files=[{size:5000,text:async()=>JSON.stringify(data)}];
- await input.listeners.change();
- assert.ok(app.textContent.includes("私用テストturn-000002"));
- app.walk().find(e=>e.textContent==="要旨に戻す").listeners.click();
- assert.ok(!app.textContent.includes("私用テスト"));
- data.turns[3].fingerprint="invalid";await input.listeners.change();
- assert.ok(!app.textContent.includes("私用テスト"));
- assert.ok(app.textContent.includes("一致するJSON"));
 });
-
+test("several recordings form one ordered dialogue list with unique anchors",async()=>{
+ const k="commu/episodes/music-misuzu-kaisou-lullaby.json",ep=JSON.parse(fs.readFileSync(path.join(dir,k)));
+ const a=ep.recording,b=structuredClone(a);b.id="episode-2";b.label="第2話";b.turns=b.turns.slice(0,2);delete b.excerpts;
+ const textsA=a.turns.map((r,i)=>"第1の原文 "+i),textsB=["次の原文A","次の原文B"];
+ sealFixture(ep,a,textsA);sealFixture(ep,b,textsB);ep.additionalRecordings=[b];
+ const {app}=await render("?commu="+ep.id+"&recording=episode-2",{[k]:ep},{hash:"#read="+testKey.toString("base64url"),storage:new Map()});
+ assert.deepEqual(cls(app,"reader-turn-text").map(x=>x.textContent),[...textsA,...textsB]);
+ assert.equal(cls(app,"dialogue-list").length,1);
+ assert.equal(new Set(cls(app,"reader-turn").map(e=>e.id)).size,50);
+ assert.equal(cls(app,"episode-part").length,0);
+});
 test("second independent recording is routed under its actual title and profile facts cite it",async()=>{
  const {app}=await render("?commu=support-tanoshiku-nayamou&recording=episode-1");
  assert.ok(app.textContent.includes("楽しく悩もう"));
@@ -445,32 +462,17 @@ test("conflicting identities retain their place without attributing dialogue",as
  }
 });
 
-test("private work file edits only the pending row and preserves order",async()=>{
- const {app}=await render("?view=episodes");
- const panel=cls(app,"private-ocr")[0],file=panel.walk().find(e=>e.type==="file");
- const data={schemaVersion:1,candidates:[{startSec:2,speakerId:"saki",privateText:"先の行"},{startSec:4,requiresReview:true,privateText:"後の行"}],review:{rows:[{index:1,action:"pending",privateText:"後の行"}]}};
- file.files=[{size:400,text:async()=>JSON.stringify(data)}];await file.listeners.change();
- assert.equal(cls(panel,"reader-turn").length,2);
- const filter=panel.walk().find(e=>e.type==="checkbox");filter.checked=true;filter.listeners.change();
- assert.equal(cls(panel,"reader-turn").length,1);
- const card=cls(panel,"reader-turn")[0];
- card.walk().find(e=>e.tagName==="input").value="美鈴";
- card.walk().find(e=>e.tagName==="textarea").value="修正後";
- card.walk().find(e=>e.tagName==="select").value="confirm";
- card.walk().find(e=>e.tagName==="button").listeners.click();
- assert.equal(cls(panel,"reader-turn").length,0);
- filter.checked=false;filter.listeners.change();
- assert.ok(cls(panel,"reader-turn")[1].textContent.includes("修正後"));
+test("public browse and locked reader never expose an upload control or summary as dialogue",async()=>{
+ const {app:browse}=await render("?view=episodes");
+ assert.ok(!browse.walk().some(e=>e.type==="file"));
+ const {app}=await render("?commu=music-misuzu-kaisou-lullaby");
+ const ep=JSON.parse(fs.readFileSync(path.join(dir,"commu/episodes/music-misuzu-kaisou-lullaby.json")));
+ const excerpts=ep.recording.turns.flatMap(t=>ep.recording.excerpts[t.id]?[ep.recording.excerpts[t.id]]:[]);
+ assert.deepEqual(cls(app,"reader-turn-text").map(e=>e.textContent),excerpts);
+ assert.ok(!cls(app,"reader-turn-text").some(e=>e.textContent.includes("ぼんやりしている咲季との雑談")));
+ assert.ok(app.textContent.includes("未表示のセリフを要約で埋めません"));
+ assert.ok(!app.walk().some(e=>e.type==="file"));
 });
-
-test("recording opens with a readable summary and sourced dialogue excerpts",async()=>{
- const {app}=await render("?commu=music-misuzu-kaisou-lullaby&recording=episode-1");
- assert.equal(cls(app,"story-highlights").length,1);
- assert.ok(cls(app,"reader-turn-text").some(e=>e.textContent==="「『VEIL』よ。」"));
- assert.ok(cls(app,"reader-turn-text").some(e=>e.textContent.includes("どの曲？")));
- assert.ok(!app.textContent.includes("肯定の返事をする"));
-});
-
 test("recording-only source opens without a fictitious YouTube URL",async()=>{
  const catalog=JSON.parse(fs.readFileSync(path.join(dir,"commu/catalog.json"),"utf8"));
  const template=JSON.parse(fs.readFileSync(path.join(dir,"commu",catalog.episodes[0].file),"utf8"));
@@ -483,7 +485,7 @@ test("recording-only source opens without a fictitious YouTube URL",async()=>{
  const {app}=await render("?commu="+id,{"commu/catalog.json":catalog,["commu/"+meta.file]:ep});
  assert.ok(app.textContent.includes("録画のみのコミュ"));
  assert.ok(app.textContent.includes("出典：提供録画"));
- assert.equal(cls(app,"reader-turn").length,rec.turns.length);
+ assert.equal(cls(app,"reader-turn").length,0);
  assert.ok(!app.walk().some(x=>x.href?.includes("youtube.com/watch?v="+vid)));
 });
 test("Lullaby reader shows 1 of 3 and distinguishes unrecorded episodes",async()=>{
@@ -492,8 +494,7 @@ test("Lullaby reader shows 1 of 3 and distinguishes unrecorded episodes",async()
  assert.equal(bar["aria-valuenow"],"1");
  assert.equal(bar["aria-valuemax"],"3");
  assert.equal(cls(bar,"has-recording").length,1);
- assert.equal(cls(app,"episode-part").length,3);
- assert.equal(cls(app,"unavailable").length,2);
+ assert.equal(cls(app,"episode-part").length,0);
  assert.ok(app.textContent.includes("収録 1 / 3話"));
  assert.ok(app.textContent.includes("33%"));
 });

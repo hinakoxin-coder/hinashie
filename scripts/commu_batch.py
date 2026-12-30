@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 from commu_knowledge import ROOT, read
 from commu_pipeline import write
@@ -141,6 +142,21 @@ def run_queue(root, jobs, cache, apply=False, scan_fn=None, summarize_fn=summari
                 write(dest,{"schemaVersion":1,"episodeId":episode["id"],"recordingId":rec["id"],"turns":ready})
                 report["readerComplete"]=len(ready)==len(published)
                 report["readerFile"]=dest.name
+                # A complete, source-bound reader is automatically attached with
+                # the private deployment key. No browser-side JSON upload.
+                token=os.environ.get("COMMU_READER_KEY")
+                if report["readerComplete"] and token:
+                    from commu_seal import seal_file
+                    _,meta,_=source_metadata(root,vid)
+                    try:
+                        seal_file(root/meta["file"],read(dest,{}),token)
+                        report["readerSealed"]=True
+                    except (ValueError,ImportError):
+                        report["readerSealed"]=False
+                        report["readerStatus"]="seal_needs_attention"
+                else:
+                    report["readerSealed"]=False
+                    report["readerStatus"]="awaiting_private_key" if not token else "incomplete_dialogue"
             report.update(held=len(bundle.get("held",[])),reviewPending=unreviewed,excluded=excluded,cacheKey=key,scanDiagnostics=diagnostics)
             reports.append(report)
         except Exception as exc:
