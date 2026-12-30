@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Run a folder/Drive-synced recording queue using local OCR and a local model.
-The manifest explicitly maps each recording to its source video timeline.
-"""
+"""Resumable queue: authorized local/YouTube video-only input, screen OCR,
+selective review, optional loopback summarization and source-linked publication."""
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 from commu_knowledge import ROOT, read
 from commu_pipeline import write
-from commu_ingest import import_bundle, summarize, source_metadata, stable
+from commu_ingest import import_bundle, summarize, source_metadata, stable, get_people
+from commu_source import source_id, resolve, probe
+from commu_review import apply_review, template
 
 def file_digest(path):
     h=hashlib.sha256()
@@ -17,33 +19,77 @@ def file_digest(path):
     return h.hexdigest()
 
 def run_queue(root, jobs, cache, apply=False, scan_fn=None, summarize_fn=summarize):
-    custom_scan=scan_fn is not None
-    if scan_fn is None:
-        from commu_local import scan as scan_fn
     cache.mkdir(parents=True,exist_ok=True)
     reports=[]
     for job in jobs:
         vid=job.get("videoId")
         try:
-            if job.get("alignment")!="same_video_seconds":raise ValueError("Explicit source alignment required")
-            source_metadata(root,vid)
-            path=Path(job["file"]).expanduser().resolve()
-            regions=[job["dialogueRegion"],job["nameRegion"]]
-            for rect in regions:
-                if len(rect)!=4 or not (0<=rect[0]<rect[2]<=1 and 0<=rect[1]<rect[3]<=1):raise ValueError("Invalid region")
-            # No network download. Reuse completed OCR when the recording and crop are identical.
+            vid=source_id(job)
+            alignment=job.get("alignment")
+            if alignment not in ("same_video_seconds","recording_seconds"):raise ValueError("Explicit source alignment required")
+            _,meta,_=source_metadata(root,vid)
+            path=resolve(job,cache)
+            digest=file_digest(path)
+            recording=None
+            offset=job.get("offset",0)
+            if type(offset) is not int:raise ValueError("Integer offset required")
+            if alignment=="recording_seconds":
+                if offset!=0:raise ValueError("Independent recording offset must be zero")
+                duration=math.ceil(probe(path)[0])
+                recording={"id":job["recordingId"],"label":job["recordingLabel"],"durationSeconds":duration,"sourceSha256":digest}
+            elif not job.get("file"):
+                # An incomplete download cannot quietly be treated as a full source.
+                duration=probe(path)[0]
+                if abs(duration-meta["durationSeconds"])>2:raise ValueError("Source duration mismatch")
+            regions=[job.get("dialogueRegion"),job.get("nameRegion")]
+            if any(regions):
+                for rect in regions:
+                    if rect is None or len(rect)!=4 or not (0<=rect[0]<rect[2]<=1 and 0<=rect[1]<rect[3]<=1):raise ValueError("Invalid region")
+            elif job.get("seconds",0):raise ValueError("Default layout scans the full recording")
             backend=job.get("ocrBackend","rapid")
             if backend not in ("rapid","tesseract"):raise ValueError("Unknown OCR backend")
-            key=stable(file_digest(path),regions,job.get("seconds",0),"ocr-v4",backend,job.get("playerLabel"))
+            # Prior successful v4 cache retained for explicitly supplied regions.
+            key=stable(digest,regions,job.get("seconds",0),"ocr-v4",backend,job.get("playerLabel")) if all(regions) else stable(digest,"portrait-v1","ocr-v5",backend,job.get("playerLabel"))
             ocr_path=cache/(key+".ocr.json")
             if not ocr_path.exists():
-                args=(path,regions[0],job.get("seconds",0),regions[1],True)
-                write(ocr_path,scan_fn(*args) if custom_scan else scan_fn(*args,backend=backend,player_label=job.get("playerLabel")))
-            bundle_path=cache/(stable(key,vid,job["offset"],job["model"],job.get("playerLabel"))+".summary.json")
-            bundle=summarize_fn(root,read(ocr_path,{}),vid,job["model"],bundle_path,job.get("playerLabel"),job["offset"])
+                if job.get("ocrCheckpoint"):
+                    checkpoint=read(Path(job["ocrCheckpoint"]),{})
+                    if checkpoint.get("sourceSha256")!=digest or checkpoint.get("backend")!=backend or checkpoint.get("cacheKey")!=key or not isinstance(checkpoint.get("scan"),dict):
+                        raise ValueError("OCR checkpoint source/model mismatch")
+                    scan=checkpoint["scan"]
+                elif scan_fn is not None:
+                    scan=scan_fn(path,regions[0],job.get("seconds",0),regions[1],True)
+                elif all(regions):
+                    from commu_local import scan as custom_scan
+                    scan=custom_scan(path,regions[0],job.get("seconds",0),regions[1],True,backend=backend,player_label=job.get("playerLabel"))
+                else:
+                    from commu_ffmpeg import scan_report
+                    scan=scan_report(path,backend_name=backend,player_label=job.get("playerLabel"),
+                                     review_dir=cache/(key+".review-frames"),people=list(get_people(root).values()))
+                if not isinstance(scan.get("candidates"),list):raise ValueError("Invalid OCR output")
+                write(ocr_path,scan)
+            scan=read(ocr_path,{})
+            review_path=cache/(key+".review.json")
+            if not review_path.exists():write(review_path,template(scan,digest))
+            if job.get("reviewFile"):
+                review=read(Path(job["reviewFile"]),{})
+                scan=apply_review(root,scan,review,digest,job.get("playerLabel"))
+            unreviewed=sum(bool(r.get("requiresReview")) and not r.get("excluded") for r in scan["candidates"])
+            excluded=sum(bool(r.get("excluded")) for r in scan["candidates"])
+            if not job.get("model"):
+                reports.append({"videoId":vid,"status":"ocr_ready","candidates":len(scan["candidates"]),"reviewPending":unreviewed,"excluded":excluded,"cacheKey":key,"applied":False})
+                continue
+            # Review corrections must invalidate the summary, not the expensive OCR.
+            summary_key=stable(key,vid,offset,job["model"],job.get("playerLabel")) if not recording and not job.get("reviewFile") else stable(key,vid,offset,job["model"],job.get("playerLabel"),recording,scan)
+            bundle_path=cache/(summary_key+".summary.json")
+            args=(root,scan,vid,job["model"],bundle_path,job.get("playerLabel"),offset)
+            bundle=summarize_fn(*args,recording=recording) if recording else summarize_fn(*args)
             # A failed/unknown recording doesn't hold up other recordings.
+            if not bundle.get("turns"):
+                reports.append({"videoId":vid,"status":"review_needed","reviewPending":unreviewed,"held":len(bundle.get("held",[])),"cacheKey":key,"applied":False})
+                continue
             report=import_bundle(root,bundle,apply)
-            report["held"]=len(bundle.get("held",[]))
+            report.update(held=len(bundle.get("held",[])),reviewPending=unreviewed,excluded=excluded,cacheKey=key)
             reports.append(report)
         except Exception as exc:
             # No exception payload or raw text in a public job report.

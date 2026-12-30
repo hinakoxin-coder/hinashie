@@ -70,7 +70,7 @@ def source_metadata(root, vid):
 
 
 def validate_bundle(bundle, people, duration):
-    if bundle.get("schemaVersion")!=1 or bundle.get("alignment")!="same_video_seconds":
+    if bundle.get("schemaVersion")!=1 or bundle.get("alignment") not in ("same_video_seconds","recording_seconds"):
         raise ValueError("Explicit source timeline alignment is required; never reuse unrelated recording time")
     if bundle.get("contentType")!="original_summaries":raise ValueError("Raw transcript not accepted")
     turns={}; last=-1
@@ -104,6 +104,8 @@ def validate_bundle(bundle, people, duration):
 
 
 def import_bundle(root,bundle,apply=False):
+    if bundle.get("alignment")=="recording_seconds":
+        return import_recording(root,bundle,apply)
     people=get_people(root)
     catalog,meta,ep=source_metadata(root,bundle["videoId"])
     turns,facts=validate_bundle(bundle,people,meta["durationSeconds"])
@@ -145,6 +147,65 @@ def import_bundle(root,bundle,apply=False):
     return report
 
 
+def recording_metadata(bundle):
+    r=bundle.get("recording")
+    if not isinstance(r,dict) or set(r)!={"id","label","durationSeconds","sourceSha256"}:
+        raise ValueError("Explicit independent recording identity required")
+    if not isinstance(r["id"],str) or not re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,79}",r["id"]):
+        raise ValueError("Invalid recording ID")
+    if type(r["durationSeconds"]) is not int or not 0<r["durationSeconds"]<=86400:
+        raise ValueError("Invalid recording duration")
+    if not isinstance(r["sourceSha256"],str) or not re.fullmatch(r"[a-f0-9]{64}",r["sourceSha256"]):
+        raise ValueError("Recording content digest required")
+    checked_text(r["label"],100)
+    return r
+
+def import_recording(root,bundle,apply=False):
+    people=get_people(root)
+    catalog,meta,ep=source_metadata(root,bundle["videoId"])
+    r=recording_metadata(bundle)
+    turns,facts=validate_bundle(bundle,people,r["durationSeconds"])
+    prior=ep.get("recording")
+    # Legacy hand-edited recordings have no digest: never overwrite them.
+    if prior and (prior.get("id")!=r["id"] or prior.get("sourceSha256")!=r["sourceSha256"]):
+        raise ValueError("Existing recording has a different identity; preserve it")
+    if prior and (prior["durationSeconds"]!=r["durationSeconds"] or prior["label"]!=r["label"]):
+        raise ValueError("Conflicting recording metadata")
+    merged={t["id"]:t for t in (prior or {}).get("turns",[])}
+    new={}
+    for tid,t in turns.items():
+        row={**t,"scene":"会話","speakerStatus":"screen_label_candidate"}
+        row["fingerprint"]=hashlib.sha256(json.dumps(row,ensure_ascii=False,sort_keys=True).encode()).hexdigest()[:16]
+        if tid in merged and merged[tid]!=row:
+            raise ValueError("Changed observation needs explicit review; preserve cited row")
+        new[tid]=row
+        merged[tid]=row
+    recording={"schemaVersion":1,**r,"status":"screen_semantic_candidate",
+               "note":"提供録画の画面要旨。音声との一致・全発言の網羅性は未検証。YouTubeの時刻とは独立。",
+               "turns":sorted(merged.values(),key=lambda t:(t["startSec"],t["endSec"],t["id"])),"plots":(prior or {}).get("plots",[])}
+    ep["recording"]=recording
+    cast=set(meta["characterIds"])|{t["speakerId"] for t in turns.values()}|{x for t in turns.values() for x in t["targetIds"]}
+    meta["characterIds"]=sorted(cast)
+    meta["mentionedIds"]=sorted((set(meta["mentionedIds"])|{x for t in turns.values() for x in t["mentionedIds"]})-cast)
+    if not meta.get("summary"):meta["summary"]=recording["turns"][0]["summary"]
+    profiles=read(root/"profile-facts.json",{"schemaVersion":1,"entries":[]})
+    old={f["id"] for f in profiles["entries"]}
+    for f in facts:
+        item={k:v for k,v in f.items() if k!="turnIds"}
+        item["evidenceRefs"]=[{"id":f"recording:{ep['id']}:{r['id']}:{k}","fingerprint":new[k]["fingerprint"]} for k in f["turnIds"]]
+        item["id"]="recording-"+stable(item)
+        item["sourceNote"]="提供録画の画面要旨（候補）"
+        item["replaces"]=[]
+        if item["id"] not in old:profiles["entries"].append(item);old.add(item["id"])
+    report={"videoId":bundle["videoId"],"recordingId":r["id"],"turns":len(turns),"facts":len(facts),"applied":apply}
+    if apply:
+        # No YouTube observation index regeneration; no fictitious time alignment.
+        write(root/meta["file"],ep)
+        write(root/"catalog.json",catalog)
+        write(root/"profile-facts.json",profiles)
+    return report
+
+
 def local_chat(model,payload):
     # Only a loopback service, never forward private OCR to an external API.
     request=urllib.request.Request("http://127.0.0.1:11434/api/chat",data=json.dumps({
@@ -157,7 +218,7 @@ def local_chat(model,payload):
         return json.loads(json.load(response)["message"]["content"])
 
 
-def summarize(root, scan, video_id, model, output, player_label=None, offset=0, chat=local_chat):
+def summarize(root, scan, video_id, model, output, player_label=None, offset=0, chat=local_chat, recording=None):
     _,meta,_=source_metadata(root,video_id)
     people=get_people(root)
     lookup={}
@@ -166,10 +227,16 @@ def summarize(root, scan, video_id, model, output, player_label=None, offset=0, 
             lookup.setdefault(norm(alias),set()).add(p["id"])
     if player_label and "producer" in people:lookup.setdefault(norm(player_label),set()).add("producer")
     duration=meta["durationSeconds"]
+    alignment="same_video_seconds"
+    if recording is not None:
+        if offset!=0:raise ValueError("Independent recording must use its own time")
+        duration=recording_metadata({"recording":recording})["durationSeconds"]
+        alignment="recording_seconds"
     # The caller must explicitly align the recording to the source. No inference from clip length.
-    key=stable(scan,video_id,model,player_label,offset)
-    bundle=read(output,{"schemaVersion":1,"videoId":video_id,"alignment":"same_video_seconds","contentType":"original_summaries",
+    key=stable(scan,video_id,model,player_label,offset) if recording is None else stable(scan,video_id,model,player_label,offset,recording)
+    bundle=read(output,{"schemaVersion":1,"videoId":video_id,"alignment":alignment,"contentType":"original_summaries",
                         "turns":[],"facts":[],"completedBatches":[],"held":[],"inputDigest":key})
+    if recording is not None:bundle["recording"]=recording
     if bundle.get("inputDigest")!=key:raise ValueError("Output belongs to a different source/model")
     candidates=[]
     for i,r in enumerate(scan["candidates"]):

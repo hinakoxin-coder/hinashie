@@ -70,6 +70,40 @@ def ocr(sample):
         return result
     return dict(startSec=a,sampleSec=b,nameOptions=opts(name,7),bodyOptions=opts(body,6))
 
+def scan_report(video,fps=4,backend_name='rapid',player_label=None,model=None,frames=None,review_dir=None,people=None):
+    samples=scan(video,fps)
+    if frames:
+        frames.mkdir(parents=True,exist_ok=True)
+        for i,(start,end,n,b) in enumerate(samples):
+            im=Image.new('L',(b.width,n.height+b.height),255);im.paste(n);im.paste(b,(0,n.height));im.save(frames/f'{i:03d}.png')
+    os.environ.setdefault('OMP_THREAD_LIMIT','1')
+    if people is None:
+        here=Path(__file__).resolve().parent
+        db=next((p for p in (here/'characters.json',here.parent/'fukuoka-trip-deploy/commu/characters.json') if p.is_file()),None)
+        if db is None:raise FileNotFoundError('characters.json missing')
+        people=json.loads(db.read_text(encoding='utf8'))['characters']
+    if player_label:
+        for person in people:
+            if person['id']=='producer':person.setdefault('aliases',[]).append(player_label)
+    if backend_name=='rapid':
+        from commu_rapid import ScreenOCR
+        engine=ScreenOCR(model)
+        rows=[engine.row(start,end,np.asarray(n),np.asarray(b),people) for start,end,n,b in samples]
+        backend={'name':'rapid','modelSha256':engine.model_digest}
+    else:
+        with ThreadPoolExecutor(max_workers=2) as pool:rows=list(pool.map(ocr,samples))
+        reconcile(rows,people)
+        backend={'name':'tesseract'}
+    data=dict(schemaVersion=1,source='local_video',status='needs_review',privateTextIncluded=True,candidates=rows,backend=backend,
+              reviewCount=sum(bool(r.get('requiresReview')) for r in rows))
+    if review_dir:
+        review_dir.mkdir(parents=True,exist_ok=True)
+        for i,((start,end,n,b),r) in enumerate(zip(samples,rows)):
+            if not r.get('requiresReview') and r.get('speakerId'):continue
+            im=Image.new('L',(b.width,n.height+b.height),255);im.paste(n);im.paste(b,(0,n.height))
+            im.save(review_dir/f'{i:04d}-{start:.2f}s.png')
+    return data
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('video',type=Path);p.add_argument('out',type=Path)
@@ -84,37 +118,8 @@ def main():
     for dest in (a.frames,a.review_dir):
         if dest and 'fukuoka-trip-deploy' in dest.resolve().parts:p.error('Private crops must stay outside publication directory')
     if a.transcript and any(a.out.with_suffix(ext).exists() for ext in ('.txt','.csv','.json')):p.error('Transcript already exists')
-    samples=scan(a.video,a.fps)
-    print('Spans:',len(samples),flush=True)
-    if a.frames:
-        a.frames.mkdir(parents=True,exist_ok=True)
-        for i,(start,end,n,b) in enumerate(samples):
-            im=Image.new('L',(b.width,n.height+b.height),255);im.paste(n);im.paste(b,(0,n.height));im.save(a.frames/f'{i:03d}.png')
-    os.environ.setdefault('OMP_THREAD_LIMIT','1')
-    here=Path(__file__).resolve().parent
-    db=next((p for p in (here/'characters.json',here.parent/'fukuoka-trip-deploy/commu/characters.json') if p.is_file()),None)
-    if db is None:raise FileNotFoundError('characters.json missing')
-    people=json.loads(db.read_text(encoding='utf8'))['characters']
-    if a.player_label:
-        for person in people:
-            if person['id']=='producer':person.setdefault('aliases',[]).append(a.player_label)
-    if a.backend=='rapid':
-        from commu_rapid import ScreenOCR
-        engine=ScreenOCR(a.model)
-        rows=[engine.row(start,end,np.asarray(n),np.asarray(b),people) for start,end,n,b in samples]
-        backend={'name':'rapid','modelSha256':engine.model_digest}
-    else:
-        with ThreadPoolExecutor(max_workers=2) as pool:rows=list(pool.map(ocr,samples))
-        reconcile(rows,people)
-        backend={'name':'tesseract'}
-    data=dict(schemaVersion=1,source='local_video',status='needs_review',privateTextIncluded=True,candidates=rows,backend=backend,
-              reviewCount=sum(bool(r.get('requiresReview')) for r in rows))
-    if a.review_dir:
-        a.review_dir.mkdir(parents=True,exist_ok=True)
-        for i,((start,end,n,b),r) in enumerate(zip(samples,rows)):
-            if not r.get('requiresReview') and r.get('speakerId'):continue
-            im=Image.new('L',(b.width,n.height+b.height),255);im.paste(n);im.paste(b,(0,n.height))
-            im.save(a.review_dir/f'{i:04d}-{start:.2f}s.png')
+    data=scan_report(a.video,a.fps,a.backend,a.player_label,a.model,a.frames,a.review_dir)
+    rows=data['candidates']
     a.out.parent.mkdir(parents=True,exist_ok=True)
     if a.transcript:
         from commu_local import export_transcript
