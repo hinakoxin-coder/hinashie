@@ -10,7 +10,7 @@ import unicodedata
 
 
 def recognize(exe,png,mode):
-    result=subprocess.run([exe,'stdin','stdout','-l','jpn','--psm',str(mode),'tsv'],
+    result=subprocess.run([exe,'stdin','stdout','-l','jpn','--psm',str(mode),'-c','tessedit_create_tsv=1'],
                           input=png,capture_output=True,timeout=30,check=True)
     words=[]
     for line in result.stdout.decode('utf8').splitlines()[1:]:
