@@ -527,7 +527,10 @@
       "category": "歌ってみた",
       "publishedDate": "2026-12-31",
       "publishedDateSource": "youtube-video-metadata",
-      "thumbnailUrl": "https://i.ytimg.com/vi/HOnQdPPrnS0/hqdefault.jpg?sqp=-oaymwEmCKgBEF5IWvKriqkDGQgBFQAAiEIYAdgBAeIBCggYEAIYBjgBQAE=&rs=AOn4CLBmfElxtVly4Obp98VLSuLaghvp-w"
+      "thumbnailUrl": "https://i.ytimg.com/vi/HOnQdPPrnS0/hqdefault.jpg?sqp=-oaymwEmCKgBEF5IWvKriqkDGQgBFQAAiEIYAdgBAeIBCggYEAIYBjgBQAE=&rs=AOn4CLBmfElxtVly4Obp98VLSuLaghvp-w",
+      "eventCandidate": "伊藤舞音と浅見香月のおかづラジオ FIRST-BITE 2026",
+      "eventCandidateDate": "2026-03-15",
+      "eventMatchStatus": "歌唱曲との照合未確認"
     },
     {
       "id": "f328AH5lpHs",
@@ -545,7 +548,10 @@
       "category": "歌ってみた",
       "publishedDate": "2026-12-31",
       "publishedDateSource": "youtube-video-metadata",
-      "thumbnailUrl": "https://i.ytimg.com/vi/f328AH5lpHs/hqdefault.jpg?sqp=-oaymwFECKgBEF5IWvKriqkDNwgBFQAAiEIYAdgBAeIBCggYEAIYBjgBQAHwAQH4Af4OgAK4CIoCDAgAEAEYfyA6KFUwD7gC9xg=&rs=AOn4CLDRUim5PO4BrlV21E6Ij3CwyHAq8g"
+      "thumbnailUrl": "https://i.ytimg.com/vi/f328AH5lpHs/hqdefault.jpg?sqp=-oaymwFECKgBEF5IWvKriqkDNwgBFQAAiEIYAdgBAeIBCggYEAIYBjgBQAHwAQH4Af4OgAK4CIoCDAgAEAEYfyA6KFUwD7gC9xg=&rs=AOn4CLDRUim5PO4BrlV21E6Ij3CwyHAq8g",
+      "eventCandidate": "飯田ヒカルバースデーパーティ2026",
+      "eventCandidateDate": "2026-08-23",
+      "eventMatchStatus": "歌唱曲との照合未確認"
     }
   ]
 }
