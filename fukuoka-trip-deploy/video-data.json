@@ -419,7 +419,8 @@
       "availability": "listed",
       "tagSource": "manual",
       "chapters": [],
-      "category": "番組・配信"
+      "category": "番組・配信",
+      "firstSeenAt": "2026-12-30"
     },
     {
       "id": "Lyh1lb1dNCU",
@@ -433,7 +434,8 @@
       "availability": "listed",
       "tagSource": "manual",
       "chapters": [],
-      "category": "番組・配信"
+      "category": "番組・配信",
+      "firstSeenAt": "2026-12-30"
     }
   ]
 }
