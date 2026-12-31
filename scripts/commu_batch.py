@@ -12,6 +12,7 @@ from commu_pipeline import write
 from commu_ingest import import_bundle, summarize, source_metadata, stable, get_people
 from commu_source import source_id, resolve, probe, is_recording_source
 from commu_review import apply_review, template
+from commu_duplicate import possible_duplicates
 
 def file_digest(path):
     h=hashlib.sha256()
@@ -30,7 +31,7 @@ def run_queue(root, jobs, cache, apply=False, scan_fn=None, summarize_fn=summari
             alignment=job.get("alignment")
             if alignment not in ("same_video_seconds","recording_seconds"):raise ValueError("Explicit source alignment required")
             if is_recording_source(vid) and alignment!="recording_seconds":raise ValueError("Recording source requires recording alignment")
-            _,meta,_=source_metadata(root,vid)
+            _,meta,episode=source_metadata(root,vid)
             resume=job.get("resumeKey")
             if resume is not None:
                 import re
@@ -109,6 +110,13 @@ def run_queue(root, jobs, cache, apply=False, scan_fn=None, summarize_fn=summari
                          "secondaryOcr":audit.get("secondaryOcr",{}).get("status","not_run"),
                          "coverageVerified":False}
             progress={"cacheKey":key,"workFile":work.name,"ocrSaved":True,"scanDiagnostics":diagnostics}
+            if recording:
+                duplicate = [d for d in possible_duplicates(scan, recording["durationSeconds"], root)
+                             if d["episodeId"] != episode["id"]]
+                if duplicate:
+                    reports.append({"videoId":vid,"status":"possible_duplicate_hold",
+                                    "matches":duplicate,"applied":False,**progress})
+                    continue
             unreviewed=sum(bool(r.get("requiresReview")) and not r.get("excluded") for r in scan["candidates"])
             excluded=sum(bool(r.get("excluded")) for r in scan["candidates"])
             if not scan["candidates"]:
