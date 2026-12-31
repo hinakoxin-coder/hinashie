@@ -554,3 +554,13 @@ test("recorded stories have one reader even through legacy analysis routes",asyn
  assert.equal(cls(publicReader.app,"reader-turn-text").length,0);
  assert.ok(publicReader.app.textContent.includes("収録済み 48件・現在表示 0件"));
 });
+
+test("private reader recovery envelope retains old envelope and opens all rows in a new browser",async()=>{
+ const k="commu/episodes/music-misuzu-kaisou-lullaby.json",ep=JSON.parse(fs.readFileSync(path.join(dir,k)));
+ const rec=ep.recording,original=structuredClone(rec.privateDialogue);
+ const texts=rec.turns.map((r,i)=>"復旧テスト "+i);
+ sealFixture(ep,rec,texts);rec.privateDialogueAlternates=[rec.privateDialogue];rec.privateDialogue=original;
+ const {app}=await render("?commu="+ep.id,{[k]:ep},{hash:"#read="+testKey.toString("base64url"),storage:new Map()});
+ assert.deepEqual(cls(app,"reader-turn-text").map(x=>x.textContent),texts);
+ assert.deepEqual(rec.privateDialogue,original);
+});
