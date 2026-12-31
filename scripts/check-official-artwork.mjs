@@ -5,13 +5,14 @@ const raw=fs.readFileSync(file,'utf8'),start=raw.indexOf('{'),end=raw.lastIndexO
 const data=JSON.parse(raw.slice(start,end));
 const norm=s=>String(s||'').normalize('NFKC').replace(/\s+/g,'').toLowerCase();
 const missing=new Map(data.songs.filter(x=>!x.image).map(x=>[norm(x.title),x]));
+const results=[],matched=new Map();
 // Search the Apple Music catalog directly by song title rather than relying on artist-page links.
 // Only accept an exact track title and a Gakuen Idolmaster artist association.
 for(const song of missing.values()){
  try{
   const url='https://itunes.apple.com/search?'+new URLSearchParams({term:song.title+' 学園アイドルマスター',country:'jp',media:'music',entity:'song',limit:'100'});
   const response=await fetch(url,{headers:{'User-Agent':'HinaShieArtworkSync/1.0'}});
-  if(!response.ok())continue;
+  if(!response.ok)continue;
   const body=await response.json();
   const hits=(body.results||[]).filter(x=>norm(x.trackName)===norm(song.title)&&/初星学園|学園アイドルマスター|藤田ことね|月村手毬|花海|紫雲|倉本|十王|秦谷|雨夜|篠澤|葛城|有村|氷渡/.test([x.artistName,x.collectionArtistName].join(' ')));
   const covers=[...new Set(hits.map(x=>x.artworkUrl100).filter(Boolean))];
@@ -23,7 +24,6 @@ for(const song of missing.values()){
 }
 const browser=await chromium.launch({headless:true});
 const page=await browser.newPage();
-const results=[],matched=new Map();
 const sources=[{name:'AWA',url:'https://s.awa.fm/artist/5987af9b5380a3c8f114',pattern:'/album/'},{name:'Official',url:'https://gakuen-label.idolmaster-official.jp/discography',pattern:'/discography/'}];
 try{
  for(const source of sources){
