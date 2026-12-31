@@ -391,7 +391,7 @@ test("Lullaby profile data are atomic, sourced, filterable; no stale seed or gue
  const mf=cls(misuzu,"profile-filter")[0];mf.value="-RXnJy-lTLQ";mf.listeners.change();
  const m=cls(misuzu,"profile-fact");
  assert.ok(m.some(f=>f.textContent.includes("戸惑い")&&f.textContent.includes("考察候補")));
- assert.ok(m.some(f=>f.textContent.includes("愁佳先輩")&&f.walk().some(e=>e.href==="https://www.youtube.com/watch?v=-RXnJy-lTLQ&t=273s")));
+ assert.ok(m.some(f=>f.textContent.includes("愁佳先輩")&&cls(f,"profile-source").some(e=>e.href==="story-lab.html?commu=music-misuzu-kaisou-lullaby")&&cls(f,"profile-video-source").some(e=>e.href==="https://www.youtube.com/watch?v=-RXnJy-lTLQ&t=273s")));
  const profile=JSON.parse(fs.readFileSync(path.join(dir,"commu","profile-facts.json")));
  profile.entries.find(f=>f.id==="saki-veil-bedtime").evidenceRefs[0].fingerprint="stale";
  const {app:stale}=await render("?character=saki",{"commu/profile-facts.json":profile});
@@ -430,6 +430,7 @@ test("unlocked reader shows only exact dialogue, separate analysis and persisten
  const app=opened.app;
  assert.deepEqual(cls(app,"reader-turn-text").map(x=>x.textContent),texts);
  assert.equal(cls(app,"reader-turn").length,48);
+ assert.equal(cls(app,"dialogue-nav").length,0);
  // Shared speaker gradients use distinct palette tokens without altering dialogue text.
  const lines=cls(app,"reader-turn");
  assert.ok(lines.every(e=>typeof e.style==="string"&&e.style.includes("--member-end:")));
@@ -472,7 +473,10 @@ test("several recordings form one ordered dialogue list with unique anchors",asy
  assert.equal(cls(app,"episode-part").length,0);
 });
 test("second independent recording is routed under its actual title and profile facts cite it",async()=>{
- const {app}=await render("?commu=support-tanoshiku-nayamou&recording=episode-1");
+ const keyPath="commu/episodes/support-tanoshiku-nayamou.json",ep=JSON.parse(fs.readFileSync(path.join(dir,keyPath)));
+ const texts=ep.recording.turns.map((t,i)=>"画面原文テスト "+i);sealFixture(ep,ep.recording,texts);
+ const {app}=await render("?commu=support-tanoshiku-nayamou&recording=episode-1",{[keyPath]:ep},{hash:"#read="+testKey.toString("base64url")});
+ assert.deepEqual(cls(app,"reader-turn-text").map(e=>e.textContent),texts);
  assert.ok(app.textContent.includes("楽しく悩もう"));
  assert.ok(app.textContent.includes("湯葉鍋"));
  assert.ok(app.textContent.includes("花海ファーム"));
@@ -495,12 +499,11 @@ test("public browse and locked reader never expose an upload control or summary 
  assert.ok(!browse.walk().some(e=>e.type==="file"));
  const {app}=await render("?commu=music-misuzu-kaisou-lullaby");
  const ep=JSON.parse(fs.readFileSync(path.join(dir,"commu/episodes/music-misuzu-kaisou-lullaby.json")));
- const excerpts=ep.recording.turns.flatMap(t=>ep.recording.excerpts[t.id]?[ep.recording.excerpts[t.id]]:[]);
- assert.deepEqual(cls(app,"reader-turn-text").map(e=>e.textContent),excerpts);
+ assert.equal(cls(app,"reader-turn-text").length,0);
+ assert.equal(cls(app,"dialogue-point").length,0);
  assert.ok(!cls(app,"reader-turn-text").some(e=>e.textContent.includes("ぼんやりしている咲季との雑談")));
- assert.ok(app.textContent.includes("未表示のセリフを要約で埋めません"));
- assert.ok(app.textContent.includes("収録済み 48件・現在表示 5件"));
- assert.equal(cls(app,"reader-counter")[0].textContent,"5 / 48件");
+ assert.ok(app.textContent.includes("収録済み 48件・現在表示 0件"));
+ assert.ok(app.textContent.includes("セリフをすべて表示"));
  assert.ok(!app.walk().some(e=>e.type==="file"));
 });
 test("recording-only source opens without a fictitious YouTube URL",async()=>{
@@ -548,6 +551,6 @@ test("recorded stories have one reader even through legacy analysis routes",asyn
  assert.equal(cards.length,1);assert.equal(cards[0].href,"story-lab.html?commu="+ep.id);
  assert.ok(cards[0].textContent.includes("セリフ収録"));
  const publicReader=await render("?draft=-RXnJy-lTLQ",fixtures);
- assert.equal(cls(publicReader.app,"reader-turn-text").length,5);
- assert.ok(publicReader.app.textContent.includes("収録済み 48件・現在表示 5件"));
+ assert.equal(cls(publicReader.app,"reader-turn-text").length,0);
+ assert.ok(publicReader.app.textContent.includes("収録済み 48件・現在表示 0件"));
 });
