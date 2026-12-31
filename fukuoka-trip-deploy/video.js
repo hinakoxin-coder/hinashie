@@ -64,7 +64,7 @@ function renderFilters(){
  const options=[{label:"すべて",kind:"all",value:""},...special.filter(c=>present.has(c)).map(c=>({label:c,kind:"category",value:c})),...genres.map(g=>({label:g==="特典・おまけ"?"特典・おまけ":g,kind:"genre",value:g}))];
  for(const o of options){const b=el("button","catalog-category-chip",o.label);b.type="button";const on=o.kind==="all"?!category&&!selected.genre.size:o.kind==="category"?category===o.value:selected.genre.has(o.value);b.setAttribute("aria-pressed",String(on));b.onclick=()=>{category="";selected.genre.clear();if(o.kind==="category")category=o.value;if(o.kind==="genre")selected.genre.add(o.value);render();};strip.append(b);}strip.scrollLeft=old;
 }
-function matchQuery(v,q){const terms=norm(q).trim().split(/\s+/).map(t=>t.replace(/^#/,"")).filter(Boolean);const fields=[v.title,v.description,...v.cast,v.program,v.genre,categoryFor(v),v.publishedDate,v.publishedDate?.replaceAll("-","/"),v.eventDate,v.eventDate?.replaceAll("-","/"),...(v.chapters||[]).map(c=>c.title)];return terms.every(t=>norm(fields.join(" ")).includes(t));}
+function matchQuery(v,q){const terms=norm(q).trim().split(/\s+/).map(t=>t.replace(/^#/,"")).filter(Boolean);const fields=[v.title,v.description,...v.cast,v.program,v.genre,categoryFor(v),v.publishedDate,v.publishedDate?.replaceAll("-","/"),v.eventDate,v.eventDate?.replaceAll("-","/"),v.firstSeenAt,v.firstSeenAt?.replaceAll("-","/"),...(v.chapters||[]).map(c=>c.title)];return terms.every(t=>norm(fields.join(" ")).includes(t));}
 function applySearch(q){q=q.trim();library="home";activeList=null;resetFilters();appliedQuery=q;search.value=q;if(q)rememberSearch();search.blur();setSearch(false);closeWatch(false);render();window.scrollTo({top:0,behavior:"auto"});}
 function runSearch(q){applySearch(q);}
 function renderSearch(){
@@ -73,6 +73,7 @@ function renderSearch(){
  for(const type of Object.keys(types)){const names=[...new Set(videos.flatMap(v=>vals(v,type)))].filter(name=>!q||norm(name).includes(norm(q).replace(/^#/,"")));if(!names.length)continue;const sec=el("section","video-search-suggest");sec.append(el("h3","",types[type]));const row=el("div","ed-categories");for(const name of names){const b=el("button","video-search-tag","#"+name);b.type="button";b.onclick=()=>runSearch("#"+name);row.append(b);}sec.append(row);suggest.append(sec);}$("searchCount").textContent=q?videos.filter(v=>matchQuery(v,q)).length+" 件の動画が見つかりました":"";
 }
 function displayDate(v){const raw=v.publishedDate||v.publishedAt;if(raw){const day=v.publishedDate||new Date(raw).toLocaleDateString("sv-SE",{timeZone:"Asia/Tokyo"});const date=el("time","catalog-video-date","投稿日 "+day.replaceAll("-","/"));date.dateTime=day;return date;}const age=v.observedUploadAge;return el("span","catalog-video-date",age?.label?"投稿日 "+age.label+"（確認時）":"投稿日未確認");}
+function registeredDate(v){if(!v.firstSeenAt)return null;const day=String(v.firstSeenAt).slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(day))return null;const date=el("time","catalog-video-date","登録日 "+day.replaceAll("-","/"));date.dateTime=day;return date;}
 function eventDate(v){return v.eventDate?el("span","catalog-video-date","配信日 "+v.eventDate.replaceAll("-","/")):null;}
 function filtered(){return sortRecent(videos.filter(v=>(library==="home"||library==="favorites"&&personal.favorites.includes(v.id)||library==="lists"&&personal.lists.some(l=>l.id===activeList&&l.ids.includes(v.id)))&&(!unwatchedOnly||!watched.has(v.id))&&matchQuery(v,appliedQuery)&&(!category||categoryFor(v)===category)&&Object.keys(types).every(type=>!selected[type].size||vals(v,type).some(val=>selected[type].has(val)))));}
 function makeThumb(v,compact=false){
@@ -97,7 +98,7 @@ function card(v,compact=false){
  const body=el("div","catalog-card-body");
  const title=el("button","catalog-video-title",v.title);title.type="button";title.onclick=()=>openVideo(v,true,0,compact);
  body.append(title);
- const program=el("button","catalog-program-label",getProgram(v)?.short||v.program);program.type="button";program.onclick=()=>addTag("program",v.program);body.append(program);body.append(displayDate(v));const event=eventDate(v);if(event)body.append(event);
+ const program=el("button","catalog-program-label",getProgram(v)?.short||v.program);program.type="button";program.onclick=()=>addTag("program",v.program);body.append(program);body.append(displayDate(v));const registered=registeredDate(v);if(registered)body.append(registered);const event=eventDate(v);if(event)body.append(event);
  const tags=el("div","catalog-card-tags");for(const name of v.cast){const b=el("button","catalog-mini-tag",name);b.type="button";b.onclick=()=>addTag("cast",name);tags.append(b);}if(v.genre){const b=el("button","catalog-mini-tag catalog-genre",v.genre);b.type="button";b.onclick=()=>addTag("genre",v.genre);tags.append(b);}
  if(v.availability==="unavailable")tags.append(el("span","news-tag","再生可否未確認"));body.append(tags,actions(v));article.append(makeThumb(v,compact),body);return article;
 }
@@ -119,7 +120,7 @@ function related(v){const index=queue.findIndex(x=>x.id===v.id);return index<0?[
 function openVideo(v,auto=true,start=0,preserveQueue=false){
  if(!preserveQueue){queue=filtered();if(!queue.some(x=>x.id===v.id))queue=sortRecent(videos);}
  current=v;watch.hidden=false;browse.hidden=true;$("videoTitle").textContent=v.title;player.title=v.title;
- const date=$("watchDate");date.replaceChildren(displayDate(v));const event=eventDate(v);if(event)date.append(event);
+ const date=$("watchDate");date.replaceChildren(displayDate(v));const registered=registeredDate(v);if(registered)date.append(registered);const event=eventDate(v);if(event)date.append(event);
  $("watchActions").replaceChildren(actions(v));
  const index=queue.findIndex(x=>x.id===v.id);$("watchPosition").textContent=(index+1)+" / "+queue.length;$("watchPrev").disabled=index<=0;$("watchNext").disabled=index<0||index>=queue.length-1;
  notice("");if(yt&&ytReady){if(auto)yt.loadVideoById({videoId:v.id,startSeconds:start});else yt.cueVideoById({videoId:v.id,startSeconds:start});}else{resetPlayer();player.title=v.title;const url=new URL("https://www.youtube-nocookie.com/embed/"+v.id);url.searchParams.set("enablejsapi","1");url.searchParams.set("origin",location.origin);url.searchParams.set("playsinline","1");if(auto)url.searchParams.set("autoplay","1");if(start)url.searchParams.set("start",String(start));player.src=url;bindPlayer();}
