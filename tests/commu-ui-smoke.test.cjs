@@ -485,6 +485,8 @@ test("public browse and locked reader never expose an upload control or summary 
  assert.deepEqual(cls(app,"reader-turn-text").map(e=>e.textContent),excerpts);
  assert.ok(!cls(app,"reader-turn-text").some(e=>e.textContent.includes("ぼんやりしている咲季との雑談")));
  assert.ok(app.textContent.includes("未表示のセリフを要約で埋めません"));
+ assert.ok(app.textContent.includes("収録済み 48件・現在表示 5件"));
+ assert.equal(cls(app,"reader-counter")[0].textContent,"5 / 48件");
  assert.ok(!app.walk().some(e=>e.type==="file"));
 });
 test("recording-only source opens without a fictitious YouTube URL",async()=>{

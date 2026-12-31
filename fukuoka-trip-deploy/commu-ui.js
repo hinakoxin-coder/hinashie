@@ -88,9 +88,11 @@
         if(data.episodeId!==ep.id||data.recordingId!==rec.id||data.turns.length!==rec.turns.length||
           !data.turns.every((t,i)=>t.id===rec.turns[i].id&&t.fingerprint===rec.turns[i].fingerprint&&t.speakerId===rec.turns[i].speakerId&&typeof t.text==="string"&&t.text.trim()))throw Error();
         dialogueKeys.set(id,token);storyKey=token;
-        try{localStorage.setItem(STORY_KEY_SLOT,token);}catch{}
-        try{sessionStorage.setItem(slot,token);}catch{}
-        if(incoming&&window.history)history.replaceState(history.state,"",location.pathname+location.search);
+        let stored=false;
+        try{localStorage.setItem(STORY_KEY_SLOT,token);stored=localStorage.getItem(STORY_KEY_SLOT)===token;}catch{}
+        try{sessionStorage.setItem(slot,token);stored=stored||sessionStorage.getItem(slot)===token;}catch{}
+        // Do not discard the only copy of the access token when browser storage is blocked.
+        if(incoming&&stored&&window.history)try{history.replaceState(history.state,"",location.pathname+location.search);}catch{}
         return data;
       }catch{}
     }
@@ -116,12 +118,13 @@
     const recordings=M.recordingList(ep).sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}));
     // Source rows remain available for citations, but their summaries never enter
     // the dialogue list. Only decrypted screen text or explicitly saved excerpts.
-    const allRows=[],dialogue=[],points=[],unlockedIds=new Set();
+    const allRows=[],dialogue=[],points=[],unlockedIds=new Set();let unlockFailed=false;
     for(const rec of recordings){
       const rows=M.recordingRows(ep,item,people,rec.id);
       points.push(...M.recordingPoints(ep,item,people,rec.id));
       const opened=await unlockDialogue(ep,rec);
       if(opened?.turns)unlockedIds.add(rec.id);
+      if(opened?.error)unlockFailed=true;
       rows.forEach((r,i)=>{
         allRows.push(r);
         const raw=opened?.turns?.[i]?.text;
@@ -193,11 +196,15 @@
       const content=shown.flatMap(r=>[showLine(r),...(at.get(r.id)||[]).map(pointCard)]);
       list.replaceChildren(...(content.length?content:[empty(dialogue.length?"該当するセリフがありません。":"表示できるセリフはまだありません。")]));
       unavailable.replaceChildren(...(held.length?[$("h2","","原文未表示の考察"),...held.map(pointCard)]:[]));
-      count.textContent=shown.length+" / "+dialogue.length+"件";
+      count.textContent=shown.length+" / "+(full?dialogue.length:allRows.length)+"件";
     };
     search.placeholder="セリフ・人物・考察テーマを検索";search.setAttribute("aria-label","セリフ・考察検索");
     search.addEventListener("input",paint);paint();
-    const notice=full?note("画面セリフと考察を区別して表示。※は判読保留。音声との一致・抜け漏れは未確定。"):note("原文の閲覧用リンクでセリフを表示できます。ここでは取得済みの抜粋のみを表示し、未表示のセリフを要約で埋めません。");
+    const protectedRows=recordings.filter(r=>r.privateDialogue&&!unlockedIds.has(r.id)).reduce((n,r)=>n+r.turns.length,0);
+    const notice=full?note("画面セリフと考察を区別して表示。※は判読保留。音声との一致・抜け漏れは未確定。"):protectedRows?add($("div","dialogue-access-notice"),
+      $("strong","","収録済み "+allRows.length+"件・現在表示 "+dialogue.length+"件"),
+      para(unlockFailed?"原文の閲覧権限を確認できませんでした。保存済みの専用閲覧リンクを開き直してください。":"原文データは保存されています。専用閲覧リンクを開くと収録済みのセリフを表示できます。"),
+      note("未表示のセリフを要約で埋めません。")):note("原文はまだ登録されていません。未表示のセリフを要約で埋めません。");
     const body=add(Object.assign($("section","dialogue-section"),{id:"dialogue-list"}),$("h2","",full?"セリフ・考察ポイント":"セリフ（抜粋）・考察ポイント"),notice,
       add($("div","reader-toolbar"),search,count),list,unavailable,points.length?null:note("考察ポイントは整理中です。"));
     add(app,nav("episodes"),header,body);

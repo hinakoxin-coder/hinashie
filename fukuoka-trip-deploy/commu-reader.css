@@ -313,3 +313,5 @@
 .point-unavailable:empty{display:none}.point-unavailable .dialogue-point{margin-left:0;margin-right:0}
 .dialogue-point:target{outline:2px solid #e08d61;outline-offset:2px}
 @media(max-width:760px){.dialogue-point{margin:10px 9px 16px 17px;padding:13px 12px}.point-title{font-size:16px}.point-body{font-size:14px}}
+
+.dialogue-access-notice{display:grid;gap:5px;padding:14px 16px;border:1px solid #efc8ad;border-radius:12px;background:#fff7ee;color:#75431f}.dialogue-access-notice p{margin:0}.dialogue-access-notice strong{font-size:15px}
