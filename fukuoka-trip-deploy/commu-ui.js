@@ -83,7 +83,11 @@
     for(const token of new Set(tokens.filter(Boolean))){
       try{
         const key=await crypto.subtle.importKey("raw",bytes(token),"AES-GCM",false,["decrypt"]);
-        const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes(rec.privateDialogue.iv),additionalData:new TextEncoder().encode(id)},key,bytes(rec.privateDialogue.data));
+        let plain=null;
+        for(const envelope of [rec.privateDialogue,...(rec.privateDialogueAlternates||[])]){
+          try{plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes(envelope.iv),additionalData:new TextEncoder().encode(id)},key,bytes(envelope.data));break;}catch{}
+        }
+        if(!plain)throw Error();
         const data=JSON.parse(new TextDecoder().decode(plain));
         if(data.episodeId!==ep.id||data.recordingId!==rec.id||data.turns.length!==rec.turns.length||
           !data.turns.every((t,i)=>t.id===rec.turns[i].id&&t.fingerprint===rec.turns[i].fingerprint&&t.speakerId===rec.turns[i].speakerId&&typeof t.text==="string"&&t.text.trim()))throw Error();
@@ -92,7 +96,10 @@
         try{localStorage.setItem(STORY_KEY_SLOT,token);stored=localStorage.getItem(STORY_KEY_SLOT)===token;}catch{}
         try{sessionStorage.setItem(slot,token);stored=stored||sessionStorage.getItem(slot)===token;}catch{}
         // Do not discard the only copy of the access token when browser storage is blocked.
-        if(incoming&&stored&&window.history)try{history.replaceState(history.state,"",location.pathname+location.search);}catch{}
+        // Keep the incoming private link bookmarkable. App-internal browsers may
+        // isolate or clear their storage; the fragment lets its owner reopen it.
+        // It is not propagated to unrelated external links.
+
         return data;
       }catch{}
     }
@@ -199,7 +206,7 @@
     const protectedRows=recordings.filter(r=>r.privateDialogue&&!unlockedIds.has(r.id)).reduce((n,r)=>n+r.turns.length,0);
     const notice=full?note("画面セリフと考察を区別して表示。※は判読保留。音声との一致・抜け漏れは未確定。"):protectedRows?add($("div","dialogue-access-notice"),
       $("strong","","収録済み "+allRows.length+"件・現在表示 "+dialogue.length+"件"),
-      para(unlockFailed?"原文の閲覧権限を確認できませんでした。保存済みの専用閲覧リンクを開き直してください。":"原文データは保存されています。専用閲覧リンクを開くと収録済みのセリフをすべて表示できます。")):note("セリフ原文はまだ登録されていません。");
+      para(unlockFailed?"原文の閲覧権限を確認できませんでした。保存済みの専用閲覧リンクを開き直してください。":"原文データは保存されています。Xなどのアプリ内ブラウザーでは閲覧状態が引き継がれない場合があります。保存済みの専用閲覧リンクを開くと収録済みのセリフをすべて表示できます。")):note("セリフ原文はまだ登録されていません。");
     const body=add(Object.assign($("section","dialogue-section"),{id:"dialogue-list"}),$("h2","","セリフ・考察ポイント"),notice,
       dialogue.length?add($("div","reader-toolbar"),search,count):null,dialogue.length?list:null,dialogue.length&&!points.length?note("考察ポイントは整理中です。"):null);
     add(app,nav("episodes"),header,body);
@@ -1129,3 +1136,4 @@
   }
   main().catch(error=>{app.replaceChildren(hero("ストーリー研究室","データを読み込めませんでした。"),para(error.message,"commu-error"),link("一覧を再読み込み","story-lab.html"));});
 })();
+
