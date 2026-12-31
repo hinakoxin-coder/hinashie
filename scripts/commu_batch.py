@@ -69,6 +69,11 @@ def run_queue(root, jobs, cache, apply=False, scan_fn=None, summarize_fn=summari
             # Prior successful v4 cache retained for explicitly supplied regions.
             key=stable(digest,regions,job.get("seconds",0),"ocr-v4",backend,job.get("playerLabel")) if all(regions) else stable(digest,"portrait-v1","ocr-v5",backend,job.get("playerLabel"))
             if start or end is not None:key=stable(key,start,end)
+            chunk_seconds=job.get("chunkSeconds")
+            if chunk_seconds is not None:
+                if start or end is not None or any(regions) or scan_fn is not None:
+                    raise ValueError("Chunk mode requires default full recording layout")
+                key=stable(key,"chunks-v1",chunk_seconds,job.get("chunkOverlap",4))
             ocr_path=cache/(key+".ocr.json")
             binding={"videoId":vid,"alignment":alignment,"offset":offset,"sourceSha256":digest,"recording":recording}
             if resume and (key!=resume or not ocr_path.is_file() or any(saved.get(k)!=v for k,v in binding.items()) or file_digest(ocr_path)!=saved.get("ocrSha256")):
@@ -79,6 +84,16 @@ def run_queue(root, jobs, cache, apply=False, scan_fn=None, summarize_fn=summari
                     if checkpoint.get("sourceSha256")!=digest or checkpoint.get("backend")!=backend or checkpoint.get("cacheKey")!=key or not isinstance(checkpoint.get("scan"),dict):
                         raise ValueError("OCR checkpoint source/model mismatch")
                     scan=checkpoint["scan"]
+                elif chunk_seconds is not None:
+                    from commu_chunks import scan_in_chunks
+                    scan=scan_in_chunks(path,cache/(key+".chunks"),source_sha256=digest,
+                        duration=probe(path)[0],backend=backend,player_label=job.get("playerLabel"),
+                        people=list(get_people(root).values()),chunk_seconds=chunk_seconds,
+                        overlap=job.get("chunkOverlap",4),max_chunks=job.get("maxChunksPerRun",2))
+                    if scan["status"]=="chunk_pending":
+                        reports.append({"videoId":vid,"status":"chunk_pending","cacheKey":key,
+                                        "chunkProgress":scan["progress"],"applied":False})
+                        continue
                 elif scan_fn is not None:
                     scan=scan_fn(path,regions[0],job.get("seconds",0),regions[1],True)
                 elif all(regions):
