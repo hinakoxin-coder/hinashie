@@ -136,7 +136,7 @@
     const progress=M.partProgress(item,ep);
     const rowOrder=new Map(allRows.map((r,i)=>[r.id,i]));
     points.sort((a,b)=>rowOrder.get(a.refs.at(-1).id)-rowOrder.get(b.refs.at(-1).id));
-    const header=add($("header","reader-header dialogue-header"),commuBack(item.sourceVideoId,item.category),
+    const header=add(tint($("header","reader-header dialogue-header"),item.characterIds[0]),commuBack(item.sourceVideoId,item.category),
       $("h1","reader-title",item.title),meta(badge(categoryName(item.category)),badge(full?"画面セリフ":"セリフ抜粋・未表示","partial"),
         ep.source.kind==="recording"?note("出典：提供録画"):link("元動画 ↗",M.videoUrl(item.sourceVideoId),"commu-source-link",true)),
       episodeProgress(progress,ep.id,null,true),
@@ -145,7 +145,7 @@
     const search=$("input","commu-search reader-search");search.type="search";search.placeholder="セリフ・人物を検索";search.setAttribute("aria-label","セリフ検索");
     search.value=window.history?.state?.shelf?.query||"";remember=()=>({query:search.value});
     const count=$("span","reader-counter"),list=$("div","reader-scene dialogue-list");
-    const renderLine=r=>add(Object.assign($("article","reader-turn commu-evidence"),{id:r.anchor}),
+    const renderLine=r=>add(tint(Object.assign($("article","reader-turn commu-evidence"),{id:r.anchor}),r.speakerId),
       add($("div","reader-time"),$("span","commu-timestamp",M.time(r.startSec))),
       add($("div","reader-turn-body"),add($("div","reader-speaker"),speakerChip(r.speakerId,r.speakerName),
         r.excerpt?badge("抜粋","partial"):null,r.level==="high"?badge("話者・判読保留","partial"):null),
@@ -156,7 +156,7 @@
       const first=p.refs[0],last=p.refs.at(-1);
       const available=p.refs.filter(r=>visibleIds.has(r.id));
       const range=M.time(first.startSec)+" – "+M.time(last.endSec);
-      const chips=p.facets.map(f=>add(link("",M.characterUrl(f.characterId),"point-facet"),$("strong","",name(f.characterId)),
+      const chips=p.facets.map(f=>add(tint(link("",M.characterUrl(f.characterId),"point-facet"),f.characterId),$("strong","",name(f.characterId)),
         $("span","",M.profileSections.find(s=>s.id===f.section)?.label+" / "+f.label)));
       return add(Object.assign($("aside","dialogue-point"),{id:p.anchor}),
         add($("div","point-heading"),$("span","point-label","POINT"),$("span","point-basis",p.basis==="interpretation"?"考察":p.basis==="observed"?"描写から分かること":"発言から分かること")),
@@ -288,7 +288,7 @@
       r.scene?note(r.scene):null,e.storyTime||e.location?note([e.storyTime,e.location].filter(Boolean).join(" ／ ")):null,
       r.mentionedIds?.length?note("言及: "+r.mentionedIds.map(name).join("、")):e.mentioned?note("言及: "+e.mentioned):null,
       !curated?wording(e):null);
-    return add(Object.assign($("article","reader-turn commu-evidence"),{id:r.anchor}),
+    return add(tint(Object.assign($("article","reader-turn commu-evidence"),{id:r.anchor}),r.speakerId),
       add($("div","reader-time"),r.sourceTimeline?$("span","commu-timestamp",M.time(r.startSec)):link(M.time(r.startSec),M.videoUrl(videoId,r.startSec),"commu-timestamp",true)),
       add($("div","reader-turn-body"),add($("div","reader-speaker"),who,badge("要約"),!r.sourceTimeline&&r.targetIds?.length?add($("span","reader-recipient"),$("span","","→"),...r.targetIds.map(personChip)):e.target?note("→ "+e.target):null,r.level==="high"?badge("確認待ち","partial"):null),
         para(r.text,"reader-observation-text"),r.sourceTimeline?null:detail));
@@ -516,10 +516,10 @@
     }else el.append($("span","",p?.name.slice(0,1)??"？"));
     return el;
   };
-  const personChip=id=>add(link("",M.characterUrl(id),"commu-person-chip"),charIcon(id),$("span","",name(id)));
+  const personChip=id=>add(tint(link("",M.characterUrl(id),"commu-person-chip"),id),charIcon(id),$("span","",name(id)));
   const speakerChip=(id,label)=>{
     if(!personMap.has(id)&&label){const matches=people.characters.filter(c=>[c.name,...c.aliases].some(n=>M.normalize(n)===M.normalize(label)));if(matches.length===1)id=matches[0].id;}
-    return personMap.has(id)?personChip(id):add($("span","commu-person-chip"),charIcon(id),$("span","",label||"話者未確認"));
+    return personMap.has(id)?personChip(id):add(tint($("span","commu-person-chip"),id),charIcon(id),$("span","",label||"話者未確認"));
   };
   const categoryMeta={hatsuboshi:["初星","学校生活・メインストーリー"],affection:["親愛度","アイドルとPの物語"],event:["イベント","季節・公演・特別企画"],music:["楽曲","新曲制作や楽曲の背景"],support:["サポート","日常・仲間との交流"],unknown:["分類保留","出典やコミュ種別が未確定"]};
   const jacketKey=t=>M.normalize(t).replace(/[「」『』]/g,"");
@@ -530,9 +530,21 @@
     const img=$("img",cls);img.alt="";img.loading=cls==="tile-art"?"eager":"lazy";
     img.addEventListener("error",()=>{img.parentElement?.classList.remove("with-cover");img.remove();});img.src=src;return img;
   }
+  // Presentation-only palette. Existing member colors are reused where present;
+  // complementary tones and missing colors are UI choices, not character facts.
+  const memberPalette={
+    saki:["#ef526a","#ff92b2"],temari:["#159dc9","#6adddb"],kotone:["#dab33b","#fce48d"],
+    misuzu:["#8e76cd","#b8b9f6"],hiro:["#43badd","#a0d9f4"],rinami:["#e28ca9","#f4b9d1"],
+    lilja:["#a5badb","#d5c8f4"],sumika:["#55bda0","#bcdf9d"],china:["#d2a563","#f4d6a4"],
+    ume:["#dd747f","#f4b5a2"],mao:["#a77bc8","#d9b7e9"],sena:["#97b3d4","#d2e2f2"],
+    tsubame:["#9569dd","#cec2f1"],kanae:["#91aaba","#c8e2dd"],rinwa:["#dc8ca9","#f2b3c7"],
+    yu:["#7296ba","#b6d5eb"],producer:["#8a98ae","#ccd5e1"],shuka:["#88a4c6","#bfcae9"]
+  };
   function tint(el,id){
-    const color=window.IDOL_ICON_DATA?.[name(id)]?.color;
-    if(/^#[a-f0-9]{6}$/i.test(color))el.setAttribute("style","--member:"+color);
+    const own=window.IDOL_ICON_DATA?.[name(id)]?.color;
+    const fallback=memberPalette[id]||["#929bad","#ced6e2"];
+    const color=id==="temari"?fallback[0]:/^#[a-f0-9]{6}$/i.test(own)?own:fallback[0];
+    el.setAttribute("style","--member:"+color+";--member-end:"+fallback[1]);
     return el;
   }
   function nav(current){

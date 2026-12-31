@@ -422,6 +422,12 @@ test("unlocked reader shows only exact dialogue, separate analysis and persisten
  const app=opened.app;
  assert.deepEqual(cls(app,"reader-turn-text").map(x=>x.textContent),texts);
  assert.equal(cls(app,"reader-turn").length,48);
+ // Shared speaker gradients use distinct palette tokens without altering dialogue text.
+ const lines=cls(app,"reader-turn");
+ assert.ok(lines.every(e=>typeof e.style==="string"&&e.style.includes("--member-end:")));
+ assert.ok(new Set(lines.map(e=>e.style)).size>=3);
+ assert.ok(cls(app,"dialogue-header")[0].style.includes("--member:#8e76cd"));
+
  const list=cls(app,"dialogue-list")[0],points=cls(list,"dialogue-point");
  assert.equal(points.length,5);
  for(const p of ep.recording.commentaryPoints){
