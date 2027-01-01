@@ -1738,6 +1738,14 @@
         "url": "https://nicochannel.jp/okazuradio/articles/news/ard7Cm5bV6pNrxNQwdP6Hosc",
         "status": "partial",
         "reason": "3食目は伊藤舞音・浅見香月のみ。特典会付き券あり。／各受付の追加枠・未確認日程は継続確認"
+      },
+      {
+        "eventId": "gkmas-round1-vol2-20261201",
+        "date": "2026-12-01",
+        "title": "学園アイドルマスター×ROUND1 vol.2 コラボキャンペーン",
+        "url": "https://www.round1.co.jp/collaboration/gakuenidolmaster/index.html",
+        "status": "pending",
+        "reason": "コラボルーム・その他の受付枠を確認"
       }
     ],
     "roundsMissingDates": [
@@ -2108,6 +2116,178 @@
     ],
     "pending": [
       "追加受付の有無・札幌抽選締切時刻・朗読劇実販売終了日・残りキャストの全検索"
+    ]
+  },
+  "dailyFollowup20270101": {
+    "checkedOn": "2027-01-01",
+    "scope": "朝の未完了実行の補完。全16名の個別Web検索（氏名＋イベント出演・ラジオゲスト、過去7日指定）を実施。Google通常画面24時間、X直接、各結果全件の公式照合、機械巡回候補全件は未完。",
+    "actors": [
+      {
+        "name": "長月あおい",
+        "queries": [
+          "長月あおい イベント 出演",
+          "長月あおい ラジオ ゲスト"
+        ],
+        "returned": true,
+        "status": "検索結果取得・一部照合。全経路未完"
+      },
+      {
+        "name": "小鹿なお",
+        "queries": [
+          "小鹿なお イベント 出演",
+          "小鹿なお ラジオ ゲスト"
+        ],
+        "returned": true,
+        "status": "検索結果取得・一部照合。全経路未完"
+      },
+      {
+        "name": "飯田ヒカル",
+        "queries": [
+          "飯田ヒカル イベント 出演",
+          "飯田ヒカル ラジオ ゲスト"
+        ],
+        "returned": true,
+        "status": "検索結果取得・一部照合。全経路未完"
+      },
+      {
+        "name": "川村玲奈",
+        "queries": [
+          "川村玲奈 イベント 出演",
+          "川村玲奈 ラジオ ゲスト"
+        ],
+        "returned": true,
+        "status": "検索結果取得・一部照合。全経路未完"
+      },
+      {
+        "name": "薄井友里",
+        "queries": [
+          "薄井友里 イベント 出演",
+          "薄井友里 ラジオ ゲスト"
+        ],
+        "returned": true,
+        "status": "検索結果取得・一部照合。全経路未完"
+      },
+      {
+        "name": "花岩香奈",
+        "queries": [
+          "花岩香奈 イベント 出演",
+          "花岩香奈 ラジオ ゲスト"
+        ],
+        "returned": true,
+        "status": "検索結果取得・一部照合。全経路未完"
+      },
+      {
+        "name": "湊みや",
+        "queries": [
+          "湊みや イベント 出演",
+          "湊みや ラジオ ゲスト"
+        ],
+        "returned": true,
+        "status": "検索結果取得・一部照合。全経路未完"
+      },
+      {
+        "name": "伊藤舞音",
+        "queries": [
+          "伊藤舞音 イベント 出演",
+          "伊藤舞音 ラジオ ゲスト"
+        ],
+        "returned": true,
+        "status": "検索結果取得・一部照合。全経路未完"
+      },
+      {
+        "name": "松田彩音",
+        "queries": [
+          "松田彩音 イベント 出演",
+          "松田彩音 ラジオ ゲスト"
+        ],
+        "returned": true,
+        "status": "検索結果取得・一部照合。全経路未完"
+      },
+      {
+        "name": "七瀬つむぎ",
+        "queries": [
+          "七瀬つむぎ イベント 出演",
+          "七瀬つむぎ ラジオ ゲスト"
+        ],
+        "returned": true,
+        "status": "検索結果取得・一部照合。全経路未完"
+      },
+      {
+        "name": "陽高真白",
+        "queries": [
+          "陽高真白 イベント 出演",
+          "陽高真白 ラジオ ゲスト"
+        ],
+        "returned": true,
+        "status": "検索結果取得・一部照合。全経路未完"
+      },
+      {
+        "name": "春咲暖",
+        "queries": [
+          "春咲暖 イベント 出演",
+          "春咲暖 ラジオ ゲスト"
+        ],
+        "returned": true,
+        "status": "検索結果取得・一部照合。全経路未完"
+      },
+      {
+        "name": "天音ゆかり",
+        "queries": [
+          "天音ゆかり イベント 出演",
+          "天音ゆかり ラジオ ゲスト"
+        ],
+        "returned": true,
+        "status": "検索結果取得・一部照合。全経路未完"
+      },
+      {
+        "name": "安倍彩野夏",
+        "queries": [
+          "安倍彩野夏 イベント 出演",
+          "安倍彩野夏 ラジオ ゲスト"
+        ],
+        "returned": true,
+        "status": "検索結果取得・一部照合。全経路未完"
+      },
+      {
+        "name": "浅見香月",
+        "queries": [
+          "浅見香月 イベント 出演",
+          "浅見香月 ラジオ ゲスト"
+        ],
+        "returned": true,
+        "status": "検索結果取得・一部照合。全経路未完"
+      },
+      {
+        "name": "村田綾香",
+        "queries": [
+          "村田綾香 イベント 出演",
+          "村田綾香 ラジオ ゲスト"
+        ],
+        "returned": true,
+        "status": "検索結果取得・一部照合。全経路未完"
+      }
+    ],
+    "machine": {
+      "failed": 42,
+      "unchanged": 79,
+      "changed": 65,
+      "deferred_ai": 54
+    },
+    "alreadyRegistered": [
+      "初星学園放送部 1/6",
+      "Gearbeat Concerto 12/24–1/11"
+    ],
+    "recordsAdded": 4,
+    "pending": [
+      "チアフルダイナー・新春おみくじ（公式発信転載の検索概要のみ確認、公式原URL未特定）",
+      "ROUND1の各受付枠",
+      "各キャストの全経路・機械候補の照合"
+    ],
+    "sources": [
+      "https://gakuen-label.idolmaster-official.jp/news/conceptual",
+      "https://gakuen-label.idolmaster-official.jp/news/conceptual",
+      "https://lawson-faq.lawson.co.jp/faq/show/2314",
+      "https://www.round1.co.jp/collaboration/gakuenidolmaster/index.html"
     ]
   }
 }
