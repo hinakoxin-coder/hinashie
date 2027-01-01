@@ -7,6 +7,7 @@ only, and mark all results provisional. No reader key is required.
 import argparse, hashlib, json, math, re, sys, unicodedata
 from pathlib import Path
 from commu_seal import attach_dialogue
+from commu_ocr_quality import rejected_candidate, resolve_speaker
 
 def norm(s):
     return re.sub(r"\s+", "", unicodedata.normalize("NFKC", s or ""))
@@ -19,15 +20,18 @@ def import_ocr(episode, parts, candidates, known, token=None):
     for part in parts:
         number, start, end = (part[k] for k in ("number", "startSec", "endSec"))
         rows, private, dropped = [], [], {"noise": 0, "repeat": 0}
+        rejected = []
         prev = None
         within = [c for c in candidates if start <= c["startSec"] < end]
         for c in within:
             raw = c.get("privateText") or ""
             t = norm(raw)
             flags = list(c.get("flags") or [])
-            speaker = c.get("speakerId")
-            if speaker not in known or "check_label" in flags:
-                speaker = None
+            if rejected_candidate(c):
+                rejected.append({"startSec": math.floor(c["startSec"]), "reason": "primary_blank_secondary_disagrees"})
+                dropped["noise"] += 1
+                continue
+            speaker = resolve_speaker(c, known)
             # Noise without any Japanese characters is not a dialogue candidate.
             # Keep punctuation-only screen turns if a speaker is recognized.
             if not re.search(r"[ぁ-ゖァ-ヺ一-龯々]", t) and not (speaker and re.fullmatch(r"[.…!?。、ー・「」『』]+", t)):
@@ -52,7 +56,7 @@ def import_ocr(episode, parts, candidates, known, token=None):
         rec_id = f"episode-{number}"
         recs.append(dict(schemaVersion=1,id=rec_id,label=f"第{number}話",durationSeconds=episode["source"]["durationSeconds"],
                          status="screen_semantic_candidate",coverageStatus="ocr_first_pass",turns=rows,commentaryPoints=[],
-                         ocrAudit=dict(input=len(within), retained=len(rows),held=sum(t["ocrReview"] for t in rows),**dropped)))
+                         ocrAudit=dict(input=len(within), retained=len(rows),held=sum(t["ocrReview"] for t in rows),**dropped, reextract=rejected)))
         payloads.append(dict(schemaVersion=1,episodeId=episode["id"],recordingId=rec_id,turns=private))
         audit.append(dict(number=number,**recs[-1]["ocrAudit"]))
     episode["recording"], episode["additionalRecordings"] = recs[0], recs[1:]
@@ -74,7 +78,7 @@ def main():
         offset=int(re.match(r"misuzu_(\d+)_",f.name).group(1))*900
         for c in load(f)["candidates"]:
             candidates.append({**c,"startSec":c["startSec"]+offset,"sampleSec":c["sampleSec"]+offset})
-    audit=import_ocr(ep,meta["sourceParts"],candidates,{x["id"] for x in load(args.characters)["characters"]})
+    audit=import_ocr(ep,meta["sourceParts"],candidates,{x["id"]:x for x in load(args.characters)["characters"]})
     ep["analysis"]["note"] += " OCR一次候補を話ごとに登録。未照合の原文候補であり、確定原文ではない。既存の要旨・考察と分離。"
     # One JSON line per turn avoids connector line-length truncation. Store original text in the turn itself.
     compact=lambda x:json.dumps(x,ensure_ascii=False,separators=(",",":"))
@@ -90,3 +94,4 @@ def main():
 
 if __name__=="__main__":
     main()
+

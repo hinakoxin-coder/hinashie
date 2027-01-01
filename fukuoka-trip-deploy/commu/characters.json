@@ -165,6 +165,15 @@
       "legacyId": null,
       "legacyProfileVerified": false,
       "affiliation": "100プロ"
+    },
+    {
+      "id": "asari",
+      "name": "あさり先生",
+      "aliases": [
+        "あさり先生"
+      ],
+      "legacyId": null,
+      "legacyProfileVerified": false
     }
   ]
 }

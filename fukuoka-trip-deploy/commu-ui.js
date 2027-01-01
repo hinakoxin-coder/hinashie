@@ -207,7 +207,7 @@
       add($("div","commu-tags"),...item.characterIds.filter(id=>personMap.has(id)).map(personChip)));
     const search=$("input","commu-search reader-search");search.type="search";search.placeholder="セリフ・人物を検索";search.setAttribute("aria-label","セリフ検索");
     search.value=window.history?.state?.shelf?.query||"";remember=()=>({query:search.value});
-    const count=$("span","reader-counter"),list=$("div","reader-scene dialogue-list");
+    const count=$("span","reader-counter"),list=$("div","reader-scene dialogue-list"),reextractNotice=$("div");
     const renderLine=r=>add(tint(Object.assign($("article","reader-turn commu-evidence"),{id:r.anchor}),r.speakerId),
       add($("div","reader-time"),$("span","commu-timestamp",M.time(r.startSec))),
       add($("div","reader-turn-body"),add($("div","reader-speaker"),speakerChip(r.speakerId,r.speakerName),
@@ -241,6 +241,9 @@
       }else progressBox.replaceChildren(episodeProgress(progress,ep.id,null,true));
       const q=M.normalize(search.value);
       const scoped=dialogue.filter(r=>inScope(r.sourceTimeline));
+      const unresolved=recordings.filter(r=>inScope(r.id)).flatMap(r=>r.ocrAudit?.reextract||[]);
+      const intervals=[...new Set(unresolved.map(r=>M.time(r.startSec)))];
+      reextractNotice.replaceChildren(...(unresolved.length?[note("再取得対象 "+unresolved.length+"件（"+intervals.join("・")+"） 主OCRが文字を取得できず、補助OCRとも不一致。セリフ未確定。")]:[]));
       const scopeIds=new Set(scoped.map(r=>r.id));
       const matched=new Set(scoped.filter(r=>!q||M.normalize(r.text+" "+r.speakerName).includes(q)).map(r=>r.id));
       const pointMatch=p=>!q||M.normalize([p.title,p.body,...p.facets.flatMap(f=>[name(f.characterId),f.label,M.profileSections.find(s=>s.id===f.section)?.label])].join(" ")).includes(q);
@@ -300,7 +303,7 @@
     search.addEventListener("input",paint);paint();
     const notice=full?note(provisional?"提供動画のOCR一次原文候補。要照合の行を明示し、考察POINTと分離しています。画面・原音との一致、抜け漏れは未確定。":"画面セリフと考察を区別して表示。※は判読保留。音声との一致・抜け漏れは未確定。"):dialogue.length?note("原文 "+dialogue.length+" / "+allRows.length+"件・未登録の行があります。"):note("セリフ原文はまだ登録されていません。");
     const partPicker=stepChoices.length?affectionPicker(stepChoices,partChoices,selectedPart,id=>{selectedPart=id;paint();}):readerPartPicker(partChoices,selectedPart,id=>{selectedPart=id;paint();});
-    const body=add(Object.assign($("section","dialogue-section"),{id:"dialogue-list"}),$("h2","","セリフ・考察ポイント"),notice,partPicker,
+    const body=add(Object.assign($("section","dialogue-section"),{id:"dialogue-list"}),$("h2","","セリフ・考察ポイント"),notice,partPicker,reextractNotice,
       dialogue.length?add($("div","reader-toolbar"),search,count):null,dialogue.length||summaryPoints.length?list:null,dialogue.length&&!points.length&&!summaryPoints.length?note("考察ポイントは整理中です。"):null);
     add(app,nav("episodes"),header,body);
     if(location.hash&&!location.hash.startsWith("#read="))requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());

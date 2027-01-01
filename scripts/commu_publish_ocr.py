@@ -5,6 +5,7 @@ import re
 from commu_ingest import source_metadata, get_people
 from commu_pipeline import write
 from commu_import_ocr import norm
+from commu_ocr_quality import rejected_candidate, resolve_speaker
 
 
 def publish_scan(root, vid, scan, digest, recording=None):
@@ -54,6 +55,7 @@ def publish_scan(root, vid, scan, digest, recording=None):
             raise ValueError("Register chapter count before adding more recordings")
         a,b = part["startSec"],part["endSec"]
         rows = []
+        rejected = []
         prev = None
         for c in sorted(scan["candidates"],key=lambda c:(c["startSec"],c.get("sampleSec",c["startSec"]))):
             t = c["startSec"]
@@ -63,9 +65,10 @@ def publish_scan(root, vid, scan, digest, recording=None):
             if not isinstance(raw,str) or not raw.strip():
                 continue
             normalized = norm(raw)
-            speaker = c.get("speakerId")
-            if speaker not in known or "check_label" in (c.get("flags") or []):
-                speaker = None
+            if rejected_candidate(c):
+                rejected.append({"startSec": math.floor(t), "reason": "primary_blank_secondary_disagrees"})
+                continue
+            speaker = resolve_speaker(c, known)
             if not re.search(r"[ぁ-ゖァ-ヺ一-龯々]",normalized) and not (speaker and re.fullmatch(r"[.…!?。、ー・「」『』]+", normalized)):
                 continue
             if prev and prev[:2]==(normalized,speaker) and t-prev[2]<=12:
@@ -82,7 +85,7 @@ def publish_scan(root, vid, scan, digest, recording=None):
         if not rows:
             continue
         records[rid]={"schemaVersion":1,**{k:v for k,v in part.items() if k not in ("startSec","endSec")},
-                      "status":"screen_semantic_candidate","coverageStatus":"ocr_first_pass","turns":rows,"commentaryPoints":[]}
+                      "status":"screen_semantic_candidate","coverageStatus":"ocr_first_pass","turns":rows,"commentaryPoints":[],"ocrAudit":{"reextract":rejected}}
         added += len(rows)
     if not records:
         raise ValueError("No screen text to register")
@@ -98,3 +101,4 @@ def publish_scan(root, vid, scan, digest, recording=None):
         write(root/meta["file"],ep)
         write(root/"catalog.json",catalog)
     return {"videoId":vid,"status":"original_registered","applied":True,"originalAdded":added,"originalReused":reused,"recordings":len(records),"readerComplete":all(all(t.get("text") for t in r["turns"]) for r in records.values())}
+
