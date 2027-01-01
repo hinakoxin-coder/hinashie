@@ -20,9 +20,9 @@ class Element {
 }
 const {randomBytes,createCipheriv,webcrypto}=require("node:crypto");
 const testKey=randomBytes(32);
-function sealFixture(ep,rec,texts){
+function sealFixture(ep,rec,texts,key=testKey){
  const payload={schemaVersion:1,episodeId:ep.id,recordingId:rec.id,turns:rec.turns.map((t,i)=>({id:t.id,speakerId:t.speakerId,fingerprint:t.fingerprint,text:texts[i]}))};
- const iv=randomBytes(12),cipher=createCipheriv("aes-256-gcm",testKey,iv);
+ const iv=randomBytes(12),cipher=createCipheriv("aes-256-gcm",key,iv);
  cipher.setAAD(Buffer.from(ep.id+"/"+rec.id));
  const encrypted=Buffer.concat([cipher.update(JSON.stringify(payload)),cipher.final(),cipher.getAuthTag()]);
  rec.privateDialogue={iv:iv.toString("base64url"),data:encrypted.toString("base64url")};
@@ -681,4 +681,24 @@ test("next Drive candidates omit all recorded Lullaby and retain separate video-
  assert.ok(cls(app,"input-task").length>0);
  assert.ok(!cls(app,"input-task").some(x=>x.walk().some(a=>a.href?.includes("-RXnJy-lTLQ"))));
  assert.ok(cls(app,"source-analysis-progress").length>0);
+});
+
+test("opening an older private link does not overwrite newer access to all recordings",async()=>{
+ const k="commu/episodes/music-misuzu-kaisou-lullaby.json",ep=JSON.parse(fs.readFileSync(path.join(dir,k)));
+ const old=randomBytes(32),fresh=randomBytes(32),storage=new Map(),records=[ep.recording,...ep.additionalRecordings];
+ for(const r of records){delete r.privateDialogueAlternates;sealFixture(ep,r,r.turns.map((t,i)=>"test "+r.id+" "+i),fresh);}
+ const freshEnvelope=ep.recording.privateDialogue;
+ sealFixture(ep,ep.recording,ep.recording.turns.map((t,i)=>"test "+ep.recording.id+" "+i),old);
+ ep.recording.privateDialogueAlternates=[freshEnvelope];
+ const q="?commu="+ep.id,fixture={[k]:ep};
+ const locked=(await render(q,fixture,{storage,hash:"#read="+old.toString("base64url")})).app;
+ assert.equal(cls(locked,"reader-turn-text").length,48);
+ cls(locked,"reader-part-tab").find(x=>x.textContent==="第2話").listeners.click();
+ assert.match(locked.textContent,/この話の原文は収録済み/);
+ const all=(await render(q,fixture,{storage,hash:"#read="+fresh.toString("base64url")})).app;
+ assert.equal(cls(all,"reader-turn-text").length,113);
+ const reopened=(await render(q,fixture,{storage,hash:"#read="+old.toString("base64url")})).app;
+ assert.equal(cls(reopened,"reader-turn-text").length,113);
+ const plain=(await render(q,fixture,{storage})).app;
+ assert.equal(cls(plain,"reader-turn-text").length,113);
 });

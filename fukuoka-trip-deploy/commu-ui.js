@@ -71,13 +71,19 @@
     return box;
   }
   const dialogueKeys=new Map();
-  const STORY_KEY_SLOT="commu-private-reader-key-v1";let storyKey=null;
+  const STORY_KEY_SLOT="commu-private-reader-key-v1",STORY_KEY_RING="commu-private-reader-keys-v2";let storyKey=null;
+  const validReaderKey=k=>typeof k==="string"&&/^[A-Za-z0-9_-]{43}$/.test(k);
+  function savedReaderKeys(){
+    let prior=[],legacy=null;
+    try{legacy=localStorage.getItem(STORY_KEY_SLOT);}catch{}
+    try{const stored=JSON.parse(localStorage.getItem(STORY_KEY_RING)||"[]");if(Array.isArray(stored))prior=stored;}catch{}
+    return [...new Set([legacy,...prior].filter(validReaderKey))].slice(0,32);
+  }
   async function unlockDialogue(ep,rec){
     if(!rec.privateDialogue)return null;
     const id=ep.id+"/"+rec.id,slot="dialogue/"+id;
     const incoming=/^#read=([A-Za-z0-9_-]{43})$/.exec(location.hash||"")?.[1];
-    const tokens=[incoming,dialogueKeys.get(id),storyKey];
-    try{tokens.push(localStorage.getItem(STORY_KEY_SLOT));}catch{}
+    const tokens=[incoming,dialogueKeys.get(id),storyKey,...savedReaderKeys()];
     try{tokens.push(sessionStorage.getItem(slot));}catch{}
     const bytes=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
     for(const token of new Set(tokens.filter(Boolean))){
@@ -92,9 +98,12 @@
         if(data.episodeId!==ep.id||data.recordingId!==rec.id||data.turns.length!==rec.turns.length||
           !data.turns.every((t,i)=>t.id===rec.turns[i].id&&t.fingerprint===rec.turns[i].fingerprint&&t.speakerId===rec.turns[i].speakerId&&typeof t.text==="string"&&t.text.trim()))throw Error();
         dialogueKeys.set(id,token);storyKey=token;
-        let stored=false;
-        try{localStorage.setItem(STORY_KEY_SLOT,token);stored=localStorage.getItem(STORY_KEY_SLOT)===token;}catch{}
-        try{sessionStorage.setItem(slot,token);stored=stored||sessionStorage.getItem(slot)===token;}catch{}
+        // Save the old verified access path before updating the legacy slot. A
+        // later episode may use a different key; reopening an old private link
+        // must not evict the key for the newer episodes.
+        try{localStorage.setItem(STORY_KEY_RING,JSON.stringify([...new Set([token,...savedReaderKeys()])].slice(0,32)));}catch{}
+        try{localStorage.setItem(STORY_KEY_SLOT,token);}catch{}
+        try{sessionStorage.setItem(slot,token);}catch{}
         // Do not discard the only copy of the access token when browser storage is blocked.
         // Keep the incoming private link bookmarkable. App-internal browsers may
         // isolate or clear their storage; the fragment lets its owner reopen it.
@@ -185,7 +194,7 @@
     const rowOrder=new Map(allRows.map((r,i)=>[r.id,i]));
     points.sort((a,b)=>rowOrder.get(a.refs.at(-1).id)-rowOrder.get(b.refs.at(-1).id));
     const header=add(tint($("header","reader-header dialogue-header"),item.characterIds[0]),commuBack(item.sourceVideoId,item.category),
-      $("h1","reader-title",item.title),meta(badge(categoryName(item.category)),badge(full?"画面セリフ":"原文未表示",full?"":"partial"),
+      $("h1","reader-title",item.title),meta(badge(categoryName(item.category)),badge(full?"画面セリフ":dialogue.length?"一部原文未表示":"原文未表示",full?"":"partial"),
         ep.source.kind==="recording"?note("出典：提供録画"):link("元動画 ↗",M.videoUrl(item.sourceVideoId),"commu-source-link",true)),
       episodeProgress(progress,ep.id,null,true),
       add($("div","commu-tags"),...item.characterIds.filter(id=>personMap.has(id)).map(personChip)));
@@ -242,7 +251,8 @@
         priorPart=r.sourceTimeline;
         return [...(heading?[heading]:[]),showLine(r),...(at.get(r.id)||[]).map(pointCard)];
       });
-      list.replaceChildren(...(content.length?content:[empty(dialogue.length?"該当するセリフがありません。":"表示できるセリフはまだありません。")]));
+      const locked=recordings.find(r=>r.id===selectedPart&&r.privateDialogue&&!unlockedIds.has(r.id));
+      list.replaceChildren(...(content.length?content:[empty(locked?"この話の原文は収録済みです。全話対応の専用閲覧リンクを開くと表示できます。":dialogue.length?"該当するセリフがありません。":"表示できるセリフはまだありません。")]));
       count.textContent=shown.length+" / "+allRows.filter(r=>!selectedPart||r.sourceTimeline===selectedPart).length+"件";
     };
     search.placeholder="セリフ・人物・考察テーマを検索";search.setAttribute("aria-label","セリフ・考察検索");
@@ -250,7 +260,7 @@
     const protectedRows=recordings.filter(r=>r.privateDialogue&&!unlockedIds.has(r.id)).reduce((n,r)=>n+r.turns.length,0);
     const notice=full?note("画面セリフと考察を区別して表示。※は判読保留。音声との一致・抜け漏れは未確定。"):protectedRows?add($("div","dialogue-access-notice"),
       $("strong","","収録済み "+allRows.length+"件・現在表示 "+dialogue.length+"件"),
-      para(unlockFailed?"原文の閲覧権限を確認できませんでした。保存済みの専用閲覧リンクを開き直してください。":"原文データは保存されています。Xなどのアプリ内ブラウザーでは閲覧状態が引き継がれない場合があります。保存済みの専用閲覧リンクを開くと収録済みのセリフをすべて表示できます。")):note("セリフ原文はまだ登録されていません。");
+      para(unlockFailed?"一部または全部の閲覧キーが一致しません。全話対応の最新の専用閲覧リンクを開いてください。":"原文データは保存されています。Xなどのアプリ内ブラウザーでは閲覧状態が引き継がれない場合があります。保存済みの専用閲覧リンクを開くと収録済みのセリフをすべて表示できます。"),dialogue.length?note("表示可能："+recordings.filter(r=>unlockedIds.has(r.id)).map(r=>r.label).join("・")+" ／ 未表示："+recordings.filter(r=>r.privateDialogue&&!unlockedIds.has(r.id)).map(r=>r.label).join("・")):null):note("セリフ原文はまだ登録されていません。");
     const partPicker=readerPartPicker(partChoices,selectedPart,id=>{selectedPart=id;paint();});
     const body=add(Object.assign($("section","dialogue-section"),{id:"dialogue-list"}),$("h2","","セリフ・考察ポイント"),notice,partPicker,
       dialogue.length?add($("div","reader-toolbar"),search,count):null,dialogue.length?list:null,dialogue.length&&!points.length?note("考察ポイントは整理中です。"):null);
