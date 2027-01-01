@@ -5306,6 +5306,36 @@
           }
         }
       ]
+    },
+    {
+      "id": "mao-hiro-menu:hiro",
+      "sourceNoteId": "mao-hiro-menu",
+      "subjectId": "hiro",
+      "section": "relationships",
+      "title": "仲間の好みを考えて献立を選びたい",
+      "body": "広は仲間全員の好みを意識して献立を選ぼうとし、難しさを有村麻央に相談している。麻央から具体的な一人を思い浮かべる方法を教わると、有村先輩の助言に感謝を伝えた。この場面では、献立を考える相手への配慮と、先輩の経験から学ぼうとする姿が見える。",
+      "relatedIds": [
+        "mao"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:iNqsXx-e9dM:180:0",
+          "fingerprint": "a275f71c2b0616cd"
+        },
+        {
+          "id": "draft:iNqsXx-e9dM:180:1",
+          "fingerprint": "bc5df1cd71147cb5"
+        },
+        {
+          "id": "draft:iNqsXx-e9dM:180:2",
+          "fingerprint": "fa991a89bf247693"
+        },
+        {
+          "id": "draft:iNqsXx-e9dM:180:3",
+          "fingerprint": "82f7208e0e02e883"
+        }
+      ],
+      "basis": "interpretation"
     }
   ]
 }
