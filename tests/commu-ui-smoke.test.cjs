@@ -58,17 +58,13 @@ test("commu home presents four equal categories and global search",async()=>{
   search.value="未登録の字";search.listeners.input();
   assert.equal(cls(app,"commu-card").length,0);
 });
-test("detail renders evidence, claim separation, source timestamp and unknown story context",async()=>{
-  const {app}=await renderUnrecorded("?commu=music-misuzu-kaisou-lullaby&mode=analysis");
-  assert.equal(cls(app,"commu-evidence").length,11);
-  assert.equal(cls(app,"commu-claim").length,6);
-  assert.equal(cls(app,"inference").length,1);
-  const ev=app.walk().find(e=>e.id==="evidence-e02");
-  assert.equal(cls(ev,"commu-timestamp")[0].href,"https://www.youtube.com/watch?v=-RXnJy-lTLQ&t=90s");
-  assert.ok(!app.textContent.includes("作中の場所: 未確認"));
-  const search=app.walk().find(e=>e.type==="search");search.value="寝具";search.listeners.input();
-  assert.ok(cls(app,"commu-evidence").some(e=>e.id==="evidence-e02"));
-  assert.ok(cls(app,"dialogue-point").length>0);
+test("unrecorded detail retains POINTs but no paraphrased dialogue",async()=>{
+ const {app}=await renderUnrecorded("?commu=music-misuzu-kaisou-lullaby&mode=analysis");
+ assert.ok(app.textContent.includes("セリフ原文は未収録"));
+ assert.equal(cls(app,"reader-turn").length,0);
+ assert.equal(cls(app,"point-evidence-excerpt").length,0);
+ assert.ok(cls(app,"dialogue-point").length>0);
+ assert.ok(app.walk().some(e=>e.href?.includes("youtube.com/watch?v=-RXnJy-lTLQ&t=")));
 });
 test("character route displays derived claims and rejects unknown ids",async()=>{
   const view=await render("?character=misuzu");
@@ -80,12 +76,11 @@ test("character route displays derived claims and rejects unknown ids",async()=>
   }
 });
 
-test("pilot explicitly displays modality gaps and source recheck link",async()=>{
-  const {app}=await renderUnrecorded("?commu=music-misuzu-kaisou-lullaby&mode=analysis");
-  assert.ok(app.textContent.includes("曖昧度 中"));
-  assert.ok(!app.textContent.includes("再照合未実施"));
-  assert.ok(app.textContent.includes("再確認が必要な区間"));
-  assert.ok(app.walk().some(e=>e.href==="story-lab.html?draft=-RXnJy-lTLQ"));
+test("unrecorded pilot does not render legacy dialogue",async()=>{
+ const {app}=await renderUnrecorded("?commu=music-misuzu-kaisou-lullaby&mode=analysis");
+ assert.equal(cls(app,"reader-observation-text").length,0);
+ assert.equal(cls(app,"commu-wording").length,0);
+ assert.ok(app.textContent.includes("原文未収録"));
 });
 test("inventory and draft route remain clearly unverified",async()=>{
   const id="-RXnJy-lTLQ";
@@ -100,11 +95,9 @@ test("inventory and draft route remain clearly unverified",async()=>{
   assert.ok(collection.app.textContent.includes("コミュ候補 1本"));
   assert.ok(collection.app.walk().some(e=>e.href==="story-lab.html?commu=music-misuzu-kaisou-lullaby"));
   const view=await renderUnrecorded("?draft="+id,fixtures);
-  assert.ok(view.app.textContent.includes("AI候補"));
-  assert.ok(view.app.textContent.includes("要再確認 1区間"));
-  assert.ok(view.app.textContent.includes("曖昧度 高"));
-  assert.ok(!view.app.textContent.includes("話者未確認"));
-  assert.ok(view.app.walk().some(e=>e.href==="https://www.youtube.com/watch?v=-RXnJy-lTLQ&t=0s"));
+  assert.ok(view.app.textContent.includes("セリフ原文は未収録"));
+  assert.ok(!view.app.textContent.includes("テスト用の要旨"));
+  assert.equal(cls(view.app,"reader-turn").length,0);
 });
 
 test("inventory category and state checkboxes filter actual candidate rows",async()=>{
@@ -169,24 +162,15 @@ test("commu queue excludes clips and unclassified videos",async()=>{
  assert.ok(!app.textContent.includes("面白い場面"));
 });
 
-test("screen wording is separate from summaries and searchable by exact phrase and tone",async()=>{
- const id="-RXnJy-lTLQ";
- const ev={startSec:61,endSec:67,speaker:"テスト人物",phrase:"えっ、わたし……？",tone:"言い直している",speakerBasis:"screen_label",wordingBasis:"screen_only",phraseKind:"hesitation",paraphrase:"テスト要旨"};
- const draft={videoId:id,durationSeconds:645,processedSeconds:60,windows:{"60":{startSec:60,evidence:[ev]}}};
- const fixture={["commu/drafts/"+id+".json"]:draft};
- const ep=await renderUnrecorded("?commu=music-misuzu-kaisou-lullaby&mode=analysis",fixture);
- assert.ok(ep.app.textContent.includes(ev.phrase));
- assert.ok(ep.app.walk().some(e=>e.href==="https://www.youtube.com/watch?v=-RXnJy-lTLQ&t=61s"));
- const view=await renderUnrecorded("?draft="+id,fixture);
- assert.equal(cls(view.app,"commu-wording").filter(e=>e.textContent.includes(ev.phrase)).length,1);
- assert.ok(view.app.textContent.includes("画面のみ"));
- assert.ok(view.app.walk().some(e=>e.id==="line-61"));
- const row={...ev,id:"test",videoId:id,title:"テスト",category:"music",verification:"candidate",targetIds:[],mentionedIds:[],tags:[],topics:[]};
- for(const q of [ev.phrase,ev.tone]){
-   const result=await renderUnrecorded("?view=knowledge&phrases=1&q="+encodeURIComponent(q),{"commu/knowledge-index.json":{topics:[],rows:[row,{...row,id:"test2",wordingBasis:"audio_only"}]}});
-   assert.equal(cls(result.app,"commu-wording").length,1);
-   assert.ok(result.app.walk().some(e=>e.href==="story-lab.html?draft="+id+"#line-61"));
-   assert.equal(cls(result.app,"commu-evidence").length,1);
+test("old AI excerpts and paraphrases cannot become original dialogue",async()=>{
+ const id="-RXnJy-lTLQ",phrase="テスト専用の短い抜粋",paraphrase="テスト専用の発言要旨";
+ const ev={startSec:61,endSec:67,speaker:"テスト人物",phrase,tone:"言い直している",speakerBasis:"screen_label",wordingBasis:"screen_only",phraseKind:"hesitation",paraphrase};
+ const fixture={["commu/drafts/"+id+".json"]:{videoId:id,durationSeconds:645,processedSeconds:60,windows:{"60":{startSec:60,evidence:[ev]}}}};
+ for(const q of ["?commu=music-misuzu-kaisou-lullaby&mode=analysis","?draft="+id]){
+   const {app}=await renderUnrecorded(q,fixture);
+   assert.equal(cls(app,"reader-turn").length,0);
+   assert.ok(!app.textContent.includes(phrase));
+   assert.ok(!app.textContent.includes(paraphrase));
  }
 });
 
@@ -201,24 +185,14 @@ test("coverage distinguishes holes, pending tail and cumulative seconds",()=>{
     {start:120,end:180,kind:"failed"},{start:180,end:300,kind:"processed"},
     {start:300,end:311,kind:"pending"}]);
 });
-test("audio detail, missing ranges and parallel caption evidence stay distinct",async()=>{
-  const id="-RXnJy-lTLQ";
-  const evidence={startSec:93,endSec:99,speaker:"テスト",paraphrase:"短い要旨",wordingBasis:"screen_audio_agree",speakerBasis:"screen_label",audioCue:"語尾が小さくなる",audioSummary:"迷いつつ参加を希望"};
-  const win={startSec:60,endSec:120,coverage:[{startSec:90,endSec:100,audio:"clear",frames:"readable",dialogue:"present"}],evidence:[evidence]};
-  const draft={title:"動画",durationSeconds:645,processedSeconds:60,windows:{0:{startSec:0,endSec:60,status:"failed"},60:win}};
-  const fixture={["commu/drafts/"+id+".json"]:draft};
-  const {app}=await renderUnrecorded("?draft="+id,fixture);
-  assert.match(app.textContent,/画面＋音声1件/);
-  assert.match(app.textContent,/語尾が小さくなる/);
-  assert.match(app.textContent,/迷いつつ参加を希望/);
-  assert.match(app.textContent,/02:00 〜 10:45/);
-  const comparisons=cls(app,"commu-caption-links")[0].walk();
-  assert.ok(comparisons.some(e=>e.href==="#line-93"));
-  assert.ok(!comparisons.some(e=>e.href?.includes('evidence-e05')));
-  win.coverage[0].audio="unavailable";
-  const retry=await renderUnrecorded("?draft="+id,fixture);
-  assert.doesNotMatch(cls(retry.app,"commu-evidence").map(e=>e.textContent).join(""),/語尾が小さくなる|迷いつつ参加を希望|画面＋音声/);
-  assert.match(retry.app.textContent,/照合保留/);
+test("audio summary does not enter original dialogue",async()=>{
+ const id="-RXnJy-lTLQ",audioSummary="テスト音声要旨",paraphrase="テスト発言要旨";
+ const ev={startSec:93,endSec:99,speaker:"テスト",paraphrase,wordingBasis:"screen_audio_agree",speakerBasis:"screen_label",audioSummary};
+ const fixture={["commu/drafts/"+id+".json"]:{title:"動画",durationSeconds:645,processedSeconds:60,windows:{"60":{startSec:60,endSec:120,evidence:[ev]}}}};
+ const {app}=await renderUnrecorded("?draft="+id,fixture);
+ assert.ok(!app.textContent.includes(audioSummary));
+ assert.ok(!app.textContent.includes(paraphrase));
+ assert.equal(cls(app,"reader-turn").length,0);
 });
 
 test("automatic books join across videos and keep only current source links",()=>{
@@ -241,22 +215,12 @@ test("automatic books join across videos and keep only current source links",()=
   assert.deepEqual(M.moments(lib.books.get("one")).map(x=>x.part),[0]);
 });
 
-test("detailed source search retains later excerpts and profile links to it",async()=>{
-  const id="-RXnJy-lTLQ";
-  const rows=[1,290,558].map((startSec,i)=>({videoId:id,title:"確認",id:"r"+i,category:"music",startSec,endSec:startSec+4,
-    speakerId:"misuzu",targetIds:[],mentionedIds:[],speakerBasis:"screen_label",wordingBasis:"screen_audio_agree",
-    phrase:"テスト"+i,phraseKind:"ending",phraseScope:i===1?"sentence":"excerpt",text:"要旨"+i,tags:[],topics:[]}));
-  const fixture={"commu/knowledge-index.json":{rows,topics:[]}};
-  const {app}=await render("?view=knowledge&phrases=1",fixture);
-  assert.equal(cls(app,"story-group").length,1);
-  assert.ok(app.textContent.includes("一文候補"));
-  assert.ok(app.textContent.includes("テスト1"));
-  const rest=cls(app,"story-group")[0].children.find(x=>x.tagName==="details");
-  rest.open=true;rest.listeners.toggle();rest.listeners.toggle();
-  assert.equal(cls(app,"commu-wording").length,3);
-  const person=(await render("?character=misuzu",fixture)).app;
-  assert.ok(person.walk().some(e=>e.href==="story-lab.html?view=knowledge&person=misuzu"));
-  assert.equal(cls(person,"story-pick").length,0);
+test("legacy excerpt search does not expose unrecorded phrases",async()=>{
+ const id="-RXnJy-lTLQ",phrase="テスト専用抜粋";
+ const row={videoId:id,title:"確認",id:"r0",category:"music",startSec:1,endSec:4,speakerId:"misuzu",targetIds:[],mentionedIds:[],speakerBasis:"screen_label",wordingBasis:"screen_audio_agree",phrase,phraseKind:"ending",phraseScope:"excerpt",text:"要旨",tags:[],topics:[]};
+ const {app}=await renderUnrecorded("?view=knowledge&phrases=1&q="+encodeURIComponent(phrase),{"commu/knowledge-index.json":{rows:[row],topics:[]}});
+ assert.equal(cls(app,"commu-wording").length,0);
+ assert.ok(!app.textContent.includes(phrase));
 });
 
 test("encyclopedia navigation, icon-based speakers and grouped first reference",async()=>{
@@ -294,7 +258,7 @@ test("mutual perspectives show both directional summaries and source context",as
   const {app}=await render("?view=relationships&from=saki&to=misuzu");
   const cards=cls(app,"story-direction");
   assert.equal(cards.length,2);
-  assert.match(app.textContent,/眠|睡眠/);
+  assert.match(app.textContent,/昼寝|休息/);
   assert.match(cards[1].textContent,/昼寝/);
   assert.match(app.textContent,/海奏ララバイ/);
   assert.equal(cls(app,"story-select").length,2);
@@ -309,16 +273,12 @@ test("address matrix uses provenance, all people and no filters",async()=>{
   assert.match(app.textContent,/未確認/);
 });
 
-test("community outline is sourced, rejects stale fingerprints and shows separate character analysis",async()=>{
-  const data=JSON.parse(fs.readFileSync(path.join(dir,"commu","knowledge-notes.json")));
-  const {app}=await renderUnrecorded("?commu=music-misuzu-kaisou-lullaby&mode=analysis");
-  assert.ok(cls(app,"wiki-scene").length>=2);
-  assert.ok(app.textContent.includes(data.episodeEntries.find(n=>n.id==="lullaby-purpose").title));
-  assert.match(app.textContent,/整理済みの場面のみ/);
-  const entry=data.episodeEntries.find(n=>n.id==="lullaby-purpose");
-  entry.evidenceRefs[0].fingerprint="stale";
-  const invalid=(await renderUnrecorded("?commu=music-misuzu-kaisou-lullaby&mode=analysis",{"commu/knowledge-notes.json":data})).app;
-  assert.ok(!invalid.walk().some(x=>x.id==="point-summary-plot-"+entry.id));
+test("community hides plot summaries and retains only sourced character POINTs",async()=>{
+ const {app}=await renderUnrecorded("?commu=music-misuzu-kaisou-lullaby&mode=analysis");
+ assert.equal(cls(app,"wiki-scene").length,0);
+ assert.equal(cls(app,"reader-turn").length,0);
+ assert.ok(cls(app,"dialogue-point").length>0);
+ assert.match(app.textContent,/原文.*未収録/);
 });
 
 test("chronological records and unfiltered pair directory retain multiple sources",async()=>{
@@ -335,34 +295,27 @@ test("pair conversation retains both speakers, context, excerpts and changing pe
  assert.match(app.textContent,/誤解していた/);
  const card=cls(app,"wiki-conversation-analysis").find(e=>e.textContent.includes("敵同士でも友達でいられるか"));
  assert.ok(card);assert.match(card.textContent,/双方の認識・関係性/);
- assert.ok(cls(card,"wiki-dialogue-line").length>15);
+ assert.equal(cls(card,"wiki-dialogue-line").length,0);
  assert.doesNotMatch(card.textContent,/中庭の通路/);
- assert.ok(cls(card,"commu-wording").length>0);
+ assert.equal(cls(card,"commu-wording").length,0);
 });
 test("user supplied scene supports both directions without inventing video metadata",async()=>{
  const {app}=await render("?view=relationships&from=saki&to=sena");
  const card=cls(app,"wiki-conversation-analysis").find(e=>e.textContent.includes("成長限界を見据える"));
- assert.ok(card);assert.match(card.textContent,/あなただったらどうするの？/);
+ assert.ok(card);assert.doesNotMatch(card.textContent,/あなただったらどうするの？/);
  assert.match(card.textContent,/近い将来の壁を予測/);
  assert.match(card.textContent,/コミュ名・動画時刻未確認/);
- assert.equal(cls(card,"wiki-manual-turn").length,5);
+ assert.equal(cls(card,"wiki-manual-turn").length,0);
  assert.ok(!card.walk().some(e=>e.href?.includes("youtube.com")));
 });
 
-test("new reader renders automatic turns once, source navigation and inline analysis",async()=>{
- const id="-RXnJy-lTLQ",draft=JSON.parse(fs.readFileSync(path.join(dir,"commu","drafts",id+".json")));
- const {app}=await renderUnrecorded("?draft="+id);
- const turns=cls(app,"reader-turn");
- assert.equal(turns.length,Object.values(draft.windows).reduce((sum,w)=>sum+(w.evidence||[]).length,0));
- assert.equal(new Set(turns.map(e=>e.id)).size,turns.length);
- assert.ok(cls(app,"reader-toc-link").length>1);
- assert.ok(cls(app,"reader-scene").some(s=>cls(s,"reader-analysis").length>0));
- assert.ok(app.walk().some(e=>e.href==="story-lab.html?commu=music-misuzu-kaisou-lullaby"));
- const times=turns.map(e=>Number(e.id.split("-")[1]));
- assert.deepEqual(times,[...times].sort((a,b)=>a-b));
- const search=cls(app,"reader-search")[0];search.value="絶対にない検索文字";search.listeners.input();
+test("automatic draft is POINT-only until direct screen text is acquired",async()=>{
+ const {app}=await renderUnrecorded("?draft=-RXnJy-lTLQ");
  assert.equal(cls(app,"reader-turn").length,0);
- search.value="";search.listeners.input();assert.equal(cls(app,"reader-turn").length,turns.length);
+ assert.equal(cls(app,"reader-observation-text").length,0);
+ assert.ok(app.textContent.includes("セリフ原文は未収録"));
+ const search=cls(app,"reader-search")[0];search.value="絶対にない検索文字";search.listeners.input();
+ assert.equal(cls(app,"dialogue-point").length,0);
 });
 
 test("primary navigation has two destinations; person uses sourced profile groups",async()=>{
@@ -497,13 +450,10 @@ test("second independent recording is routed under its actual title and profile 
  assert.ok(p.app.walk().some(e=>e.href?.includes("support-tanoshiku-nayamou#point-episode-1-")));
 });
 
-test("conflicting identities retain their place without attributing dialogue",async()=>{
+test("conflicting identity observations are not rendered as dialogue",async()=>{
  const {app}=await renderUnrecorded("?draft=-RXnJy-lTLQ");
- for(const sec of [180,278,372,420,474,589]){
-   const line=cls(app,"reader-turn").find(e=>e.id==="line-"+sec);
-   assert.ok(line.textContent.includes("話者保留"));
-   assert.ok(!/紫雲|稔仁|影佳|莉季/.test(line.textContent));
- }
+ assert.equal(cls(app,"reader-turn").length,0);
+ assert.equal(cls(app,"reader-observation-text").length,0);
 });
 
 test("public browse and reader display originals without upload or summary substitution",async()=>{
@@ -523,7 +473,7 @@ test("recording-only source opens without a fictitious YouTube URL",async()=>{
  const id="local-test-source",vid="recording-test-story",dur=rec.durationSeconds;
  const meta={...catalog.episodes[0],id,sourceKind:"recording",sourceVideoId:vid,file:"episodes/"+id+".json",durationSeconds:dur,title:"録画のみのコミュ"};
  catalog.episodes.push(meta);
- const ep={...template,id,source:{...template.source,videoId:vid,kind:"recording",url:null,durationSeconds:dur},coverage:{status:"partial",durationSeconds:dur,intervals:[{startSec:0,endSec:dur,status:"not_fully_verified"}],gaps:[]},evidence:[],claims:[],recording:rec};
+ const ep={...template,id,source:{...template.source,videoId:vid,kind:"recording",url:null,durationSeconds:dur},coverage:{status:"partial",durationSeconds:dur,intervals:[{startSec:0,endSec:dur,status:"not_fully_verified"}],gaps:[]},evidence:[],claims:[],recording:rec,additionalRecordings:[]};
  const {app}=await render("?commu="+id,{"commu/catalog.json":catalog,["commu/"+meta.file]:ep});
  assert.ok(app.textContent.includes("録画のみのコミュ"));
  assert.ok(app.textContent.includes("出典：提供録画"));
@@ -589,10 +539,10 @@ test("summary-only profile uses person-specific authored insights and links back
  const point=cls(story,"dialogue-point").find(p=>p.id==="point-summary-insight-misuzu-kotone-friends%3Amisuzu");
  assert.ok(point,"summary reader has an authored insight");
  assert.ok(point.textContent.includes("考察候補"));
- assert.ok(point.textContent.includes("根拠の発言・描写（要約）"));
- assert.ok(cls(point,"point-evidence-excerpt").length>0);
+ assert.ok(point.textContent.includes("根拠の時刻（原文未収録）"));
+ assert.equal(cls(point,"point-evidence-excerpt").length,0);
  const local=cls(point,"reader-ref").filter(x=>x.href.startsWith("#"));
- assert.ok(local.length>0);
+ assert.equal(local.length,0);
  for(const a of local){
    const target=story.walk().find(x=>x.id===a.href.slice(1));
    assert.ok(target&&target.className.includes("point-evidence"),a.href);
@@ -602,7 +552,7 @@ test("summary-only profile uses person-specific authored insights and links back
  assert.ok(result);
  for(const a of cls(result,"reader-ref").filter(x=>x.href.startsWith("#")))assert.ok(story.walk().some(x=>x.id===a.href.slice(1)));
  searchBox.value="";searchBox.listeners.input();
- assert.ok(cls(story,"reader-observation-text").length>0);
+ assert.equal(cls(story,"reader-observation-text").length,0);
  assert.equal(cls(story,"reader-turn-text").length,0);
  const {app}=await render("?character=misuzu");
  const source=cls(app,"profile-filter")[0];source.value=vid;source.listeners.change();
@@ -646,13 +596,13 @@ test("summary chapters filter only confirmed ranges and keep the unknown compila
  assert.equal(cls(normal,"reader-part-tab").length,0);
  d.sourceParts=[{number:16,startSec:0,endSec:300,basis:"screen_title",subtitle:"確認済みサブタイトル"},{number:17,startSec:300,endSec:600,basis:"screen_title"}];
  const {app}=await render("?draft="+id,{[key]:d});
- const total=cls(app,"reader-turn").length;
+ const total=cls(app,"dialogue-point").length;
  const selected=cls(app,"reader-part-tab").find(x=>x.textContent.includes("確認済みサブタイトル"));
  assert.ok(selected);selected.listeners.click();
- const shown=cls(app,"reader-turn");assert.ok(shown.length>0&&shown.length<total);
- assert.ok(shown.every(x=>Number(x.id.split("-")[1])<300));
+ const shown=cls(app,"dialogue-point");assert.ok(shown.length<total);
+ assert.equal(cls(app,"reader-turn").length,0);
  cls(app,"reader-part-tab").find(x=>x.textContent==="全話").listeners.click();
- assert.equal(cls(app,"reader-turn").length,total);
+ assert.equal(cls(app,"dialogue-point").length,total);
 });
 
 test("affection shows all four shared step slots and separates absent videos from release status",async()=>{

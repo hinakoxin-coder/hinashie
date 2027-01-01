@@ -106,9 +106,9 @@
     const provisional=recordings.filter(r=>r.coverageStatus==="ocr_first_pass").length;
     const pointCount=recordings.reduce((n,r)=>n+(r.commentaryPoints?.length||0),0);
     const turnCount=recordings.reduce((n,r)=>n+(r.turns||[]).filter(t=>nonempty(t.text)).length,0);
-    if(!integer(meta?.partCount)||meta.partCount<1)return {parts:[],available:recordings.filter(r=>r.turns?.length).length,total:null,percent:null,sealed,pointCount,turnCount,provisional,complete:false};
+    if(!integer(meta?.partCount)||meta.partCount<1)return {parts:[],available:recordings.filter(r=>r.turns?.some(t=>nonempty(t.text))).length,total:null,percent:null,sealed,pointCount,turnCount,provisional,complete:false};
     const parts=Array.from({length:meta.partCount},(_,i)=>{
-      const id="episode-"+(i+1),r=recordings.find(r=>r.id===id&&r.turns?.length>0);
+      const id="episode-"+(i+1),r=recordings.find(r=>r.id===id&&r.turns?.some(t=>nonempty(t.text)));
       return {id,label:"第"+(i+1)+"話",available:!!r,provisional:r?.coverageStatus==="ocr_first_pass",turnCount:r?.turns.filter(t=>nonempty(t.text)).length||0};
     });
     const available=parts.filter(p=>p.available).length;
@@ -146,7 +146,7 @@
       return {id:"recording:"+ep.id+":"+r.id+":"+t.id,anchor:"recording-"+(r.id==="episode-1"?"":r.id+"-")+t.id,episodeId:ep.id,videoId:ep.source.videoId,
         sourceTimeline:r.id,sourceLabel:r.label,title:meta.title,category:meta.category,startSec:t.startSec,endSec:t.endSec,speakerId:t.speakerId,
         speakerName:t.speakerId?known.get(t.speakerId).name:t.speakerLabel||"話者不明",targetIds:t.targetIds,mentionedIds:t.mentionedIds,
-        text:t.summary,scene:t.scene,verification:"candidate",ambiguity:t.speakerId?"medium":"high",fingerprint:t.fingerprint,
+        text:nonempty(t.text)?t.text:"",originalText:nonempty(t.text)?t.text:null,scene:t.scene,verification:"candidate",ambiguity:t.speakerId?"medium":"high",fingerprint:t.fingerprint,
         ocrFirstPass:r.coverageStatus==="ocr_first_pass",screenRowsReviewed:r.coverageStatus==="screen_rows_reviewed",ocrReview:!!t.ocrReview,screenKind:t.screenKind,
         wordingBasis:"screen_only",speakerBasis:t.speakerId?"screen_label":"unclear",tags:[],topics:[],kind:"speech",level:t.speakerId?"medium":"high",
         raw:{verification:"candidate",sourceSignals:{wording:"screen_only"}},curated:true};

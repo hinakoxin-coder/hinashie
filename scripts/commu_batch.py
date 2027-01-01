@@ -137,49 +137,17 @@ def run_queue(root, jobs, cache, apply=False, scan_fn=None, summarize_fn=summari
             if not scan["candidates"]:
                 reports.append({"videoId":vid,"status":"review_needed","reason":"no_candidates","cacheKey":key,"applied":False,"scanDiagnostics":diagnostics})
                 continue
-            if not job.get("model"):
-                reports.append({"videoId":vid,"status":"ocr_ready","workFile":work.name,"candidates":len(scan["candidates"]),"reviewPending":unreviewed,"excluded":excluded,"cacheKey":key,"applied":False,"scanDiagnostics":diagnostics})
+            # Registration is independent of AI. Partial scan windows remain checkpoints;
+            # full inputs publish the original screen text, never an inferred paraphrase.
+            if apply and not offset and not start and end is None and not job.get("seconds",0):
+                if not recording and scan_fn is None and not resume:
+                    if abs(probe(path)[0]-meta["durationSeconds"])>2:raise ValueError("Source duration mismatch")
+                from commu_publish_ocr import publish_scan
+                report=publish_scan(root,vid,scan,digest,recording)
+                report.update(reviewPending=unreviewed,excluded=excluded,**progress)
+                reports.append(report)
                 continue
-            # Review corrections must invalidate the summary, not the expensive OCR.
-            summary_key=stable(key,vid,offset,job["model"],job.get("playerLabel")) if not recording and not job.get("reviewFile") else stable(key,vid,offset,job["model"],job.get("playerLabel"),recording,scan)
-            bundle_path=cache/(summary_key+".summary.json")
-            args=(root,scan,vid,job["model"],bundle_path,job.get("playerLabel"),offset)
-            bundle=summarize_fn(*args,recording=recording) if recording else summarize_fn(*args)
-            # A failed/unknown recording doesn't hold up other recordings.
-            if not bundle.get("turns"):
-                reports.append({"videoId":vid,"status":"review_needed","reviewPending":unreviewed,"held":len(bundle.get("held",[])),"cacheKey":key,"applied":False})
-                continue
-            report=import_bundle(root,bundle,apply)
-            if recording and apply:
-                _,_,episode=source_metadata(root,vid)
-                rec=next(r for r in [episode.get("recording"),*episode.get("additionalRecordings",[])] if r and r["id"]==recording["id"])
-                dest=cache/(stable(vid,recording["id"],digest)+".reader.json")
-                previous=read(dest,{"turns":[]})
-                texts={t["id"]:t for t in previous["turns"]}
-                published={t["id"]:t for t in rec["turns"]}
-                for turn in bundle["turns"]:
-                    row=published[turn["id"]]
-                    i=int(turn["id"].rsplit("-",1)[1])
-                    texts[row["id"]]={"id":row["id"],"speakerId":row["speakerId"],"fingerprint":row["fingerprint"],"text":scan["candidates"][i]["privateText"]}
-                ready=[texts[t["id"]] for t in rec["turns"] if t["id"] in texts and texts[t["id"]]["fingerprint"]==t["fingerprint"]]
-                write(dest,{"schemaVersion":1,"episodeId":episode["id"],"recordingId":rec["id"],"turns":ready})
-                report["readerComplete"]=len(ready)==len(published)
-                report["readerFile"]=dest.name
-                # Complete source-bound originals are available in ordinary browsers.
-                if report["readerComplete"]:
-                    from commu_seal import seal_file
-                    _,meta,_=source_metadata(root,vid)
-                    try:
-                        seal_file(root/meta["file"],read(dest,{}))
-                        report["readerSealed"]=True
-                    except (ValueError,ImportError):
-                        report["readerSealed"]=False
-                        report["readerStatus"]="source_needs_attention"
-                else:
-                    report["readerSealed"]=False
-                    report["readerStatus"]="incomplete_dialogue"
-            report.update(held=len(bundle.get("held",[])),reviewPending=unreviewed,excluded=excluded,cacheKey=key,scanDiagnostics=diagnostics)
-            reports.append(report)
+            reports.append({"videoId":vid,"status":"ocr_ready","workFile":work.name,"candidates":len(scan["candidates"]),"reviewPending":unreviewed,"excluded":excluded,"cacheKey":key,"applied":False,"scanDiagnostics":diagnostics,"ocrSaved":True})
         except Exception as exc:
             # No exception payload or raw text in a public job report.
             reports.append({"videoId":vid,"status":"needs_attention","errorType":type(exc).__name__,**progress})
@@ -189,7 +157,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("manifest",type=Path);p.add_argument("--root",type=Path,default=ROOT)
     p.add_argument("--cache",type=Path,required=True)
-    p.add_argument("--apply",action="store_true",help="Explicitly publish candidate summaries with source links")
+    p.add_argument("--apply",action="store_true",help="Register actual OCR screen text with source links")
     a=p.parse_args()
     if "fukuoka-trip-deploy" in a.cache.resolve().parts or a.root.resolve() in a.cache.resolve().parents:p.error("Private cache must be outside website")
     reports=run_queue(a.root,read(a.manifest,{})["jobs"],a.cache,a.apply)

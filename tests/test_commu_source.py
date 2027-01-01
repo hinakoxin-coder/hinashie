@@ -109,11 +109,10 @@ class SourceTest(unittest.TestCase):
                 return ingest.summarize(*args,**kw,chat=lambda m,p:{"turns":[{"id":p["turns"][0]["id"],"summary":"要旨"}],"facts":[]})
             result=batch.run_queue(root,[job],root/"cache",True,None,summarize)[0]
             self.assertTrue(result["readerComplete"])
-            reader=ingest.read(root/"cache"/result["readerFile"],{})
-            self.assertEqual(reader["turns"][0]["text"],"原文")
             ep=ingest.source_metadata(root,VID)[2]
-            self.assertNotIn("原文",str(ep))
-            self.assertEqual(reader["turns"][0]["fingerprint"],ep["recording"]["turns"][0]["fingerprint"])
+            self.assertEqual(ep["recording"]["turns"][0]["text"],"原文")
+            self.assertEqual(ep["recording"]["commentaryPoints"],[])
+            self.assertEqual(result["originalAdded"],1)
             (root/"cache"/(first["cacheKey"]+".ocr.json")).write_text("{}")
             self.assertEqual(batch.run_queue(root,[job],root/"cache")[0]["status"],"needs_attention")
 
@@ -129,3 +128,4 @@ class SourceTest(unittest.TestCase):
                 self.assertEqual([r["summary"] for r in rows],["整理済み0","整理済み1"])
                 out.extend(r["id"] for r in rows)
             self.assertEqual(len(set(out)),4)
+
