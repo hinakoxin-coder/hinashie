@@ -9,7 +9,8 @@ window.ARCHIVE_SONG_META = {
       "singer": "全員",
       "streamUrl": "https://nex-tone.link/3jmDCzLYc",
       "videoUrl": "https://www.youtube.com/watch?v=-fI9rNo28CY",
-      "videoType": "公式PV"
+      "videoType": "公式PV",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e5/ca/75/e5ca7591-dac2-60fa-348c-4a850f219c68/PA00153098_0_191078_jacket.jpg/600x600bb.jpg"
     },
     {
       "title": "標",
@@ -31,7 +32,8 @@ window.ARCHIVE_SONG_META = {
       "singer": "花海咲季",
       "streamUrl": "https://nex-tone.link/GZSuee58F",
       "videoUrl": "https://www.youtube.com/watch?v=T1GK55fsIhw",
-      "videoType": "公式MV"
+      "videoType": "公式MV",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/33/4e/9c/334e9c4b-6ae8-55b2-7d1f-e6ab30fb2d9b/PA00153099_0_191075_jacket.jpg/600x600bb.jpg"
     },
     {
       "title": "Luna say maybe",
@@ -42,7 +44,8 @@ window.ARCHIVE_SONG_META = {
       "singer": "月村手毬",
       "streamUrl": "https://nex-tone.link/igxMsZG4n",
       "videoUrl": "https://www.youtube.com/watch?v=Sq5Dj0U06vQ",
-      "videoType": "公式MV"
+      "videoType": "公式MV",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/68/4b/54/684b54e8-6ffd-58e3-52c1-ce42caea9f95/PA00153097_0_191082_jacket.jpg/600x600bb.jpg"
     },
     {
       "title": "世界一可愛い私",
@@ -53,7 +56,8 @@ window.ARCHIVE_SONG_META = {
       "singer": "藤田ことね",
       "streamUrl": "https://nex-tone.link/TnZS8YwUU",
       "videoUrl": "https://www.youtube.com/watch?v=cHaEJgn4HYc",
-      "videoType": "公式MV"
+      "videoType": "公式MV",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ec/4a/59/ec4a5935-851e-b48d-2fb2-fc784f6f99d0/PA00153104_0_191076_jacket.jpg/600x600bb.jpg"
     },
     {
       "title": "Fluorite",
@@ -112,7 +116,8 @@ window.ARCHIVE_SONG_META = {
       "singer": "篠澤広",
       "streamUrl": "https://nex-tone.link/Vc7C2aTbP",
       "videoUrl": "https://www.youtube.com/watch?v=VJk2etK8I1w",
-      "videoType": "公式MV"
+      "videoType": "公式MV",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bc/bf/f9/bcbff9db-0cc1-9924-5d26-5df5cbed4d37/PA00153102_0_191077_jacket.jpg/600x600bb.jpg"
     },
     {
       "title": "clumsy trick",
@@ -218,7 +223,8 @@ window.ARCHIVE_SONG_META = {
       "singer": "花海咲季",
       "streamUrl": "https://nex-tone.link/a2SN3s4M8",
       "videoUrl": "https://youtu.be/hORfx2kCoDI?si=zbSn9-WdMqH5Gt17",
-      "videoType": "公式PV"
+      "videoType": "公式PV",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/aa/cd/fc/aacdfc8f-2efe-fa86-9e8a-72ade46d92f9/PA00156478_0_195132_jacket.jpg/600x600bb.jpg"
     },
     {
       "title": "アイヴイ",
@@ -229,7 +235,8 @@ window.ARCHIVE_SONG_META = {
       "singer": "月村手毬",
       "streamUrl": "https://nex-tone.link/gAEFkpAwc",
       "videoUrl": "https://youtu.be/u-YomJhPSN4?si=Q2t10enbEjn7ARUR",
-      "videoType": "公式PV"
+      "videoType": "公式PV",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/10/af/9f/10af9f40-a0f1-e00b-3e5e-bcef7cd6bf6d/PA00153474_0_192374_jacket.jpg/600x600bb.jpg"
     },
     {
       "title": "Yellow Big Bang！",
@@ -240,7 +247,8 @@ window.ARCHIVE_SONG_META = {
       "singer": "藤田ことね",
       "streamUrl": "https://nex-tone.link/y5ijndNEV",
       "videoUrl": "https://www.youtube.com/watch?v=hoHKLwNOOWk&t=195s",
-      "videoType": "公式PV"
+      "videoType": "公式PV",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/43/de/df/43dedf23-aea4-8b4f-0294-5963a0fc9645/PA00155502_0_193626_jacket.jpg/600x600bb.jpg"
     },
     {
       "title": "日々、発見的ステップ！",
@@ -263,7 +271,8 @@ window.ARCHIVE_SONG_META = {
       "singer": "篠澤広",
       "streamUrl": "https://nex-tone.link/3BmiwSGyf",
       "videoUrl": "https://www.youtube.com/watch?v=iPqKTWe9k-A&t=15s",
-      "videoType": "公式PV"
+      "videoType": "公式PV",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/35/e7/2d/35e72d51-dc56-c9b2-f40a-f761a332d4ea/PA00158956_0_197904_jacket.jpg/600x600bb.jpg"
     },
     {
       "title": "L.U.V",
@@ -509,7 +518,8 @@ window.ARCHIVE_SONG_META = {
       "singer": "雨夜燕",
       "streamUrl": "https://seesaawiki.jp/gakumasu/e/add?pagename=%3e",
       "videoUrl": "",
-      "videoType": ""
+      "videoType": "",
+      "image": "https://pimg.awa.io/v2/jacket/bd20eecd989e9f8f6d35.w630.h630.v1798783902.jpg"
     },
     {
       "title": "Love & Joy",
@@ -659,7 +669,8 @@ window.ARCHIVE_SONG_META = {
       "singer": "月村手毬",
       "streamUrl": "https://nex-tone.link/QKQc7dp4Z",
       "videoUrl": "https://www.youtube.com/watch?v=rIp3rYd4BzE",
-      "videoType": "リリックビデオ"
+      "videoType": "リリックビデオ",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b4/e7/64/b4e764ec-ddef-2ef0-3610-c4ce0c33ce5a/PA00155501_0_193621_jacket.jpg/600x600bb.jpg"
     },
     {
       "title": "Wake up!!",
@@ -810,7 +821,8 @@ window.ARCHIVE_SONG_META = {
       "singer": "全員",
       "streamUrl": "https://nex-tone.link/hhTXzb9w8",
       "videoUrl": "https://www.youtube.com/watch?v=O8CPTwwbvBA",
-      "videoType": "リリックビデオ"
+      "videoType": "リリックビデオ",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/43/37/02/4337024f-e5fd-79ca-87ec-5dc1c7523e4d/PA00155503_0_193627_jacket.jpg/600x600bb.jpg"
     },
     {
       "title": "ガラクタロード",
@@ -876,7 +888,8 @@ window.ARCHIVE_SONG_META = {
       "singer": "有村麻央・紫雲清夏・姫崎莉波",
       "streamUrl": "https://nex-tone.link/Bz2VL7t4z",
       "videoUrl": "https://www.youtube.com/watch?v=YsYrh_51cC4",
-      "videoType": "公式MV"
+      "videoType": "公式MV",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f7/df/60/f7df6060-49c4-bd6f-56cc-727197735151/PA00157255_0_196115_jacket.jpg/600x600bb.jpg"
     },
     {
       "title": "冠菊",
@@ -887,7 +900,8 @@ window.ARCHIVE_SONG_META = {
       "singer": "葛城リーリヤ・花海咲季・藤田ことね",
       "streamUrl": "https://nex-tone.link/xmGWsh5Da",
       "videoUrl": "https://www.youtube.com/watch?v=AsnMofieWkQ",
-      "videoType": "公式MV"
+      "videoType": "公式MV",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d0/34/26/d03426da-b1b6-a447-0a6f-d6593470c1df/PA00159209_0_198292_jacket.jpg/600x600bb.jpg"
     },
     {
       "title": "仮装狂騒曲",
@@ -898,7 +912,8 @@ window.ARCHIVE_SONG_META = {
       "singer": "月村手毬・篠澤広・倉本千奈",
       "streamUrl": "https://nex-tone.link/M4Acesfws",
       "videoUrl": "https://www.youtube.com/watch?v=8YNzp2vRS9I",
-      "videoType": "公式MV"
+      "videoType": "公式MV",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2c/02/a7/2c02a73a-6953-3802-d897-fcb13025b133/PA00164491_0_202834_jacket.jpg/600x600bb.jpg"
     },
     {
       "title": "White Night! White Wish!",
@@ -909,7 +924,8 @@ window.ARCHIVE_SONG_META = {
       "singer": "葛城リーリヤ・花海佑芽・藤田ことね",
       "streamUrl": "https://nex-tone.link/e4feYe655",
       "videoUrl": "https://www.youtube.com/watch?v=MXWTuX-QC00",
-      "videoType": "公式MV"
+      "videoType": "公式MV",
+      "image": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9c/09/66/9c0966b2-5de1-6fdd-a4d7-7de523d010bd/PA00168107_0_207461_jacket.jpg/600x600bb.jpg"
     },
     {
       "title": "ハッピーミルフィーユ",
@@ -942,7 +958,8 @@ window.ARCHIVE_SONG_META = {
       "singer": "葛城リーリヤ・紫雲清夏・花海咲季",
       "streamUrl": "https://nex-tone.link/ZCNRRriUB",
       "videoUrl": "https://www.youtube.com/watch?v=CcA49B2t7j4",
-      "videoType": "公式MV"
+      "videoType": "公式MV",
+      "image": "https://pimg.awa.io/v2/jacket/a4bd9dbc19bb02916a01.w630.h630.v1794758749.jpg"
     },
     {
       "title": "古今東西ちょちょいのちょい",
