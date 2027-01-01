@@ -472,11 +472,20 @@ test("several recordings form one ordered dialogue list with unique anchors",asy
  const a=ep.recording,b=structuredClone(a);b.id="episode-2";b.label="第2話";b.turns=b.turns.slice(0,2);delete b.excerpts;
  const textsA=a.turns.map((r,i)=>"第1の原文 "+i),textsB=["次の原文A","次の原文B"];
  sealFixture(ep,a,textsA);sealFixture(ep,b,textsB);ep.additionalRecordings=[b];
- const {app}=await render("?commu="+ep.id+"&recording=episode-2",{[k]:ep},{hash:"#read="+testKey.toString("base64url"),storage:new Map()});
+ b.subtitle="テストのサブタイトル";
+ const {app}=await render("?commu="+ep.id,{[k]:ep},{hash:"#read="+testKey.toString("base64url"),storage:new Map()});
  assert.deepEqual(cls(app,"reader-turn-text").map(x=>x.textContent),[...textsA,...textsB]);
  assert.equal(cls(app,"dialogue-list").length,1);
  assert.equal(new Set(cls(app,"reader-turn").map(e=>e.id)).size,50);
  assert.equal(cls(app,"episode-part").length,0);
+ const picker=cls(app,"reader-part-tab");
+ assert.ok(picker.some(x=>x.textContent.includes("テストのサブタイトル")));
+ picker.find(x=>x.textContent.startsWith("第2話")).listeners.click();
+ assert.deepEqual(cls(app,"reader-turn-text").map(x=>x.textContent),textsB);
+ picker.find(x=>x.textContent==="全話").listeners.click();
+ assert.deepEqual(cls(app,"reader-turn-text").map(x=>x.textContent),[...textsA,...textsB]);
+ const linked=(await render("?commu="+ep.id+"&recording=episode-2",{[k]:ep},{hash:"#read="+testKey.toString("base64url"),storage:new Map()})).app;
+ assert.deepEqual(cls(linked,"reader-turn-text").map(x=>x.textContent),textsB);
 });
 test("second independent recording is routed under its actual title and profile facts cite it",async()=>{
  const keyPath="commu/episodes/support-tanoshiku-nayamou.json",ep=JSON.parse(fs.readFileSync(path.join(dir,keyPath)));
@@ -592,6 +601,19 @@ test("summary-only profile uses person-specific authored insights and links back
  const point=cls(story,"dialogue-point").find(p=>p.id==="point-summary-insight-misuzu-kotone-friends%3Amisuzu");
  assert.ok(point,"summary reader has an authored insight");
  assert.ok(point.textContent.includes("考察候補"));
+ assert.ok(point.textContent.includes("根拠の発言・描写（要約）"));
+ assert.ok(cls(point,"point-evidence-excerpt").length>0);
+ const local=cls(point,"reader-ref").filter(x=>x.href.startsWith("#"));
+ assert.ok(local.length>0);
+ for(const a of local){
+   const target=story.walk().find(x=>x.id===a.href.slice(1));
+   assert.ok(target&&target.className.includes("point-evidence"),a.href);
+ }
+ const searchBox=cls(story,"reader-search")[0];searchBox.value="ことねへの誤解を認めても勝負は譲らない";searchBox.listeners.input();
+ const result=cls(story,"dialogue-point").find(p=>p.id===point.id);
+ assert.ok(result);
+ for(const a of cls(result,"reader-ref").filter(x=>x.href.startsWith("#")))assert.ok(story.walk().some(x=>x.id===a.href.slice(1)));
+ searchBox.value="";searchBox.listeners.input();
  assert.ok(cls(story,"reader-observation-text").length>0);
  assert.equal(cls(story,"reader-turn-text").length,0);
  const {app}=await render("?character=misuzu");
@@ -626,4 +648,21 @@ test("profile headings identify specific topics rather than a relationship-name 
  const old=cls(fallback,"point-title").map(x=>x.textContent);
  assert.ok(old.includes("清夏が恐竜だと思ったバルーンアート"));
  assert.ok(old.every(t=>!/との\s*(?:関わり(?:方)?|関係(?:性)?)$/.test(t)));
+});
+
+test("summary chapters filter only confirmed ranges and keep the unknown compilation range honest",async()=>{
+ const id="wS0nQ3LRFLM",key="commu/drafts/"+id+".json";
+ const d=JSON.parse(fs.readFileSync(path.join(dir,key)));
+ const normal=(await render("?draft="+id)).app;
+ assert.match(normal.textContent,/第16〜20話（話ごとの境界未確認）/);
+ assert.equal(cls(normal,"reader-part-tab").length,0);
+ d.sourceParts=[{number:16,startSec:0,endSec:300,basis:"screen_title",subtitle:"確認済みサブタイトル"},{number:17,startSec:300,endSec:600,basis:"screen_title"}];
+ const {app}=await render("?draft="+id,{[key]:d});
+ const total=cls(app,"reader-turn").length;
+ const selected=cls(app,"reader-part-tab").find(x=>x.textContent.includes("確認済みサブタイトル"));
+ assert.ok(selected);selected.listeners.click();
+ const shown=cls(app,"reader-turn");assert.ok(shown.length>0&&shown.length<total);
+ assert.ok(shown.every(x=>Number(x.id.split("-")[1])<300));
+ cls(app,"reader-part-tab").find(x=>x.textContent==="全話").listeners.click();
+ assert.equal(cls(app,"reader-turn").length,total);
 });

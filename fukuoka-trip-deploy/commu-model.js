@@ -113,6 +113,26 @@
     const available=parts.filter(p=>p.available).length;
     return {parts,available,total:parts.length,percent:Math.floor(available*100/parts.length),sealed,pointCount,turnCount,complete:ep?.reviewStatus==="verified"&&sealed===parts.length&&available===parts.length&&recordings.every(r=>r.commentaryPoints?.length)};
   }
+  function sourceParts(meta,duration){
+    const supplied=Array.isArray(meta?.sourceParts)?meta.sourceParts:[];
+    const parts=supplied.filter(p=>p&&Number.isInteger(p.number)&&p.number>=0&&Number.isInteger(p.startSec)&&Number.isInteger(p.endSec)&&
+      p.startSec>=0&&p.endSec>p.startSec&&p.endSec<=duration&&["screen_title","source_chapter","user_confirmed"].includes(p.basis))
+      .sort((a,b)=>a.startSec-b.startSec);
+    if(new Set(parts.map(p=>p.number)).size!==parts.length||parts.some((p,i)=>i&&p.startSec<parts[i-1].endSec))return [];
+    return parts.map(p=>({...p,id:"episode-"+p.number,label:"第"+p.number+"話"+(nonempty(p.subtitle)?" · "+p.subtitle:"")}));
+  }
+  function sourcePartLabel(title){
+    const m=String(title||"").normalize("NFKC").match(/(?:第\s*)?(\d+)\s*[〜～~–-]\s*(?:第\s*)?(\d+)\s*話/);
+    if(m)return "第"+m[1]+"〜"+m[2]+"話（話ごとの境界未確認）";
+    const one=String(title||"").normalize("NFKC").match(/第\s*(\d+)\s*話/);
+    return one?"第"+one[1]+"話":null;
+  }
+  function recordingPartOptions(meta,ep){
+    const recordings=recordingList(ep);
+    const parts=partProgress(meta,ep).parts;
+    const items=parts.length?parts:recordings.map(r=>({id:r.id,label:r.label,available:!!r.turns?.length,turnCount:r.turns?.length||0}));
+    return items.map(p=>{const r=recordings.find(x=>x.id===p.id);return {...p,label:p.label+(nonempty(r?.subtitle)?" · "+r.subtitle:"")};});
+  }
   function recordingRows(ep,meta,people,recordingId){
     const r=recordingId?recordingList(ep).find(r=>r.id===recordingId):recordingList(ep)[0];if(!r)return [];
     const ids=new Set(), known=byId(people.characters);let last=-1;
@@ -543,15 +563,13 @@
     };
     // Editorial profile insights are rooted in the same exact source rows.
     // They are not scene summaries, and are valid even if the source is still provisional.
-    const curatedNotes=new Set();
     for(const n of profileData?.insights||[]){
       if(!known.has(n.subjectId)||!profileSections.some(s=>s.id===n.section)||
         !nonempty(n.title)||!nonempty(n.body)||!n.evidenceRefs?.length||
         !Array.isArray(n.relatedIds)||n.relatedIds.some(x=>!known.has(x)||x===n.subjectId))continue;
       const refs=n.evidenceRefs.map(ref=>book.rows.find(r=>r.id===ref.id&&r.fingerprint===ref.fingerprint&&reliable(r)));
       if(!refs.every(Boolean)||!refs.some(r=>rowPeople(r).includes(n.subjectId)))continue;
-      curatedNotes.add(n.sourceNoteId);
-      append({id:n.id,title:n.title,summary:n.body,refs},"insight",[{characterId:n.subjectId,section:n.section,
+      append({id:n.id,title:n.title,summary:n.body,refs,sourceNoteId:n.sourceNoteId},"insight",[{characterId:n.subjectId,section:n.section,
         label:n.title,statement:n.body,relatedIds:n.relatedIds,title:n.title,refs}],null);
     }
     for(const [list,kind] of [[book.conversations||[],"conversation"],[book.notes||[],"character"],[book.article||[],"plot"]]){
@@ -569,8 +587,7 @@
           facets.push({characterId:subject,section,label:profileTopicLabel(n.topic),statement:n.summary});
         // Keep the source note for context, but do not duplicate the same subject
         // after an authored insight has been added.
-        const remaining=curatedNotes.has(n.id)?facets.filter(f=>!items.some(p=>p.kind==="insight"&&p.facets.some(x=>x.characterId===f.characterId)&&p.refs.some(r=>n.refs.some(x=>x.id===r.id)))):facets;
-        append(n,kind==="character"&&n.topic==="relationship"?"relationship":kind,remaining);
+        append(n,kind==="character"&&n.topic==="relationship"?"relationship":kind,facets);
       }
     }
     if(ep)for(const c of ep.claims||[]){
@@ -580,7 +597,44 @@
       const section=/制作|歌|表現|主体性/.test(c.topic)?"idol":c.objectId?"relationships":"traits";
       append({id:c.id,title:c.topic,summary:c.statement,refs},"claim",[{characterId:c.subjectId,section,label:c.topic,relatedId:c.objectId,statement:c.statement}],c);
     }
-    return items;
+    const accepted=[];
+    const scope=(p,f)=>f.refs||p.refs;
+    for(const p of items){
+      p.refs=[...p.refs].sort(byTime);p.refIds=p.refs.map(r=>r.id);
+      if(p.kind==="insight"||!p.facets.length){accepted.push(p);continue;}
+      const merged=new Set();
+      const facets=p.facets.filter(f=>{
+        const prior=accepted.find(other=>other.facets.some(g=>{
+          if(g.characterId!==f.characterId)return false;
+          const a=scope(p,f),b=scope(other,g),covers=a.every(r=>b.some(x=>x.id===r.id));
+          const related=f.relatedIds||[f.relatedId].filter(Boolean),otherRelated=g.relatedIds||[g.relatedId].filter(Boolean);
+          const sameRelated=related.every(x=>otherRelated.includes(x));
+          const sameNote=other.source?.sourceNoteId===p.source?.id;
+          const x=normalize(f.statement),y=normalize(g.statement);
+          // Different themes can share the same evidence. For different source
+          // notes require actual wording overlap, not simply a shared scene.
+          const grams=t=>new Set(Array.from({length:Math.max(0,t.length-2)},(_,i)=>t.slice(i,i+3)));
+          const gx=grams(x),gy=grams(y), overlap=[...gx].filter(k=>gy.has(k)).length/Math.max(1,Math.min(gx.size,gy.size));
+          return covers&&(x===y||other.kind==="insight"&&sameRelated&&(sameNote||g.section===f.section&&overlap>=.45));
+        }));
+        if(!prior)return true;
+        merged.add(prior);return false;
+      });
+      if(!facets.length){
+        // Preserve old deep links when the entire POINT was superseded.
+        const target=[...merged][0];if(target)(target.aliases??=[]).push(p.anchor);
+        continue;
+      }
+      if(facets.length!==p.facets.length){
+        p.facets=facets;
+        p.refs=[...new Map(facets.flatMap(f=>scope(p,f)).map(r=>[r.id,r])).values()].sort(byTime);
+        p.refIds=p.refs.map(r=>r.id);
+        p.body=facets.map(f=>known.get(f.characterId)?.name+"： "+f.statement).join("\n");
+        p.title=profileHeading([...facets.map(f=>f.title)],facets.map(f=>f.statement));
+      }
+      accepted.push(p);
+    }
+    return accepted;
   }
   // Profile presentation: one complete POINT per person, irrespective of the
   // number of facets. Keep atomic facts for source search and relationship views.
@@ -764,5 +818,5 @@
     }
     return [...forms.values()].sort((a,b)=>a.from.localeCompare(b.from)||a.to.localeCompare(b.to)||a.form.localeCompare(b.form));
   }
-  return Object.freeze({recordingList,partProgress,recordingRows,recordingPoints,commuOwner,commuBrowseEntries,profileSections,profileFacts,profileArticles,candidatePoints,chronology,chronological,conversationRows,readerSections,correctObservation,pairDirectory,pairPerspective,addressEntries,world,worldLabel,chapterOrder,isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
+  return Object.freeze({sourceParts,sourcePartLabel,recordingPartOptions,recordingList,partProgress,recordingRows,recordingPoints,commuOwner,commuBrowseEntries,profileSections,profileFacts,profileArticles,candidatePoints,chronology,chronological,conversationRows,readerSections,correctObservation,pairDirectory,pairPerspective,addressEntries,world,worldLabel,chapterOrder,isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
 });

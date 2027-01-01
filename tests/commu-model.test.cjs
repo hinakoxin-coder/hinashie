@@ -117,3 +117,22 @@ test("profile POINT merges identical articles with multiple facets and sources, 
  assert.ok(p.articles.some(a=>a.title!==original.title));
  assert.ok(p.reference.length>0);
 });
+
+test("source chapter filters require explicitly verified non-overlapping ranges",()=>{
+ assert.equal(M.sourceParts({sourceParts:[{number:1,startSec:0,endSec:20,basis:"guess"}]},100).length,0);
+ assert.equal(M.sourceParts({sourceParts:[{number:1,startSec:0,endSec:40,basis:"screen_title"},{number:2,startSec:30,endSec:80,basis:"screen_title"}]},100).length,0);
+ assert.equal(M.sourceParts({sourceParts:[{number:16,startSec:0,endSec:20,basis:"source_chapter",subtitle:"確認済み題名"}]},100)[0].label,"第16話 · 確認済み題名");
+ assert.equal(M.sourcePartLabel("第４章16～20話まとめ"),"第16〜20話（話ごとの境界未確認）");
+});
+
+test("candidate POINT consolidation preserves a new claim sharing the same source",()=>{
+ const characters={characters:[{id:"a",name:"A"},{id:"b",name:"B"}]};
+ const row={id:"r",videoId:"v",startSec:0,endSec:4,speakerId:"a",targetIds:["b"],mentionedIds:[],fingerprint:"x",text:"要約"};
+ const evidenceRefs=[{id:"r",fingerprint:"x"}];
+ const n=(id,summary)=>({id,title:id,summary,refs:[row],directions:[{subjectId:"a",objectId:"b",summary,evidenceRefs}]});
+ const book={sourceVideoId:"v",rows:[row],conversations:[n("original","相手の料理の技量を認める"),n("duplicate","相手の料理の技量を認める"),n("distinct","苦手な食材を伝えている")],notes:[],article:[]};
+ const results=M.candidatePoints(book,null,characters,{insights:[]});
+ assert.equal(results.length,2);
+ assert.ok(results[0].aliases.includes("point-summary-conversation-duplicate"));
+ assert.ok(results.some(p=>p.title==="distinct"));
+});
