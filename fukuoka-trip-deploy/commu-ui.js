@@ -121,15 +121,15 @@
   }
   function episodeProgress(progress,episodeId,selected,compact=false){
     if(!progress)return null;
-    const {available,total,percent,parts,sealed,turnCount,pointCount,complete}=progress;
+    const {available,total,percent,parts,sealed,turnCount,pointCount,complete,provisional}=progress;
     if(total===null)return add($("div","episode-progress"+(compact?" episode-progress-compact":"")),
       meta($("strong","",available?"収録 "+available+"話":"未収録"),badge("全話数未確定","partial")),note("原文 "+(turnCount||0)+"件 ・ POINT "+(pointCount||0)+"件"));
     const bar=add($("div","episode-progress-track"),...parts.map(p=>{
       const node=$("span",p.available?"has-recording":"");node.title=p.label+"："+(p.available?"収録あり":"未収録");return node;
     }));
     bar.setAttribute("role","progressbar");bar.setAttribute("aria-label","収録話数");bar.setAttribute("aria-valuemin","0");bar.setAttribute("aria-valuemax",String(total));bar.setAttribute("aria-valuenow",String(available));
-    const panel=add($("div","episode-progress"+(compact?" episode-progress-compact":"")),meta($("strong","","収録 "+available+" / "+total+"話"),$("span","",percent+"%"),complete?badge("完成"):available<total?badge("未完了","partial"):badge("全話収録・精度別途確認","partial")),bar);
-    panel.append(note("原文 "+(turnCount||0)+"件 ・ POINT "+(pointCount||0)+"件"));
+    const panel=add($("div","episode-progress"+(compact?" episode-progress-compact":"")),meta($("strong","",(provisional?"OCR一次取得 ":"収録 ")+available+" / "+total+"話"),$("span","",percent+"%"),provisional?badge("画面・原音照合待ち","partial"):complete?badge("完成"):available<total?badge("未完了","partial"):badge("全話収録・精度別途確認","partial")),bar);
+    panel.append(note((provisional?"原文候補 ":"原文 ")+(turnCount||0)+"件 ・ "+(provisional?"照合済み話数 "+(available-provisional)+"/"+total+"話":"POINT "+(pointCount||0)+"件")));
     if(!compact)panel.append(note("収録話数の進捗。セリフの完全一致率ではありません。"));
     return panel;
   }
@@ -190,11 +190,22 @@
     const full=unlockedIds.size===recordings.length;
     const progress=M.partProgress(item,ep);
     const partChoices=M.recordingPartOptions(item,ep),requested=new URLSearchParams(location.search).get("recording")||"";
-    let selectedPart=partChoices.some(p=>p.id===requested&&p.available)?requested:"";
+    const provisional=!!progress.provisional;
+    const stepChoices=item.category==="affection"&&progress.total===37?[{id:"step-1",label:"STEP 1",first:1,last:10},{id:"step-2",label:"STEP 2",first:11,last:20},{id:"step-3",label:"STEP 3",first:21,last:27},{id:"step-4",label:"STEP 4",first:28,last:37}]:[];
+    const chapters=M.sourceParts(item,ep.source.durationSeconds);
+    const summaryPoints=provisional?readerAnnotations(library.books.get(item.sourceVideoId),ep):[];
+    const chapterAt=t=>chapters.find(p=>p.startSec<=t&&t<p.endSec)?.id;
+    const summaryPart=p=>chapterAt(p.refs.at(-1).startSec);
+    const incomingStep="step-"+new URLSearchParams(location.search).get("step");
+    const hash=location.hash.slice(1);
+    const incomingPoint=summaryPoints.find(p=>p.anchor===hash||p.aliases?.includes(hash));
+    let selectedPart=partChoices.some(p=>p.id===requested&&p.available)?requested:
+      incomingPoint?summaryPart(incomingPoint)||"":stepChoices.some(p=>p.id===incomingStep)?incomingStep:stepChoices[0]?.id||"";
+    const inScope=id=>{const step=stepChoices.find(s=>s.id===selectedPart),n=Number(id?.replace("episode-",""));return !selectedPart||id===selectedPart||!!step&&n>=step.first&&n<=step.last;};
     const rowOrder=new Map(allRows.map((r,i)=>[r.id,i]));
     points.sort((a,b)=>rowOrder.get(a.refs.at(-1).id)-rowOrder.get(b.refs.at(-1).id));
     const header=add(tint($("header","reader-header dialogue-header"),item.characterIds[0]),commuBack(item.sourceVideoId,item.category),
-      $("h1","reader-title",item.title),meta(badge(categoryName(item.category)),badge(full?"画面セリフ":dialogue.length?"一部原文未表示":"原文未表示",full?"":"partial"),
+      $("h1","reader-title",item.title),meta(badge(categoryName(item.category)),badge(full?(provisional?"OCR原文候補":"画面セリフ"):dialogue.length?"一部原文未表示":"原文未表示",full?"":"partial"),
         ep.source.kind==="recording"?note("出典：提供録画"):link("元動画 ↗",M.videoUrl(item.sourceVideoId),"commu-source-link",true)),
       episodeProgress(progress,ep.id,null,true),
       add($("div","commu-tags"),...item.characterIds.filter(id=>personMap.has(id)).map(personChip)));
@@ -204,7 +215,7 @@
     const renderLine=r=>add(tint(Object.assign($("article","reader-turn commu-evidence"),{id:r.anchor}),r.speakerId),
       add($("div","reader-time"),$("span","commu-timestamp",M.time(r.startSec))),
       add($("div","reader-turn-body"),add($("div","reader-speaker"),speakerChip(r.speakerId,r.speakerName),
-        r.level==="high"?badge("話者・判読保留","partial"):null),
+        r.ocrReview?badge("OCR要照合","partial"):r.level==="high"?badge("話者・判読保留","partial"):null,r.screenKind==="screen_description"?badge("画面内の描写"):null),
         para(r.text,"reader-turn-text")));
     const visibleIds=new Set(dialogue.map(r=>r.id));
     const citedIds=new Set(points.flatMap(p=>p.refs.map(r=>r.id)));
@@ -225,7 +236,7 @@
     };
     const paint=()=>{
       const q=M.normalize(search.value);
-      const scoped=dialogue.filter(r=>!selectedPart||r.sourceTimeline===selectedPart);
+      const scoped=dialogue.filter(r=>inScope(r.sourceTimeline));
       const scopeIds=new Set(scoped.map(r=>r.id));
       const matched=new Set(scoped.filter(r=>!q||M.normalize(r.text+" "+r.speakerName).includes(q)).map(r=>r.id));
       const pointMatch=p=>!q||M.normalize([p.title,p.body,...p.facets.flatMap(f=>[name(f.characterId),f.label,M.profileSections.find(s=>s.id===f.section)?.label])].join(" ")).includes(q);
@@ -235,6 +246,26 @@
         const a=rowOrder.get(p.refs[0].id),b=rowOrder.get(p.refs.at(-1).id);
         for(const r of scoped)if(rowOrder.get(r.id)>=a&&rowOrder.get(r.id)<=b)matched.add(r.id);
       }
+      // Existing POINTs retain the original evidence IDs. Place at the
+      // chapter/time of that evidence, not a guessed transcript match.
+      const summaryAt=new Map(), unattached=[];
+      for(const p of summaryPoints.filter(p=>inScope(summaryPart(p))&&pointMatch(p))){
+        const t=p.refs.at(-1).startSec,chapter=summaryPart(p);
+        const local=scoped.filter(r=>r.sourceTimeline===chapter);
+        const nearest=local.find(r=>r.startSec>=t)||local.at(-1);
+        if(!nearest){unattached.push(p);continue;}
+        if(q)matched.add(nearest.id);
+        if(!summaryAt.has(nearest.id))summaryAt.set(nearest.id,[]);
+        summaryAt.get(nearest.id).push(p);
+      }
+      const summaryCard=p=>add(Object.assign($( "aside","dialogue-point"),{id:p.anchor}),
+        ...((p.aliases||[]).map(id=>Object.assign($("span","point-anchor-alias"),{id}))),
+        add($("div","point-heading"),$("span","point-label","POINT"),$("span","point-basis","既存の要約に基づく考察候補")),
+        $("h3","point-title",p.title),add($("div","point-facets"),...p.facets.map(f=>add($("span","point-facet"),$("strong","",name(f.characterId)),$("span","",f.label)))),
+        ...p.body.split("\n").map(t=>para(t,"point-body")),
+        note("元の場面・時刻に基づく考察です。上のOCR行との逐語照合は未実施。"),
+        add($("div","point-sources"),$("span","point-source-label","根拠の発言・描写（要約）"),
+          ...p.refs.map(r=>add($("div","point-evidence-entry"),meta(link(M.time(r.startSec),M.videoUrl(r.videoId,r.startSec),"reader-ref",true),$("strong","",r.speakerName||name(r.speakerId)||"画面描写")),para(r.text,"point-evidence-excerpt")))));
       const shown=scoped.filter(r=>matched.has(r.id));
       const at=new Map();
       for(const p of selected){
@@ -249,21 +280,22 @@
         const chapter=partChoices.find(p=>p.id===r.sourceTimeline);
         const heading=chapter&&priorPart!==r.sourceTimeline?$("h3","reader-chapter-heading",chapter.label):null;
         priorPart=r.sourceTimeline;
-        return [...(heading?[heading]:[]),showLine(r),...(at.get(r.id)||[]).map(pointCard)];
+        return [...(heading?[heading]:[]),showLine(r),...(at.get(r.id)||[]).map(pointCard),...(summaryAt.get(r.id)||[]).map(summaryCard)];
       });
       const locked=recordings.find(r=>r.id===selectedPart&&r.privateDialogue&&!unlockedIds.has(r.id));
+      content.push(...unattached.map(summaryCard));
       list.replaceChildren(...(content.length?content:[empty(locked?"この話の原文は収録済みです。全話対応の専用閲覧リンクを開くと表示できます。":dialogue.length?"該当するセリフがありません。":"表示できるセリフはまだありません。")]));
-      count.textContent=shown.length+" / "+allRows.filter(r=>!selectedPart||r.sourceTimeline===selectedPart).length+"件";
+      count.textContent=shown.length+" / "+allRows.filter(r=>inScope(r.sourceTimeline)).length+"件";
     };
     search.placeholder="セリフ・人物・考察テーマを検索";search.setAttribute("aria-label","セリフ・考察検索");
     search.addEventListener("input",paint);paint();
     const protectedRows=recordings.filter(r=>r.privateDialogue&&!unlockedIds.has(r.id)).reduce((n,r)=>n+r.turns.length,0);
-    const notice=full?note("画面セリフと考察を区別して表示。※は判読保留。音声との一致・抜け漏れは未確定。"):protectedRows?add($("div","dialogue-access-notice"),
+    const notice=full?note(provisional?"提供動画のOCR一次原文候補。要照合の行を明示し、既存POINTの要約と分離しています。画面・原音との一致、抜け漏れは未確定。":"画面セリフと考察を区別して表示。※は判読保留。音声との一致・抜け漏れは未確定。"):protectedRows?add($("div","dialogue-access-notice"),
       $("strong","","収録済み "+allRows.length+"件・現在表示 "+dialogue.length+"件"),
       para(unlockFailed?"一部または全部の閲覧キーが一致しません。全話対応の最新の専用閲覧リンクを開いてください。":"原文データは保存されています。Xなどのアプリ内ブラウザーでは閲覧状態が引き継がれない場合があります。保存済みの専用閲覧リンクを開くと収録済みのセリフをすべて表示できます。"),dialogue.length?note("表示可能："+recordings.filter(r=>unlockedIds.has(r.id)).map(r=>r.label).join("・")+" ／ 未表示："+recordings.filter(r=>r.privateDialogue&&!unlockedIds.has(r.id)).map(r=>r.label).join("・")):null):note("セリフ原文はまだ登録されていません。");
-    const partPicker=readerPartPicker(partChoices,selectedPart,id=>{selectedPart=id;paint();});
+    const partPicker=readerPartPicker([...stepChoices,...partChoices],selectedPart,id=>{selectedPart=id;paint();});
     const body=add(Object.assign($("section","dialogue-section"),{id:"dialogue-list"}),$("h2","","セリフ・考察ポイント"),notice,partPicker,
-      dialogue.length?add($("div","reader-toolbar"),search,count):null,dialogue.length?list:null,dialogue.length&&!points.length?note("考察ポイントは整理中です。"):null);
+      dialogue.length?add($("div","reader-toolbar"),search,count):null,dialogue.length||summaryPoints.length?list:null,dialogue.length&&!points.length&&!summaryPoints.length?note("考察ポイントは整理中です。"):null);
     add(app,nav("episodes"),header,body);
     if(location.hash&&!location.hash.startsWith("#read="))requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
   }
@@ -689,15 +721,16 @@
     return link("‹ "+(personal&&v?.ownerId?name(v.ownerId)+"の"+categoryName(category):personal?"アイドルコミュ":categoryName(category)),
       personal?browseUrl("idol",v?.ownerId,category):browseUrl(category),"profile-back");
   }
-  const inputLabels={complete:"完成",recorded:"全話セリフ収録・精度確認待ち",partial:"セリフ収録途中",summary:"要約あり・原文なし",missing:"未解析",unregistered:"動画未登録"};
+  const inputLabels={ocr:"OCR一次取得済・照合待ち",complete:"完成",recorded:"全話セリフ収録・精度確認待ち",partial:"セリフ収録途中",summary:"要約あり・原文なし",missing:"未解析",unregistered:"動画未登録"};
   function inputBadge(state){return badge(inputLabels[state]||"未登録",["complete","recorded"].includes(state)?"":"partial");}
   function analysisProgress(v){
-    const a=v.analysis;if(!a||a.percent===null)return note("動画処理率：不明");
+    const a=v.analysis;if(v.progress?.provisional)return note("OCR一次走査済み・画面照合待ち");
+    if(!a||a.percent===null)return note("動画処理率：不明");
     return add($("div","source-analysis-progress"),meta($("span","","AI要約用の動画処理"),$("strong","",a.percent+"%")),
       Object.assign($("progress"),{max:100,value:a.percent}),note(M.time(a.processedSeconds)+" / "+M.time(a.duration)+(a.gapCount?" · 要確認 "+a.gapCount+"区間":"")));
   }
   function slotRow(slot,owner){
-    const label=slot.state==="recorded"?"登録動画の原文収録済":inputLabels[slot.state];
+    const label=slot.state==="ocr"?"OCR "+slot.progress.available+"/"+slot.progress.total+"話・照合待ち":slot.state==="recorded"?"登録動画の原文収録済":inputLabels[slot.state];
     const a=link("",browseUrl("idol",owner,"affection")+"#affection-step-"+slot.step,"step-status "+slot.state);
     return add(a,$("strong","","STEP "+slot.step),$("small","","第"+slot.first+"〜"+slot.last+"話"),$("span","step-status-label",label),$("small","",slot.items.length?slot.items.length+"本登録":"公開状況は未判定"));
   }
@@ -731,7 +764,7 @@
     for(const [el,event] of [[search,"input"],[select,"change"]])el.addEventListener(event,()=>{limit=15;paint();});
     more.addEventListener("click",()=>{limit+=15;paint();});
     const stats=add($("div","input-status-grid"),...[
-      ["complete","完成",count("complete")],["recorded","全話原文収録",count("recorded")],["partial","原文収録途中",count("partial")],["summary","要約のみ",count("summary")],["missing","未解析",count("missing")]
+      ["complete","完成",count("complete")],["recorded","全話原文収録",count("recorded")],["ocr","OCR一次取得済",count("ocr")],["partial","原文収録途中",count("partial")],["summary","要約のみ",count("summary")],["missing","未解析",count("missing")]
     ].map(([id,label,n])=>add($("div","input-stat "+id),$("strong","",String(n)),$("span","",label))));
     add(panel,stats,note("登録済み元動画単位。全話原文収録済みは再投入候補から除外します。収録率と動画処理率は別指標です。"),
       $("h3","","次にDriveへ入れる動画候補"),note("サイトの収録状況から算出。Driveに既にあるかどうかはこの一覧では判定しません。"),
@@ -741,12 +774,12 @@
       ...idols.map(p=>add(tint($("article","affection-matrix-row"),p.id),add(link("",browseUrl("idol",p.id,"affection"),"affection-matrix-person"),charIcon(p.id),$("strong","",p.name)),stepStrip(records,p.id))));
     return [add($("nav","input-dashboard-nav"),link("次の動画候補","#input-progress","profile-external"),link("アイドル別STEP進捗","#affection-progress","profile-external"),link("全動画の状態","#inventory","profile-external")),Object.assign(section("原文収録・解析の進捗",panel),{id:"input-progress"}),Object.assign(section("親愛度コミュのSTEP別進捗",matrix),{id:"affection-progress"})];
   }
-  function browseCard(v){
-    const b=v.book,recorded=recordedItem(v.videoId),href=recorded?M.detailUrl(recorded.id):b?.manual&&!b.processedSeconds?bookUrl(b):draftUrl(v.videoId);
+  function browseCard(v,slot=null){
+    const b=v.book,recorded=recordedItem(v.videoId),href=recorded?M.detailUrl(recorded.id)+(slot?.step&&v.stepCoverage?.includes(slot.step)?"&step="+slot.step:""):b?.manual&&!b.processedSeconds?bookUrl(b):draftUrl(v.videoId);
     const cast=v.cast.filter(id=>personMap.has(id)&&id!=="producer").slice(0,4);
     const art=v.category==="music"?cover(v.title,"record-art"):null;
     return add(link("",href,"commu-card browse-record"+(art?" with-cover":"")),art,add($("div","browse-record-top"),$("span","browse-record-type",categoryName(v.category)),inputBadge(M.inputState(v))),
-      $("h3","",v.title),episodeProgress(v.progress,b?.id,null,true),analysisProgress(v),add($("div","browse-record-bottom"),add($("div","browse-cast"),...cast.map(id=>{const icon=charIcon(id);icon.title=name(id);return icon;})),$("span","browse-arrow","›")));
+      $("h3","",v.title),episodeProgress(slot?.step&&v.stepCoverage?.includes(slot.step)?{...v.progress,parts:v.progress.parts.slice(slot.first-1,slot.last),total:slot.last-slot.first+1,available:slot.progress.available,provisional:slot.progress.provisional,percent:Math.floor(slot.progress.available*100/slot.progress.total),turnCount:v.progress.parts.slice(slot.first-1,slot.last).reduce((n,p)=>n+p.turnCount,0)}:v.progress,b?.id,null,true),analysisProgress(v),add($("div","browse-record-bottom"),add($("div","browse-cast"),...cast.map(id=>{const icon=charIcon(id);icon.title=name(id);return icon;})),$("span","browse-arrow","›")));
   }
   function browseMenu(mode){
     return add($("nav",mode?"browse-mode-tabs":"browse-mode-grid"),...browseModes.map(([id,label,desc,style,art])=>{
@@ -786,11 +819,11 @@
       if(groupSteps){
         const groups=groupBy(subset,v=>v.prologue?"エピソード0":v.step?"STEP "+v.step:"話数・STEP未分類");
         const filtered=!!q||ready.checked||!!person;
-        const group=(label,items,slot)=>{const el=add($("section","browse-step"),$("h2","",label),slot?note("第"+slot.first+"〜"+slot.last+"話"):null,items.length?add($("div","browse-record-grid"),...items.map(browseCard)):empty(slot?.items.length?"表示条件に一致する動画なし":"動画未登録（公開状況は未判定）"));if(slot)el.id="affection-step-"+slot.step;return el;};
+        const group=(label,items,slot)=>{const el=add($("section","browse-step"),$("h2","",label),slot?note("第"+slot.first+"〜"+slot.last+"話"):null,items.length?add($("div","browse-record-grid"),...items.map(v=>browseCard(v,slot))):empty(slot?.items.length?"表示条件に一致する動画なし":"動画未登録（公開状況は未判定）"));if(slot)el.id="affection-step-"+slot.step;return el;};
         const slots=M.affectionSlots(base,owner);
         result.replaceChildren(...(groups.has("エピソード0")?[group("エピソード0",groups.get("エピソード0"))]:[]),
-          ...slots.filter(slot=>!filtered||groups.has("STEP "+slot.step)).map(slot=>group("STEP "+slot.step,groups.get("STEP "+slot.step)||[],slot)),
-          ...(groups.has("話数・STEP未分類")?[group("話数・STEP未分類",groups.get("話数・STEP未分類"))]:[]),
+          ...slots.filter(slot=>!filtered||groups.has("STEP "+slot.step)||subset.some(v=>v.stepCoverage?.includes(slot.step))).map(slot=>group("STEP "+slot.step,[...subset.filter(v=>v.stepCoverage?.includes(slot.step)),...(groups.get("STEP "+slot.step)||[])],slot)),
+          ...(groups.get("話数・STEP未分類")?.some(v=>!v.stepCoverage)?[group("話数・STEP未分類",groups.get("話数・STEP未分類").filter(v=>!v.stepCoverage))]:[]),
           ...(!hits.length&&filtered?[empty("該当するコミュはまだ登録されていません。")]:[]));
       }else result.replaceChildren(add($("div","browse-record-grid"),...subset.map(browseCard)),...(!hits.length?[empty("該当するコミュはまだ登録されていません。")]:[]));
       more.hidden=hits.length<=limit;

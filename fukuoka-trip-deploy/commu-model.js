@@ -103,15 +103,16 @@
   function partProgress(meta,ep){
     const recordings=ep?recordingList(ep):[];
     const sealed=recordings.filter(r=>r.turns?.length&&r.privateDialogue).length;
+    const provisional=recordings.filter(r=>r.coverageStatus==="ocr_first_pass").length;
     const pointCount=recordings.reduce((n,r)=>n+(r.commentaryPoints?.length||0),0);
     const turnCount=recordings.filter(r=>r.privateDialogue).reduce((n,r)=>n+r.turns.length,0);
-    if(!integer(meta?.partCount)||meta.partCount<1)return {parts:[],available:recordings.filter(r=>r.turns?.length).length,total:null,percent:null,sealed,pointCount,turnCount,complete:false};
+    if(!integer(meta?.partCount)||meta.partCount<1)return {parts:[],available:recordings.filter(r=>r.turns?.length).length,total:null,percent:null,sealed,pointCount,turnCount,provisional,complete:false};
     const parts=Array.from({length:meta.partCount},(_,i)=>{
       const id="episode-"+(i+1),r=recordings.find(r=>r.id===id&&r.turns?.length>0);
-      return {id,label:"第"+(i+1)+"話",available:!!r,turnCount:r?.turns.length||0};
+      return {id,label:"第"+(i+1)+"話",available:!!r,provisional:r?.coverageStatus==="ocr_first_pass",turnCount:r?.turns.length||0};
     });
     const available=parts.filter(p=>p.available).length;
-    return {parts,available,total:parts.length,percent:Math.floor(available*100/parts.length),sealed,pointCount,turnCount,complete:ep?.reviewStatus==="verified"&&sealed===parts.length&&available===parts.length&&recordings.every(r=>r.commentaryPoints?.length)};
+    return {parts,available,total:parts.length,percent:Math.floor(available*100/parts.length),sealed,pointCount,turnCount,provisional,complete:!provisional&&ep?.reviewStatus==="verified"&&sealed===parts.length&&available===parts.length&&recordings.every(r=>r.commentaryPoints?.length)};
   }
   function sourceParts(meta,duration){
     const supplied=Array.isArray(meta?.sourceParts)?meta.sourceParts:[];
@@ -146,6 +147,7 @@
         sourceTimeline:r.id,sourceLabel:r.label,title:meta.title,category:meta.category,startSec:t.startSec,endSec:t.endSec,speakerId:t.speakerId,
         speakerName:t.speakerId?known.get(t.speakerId).name:t.speakerLabel||"話者不明",targetIds:t.targetIds,mentionedIds:t.mentionedIds,
         text:t.summary,scene:t.scene,verification:"candidate",ambiguity:t.speakerId?"medium":"high",fingerprint:t.fingerprint,
+        ocrFirstPass:r.coverageStatus==="ocr_first_pass",ocrReview:!!t.ocrReview,screenKind:t.screenKind,
         wordingBasis:"screen_only",speakerBasis:t.speakerId?"screen_label":"unclear",tags:[],topics:[],kind:"speech",level:t.speakerId?"medium":"high",
         raw:{verification:"candidate",sourceSignals:{wording:"screen_only"}},curated:true};
     });
@@ -467,16 +469,19 @@
   function inputState(v){
     const p=v.progress;
     if(p.complete)return "complete";
+    if(p.provisional&&p.available===p.total)return "ocr";
     if(p.total!==null&&p.available===p.total&&p.sealed===p.total)return "recorded";
     if(p.available||p.sealed)return "partial";
     return v.processed||v.readable?"summary":"missing";
   }
   function affectionSlots(records,owner){
     return affectionSteps.map(({step,first,last})=>{
-      const items=records.filter(v=>v.category==="affection"&&v.ownerId===owner&&!v.prologue&&v.step===step);
+      const items=records.filter(v=>v.category==="affection"&&v.ownerId===owner&&!v.prologue&&(v.step===step||v.stepCoverage?.includes(step)));
+      const compiled=items.find(v=>v.stepCoverage?.includes(step)&&v.progress.parts.slice(first-1,last).every(p=>p.available));
+      const stepParts=compiled?.progress.parts.slice(first-1,last);
       const states=items.map(inputState);
-      const state=!items.length?"unregistered":states.every(x=>["complete","recorded"].includes(x))?"recorded":states.some(x=>["complete","recorded","partial"].includes(x))?"partial":states.some(x=>x==="summary")?"summary":"missing";
-      return {step,first,last,items,state};
+      const state=stepParts?.some(p=>p.provisional)?"ocr":!items.length?"unregistered":states.every(x=>["complete","recorded"].includes(x))?"recorded":states.some(x=>["complete","recorded","partial"].includes(x))?"partial":states.some(x=>x==="summary")?"summary":"missing";
+      return {step,first,last,items,state,progress:stepParts?{available:stepParts.filter(p=>p.available).length,total:last-first+1,provisional:stepParts.filter(p=>p.provisional).length}:null};
     });
   }
   function commuBrowseEntries(lib,people,inventory,drafts=[]){
@@ -487,7 +492,8 @@
       const book=lib.books.get(v.videoId),draft=draftMap.get(v.videoId),source={...v,ownerId:v.ownerId||book?.ownerId,title:v.title||draft?.title||book?.title};
       const ownerId=commuOwner(source,people),raw=String(source.title||"").normalize("NFKC"),step=affectionStep({...source,book});
       const duration=source.durationSeconds||draft?.durationSeconds||book?.durationSeconds||0,processedSeconds=Math.min(duration,Math.max(0,draft?.processedSeconds||0));
-      return {...source,sourceTitle:source.title,ownerId,book,step:step||null,analysis:{duration,processedSeconds,percent:duration?Math.floor(processedSeconds*100/duration):null,gapCount:draft?.gapCount||0},prologue:source.category==="affection"&&/エピソード\s*0/.test(raw),
+      const stepCoverage=source.category==="affection"&&!step&&book?.partCount===37&&sourcePartLabel(source.title)?.startsWith("第1〜37話")?[1,2,3,4]:null;
+      return {...source,sourceTitle:source.title,ownerId,book,step:step||null,stepCoverage,analysis:{duration,processedSeconds,percent:duration?Math.floor(processedSeconds*100/duration):null,gapCount:draft?.gapCount||0},prologue:source.category==="affection"&&/エピソード\s*0/.test(raw),
         progress:book?.partProgress||partProgress(source,null),title:browseTitle(source,all.get(ownerId)?.name),cast:book?.cast||[],readable:!!(book?.rows.length||book?.manual),processed:!!(book?.rows.length||draft?.processedSeconds)};
     });
   }
@@ -719,7 +725,7 @@
         seenPoints.set(key,article);articles.push(article);
       }
     }
-    const recordedVideos=new Set(episodes.filter(ep=>recordingList(ep).length).map(ep=>ep.source.videoId));
+    const recordedVideos=new Set(episodes.filter(ep=>recordingList(ep).some(r=>r.coverageStatus!=="ocr_first_pass")).map(ep=>ep.source.videoId));
     for(const [vid,book] of lib.books){
       if(recordedVideos.has(vid))continue;
       const ep=episodes.find(e=>e.source.videoId===vid);
