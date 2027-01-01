@@ -22,7 +22,7 @@
       "提供された分割動画の日本語OCR",
       "代表場面の画面確認"
     ],
-    "note": "全15ファイルの動画時間を確認（元動画は約12804秒、整数秒に切り上げ）。最初の900秒をOCR走査し、判別可能な代表場面のみ独自要旨に整理。原音・全発言・各話の厳密な境界は未照合。"
+    "note": "全15ファイルの動画時間を確認。先頭4500秒を日本語OCR走査し、判別しやすい字幕の代表場面を独自要旨に整理。原音・全発言・各話の厳密な境界は未照合。"
   },
   "coverage": {
     "status": "partial",
@@ -30,27 +30,27 @@
     "intervals": [
       {
         "startSec": 0,
-        "endSec": 900,
+        "endSec": 4500,
         "status": "not_fully_verified"
       },
       {
-        "startSec": 900,
+        "startSec": 4500,
         "endSec": 12805,
         "status": "not_fully_verified"
       }
     ],
-    "note": "第1～4話冒頭の部分観察。全話の確認済みを意味しない。",
+    "note": "第1～16話の部分観察。完全照合済みを意味しない。",
     "gaps": [
       {
         "startSec": 0,
-        "endSec": 900,
+        "endSec": 4500,
         "reasons": [
           "OCR保留行・画面と原音の完全照合未実施"
         ],
         "status": "needs_recheck"
       },
       {
-        "startSec": 900,
+        "startSec": 4500,
         "endSec": 12805,
         "reasons": [
           "未解析"
@@ -580,6 +580,584 @@
         "tone": null,
         "gapReason": "原音と全発言の独立照合は未実施"
       }
+    },
+    {
+      "id": "e019",
+      "startSec": 944,
+      "endSec": 990,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [],
+      "scene": "第4話・休日の片付け",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "プロデューサーの資料整理を手伝い、自分のために働く彼にも無理のない歩みを求める。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "複数の判別可能な字幕を独自要旨に整理",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e020",
+      "startSec": 1046,
+      "endSec": 1157,
+      "speakerId": "producer",
+      "targetIds": [
+        "misuzu"
+      ],
+      "mentionedIds": [],
+      "scene": "第5話・歌い方の課題",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "ユニット活動で身についた分業的な歌唱から、ソロとして自身の感情を表現する歌い方への転換を促す。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "複数の判別可能な字幕を独自要旨に整理",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e021",
+      "startSec": 1187,
+      "endSec": 1246,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [],
+      "scene": "第5話・歌で届けたい感情",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "聴衆の心が自分の存在で満たされるような歌を目指す意向を示す。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "複数の判別可能な字幕を独自要旨に整理",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e022",
+      "startSec": 1319,
+      "endSec": 1346,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [
+        "temari"
+      ],
+      "scene": "第6話・手毬のライブ観覧",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "手毬の応援グッズをそろえ、ライバルの偵察であってもファンとして楽しむ姿勢を示す。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "複数の判別可能な字幕を独自要旨に整理",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e023",
+      "startSec": 1407,
+      "endSec": 1536,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [
+        "temari"
+      ],
+      "scene": "第6話・ライブ後の葛藤",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "手毬の危うい歌い方を止めたい一方で、全力で進む姿が彼女自身のペースかもしれないと考え直し、応援したい気持ちも認める。自分らしい歌で伝える決意をする。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "複数の判別可能な字幕を独自要旨に整理",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e024",
+      "startSec": 1703,
+      "endSec": 1765,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "temari"
+      ],
+      "mentionedIds": [
+        "rinwa"
+      ],
+      "scene": "第7話・手毬との直接対話",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "手毬を自分の言葉で叱ることを選び、以前からそうしていればよかったと振り返る。自身のライブに招待する。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "複数の判別可能な字幕を独自要旨に整理",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e025",
+      "startSec": 1955,
+      "endSec": 2076,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [
+        "temari"
+      ],
+      "scene": "第8話・ライブ前の会話",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "プロデューサーの行動に対する誤解を認め、日頃の支援に感謝する。自分なりに歩みを変えて、良いライブにする意向を示す。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "複数の判別可能な字幕を独自要旨に整理",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e026",
+      "startSec": 2118,
+      "endSec": 2259,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [
+        "temari"
+      ],
+      "scene": "第9話・ソロライブ",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "手毬が観覧を約束した日を特別に受け止め、ライブ後に自分なりの努力を振り返り、プロデューサーに褒めてほしいと求める。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "複数の判別可能な字幕を独自要旨に整理",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e027",
+      "startSec": 2405,
+      "endSec": 2489,
+      "speakerId": "temari",
+      "targetIds": [
+        "misuzu"
+      ],
+      "mentionedIds": [
+        "producer"
+      ],
+      "scene": "第10話・相部屋と支え合い",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "相部屋の手続きが済んだ場面で、手毬は他者の助けがなければアイドルを続けられないという認識を述べる。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "複数の判別可能な字幕を独自要旨に整理",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e028",
+      "startSec": 2567,
+      "endSec": 2645,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [
+        "temari"
+      ],
+      "scene": "第10話・アイドルを目指した理由",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "手毬と同じライブを観た経験を振り返り、憧れそのものよりも、友人の視線を奪われた悔しさや自分を見てほしい思いが動機だったと説明する。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "複数の判別可能な字幕を独自要旨に整理",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e029",
+      "startSec": 2653,
+      "endSec": 2749,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [
+        "temari"
+      ],
+      "scene": "第10話・夢の再定義",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "手毬が目指すものよりも高い場所に、自分らしい速度で先に到達するというトップアイドルの夢を告げる。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "複数の判別可能な字幕を独自要旨に整理",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e030",
+      "startSec": 2981,
+      "endSec": 3079,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [
+        "rinwa",
+        "temari"
+      ],
+      "scene": "第11話・燐羽の移籍",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "燐羽の退学・961プロへの移籍を伝える。手毬も動揺しており、絶交中で連絡できない燐羽に会う手段としてN.I.Aへの参加を提案する。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "複数の判別可能な字幕を独自要旨に整理",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e031",
+      "startSec": 3200,
+      "endSec": 3341,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "rinwa"
+      ],
+      "mentionedIds": [],
+      "scene": "第12話・移籍後の対面",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "移籍理由を尋ね、燐羽の振る舞いに違和感を示しながら、SyngUp!の中で誰が最も実力を持つか決着をつけることに同意する。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "複数の判別可能な字幕を独自要旨に整理",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e032",
+      "startSec": 3472,
+      "endSec": 3588,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "temari"
+      ],
+      "mentionedIds": [
+        "rinwa"
+      ],
+      "scene": "第13話・手毬との会話",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "手毬の現在の実力はユニット時代より成長したと評価し、心配しつつ見守る意向を示す。燐羽との勝負も伝える。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "複数の判別可能な字幕を独自要旨に整理",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e033",
+      "startSec": 3703,
+      "endSec": 3725,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "china"
+      ],
+      "mentionedIds": [
+        "temari"
+      ],
+      "scene": "第14話・野菜の相談",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "手毬が花海ファームの野菜しか食べなくなったと相談し、千奈から花海への相談を勧められる。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "複数の判別可能な字幕を独自要旨に整理",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e034",
+      "startSec": 3890,
+      "endSec": 3908,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "rinwa"
+      ],
+      "mentionedIds": [],
+      "scene": "第14話・友人としての対話",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "燐羽に対する怒りを明確にし、友人だからこそきちんと喧嘩して向き合いたいと伝える。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "複数の判別可能な字幕を独自要旨に整理",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e035",
+      "startSec": 4045,
+      "endSec": 4143,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [
+        "rinwa"
+      ],
+      "scene": "第15話・燐羽との勝負前",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "長らく燐羽の本気の歌を見ていないため現在の実力は分からないとしつつ、最初に夢を叶えた存在として高く評価し、勝負を見守ってほしいと告げる。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "複数の判別可能な字幕を独自要旨に整理",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e036",
+      "startSec": 4363,
+      "endSec": 4400,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "rinwa"
+      ],
+      "mentionedIds": [
+        "temari"
+      ],
+      "scene": "第16話・ユニット時代の回想",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "三人で過ごしたユニット活動は最後まで楽しかったと語り、その日々を壊したくない思いから燐羽の悩みに気づいても踏み込まなかったと振り返る。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "複数の判別可能な字幕を独自要旨に整理",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e037",
+      "startSec": 4425,
+      "endSec": 4499,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "rinwa"
+      ],
+      "mentionedIds": [],
+      "scene": "第16話・燐羽の悩みへの答え",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "夢を叶えて憧れを失った燐羽に、今度は自分を憧れの対象にしてよいと伝え、自身の才能と実力に強い自信を示す。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "複数の判別可能な字幕を独自要旨に整理",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
     }
   ],
   "claims": [
@@ -678,6 +1256,234 @@
       "statement": "美鈴は親しい人を世話することを好み、休日の朝に友人の部屋を掃除する。友人たちがしっかりしているため物足りず、自分からプロデューサーの世話も申し出る。",
       "evidenceIds": [
         "e018"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c008",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "気遣い・自分のペース",
+      "statement": "プロデューサーにも自分と同じように無理なく着実に進んでほしいと考える。",
+      "evidenceIds": [
+        "e019"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c009",
+      "subjectId": "misuzu",
+      "objectId": "misuzu",
+      "kind": "reported_fact",
+      "topic": "ソロ歌唱の課題",
+      "statement": "ユニット時代の歌い方が残る美鈴に、ソロとして自分の感情で歌う必要があると指摘される。",
+      "evidenceIds": [
+        "e020"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c010",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "聴衆に届けたいもの",
+      "statement": "美鈴は歌によって聴衆の心に自分の存在を深く残したいと望む。",
+      "evidenceIds": [
+        "e021"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c011",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "手毬の熱心なファン",
+      "statement": "美鈴は手毬をライバルとして見ながらも、応援グッズを携えて観覧するほど熱心なファンである。",
+      "evidenceIds": [
+        "e022"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c012",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "手毬の生き方を尊重する葛藤",
+      "statement": "心配ゆえに止めたい気持ちと、手毬自身の選択を応援したい気持ちの両方を抱く。",
+      "evidenceIds": [
+        "e023"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c013",
+      "subjectId": "misuzu",
+      "objectId": "temari",
+      "kind": "reported_fact",
+      "topic": "直接向き合う関係への変化",
+      "statement": "燐羽に任せず自分自身で手毬に怒りや心配を伝え、歌を聴いてほしいと求める。",
+      "evidenceIds": [
+        "e024"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c014",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "支援への感謝と変化",
+      "statement": "美鈴はプロデューサーへの感謝を示し、ライブ成功に向けて自分から取り組む。",
+      "evidenceIds": [
+        "e025"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c015",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "手毬の観覧と努力",
+      "statement": "手毬に歌を届けるライブを大切にし、自分の努力を認めてもらうことも望む。",
+      "evidenceIds": [
+        "e026"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c016",
+      "subjectId": "temari",
+      "objectId": "misuzu",
+      "kind": "reported_fact",
+      "topic": "支えを認める手毬",
+      "statement": "手毬がアイドルを続けるうえで他者の支えを必要とすることを認識している。",
+      "evidenceIds": [
+        "e027"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c017",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "アイドルを目指した原点",
+      "statement": "手毬への強い愛着と、自分自身に視線を向けてほしいという欲求が原点。後に彼女の支えになろうとしたが、離別を経験する。",
+      "evidenceIds": [
+        "e028"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c018",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "手毬より先に頂点を目指す夢",
+      "statement": "手毬の視線を引き寄せるため、彼女の憧れを超える目標を自分自身に設定する。",
+      "evidenceIds": [
+        "e029"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c019",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "燐羽に会うためのN.I.A",
+      "statement": "美鈴にとってN.I.Aは勝利を目指す舞台であるだけでなく、離れた友人と直接話すための手段でもある。",
+      "evidenceIds": [
+        "e030"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c020",
+      "subjectId": "misuzu",
+      "objectId": "rinwa",
+      "kind": "reported_fact",
+      "topic": "燐羽と実力を競う関係",
+      "statement": "燐羽とは仲直りだけでなく、互いのアイドルとしての実力を競う関係にある。",
+      "evidenceIds": [
+        "e031"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c021",
+      "subjectId": "misuzu",
+      "objectId": "temari",
+      "kind": "reported_fact",
+      "topic": "手毬の成長を認める",
+      "statement": "美鈴は手毬の成長を認め、過度に止めるだけではなく見守る姿勢を示す。",
+      "evidenceIds": [
+        "e032"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c022",
+      "subjectId": "misuzu",
+      "objectId": "china",
+      "kind": "reported_fact",
+      "topic": "手毬の食事への気遣い",
+      "statement": "美鈴は手毬の食事事情を気に掛け、千奈に相談する。",
+      "evidenceIds": [
+        "e033"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c023",
+      "subjectId": "misuzu",
+      "objectId": "rinwa",
+      "kind": "reported_fact",
+      "topic": "友人だからこそ衝突する",
+      "statement": "燐羽との友情を理由に、問題を避けずに直接意見をぶつけることを選ぶ。",
+      "evidenceIds": [
+        "e034"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c024",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "燐羽に対する高い評価",
+      "statement": "燐羽を仲間たちの先を行く存在として尊重し、相手の実力を過小評価することを認めない。",
+      "evidenceIds": [
+        "e035"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c025",
+      "subjectId": "misuzu",
+      "objectId": "rinwa",
+      "kind": "reported_fact",
+      "topic": "SyngUp!への愛着と後悔",
+      "statement": "ユニット活動を肯定的に記憶する一方、燐羽の悩みに向き合わなかったことを後悔する。",
+      "evidenceIds": [
+        "e036"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c026",
+      "subjectId": "misuzu",
+      "objectId": "rinwa",
+      "kind": "reported_fact",
+      "topic": "燐羽に新しい憧れを示す",
+      "statement": "美鈴は燐羽が抱える悩みに、自らが新たなライバルかつ憧れの対象になるという答えを提示する。",
+      "evidenceIds": [
+        "e037"
       ],
       "reviewStatus": "caption_supported"
     }
