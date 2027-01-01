@@ -1376,27 +1376,355 @@
     {
       "id": "kuryu-wakana-archive",
       "title": "九龍和奏の活動まとめ",
-      "summary": "2019年の『星界神話』カレン役から、2020年のSHOWROOM配信まで。記事・映像・写真で振り返る活動アーカイブ。",
+      "summary": "2019年の『星界神話』カレン役、SHOWROOM、2020年のアニマックスCMとドラフトオーディション。本人のインタビューと当時の写真からたどる活動記録。",
       "category": "feature",
       "categoryLabel": "特集",
       "publishedAt": "2027-01-02",
       "tagIds": [],
       "thumbnail": {
-        "src": "https://www.yoani.co.jp/wp-content/uploads/2020/10/17013938/%E5%A3%B0%E5%84%AA%E3%82%BF%E3%83%AC%E3%83%B3%E3%83%88%E7%A7%91_%E4%B9%9D%E9%BE%8D%E5%92%8C%E5%A5%8F02.jpg",
-        "alt": "代々木アニメーション学院掲載の九龍和奏さんの写真",
-        "position": "center 30%",
-        "credit": "代々木アニメーション学院"
+        "src": "editorial/images/wakana-portrait.webp",
+        "alt": "2020年、ナレーション収録時の九龍和奏さん",
+        "position": "center 35%",
+        "credit": "代々木アニメーション学院（2020年10月28日）"
       },
-      "body": "九龍和奏さんの活動を当時の記事・動画・写真資料とともに振り返る特集。",
+      "body": "声優を目指して代々木アニメーション学院で学び、在学中にゲームのキャラクターボイスとテレビCMナレーションに抜擢された九龍和奏さん。2019〜2022年を対象に、九龍和奏名義の当時の公開資料を整理しました。現在確認できた活動は2019〜2020年です。",
       "sources": [
         {
-          "label": "代々木アニメーション学院 2019年8月27日",
+          "label": "2019.08.09｜X-LEGEND グランプリ発表",
+          "url": "https://prtimes.jp/main/html/rd/p/000000766.000015059.html",
+          "kind": "primary",
+          "verification": "unverified",
+          "note": "発表日・最終審査5名・実装予定を公開したプレスリリース。検索掲載情報を確認、本文は4Gamer掲載文と照合。（検索結果で確認、原文全体は未照合）"
+        },
+        {
+          "label": "2019.08.09｜4Gamer グランプリ発表",
+          "url": "https://www.4gamer.net/games/320/G032063/20190809110/",
+          "kind": "secondary",
+          "verification": "unverified",
+          "note": "ゲーム運営発表の掲載。（検索結果で確認、原文全体は未照合）"
+        },
+        {
+          "label": "2019.08.09｜OnlineGamer グランプリ発表",
+          "url": "https://www.onlinegamer.jp/news/201908090005/",
+          "kind": "secondary",
+          "verification": "unverified",
+          "note": "ゲーム運営の発表を掲載。（検索結果で確認、原文全体は未照合）"
+        },
+        {
+          "label": "2019.08.27｜代々木アニメーション学院 在学デビュー",
           "url": "https://www.yoani.co.jp/nw-1900827/",
           "kind": "primary",
           "verification": "verified",
-          "accessedAt": "2027-01-02"
+          "accessedAt": "2027-01-02",
+          "note": "受賞・審査員の評価・収録・将来の目標。"
+        },
+        {
+          "label": "2019.08.27｜代々木アニメーション学院 プレスリリース",
+          "url": "https://prtimes.jp/main/html/rd/p/000000086.000027285.html",
+          "kind": "primary",
+          "verification": "verified",
+          "accessedAt": "2027-01-02",
+          "note": "収録と授業の違い、役作り、お礼配信の告知、当時の公式SNS。"
+        },
+        {
+          "label": "2019.08.27｜ACTRESS PRESS",
+          "url": "https://actresspress.com/wakana_kuryu-legend201908/",
+          "kind": "secondary",
+          "verification": "verified",
+          "accessedAt": "2027-01-02",
+          "note": "本人インタビューの全文掲載元の一つ。"
+        },
+        {
+          "label": "2019.08.27｜4Gamer 収録記事",
+          "url": "https://www.4gamer.net/games/320/G032063/20190827081/",
+          "kind": "secondary",
+          "verification": "verified",
+          "accessedAt": "2027-01-02",
+          "note": "学院の発表文を掲載。"
+        },
+        {
+          "label": "2019.08.27｜X-LEGEND 大型アップデート",
+          "url": "https://prtimes.jp/main/html/rd/p/000000778.000015059.html",
+          "kind": "primary",
+          "verification": "unverified",
+          "note": "カレン実装と記念キャンペーン。（検索結果で確認、原文全体は未照合）"
+        },
+        {
+          "label": "2019.08.28｜4Gamer 実装記事",
+          "url": "https://www.4gamer.net/games/320/G032063/20190828003/",
+          "kind": "secondary",
+          "verification": "verified",
+          "accessedAt": "2027-01-02",
+          "note": "カレンの能力、実装、8月30日のお礼配信告知。"
+        },
+        {
+          "label": "2019.08.28｜公式カレン紹介動画",
+          "url": "https://www.youtube.com/watch?v=9ObnXXpCVrQ",
+          "kind": "primary",
+          "verification": "verified",
+          "accessedAt": "2027-01-02",
+          "note": "公式YouTubeのタイトル・説明欄・公開日を確認。"
+        },
+        {
+          "label": "2020.10.23｜アニマックスCM起用",
+          "url": "https://www.yoani.co.jp/nw-201022/",
+          "kind": "primary",
+          "verification": "verified",
+          "accessedAt": "2027-01-02",
+          "note": "10月版CMナレーションへの起用。"
+        },
+        {
+          "label": "2020.10.28｜大阪校通信 vol.6",
+          "url": "https://www.yoani.co.jp/?p=40037",
+          "kind": "primary",
+          "verification": "verified",
+          "accessedAt": "2027-01-02",
+          "note": "CM収録・ドラフト・ダンス・学び・将来目標。"
+        },
+        {
+          "label": "2020.11.11｜ナレーションチャレンジ",
+          "url": "https://www.yoani.co.jp/?p=40847",
+          "kind": "primary",
+          "verification": "verified",
+          "accessedAt": "2027-01-02",
+          "note": "収録時間、家族の反応、朗読、フリートーク。"
+        },
+        {
+          "label": "SOUND TECH MEDIA｜旧掲載URL",
+          "url": "https://sound.mirai-media.net/ss-x-legend-evolve_wk/",
+          "kind": "reference",
+          "verification": "unverified",
+          "note": "本文取得不可。確認済み情報には使用していない。"
         }
-      ]
+      ],
+      "format": "activity-archive",
+      "theme": "rose",
+      "profile": [
+        {
+          "label": "名前",
+          "value": "九龍和奏（くりゅう わかな）"
+        },
+        {
+          "label": "英字表記",
+          "value": "Wakana Kuryu"
+        },
+        {
+          "label": "当時の所属校",
+          "value": "代々木アニメーション学院 大阪校・声優タレント科（2020年10月時点で2年）"
+        },
+        {
+          "label": "出演",
+          "value": "『星界神話 -ASTRAL TALE-』幸福の手品師・カレン／アニマックス 2020年10月版CM"
+        },
+        {
+          "label": "得意・好きな表現",
+          "value": "ダンス、身体を使った表現（本人インタビュー）"
+        },
+        {
+          "label": "当時の目標",
+          "value": "声優、舞台、歌、タレントとして幅広く活動すること"
+        }
+      ],
+      "profileNote": "プロフィールは当時の公表資料に限定。生年月日・出身地・ペットなどは確認できた資料だけで断定しません。",
+      "timeline": [
+        {
+          "date": "2019.08.09",
+          "title": "カレン役のグランプリ決定",
+          "text": "新星霊の声優抜擢オーディションで最終審査進出者5名から選出。ゲーム運営会社が受賞を公表。",
+          "url": "https://prtimes.jp/main/html/rd/p/000000766.000015059.html"
+        },
+        {
+          "date": "2019.08.27",
+          "title": "『星界神話』在学デビュー",
+          "text": "新キャラクター「幸福の手品師・カレン」が実装され、学院による収録レポートと本人インタビューが公開。",
+          "url": "https://www.yoani.co.jp/nw-1900827/"
+        },
+        {
+          "date": "2019.08.28",
+          "title": "カレンの公式紹介映像公開",
+          "text": "ムーンラビットの公式YouTubeでキャラクターのカットシーンを紹介。",
+          "url": "https://www.youtube.com/watch?v=9ObnXXpCVrQ"
+        },
+        {
+          "date": "2019.08.30",
+          "title": "SHOWROOMで受賞のお礼配信を告知",
+          "text": "21時頃からの配信が告知された。実施内容は未確認。",
+          "url": "https://www.4gamer.net/games/320/G032063/20190828003/"
+        },
+        {
+          "date": "2020.07.21",
+          "title": "SHOWROOMの保存配信4本",
+          "text": "14:30、17:30、20:30、21:30開始の記録を確認。発言内容は別途検証対象。"
+        },
+        {
+          "date": "2020.10.23",
+          "title": "アニマックスのテレビCMナレーション",
+          "text": "10月版マンスリーインフォメーションCMへの起用が学院公式で告知された。",
+          "url": "https://www.yoani.co.jp/nw-201022/"
+        },
+        {
+          "date": "2020.10.28",
+          "title": "大阪校通信：出演とドラフトオーディション",
+          "text": "CM収録、ダンスのパフォーマンス、多数の指名を受けた感想を本人が語る。",
+          "url": "https://www.yoani.co.jp/?p=40037"
+        },
+        {
+          "date": "2020.11.11",
+          "title": "CM収録後のインタビュー",
+          "text": "収録の流れ、読書・朗読による練習、友人や母の反応、フリートークの課題を紹介。",
+          "url": "https://www.yoani.co.jp/?p=40847"
+        }
+      ],
+      "chapters": [
+        {
+          "date": "2019年8月",
+          "title": "初めてのゲーム収録",
+          "image": {
+            "src": "editorial/images/wakana-recording.webp",
+            "alt": "カレン役のスタジオ収録",
+            "caption": "2019年の収録風景｜代々木アニメーション学院"
+          },
+          "paragraphs": [
+            "学校とゲーム運営会社の産学連携オーディションでグランプリに。審査員は役柄に合う演技と、実装を意識して調整したボイスサンプルを評価した。",
+            "一人で収録ブースに入る緊張はあったが、現場スタッフのサポートで落ち着いて臨めたという。学校とは異なるプロの現場で集中力が高まり、役として生きる授業をもとにカレンの奇術やプレイヤーとの関係を想像して演技に反映した。",
+            "進学先を比較して、夢に近づける実績のある代アニを選んだ。基礎練習だけでなく、クラスメイトの演技から刺激を受けていた。"
+          ],
+          "links": [
+            {
+              "label": "学院公式の受賞・収録記事",
+              "url": "https://www.yoani.co.jp/nw-1900827/"
+            },
+            {
+              "label": "ACTRESS PRESSのインタビュー",
+              "url": "https://actresspress.com/wakana_kuryu-legend201908/"
+            }
+          ]
+        },
+        {
+          "date": "2020年10月",
+          "title": "幼い頃から観ていたアニマックスへ",
+          "image": {
+            "src": "editorial/images/wakana-portrait.webp",
+            "alt": "CMナレーションの収録",
+            "caption": "2020年の収録風景｜代々木アニメーション学院"
+          },
+          "paragraphs": [
+            "子供の頃から視聴してきたアニマックスのCMに選ばれ、驚きと喜びを語った。収録では映像と声のタイミングを揃え、視聴者が聞き取りやすい声の高さを心掛けた。",
+            "台本確認と映像チェックを経て、スタジオで助言を受けながら調整した。収録そのものは約30分、打ち合わせを含め約1時間。友人たちも驚き、母は本人以上に喜ぶほどだったという。"
+          ],
+          "links": [
+            {
+              "label": "起用の公式発表",
+              "url": "https://www.yoani.co.jp/nw-201022/"
+            },
+            {
+              "label": "2020年11月11日のインタビュー",
+              "url": "https://www.yoani.co.jp/?p=40847"
+            }
+          ]
+        },
+        {
+          "date": "2020年10月",
+          "title": "ダンスとドラフトオーディション",
+          "paragraphs": [
+            "YOANIドラフトオーディション2020では自分らしさを出せるセリフを選び、練習を重ねた。好きなダンスも披露し、慣れないヒールでのパフォーマンスをやり遂げた。ステージに立つまでは不安や緊張があったが、本番は観てもらえることを楽しめたと振り返っている。",
+            "複数の指名を受け、自分の進んでいた方向を認められたことに安心しつつ、さらに精進したいと語った。声の仕事だけでなく、舞台・歌・タレント活動にも意欲を示していた。"
+          ],
+          "links": [
+            {
+              "label": "大阪校通信 vol.6",
+              "url": "https://www.yoani.co.jp/?p=40037"
+            }
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "title": "ダンス・舞台",
+          "text": "ダンスが好きで、身体表現にも意欲的。2020年のオーディションでダンスを披露し、2019年から舞台への挑戦を目標にしていた。",
+          "url": "https://www.yoani.co.jp/?p=40037"
+        },
+        {
+          "title": "アニメ・好きな番組",
+          "text": "アニマックスを幼少期から観ていたと本人が語っている。具体的な好きな作品・キャラクターは、今回確認した記事には記載なし。",
+          "url": "https://www.yoani.co.jp/?p=40037"
+        },
+        {
+          "title": "アイドル・AKB48",
+          "text": "神7がいた頃のAKB48が好きで、篠田麻里子さんが特に好きだったと語っている。AKB48の下敷きをたくさん持っていた思い出も話した。",
+          "evidence": "2020.07.21 14:30配信 02:46〜03:30｜自動文字起こし2モデルで照合・聞き取り未確認"
+        },
+        {
+          "title": "読書・朗読",
+          "text": "声優を目指す中で読書を習慣にし、声に出して読むことを滑舌や初見の文章を読む練習に取り入れていた。",
+          "url": "https://www.yoani.co.jp/?p=40847"
+        },
+        {
+          "title": "人前での表現",
+          "text": "当初は恥ずかしがり屋だったが、人前で発表する授業を重ねて慣れた。とっさに考えを整理して話すフリートークには課題を感じ、入学前の自分には積極的に話すよう助言したいと語った。",
+          "url": "https://www.yoani.co.jp/?p=40847"
+        },
+        {
+          "title": "家族とのエピソード",
+          "text": "アニマックス出演を母が本人以上に喜んだと、2020年11月の公開インタビューで語っている。",
+          "url": "https://www.yoani.co.jp/?p=40847"
+        },
+        {
+          "title": "ペット・その他の趣味",
+          "text": "公開記事では確認できていません。配信の発言を確認できた場合に追記します。"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "editorial/images/wakana-recording.webp",
+          "alt": "2019年のスタジオ収録",
+          "caption": "2019.08.27｜カレンの収録",
+          "url": "https://www.yoani.co.jp/nw-1900827/"
+        },
+        {
+          "src": "editorial/images/wakana-karen.webp",
+          "alt": "幸福の手品師・カレンの公式イラスト",
+          "caption": "2019.08.27｜幸福の手品師・カレン",
+          "url": "https://www.yoani.co.jp/nw-1900827/"
+        },
+        {
+          "src": "editorial/images/wakana-portrait.webp",
+          "alt": "2020年のナレーション収録",
+          "caption": "2020.10.28｜CMナレーション",
+          "url": "https://www.yoani.co.jp/?p=40037"
+        }
+      ],
+      "movie": {
+        "title": "「星界神話」星霊・カレン 新登場！",
+        "date": "2019.08.28",
+        "url": "https://www.youtube.com/watch?v=9ObnXXpCVrQ",
+        "poster": "editorial/images/wakana-karen.webp",
+        "description": "ムーンラビット公式チャンネルの紹介映像。カレンのゲーム内の姿とキャラクターボイスを確認できます。"
+      },
+      "broadcasts": [
+        {
+          "time": "14:30",
+          "duration": "19分04秒",
+          "status": "全編の一次文字起こし完了・発言の再照合中"
+        },
+        {
+          "time": "17:30",
+          "status": "映像取得済み・発言検証中",
+          "duration": "19分20秒"
+        },
+        {
+          "time": "20:30",
+          "status": "映像取得済み・発言検証中",
+          "duration": "27分12秒"
+        },
+        {
+          "time": "21:30",
+          "status": "映像取得済み・発言検証中",
+          "duration": "1時間03分58秒"
+        }
+      ],
+      "broadcastNote": "2020年7月21日付の保存映像4本（合計約2時間9分）。映像原本は公開せず、本人の発言を確認できた内容だけ追記します。イベント順位・セミナーの保存資料も内容と出典の照合は未完了。 配信由来の話題は機械文字起こしの照合結果で、聞き取りによる最終確認は未了です。",
+      "coverageNote": "対象期間：2022年以前。現存・検索可能な九龍和奏名義の資料を調査。2019〜2020年の記録を確認したが、2021〜2022年の新たな一次資料、星界神話の紹介ツイート、旧SNSの個別投稿は未確認。同一人物と確認されていない別名義の推測は含めない。"
     },
     {
       "id": "gakumas-cast-age-2026",
