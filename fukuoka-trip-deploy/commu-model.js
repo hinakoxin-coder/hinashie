@@ -147,7 +147,7 @@
         sourceTimeline:r.id,sourceLabel:r.label,title:meta.title,category:meta.category,startSec:t.startSec,endSec:t.endSec,speakerId:t.speakerId,
         speakerName:t.speakerId?known.get(t.speakerId).name:t.speakerLabel||"話者不明",targetIds:t.targetIds,mentionedIds:t.mentionedIds,
         text:t.summary,scene:t.scene,verification:"candidate",ambiguity:t.speakerId?"medium":"high",fingerprint:t.fingerprint,
-        ocrFirstPass:r.coverageStatus==="ocr_first_pass",ocrReview:!!t.ocrReview,screenKind:t.screenKind,
+        ocrFirstPass:r.coverageStatus==="ocr_first_pass",screenRowsReviewed:r.coverageStatus==="screen_rows_reviewed",ocrReview:!!t.ocrReview,screenKind:t.screenKind,
         wordingBasis:"screen_only",speakerBasis:t.speakerId?"screen_label":"unclear",tags:[],topics:[],kind:"speech",level:t.speakerId?"medium":"high",
         raw:{verification:"candidate",sourceSignals:{wording:"screen_only"}},curated:true};
     });
@@ -168,7 +168,7 @@
       if(!refs.every(Boolean)||new Set(refs.map(r=>r.id)).size!==refs.length)return [];
       seen.add(p.id);
       refs.sort((a,b)=>rows.indexOf(a)-rows.indexOf(b));
-      return [{...p,anchor:"point-"+recordingId+"-"+p.id,refs}];
+      return [{...p,anchor:"point-"+recordingId+"-"+p.id,aliases:(p.replacesClaimIds||[]).filter(id=>validId(id)&&ep.claims?.some(c=>c.id===id)).map(id=>"point-summary-claim-"+id),refs}];
     });
   }
   function filterEpisodes(catalog, people, episodes, query="",categoryIds=[],characterIds=[]){
@@ -638,8 +638,9 @@
         append(n,kind==="character"&&n.topic==="relationship"?"relationship":kind,facets);
       }
     }
+    const superseded=new Set(ep?recordingList(ep).filter(r=>r.coverageStatus==="screen_rows_reviewed").flatMap(r=>recordingPoints(ep,book,people,r.id)).flatMap(p=>p.replacesClaimIds||[]):[]);
     if(ep)for(const c of ep.claims||[]){
-      if(c.reviewStatus==="disputed")continue;
+      if(c.reviewStatus==="disputed"||superseded.has(c.id))continue;
       const refs=c.evidenceIds.map(id=>book.rows.find(r=>r.id==="episode:"+ep.id+":"+id)).filter(Boolean);
       if(refs.length!==c.evidenceIds.length)continue;
       const section=/制作|歌|表現|主体性/.test(c.topic)?"idol":c.objectId?"relationships":"traits";
@@ -725,7 +726,7 @@
         seenPoints.set(key,article);articles.push(article);
       }
     }
-    const recordedVideos=new Set(episodes.filter(ep=>recordingList(ep).some(r=>r.coverageStatus!=="ocr_first_pass")).map(ep=>ep.source.videoId));
+    const recordedVideos=new Set(episodes.filter(ep=>recordingList(ep).length&&recordingList(ep).every(r=>r.coverageStatus!=="ocr_first_pass")).map(ep=>ep.source.videoId));
     for(const [vid,book] of lib.books){
       if(recordedVideos.has(vid))continue;
       const ep=episodes.find(e=>e.source.videoId===vid);

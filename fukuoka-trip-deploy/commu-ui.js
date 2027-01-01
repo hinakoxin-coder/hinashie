@@ -129,7 +129,7 @@
     }));
     bar.setAttribute("role","progressbar");bar.setAttribute("aria-label","収録話数");bar.setAttribute("aria-valuemin","0");bar.setAttribute("aria-valuemax",String(total));bar.setAttribute("aria-valuenow",String(available));
     const panel=add($("div","episode-progress"+(compact?" episode-progress-compact":"")),meta($("strong","",(provisional?"OCR一次取得 ":"収録 ")+available+" / "+total+"話"),$("span","",percent+"%"),provisional?badge("画面・原音照合待ち","partial"):complete?badge("完成"):available<total?badge("未完了","partial"):badge("全話収録・精度別途確認","partial")),bar);
-    panel.append(note((provisional?"原文候補 ":"原文 ")+(turnCount||0)+"件 ・ "+(provisional?"照合済み話数 "+(available-provisional)+"/"+total+"話":"POINT "+(pointCount||0)+"件")));
+    panel.append(note((provisional?"原文候補 ":"原文 ")+(turnCount||0)+"件 ・ "+(provisional?"候補画面確認済み "+(available-provisional)+"/"+total+"話 ・ 原文根拠POINT "+(pointCount||0)+"件":"POINT "+(pointCount||0)+"件")));
     if(!compact)panel.append(note("収録話数の進捗。セリフの完全一致率ではありません。"));
     return panel;
   }
@@ -199,8 +199,9 @@
     const incomingStep="step-"+new URLSearchParams(location.search).get("step");
     const hash=location.hash.slice(1);
     const incomingPoint=summaryPoints.find(p=>p.anchor===hash||p.aliases?.includes(hash));
+    const incomingOriginalPoint=points.find(p=>p.anchor===hash||p.aliases?.includes(hash));
     let selectedPart=partChoices.some(p=>p.id===requested&&p.available)?requested:
-      incomingPoint?summaryPart(incomingPoint)||"":stepChoices.some(p=>p.id===incomingStep)?incomingStep:stepChoices[0]?.id||"";
+      incomingOriginalPoint?incomingOriginalPoint.refs[0].sourceTimeline:incomingPoint?summaryPart(incomingPoint)||"":stepChoices.some(p=>p.id===incomingStep)?incomingStep:stepChoices[0]?.id||"";
     const inScope=id=>{const step=stepChoices.find(s=>s.id===selectedPart),n=Number(id?.replace("episode-",""));return !selectedPart||id===selectedPart||!!step&&n>=step.first&&n<=step.last;};
     const rowOrder=new Map(allRows.map((r,i)=>[r.id,i]));
     points.sort((a,b)=>rowOrder.get(a.refs.at(-1).id)-rowOrder.get(b.refs.at(-1).id));
@@ -215,7 +216,7 @@
     const renderLine=r=>add(tint(Object.assign($("article","reader-turn commu-evidence"),{id:r.anchor}),r.speakerId),
       add($("div","reader-time"),$("span","commu-timestamp",M.time(r.startSec))),
       add($("div","reader-turn-body"),add($("div","reader-speaker"),speakerChip(r.speakerId,r.speakerName),
-        r.ocrReview?badge("OCR要照合","partial"):r.level==="high"?badge("話者・判読保留","partial"):null,r.screenKind==="screen_description"?badge("画面内の描写"):null),
+        r.ocrReview?badge("OCR要照合","partial"):r.screenRowsReviewed?badge("画面照合済"):r.level==="high"?badge("話者・判読保留","partial"):null,r.screenKind==="screen_description"?badge("画面内の描写"):null),
         para(r.text,"reader-turn-text")));
     const visibleIds=new Set(dialogue.map(r=>r.id));
     const citedIds=new Set(points.flatMap(p=>p.refs.map(r=>r.id)));
@@ -223,6 +224,7 @@
       const chips=p.facets.map(f=>add(tint(link("",M.characterUrl(f.characterId),"point-facet"),f.characterId),$("strong","",name(f.characterId)),
         $("span","",M.profileSections.find(s=>s.id===f.section)?.label+" / "+f.label)));
       return add(Object.assign($("aside","dialogue-point"),{id:p.anchor}),
+        ...((p.aliases||[]).map(id=>Object.assign($("span","point-anchor-alias"),{id}))),
         add($("div","point-heading"),$("span","point-label","POINT"),$("span","point-basis",p.basis==="interpretation"?"考察":p.basis==="observed"?"描写から分かること":"発言から分かること")),
         $("h3","point-title",p.title),
         add($("div","point-facets"),...chips),
