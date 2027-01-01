@@ -22,7 +22,7 @@
       "提供された分割動画の日本語OCR",
       "代表場面の画面確認"
     ],
-    "note": "先頭8100秒を日本語OCR走査し、判別しやすい字幕の代表場面を独自要旨に整理。原音・全発言・各話の厳密な境界は未照合。"
+    "note": "全15分割ファイル（約3時間33分）を日本語OCR走査。画面話数表示を1秒刻みの短区間OCRで再確認し、各話の代表場面の独自要旨を登録。sourcePartsは画面に新しい話数が現れた確認点に基づく概算。原音・全発言・保留行の完全照合は未実施。末尾はエンディング映像・スタッフロールの代表画面を確認し人物情報から除外。"
   },
   "coverage": {
     "status": "partial",
@@ -30,30 +30,17 @@
     "intervals": [
       {
         "startSec": 0,
-        "endSec": 8100,
-        "status": "not_fully_verified"
-      },
-      {
-        "startSec": 8100,
         "endSec": 12805,
         "status": "not_fully_verified"
       }
     ],
-    "note": "第1～26話の部分観察。完全照合済みを意味しない。",
+    "note": "全37話のOCR一次走査・代表場面整理完了。原音と全発言の完全照合未完了のため部分検証扱い。",
     "gaps": [
       {
         "startSec": 0,
-        "endSec": 8100,
-        "reasons": [
-          "OCR保留行・画面と原音の完全照合未実施"
-        ],
-        "status": "needs_recheck"
-      },
-      {
-        "startSec": 8100,
         "endSec": 12805,
         "reasons": [
-          "未解析"
+          "OCR保留行・画面と原音の完全照合未実施"
         ],
         "status": "needs_recheck"
       }
@@ -1753,6 +1740,766 @@
         "tone": null,
         "gapReason": "原音・全発言の独立照合未実施"
       }
+    },
+    {
+      "id": "e058",
+      "startSec": 8139,
+      "endSec": 8202,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [],
+      "scene": "第27話・関係の変化",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "契約に基づく適度な担当関係を心地よく感じていたが、今はもっと相手を知り、深い関係を望むようになったと語る。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e059",
+      "startSec": 8229,
+      "endSec": 8259,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [
+        "temari"
+      ],
+      "scene": "第27話・幼少期の家族ぐるみの交際",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "秦谷家と月村家は両親同士が仲良く、物心がつく前から手毬と姉妹のように育ったと説明する。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e060",
+      "startSec": 8263,
+      "endSec": 8405,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [
+        "temari",
+        "hiro"
+      ],
+      "scene": "第27話・幼少期の自己認識",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "幼い頃は早熟ゆえの全能感や冷淡さを抱えていたが、世話のかかる手毬との日々で思い通りにならない経験を積み、謙虚さや温かさを身につけたと振り返る。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e061",
+      "startSec": 8520,
+      "endSec": 8561,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [],
+      "scene": "第27話・夢の共有",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "プロデューサーももっと欲張ってよいと促し、相手の夢と野望を自身の夢として共有し、一緒に自分らしいペースで叶えたいと告げる。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e062",
+      "startSec": 8947,
+      "endSec": 9050,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [
+        "sena",
+        "temari"
+      ],
+      "scene": "第28話・冬のH.I.Fに向けた目標",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "星南との直接対決を望み、H.I.Fの大舞台で勝利してトップアイドルとなることこそ、プロデューサーとの夢を叶える方法だと考える。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e063",
+      "startSec": 9177,
+      "endSec": 9239,
+      "speakerId": "sena",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [
+        "misuzu",
+        "temari"
+      ],
+      "scene": "第29話・星南のプロデュース観",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "美鈴と手毬ならH.I.Fより前にトップアイドルとして認知される目標も達成可能だと評価するが、トップアイドルの意味は人ごとに異なると述べる。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e064",
+      "startSec": 9259,
+      "endSec": 9305,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "temari"
+      ],
+      "mentionedIds": [],
+      "scene": "第29話・トップアイドルの意味",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "上位のアイドルのなかでも大きな功績を挙げ、多くの人々にトップと認められた存在という理解を示す。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e065",
+      "startSec": 9608,
+      "endSec": 9639,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "shuka"
+      ],
+      "mentionedIds": [
+        "producer"
+      ],
+      "scene": "第30話・愁佳との対決の提案",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "愁佳に挨拶したうえで観客を入れた対バン形式を申し出る。プロデューサーの指示で挑戦を持ちかけたと報告する。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e066",
+      "startSec": 9663,
+      "endSec": 9753,
+      "speakerId": "sena",
+      "targetIds": [
+        "misuzu"
+      ],
+      "mentionedIds": [
+        "shuka",
+        "temari"
+      ],
+      "scene": "第30話・愁佳と星南の過去",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "星南は愁佳のステージを見て到達の困難さを感じ、自信を失った過去を話す。美鈴は弱気な言葉を避けるよう促す。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e067",
+      "startSec": 9989,
+      "endSec": 10018,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "shuka"
+      ],
+      "mentionedIds": [],
+      "scene": "第31話・対バン前の応酬",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "愁佳が実力で周囲を見返した楽しさを語るのに対し、美鈴も自分たちを軽んじる先輩を実力で黙らせたいと応じる。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e068",
+      "startSec": 10253,
+      "endSec": 10356,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "temari"
+      ],
+      "mentionedIds": [
+        "shuka"
+      ],
+      "scene": "第32話・対バン後の振り返り",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "教わる価値がある相手から学ぶ機会を逃さないと述べ、トップアイドルへの距離を実感しても、いずれ到達できると考える。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e069",
+      "startSec": 10448,
+      "endSec": 10506,
+      "speakerId": "temari",
+      "targetIds": [
+        "misuzu"
+      ],
+      "mentionedIds": [
+        "rinwa",
+        "producer"
+      ],
+      "scene": "第32話・幼少期からの関係を語る",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "手毬はかつて燐羽たちに美鈴を取られたように感じていたと明かす。美鈴はプロデューサーを特別な存在だと語る。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e070",
+      "startSec": 10720,
+      "endSec": 10773,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [
+        "temari"
+      ],
+      "scene": "第33話・目標の再認識",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "夏のH.I.Fと非公式ライブでトップへの道の果てしなさを再認識しながら、プロデューサーとなら到達できると信じ、リベンジと夢の実現を目指す。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e071",
+      "startSec": 10803,
+      "endSec": 10908,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [
+        "temari",
+        "sena"
+      ],
+      "scene": "第33話・未来への展望",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "手毬のプロデュースにも全力を尽くすよう求め、H.I.Fは始まりにすぎず、手毬と競いながらプロデューサーと歩む将来を描く。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e072",
+      "startSec": 11113,
+      "endSec": 11160,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "temari"
+      ],
+      "mentionedIds": [],
+      "scene": "第34話・ユニット解散の再評価",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "解散時には悲しみ、避ける方法を悩んだが、今は解散したことでソロアイドルとして輝く手毬のライブを観られるという良い面も認める。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e073",
+      "startSec": 11220,
+      "endSec": 11276,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "temari"
+      ],
+      "mentionedIds": [],
+      "scene": "第34話・決戦への感情",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "手毬との直接対決が実現することに強い感慨を覚え、これからさらに高みに至っても忘れられない一日にしたいと語る。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e074",
+      "startSec": 11323,
+      "endSec": 11382,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [
+        "temari",
+        "rinwa"
+      ],
+      "scene": "第35話・担当の独占と共同プロデュース",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "自分だけの担当であることを大切にしつつ、その立場が揺らがないのであれば一時的に三人のプロデュースを任せることも悪くないと考える。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e075",
+      "startSec": 11444,
+      "endSec": 11499,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [
+        "temari"
+      ],
+      "scene": "第35話・決戦直前",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "プロデューサーと進む過程が楽しいと述べ、激励によって心を落ち着かせ、二人の夢を叶えるため自分らしく歌う決意を示す。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e076",
+      "startSec": 11595,
+      "endSec": 11686,
+      "speakerId": "sena",
+      "targetIds": [
+        "misuzu"
+      ],
+      "mentionedIds": [
+        "temari"
+      ],
+      "scene": "第36話・星南との決着",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "星南は観衆の前で敗れたことを認め、美鈴は長く抱いた悔しさが晴れる喜びを示す。星南は再び挑戦する意志を表明する。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e077",
+      "startSec": 11734,
+      "endSec": 11780,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "sena"
+      ],
+      "mentionedIds": [],
+      "scene": "第36話・夢の達成と次の目標",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "夢が叶ったことを実感しながらも、まだ欲しいものは多いと語る。星南から次の役割を引き継ぐ言葉を受け入れる。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e078",
+      "startSec": 11843,
+      "endSec": 11951,
+      "speakerId": "misuzu",
+      "targetIds": [],
+      "mentionedIds": [
+        "sena"
+      ],
+      "scene": "第36話・初星学園を代表する立場での挨拶",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "学園の顔となっても自身のやり方を変えないと宣言し、周囲を急かすのでも引き留めるのでもなく、受け継いだ証をより高みへ導くと約束する。",
+      "tags": [
+        "親愛度",
+        "人物像"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e079",
+      "startSec": 11989,
+      "endSec": 12049,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "temari"
+      ],
+      "mentionedIds": [],
+      "scene": "第36話・勝利後の涙",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "手毬の前で泣いてもよいと言われたことを思い出して涙を見せ、手毬からハンカチを渡される。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e080",
+      "startSec": 12174,
+      "endSec": 12248,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [],
+      "scene": "第37話・祝勝会後の夜",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "祝勝会の途中で離れたプロデューサーを見つけ、今夜は彼と過ごしたかったと話す。喜びを分かち合うことで再び感情が高まる。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e081",
+      "startSec": 12266,
+      "endSec": 12351,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [
+        "temari",
+        "rinwa"
+      ],
+      "scene": "第37話・四年間の夢と勝利",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "SyngUp!が目指して届かなかった舞台を振り返り、手にした証の重みを実感する。四年間の成果をプロデューサーに捧げ、生涯最高のライブへの自信を語る。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e082",
+      "startSec": 12378,
+      "endSec": 12536,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [],
+      "scene": "第37話・未来への約束",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "まだ見ぬ広い世界に届くか不安を認めつつ、これまで努力を評価し、ともに歩んでくれたプロデューサーへ感謝する。彼となら今日を最高の日で終わらせず、さらに先へ進みたいと語る。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
     }
   ],
   "claims": [
@@ -2319,6 +3066,306 @@
       "statement": "敗北を経て自身の自信や認識を見直している。",
       "evidenceIds": [
         "e057"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c047",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "担当関係からより深い信頼へ",
+      "statement": "美鈴は当初の適度な距離に満足していたものの、プロデューサー自身にも関心を深めている。",
+      "evidenceIds": [
+        "e058"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c048",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "手毬とは家族ぐるみの幼馴染み",
+      "statement": "手毬とは同い年でありながら、幼少期から姉妹のような関係にあり、親しみを込めて姉として捉えている。",
+      "evidenceIds": [
+        "e059"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c049",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "手毬が美鈴の人格形成に与えた影響",
+      "statement": "美鈴自身の説明では、幼少期の手毬との関わりが全能感を和らげ、現在の自分につながった。",
+      "evidenceIds": [
+        "e060"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c050",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "プロデューサーの夢を共有する",
+      "statement": "一方的に世話をするだけでなく、互いの夢をともに実現する関係を望む。",
+      "evidenceIds": [
+        "e061"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c051",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "H.I.Fでのリベンジにこだわる",
+      "statement": "単にトップアイドルと呼ばれるだけでなく、H.I.Fで星南を倒し目標を達成することを重要視する。",
+      "evidenceIds": [
+        "e062"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c052",
+      "subjectId": "sena",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "星南が認める二人の可能性",
+      "statement": "星南は美鈴と手毬が自身の通った道をたどれる実力を持つと評価している。",
+      "evidenceIds": [
+        "e063"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c053",
+      "subjectId": "misuzu",
+      "objectId": "temari",
+      "kind": "reported_fact",
+      "topic": "トップアイドルの定義",
+      "statement": "美鈴はトップアイドルを自己申告ではなく、功績と世間からの評価に結びつけて捉える。",
+      "evidenceIds": [
+        "e064"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c054",
+      "subjectId": "misuzu",
+      "objectId": "shuka",
+      "kind": "reported_fact",
+      "topic": "トップアイドル愁佳に挑戦する",
+      "statement": "美鈴は実戦形式で格上の相手に挑む機会を求める。",
+      "evidenceIds": [
+        "e065"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c055",
+      "subjectId": "misuzu",
+      "objectId": "misuzu",
+      "kind": "reported_fact",
+      "topic": "星南を目標として尊重する美鈴",
+      "statement": "星南が愁佳に圧倒された過去を知っても、美鈴は星南を自分たちの目標として尊重する。",
+      "evidenceIds": [
+        "e066"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c056",
+      "subjectId": "misuzu",
+      "objectId": "shuka",
+      "kind": "reported_fact",
+      "topic": "格上への競争心",
+      "statement": "美鈴は格上とされる先輩に対しても堂々と挑戦し、実力で評価を覆すことを望む。",
+      "evidenceIds": [
+        "e067"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c057",
+      "subjectId": "misuzu",
+      "objectId": "temari",
+      "kind": "reported_fact",
+      "topic": "効率良く成長する姿勢",
+      "statement": "怠け者という自己認識を持つ美鈴は、効率的に成長できる機会を積極的に利用し、目標までの遠さに悲観しない。",
+      "evidenceIds": [
+        "e068"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c058",
+      "subjectId": "temari",
+      "objectId": "misuzu",
+      "kind": "reported_fact",
+      "topic": "手毬から美鈴への特別な愛着",
+      "statement": "手毬側も美鈴を特別視しており、他者との関係に嫉妬に近い感覚を抱いた過去を語る。",
+      "evidenceIds": [
+        "e069"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c059",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "遠い目標への信頼",
+      "statement": "格上の存在を知っても諦めず、プロデューサーとの共同目標として歩みを続ける。",
+      "evidenceIds": [
+        "e070"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c060",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "手毬との競争を長く続ける未来",
+      "statement": "美鈴は自身の成功と手毬の成長を同時に大切にし、競争を一時的なものと考えていない。",
+      "evidenceIds": [
+        "e071"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c061",
+      "subjectId": "misuzu",
+      "objectId": "temari",
+      "kind": "reported_fact",
+      "topic": "SyngUp!解散を前向きに捉え直す",
+      "statement": "過去の悲しみを否定せず、互いがソロで成長したことの価値を認める。",
+      "evidenceIds": [
+        "e072"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c062",
+      "subjectId": "misuzu",
+      "objectId": "temari",
+      "kind": "reported_fact",
+      "topic": "手毬との決戦を特別視する",
+      "statement": "長い目標のなかでも、手毬と真正面から競う日を比類ない喜びとして捉える。",
+      "evidenceIds": [
+        "e073"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c063",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "専属へのこだわりと仲間への譲歩",
+      "statement": "プロデューサーとの特別な関係を保つことが前提なら、仲間との一時的な共同活動も肯定する。",
+      "evidenceIds": [
+        "e074"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c064",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "決戦で自分らしさを保つ",
+      "statement": "大きな勝負でもプロデューサーへの信頼を支えに、平常心と自分らしい歌を重視する。",
+      "evidenceIds": [
+        "e075"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c065",
+      "subjectId": "misuzu",
+      "objectId": "misuzu",
+      "kind": "reported_fact",
+      "topic": "星南とのリベンジ達成",
+      "statement": "美鈴たちが星南に勝利したことが会話で確認でき、星南自身も次の競争に意欲を示す。",
+      "evidenceIds": [
+        "e076"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c066",
+      "subjectId": "misuzu",
+      "objectId": "sena",
+      "kind": "reported_fact",
+      "topic": "夢をひとつ叶えても満足しない",
+      "statement": "美鈴はトップへの到達を終着点にせず、さらなる目標を求め続ける。",
+      "evidenceIds": [
+        "e077"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c067",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "自分らしいリーダー像",
+      "statement": "先代と同じ模範的な振る舞いをするつもりはなく、自分のままで学園の価値を高めようとする。",
+      "evidenceIds": [
+        "e078"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c068",
+      "subjectId": "misuzu",
+      "objectId": "temari",
+      "kind": "reported_fact",
+      "topic": "手毬に弱さを見せられる関係",
+      "statement": "普段は涙を見せまいとする美鈴も、勝利後には手毬の前で感情を表し、慰めを受ける。",
+      "evidenceIds": [
+        "e079"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c069",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "勝利の喜びをプロデューサーと分かち合う",
+      "statement": "美鈴は勝利後の時間をプロデューサーと過ごしたいと自ら望む。",
+      "evidenceIds": [
+        "e080"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c070",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "四年間の成果を捧げる",
+      "statement": "ユニット時代からの憧れと競争を経た成果を、プロデューサーと共有する。",
+      "evidenceIds": [
+        "e081"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c071",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "果てしない未来と共同歩行",
+      "statement": "自分を温め、努力を認めてくれた相手への信頼から、到達可能か分からない未来さえ喜びと捉える。",
+      "evidenceIds": [
+        "e082"
       ],
       "reviewStatus": "caption_supported"
     }

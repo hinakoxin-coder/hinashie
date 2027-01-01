@@ -77,21 +77,247 @@
       "characterIds": [
         "misuzu",
         "producer",
-        "temari"
+        "temari",
+        "sena"
       ],
       "mentionedIds": [
         "rinwa",
         "china",
         "hiro",
-        "ume"
+        "ume",
+        "shuka"
       ],
       "sourceVideoId": "peajIE6JFug",
       "durationSeconds": 12805,
       "publishedDate": null,
       "reviewStatus": "partial",
       "file": "episodes/affection-misuzu-01-37.json",
-      "summary": "親愛度全37話。第1～26話の代表場面を字幕から要旨化。全発言と原音の照合・続きの解析は未完了。",
-      "partCount": 37
+      "summary": "親愛度全37話のOCR一次走査完了。全話から代表場面の独自要旨を登録。話数境界は画面表示の最初の確認点（概算）。原音・全発言の完全照合は未完了。",
+      "partCount": 37,
+      "sourceParts": [
+        {
+          "number": 1,
+          "startSec": 0,
+          "endSec": 202,
+          "basis": "screen_title"
+        },
+        {
+          "number": 2,
+          "startSec": 202,
+          "endSec": 500,
+          "basis": "screen_title"
+        },
+        {
+          "number": 3,
+          "startSec": 500,
+          "endSec": 739,
+          "basis": "screen_title"
+        },
+        {
+          "number": 4,
+          "startSec": 739,
+          "endSec": 1007,
+          "basis": "screen_title"
+        },
+        {
+          "number": 5,
+          "startSec": 1007,
+          "endSec": 1260,
+          "basis": "screen_title"
+        },
+        {
+          "number": 6,
+          "startSec": 1260,
+          "endSec": 1548,
+          "basis": "screen_title"
+        },
+        {
+          "number": 7,
+          "startSec": 1548,
+          "endSec": 1790,
+          "basis": "screen_title"
+        },
+        {
+          "number": 8,
+          "startSec": 1790,
+          "endSec": 2093,
+          "basis": "screen_title"
+        },
+        {
+          "number": 9,
+          "startSec": 2093,
+          "endSec": 2401,
+          "basis": "screen_title"
+        },
+        {
+          "number": 10,
+          "startSec": 2401,
+          "endSec": 2919,
+          "basis": "screen_title"
+        },
+        {
+          "number": 11,
+          "startSec": 2919,
+          "endSec": 3161,
+          "basis": "screen_title"
+        },
+        {
+          "number": 12,
+          "startSec": 3161,
+          "endSec": 3455,
+          "basis": "screen_title"
+        },
+        {
+          "number": 13,
+          "startSec": 3455,
+          "endSec": 3658,
+          "basis": "screen_title"
+        },
+        {
+          "number": 14,
+          "startSec": 3658,
+          "endSec": 3912,
+          "basis": "screen_title"
+        },
+        {
+          "number": 15,
+          "startSec": 3912,
+          "endSec": 4147,
+          "basis": "screen_title"
+        },
+        {
+          "number": 16,
+          "startSec": 4147,
+          "endSec": 4556,
+          "basis": "screen_title"
+        },
+        {
+          "number": 17,
+          "startSec": 4556,
+          "endSec": 4910,
+          "basis": "screen_title"
+        },
+        {
+          "number": 18,
+          "startSec": 4910,
+          "endSec": 5100,
+          "basis": "screen_title"
+        },
+        {
+          "number": 19,
+          "startSec": 5100,
+          "endSec": 5351,
+          "basis": "screen_title"
+        },
+        {
+          "number": 20,
+          "startSec": 5351,
+          "endSec": 5915,
+          "basis": "screen_title"
+        },
+        {
+          "number": 21,
+          "startSec": 5915,
+          "endSec": 6225,
+          "basis": "screen_title"
+        },
+        {
+          "number": 22,
+          "startSec": 6225,
+          "endSec": 6548,
+          "basis": "screen_title"
+        },
+        {
+          "number": 23,
+          "startSec": 6548,
+          "endSec": 6859,
+          "basis": "screen_title"
+        },
+        {
+          "number": 24,
+          "startSec": 6859,
+          "endSec": 7308,
+          "basis": "screen_title"
+        },
+        {
+          "number": 25,
+          "startSec": 7308,
+          "endSec": 7687,
+          "basis": "screen_title"
+        },
+        {
+          "number": 26,
+          "startSec": 7687,
+          "endSec": 8085,
+          "basis": "screen_title"
+        },
+        {
+          "number": 27,
+          "startSec": 8085,
+          "endSec": 8757,
+          "basis": "screen_title"
+        },
+        {
+          "number": 28,
+          "startSec": 8757,
+          "endSec": 9085,
+          "basis": "screen_title"
+        },
+        {
+          "number": 29,
+          "startSec": 9085,
+          "endSec": 9479,
+          "basis": "screen_title"
+        },
+        {
+          "number": 30,
+          "startSec": 9479,
+          "endSec": 9766,
+          "basis": "screen_title"
+        },
+        {
+          "number": 31,
+          "startSec": 9766,
+          "endSec": 10217,
+          "basis": "screen_title"
+        },
+        {
+          "number": 32,
+          "startSec": 10217,
+          "endSec": 10543,
+          "basis": "screen_title"
+        },
+        {
+          "number": 33,
+          "startSec": 10543,
+          "endSec": 10918,
+          "basis": "screen_title"
+        },
+        {
+          "number": 34,
+          "startSec": 10918,
+          "endSec": 11282,
+          "basis": "screen_title"
+        },
+        {
+          "number": 35,
+          "startSec": 11282,
+          "endSec": 11504,
+          "basis": "screen_title"
+        },
+        {
+          "number": 36,
+          "startSec": 11504,
+          "endSec": 12174,
+          "basis": "screen_title"
+        },
+        {
+          "number": 37,
+          "startSec": 12174,
+          "endSec": 12805,
+          "basis": "screen_title"
+        }
+      ]
     }
   ]
 }
