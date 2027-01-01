@@ -28,7 +28,7 @@
   }
   const eligible=v=>v.commuEligible===true||(v.commuEligible==null&&catalog?.categories.some(c=>c.id===v.category)&&!v.possibleClip&&!/切り抜き|shorts|ショート|パロディ|名場面|反応集|ホーム会話/i.test(v.title??"")&&(v.durationSeconds==null||v.durationSeconds>=90)&&v.availability==="public");
   const link=(label,url,css="commu-link",external=false)=>{const a=$("a",css,label);a.href=url;if(external){a.target="_blank";a.rel="noopener noreferrer";}return a;};
-  const fetchJSON=async path=>{const r=await fetch(path+"?v=38",{cache:"no-cache"});if(!r.ok)throw Error("HTTP "+r.status+" – "+path);return r.json();};
+  const fetchJSON=async path=>{const r=await fetch(path+"?v=39",{cache:"no-cache"});if(!r.ok)throw Error("HTTP "+r.status+" – "+path);return r.json();};
   const para=(text,cls="")=>$("p",cls,text);
   const tags=items=>add($("div","commu-tags"),...items.map(t=>$("span","commu-tag",t)));
   const note=text=>para(text,"commu-note");
@@ -230,11 +230,13 @@
       targetIds:e.targetIds,mentionedIds:e.mentionedIds,text:e.paraphrase,scene:e.scene,tags:e.tags,
       kind:e.kind,raw:e,curated:true,level:curatedAmbiguity(e)}));
     const notes=readerAnnotations(library.books.get(item.sourceVideoId),ep);
+    const heldClaims=ep.claims.filter(c=>!notes.some(n=>n.claim?.id===c.id));
     const supplements=add($("details","reader-disclosure"),$("summary","","出典・再確認が必要な区間"),
       para(ep.source.title),meta($("span","",ep.source.channelName),$("span","","公開 "+ep.source.publishedDate),badge("原映像の再確認待ち","partial")),
       draft?coveragePanel(draft,ep.source.videoId,observations(draft)):null,
       add($("div","commu-panel"),badge("要再確認 "+ep.coverage.gaps.length+"区間","partial"),link("自動解析の記録を開く",draftUrl(ep.source.videoId))),
-      ...ep.corrections.map(c=>add($("div","reader-correction"),note(c.date),para(c.note))));
+      ...ep.corrections.map(c=>add($("div","reader-correction"),note(c.date),para(c.note))),
+      heldClaims.length?add($("details","reader-disclosure"),$("summary","","根拠照合待ちの旧考察 "+heldClaims.length+"件"),note("現行のPOINTには採用していない旧候補です。"),...heldClaims.map(c=>claimCard(ep,c))):null);
     const phraseList=excerpts.length?add($("details","reader-disclosure"),$("summary","","自動解析で取得した短い抜粋 "+excerpts.length+"件"),
       note("別の解析記録から取得した候補です。整理済みの発言と同一であるとは限りません。"),
       ...excerpts.map(e=>add($("div","reader-extra"),meta(link(M.time(e.startSec),M.videoUrl(ep.source.videoId,e.startSec),"commu-timestamp",true),speakerChip(null,e.speaker)),wording(e)))):null;
@@ -245,18 +247,7 @@
   }
   // Common scene-first reader for manually organized and automatic sources.
   function readerAnnotations(book,ep){
-    const list=[],seen=new Set();
-    const append=(n,kind)=>{
-      const key=kind+":"+n.id;
-      if(seen.has(key))return;seen.add(key);
-      list.push({id:key,kind,title:n.title,summary:n.summary,refIds:n.refs.map(r=>r.id),source:n});
-    };
-    for(const n of book?.article||[])append(n,"plot");
-    for(const n of book?.conversations||[])append(n,"conversation");
-    for(const n of book?.notes||[])if(!book.article?.some(a=>a.id===n.id))append(n,n.topic==="relationship"?"relationship":"character");
-    if(ep)for(const c of ep.claims)list.push({id:"claim:"+c.id,kind:"claim",title:c.topic,summary:c.statement,
-      refIds:c.evidenceIds.map(id=>"episode:"+ep.id+":"+id),claim:c,episode:ep});
-    return list;
+    return M.candidatePoints(book,ep,people);
   }
   function readerPeople(ids,relationship){
     const known=[...new Set(ids.filter(id=>personMap.has(id)))];
@@ -265,24 +256,18 @@
       relationship&&known.length===2?link("二人の関係性 →",viewUrl("relationships")+"&from="+encodeURIComponent(known[0])+"&to="+encodeURIComponent(known[1]),"commu-link"):null);
   }
   function readerAnnotation(n,rows,videoId){
-    if(n.claim){const el=claimCard(n.episode,n.claim);el.className+=" reader-analysis";
-      add(el,readerPeople([n.claim.subjectId,n.claim.objectId],Boolean(n.claim.objectId&&n.claim.subjectId!==n.claim.objectId)));return el;}
-    if(n.kind==="plot"&&!n.summary)return null;
-    const k={plot:"プロット",conversation:"会話の転機",relationship:"関係性",character:"人物の特徴"}[n.kind]||"考察";
-    const own=new Map(rows.map(r=>[r.id,r]));
-    const refs=n.source.refs;
-    const refLinks=refs.map(r=>{
-      const local=own.get(r.id);
-      return link(M.time(r.startSec),local?"#"+local.anchor:rowUrl(r),"reader-ref");
-    });
-    const directions=n.source.directions||[];
-    return add($("article","reader-analysis "+(n.kind==="plot"?"reader-plot wiki-scene":"reader-"+n.kind)),
-      add($("div","reader-analysis-label"),$("span","",k),badge(refs.every(r=>r.sourceTimeline)?"提供画面・要旨":"考察候補","partial")),
-      $("h3","",n.title),para(n.summary),
-      ...directions.map(d=>add($("div","reader-direction"),meta(personChip(d.subjectId),$("span","","→"),personChip(d.objectId)),para(d.summary))),
-      n.source.relationshipChange?para(n.source.relationshipChange,"reader-conclusion"):null,
-      readerPeople(n.source.characterIds||[],n.kind==="relationship"||n.kind==="conversation"),
-      refLinks.length?add($("details","reader-reference"),$("summary","","根拠 "+refs.length+"件"),add($("div","reader-ref-list"),...refLinks)):null,
+    const own=new Map(rows.map(r=>[r.id,r])),refs=n.refs;
+    const available=refs.filter(r=>own.has(r.id));
+    const range=M.time(refs[0].startSec)+" – "+M.time(refs.at(-1).endSec);
+    const chips=n.facets.map(f=>add(tint(link("",M.characterUrl(f.characterId),"point-facet"),f.characterId),$("strong","",name(f.characterId)),
+      $("span","",M.profileSections.find(s=>s.id===f.section)?.label+" / "+f.label)));
+    const labels={plot:"場面整理・要約",conversation:"考察候補",relationship:"関係性・考察候補",character:"人物考察候補",claim:"考察候補"};
+    const box=Object.assign($("article","dialogue-point reader-analysis reader-"+n.kind+(n.kind==="plot"?" wiki-scene":"")+(n.claim?" commu-claim"+(n.claim.kind==="inference"?" inference":""):"")),{id:n.anchor});
+    return add(box,add($("div","point-heading"),$("span","point-label","POINT"),$("span","point-basis",labels[n.kind]||"考察候補")),
+      $("h3","point-title",n.title),chips.length?add($("div","point-facets"),...chips):null,para(n.body,"point-body"),
+      add($("div","point-sources"),$("span","point-source-label","根拠（要約）"),
+        link(range,available.length?"#"+own.get(available[0].id).anchor:rowUrl(refs[0]),"point-range"),$("span","point-source-count",refs.length+"件")),
+      add($("details","point-detail"),$("summary","","根拠へ移動"),add($("div","reader-ref-list"),...refs.map(r=>link(M.time(r.startSec),own.has(r.id)?"#"+own.get(r.id).anchor:rowUrl(r),"reader-ref")))),
       n.source.reviewNote?note(n.source.reviewNote):null);
   }
   function readerTurn(r,videoId){
@@ -302,11 +287,12 @@
     const plan=M.readerSections(rows,notes),search=$("input","commu-search reader-search");
     search.type="search";search.placeholder="発言・人物・場面を検索";search.setAttribute("aria-label","コミュ内検索");
     search.value=window.history?.state?.shelf?.query||"";remember=()=>({query:search.value});
-    const list=$("div","reader-flow"),toc=$("nav","reader-toc"),count=$("div","reader-counter");
+    const list=$("div","reader-flow summary-reader"),toc=$("nav","reader-toc"),count=$("div","reader-counter");
     toc.setAttribute("aria-label","場面の目次");
     const paint=()=>{
       const q=M.normalize(search.value);
-      const matches=r=>!q||[r.text,r.scene,r.speakerName,r.raw?.phrase,r.raw?.tone,...(r.targetIds||[]).map(name),...(r.mentionedIds||[]).map(name),...(r.tags||[])].some(x=>M.normalize(x).includes(q));
+      const pointMatches=new Set(notes.filter(n=>[n.title,n.body,...n.facets.map(f=>f.label)].some(x=>M.normalize(x).includes(q))).flatMap(n=>n.refIds));
+      const matches=r=>!q||pointMatches.has(r.id)||[r.text,r.scene,r.speakerName,r.raw?.phrase,r.raw?.tone,...(r.targetIds||[]).map(name),...(r.mentionedIds||[]).map(name),...(r.tags||[])].some(x=>M.normalize(x).includes(q));
       let total=0;const sections=[],links=[];
       for(const group of plan.sections){
         const shown=group.rows.filter(matches);if(!shown.length)continue;
@@ -320,7 +306,7 @@
             content.push(mode==="recording"&&n.kind!=="plot"?add($("details","reader-insight"),$("summary","",n.title),annotation):annotation);
           }
         }
-        const section=add(Object.assign($("section","reader-scene"),{id:group.id}),
+        const section=add(Object.assign($("section","reader-scene dialogue-list summary-scene"),{id:group.id}),
           add($("header","reader-scene-head"),$("span","reader-range",M.time(group.startSec)+" – "+M.time(group.endSec)),$("h2","",group.title),$("span","reader-scene-count",shown.length+"件")), ...content);
         sections.push(section);
         links.push(add(link("","#"+group.id,"reader-toc-link"),$("small","",M.time(group.startSec)),$("span","",group.title)));
@@ -340,7 +326,7 @@
       note("この表示中の発言とは直接ひも付いていません。出典リンクから確認できます。"),...plan.unlinked.map(n=>readerAnnotation(n,rows,videoId))):null;
     add(app,nav("episodes"),header,storyHighlights(rec),add($("div","reader-intro"),$("strong","","解析メモ（セリフ原文ではありません）"),para(sourceNotice)),add($("div","reader-layout"),
       add($("aside","reader-sidebar"),toc,supplements,phraseList),add($("div","reader-main"),add($("div","reader-toolbar"),search,count),list,others)));
-    if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+    if(location.hash)requestAnimationFrame(()=>{const target=document.getElementById(location.hash.slice(1));const details=target?.closest?.("details");if(details)details.open=true;target?.scrollIntoView();});
   }
   const viewUrl=(v)=>"story-lab.html?view="+v;
   const inventoryRows=()=>(inventory?.videos??[]).filter(eligible);
@@ -755,11 +741,14 @@
     }).flat(),f.manualSource?$("span","profile-source-label",f.manualSource):null);
   }
   function profileArticleCard(f,id){
-    const point=f.kind==="point",related=f.relatedIds.filter(x=>personMap.has(x));
+    const point=f.kind!=="reference",candidate=f.kind!=="point",related=f.relatedIds.filter(x=>personMap.has(x));
     const tags=f.facets.map(x=>add($("span","point-facet"),$("strong","",M.profileSections.find(s=>s.id===x.section)?.label||""),$("span","",x.label)));
-    const sourceLinks=point?f.pointSources.map(p=>link(p.title+" · 根拠POINTへ ›",M.detailUrl(p.episodeId)+"#"+p.anchor,"profile-point-source profile-source")):[profileSourceLinks(f)];
+    const sourceLinks=point?f.pointSources.map(p=>link(p.title+" · 根拠POINTへ ›",(p.episodeId?M.detailUrl(p.episodeId):draftUrl(p.videoId))+"#"+p.anchor,"profile-point-source profile-source")):[profileSourceLinks(f)];
+    const sourceTitles=[...new Set(f.refs.map(r=>library.books.get(r.videoId)?.title||r.title).filter(Boolean))];
+    const sourceCategories=[...new Set(f.refs.map(r=>library.books.get(r.videoId)?.category).filter(Boolean))];
+    const sourceContext=sourceTitles.length?add($("div","profile-source-context"),...sourceCategories.map(c=>$("span","profile-source-kind",categoryName(c))),$("span","profile-source-title",sourceTitles.join(" / "))):null;
     return add(tint($("article","profile-fact profile-article"+(point?" profile-point":" profile-reference")),id),
-      add($("div","point-heading"),$("span","point-label",point?"POINT":"参考"),$("span","point-basis",point?(f.basis==="interpretation"?"考察":f.basis==="observed"?"描写から分かること":"発言から分かること"):"旧解析・要照合")),
+      sourceContext,add($("div","point-heading"),$("span","point-label","POINT"),$("span","point-basis",candidate?"要約に基づく考察候補":(f.basis==="interpretation"?"考察":f.basis==="observed"?"描写から分かること":"発言から分かること"))),
       $("h3","point-title",f.title),add($("div","point-facets"),...tags),
       add($("div","profile-fact-main"),...f.paragraphs.map(t=>para(t,"point-body"))),
       add($("div","point-sources profile-article-sources"),$("span","point-source-label","出典"),...sourceLinks),
@@ -783,17 +772,29 @@
     }
     sourceFilter.value=window.history?.state?.shelf?.source||"";
     remember=()=>({source:sourceFilter.value});
-    const result=$("div","profile-facts");
+    const result=$("div","profile-facts"),search=$("input","commu-search profile-search");
+    search.type="search";search.placeholder="テーマ・コミュ・人物を検索";search.setAttribute("aria-label","プロフィールを検索");
+    search.value=window.history?.state?.shelf?.query||"";
+    let sectionFilter=window.history?.state?.shelf?.section||"";
+    const sectionTabs=$("div","profile-section-tabs");
+    const sectionButtons=[{id:"",label:"すべて"},...M.profileSections].filter(g=>!g.id||facts.some(f=>f.sections.includes(g.id))).map(g=>{
+      const b=$("button","profile-section-tab",g.label);b.type="button";b.setAttribute("aria-pressed",String(sectionFilter===g.id));
+      b.addEventListener("click",()=>{sectionFilter=g.id;for(const [key,button] of sectionButtons)button.setAttribute("aria-pressed",String(key===sectionFilter));paint();});
+      sectionTabs.append(b);return [g.id,b];
+    });
+    remember=()=>({source:sourceFilter.value,section:sectionFilter,query:search.value});
     const count=$("span","profile-count");
     const paint=()=>{
-      const filtered=facts.filter(f=>!sourceFilter.value||f.refs.some(r=>r.videoId===sourceFilter.value));
+      const q=M.normalize(search.value);
+      const filtered=facts.filter(f=>(!sourceFilter.value||f.refs.some(r=>r.videoId===sourceFilter.value))&&(!sectionFilter||f.sections.includes(sectionFilter))&&
+        (!q||[f.title,...f.paragraphs,...f.facets.map(t=>t.label),...f.relatedIds.map(name),...f.refs.map(r=>library.books.get(r.videoId)?.title||r.title)].some(t=>M.normalize(t).includes(q))));
       count.textContent=filtered.length+"テーマ";
       result.replaceChildren(...M.profileSections.flatMap(g=>{
-        const list=filtered.filter(f=>f.section===g.id);if(!list.length)return [];
+        const list=filtered.filter(f=>(sectionFilter||f.section)===g.id);if(!list.length)return [];
         return [add(Object.assign($("section","profile-group"),{id:"wiki-"+g.id}),$("h2","",g.label),add($("div","profile-group-rows"),...list.map(f=>profileArticleCard(f,id))))];
       }),...(!filtered.length?[empty("まだ根拠付きのプロフィール情報はありません。")]:[]));
     };
-    sourceFilter.addEventListener("change",paint);paint();
+    sourceFilter.addEventListener("change",paint);search.addEventListener("input",paint);paint();
     const sources=add($("details","profile-library"),$("summary","","関連コミュ・記録"),
       ...view.sources.map(({book,rows})=>add(link("",bookUrl(book),"profile-work"),$("span","",book.title),$("small","",rows.length+"件"),$("span","","›"))));
     // Raw dialogue and older analysis remain available as reference, not profile contents.
@@ -809,7 +810,7 @@
         note(refs.length+"件の人物関連観察。人物設定や関係性の事実には集計しません。"),...refs.map(r=>link(M.time(r.startSec),M.videoUrl(d.videoId,r.startSec),"commu-link",true))));
     }
     add(app,nav("people"),link("‹ 人物一覧",viewUrl("people"),"profile-back"),header,
-      note("コミュのPOINTから分かる人物像。原文未収録の資料は参考情報として区別しています。"),add($("div","profile-toolbar"),sourceFilter,count),result,sources,advanced);
+      note("コミュのPOINTから分かる人物像。要約に基づく考察は候補として表示します。"),add($("div","profile-controls"),sectionTabs,add($("div","profile-toolbar"),search,sourceFilter,count)),result,sources,advanced);
     // Keep existing deep links useful after collapsing old secondary views.
     const hashMap={traits:"traits",relations:"relationships",stories:"related",values:"traits",family:"basic",preferences:"daily",speech:"traits",claims:"relationships",facts:"traits",interpretation:"traits",works:"related",evidence:"advanced",legacy:"advanced",conversations:"relationships"};
     sources.id="wiki-related";advanced.id="wiki-advanced";
@@ -1112,7 +1113,7 @@
       else if(v==="knowledge")await renderKnowledge(p);
       else if(v==="collection")renderCollection();
       else renderEpisodes(p.get("category"),p);
-      if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+      if(location.hash)requestAnimationFrame(()=>{const target=document.getElementById(location.hash.slice(1));const details=target?.closest?.("details");if(details)details.open=true;target?.scrollIntoView();});
     }
     add(app,utilityNav());
   }

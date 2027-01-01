@@ -70,7 +70,8 @@ test("detail renders evidence, claim separation, source timestamp and unknown st
   assert.equal(cls(ev,"commu-timestamp")[0].href,"https://www.youtube.com/watch?v=-RXnJy-lTLQ&t=90s");
   assert.ok(!app.textContent.includes("作中の場所: 未確認"));
   const search=app.walk().find(e=>e.type==="search");search.value="寝具";search.listeners.input();
-  assert.equal(cls(app,"commu-evidence").length,1);
+  assert.ok(cls(app,"commu-evidence").some(e=>e.id==="evidence-e02"));
+  assert.ok(cls(app,"dialogue-point").length>0);
 });
 test("character route displays derived claims and rejects unknown ids",async()=>{
   const view=await render("?character=misuzu");
@@ -583,4 +584,25 @@ test("unrecorded communities have explicit progress and collection separates com
  const collection=(await render("?view=collection")).app;
  assert.ok(collection.textContent.includes("コミュ完成進捗"));
  assert.ok(collection.textContent.includes("原文収録あり 2コミュ"));
+});
+
+test("summary-only story and profile reuse the same sourced POINT and retain summary labels",async()=>{
+ const vid="wS0nQ3LRFLM";
+ const {app:story}=await render("?draft="+vid);
+ const point=cls(story,"dialogue-point").find(p=>p.id==="point-summary-conversation-misuzu-kotone-rivalry");
+ assert.ok(point,"summary reader has a stable POINT: "+cls(story,"dialogue-point").map(p=>p.id).join(",")+" "+story.textContent.slice(0,300));
+ assert.ok(point.textContent.includes("考察候補"));
+ assert.ok(cls(story,"reader-observation-text").length>0);
+ assert.equal(cls(story,"reader-turn-text").length,0);
+ const {app}=await render("?character=misuzu");
+ const source=cls(app,"profile-filter")[0];source.value=vid;source.listeners.change();
+ const card=cls(app,"profile-point").find(p=>cls(p,"profile-point-source").some(a=>a.href==="story-lab.html?draft="+vid+"#"+point.id));
+ assert.ok(card,"candidate POINT has the same deep link");
+ assert.equal(cls(card,"point-body")[0].textContent,cls(point,"point-body")[0].textContent);
+ assert.ok(card.textContent.includes("要約に基づく考察候補"));
+ assert.ok(cls(card,"profile-source-context").length);
+ const tab=cls(app,"profile-section-tab").find(x=>x.textContent==="人間関係");tab.listeners.click();
+ assert.ok(cls(app,"profile-fact").some(x=>x.textContent.includes("敵同士")));
+ const search=cls(app,"profile-search")[0];search.value="絶対に存在しないテーマ";search.listeners.input();assert.equal(cls(app,"profile-fact").length,0);
+ search.value="敵同士";search.listeners.input();assert.ok(cls(app,"profile-fact").length>0);
 });

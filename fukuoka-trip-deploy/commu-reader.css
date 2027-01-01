@@ -373,3 +373,20 @@
 .commu-shell .profile-reference .point-label{background:#767682}
 .profile-article-sources{align-items:center}
 @media(max-width:760px){.commu-shell .profile-facts{gap:24px}.commu-shell .profile-article{padding:16px 15px;gap:9px;border-radius:14px}.commu-shell .profile-article .profile-fact-main>p{font-size:14px;line-height:1.9}.commu-shell .profile-article .profile-source{font-size:11px}.commu-shell .profile-group>h2{padding-bottom:10px}}
+
+/* All sources share the POINT reader; provisional rows remain clearly labelled. */
+.summary-reader .summary-scene{margin-bottom:18px}
+.summary-reader .summary-scene .reader-observation-text{font-size:15px;line-height:1.9;color:#343541;font-weight:400}
+.summary-reader .dialogue-point{margin-left:72px;margin-right:18px}
+.summary-reader .dialogue-point.commu-claim{padding:19px 22px;background:linear-gradient(130deg,#f7f5fc,#fcfcff 62%,#f5f8fc)}
+.profile-controls{display:grid;gap:12px;margin:16px 0 22px}
+.profile-section-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.profile-section-tab{border:1px solid #e5e2ec;border-radius:999px;background:white;color:#4f4c60;padding:9px 14px;cursor:pointer;font-size:13px;font-weight:700;min-height:40px;transition:background .18s,border-color .18s}
+.profile-section-tab[aria-pressed="true"]{color:#282436;background:linear-gradient(110deg,color-mix(in srgb,var(--member) 21%,white),color-mix(in srgb,var(--member-end) 23%,white));border-color:var(--member)}
+.profile-section-tab:focus-visible{outline:2px solid var(--member);outline-offset:2px}
+.profile-controls .profile-toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,.8fr) auto;gap:8px;align-items:center;margin:0}
+.profile-controls .profile-filter,.profile-controls .profile-search{width:100%;min-width:0;margin:0}
+.profile-source-context{display:flex;gap:7px;align-items:center;flex-wrap:wrap;border-bottom:1px solid color-mix(in srgb,var(--member) 16%,#e8e6ed);padding-bottom:9px;font-size:12px;line-height:1.6}
+.profile-source-kind{font-size:10px;font-weight:750;border-radius:6px;background:#fff;border:1px solid #e4e1eb;padding:3px 7px;color:#666079}
+.profile-source-title{font-weight:700;color:#514d60;overflow-wrap:anywhere}
+@media(max-width:760px){.profile-controls .profile-toolbar{grid-template-columns:minmax(0,1fr) auto}.profile-controls .profile-search{grid-column:1/-1}.profile-section-tabs{gap:5px}.profile-section-tab{padding:8px 11px;font-size:12px}.summary-reader .dialogue-point{margin-left:15px;margin-right:9px}.summary-reader .dialogue-point.commu-claim{padding:16px 13px}.profile-source-title{font-size:11px}}
