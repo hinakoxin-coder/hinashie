@@ -324,7 +324,7 @@
     const sourceNotice=full?"録画の画面から読み取ったセリフです。音声未照合。※は判読保留。時刻は録画内のものです。":unlockError?"専用リンクを確認できませんでした。要旨と抜粋を表示しています。":rec?.excerpts?"発言全体を「 」で囲んだ箇所は画面セリフの抜粋です。ほかは要旨です。音声との一致・抜け漏れは未確定。":mode==="recording"?"提供録画の画面を基に整理した発言要旨です。音声との一致・抜け漏れは未確定。時刻は提供録画のものです。":mode==="curated"?"整理済みの場面のみ。全編の会話ではありません。":"AI候補の発言要旨・描写。未取得や誤認の可能性があり、元動画と照合できます。";
     const others=plan.unlinked.length?add($("details","reader-disclosure"),$("summary","","別の根拠に基づく考察 "+plan.unlinked.length+"件"),
       note("この表示中の発言とは直接ひも付いていません。出典リンクから確認できます。"),...plan.unlinked.map(n=>readerAnnotation(n,rows,videoId))):null;
-    add(app,nav("episodes"),header,storyHighlights(rec),add($("div","reader-intro"),$("strong","","解析メモ（セリフ原文ではありません）"),para(sourceNotice)),add($("div","reader-layout"),
+    add(app,nav("episodes"),header,storyHighlights(rec),add($("div","reader-intro"),$("strong","","発言要約・考察ポイント（原文未収録）"),para(sourceNotice)),add($("div","reader-layout"),
       add($("aside","reader-sidebar"),toc,supplements,phraseList),add($("div","reader-main"),add($("div","reader-toolbar"),search,count),list,others)));
     if(location.hash)requestAnimationFrame(()=>{const target=document.getElementById(location.hash.slice(1));const details=target?.closest?.("details");if(details)details.open=true;target?.scrollIntoView();});
   }
