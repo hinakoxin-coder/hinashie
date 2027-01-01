@@ -353,3 +353,23 @@
  .dialogue-header .dialogue-nav>a{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.commu-shell,.commu-shell *{scroll-behavior:auto!important}}
+
+/* Profile uses the same readable POINT typography, labels and evidence links as
+   the dialogue reader. A topic spans the full column, not a narrow label table. */
+.commu-shell .profile-facts{gap:30px}
+.commu-shell .profile-group{border:0;background:transparent;border-radius:0;overflow:visible}
+.commu-shell .profile-group>h2{font-size:clamp(20px,2.5vw,25px);color:#292934;background:none;border:0;padding:0 0 14px;letter-spacing:.025em}
+.profile-group-rows{display:grid;gap:12px}
+.commu-shell .profile-article{display:grid;grid-template-columns:minmax(0,1fr);gap:11px;align-items:start;padding:21px 24px;border:1px solid color-mix(in srgb,var(--member) 25%,#e9e6ee);border-radius:18px;background:linear-gradient(125deg,color-mix(in srgb,var(--member) 8%,white),#fff 65%,color-mix(in srgb,var(--member-end) 7%,white));box-shadow:0 5px 18px #5b537a08}
+.commu-shell .profile-article+.profile-article{border-top:1px solid color-mix(in srgb,var(--member) 25%,#e9e6ee)}
+.commu-shell .profile-article .point-label{background:color-mix(in srgb,var(--member) 47%,#554765)}
+.commu-shell .profile-article .point-title{font-size:clamp(17px,2.1vw,20px);line-height:1.55;color:#292934}
+.commu-shell .profile-article .profile-fact-main{display:grid;gap:9px}
+.commu-shell .profile-article .profile-fact-main>p{font-size:15px;line-height:1.95;font-weight:400;color:#353641;letter-spacing:.01em;margin:0}
+.commu-shell .profile-article .point-facet{font-size:11px;padding:5px 9px}
+.commu-shell .profile-article .profile-source{background:white;color:#53506b;border:1px solid color-mix(in srgb,var(--member) 25%,#e9e6ee);border-radius:9px;padding:7px 10px;font-size:12px}
+.commu-shell .profile-article .profile-source:hover{background:color-mix(in srgb,var(--member) 14%,white)}
+.commu-shell .profile-reference{background:#fff;border-color:#e8e7ed;box-shadow:none}
+.commu-shell .profile-reference .point-label{background:#767682}
+.profile-article-sources{align-items:center}
+@media(max-width:760px){.commu-shell .profile-facts{gap:24px}.commu-shell .profile-article{padding:16px 15px;gap:9px;border-radius:14px}.commu-shell .profile-article .profile-fact-main>p{font-size:14px;line-height:1.9}.commu-shell .profile-article .profile-source{font-size:11px}.commu-shell .profile-group>h2{padding-bottom:10px}}

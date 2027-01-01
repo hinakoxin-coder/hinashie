@@ -379,27 +379,29 @@ test("primary navigation has two destinations; person uses sourced profile group
  assert.ok(cls(app,"profile-fact").some(e=>e.walk().some(x=>x.href?.includes("view=relationships&from=misuzu"))));
 });
 
-test("Lullaby profile data are atomic, sourced, filterable; no stale seed or guesses",async()=>{
- const {app}=await render("?character=saki");
- const filter=cls(app,"profile-filter")[0];filter.value="-RXnJy-lTLQ";filter.listeners.change();
- const facts=cls(app,"profile-fact");
- assert.equal(facts.length,5);
- assert.ok(facts.some(f=>cls(f,"profile-point-source").some(e=>e.href.includes("#point-episode-1-"))));
- assert.ok(facts.some(f=>f.textContent.includes("一時的に考えることをやめる")));
- assert.ok(facts.some(f=>f.textContent.includes("VEIL")&&f.walk().some(e=>e.href==="story-lab.html?commu=music-misuzu-kaisou-lullaby&recording=episode-1#recording-turn-000035")));
- assert.ok(facts.some(f=>f.textContent.includes("お昼寝友達")));
- assert.equal(facts.filter(f=>f.walk().some(e=>e.tagName==="p"&&e.textContent.includes("VEIL"))).length,1);
- const misuzu=(await render("?character=misuzu")).app;
- const mf=cls(misuzu,"profile-filter")[0];mf.value="-RXnJy-lTLQ";mf.listeners.change();
- const m=cls(misuzu,"profile-fact");
- assert.ok(m.some(f=>f.textContent.includes("戸惑い")&&f.textContent.includes("考察候補")));
- assert.ok(m.some(f=>f.textContent.includes("愁佳先輩")&&cls(f,"profile-source").some(e=>e.href==="story-lab.html?commu=music-misuzu-kaisou-lullaby")&&cls(f,"profile-video-source").some(e=>e.href==="https://www.youtube.com/watch?v=-RXnJy-lTLQ&t=273s")));
- const profile=JSON.parse(fs.readFileSync(path.join(dir,"commu","profile-facts.json")));
- profile.entries.find(f=>f.id==="saki-veil-bedtime").evidenceRefs[0].fingerprint="stale";
- const {app:stale}=await render("?character=saki",{"commu/profile-facts.json":profile});
- assert.ok(!cls(stale,"profile-fact").some(f=>f.textContent.includes("悩みから一時的に離れ、眠りにつける")));
+test("person profile uses complete canonical POINTs once, with facets and exact source anchors",async()=>{
+ const k="commu/episodes/music-misuzu-kaisou-lullaby.json",ep=JSON.parse(fs.readFileSync(path.join(dir,k)));
+ for(const person of ["saki","misuzu","shuka"]){
+   const {app}=await render("?character="+person);
+   const filter=cls(app,"profile-filter")[0];filter.value="-RXnJy-lTLQ";filter.listeners.change();
+   const cards=cls(app,"profile-fact"),points=M.recordingList(ep).flatMap(rec=>rec.commentaryPoints.filter(p=>p.facets.some(f=>f.characterId===person)).map(p=>({rec,p})));
+   if(!points.length)continue;
+   assert.equal(cards.length,points.length);
+   for(const {rec,p} of points){
+     const matches=cards.filter(c=>cls(c,"point-title").some(t=>t.textContent===p.title));
+     assert.equal(matches.length,1,p.title);
+     const card=matches[0];
+     assert.equal(cls(card,"point-body")[0].textContent,p.body);
+     assert.equal(cls(card,"point-facet").length,p.facets.filter(f=>f.characterId===person).length);
+     assert.ok(cls(card,"profile-point-source").some(e=>e.href==="story-lab.html?commu="+ep.id+"#point-"+rec.id+"-"+p.id));
+   }
+   assert.equal(cls(app,"profile-reference").length,0);
+ }
+ const bad=structuredClone(ep);
+ bad.recording.commentaryPoints[0].evidenceRefs[0].fingerprint="stale";
+ const {app}=await render("?character=misuzu",{[k]:bad});
+ assert.ok(!cls(app,"profile-point").some(c=>cls(c,"point-title").some(t=>t.textContent===bad.recording.commentaryPoints[0].title)));
 });
-
 test("idol navigation distinguishes owners from participants and other categories",async()=>{
   const {app}=await render("?view=episodes&category=idol");
   assert.ok(cls(app,"browse-idol-card").some(e=>e.href.includes("owner=misuzu")));
@@ -425,6 +427,7 @@ test("idol navigation distinguishes owners from participants and other categorie
 test("unlocked reader shows only exact dialogue, separate analysis and persistent access",async()=>{
  const keyPath="commu/episodes/music-misuzu-kaisou-lullaby.json";
  const ep=JSON.parse(fs.readFileSync(path.join(dir,keyPath)));
+ delete ep.additionalRecordings;
  const texts=ep.recording.turns.map((t,i)=>"画面原文テスト "+i);
  sealFixture(ep,ep.recording,texts);
  const storage=new Map(),fixtures={[keyPath]:ep};
@@ -484,7 +487,7 @@ test("second independent recording is routed under its actual title and profile 
  assert.ok(app.textContent.includes("花海ファーム"));
  const p=await render("?character=kotone");
  assert.ok(p.app.textContent.includes("価格"));
- assert.ok(p.app.walk().some(e=>e.href?.includes("support-tanoshiku-nayamou&recording=episode-1#recording-turn-")));
+ assert.ok(p.app.walk().some(e=>e.href?.includes("support-tanoshiku-nayamou#point-episode-1-")));
 });
 
 test("conflicting identities retain their place without attributing dialogue",async()=>{
@@ -504,7 +507,7 @@ test("public browse and locked reader never expose an upload control or summary 
  assert.equal(cls(app,"reader-turn-text").length,0);
  assert.equal(cls(app,"dialogue-point").length,0);
  assert.ok(!cls(app,"reader-turn-text").some(e=>e.textContent.includes("ぼんやりしている咲季との雑談")));
- assert.ok(app.textContent.includes("収録済み 48件・現在表示 0件"));
+ assert.ok(app.textContent.includes("収録済み "+M.recordingList(ep).reduce((n,r)=>n+r.turns.length,0)+"件・現在表示 0件"));
  assert.ok(app.textContent.includes("セリフをすべて表示"));
  assert.ok(!app.walk().some(e=>e.type==="file"));
 });
@@ -524,7 +527,8 @@ test("recording-only source opens without a fictitious YouTube URL",async()=>{
  assert.ok(!app.walk().some(x=>x.href?.includes("youtube.com/watch?v="+vid)));
 });
 test("Lullaby reader shows 1 of 3 and distinguishes unrecorded episodes",async()=>{
- const {app}=await render("?commu=music-misuzu-kaisou-lullaby&recording=episode-1");
+ const k="commu/episodes/music-misuzu-kaisou-lullaby.json",ep=JSON.parse(fs.readFileSync(path.join(dir,k)));delete ep.additionalRecordings;
+ const {app}=await render("?commu=music-misuzu-kaisou-lullaby&recording=episode-1",{[k]:ep});
  const bar=cls(app,"episode-progress-track")[0];
  assert.equal(bar["aria-valuenow"],"1");
  assert.equal(bar["aria-valuemax"],"3");
@@ -536,6 +540,7 @@ test("Lullaby reader shows 1 of 3 and distinguishes unrecorded episodes",async()
 
 test("recorded stories have one reader even through legacy analysis routes",async()=>{
  const k="commu/episodes/music-misuzu-kaisou-lullaby.json",ep=JSON.parse(fs.readFileSync(path.join(dir,k)));
+ delete ep.additionalRecordings;
  const texts=ep.recording.turns.map((t,i)=>"収録済み原文 "+i);
  sealFixture(ep,ep.recording,texts);
  const fixtures={[k]:ep},storage=new Map();
@@ -559,6 +564,7 @@ test("recorded stories have one reader even through legacy analysis routes",asyn
 
 test("private reader recovery envelope retains old envelope and opens all rows in a new browser",async()=>{
  const k="commu/episodes/music-misuzu-kaisou-lullaby.json",ep=JSON.parse(fs.readFileSync(path.join(dir,k)));
+ delete ep.additionalRecordings;
  const rec=ep.recording,original=structuredClone(rec.privateDialogue);
  const texts=rec.turns.map((r,i)=>"復旧テスト "+i);
  sealFixture(ep,rec,texts);rec.privateDialogueAlternates=[rec.privateDialogue];rec.privateDialogue=original;
@@ -570,7 +576,9 @@ test("private reader recovery envelope retains old envelope and opens all rows i
 test("unrecorded communities have explicit progress and collection separates completion",async()=>{
  const {app}=await render("?view=episodes&category=idol&owner=misuzu&kind=music");
  const cards=cls(app,"browse-record");
- assert.ok(cards.some(c=>c.textContent.includes("海奏ララバイ")&&c.textContent.includes("原文 48件")));
+ const ep=JSON.parse(fs.readFileSync(path.join(dir,"commu/episodes/music-misuzu-kaisou-lullaby.json")));
+ const count=M.recordingList(ep).reduce((n,r)=>n+r.turns.length,0);
+ assert.ok(cards.some(c=>c.textContent.includes("海奏ララバイ")&&c.textContent.includes("原文 "+count+"件")));
  assert.ok(cards.some(c=>c.textContent.includes("未収録")&&c.textContent.includes("全話数未確定")));
  const collection=(await render("?view=collection")).app;
  assert.ok(collection.textContent.includes("コミュ完成進捗"));

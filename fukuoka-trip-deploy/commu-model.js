@@ -526,6 +526,63 @@
     }
     return out;
   }
+  // Profile presentation: one complete POINT per person, irrespective of the
+  // number of facets. Keep atomic facts for source search and relationship views.
+  // Once a source has a POINT for this person, its older fragments are reference
+  // material only; do not restate the same analysis in separate profile cards.
+  function profileArticles(lib,people,episodes,id,profileData){
+    const facts=profileFacts(lib,people,episodes,id,profileData);
+    const articles=[],covered=new Set(),seenPoints=new Map();
+    for(const ep of episodes){
+      const meta=lib.books.get(ep.source.videoId);if(!meta)continue;
+      for(const rec of recordingList(ep))for(const point of recordingPoints(ep,meta,people,rec.id)){
+        const facets=point.facets.filter(f=>f.characterId===id);
+        if(!facets.length||!point.refs.every(reliable)||!point.refs.some(r=>rowPeople(r).includes(id)))continue;
+        const key=normalize(point.title)+"|"+normalize(point.body);
+        const source={episodeId:ep.id,anchor:point.anchor,title:meta.title,videoId:ep.source.videoId};
+        covered.add(ep.source.videoId);
+        const found=seenPoints.get(key);
+        if(found){
+          if(!found.pointSources.some(p=>p.episodeId===source.episodeId&&p.anchor===source.anchor))found.pointSources.push(source);
+          for(const facet of facets)if(!found.facets.some(f=>f.section===facet.section&&f.label===facet.label))found.facets.push(facet);
+          for(const ref of point.refs)if(!found.refs.some(r=>r.id===ref.id))found.refs.push(ref);
+          found.sections=[...new Set(found.facets.map(f=>f.section))];
+          continue;
+        }
+        const sections=[...new Set(facets.map(f=>f.section))];
+        const article={id:"article:"+ep.id+":"+rec.id+":"+point.id,kind:"point",section:sections[0],sections,
+          title:point.title,paragraphs:[point.body],basis:point.basis,facets:[...facets],refs:[...point.refs],pointSources:[source],
+          relatedIds:[...new Set(point.facets.map(f=>f.characterId).filter(x=>x!==id))]};
+        seenPoints.set(key,article);articles.push(article);
+      }
+    }
+    // For sources not yet converted to POINTs, keep the old evidence-led
+    // observations under one source/topic card, retaining their candidate status.
+    // Exact/contained paraphrases collapse without throwing away citations.
+    const groups=new Map(),reference=[];
+    for(const fact of facts){
+      if(fact.id.startsWith("point:"))continue;
+      const videoIds=[...new Set(fact.refs.map(r=>r.videoId).filter(Boolean))];
+      if(videoIds.length&&videoIds.every(v=>covered.has(v))){reference.push(fact);continue;}
+      const remaining=fact.refs.filter(r=>!covered.has(r.videoId));
+      const sources=[...new Set(remaining.map(r=>r.videoId).filter(Boolean))].sort();
+      const key=fact.section+"|"+sources.join(",")+"|"+(fact.manualSource||"");
+      let group=groups.get(key);
+      if(!group){
+        const title=sources.map(v=>lib.books.get(v)?.title||remaining.find(r=>r.videoId===v)?.title||"コミュ").join(" / ")||fact.manualSource||"関連記録";
+        group={id:"reference:"+key,kind:"reference",section:fact.section,sections:[fact.section],title,paragraphs:[],
+          basis:"candidate",facets:[],refs:[],pointSources:[],relatedIds:[],manualSource:fact.manualSource};groups.set(key,group);
+      }
+      const norm=normalize(fact.statement);
+      const duplicate=group.paragraphs.findIndex(t=>{const n=normalize(t);return n===norm||(Math.min(n.length,norm.length)>=18&&(n.includes(norm)||norm.includes(n)));});
+      if(duplicate<0)group.paragraphs.push(fact.statement);
+      else if(norm.length>normalize(group.paragraphs[duplicate]).length)group.paragraphs[duplicate]=fact.statement;
+      if(!group.facets.some(f=>f.label===fact.label))group.facets.push({section:fact.section,label:fact.label});
+      for(const ref of remaining)if(!group.refs.some(r=>r.id===ref.id))group.refs.push(ref);
+      group.relatedIds=[...new Set([...group.relatedIds,...fact.relatedIds])];
+    }
+    return {articles:[...articles,...groups.values()],reference};
+  }
   function pairDirectory(lib){
     const map=new Map();
     for(const r of lib.rows){
@@ -602,5 +659,5 @@
     }
     return [...forms.values()].sort((a,b)=>a.from.localeCompare(b.from)||a.to.localeCompare(b.to)||a.form.localeCompare(b.form));
   }
-  return Object.freeze({recordingList,partProgress,recordingRows,recordingPoints,commuOwner,commuBrowseEntries,profileSections,profileFacts,chronology,chronological,conversationRows,readerSections,correctObservation,pairDirectory,pairPerspective,addressEntries,world,worldLabel,chapterOrder,isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
+  return Object.freeze({recordingList,partProgress,recordingRows,recordingPoints,commuOwner,commuBrowseEntries,profileSections,profileFacts,profileArticles,chronology,chronological,conversationRows,readerSections,correctObservation,pairDirectory,pairPerspective,addressEntries,world,worldLabel,chapterOrder,isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
 });

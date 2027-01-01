@@ -82,7 +82,7 @@ test("personal commu ownership is not inferred from its participants",()=>{
 });
 test("Lullaby registers three parts without claiming all turns are verified",()=>{
  const meta=catalog.episodes.find(e=>e.id==="music-misuzu-kaisou-lullaby");
- const ep=episodes.find(e=>e.id===meta.id);
+ const ep=structuredClone(episodes.find(e=>e.id===meta.id));delete ep.additionalRecordings;
  const p=M.partProgress(meta,ep);
  assert.equal(p.total,3);assert.equal(p.available,1);assert.equal(p.percent,33);
  assert.deepEqual(p.parts.map(p=>p.available),[true,false,false]);
@@ -98,4 +98,22 @@ test("commentary points require current source fingerprints and valid character 
  ep.recording.commentaryPoints[0].evidenceRefs[0].fingerprint="stale";
  ep.recording.commentaryPoints[1].facets[0].characterId="unknown";
  assert.equal(M.recordingPoints(ep,meta,people,"episode-1").length,3);
+});
+
+test("profile POINT merges identical articles with multiple facets and sources, not distinct themes",()=>{
+ const ep=structuredClone(episodes.find(e=>e.id==="music-misuzu-kaisou-lullaby"));
+ const meta=catalog.episodes.find(e=>e.id===ep.id);
+ const original=ep.recording.commentaryPoints[0];
+ const duplicate=structuredClone(original);duplicate.id="duplicate-point";
+ ep.recording.commentaryPoints.push(duplicate);
+ const books=new Map([[ep.source.videoId,meta]]);
+ const lib={books,rowMap:new Map(),notes:[],manualConversations:[]};
+ const p=M.profileArticles(lib,people,[ep],"misuzu",{entries:[]});
+ const matches=p.articles.filter(a=>a.kind==="point"&&a.title===original.title);
+ assert.equal(matches.length,1);
+ assert.equal(matches[0].paragraphs[0],original.body);
+ assert.equal(matches[0].pointSources.length,2);
+ assert.deepEqual(matches[0].sections,["idol","traits"]);
+ assert.ok(p.articles.some(a=>a.title!==original.title));
+ assert.ok(p.reference.length>0);
 });

@@ -28,7 +28,7 @@
   }
   const eligible=v=>v.commuEligible===true||(v.commuEligible==null&&catalog?.categories.some(c=>c.id===v.category)&&!v.possibleClip&&!/切り抜き|shorts|ショート|パロディ|名場面|反応集|ホーム会話/i.test(v.title??"")&&(v.durationSeconds==null||v.durationSeconds>=90)&&v.availability==="public");
   const link=(label,url,css="commu-link",external=false)=>{const a=$("a",css,label);a.href=url;if(external){a.target="_blank";a.rel="noopener noreferrer";}return a;};
-  const fetchJSON=async path=>{const r=await fetch(path+"?v=37",{cache:"no-cache"});if(!r.ok)throw Error("HTTP "+r.status+" – "+path);return r.json();};
+  const fetchJSON=async path=>{const r=await fetch(path+"?v=38",{cache:"no-cache"});if(!r.ok)throw Error("HTTP "+r.status+" – "+path);return r.json();};
   const para=(text,cls="")=>$("p",cls,text);
   const tags=items=>add($("div","commu-tags"),...items.map(t=>$("span","commu-tag",t)));
   const note=text=>para(text,"commu-note");
@@ -598,7 +598,7 @@
     }));
   }
   function personCard(p){
-    const n=M.profileFacts(library,people,episodes,p.id,profileData).length;
+    const n=M.profileArticles(library,people,episodes,p.id,profileData).articles.length;
     const a=link("",M.characterUrl(p.id),"commu-person-card");
     return add(tint(a,p.id),charIcon(p.id),add($("div","commu-person-card-text"),$("strong","",p.name),$("small","",n?n+"件のプロフィール情報":"情報収集待ち")),$("span","commu-person-arrow","›"));
   }
@@ -754,16 +754,20 @@
         legacy&&/^[A-Za-z0-9_-]{11}$/.test(video)?link("元動画 "+M.time(first.startSec)+" ↗",M.videoUrl(video,first.startSec),"commu-link profile-video-source",true):null];
     }).flat(),f.manualSource?$("span","profile-source-label",f.manualSource):null);
   }
-  function profileFactRow(f,id){
-    const related=f.relatedIds.filter(x=>personMap.has(x));
-    const basis=f.basis==="user_reported"?"提供情報・要再照合":f.basis==="interpretation"?"考察候補":f.refs.some(r=>r.sourceTimeline)?"提供画面・要旨":f.refs.length&&f.refs.every(r=>r.verification==="source_verified")?"原資料確認済み":"要確認";
-    return add($("article","profile-fact"),add($("div","profile-fact-label"),$("span","",f.label)),
-      add($("div","profile-fact-main"),para(f.statement),add($("div","profile-fact-meta"),profileSourceLinks(f),$("span","profile-certainty",basis)),
-        related.length?add($("div","profile-related"),...related.map(other=>personChip(other)),f.section==="relationships"&&related.length===1?
-          link("関係性を見る",viewUrl("relationships")+"&from="+id+"&to="+related[0],"profile-pair-link"):null):null));
+  function profileArticleCard(f,id){
+    const point=f.kind==="point",related=f.relatedIds.filter(x=>personMap.has(x));
+    const tags=f.facets.map(x=>add($("span","point-facet"),$("strong","",M.profileSections.find(s=>s.id===x.section)?.label||""),$("span","",x.label)));
+    const sourceLinks=point?f.pointSources.map(p=>link(p.title+" · 根拠POINTへ ›",M.detailUrl(p.episodeId)+"#"+p.anchor,"profile-point-source profile-source")):[profileSourceLinks(f)];
+    return add(tint($("article","profile-fact profile-article"+(point?" profile-point":" profile-reference")),id),
+      add($("div","point-heading"),$("span","point-label",point?"POINT":"参考"),$("span","point-basis",point?(f.basis==="interpretation"?"考察":f.basis==="observed"?"描写から分かること":"発言から分かること"):"旧解析・要照合")),
+      $("h3","point-title",f.title),add($("div","point-facets"),...tags),
+      add($("div","profile-fact-main"),...f.paragraphs.map(t=>para(t,"point-body"))),
+      add($("div","point-sources profile-article-sources"),$("span","point-source-label","出典"),...sourceLinks),
+      related.length?add($("div","profile-related"),...related.map(other=>personChip(other)),f.sections.includes("relationships")&&related.length===1?
+          link("関係性を見る",viewUrl("relationships")+"&from="+id+"&to="+related[0],"profile-pair-link"):null):null);
   }
   async function renderPerson(id){
-    const p=personMap.get(id),view=M.perspective(library,id),facts=M.profileFacts(library,people,episodes,id,profileData);
+    const p=personMap.get(id),view=M.perspective(library,id),profile=M.profileArticles(library,people,episodes,id,profileData),facts=profile.articles;
     document.title=p.name+"｜ストーリー研究室";
     app.replaceChildren();
     tint(app,id);
@@ -783,10 +787,10 @@
     const count=$("span","profile-count");
     const paint=()=>{
       const filtered=facts.filter(f=>!sourceFilter.value||f.refs.some(r=>r.videoId===sourceFilter.value));
-      count.textContent=filtered.length+"件";
+      count.textContent=filtered.length+"テーマ";
       result.replaceChildren(...M.profileSections.flatMap(g=>{
         const list=filtered.filter(f=>f.section===g.id);if(!list.length)return [];
-        return [add(Object.assign($("section","profile-group"),{id:"wiki-"+g.id}),$("h2","",g.label),add($("div","profile-group-rows"),...list.map(f=>profileFactRow(f,id))))];
+        return [add(Object.assign($("section","profile-group"),{id:"wiki-"+g.id}),$("h2","",g.label),add($("div","profile-group-rows"),...list.map(f=>profileArticleCard(f,id))))];
       }),...(!filtered.length?[empty("まだ根拠付きのプロフィール情報はありません。")]:[]));
     };
     sourceFilter.addEventListener("change",paint);paint();
@@ -796,6 +800,7 @@
     const advanced=add($("details","profile-library"),$("summary","","詳細な発言・考察の記録"),
       link("根拠検索を開く",viewUrl("knowledge")+"&person="+encodeURIComponent(id),"profile-external"),
       link("呼称表を開く",viewUrl("addresses"),"profile-external"));
+    if(profile.reference.length)advanced.append(note("POINTに整理済みのコミュの旧プロフィール断片は主表示に重複掲載しません。元の記録は根拠検索から参照できます。"));
     const aliases=new Set([p.name,...p.aliases].map(M.normalize));
     for(const d of draftRows().filter(d=>d.processedSeconds>0&&!library.books.get(d.videoId)?.rows.some(r=>!r.episodeId))){
       const refs=(d.participantRefs||[]).filter(r=>[r.speaker,r.target,r.mentioned].some(t=>aliases.has(M.normalize(t))));
@@ -804,7 +809,7 @@
         note(refs.length+"件の人物関連観察。人物設定や関係性の事実には集計しません。"),...refs.map(r=>link(M.time(r.startSec),M.videoUrl(d.videoId,r.startSec),"commu-link",true))));
     }
     add(app,nav("people"),link("‹ 人物一覧",viewUrl("people"),"profile-back"),header,
-      note("出典付きの発言要旨・考察候補です。未確認の情報を含みます。"),add($("div","profile-toolbar"),sourceFilter,count),result,sources,advanced);
+      note("コミュのPOINTから分かる人物像。原文未収録の資料は参考情報として区別しています。"),add($("div","profile-toolbar"),sourceFilter,count),result,sources,advanced);
     // Keep existing deep links useful after collapsing old secondary views.
     const hashMap={traits:"traits",relations:"relationships",stories:"related",values:"traits",family:"basic",preferences:"daily",speech:"traits",claims:"relationships",facts:"traits",interpretation:"traits",works:"related",evidence:"advanced",legacy:"advanced",conversations:"relationships"};
     sources.id="wiki-related";advanced.id="wiki-advanced";
