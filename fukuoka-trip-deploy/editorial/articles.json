@@ -1374,6 +1374,29 @@
       ]
     },
     {
+      "id": "kuryu-wakana-archive",
+      "title": "九龍和奏の活動まとめ",
+      "summary": "2019年の『星界神話』カレン役から、2020年のSHOWROOM配信まで。記事・映像・写真で振り返る活動アーカイブ。",
+      "category": "feature",
+      "categoryLabel": "特集",
+      "publishedAt": "2027-01-02",
+      "tagIds": [],
+      "thumbnail": {
+        "src": "https://i.ytimg.com/vi/9ObnXXpCVrQ/hqdefault.jpg",
+        "alt": "『星界神話』カレン紹介動画の公式YouTubeサムネイル"
+      },
+      "body": "九龍和奏さんの活動を当時の記事・動画・写真資料とともに振り返る特集。",
+      "sources": [
+        {
+          "label": "代々木アニメーション学院 2019年8月27日",
+          "url": "https://www.yoani.co.jp/nw-1900827/",
+          "kind": "primary",
+          "verification": "verified",
+          "accessedAt": "2027-01-02"
+        }
+      ]
+    },
+    {
       "id": "gakumas-cast-age-2026",
       "title": "学マス声優 年齢・学年データベース",
       "summary": "キャスト14名の生年月日から現在の年齢を自動計算。学年別・年齢順の切り替えや、情報の確度別の絞り込みに対応。",
