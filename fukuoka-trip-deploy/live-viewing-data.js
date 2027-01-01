@@ -7,7 +7,10 @@ window.LIVE_VIEWING_VIDEOS=Object.freeze({
  gakuen_debut_ubugoe_shibuya_night:'kSoKyr76KhA',
  idolmaster_idolworld2025_day1:'Xkurxtz7ocA',
  gakuen_debut_syoshin_nagoya_day:'TkH_LaT6g7o',
- gakuen_debut_syoshin_nagoya_night:'2Z1o3xrOB18',
+ gakuen_debut_syoshin_hiroshima_day:'SMBns7u__1Y',
+ gakuen_debut_syoshin_hiroshima_night:'2Z1o3xrOB18',
+ gakuen_debut_syoshin_umeda_day:'DUp4Fpc5E6A',
+ gakuen_debut_syoshin_umeda_night:'Kks5C6OM5r0',
  gakuen_debut_ubugoe_nagoya:'kd6QIRb6n_g',
  gakuen_debut_ubugoe_umeda_day:'lU3Kl-1VolM',
  gakuen_debut_ubugoe_umeda_night:'M8Gpe7hLFgs',
@@ -175,15 +178,3 @@ window.LIVE_VIEWING_SONG_ANNOTATIONS=(eventId,row)=>{
  return annotation?.title===row?.title&&annotation?annotation.types.map(type=>window.LIVE_VIEWING_ANNOTATION_TYPES[type]).filter(Boolean):[];
 };
 
-// Multiple uploaded recordings linked to the existing Nagoya daytime/nighttime concert records.
-window.LIVE_VIEWING_ALTERNATES=Object.freeze({
- gakuen_debut_syoshin_nagoya_day:[
-  {label:'DAY1 名古屋・昼',id:'TkH_LaT6g7o'},
-  {label:'DAY2 名古屋・昼',id:'SMBns7u__1Y'},
-  {label:'DAY3 名古屋・昼',id:'DUp4Fpc5E6A'}
- ],
- gakuen_debut_syoshin_nagoya_night:[
-  {label:'DAY2 名古屋・夜',id:'2Z1o3xrOB18'},
-  {label:'DAY3 名古屋・夜',id:'Kks5C6OM5r0'}
- ]
-});
