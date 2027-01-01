@@ -81,14 +81,16 @@
       ],
       "mentionedIds": [
         "rinwa",
-        "china"
+        "china",
+        "hiro",
+        "ume"
       ],
       "sourceVideoId": "peajIE6JFug",
       "durationSeconds": 12805,
       "publishedDate": null,
       "reviewStatus": "partial",
       "file": "episodes/affection-misuzu-01-37.json",
-      "summary": "親愛度全37話。第1～16話の代表場面を字幕から要旨化。全発言・原音の照合および続きの解析は未完了。",
+      "summary": "親愛度全37話。第1～26話の代表場面を字幕から要旨化。全発言と原音の照合・続きの解析は未完了。",
       "partCount": 37
     }
   ]

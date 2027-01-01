@@ -554,9 +554,9 @@
       "releaseSource": null,
       "step": null,
       "durationSeconds": null,
-      "evidenceCount": 37,
-      "lastObservationSec": 4499,
-      "digest": "48bba644e2b6fce2068ed022f59eb7e5be8800ba702b791c8ef728dece306751",
+      "evidenceCount": 57,
+      "lastObservationSec": 8037,
+      "digest": "a1c7424f635d0a8542dc8fd91b150cfc46ca2d3efd517195b367fe42a8a0726e",
       "reviewedDigest": null,
       "path": "knowledge-batches/peajIE6JFug.json",
       "rowsStartLine": 5

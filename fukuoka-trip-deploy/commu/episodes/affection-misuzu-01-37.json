@@ -22,7 +22,7 @@
       "提供された分割動画の日本語OCR",
       "代表場面の画面確認"
     ],
-    "note": "全15ファイルの動画時間を確認。先頭4500秒を日本語OCR走査し、判別しやすい字幕の代表場面を独自要旨に整理。原音・全発言・各話の厳密な境界は未照合。"
+    "note": "先頭8100秒を日本語OCR走査し、判別しやすい字幕の代表場面を独自要旨に整理。原音・全発言・各話の厳密な境界は未照合。"
   },
   "coverage": {
     "status": "partial",
@@ -30,27 +30,27 @@
     "intervals": [
       {
         "startSec": 0,
-        "endSec": 4500,
+        "endSec": 8100,
         "status": "not_fully_verified"
       },
       {
-        "startSec": 4500,
+        "startSec": 8100,
         "endSec": 12805,
         "status": "not_fully_verified"
       }
     ],
-    "note": "第1～16話の部分観察。完全照合済みを意味しない。",
+    "note": "第1～26話の部分観察。完全照合済みを意味しない。",
     "gaps": [
       {
         "startSec": 0,
-        "endSec": 4500,
+        "endSec": 8100,
         "reasons": [
           "OCR保留行・画面と原音の完全照合未実施"
         ],
         "status": "needs_recheck"
       },
       {
-        "startSec": 4500,
+        "startSec": 8100,
         "endSec": 12805,
         "reasons": [
           "未解析"
@@ -1158,6 +1158,601 @@
         "tone": null,
         "gapReason": "原音・全発言の独立照合未実施"
       }
+    },
+    {
+      "id": "e038",
+      "startSec": 4699,
+      "endSec": 4738,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "temari"
+      ],
+      "mentionedIds": [
+        "producer"
+      ],
+      "scene": "第17話・プロデューサーを巡る会話",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "手毬がソロなら担当してほしいと申し出る場面で、美鈴は自分だけのプロデューサーだと主張する。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e039",
+      "startSec": 4803,
+      "endSec": 4898,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "temari"
+      ],
+      "mentionedIds": [
+        "rinwa"
+      ],
+      "scene": "第17話・N.I.A終盤",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "本音で話し合えたことを喜び、手毬が燐羽の今後を心配する中、N.I.Aを憧れられるライブで締めくくろうとする。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e040",
+      "startSec": 5049,
+      "endSec": 5096,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [
+        "temari"
+      ],
+      "scene": "第18話・最終戦に向けた分析",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "手毬の好調さと魅力が観客に伝わったことを喜びながら、自分がSyngUp!の最上位だという自負を示す。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e041",
+      "startSec": 5107,
+      "endSec": 5173,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [],
+      "scene": "第19話・最終ライブ前の休息",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "中等部で首位になった頃以上に疲弊したと語り、ライブ前の休憩を受け入れる。休息は得意と述べる。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e042",
+      "startSec": 5237,
+      "endSec": 5340,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "temari"
+      ],
+      "mentionedIds": [],
+      "scene": "第19話・手毬の激励",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "手毬とユニット時代のことを振り返る。疲労していたものの、相手とのやり取りを十分な激励と受け止める。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e043",
+      "startSec": 5364,
+      "endSec": 5378,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [],
+      "scene": "第20話・N.I.A優勝後",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "優勝ライブを終え、夢に大きく近づいたと受け止め、N.I.Aへの出場を肯定する。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e044",
+      "startSec": 5413,
+      "endSec": 5475,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "temari"
+      ],
+      "mentionedIds": [
+        "rinwa"
+      ],
+      "scene": "第20話・仲直り後",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "二人の仲直りを喜ぶ。燐羽を本当の意味で超えるには、かつて三人が憧れた高みに燐羽自身が戻る必要があると考える。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e045",
+      "startSec": 5592,
+      "endSec": 5679,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [
+        "rinwa",
+        "temari"
+      ],
+      "scene": "第20話・仲間と憧れの回想",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "手毬と燐羽への関わりを助けてくれたプロデューサーに感謝し、燐羽の姉が引退した後は憧れの対象が燐羽へ移った過去を振り返る。別々の道でも仲間だと考える。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e046",
+      "startSec": 5957,
+      "endSec": 6030,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [],
+      "scene": "第21話・H.I.F出番前",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "本番前の緊張を認め、そばにいたプロデューサーの反応がその緊張を和らげたと話す。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e047",
+      "startSec": 6098,
+      "endSec": 6219,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "temari"
+      ],
+      "mentionedIds": [
+        "producer"
+      ],
+      "scene": "第21話・手毬との対決前",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "隙のある自分のままで勝つことを目指し、手毬と互いに相手を意識して歌う約束をする。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e048",
+      "startSec": 6258,
+      "endSec": 6287,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [],
+      "scene": "第22話・H.I.F敗北後",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "実力を伴わない不遜さは自分に返ってくると語り、結果を出せなかったプロデューサーが傷ついていないか心配する。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e049",
+      "startSec": 6301,
+      "endSec": 6505,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [
+        "rinwa",
+        "hiro"
+      ],
+      "scene": "第22話・過去の敗北と感情",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "燐羽とその姉を超えるべき壁として挙げ、かつて負け続けた経験を語る。苦難そのものを好むわけではなく、負の感情を目標達成の原動力として大切にする。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e050",
+      "startSec": 6657,
+      "endSec": 6702,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "temari"
+      ],
+      "mentionedIds": [],
+      "scene": "第23話・上級生の実力",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "上級生それぞれの特性を評価し、最上級生の意地を見せられたと感じ、手毬とともに完敗を認める。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e051",
+      "startSec": 6717,
+      "endSec": 6754,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "temari"
+      ],
+      "mentionedIds": [],
+      "scene": "第23話・ライバルとしての課題",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "自分のライバルは手毬のみと語るが、手毬が上級生に劣ったままでは同じ結果になると懸念する。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e052",
+      "startSec": 7018,
+      "endSec": 7088,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [
+        "ume"
+      ],
+      "scene": "第24話・高強度トレーニング",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "フィジカルトレーニングの強度に驚き、佑芽のようなダンスを求められることに戸惑う。休息用のお昼寝カプセルを気に入る。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e053",
+      "startSec": 7200,
+      "endSec": 7270,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "rinwa"
+      ],
+      "mentionedIds": [],
+      "scene": "第24話・燐羽とのアイドル観",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "アイドルを名乗る資格はファンが決めるものだと述べ、燐羽が自分の考えるアイドルに戻ることを意識して接する。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e054",
+      "startSec": 7456,
+      "endSec": 7510,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [],
+      "scene": "第25話・プロデュースへの評価",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "かつて中等部ナンバーワンと呼ばれた実力への自負を示し、プロデューサーの仕事を高く評価する。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e055",
+      "startSec": 7739,
+      "endSec": 7871,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [],
+      "scene": "第26話・迷走の自覚",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "基礎能力を伸ばしても自分の好きな秦谷美鈴の姿とは異なると気づき、目標への焦りがあったことを認めて約束を守れなかったと謝る。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e056",
+      "startSec": 7891,
+      "endSec": 7975,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [],
+      "scene": "第26話・自分のペースへの回帰",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "優しい言葉を求め、焦りと迷走をやめてゆっくり約束を果たすと決める。プロデューサーに星を捧げる目標を再確認する。",
+      "tags": [
+        "親愛度",
+        "人物像",
+        "関係性"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
+    },
+    {
+      "id": "e057",
+      "startSec": 8012,
+      "endSec": 8037,
+      "speakerId": "misuzu",
+      "targetIds": [],
+      "mentionedIds": [],
+      "scene": "第26話・夏の敗北の回想",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "夏のH.I.Fで敗北した事実を振り返り、以前は自分の自信が折れることはないと考えていたと述べる。",
+      "tags": [
+        "親愛度",
+        "人物像"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "画面名前欄のOCR",
+        "visualStatus": "not_rechecked",
+        "visualNote": "判別可能な字幕の独自要旨",
+        "tone": null,
+        "gapReason": "原音・全発言の独立照合未実施"
+      }
     }
   ],
   "claims": [
@@ -1484,6 +2079,246 @@
       "statement": "美鈴は燐羽が抱える悩みに、自らが新たなライバルかつ憧れの対象になるという答えを提示する。",
       "evidenceIds": [
         "e037"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c027",
+      "subjectId": "misuzu",
+      "objectId": "temari",
+      "kind": "reported_fact",
+      "topic": "プロデューサーへの独占欲",
+      "statement": "手毬との友情と別に、自分の担当プロデューサーを大切な専属の存在と捉える。",
+      "evidenceIds": [
+        "e038"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c028",
+      "subjectId": "misuzu",
+      "objectId": "temari",
+      "kind": "reported_fact",
+      "topic": "友情と舞台への意志",
+      "statement": "友人たちとの対話を経て、N.I.Aの最後までアイドルとして向き合う。",
+      "evidenceIds": [
+        "e039"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c029",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "手毬の成功と競争心",
+      "statement": "手毬が正当に評価されることを喜びつつ、自分が勝つという競争心も明確にする。",
+      "evidenceIds": [
+        "e040"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c030",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "努力の限界と休息",
+      "statement": "美鈴も大きな勝負に向けて極度の疲労を経験し、休息とプロデューサーへの信頼を重視する。",
+      "evidenceIds": [
+        "e041"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c031",
+      "subjectId": "misuzu",
+      "objectId": "temari",
+      "kind": "reported_fact",
+      "topic": "手毬から受ける力",
+      "statement": "手毬との会話や競争心は、美鈴にとって大きな励ましにもなる。",
+      "evidenceIds": [
+        "e042"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c032",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "N.I.A優勝の受け止め",
+      "statement": "N.I.A優勝を最終目的ではなく、夢への前進と捉えている。",
+      "evidenceIds": [
+        "e043"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c033",
+      "subjectId": "misuzu",
+      "objectId": "temari",
+      "kind": "reported_fact",
+      "topic": "燐羽の復活を願う",
+      "statement": "弱った状態の燐羽を超えるだけでは満足せず、彼女を本来の高みへ戻したいと望む。",
+      "evidenceIds": [
+        "e044"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c034",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "SyngUp!の絆と憧れの変遷",
+      "statement": "燐羽の姉、燐羽へと憧れが移った経緯を語り、ユニット解散後も仲間であるという認識を示す。",
+      "evidenceIds": [
+        "e045"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c035",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "本番前の緊張と信頼",
+      "statement": "落ち着いて見える美鈴も緊張し、プロデューサーの存在に安心を感じる。",
+      "evidenceIds": [
+        "e046"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c036",
+      "subjectId": "misuzu",
+      "objectId": "temari",
+      "kind": "reported_fact",
+      "topic": "自分らしさを失わず勝つ",
+      "statement": "厳格に隙を消すより、自然な自分の魅力を保って競争したいと考える。",
+      "evidenceIds": [
+        "e047"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c037",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "敗北時のプロデューサーへの配慮",
+      "statement": "自身の敗北だけに意識を向けず、担当者の心情にも気を配る。",
+      "evidenceIds": [
+        "e048"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c038",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "負の感情を原動力にする",
+      "statement": "美鈴は負けた悔しさを安易に発散せず、目標を叶えるために蓄える。友人には普段見せず、プロデューサーには一部を共有する。",
+      "evidenceIds": [
+        "e049"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c039",
+      "subjectId": "misuzu",
+      "objectId": "temari",
+      "kind": "reported_fact",
+      "topic": "上級生への評価と敗北の認識",
+      "statement": "美鈴は上級生を尊敬しており、自分たちが敗れたことを認める。",
+      "evidenceIds": [
+        "e050"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c040",
+      "subjectId": "misuzu",
+      "objectId": "temari",
+      "kind": "reported_fact",
+      "topic": "手毬を唯一のライバルとする意識",
+      "statement": "手毬に勝つことを中心に考える一方、手毬自身も強くなることを必要とする。",
+      "evidenceIds": [
+        "e051"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c041",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "身体トレーニングと休息の好み",
+      "statement": "体力には自信があったが高強度練習には苦戦し、練習量はほどほどであることを望む。",
+      "evidenceIds": [
+        "e052"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c042",
+      "subjectId": "misuzu",
+      "objectId": "rinwa",
+      "kind": "reported_fact",
+      "topic": "アイドルの資格はファンが決める",
+      "statement": "美鈴はアイドルの価値を本人だけの判断で決めるものとは考えない。",
+      "evidenceIds": [
+        "e053"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c043",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "実力への自負と担当者の評価",
+      "statement": "美鈴は自らの実力を見くびらないよう求めつつ、プロデューサーの成果を肯定する。",
+      "evidenceIds": [
+        "e054"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c044",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "焦りによる自分らしさの喪失",
+      "statement": "プロデュースへの期待が大きくなったことから目標を急ぎ、自身の自然なペースから外れたと認識する。",
+      "evidenceIds": [
+        "e055"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c045",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "ゆっくり約束を果たす決意",
+      "statement": "美鈴は焦りを止め、自分の歩みでプロデューサーとの目標を達成する方針に戻る。",
+      "evidenceIds": [
+        "e056"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c046",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "H.I.Fでの挫折",
+      "statement": "敗北を経て自身の自信や認識を見直している。",
+      "evidenceIds": [
+        "e057"
       ],
       "reviewStatus": "caption_supported"
     }
