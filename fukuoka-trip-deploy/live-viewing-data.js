@@ -178,3 +178,10 @@ window.LIVE_VIEWING_SONG_ANNOTATIONS=(eventId,row)=>{
  return annotation?.title===row?.title&&annotation?annotation.types.map(type=>window.LIVE_VIEWING_ANNOTATION_TYPES[type]).filter(Boolean):[];
 };
 
+
+window.LIVE_VIEWING_ALTERNATES=Object.freeze({
+ gakuen_debut_syoshin_nagoya_day:[
+  {label:'映像1',id:'TkH_LaT6g7o'},
+  {label:'映像2',id:'DBME3-eQAwc'}
+ ]
+});
