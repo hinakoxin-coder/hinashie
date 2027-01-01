@@ -28,7 +28,15 @@
   }
   const eligible=v=>v.commuEligible===true||(v.commuEligible==null&&catalog?.categories.some(c=>c.id===v.category)&&!v.possibleClip&&!/切り抜き|shorts|ショート|パロディ|名場面|反応集|ホーム会話/i.test(v.title??"")&&(v.durationSeconds==null||v.durationSeconds>=90)&&v.availability==="public");
   const link=(label,url,css="commu-link",external=false)=>{const a=$("a",css,label);a.href=url;if(external){a.target="_blank";a.rel="noopener noreferrer";}return a;};
-  const fetchJSON=async path=>{const r=await fetch(path+"?v=40",{cache:"no-cache"});if(!r.ok)throw Error("HTTP "+r.status+" – "+path);return r.json();};
+  // The episode files contain the original text directly. Never mix an older
+  // cached encrypted episode with the current reader, including in iOS webviews.
+  const episodeLoadRevision=Date.now().toString(36);
+  const fetchJSON=async path=>{
+    const episodeFile=path.startsWith("commu/episodes/");
+    const r=await fetch(path+(episodeFile?"?v=original-v2-"+episodeLoadRevision:"?v=41"),{cache:episodeFile?"no-store":"no-cache"});
+    if(!r.ok)throw Error("HTTP "+r.status+" – "+path);
+    return r.json();
+  };
   const para=(text,cls="")=>$("p",cls,text);
   const tags=items=>add($("div","commu-tags"),...items.map(t=>$("span","commu-tag",t)));
   const note=text=>para(text,"commu-note");
