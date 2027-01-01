@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2027-01-01",
+  "checkedAt": "2027-01-02",
   "playlists": [
     {
       "id": "PLTbjA2P2KO8M",
@@ -654,6 +654,96 @@
       "publishedAt": "2026-12-31T18:10:10.000Z",
       "firstSeenAt": "2027-01-01",
       "thumbnailUrl": "https://i.ytimg.com/vi/aaY908-cIhM/hqdefault.jpg?sqp=-oaymwEmCKgBEF5IWvKriqkDGQgBFQAAiEIYAdgBAeIBCggYEAIYBjgBQAE=&rs=AOn4CLBHXM1PT77EeIlVEvdtDkDL66bZkg"
+    },
+    {
+      "id": "t2zjCm8JilQ",
+      "title": "【ろくじょう】あいこめSP動画",
+      "cast": [
+        "ろくじょう"
+      ],
+      "program": "ろくじょう",
+      "genre": "特別企画",
+      "playlistIds": [],
+      "availability": "listed",
+      "tagSource": "manual",
+      "chapters": [],
+      "category": "番組・配信",
+      "firstSeenAt": "2027-01-02",
+      "registeredDate": "2027-01-02",
+      "thumbnailUrl": "https://i.ytimg.com/vi/t2zjCm8JilQ/hqdefault.jpg",
+      "publishedDateSource": "unverified"
+    },
+    {
+      "id": "5a9HkSuPVkg",
+      "title": "【ろくじょう】ペット用おやつを美味しく食べてみよう【ちゅ～る】",
+      "cast": [
+        "ろくじょう"
+      ],
+      "program": "ろくじょう",
+      "genre": "企画動画",
+      "playlistIds": [],
+      "availability": "listed",
+      "tagSource": "manual",
+      "chapters": [],
+      "category": "番組・配信",
+      "firstSeenAt": "2027-01-02",
+      "registeredDate": "2027-01-02",
+      "thumbnailUrl": "https://i.ytimg.com/vi/5a9HkSuPVkg/hqdefault.jpg",
+      "publishedDateSource": "unverified"
+    },
+    {
+      "id": "Zh68b1Tg1Pk",
+      "title": "【ろくじょう】メイドが恋愛アドベンチャーしてみた part.1【ドキサバ】",
+      "cast": [
+        "ろくじょう"
+      ],
+      "program": "ろくじょう",
+      "genre": "ゲーム実況",
+      "playlistIds": [],
+      "availability": "listed",
+      "tagSource": "manual",
+      "chapters": [],
+      "category": "番組・配信",
+      "firstSeenAt": "2027-01-02",
+      "registeredDate": "2027-01-02",
+      "thumbnailUrl": "https://i.ytimg.com/vi/Zh68b1Tg1Pk/hqdefault.jpg",
+      "publishedDateSource": "unverified"
+    },
+    {
+      "id": "TXmrTzVKeLU",
+      "title": "【ろくじょう】メイドが恋愛アドベンチャーしてみた part.2【ドキサバ】",
+      "cast": [
+        "ろくじょう"
+      ],
+      "program": "ろくじょう",
+      "genre": "ゲーム実況",
+      "playlistIds": [],
+      "availability": "listed",
+      "tagSource": "manual",
+      "chapters": [],
+      "category": "番組・配信",
+      "firstSeenAt": "2027-01-02",
+      "registeredDate": "2027-01-02",
+      "thumbnailUrl": "https://i.ytimg.com/vi/TXmrTzVKeLU/hqdefault.jpg",
+      "publishedDateSource": "unverified"
+    },
+    {
+      "id": "J_vJANJJjWc",
+      "title": "【ろくじょう】メイドが恋愛アドベンチャーしてみた part.3【ドキサバ】",
+      "cast": [
+        "ろくじょう"
+      ],
+      "program": "ろくじょう",
+      "genre": "ゲーム実況",
+      "playlistIds": [],
+      "availability": "listed",
+      "tagSource": "manual",
+      "chapters": [],
+      "category": "番組・配信",
+      "firstSeenAt": "2027-01-02",
+      "registeredDate": "2027-01-02",
+      "thumbnailUrl": "https://i.ytimg.com/vi/J_vJANJJjWc/hqdefault.jpg",
+      "publishedDateSource": "unverified"
     }
   ]
 }
