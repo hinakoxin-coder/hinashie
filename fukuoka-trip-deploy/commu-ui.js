@@ -143,7 +143,7 @@
     const progress=M.partProgress(item,ep);
     const partChoices=M.recordingPartOptions(item,ep),requested=new URLSearchParams(location.search).get("recording")||"";
     const provisional=!!progress.provisional;
-    const stepChoices=item.category==="affection"&&progress.total===37?[{id:"step-1",label:"STEP 1",first:1,last:10},{id:"step-2",label:"STEP 2",first:11,last:20},{id:"step-3",label:"STEP 3",first:21,last:27},{id:"step-4",label:"STEP 4",first:28,last:37}]:[];
+    const stepChoices=item.category==="affection"&&progress.total===37?[{id:"step-1-3",label:"STEP 1〜3",first:1,last:27},{id:"step-1",label:"STEP 1",first:1,last:10},{id:"step-2",label:"STEP 2",first:11,last:20},{id:"step-3",label:"STEP 3",first:21,last:27},{id:"step-4",label:"STEP 4",first:28,last:37}]:[];
     const chapters=M.sourceParts(item,ep.source.durationSeconds);
     const summaryPoints=provisional?readerAnnotations(library.books.get(item.sourceVideoId),ep):[];
     const chapterAt=t=>chapters.find(p=>p.startSec<=t&&t<p.endSec)?.id;
@@ -153,8 +153,17 @@
     const incomingPoint=summaryPoints.find(p=>p.anchor===hash||p.aliases?.includes(hash));
     const incomingOriginalPoint=points.find(p=>p.anchor===hash||p.aliases?.includes(hash));
     let selectedPart=partChoices.some(p=>p.id===requested&&p.available)?requested:
-      incomingOriginalPoint?incomingOriginalPoint.refs[0].sourceTimeline:incomingPoint?summaryPart(incomingPoint)||"":stepChoices.some(p=>p.id===incomingStep)?incomingStep:stepChoices[0]?.id||"";
+      incomingOriginalPoint?incomingOriginalPoint.refs[0].sourceTimeline:incomingPoint?summaryPart(incomingPoint)||"":stepChoices.some(p=>p.id===incomingStep)?incomingStep:"";
     const inScope=id=>{const step=stepChoices.find(s=>s.id===selectedPart),n=Number(id?.replace("episode-",""));return !selectedPart||id===selectedPart||!!step&&n>=step.first&&n<=step.last;};
+    // The compiled OCR recording uses the same absolute video clock as its
+    // chapter boundaries. Other recordings can use an independent clock.
+    const sharedClock=provisional&&chapters.length>0&&recordings.every(rec=>{
+      const chapter=chapters.find(c=>c.id===rec.id),rows=allRows.filter(r=>r.sourceTimeline===rec.id);
+      return chapter&&rows.length&&rows.every(r=>r.startSec>=chapter.startSec&&r.startSec<chapter.endSec);
+    });
+    const candidateRows=ref=>sharedClock&&ref.videoId===item.sourceVideoId?
+      dialogue.filter(r=>r.startSec<ref.endSec&&r.endSec>ref.startSec):[];
+    const candidateRefs=new Map(summaryPoints.map(p=>[p.anchor,p.refs.map(r=>({ref:r,rows:candidateRows(r)}))]));
     const rowOrder=new Map(allRows.map((r,i)=>[r.id,i]));
     points.sort((a,b)=>rowOrder.get(a.refs.at(-1).id)-rowOrder.get(b.refs.at(-1).id));
     const header=add(tint($("header","reader-header dialogue-header"),item.characterIds[0]),commuBack(item.sourceVideoId,item.category),
@@ -200,26 +209,32 @@
         const a=rowOrder.get(p.refs[0].id),b=rowOrder.get(p.refs.at(-1).id);
         for(const r of scoped)if(rowOrder.get(r.id)>=a&&rowOrder.get(r.id)<=b)matched.add(r.id);
       }
-      // Existing POINTs retain the original evidence IDs. Place at the
-      // chapter/time of that evidence, not a guessed transcript match.
+      // Time matches are navigation aids, not proof of a word-for-word match.
       const summaryAt=new Map(), unattached=[];
-      for(const p of summaryPoints.filter(p=>inScope(summaryPart(p))&&pointMatch(p))){
+      for(const p of summaryPoints.filter(p=>inScope(summaryPart(p)))){
+        const refs=candidateRefs.get(p.anchor)||[];
+        const candidates=refs.flatMap(e=>e.rows).filter(r=>scopeIds.has(r.id));
+        if(!pointMatch(p)&&!candidates.some(r=>matched.has(r.id)))continue;
         const t=p.refs.at(-1).startSec,chapter=summaryPart(p);
         const local=scoped.filter(r=>r.sourceTimeline===chapter);
-        const nearest=local.find(r=>r.startSec>=t)||local.at(-1);
+        const nearest=candidates.at(-1)||local.find(r=>r.startSec>=t)||local.at(-1);
         if(!nearest){unattached.push(p);continue;}
-        if(q)matched.add(nearest.id);
+        if(q){matched.add(nearest.id);for(const r of candidates)matched.add(r.id);}
         if(!summaryAt.has(nearest.id))summaryAt.set(nearest.id,[]);
         summaryAt.get(nearest.id).push(p);
       }
-      const summaryCard=p=>add(Object.assign($( "aside","dialogue-point"),{id:p.anchor}),
+      const summaryCard=p=>add(Object.assign($("aside","dialogue-point"),{id:p.anchor}),
         ...((p.aliases||[]).map(id=>Object.assign($("span","point-anchor-alias"),{id}))),
         add($("div","point-heading"),$("span","point-label","POINT"),$("span","point-basis","既存の要約に基づく考察候補")),
         $("h3","point-title",p.title),add($("div","point-facets"),...p.facets.map(f=>add($("span","point-facet"),$("strong","",name(f.characterId)),$("span","",f.label)))),
         ...p.body.split("\n").map(t=>para(t,"point-body")),
-        note("元の場面・時刻に基づく考察です。上のOCR行との逐語照合は未実施。"),
-        add($("div","point-sources"),$("span","point-source-label","根拠の発言・描写（要約）"),
-          ...p.refs.map(r=>add($("div","point-evidence-entry"),meta(link(M.time(r.startSec),M.videoUrl(r.videoId,r.startSec),"reader-ref",true),$("strong","",r.speakerName||name(r.speakerId)||"画面描写")),para(r.text,"point-evidence-excerpt")))));
+        note("考察の根拠時間を表示。OCR候補との逐語照合は未実施。"),
+        add($("div","point-sources"),$("span","point-source-label","根拠の時間範囲（要約由来）"),
+          ...(candidateRefs.get(p.anchor)||[]).map(({ref:r,rows})=>add($("div","point-evidence-entry"),
+            meta(rows.length?link(M.time(r.startSec)+" – "+M.time(r.endSec),scopeIds.has(rows[0].id)?"#"+rows[0].anchor:rowUrl(rows[0]),"reader-ref"):note(M.time(r.startSec)+" – "+M.time(r.endSec)),
+              rows.length?badge("同時刻のOCR候補 "+rows.length+"件"):null,
+              link("元動画 ↗",M.videoUrl(r.videoId,r.startSec),"reader-ref",true)),
+            rows.length?null:para(r.text,"point-evidence-excerpt")))));
       const shown=scoped.filter(r=>matched.has(r.id));
       const at=new Map();
       for(const p of selected){
