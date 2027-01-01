@@ -323,7 +323,7 @@
       const v=r.videoId,d=sources.get(v);
       if(!books.has(v)){
         if(!d?.processedSeconds||!eligibleIds.has(v)||!categories.has(d.category)||d.category!==r.category)continue;
-        register({sourceVideoId:v,title:shortTitle(d.title||r.title),category:d.category,durationSeconds:d.durationSeconds,publishedDate:r.publishedDate},false);
+        register({sourceVideoId:v,title:shortTitle(d.title||r.title),category:d.category,durationSeconds:d.durationSeconds,publishedDate:r.publishedDate,sourceParts:d.sourceParts},false);
       }
       const b=books.get(v);
       if(b.category!==r.category||r.startSec<0||r.endSec>b.durationSeconds||r.endSec<=r.startSec)continue;
@@ -456,6 +456,19 @@
     return title.replace(/【学マス】|【アイドルマスター】|【初星コミュ】/g,"").replace(ownerName||"\u0000","").trim()||title;
   }
   const affectionSteps=[{step:1,first:1,last:10},{step:2,first:11,last:20},{step:3,first:21,last:27},{step:4,first:28,last:37}];
+  function affectionStepForPart(id){
+    const n=Number(String(id||"").match(/^episode-(\d+)$/)?.[1]);
+    return affectionSteps.find(s=>n>=s.first&&n<=s.last)||null;
+  }
+  function chapterCitation(category,ids){
+    if(category==="support")return "";
+    return [...new Set(ids.filter(Boolean))].map(id=>{
+      const n=String(id).match(/^episode-(\d+)$/)?.[1];
+      if(n===undefined)return "";
+      const step=category==="affection"?affectionStepForPart(id):null;
+      return (step?"STEP "+step.step+"・":"")+"第"+n+"話";
+    }).filter(Boolean).join(" / ");
+  }
   function affectionStep(v){
     if(v.category!=="affection"||/エピソード\s*0/.test(String(v.title||"").normalize("NFKC")))return null;
     const raw=String(v.title||"").normalize("NFKC");
@@ -477,10 +490,10 @@
   function affectionSlots(records,owner){
     return affectionSteps.map(({step,first,last})=>{
       const items=records.filter(v=>v.category==="affection"&&v.ownerId===owner&&!v.prologue&&(v.step===step||v.stepCoverage?.includes(step)));
-      const compiled=items.find(v=>v.stepCoverage?.includes(step)&&v.progress.parts.slice(first-1,last).every(p=>p.available));
+      const compiled=items.find(v=>v.stepCoverage?.includes(step));
       const stepParts=compiled?.progress.parts.slice(first-1,last);
       const states=items.map(inputState);
-      const state=stepParts?.some(p=>p.provisional)?"ocr":!items.length?"unregistered":states.every(x=>["complete","recorded"].includes(x))?"recorded":states.some(x=>["complete","recorded","partial"].includes(x))?"partial":states.some(x=>x==="summary")?"summary":"missing";
+      const state=stepParts&&stepParts.every(p=>p.available)&&stepParts.some(p=>p.provisional)?"ocr":stepParts?.some(p=>p.available)&&!stepParts.every(p=>p.available)?"partial":!items.length?"unregistered":states.every(x=>["complete","recorded"].includes(x))?"recorded":states.some(x=>["complete","recorded","partial"].includes(x))?"partial":states.some(x=>x==="summary")?"summary":"missing";
       return {step,first,last,items,state,progress:stepParts?{available:stepParts.filter(p=>p.available).length,total:last-first+1,provisional:stepParts.filter(p=>p.provisional).length}:null};
     });
   }
@@ -868,5 +881,6 @@
     }
     return [...forms.values()].sort((a,b)=>a.from.localeCompare(b.from)||a.to.localeCompare(b.to)||a.form.localeCompare(b.form));
   }
-  return Object.freeze({sourceParts,sourcePartLabel,recordingPartOptions,recordingList,partProgress,recordingRows,recordingPoints,commuOwner,commuBrowseEntries,affectionStep,affectionSlots,inputState,profileSections,profileFacts,profileArticles,candidatePoints,notableTerms,chronology,chronological,conversationRows,readerSections,correctObservation,pairDirectory,pairPerspective,addressEntries,world,worldLabel,chapterOrder,isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
+  return Object.freeze({sourceParts,sourcePartLabel,recordingPartOptions,recordingList,partProgress,recordingRows,recordingPoints,commuOwner,commuBrowseEntries,affectionStep,affectionStepForPart,affectionSteps,chapterCitation,affectionSlots,inputState,profileSections,profileFacts,profileArticles,candidatePoints,notableTerms,chronology,chronological,conversationRows,readerSections,correctObservation,pairDirectory,pairPerspective,addressEntries,world,worldLabel,chapterOrder,isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
 });
+
