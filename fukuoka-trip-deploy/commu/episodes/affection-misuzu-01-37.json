@@ -1,0 +1,686 @@
+{
+  "schemaVersion": 1,
+  "id": "affection-misuzu-01-37",
+  "source": {
+    "videoId": "peajIE6JFug",
+    "channelId": null,
+    "channelName": null,
+    "title": "【学マス】秦谷美鈴　親愛度１～３７話【アイドルコミュ】",
+    "publishedDate": null,
+    "durationSeconds": 12805,
+    "url": "https://www.youtube.com/watch?v=peajIE6JFug"
+  },
+  "storyContext": {
+    "time": null,
+    "route": null,
+    "location": null
+  },
+  "reviewStatus": "partial",
+  "analysis": {
+    "date": "2027-01-01",
+    "methods": [
+      "提供された分割動画の日本語OCR",
+      "代表場面の画面確認"
+    ],
+    "note": "全15ファイルの動画時間を確認（元動画は約12804秒、整数秒に切り上げ）。最初の900秒をOCR走査し、判別可能な代表場面のみ独自要旨に整理。原音・全発言・各話の厳密な境界は未照合。"
+  },
+  "coverage": {
+    "status": "partial",
+    "durationSeconds": 12805,
+    "intervals": [
+      {
+        "startSec": 0,
+        "endSec": 900,
+        "status": "not_fully_verified"
+      },
+      {
+        "startSec": 900,
+        "endSec": 12805,
+        "status": "not_fully_verified"
+      }
+    ],
+    "note": "第1～4話冒頭の部分観察。全話の確認済みを意味しない。",
+    "gaps": [
+      {
+        "startSec": 0,
+        "endSec": 900,
+        "reasons": [
+          "OCR保留行・画面と原音の完全照合未実施"
+        ],
+        "status": "needs_recheck"
+      },
+      {
+        "startSec": 900,
+        "endSec": 12805,
+        "reasons": [
+          "未解析"
+        ],
+        "status": "needs_recheck"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "e001",
+      "startSec": 4,
+      "endSec": 5,
+      "speakerId": null,
+      "targetIds": [],
+      "mentionedIds": [
+        "misuzu",
+        "temari"
+      ],
+      "scene": "第1話・勧誘前の調査資料",
+      "location": null,
+      "storyTime": null,
+      "kind": "action",
+      "verification": "caption_supported",
+      "paraphrase": "スカウトの調査資料によると、美鈴は中等部の有力ユニットSyngUp!の元メンバーで、手毬の存在によって目立ちにくかったが、実力と今後の成長を評価されている。",
+      "tags": [
+        "活動歴",
+        "他者評価"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "映像内のスカウト資料",
+        "visualStatus": "observed",
+        "visualNote": "提供動画の画面文字・代表場面確認",
+        "tone": null,
+        "gapReason": "原音と全発言の独立照合は未実施"
+      }
+    },
+    {
+      "id": "e002",
+      "startSec": 73,
+      "endSec": 80,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [],
+      "scene": "第1話・茶道室での勧誘",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "自分を理解し受け入れてくれる相手なら一緒に活動したいと述べる。",
+      "tags": [
+        "価値観",
+        "信頼"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "映像の名前欄・日本語OCR",
+        "visualStatus": "observed",
+        "visualNote": "提供動画の画面文字・代表場面確認",
+        "tone": null,
+        "gapReason": "原音と全発言の独立照合は未実施"
+      }
+    },
+    {
+      "id": "e003",
+      "startSec": 82,
+      "endSec": 90,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [],
+      "scene": "第1話・茶道室での勧誘",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "プロデューサーが自分をどれだけ理解しているか確かめるため、直前に自分が何をしていたのか尋ねる。",
+      "tags": [
+        "価値観",
+        "信頼"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "映像の名前欄・日本語OCR",
+        "visualStatus": "observed",
+        "visualNote": "提供動画の画面文字・代表場面確認",
+        "tone": null,
+        "gapReason": "原音と全発言の独立照合は未実施"
+      }
+    },
+    {
+      "id": "e004",
+      "startSec": 133,
+      "endSec": 152,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [],
+      "scene": "第1話・茶道室での勧誘",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "無理や背伸びで到達した場所が快適だとは思わないため、適度な努力をよしとする考えを明かす。",
+      "tags": [
+        "努力",
+        "価値観"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "映像の名前欄・日本語OCR",
+        "visualStatus": "observed",
+        "visualNote": "提供動画の画面文字・代表場面確認",
+        "tone": null,
+        "gapReason": "原音と全発言の独立照合は未実施"
+      }
+    },
+    {
+      "id": "e005",
+      "startSec": 152,
+      "endSec": 166,
+      "speakerId": "producer",
+      "targetIds": [
+        "misuzu"
+      ],
+      "mentionedIds": [],
+      "scene": "第1話・茶道室での勧誘",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "美鈴なら自分のペースで頂点を目指せると考え、快適に進む手助けを申し出る。",
+      "tags": [
+        "努力",
+        "目標"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "映像の名前欄・日本語OCR",
+        "visualStatus": "observed",
+        "visualNote": "提供動画の画面文字・代表場面確認",
+        "tone": null,
+        "gapReason": "原音と全発言の独立照合は未実施"
+      }
+    },
+    {
+      "id": "e006",
+      "startSec": 168,
+      "endSec": 195,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [],
+      "scene": "第1話・茶道室での勧誘",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "今後は一人でやるつもりだったが、相手となら再出発できるかもしれないと勧誘を受け入れ、急がず着実に高みを目指そうと約束する。",
+      "tags": [
+        "信頼",
+        "目標"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "映像の名前欄・日本語OCR",
+        "visualStatus": "observed",
+        "visualNote": "提供動画の画面文字・代表場面確認",
+        "tone": null,
+        "gapReason": "原音と全発言の独立照合は未実施"
+      }
+    },
+    {
+      "id": "e007",
+      "startSec": 211,
+      "endSec": 217,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [],
+      "scene": "第2話・レッスン日程の相談",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "晴天だったので外で昼寝をしていたと話す。",
+      "tags": [
+        "昼寝",
+        "趣味"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "映像の名前欄・日本語OCR",
+        "visualStatus": "observed",
+        "visualNote": "提供動画の画面文字・代表場面確認",
+        "tone": null,
+        "gapReason": "原音と全発言の独立照合は未実施"
+      }
+    },
+    {
+      "id": "e008",
+      "startSec": 250,
+      "endSec": 277,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [],
+      "scene": "第2話・レッスン日程の相談",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "雨の日も室内で雨音を聴いて昼寝する時間を大事にし、最終的に曇りの日にレッスンする約束をする。",
+      "tags": [
+        "昼寝",
+        "レッスン"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "映像の名前欄・日本語OCR",
+        "visualStatus": "observed",
+        "visualNote": "提供動画の画面文字・代表場面確認",
+        "tone": null,
+        "gapReason": "原音と全発言の独立照合は未実施"
+      }
+    },
+    {
+      "id": "e009",
+      "startSec": 292,
+      "endSec": 331,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [
+        "temari",
+        "rinwa"
+      ],
+      "scene": "第2話・中等部のユニットについて",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "以前は仲間からもっと努力するよう叱られ、手毬と燐羽を大切な仲間と呼ぶ。中等部で三人で活躍したがトラブルによって解散したと説明する。",
+      "tags": [
+        "活動歴",
+        "仲間"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "映像の名前欄・日本語OCR",
+        "visualStatus": "observed",
+        "visualNote": "提供動画の画面文字・代表場面確認",
+        "tone": null,
+        "gapReason": "原音と全発言の独立照合は未実施"
+      }
+    },
+    {
+      "id": "e010",
+      "startSec": 344,
+      "endSec": 350,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [],
+      "scene": "第2話・中等部のユニットについて",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "前年までは素行の良い清楚な優等生というイメージで通っていたと説明する。",
+      "tags": [
+        "過去",
+        "イメージ"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "映像の名前欄・日本語OCR",
+        "visualStatus": "observed",
+        "visualNote": "提供動画の画面文字・代表場面確認",
+        "tone": null,
+        "gapReason": "原音と全発言の独立照合は未実施"
+      }
+    },
+    {
+      "id": "e011",
+      "startSec": 369,
+      "endSec": 394,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [
+        "temari",
+        "rinwa"
+      ],
+      "scene": "第2話・中等部のユニットについて",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "仲間と別れずにいられる方法があったのではないかと今も考えており、いずれ以前の関係を取り戻したいと述べる。",
+      "tags": [
+        "仲間",
+        "過去"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "映像の名前欄・日本語OCR",
+        "visualStatus": "observed",
+        "visualNote": "提供動画の画面文字・代表場面確認",
+        "tone": null,
+        "gapReason": "原音と全発言の独立照合は未実施"
+      }
+    },
+    {
+      "id": "e012",
+      "startSec": 398,
+      "endSec": 415,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [
+        "temari"
+      ],
+      "scene": "第2話・手毬の進み方について",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "たとえ拒絶され嫌われても、仲間が自らを追い詰めていくのを見過ごせないと話す。",
+      "tags": [
+        "仲間",
+        "価値観"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "映像の名前欄・日本語OCR",
+        "visualStatus": "observed",
+        "visualNote": "提供動画の画面文字・代表場面確認",
+        "tone": null,
+        "gapReason": "原音と全発言の独立照合は未実施"
+      }
+    },
+    {
+      "id": "e013",
+      "startSec": 422,
+      "endSec": 440,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [
+        "temari"
+      ],
+      "scene": "第2話・手毬の進み方について",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "無理をして走る手毬を止めるため、自分のペースを保ちながら追い越し、そのやり方が誤りだと示そうとする考えを語る。",
+      "tags": [
+        "努力",
+        "ライバル"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "映像の名前欄・日本語OCR",
+        "visualStatus": "observed",
+        "visualNote": "提供動画の画面文字・代表場面確認",
+        "tone": null,
+        "gapReason": "原音と全発言の独立照合は未実施"
+      }
+    },
+    {
+      "id": "e014",
+      "startSec": 448,
+      "endSec": 464,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [
+        "temari"
+      ],
+      "scene": "第2話・手毬の進み方について",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "手毬を低く評価しているのではないと否定し、支えてくれる存在があってこそ強く輝く人だと月にたとえる。",
+      "tags": [
+        "他者への評価",
+        "仲間"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "映像の名前欄・日本語OCR",
+        "visualStatus": "observed",
+        "visualNote": "提供動画の画面文字・代表場面確認",
+        "tone": null,
+        "gapReason": "原音と全発言の独立照合は未実施"
+      }
+    },
+    {
+      "id": "e015",
+      "startSec": 528,
+      "endSec": 539,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [],
+      "scene": "第3話・実力確認",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "聴き手の心が穏やかになるよう気持ちを込めて歌い、地道な努力を続けてきた成果だと説明する。",
+      "tags": [
+        "歌唱",
+        "努力"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "映像の名前欄・日本語OCR",
+        "visualStatus": "observed",
+        "visualNote": "提供動画の画面文字・代表場面確認",
+        "tone": null,
+        "gapReason": "原音と全発言の独立照合は未実施"
+      }
+    },
+    {
+      "id": "e016",
+      "startSec": 547,
+      "endSec": 591,
+      "speakerId": "producer",
+      "targetIds": [
+        "misuzu"
+      ],
+      "mentionedIds": [],
+      "scene": "第3話・実力確認",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "練習量は他のアイドルより少ない一方、周囲の印象ほど少なくなく自分のペースで着実に努力していると評価する。予定時刻にいなくなることは改善してほしいと伝える。",
+      "tags": [
+        "努力",
+        "他者評価"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "映像の名前欄・日本語OCR",
+        "visualStatus": "observed",
+        "visualNote": "提供動画の画面文字・代表場面確認",
+        "tone": null,
+        "gapReason": "原音と全発言の独立照合は未実施"
+      }
+    },
+    {
+      "id": "e017",
+      "startSec": 693,
+      "endSec": 708,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [
+        "temari",
+        "rinwa"
+      ],
+      "scene": "第3話・手毬との競争を見据えて",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "三人でトップアイドルになることが長年の夢で、夢に思い描いた手毬を追い抜く必要があると受け止める。",
+      "tags": [
+        "目標",
+        "仲間",
+        "ライバル"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "映像の名前欄・日本語OCR",
+        "visualStatus": "observed",
+        "visualNote": "提供動画の画面文字・代表場面確認",
+        "tone": null,
+        "gapReason": "原音と全発言の独立照合は未実施"
+      }
+    },
+    {
+      "id": "e018",
+      "startSec": 835,
+      "endSec": 858,
+      "speakerId": "misuzu",
+      "targetIds": [
+        "producer"
+      ],
+      "mentionedIds": [],
+      "scene": "第4話・休日のお世話",
+      "location": null,
+      "storyTime": null,
+      "kind": "speech",
+      "verification": "caption_supported",
+      "paraphrase": "親しい人を世話することが好きだと説明する。その朝に友人の部屋を掃除したが、物足りなさを感じてプロデューサーにも世話を申し出る。",
+      "tags": [
+        "趣味",
+        "友人"
+      ],
+      "sourceSignals": {
+        "wording": "screen_only",
+        "speakerBasis": "映像の名前欄・日本語OCR",
+        "visualStatus": "observed",
+        "visualNote": "提供動画の画面文字・代表場面確認",
+        "tone": null,
+        "gapReason": "原音と全発言の独立照合は未実施"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "c001",
+      "subjectId": "misuzu",
+      "objectId": "producer",
+      "kind": "reported_fact",
+      "topic": "相手に理解されたうえで活動したい",
+      "statement": "美鈴は自分を理解し受け入れてくれることを、プロデューサーと活動するうえで重視している。最初の勧誘では相手が茶道室での自分の行動を見抜けるか尋ね、無理に急がせず自分の歩みを支えようとする相手の提案を受け入れた。",
+      "evidenceIds": [
+        "e002",
+        "e003",
+        "e005",
+        "e006"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c002",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "無理をせず頂点を目指す価値観",
+      "statement": "美鈴は無理を重ねて高い立場に到達しても、そこで心地よく過ごせないのなら望ましいとは考えていない。ただし目標を低く設定するわけではなく、自分のペースで着実に成長し、高みへ到達することを目指している。",
+      "evidenceIds": [
+        "e004",
+        "e005",
+        "e006"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c003",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "晴れも雨も昼寝に使いたい",
+      "statement": "晴天なら外で昼寝し、雨天なら雨音を聞きながら室内で眠ることを大切にしている。レッスン日として曇天を提案して約束するほど、昼寝の環境や時間へのこだわりが強い。",
+      "evidenceIds": [
+        "e007",
+        "e008"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c004",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "中等部の優等生時代とSyngUp!への未練",
+      "statement": "美鈴は中等部で手毬、燐羽とユニットを組み活躍し、前年までは清楚な優等生として見られていたと振り返る。二人を今も大切な仲間として捉えており、解散を防ぐ方法がなかったか考え続け、三人でトップアイドルになるというかつての夢も忘れていない。",
+      "evidenceIds": [
+        "e001",
+        "e009",
+        "e010",
+        "e011",
+        "e017"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c005",
+      "subjectId": "misuzu",
+      "objectId": "temari",
+      "kind": "reported_fact",
+      "topic": "手毬を追い越して無理な努力を止めたい",
+      "statement": "美鈴は手毬の能力そのものを低く評価しているわけではない。支えを得ることで輝く存在だと月にたとえ、過度に自分を追い詰める手毬を放っておけないと語る。たとえ拒絶されても、自分のペースを崩さず追い越し、手毬の進み方を改めさせようとしている。",
+      "evidenceIds": [
+        "e012",
+        "e013",
+        "e014",
+        "e017"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c006",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "少ない練習量でも地道に積み重ねる実力",
+      "statement": "美鈴は聴き手の心が落ち着く歌を意識し、地道な練習を重ねている。プロデューサーも練習量が他のアイドルより少ないことを認めながら、周囲に思われているほど少なくはなく、着実に努力していると評価する。予定時刻に姿が見えなくなる点は別の改善課題とされる。",
+      "evidenceIds": [
+        "e015",
+        "e016"
+      ],
+      "reviewStatus": "caption_supported"
+    },
+    {
+      "id": "c007",
+      "subjectId": "misuzu",
+      "objectId": null,
+      "kind": "reported_fact",
+      "topic": "親しい人の世話をすることが好き",
+      "statement": "美鈴は親しい人を世話することを好み、休日の朝に友人の部屋を掃除する。友人たちがしっかりしているため物足りず、自分からプロデューサーの世話も申し出る。",
+      "evidenceIds": [
+        "e018"
+      ],
+      "reviewStatus": "caption_supported"
+    }
+  ],
+  "corrections": []
+}

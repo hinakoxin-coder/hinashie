@@ -69,6 +69,26 @@
       "reviewStatus": "partial",
       "file": "episodes/support-tanoshiku-nayamou.json",
       "summary": "美鈴、手毬、ことねが湯葉鍋を囲み、咲季から分けてもらう野菜へのお礼を考える。"
+    },
+    {
+      "id": "affection-misuzu-01-37",
+      "category": "affection",
+      "title": "秦谷美鈴 親愛度 第1～37話",
+      "characterIds": [
+        "misuzu",
+        "producer"
+      ],
+      "mentionedIds": [
+        "temari",
+        "rinwa"
+      ],
+      "sourceVideoId": "peajIE6JFug",
+      "durationSeconds": 12805,
+      "publishedDate": null,
+      "reviewStatus": "partial",
+      "file": "episodes/affection-misuzu-01-37.json",
+      "summary": "親愛度全37話。第1～4話冒頭の画面から一部の人物像を確認。続きは未解析。",
+      "partCount": 37
     }
   ]
 }
