@@ -5084,6 +5084,182 @@
         }
       ],
       "basis": "interpretation"
+    },
+    {
+      "id": "festival-balloons:lilja",
+      "sourceNoteId": "festival-balloons",
+      "subjectId": "lilja",
+      "section": "relationships",
+      "title": "清夏のバルーンアートの腕前に感心する",
+      "body": "文化祭の飾り付けで清夏が披露した腕前を褒めている。自分が作った作品を恐竜だと思われたときには、犬を作ったと控えめに訂正している。",
+      "relatedIds": [
+        "sumika"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:mx31EEKsxdQ:120:2",
+          "fingerprint": "fffb73163b56ad98"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:120:3",
+          "fingerprint": "a2f8a1f5dcb808dd"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:120:4",
+          "fingerprint": "eef37d7703172cdf"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:120:5",
+          "fingerprint": "8917b630669d1300"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:120:6",
+          "fingerprint": "e060ec225321b8db"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:120:7",
+          "fingerprint": "95300974fd35f70c"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:120:8",
+          "fingerprint": "0a790a6454e394fe"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "festival-balloons:sumika",
+      "sourceNoteId": "festival-balloons",
+      "subjectId": "sumika",
+      "section": "relationships",
+      "title": "リーリヤの作品を見間違えてもかわいさを認める",
+      "body": "文化祭の飾り付けでリーリヤのバルーンアートを恐竜だと思い、褒めている。犬だったと訂正されても、笑いながら作品のかわいらしさを肯定している。",
+      "relatedIds": [
+        "lilja"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:mx31EEKsxdQ:120:2",
+          "fingerprint": "fffb73163b56ad98"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:120:3",
+          "fingerprint": "a2f8a1f5dcb808dd"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:120:4",
+          "fingerprint": "eef37d7703172cdf"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:120:5",
+          "fingerprint": "8917b630669d1300"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:120:6",
+          "fingerprint": "e060ec225321b8db"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:120:7",
+          "fingerprint": "95300974fd35f70c"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:120:8",
+          "fingerprint": "0a790a6454e394fe"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "perfume-lilja-sumika-invite:lilja",
+      "sourceNoteId": "perfume-lilja-sumika-invite",
+      "subjectId": "lilja",
+      "section": "relationships",
+      "title": "リーダーを任された企画に清夏を誘う",
+      "body": "企画のリーダーを任された際、清夏に一緒に参加しないかと声をかけている。清夏はすでに別の企画に誘われており、今回は一緒に参加できなかった。",
+      "relatedIds": [
+        "sumika"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:qaJrhLL_dro:180:2",
+          "fingerprint": "0a8489becdeebcbe"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:180:3",
+          "fingerprint": "3619c1b5bef17285"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:180:4",
+          "fingerprint": "45dd1caa76942e65"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:180:5",
+          "fingerprint": "f918f692cd1a6735"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:180:6",
+          "fingerprint": "a4b15be5048ef884"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:180:7",
+          "fingerprint": "3ea2d06d402edcef"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:180:8",
+          "fingerprint": "63c9b48981a98761"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:180:9",
+          "fingerprint": "6fb67a9d133433bb"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "perfume-lilja-sumika-invite:sumika",
+      "sourceNoteId": "perfume-lilja-sumika-invite",
+      "subjectId": "sumika",
+      "section": "relationships",
+      "title": "リーリヤがリーダーを任されたことを評価する",
+      "body": "リーリヤから企画に誘われた際、リーダーを任されたことを評価している。ただし自分は別の企画に誘われており、参加できない事情を説明している。",
+      "relatedIds": [
+        "lilja"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:qaJrhLL_dro:180:2",
+          "fingerprint": "0a8489becdeebcbe"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:180:3",
+          "fingerprint": "3619c1b5bef17285"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:180:4",
+          "fingerprint": "45dd1caa76942e65"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:180:5",
+          "fingerprint": "f918f692cd1a6735"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:180:6",
+          "fingerprint": "a4b15be5048ef884"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:180:7",
+          "fingerprint": "3ea2d06d402edcef"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:180:8",
+          "fingerprint": "63c9b48981a98761"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:180:9",
+          "fingerprint": "6fb67a9d133433bb"
+        }
+      ],
+      "basis": "interpretation"
     }
   ]
 }

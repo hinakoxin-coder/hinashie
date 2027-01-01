@@ -562,7 +562,7 @@
         for(const d of n.directions||[]){
           const refs=scopedRefs(n,d.evidenceRefs,d.subjectId);
           if(!known.has(d.subjectId)||!known.has(d.objectId)||!nonempty(d.summary)||!refs.length)continue;
-          facets.push({characterId:d.subjectId,section,label:kind==="conversation"?"関係性":profileTopicLabel(n.topic),relatedId:d.objectId,statement:d.summary,refs});
+          facets.push({characterId:d.subjectId,section,label:kind==="conversation"?"関係性":profileTopicLabel(n.topic),relatedId:d.objectId,statement:d.summary,title:d.title,refs});
         }
         const subject=n.subjectId||(n.characterIds?.length===1?n.characterIds[0]:null);
         if(kind!=="plot"&&!facets.length&&known.has(subject)&&n.refs.some(r=>reliable(r)&&rowPeople(r).includes(subject)))
@@ -586,6 +586,17 @@
   // number of facets. Keep atomic facts for source search and relationship views.
   // Once a source has a POINT for this person, its older fragments are reference
   // material only; do not restate the same analysis in separate profile cards.
+  // A heading names the actual topic, never just the relationship partner.
+  // Prefer an explicit person-specific heading, then the source POINT theme.
+  // Old records without either use their own material, rather than a generated
+  // "name + relationship" template.
+  function profileHeading(titles,paragraphs){
+    const generic=t=>!nonempty(t)||/^(?:関係性|関わり方|人間関係|発言・描写|考え方|呼称|好み・日常|得意分野|背景・家族|関連記録)$/.test(t.trim())||
+      /との\s*(?:関わり(?:方)?|関係(?:性)?|交流|やりとり)$/.test(t.trim());
+    const title=titles.find(t=>nonempty(t)&&!generic(t));
+    if(title)return title;
+    return (paragraphs.find(nonempty)||"").split(/[。！？\n]/).find(t=>nonempty(t)&&!generic(t))||"人物考察";
+  }
   function profileArticles(lib,people,episodes,id,profileData){
     const facts=profileFacts(lib,people,episodes,id,profileData);
     const articles=[],covered=new Set(),seenPoints=new Map();
@@ -635,10 +646,7 @@
           continue;
         }
         const sections=[...new Set(unique.map(f=>f.section))];
-        const roster=byId(people.characters);
-        const related=relatedIds.map(x=>roster.get(x)?.name).filter(Boolean);
-        const labels=[...new Set(unique.map(f=>f.label))];
-        const title=point.kind==="insight"?point.title:(related.length&&sections.includes("relationships")?related.join("・")+"との関わり":labels.join("・"));
+        const title=profileHeading([...unique.map(f=>f.title),point.title],paragraphs);
         const article={id:"candidate:"+vid+":"+point.id,kind:"candidate",authored:point.kind==="insight",section:sections[0],sections,title,
           paragraphs,basis:"candidate",facets:unique,refs,pointSources:[source],relatedIds};
         // A sourced editorial article replaces the redundant short observations,
@@ -676,10 +684,7 @@
       group.relatedIds=[...new Set([...group.relatedIds,...fact.relatedIds])];
     }
     for(const group of groups.values()){
-      const labels=[...new Set(group.facets.map(f=>f.label))];
-      const roster=byId(people.characters);
-      const related=group.relatedIds.map(id=>roster.get(id)?.name).filter(Boolean);
-      if(labels.length)group.title=(related.length&&group.section==="relationships"?related.join("・")+"との ":"")+labels.join("・");
+      group.title=profileHeading(group.facets.map(f=>f.label),group.paragraphs);
     }
     return {articles:[...articles,...groups.values()],reference};
   }

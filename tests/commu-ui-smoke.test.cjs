@@ -613,3 +613,17 @@ test("summary-only profile uses person-specific authored insights and links back
  const broken=(await render("?character=misuzu",{"commu/profile-facts.json":data})).app;
  assert.ok(!cls(broken,"point-title").some(x=>x.textContent==="ことねへの誤解を認めても勝負は譲らない"));
 });
+
+test("profile headings identify specific topics rather than a relationship-name template",async()=>{
+ const {app}=await render("?character=lilja");
+ const titles=cls(app,"point-title").map(x=>x.textContent);
+ assert.ok(titles.includes("清夏のバルーンアートの腕前に感心する"));
+ assert.ok(titles.includes("リーダーを任された企画に清夏を誘う"));
+ assert.ok(titles.every(t=>!/との\s*(?:関わり(?:方)?|関係(?:性)?)$/.test(t)));
+ const data=JSON.parse(fs.readFileSync(path.join(dir,"commu/profile-facts.json")));
+ data.insights=[];
+ const fallback=(await render("?character=lilja",{"commu/profile-facts.json":data})).app;
+ const old=cls(fallback,"point-title").map(x=>x.textContent);
+ assert.ok(old.includes("清夏が恐竜だと思ったバルーンアート"));
+ assert.ok(old.every(t=>!/との\s*(?:関わり(?:方)?|関係(?:性)?)$/.test(t)));
+});
