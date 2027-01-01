@@ -702,5 +702,4388 @@
       "replaces": [],
       "sourceNote": "提供録画・画面要旨"
     }
+  ],
+  "insights": [
+    {
+      "id": "mao-tsubame-game:tsubame",
+      "sourceNoteId": "mao-tsubame-game",
+      "subjectId": "tsubame",
+      "section": "idol",
+      "title": "協力ゲームで発揮する状況判断",
+      "body": "射撃ゲームでは、腕前そのものより敵に対処する順番を判断することが得意だと説明している。麻央から協力プレイに誘われると相手に釘を刺しつつも参加し、運転ゲームでは逆に麻央の操作技術を認めている。",
+      "relatedIds": [
+        "mao"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:f1Vp4qkSoHE:0:0",
+          "fingerprint": "1587a7c944ace68b"
+        },
+        {
+          "id": "draft:f1Vp4qkSoHE:0:2",
+          "fingerprint": "c06b82d79f037885"
+        },
+        {
+          "id": "draft:f1Vp4qkSoHE:0:4",
+          "fingerprint": "6b81cb1f0872724e"
+        },
+        {
+          "id": "draft:f1Vp4qkSoHE:0:6",
+          "fingerprint": "e8fab21d3bb2d4fb"
+        },
+        {
+          "id": "draft:f1Vp4qkSoHE:0:7",
+          "fingerprint": "790dd5fe20486147"
+        },
+        {
+          "id": "draft:f1Vp4qkSoHE:0:9",
+          "fingerprint": "84d55ba5470c687b"
+        },
+        {
+          "id": "draft:f1Vp4qkSoHE:0:11",
+          "fingerprint": "43339d75d39eea9b"
+        },
+        {
+          "id": "draft:f1Vp4qkSoHE:60:0",
+          "fingerprint": "f0aafcbe80b29bcd"
+        },
+        {
+          "id": "draft:f1Vp4qkSoHE:60:1",
+          "fingerprint": "bbba2d7a883c1446"
+        },
+        {
+          "id": "draft:f1Vp4qkSoHE:60:2",
+          "fingerprint": "8d32ef7c90c4a51a"
+        },
+        {
+          "id": "draft:f1Vp4qkSoHE:60:3",
+          "fingerprint": "45105ac64cac1c4f"
+        },
+        {
+          "id": "draft:f1Vp4qkSoHE:60:4",
+          "fingerprint": "653f1d4637cf4ae0"
+        },
+        {
+          "id": "draft:f1Vp4qkSoHE:60:5",
+          "fingerprint": "fdac1c05343938a3"
+        },
+        {
+          "id": "draft:f1Vp4qkSoHE:60:6",
+          "fingerprint": "b34dc3cee32c3b1e"
+        },
+        {
+          "id": "draft:f1Vp4qkSoHE:60:7",
+          "fingerprint": "3707b5a5a0d39225"
+        },
+        {
+          "id": "draft:f1Vp4qkSoHE:60:8",
+          "fingerprint": "971245cf4a28c3d4"
+        },
+        {
+          "id": "draft:f1Vp4qkSoHE:60:9",
+          "fingerprint": "2e1d158f3229d96f"
+        },
+        {
+          "id": "draft:f1Vp4qkSoHE:120:0",
+          "fingerprint": "4ac7e0ec68745e9c"
+        },
+        {
+          "id": "draft:f1Vp4qkSoHE:120:2",
+          "fingerprint": "30ff66d452df56cb"
+        },
+        {
+          "id": "draft:f1Vp4qkSoHE:120:4",
+          "fingerprint": "557463848cac4004"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "lilja-lead:lilja",
+      "sourceNoteId": "lilja-lead",
+      "subjectId": "lilja",
+      "section": "idol",
+      "title": "自信はなくても仲間を支えられるリーダー",
+      "body": "リーダー役には自信を持ちきれず、自分を頼りなかったと評価する一方、香水撮影では香りを衣装や演出で表す案を考え、佑芽に演技の相手を想像するよう助言している。咲季からその働きを評価されており、仲間の力を借りながら具体的な助言で支える一面がある。",
+      "relatedIds": [
+        "saki",
+        "ume"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:qaJrhLL_dro:600:3",
+          "fingerprint": "3c54ebfa0d55e242"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:600:4",
+          "fingerprint": "ae462f2ba8db56c4"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:600:5",
+          "fingerprint": "10c8cab294ebb643"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:600:6",
+          "fingerprint": "3a3a42ac403e87b5"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:660:0",
+          "fingerprint": "4ba04e9eb3434940"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:660:2",
+          "fingerprint": "c630c435021c1c46"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:660:3",
+          "fingerprint": "b3fbbb473b889bc7"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:660:4",
+          "fingerprint": "506471cd16b6bd8f"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:660:5",
+          "fingerprint": "8423e4d410c6d9aa"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:660:6",
+          "fingerprint": "f12f49057592248e"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:660:7",
+          "fingerprint": "be929034eab3b928"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:720:0",
+          "fingerprint": "bc51a4af92bfd7c6"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:720:1",
+          "fingerprint": "95263a7df69e29bf"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:720:2",
+          "fingerprint": "482072aa091aec03"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:720:7",
+          "fingerprint": "614bef3b85ff5548"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:720:8",
+          "fingerprint": "3cc6fcff26bfdb32"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:720:9",
+          "fingerprint": "8f9541c82181e7c2"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:720:10",
+          "fingerprint": "01abc3b1473c2472"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1140:0",
+          "fingerprint": "48c11d2ffdf397f4"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1140:1",
+          "fingerprint": "2c811018c372dfcf"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:0",
+          "fingerprint": "4d3ff3c404d221f2"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:1",
+          "fingerprint": "ac61bb6ae745618e"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:2",
+          "fingerprint": "29deba38b758a9dd"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:3",
+          "fingerprint": "14cc5547d790fa2b"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:7",
+          "fingerprint": "428d845abd2620c1"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:8",
+          "fingerprint": "faa2b9599eb4c506"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:9",
+          "fingerprint": "88619be376e6b06c"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:10",
+          "fingerprint": "832ece945f24cd3f"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:11",
+          "fingerprint": "b6cac1a801969e09"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:12",
+          "fingerprint": "e52d0b49ccefe661"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1200:13",
+          "fingerprint": "18fb22c739498759"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1260:0",
+          "fingerprint": "78b3d41885254fda"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1260:1",
+          "fingerprint": "fb086ae1d9344e74"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1260:2",
+          "fingerprint": "3168730bd6456a4e"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1260:3",
+          "fingerprint": "98716533b457228a"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "temari-tsubame-graduation:temari",
+      "sourceNoteId": "temari-tsubame-graduation",
+      "subjectId": "temari",
+      "section": "relationships",
+      "title": "燕ともっと練習したかった",
+      "body": "燕の演技を高く評価しており、卒業を前に親しくなるのが遅かったことを惜しんでいる。もっと一緒に練習したかったと打ち明け、燕から対バンを提案された際には喜んでいる。競争相手としてだけでなく、ともに練習できる相手としても燕を見ていたことが分かる。",
+      "relatedIds": [
+        "tsubame"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:YN9CA0t0X4g:1020:0",
+          "fingerprint": "d28139b58acbf953"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:8",
+          "fingerprint": "e0de33ef3be57626"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:9",
+          "fingerprint": "8cd11997a95157ac"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:10",
+          "fingerprint": "a9bf9e11442e3455"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:2",
+          "fingerprint": "9f96c24825db5459"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:3",
+          "fingerprint": "199309ec62d4e889"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:4",
+          "fingerprint": "e01f310615c01c18"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:6",
+          "fingerprint": "5fd054694ca6e6e2"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:7",
+          "fingerprint": "e53e5ac7dcaa1cb5"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:1140:11",
+          "fingerprint": "fea917d4ec259a42"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "kanae-stage:kanae",
+      "sourceNoteId": "kanae-stage",
+      "subjectId": "kanae",
+      "section": "idol",
+      "title": "千奈のためだけでなく、自分のためにも立つ舞台",
+      "body": "千奈と同じ舞台に立つ願いに戸惑い、自分を戒めていたが、考査を通じて自分自身のためにも必死になれることに気づく。本番では緊張が笑顔に変わり、合格後にはもっと大きな会場で自分のライブを千奈に見せたいと約束した。",
+      "relatedIds": [
+        "china"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:2040:0",
+          "fingerprint": "f10d82c6403c3ae1"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2040:4",
+          "fingerprint": "d9ea78b744965508"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2460:3",
+          "fingerprint": "1c2201c5570bcfbe"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2520:0",
+          "fingerprint": "5b881bd2fe8180a9"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:2520:1",
+          "fingerprint": "0fff499f6330f91b"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3300:0",
+          "fingerprint": "347890e2ee89fe58"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3300:1",
+          "fingerprint": "019fab9a0d631eea"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3420:1",
+          "fingerprint": "654e3d71cdbcecf7"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3420:3",
+          "fingerprint": "1b055384edbf726b"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3420:4",
+          "fingerprint": "129cb2ac5ab36a6b"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3540:1",
+          "fingerprint": "aa06ff176c9bb399"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3540:2",
+          "fingerprint": "e4ed660ddc7eb105"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:0",
+          "fingerprint": "913aed79ba2600cf"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:1",
+          "fingerprint": "2b15859381c9f7b5"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:2",
+          "fingerprint": "3bb351abcb5c1f13"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:3",
+          "fingerprint": "14b350ca3f1f853a"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:4",
+          "fingerprint": "915bff1ebba5ba56"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:5",
+          "fingerprint": "0604b22a3a3557be"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3600:6",
+          "fingerprint": "646f190cbed76203"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "rinami-sena-polite:rinami",
+      "sourceNoteId": "rinami-sena-polite",
+      "subjectId": "rinami",
+      "section": "relationships",
+      "title": "憧れの星南には敬語が戻る",
+      "body": "星南を憧れの一番星として追ってきた。自分らしいアイドル像に悩んだ際にも相談相手として頼り、助言への礼は丁寧な言葉で伝える。星南が敬語に戻ったことをからかうほど、普段との話し方の違いが表れる相手でもある。",
+      "relatedIds": [
+        "sena"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:Xjj-2saeaIA:240:6",
+          "fingerprint": "01fb51ae142a072a"
+        },
+        {
+          "id": "draft:Xjj-2saeaIA:240:7",
+          "fingerprint": "09fec503f1174a8b"
+        },
+        {
+          "id": "draft:Xjj-2saeaIA:240:8",
+          "fingerprint": "f597942b090e8809"
+        },
+        {
+          "id": "draft:Xjj-2saeaIA:240:9",
+          "fingerprint": "09fffbf2594377af"
+        },
+        {
+          "id": "draft:Xjj-2saeaIA:300:0",
+          "fingerprint": "0adc258f20531940"
+        },
+        {
+          "id": "draft:Xjj-2saeaIA:300:1",
+          "fingerprint": "bfc9d23615535a59"
+        },
+        {
+          "id": "draft:Xjj-2saeaIA:300:2",
+          "fingerprint": "3501c0f927b60d3d"
+        },
+        {
+          "id": "draft:Xjj-2saeaIA:300:3",
+          "fingerprint": "a13e0e2660d13031"
+        },
+        {
+          "id": "draft:Xjj-2saeaIA:300:4",
+          "fingerprint": "1f6231cfd4d3dc5f"
+        },
+        {
+          "id": "draft:Xjj-2saeaIA:300:5",
+          "fingerprint": "17279b14a699c6c1"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "temari-name:temari",
+      "sourceNoteId": "temari-name",
+      "subjectId": "temari",
+      "section": "relationships",
+      "title": "プロデューサーから名前で呼ばれる嬉しさ",
+      "body": "プロデューサーに初めて名前で呼ばれたときの嬉しさを覚えている。会うたび緊張すると打ち明ける一方、以前の呼び方に戻す提案にはその嬉しかった記憶を持ち出し、次のライブ前にどう呼ばれるかを楽しみにしている。照れと期待が同居する関係である。",
+      "relatedIds": [
+        "producer"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:qQsCOxLRG8I:420:2",
+          "fingerprint": "541f625d653b41a9"
+        },
+        {
+          "id": "draft:qQsCOxLRG8I:420:4",
+          "fingerprint": "825b87223dcaf841"
+        },
+        {
+          "id": "draft:qQsCOxLRG8I:420:5",
+          "fingerprint": "6a7bf8706be8d75d"
+        },
+        {
+          "id": "draft:qQsCOxLRG8I:420:6",
+          "fingerprint": "cb3431ed6c8e48a9"
+        },
+        {
+          "id": "draft:qQsCOxLRG8I:420:7",
+          "fingerprint": "45f2b535a60f3c70"
+        },
+        {
+          "id": "draft:qQsCOxLRG8I:420:8",
+          "fingerprint": "4a31d243275e45d7"
+        },
+        {
+          "id": "draft:qQsCOxLRG8I:420:9",
+          "fingerprint": "b3e2e9056af606c2"
+        },
+        {
+          "id": "draft:qQsCOxLRG8I:420:10",
+          "fingerprint": "10c81ffabd609462"
+        },
+        {
+          "id": "draft:qQsCOxLRG8I:480:0",
+          "fingerprint": "27985ecdbb9f94b3"
+        },
+        {
+          "id": "draft:qQsCOxLRG8I:480:4",
+          "fingerprint": "366500fb47f141fd"
+        },
+        {
+          "id": "draft:qQsCOxLRG8I:480:5",
+          "fingerprint": "2e5eb4ab157876d1"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "mao-acting:mao",
+      "sourceNoteId": "mao-acting",
+      "subjectId": "mao",
+      "section": "idol",
+      "title": "役として冷たく振る舞っても相手を気に掛ける",
+      "body": "芝居を得意とし、悪役を試す際には手毬を突き放すように演じている。ただし、普段と異なる態度に驚いた手毬には内心で謝っており、役柄の冷たさを麻央自身の対人感情と混同できない。",
+      "relatedIds": [
+        "temari"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:UAaemEktREU:60:2",
+          "fingerprint": "7ec691115710e03e"
+        },
+        {
+          "id": "draft:UAaemEktREU:60:7",
+          "fingerprint": "a1a33d25a4c28509"
+        },
+        {
+          "id": "draft:UAaemEktREU:60:8",
+          "fingerprint": "fc1925aa3fda6e39"
+        },
+        {
+          "id": "draft:UAaemEktREU:60:9",
+          "fingerprint": "1864c4baee6103df"
+        },
+        {
+          "id": "draft:UAaemEktREU:60:10",
+          "fingerprint": "a9cfbbb7f53f35e9"
+        },
+        {
+          "id": "draft:UAaemEktREU:120:0",
+          "fingerprint": "bbdaa07bb6c93a42"
+        },
+        {
+          "id": "draft:UAaemEktREU:120:1",
+          "fingerprint": "9a767120d47fb7c5"
+        },
+        {
+          "id": "draft:UAaemEktREU:120:2",
+          "fingerprint": "3c28c66403ed7a36"
+        },
+        {
+          "id": "draft:UAaemEktREU:120:3",
+          "fingerprint": "7b8a4ac59a79bcb6"
+        },
+        {
+          "id": "draft:UAaemEktREU:120:4",
+          "fingerprint": "24bd21218d8cd1e9"
+        },
+        {
+          "id": "draft:UAaemEktREU:120:5",
+          "fingerprint": "7b2c776833de3a27"
+        },
+        {
+          "id": "draft:UAaemEktREU:120:6",
+          "fingerprint": "c89e143fd0f156b6"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "mao-hiro-menu:mao",
+      "sourceNoteId": "mao-hiro-menu",
+      "subjectId": "mao",
+      "section": "idol",
+      "title": "一人の相手を思い浮かべる演技の経験",
+      "body": "演劇の練習では客席の一人を具体的に想像する方法を用いている。広が全員の好みに合う献立を考えられず悩んだときにも、その経験を生かしてまず一人を思い浮かべるよう助言した。舞台で得た知識を日常の相談にも応用している。",
+      "relatedIds": [
+        "hiro"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:iNqsXx-e9dM:180:0",
+          "fingerprint": "a275f71c2b0616cd"
+        },
+        {
+          "id": "draft:iNqsXx-e9dM:180:1",
+          "fingerprint": "bc5df1cd71147cb5"
+        },
+        {
+          "id": "draft:iNqsXx-e9dM:180:2",
+          "fingerprint": "fa991a89bf247693"
+        },
+        {
+          "id": "draft:iNqsXx-e9dM:180:3",
+          "fingerprint": "82f7208e0e02e883"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "kotone-misuzu-menu:kotone",
+      "sourceNoteId": "kotone-misuzu-menu",
+      "subjectId": "kotone",
+      "section": "daily",
+      "title": "献立を考えること自体が好き",
+      "body": "日替わりの献立を考えることには難しさを感じているが、悩む時間そのものも楽しいと話す。味と栄養の両立に共感した美鈴を一緒に考えようと誘っており、料理の悩みを人と共有することにも前向きである。",
+      "relatedIds": [
+        "misuzu"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:i0XucgiSHts:60:1",
+          "fingerprint": "410362e84c2faaa8"
+        },
+        {
+          "id": "draft:i0XucgiSHts:60:2",
+          "fingerprint": "b4a0acd068273c61"
+        },
+        {
+          "id": "draft:i0XucgiSHts:60:3",
+          "fingerprint": "135d509ed760a2b0"
+        },
+        {
+          "id": "draft:i0XucgiSHts:60:4",
+          "fingerprint": "0c84f755a40a0ef7"
+        },
+        {
+          "id": "draft:i0XucgiSHts:120:0",
+          "fingerprint": "d0a31da3b4819300"
+        },
+        {
+          "id": "draft:i0XucgiSHts:120:1",
+          "fingerprint": "a0f3c4f06dae2b9b"
+        },
+        {
+          "id": "draft:i0XucgiSHts:120:2",
+          "fingerprint": "4548e0a5a44ab689"
+        },
+        {
+          "id": "draft:i0XucgiSHts:120:3",
+          "fingerprint": "291290f66dae22f0"
+        },
+        {
+          "id": "draft:i0XucgiSHts:120:4",
+          "fingerprint": "9900ba35859be5af"
+        },
+        {
+          "id": "draft:i0XucgiSHts:120:5",
+          "fingerprint": "fb266969571610e1"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "tsubame-family:tsubame",
+      "sourceNoteId": "tsubame-family",
+      "subjectId": "tsubame",
+      "section": "basic",
+      "title": "道場の家で育ち、父からの愛情を自覚している",
+      "body": "家の道場では書道と剣道を修める。アイドルを目指した際には父から愛されているという自覚があり、十王家との交流も進路を円滑にしたと本人が説明している。星南との出会いも道場の門下生を介した交流に由来する。",
+      "relatedIds": [
+        "sena"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:9QlWh1X9F0U:240:4",
+          "fingerprint": "2898006e0b050bf2"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:5",
+          "fingerprint": "be594f4b661390e1"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:7",
+          "fingerprint": "757f89c96ea7a9ad"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:0",
+          "fingerprint": "3fa4dc9ee977c2cc"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:1",
+          "fingerprint": "e0aa46a57d7a04a7"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:2",
+          "fingerprint": "69e4c4399746d28a"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:3",
+          "fingerprint": "d2d30afcf7a8554a"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:6",
+          "fingerprint": "2bc238a111fbc86c"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:8",
+          "fingerprint": "5f7e84be8e75da02"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:9",
+          "fingerprint": "22e39f50f918e20c"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:240:10",
+          "fingerprint": "c4cba708f3ef22f1"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "kanae-china-album:kanae",
+      "sourceNoteId": "kanae-china-album",
+      "subjectId": "kanae",
+      "section": "daily",
+      "title": "千奈の日常の表情を写真に残す",
+      "body": "食事や練習中の千奈の表情は、外から撮影に来る人には残せないものだと考えている。華やかな場面だけでなく身近な日常を撮ることに価値を置いており、写真集は将来の想像として語っている。",
+      "relatedIds": [
+        "china"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:wAmF0JuSM8I:120:5",
+          "fingerprint": "6717251563214600"
+        },
+        {
+          "id": "draft:wAmF0JuSM8I:120:6",
+          "fingerprint": "693422bb2322db5c"
+        },
+        {
+          "id": "draft:wAmF0JuSM8I:120:8",
+          "fingerprint": "e0da11839c2b2786"
+        },
+        {
+          "id": "draft:wAmF0JuSM8I:120:9",
+          "fingerprint": "774047aca86dec03"
+        },
+        {
+          "id": "draft:wAmF0JuSM8I:180:2",
+          "fingerprint": "589b5e4897a79564"
+        },
+        {
+          "id": "draft:wAmF0JuSM8I:180:4",
+          "fingerprint": "47b02f94b8fd1cb7"
+        },
+        {
+          "id": "draft:wAmF0JuSM8I:180:6",
+          "fingerprint": "3d58bd51accc7f72"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "kanae-china-album:china",
+      "sourceNoteId": "kanae-china-album",
+      "subjectId": "china",
+      "section": "daily",
+      "title": "アルバムで思い出を振り返る楽しみ",
+      "body": "香名江が残した写真を見返すと温かい気持ちになると話す。撮影する側の写真も必要ではないかと冗談を口にしており、写される自分だけでなく香名江も含めた思い出を大切にしているように読める。",
+      "relatedIds": [
+        "kanae"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:wAmF0JuSM8I:120:5",
+          "fingerprint": "6717251563214600"
+        },
+        {
+          "id": "draft:wAmF0JuSM8I:120:6",
+          "fingerprint": "693422bb2322db5c"
+        },
+        {
+          "id": "draft:wAmF0JuSM8I:120:8",
+          "fingerprint": "e0da11839c2b2786"
+        },
+        {
+          "id": "draft:wAmF0JuSM8I:120:9",
+          "fingerprint": "774047aca86dec03"
+        },
+        {
+          "id": "draft:wAmF0JuSM8I:180:2",
+          "fingerprint": "589b5e4897a79564"
+        },
+        {
+          "id": "draft:wAmF0JuSM8I:180:4",
+          "fingerprint": "47b02f94b8fd1cb7"
+        },
+        {
+          "id": "draft:wAmF0JuSM8I:180:6",
+          "fingerprint": "3d58bd51accc7f72"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "sena-misuzu-memory:misuzu",
+      "sourceNoteId": "sena-misuzu-memory",
+      "subjectId": "misuzu",
+      "section": "idol",
+      "title": "生徒会でも評価される記憶力",
+      "body": "星南が写真の保存先を探していた際、候補を思い出して案内している。生徒会発足時には前日に受け取った資料をすでに覚えたと話して星南を驚かせており、その記憶力は星南からも高く評価されている。",
+      "relatedIds": [
+        "sena"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:SOSxkVVhGBg:60:7",
+          "fingerprint": "9593dca2818439f2"
+        },
+        {
+          "id": "draft:SOSxkVVhGBg:60:8",
+          "fingerprint": "ef77487a86fd6e04"
+        },
+        {
+          "id": "draft:SOSxkVVhGBg:60:9",
+          "fingerprint": "de4c7c28ff23765f"
+        },
+        {
+          "id": "draft:SOSxkVVhGBg:120:0",
+          "fingerprint": "b9288b07c91c2fed"
+        },
+        {
+          "id": "draft:SOSxkVVhGBg:120:1",
+          "fingerprint": "552bc61fc9337f6d"
+        },
+        {
+          "id": "draft:SOSxkVVhGBg:120:2",
+          "fingerprint": "11456369fd7c73d2"
+        },
+        {
+          "id": "draft:SOSxkVVhGBg:120:3",
+          "fingerprint": "dca7aa6d60eca93b"
+        },
+        {
+          "id": "draft:SOSxkVVhGBg:120:4",
+          "fingerprint": "a368d718cad48864"
+        },
+        {
+          "id": "draft:SOSxkVVhGBg:120:5",
+          "fingerprint": "cae85b860d4841b7"
+        },
+        {
+          "id": "draft:SOSxkVVhGBg:120:6",
+          "fingerprint": "68d15da140ebfc27"
+        },
+        {
+          "id": "draft:SOSxkVVhGBg:120:7",
+          "fingerprint": "5c8e2ec7d98bbe17"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "hiro-manga:hiro",
+      "sourceNoteId": "hiro-manga",
+      "subjectId": "hiro",
+      "section": "daily",
+      "title": "主人公が苦境に陥る少年漫画が面白い",
+      "body": "リーリヤから借りた少年漫画では、主人公が窮地に立たされる点を面白がっている。自分も独自の技で困難を乗り越えたいと話して練習するほど、苦境を克服することへの関心が強い。千奈もその感想を広らしいと受け止めている。",
+      "relatedIds": [
+        "china",
+        "lilja"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:VtWUgrCPi68:120:3",
+          "fingerprint": "d7cde6fe2851b4bc"
+        },
+        {
+          "id": "draft:VtWUgrCPi68:120:4",
+          "fingerprint": "76f710b9740b643b"
+        },
+        {
+          "id": "draft:VtWUgrCPi68:120:5",
+          "fingerprint": "50b04a1f2970e196"
+        },
+        {
+          "id": "draft:VtWUgrCPi68:120:6",
+          "fingerprint": "58564773aade90de"
+        },
+        {
+          "id": "draft:VtWUgrCPi68:120:7",
+          "fingerprint": "d8c1640abdce9645"
+        },
+        {
+          "id": "draft:VtWUgrCPi68:120:8",
+          "fingerprint": "faa7a3e45d234166"
+        },
+        {
+          "id": "draft:VtWUgrCPi68:120:9",
+          "fingerprint": "ff531cfea1b4e7d3"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "rinami-temari-coop:rinami",
+      "sourceNoteId": "rinami-temari-coop",
+      "subjectId": "rinami",
+      "section": "relationships",
+      "title": "手毬とは文句も言い合いながら協力する",
+      "body": "クレーンゲームで失敗した際には手毬に不満を伝えるが、二方向からアームを確認する協力方法も自ら提案している。手毬が提案を評価して協力を求め、景品を取ることができた。遠慮なく言い合いつつ、目的に向けて力を合わせる一面がある。",
+      "relatedIds": [
+        "temari"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:9eARTHL0yAM:240:1",
+          "fingerprint": "527da21a7c2d05ee"
+        },
+        {
+          "id": "draft:9eARTHL0yAM:240:2",
+          "fingerprint": "422e2397e79b4370"
+        },
+        {
+          "id": "draft:9eARTHL0yAM:240:3",
+          "fingerprint": "57e1d954fc7c4f78"
+        },
+        {
+          "id": "draft:9eARTHL0yAM:240:4",
+          "fingerprint": "15a1d12602596d64"
+        },
+        {
+          "id": "draft:9eARTHL0yAM:240:5",
+          "fingerprint": "57a085a9880e0574"
+        },
+        {
+          "id": "draft:9eARTHL0yAM:240:6",
+          "fingerprint": "b9a56288dfb38bc4"
+        },
+        {
+          "id": "draft:9eARTHL0yAM:240:7",
+          "fingerprint": "808fea8221f37a80"
+        },
+        {
+          "id": "draft:9eARTHL0yAM:240:8",
+          "fingerprint": "75f15db5de599e69"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "mao-rinami-rehearsal:mao",
+      "sourceNoteId": "mao-rinami-rehearsal",
+      "subjectId": "mao",
+      "section": "idol",
+      "title": "子ども向けのヒーロー演技でも妥協しない",
+      "body": "ヒーローイベントの稽古ではポーズが決まるだけでなく、怪人とどう戦うかまで重視している。莉波の出来を認めながら、自ら練習相手を引き受けて具体的に指導する。作品の完成度にこだわると同時に仲間を支える姿勢が表れている。",
+      "relatedIds": [
+        "rinami"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:Fw9R5sE6TsY:0:0",
+          "fingerprint": "3a370efd4a4ee531"
+        },
+        {
+          "id": "draft:Fw9R5sE6TsY:0:1",
+          "fingerprint": "315dc16f86490aa9"
+        },
+        {
+          "id": "draft:Fw9R5sE6TsY:0:2",
+          "fingerprint": "c067b9d7a4f76e4d"
+        },
+        {
+          "id": "draft:Fw9R5sE6TsY:0:3",
+          "fingerprint": "62a114b1f62577e8"
+        },
+        {
+          "id": "draft:Fw9R5sE6TsY:0:4",
+          "fingerprint": "547bb12390347ca7"
+        },
+        {
+          "id": "draft:Fw9R5sE6TsY:0:5",
+          "fingerprint": "cd92e0f15a0a06fd"
+        },
+        {
+          "id": "draft:Fw9R5sE6TsY:0:6",
+          "fingerprint": "81a5757d5a25b0a8"
+        },
+        {
+          "id": "draft:Fw9R5sE6TsY:0:7",
+          "fingerprint": "e90753f5893a60b7"
+        },
+        {
+          "id": "draft:Fw9R5sE6TsY:0:8",
+          "fingerprint": "c8b84db8fb6a1eb8"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "mao-stage-combat-experience:mao",
+      "sourceNoteId": "mao-stage-combat-experience",
+      "subjectId": "mao",
+      "section": "idol",
+      "title": "殺陣の演技経験",
+      "body": "殺陣の経験があり、剣を扱う稽古でその技量をプロデューサーに評価されている。アイドル活動でも、これまで培った舞台演技の経験を生かせる。",
+      "relatedIds": [
+        "producer"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:9QlWh1X9F0U:360:8",
+          "fingerprint": "1eb3a5e6c705762c"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:360:9",
+          "fingerprint": "42f576374a1f9b36"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:360:10",
+          "fingerprint": "b8383587b489f2f5"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:360:11",
+          "fingerprint": "a6c79eaf57aadb67"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "tsubame-duty-over-discomfort:tsubame",
+      "sourceNoteId": "tsubame-duty-over-discomfort",
+      "subjectId": "tsubame",
+      "section": "traits",
+      "title": "苦手な虫よりも後輩への責任を優先する",
+      "body": "虫には苦手意識がある。麻央から無理をしないよう気遣われても、後輩を助けるために一緒に対応しようと申し出る。対応後も動揺が残っているため、苦手を克服したというより、苦手でも必要な役割を果たそうとする責任感がうかがえる。",
+      "relatedIds": [
+        "mao"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:dWSYuaOiKxk:420:6",
+          "fingerprint": "97beb374fbf0a264"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:1",
+          "fingerprint": "e26a896d876b3a14"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:2",
+          "fingerprint": "27bb8721284da987"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:3",
+          "fingerprint": "4f649a49c15e6d61"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:4",
+          "fingerprint": "193d0b253111c8c7"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:5",
+          "fingerprint": "550f0c2da76a8fe6"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:6",
+          "fingerprint": "18661efacb7e4b6e"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:7",
+          "fingerprint": "322c4c1bbd9d3318"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:8",
+          "fingerprint": "a975e3c25b4108ba"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:480:9",
+          "fingerprint": "bedbd45a860bf6c4"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "mao-tsubame-leadership-reflection:tsubame",
+      "sourceNoteId": "mao-tsubame-leadership-reflection",
+      "subjectId": "tsubame",
+      "section": "traits",
+      "title": "副会長としての自分を過信しない",
+      "body": "寮長として後輩を導く麻央の働きに感心する一方、自分も副会長として周囲に支えられてきたと話す。責任ある立場であっても、自分一人の力で務めを果たしてきたとは考えていないことがうかがえる。",
+      "relatedIds": [
+        "mao"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:dWSYuaOiKxk:540:0",
+          "fingerprint": "bc94be1fcbae4f6e"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:1",
+          "fingerprint": "5e07f9af1721723d"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:2",
+          "fingerprint": "39f103977560e9a8"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:3",
+          "fingerprint": "2f7e8b5a653768b7"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:4",
+          "fingerprint": "9824d70355bb75d9"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:5",
+          "fingerprint": "924faecb472de0ac"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:6",
+          "fingerprint": "d50c5f6c93c676c6"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:7",
+          "fingerprint": "8200b00c2815eda9"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "temari-kotone-next-competition:temari",
+      "sourceNoteId": "temari-kotone-next-competition",
+      "subjectId": "temari",
+      "section": "relationships",
+      "title": "ことねには強くなって再び競ってほしい",
+      "body": "敗北して落胆することねに、手毬は慰めの言葉よりも切り替えて次へ進むことを求める。次のH.I.F.で実力を伸ばしたことねと戦いたいと伝えており、競争相手の成長を望む形で期待を示している。",
+      "relatedIds": [
+        "kotone"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:YN9CA0t0X4g:0:0",
+          "fingerprint": "523ce8c155df1a51"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:1",
+          "fingerprint": "73c85d497bffb32c"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:2",
+          "fingerprint": "e53adaf3655ff41d"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:3",
+          "fingerprint": "69d2398f24b77208"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:4",
+          "fingerprint": "c80c1acf70b6d7af"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:5",
+          "fingerprint": "fede25bab7691b77"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:6",
+          "fingerprint": "0494f820a513c290"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:7",
+          "fingerprint": "478509f8231b667e"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:8",
+          "fingerprint": "10b07cdfa8d910ed"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:0:9",
+          "fingerprint": "f88cefe7df76fe06"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:60:0",
+          "fingerprint": "a22214c448c0d50f"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:60:1",
+          "fingerprint": "982ed5cd68abec67"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "lilja-sumika-admiration:lilja",
+      "sourceNoteId": "lilja-sumika-admiration",
+      "subjectId": "lilja",
+      "section": "relationships",
+      "title": "清夏のヒーローのような優しさに惹かれる",
+      "body": "清夏の魅力として、普段しっかりしていながら少し抜けた面があることと、困ったときにヒーローのように助けてくれることを挙げている。咲季にも似たところがあると感じており、リーリヤが人に惹かれる理由の一つが分かる。",
+      "relatedIds": [
+        "sumika",
+        "saki"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:qaJrhLL_dro:1380:2",
+          "fingerprint": "bc029f00800830ba"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1380:3",
+          "fingerprint": "78a8b12d7ff5036c"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1380:4",
+          "fingerprint": "6703c3c6d159d6cf"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1380:5",
+          "fingerprint": "da982607027d1103"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1380:6",
+          "fingerprint": "988aacbb437d14b4"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1380:7",
+          "fingerprint": "19c9cd0717647545"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1380:8",
+          "fingerprint": "036b6d4fd3125a5f"
+        },
+        {
+          "id": "draft:qaJrhLL_dro:1380:9",
+          "fingerprint": "cdc88ac96b514fe5"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "mao-festival-teaching:mao",
+      "sourceNoteId": "mao-festival-teaching",
+      "subjectId": "mao",
+      "section": "traits",
+      "title": "卒業前に後輩へ演技の経験を残したい",
+      "body": "文化祭では一年生に稽古をつけ、男装に不安を抱く莉波にも執事役のコツを教えると約束している。三年生として卒業前に何かを残したいという思いから後輩を指導しており、自身の進路と同時に後輩の成長も考えている。",
+      "relatedIds": [
+        "rinami"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:mx31EEKsxdQ:240:10",
+          "fingerprint": "b069263f95717bb7"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:0",
+          "fingerprint": "eeb50eab38d10699"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:1",
+          "fingerprint": "a3cb7d6d2f5055b0"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:2",
+          "fingerprint": "cf71bda5b7fc3b63"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:3",
+          "fingerprint": "544136889ca5175e"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:4",
+          "fingerprint": "c2c40c71ef2c749b"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:5",
+          "fingerprint": "1efdf09557efb203"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:6",
+          "fingerprint": "42d57cf9dac7c1de"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:7",
+          "fingerprint": "2f3946617955b7cc"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:8",
+          "fingerprint": "78b24dd497fbc1bf"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:9",
+          "fingerprint": "642f21c1d1a78b13"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:10",
+          "fingerprint": "0685b70e36c7604e"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:11",
+          "fingerprint": "f9ca91bde7a9064d"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:12",
+          "fingerprint": "5c411f7cd0bf060a"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:300:13",
+          "fingerprint": "dad63066b2030ab8"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "rinami-festival-time:rinami",
+      "sourceNoteId": "rinami-festival-time",
+      "subjectId": "rinami",
+      "section": "traits",
+      "title": "未来への憧れと、仲間との今を惜しむ気持ち",
+      "body": "先輩のように輝いて早くプロになりたいと思っていた一方、文化祭の準備がいつまでも続いてほしいと感じたこともある。星南とは同級生とお菓子や音楽を楽しんで作業した夜を振り返っており、目標へ進むことだけでなく仲間との時間も大切な思い出になっている。",
+      "relatedIds": [
+        "sena"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:mx31EEKsxdQ:660:5",
+          "fingerprint": "ab18b37b117982f8"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:660:6",
+          "fingerprint": "62c7e53a2d5aebfe"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:660:7",
+          "fingerprint": "1612a58636fe6b3f"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:660:8",
+          "fingerprint": "41443327d1e1fe0f"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:660:9",
+          "fingerprint": "797a7e8095a4fb14"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:660:10",
+          "fingerprint": "7a55aad553f4997a"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:660:11",
+          "fingerprint": "83d9e048d4e2e899"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:720:2",
+          "fingerprint": "c99e4ebd1eb54bde"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:720:4",
+          "fingerprint": "4f571095ea1a9a6d"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:720:5",
+          "fingerprint": "f64638158886a533"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:720:6",
+          "fingerprint": "7463d7e14dc7661b"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:720:7",
+          "fingerprint": "9d3d31e8ade2148b"
+        },
+        {
+          "id": "draft:mx31EEKsxdQ:720:8",
+          "fingerprint": "8f257a0d8f5c77f3"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "kanae-china-trust:china",
+      "sourceNoteId": "kanae-china-trust",
+      "subjectId": "china",
+      "section": "relationships",
+      "title": "香名江の働きを信頼し、本人の疲れにも気づく",
+      "body": "香名江に特典の受け取りを託した際、戻りが遅くても間に合わせてくれると信じて待つ。一方で戻ってきた香名江の汗や息切れにも気づいている。仕事への信頼と、香名江本人への気遣いが同時に見える。",
+      "relatedIds": [
+        "kanae"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:V7axsa6t9rU:480:3",
+          "fingerprint": "3a8adec74b0e17c4"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:4",
+          "fingerprint": "da5f4d55e85b96e8"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:5",
+          "fingerprint": "96a25a1f9209769f"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:6",
+          "fingerprint": "078bfacba2f877bb"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:7",
+          "fingerprint": "7eb715df901c5cc4"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:8",
+          "fingerprint": "49a851d3f8b5e76f"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:9",
+          "fingerprint": "b7eb02847bc7dfd7"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:480:10",
+          "fingerprint": "f2038799467401f5"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:4",
+          "fingerprint": "425153f5fae98321"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:5",
+          "fingerprint": "b84a7209c7d80dac"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:6",
+          "fingerprint": "bc9fcc5ecbcde8ca"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:7",
+          "fingerprint": "8f9111f28f084c6d"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:8",
+          "fingerprint": "d1e503615d134853"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:9",
+          "fingerprint": "97821a8890cfbb33"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:10",
+          "fingerprint": "a58463b913a1b57a"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:540:11",
+          "fingerprint": "b88f6a4d3954bc2b"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:600:2",
+          "fingerprint": "839794b2d94b4bb6"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:600:3",
+          "fingerprint": "a44c84d8d2c64571"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:720:5",
+          "fingerprint": "281c3de6f7ffaabb"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:720:6",
+          "fingerprint": "fcd34a2ffedcf9ec"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:720:7",
+          "fingerprint": "68804e8386a48a60"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:720:8",
+          "fingerprint": "cebf95cf1deb04e1"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:720:9",
+          "fingerprint": "a0c69a6f982620b4"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:720:10",
+          "fingerprint": "e79b914c7ca1a2ea"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:720:11",
+          "fingerprint": "d156ec3ed37d1517"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "kanae-turn-study:kanae",
+      "sourceNoteId": "kanae-turn-study",
+      "subjectId": "kanae",
+      "section": "idol",
+      "title": "ダンスの動きを研究して再現する力",
+      "body": "千奈の足が滑った原因を勢いと軸の取り方から説明し、実演している。指先まで整った動きを千奈からアイドルのようだと評されても、自分では研究した手本を再現したと捉えている。観察と分析を実際の動きに落とし込む力がある。",
+      "relatedIds": [
+        "china"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:V7axsa6t9rU:960:0",
+          "fingerprint": "2a464d418dbd9089"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:1",
+          "fingerprint": "4a7235baddf2c6a3"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:2",
+          "fingerprint": "48453a2616d62a49"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:3",
+          "fingerprint": "dde42312db874ce6"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:4",
+          "fingerprint": "80dbfb0bd1945eca"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:5",
+          "fingerprint": "9e2175d53569cce2"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:6",
+          "fingerprint": "947a8fa76931f11e"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:7",
+          "fingerprint": "d321decf02c67590"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:8",
+          "fingerprint": "755c345ae5989b55"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:960:9",
+          "fingerprint": "3bee5ce3def07932"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "kanae-producer-help:kanae",
+      "sourceNoteId": "kanae-producer-help",
+      "subjectId": "kanae",
+      "section": "relationships",
+      "title": "応援より知識を求めていた相手に共同作業を頼むまで",
+      "body": "当初はプロデューサーから応援よりも知識を得たいと考えていた。後に自分の気持ちに気づかせてくれたことに感謝し、誰にも譲るつもりのなかった会報作りへの協力を頼むようになる。知識を求める関係から、自分の大切な仕事を任せられる関係への変化が見える。",
+      "relatedIds": [
+        "producer"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:1620:5",
+          "fingerprint": "f916b18df42f8fab"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1620:6",
+          "fingerprint": "14e0e5601eb1e824"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1620:7",
+          "fingerprint": "e486da2d271a0413"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1620:8",
+          "fingerprint": "00466a6f08a75799"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:1620:9",
+          "fingerprint": "188048d1daa7cede"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3420:3",
+          "fingerprint": "1b055384edbf726b"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3420:4",
+          "fingerprint": "129cb2ac5ab36a6b"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3420:5",
+          "fingerprint": "73bb161531262287"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3420:6",
+          "fingerprint": "46efb7ec123587f7"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3900:0",
+          "fingerprint": "6dadb17e04ac5c4f"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3900:1",
+          "fingerprint": "95846b46399aaa77"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3900:7",
+          "fingerprint": "9c43fd873c777cec"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3960:4",
+          "fingerprint": "dfef3f4622d73dbe"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3960:6",
+          "fingerprint": "176ee9c5ce3691e4"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3960:7",
+          "fingerprint": "6ae7af345ea79889"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:3960:8",
+          "fingerprint": "75ba9cbb31168f97"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "china-tutor-trust:china",
+      "sourceNoteId": "china-tutor-trust",
+      "subjectId": "china",
+      "section": "relationships",
+      "title": "楽曲のためのプロデューサーの判断を信頼する",
+      "body": "家庭教師の変更を提案されても、丁寧な話し方を保ったまま強く反対している。今の人選を受け入れる理由は、プロデューサーが曲を輝かせるために選んだ相手だと信じているから。本人なりの信頼に基づいて不安のある選択も引き受ける。",
+      "relatedIds": [
+        "producer"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:38d2YdbcQ-4:120:0",
+          "fingerprint": "e73bd531b7a8b8c3"
+        },
+        {
+          "id": "draft:38d2YdbcQ-4:120:1",
+          "fingerprint": "5f03b4674901688c"
+        },
+        {
+          "id": "draft:38d2YdbcQ-4:120:2",
+          "fingerprint": "9ba8b1878b78d064"
+        },
+        {
+          "id": "draft:38d2YdbcQ-4:120:3",
+          "fingerprint": "767ec6732ce51909"
+        },
+        {
+          "id": "draft:38d2YdbcQ-4:120:4",
+          "fingerprint": "fc0bd45acda4689b"
+        },
+        {
+          "id": "draft:38d2YdbcQ-4:120:5",
+          "fingerprint": "28082d5f5de77f7d"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "sena-roar-trust:sena",
+      "sourceNoteId": "sena-roar-trust",
+      "subjectId": "sena",
+      "section": "idol",
+      "title": "他者から見た自分を知るために曲作りを任せる",
+      "body": "今の自分がプロデューサーの目にどう映るかを知りたくて、曲作りを主導してもらうことを望む。信じて待つと言いながらも、普段なら早い連絡が来ないことを心配して訪ねている。信頼するだけでなく、相手が制作の難しさをどう乗り越えたかにも関心を寄せている。",
+      "relatedIds": [
+        "producer"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:9y8wgW8Kilc:120:0",
+          "fingerprint": "4891355f073e33a8"
+        },
+        {
+          "id": "draft:9y8wgW8Kilc:120:1",
+          "fingerprint": "fcbd1100a055c0fa"
+        },
+        {
+          "id": "draft:9y8wgW8Kilc:120:2",
+          "fingerprint": "3a4867f69c331551"
+        },
+        {
+          "id": "draft:9y8wgW8Kilc:120:3",
+          "fingerprint": "d05f3124978bcca3"
+        },
+        {
+          "id": "draft:9y8wgW8Kilc:120:4",
+          "fingerprint": "f03f8fc016d20e23"
+        },
+        {
+          "id": "draft:9y8wgW8Kilc:120:5",
+          "fingerprint": "93a3ff1a4968a4fd"
+        },
+        {
+          "id": "draft:9y8wgW8Kilc:300:3",
+          "fingerprint": "6763102b9e15f9cd"
+        },
+        {
+          "id": "draft:9y8wgW8Kilc:300:4",
+          "fingerprint": "0fb4a330ea5e9e88"
+        },
+        {
+          "id": "draft:9y8wgW8Kilc:300:8",
+          "fingerprint": "f0872f52e10a8b72"
+        },
+        {
+          "id": "draft:9y8wgW8Kilc:300:9",
+          "fingerprint": "e268acd1eb4013a8"
+        },
+        {
+          "id": "draft:9y8wgW8Kilc:300:10",
+          "fingerprint": "d3e9b6258782f534"
+        },
+        {
+          "id": "draft:9y8wgW8Kilc:360:5",
+          "fingerprint": "75528b5d3efa4720"
+        },
+        {
+          "id": "draft:9y8wgW8Kilc:360:6",
+          "fingerprint": "f18f27e8a9fd3be2"
+        },
+        {
+          "id": "draft:9y8wgW8Kilc:360:8",
+          "fingerprint": "9f54db118272e12d"
+        },
+        {
+          "id": "draft:9y8wgW8Kilc:360:10",
+          "fingerprint": "3154d74c652fdfa6"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "tsubame-acting-practice:tsubame",
+      "sourceNoteId": "tsubame-acting-practice",
+      "subjectId": "tsubame",
+      "section": "idol",
+      "title": "演技の助言を受け入れるには相手の努力も見る",
+      "body": "プロデューサーが役の演出のために勉強していたと知ると、その真面目さを認めて稽古相手を頼んでいる。剣を扱う役に備えて自分でも感覚を取り戻そうとしており、相手の知識を頼りつつ自ら準備する姿勢が見える。",
+      "relatedIds": [
+        "producer"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:MSOPygD3uxE:120:0",
+          "fingerprint": "096264948f6fc9ff"
+        },
+        {
+          "id": "draft:MSOPygD3uxE:120:1",
+          "fingerprint": "674859a278b352fd"
+        },
+        {
+          "id": "draft:MSOPygD3uxE:120:2",
+          "fingerprint": "f6a8a5f37162ec9c"
+        },
+        {
+          "id": "draft:MSOPygD3uxE:120:3",
+          "fingerprint": "0288c8584502ed6b"
+        },
+        {
+          "id": "draft:MSOPygD3uxE:120:4",
+          "fingerprint": "bbe2e8f4ce470bde"
+        },
+        {
+          "id": "draft:MSOPygD3uxE:120:5",
+          "fingerprint": "8522e95b6f36c9f2"
+        },
+        {
+          "id": "draft:MSOPygD3uxE:120:6",
+          "fingerprint": "e852d4c0e09f5e26"
+        },
+        {
+          "id": "draft:MSOPygD3uxE:120:7",
+          "fingerprint": "c176a0cc8e729185"
+        },
+        {
+          "id": "draft:MSOPygD3uxE:120:8",
+          "fingerprint": "a815b1abf9f951f9"
+        },
+        {
+          "id": "draft:MSOPygD3uxE:120:9",
+          "fingerprint": "dce1fe7c0e934781"
+        },
+        {
+          "id": "draft:MSOPygD3uxE:120:10",
+          "fingerprint": "b59c995cbd67a821"
+        },
+        {
+          "id": "draft:MSOPygD3uxE:120:14",
+          "fingerprint": "f80f4fec1b423c36"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "kotone-lunch-exchange:kotone",
+      "sourceNoteId": "kotone-lunch-exchange",
+      "subjectId": "kotone",
+      "section": "daily",
+      "title": "料理ではプロデューサーにも負けたくない",
+      "body": "疲れているなら弁当を用意するより休んでほしいとプロデューサーを気遣う一方、作りたての弁当には対抗心を見せている。勝負ではないと分かっていても自分の方が料理上手でいたいという、料理への自負が表れる。",
+      "relatedIds": [
+        "producer"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:NrIMDCT9ISk:420:0",
+          "fingerprint": "88a3db9e0fdd45a4"
+        },
+        {
+          "id": "draft:NrIMDCT9ISk:420:1",
+          "fingerprint": "e0cddcd6bfeb81cf"
+        },
+        {
+          "id": "draft:NrIMDCT9ISk:420:2",
+          "fingerprint": "e17f87a334d9c7b7"
+        },
+        {
+          "id": "draft:NrIMDCT9ISk:420:3",
+          "fingerprint": "3edd83466cfff9ba"
+        },
+        {
+          "id": "draft:NrIMDCT9ISk:420:4",
+          "fingerprint": "31047273c8d2ff90"
+        },
+        {
+          "id": "draft:NrIMDCT9ISk:420:5",
+          "fingerprint": "28f7a4afa3803fbb"
+        },
+        {
+          "id": "draft:NrIMDCT9ISk:420:6",
+          "fingerprint": "0d4e9585da7e78dc"
+        },
+        {
+          "id": "draft:NrIMDCT9ISk:420:7",
+          "fingerprint": "dfa9f700af3d2172"
+        },
+        {
+          "id": "draft:NrIMDCT9ISk:420:8",
+          "fingerprint": "7cf370a84535469b"
+        },
+        {
+          "id": "draft:NrIMDCT9ISk:420:9",
+          "fingerprint": "98353d5c84bfb999"
+        },
+        {
+          "id": "draft:NrIMDCT9ISk:420:10",
+          "fingerprint": "55414886136775df"
+        },
+        {
+          "id": "draft:NrIMDCT9ISk:420:11",
+          "fingerprint": "e7076d135101521c"
+        },
+        {
+          "id": "draft:NrIMDCT9ISk:480:0",
+          "fingerprint": "e77c92a86ac9af97"
+        },
+        {
+          "id": "draft:NrIMDCT9ISk:480:1",
+          "fingerprint": "d0556caa8256fd35"
+        },
+        {
+          "id": "draft:NrIMDCT9ISk:480:2",
+          "fingerprint": "36e4fe2d78facfd4"
+        },
+        {
+          "id": "draft:NrIMDCT9ISk:480:3",
+          "fingerprint": "17407e764c542f55"
+        },
+        {
+          "id": "draft:NrIMDCT9ISk:480:4",
+          "fingerprint": "8abc0684d70b2ad2"
+        },
+        {
+          "id": "draft:NrIMDCT9ISk:480:5",
+          "fingerprint": "2552006ce0845484"
+        },
+        {
+          "id": "draft:NrIMDCT9ISk:480:6",
+          "fingerprint": "9e79e64ae9cffdce"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "ume-listener:ume",
+      "sourceNoteId": "ume-listener",
+      "subjectId": "ume",
+      "section": "idol",
+      "title": "観客一人ひとりの感想を大切にする",
+      "body": "ライブに来た経験年数にかかわらず、自分なりの感じ方を持つ観客をプロとして捉えている。初めて来た人の感想にも意味があると考え、自分もファンの側で練習したいと話すほど、観客としての経験にも関心を持っている。",
+      "relatedIds": [],
+      "evidenceRefs": [
+        {
+          "id": "draft:q8sxF6SvOTI:480:2",
+          "fingerprint": "e163bfceb4a66e31"
+        },
+        {
+          "id": "draft:q8sxF6SvOTI:480:3",
+          "fingerprint": "f3678b345d78a7c2"
+        },
+        {
+          "id": "draft:q8sxF6SvOTI:480:4",
+          "fingerprint": "15e2d88ba811fdd5"
+        },
+        {
+          "id": "draft:q8sxF6SvOTI:480:5",
+          "fingerprint": "8544c7451e8d01ef"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "china-kanae-maid-example:china",
+      "sourceNoteId": "china-kanae-maid-example",
+      "subjectId": "china",
+      "section": "idol",
+      "title": "香名江の仕事ぶりをファンへの接し方の手本にする",
+      "body": "メイドとアイドルには、人のために力を尽くして笑顔にするという共通点があると考えている。香名江が千奈を第一に考えるという話から、それをアイドルとしてファンにどう接するかに置き換えている。身近な人の働き方から学ぼうとする一面がある。",
+      "relatedIds": [
+        "kanae"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:4vij8KwORi0:120:1",
+          "fingerprint": "c3a78acd8b3d1c99"
+        },
+        {
+          "id": "draft:4vij8KwORi0:120:2",
+          "fingerprint": "42b2fd477355ee79"
+        },
+        {
+          "id": "draft:4vij8KwORi0:120:3",
+          "fingerprint": "520153098b25097e"
+        },
+        {
+          "id": "draft:4vij8KwORi0:120:4",
+          "fingerprint": "b65d1d9f734101c6"
+        },
+        {
+          "id": "draft:4vij8KwORi0:120:5",
+          "fingerprint": "dfe5d5960ae7b0cb"
+        },
+        {
+          "id": "draft:4vij8KwORi0:120:6",
+          "fingerprint": "ed424b6bd8618d1c"
+        },
+        {
+          "id": "draft:4vij8KwORi0:120:7",
+          "fingerprint": "3e0a949fd8f62286"
+        },
+        {
+          "id": "draft:4vij8KwORi0:180:0",
+          "fingerprint": "57afa15669f7f167"
+        },
+        {
+          "id": "draft:4vij8KwORi0:180:1",
+          "fingerprint": "bcb401564e50fd22"
+        },
+        {
+          "id": "draft:4vij8KwORi0:180:2",
+          "fingerprint": "d0f48c8809b9eaa1"
+        },
+        {
+          "id": "draft:4vij8KwORi0:180:3",
+          "fingerprint": "8b6d41dd0d8b4dc6"
+        },
+        {
+          "id": "draft:4vij8KwORi0:180:4",
+          "fingerprint": "10b965d8859e3e88"
+        },
+        {
+          "id": "draft:4vij8KwORi0:180:5",
+          "fingerprint": "15ae907cc6c64857"
+        },
+        {
+          "id": "draft:4vij8KwORi0:180:6",
+          "fingerprint": "ae82856388d36601"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "temari-drink:temari",
+      "sourceNoteId": "temari-drink",
+      "subjectId": "temari",
+      "section": "daily",
+      "title": "甘い飲み物を複数の味で楽しむ",
+      "body": "甘い飲み物を一杯までと自分で決めているため、複数の味を一杯に混ぜる楽しみ方をしている。以前からかわれた経験から、人前では控えていた時期もあったと振り返る。",
+      "relatedIds": [],
+      "evidenceRefs": [
+        {
+          "id": "draft:9eARTHL0yAM:120:4",
+          "fingerprint": "d8eb44aa589c5d7c"
+        },
+        {
+          "id": "draft:9eARTHL0yAM:120:5",
+          "fingerprint": "e14cd43e631fca4d"
+        },
+        {
+          "id": "draft:9eARTHL0yAM:120:6",
+          "fingerprint": "9196d678fe22aa56"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "kotone-aquarium:kotone",
+      "sourceNoteId": "kotone-aquarium",
+      "subjectId": "kotone",
+      "section": "relationships",
+      "title": "憧れの星南を前に素直になれない",
+      "body": "星南の大きな喜び方にはそっけなく返す一方、内心では憧れの人に素直になれないことを悩んでいる。莉波から水族館のチケットを譲ってもらったことをきっかけに、日頃のお礼として星南を誘うことに挑戦した。",
+      "relatedIds": [
+        "sena",
+        "rinami"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:MXec-dhDwv4:60:1",
+          "fingerprint": "282516ab6a793e69"
+        },
+        {
+          "id": "draft:MXec-dhDwv4:60:2",
+          "fingerprint": "dd0389237dbec2a9"
+        },
+        {
+          "id": "draft:MXec-dhDwv4:60:3",
+          "fingerprint": "388418cdf955fe05"
+        },
+        {
+          "id": "draft:MXec-dhDwv4:60:4",
+          "fingerprint": "5002633a34c501e8"
+        },
+        {
+          "id": "draft:MXec-dhDwv4:60:5",
+          "fingerprint": "2fcb1de9879e9447"
+        },
+        {
+          "id": "draft:MXec-dhDwv4:60:6",
+          "fingerprint": "45ca233ea79fdcb9"
+        },
+        {
+          "id": "draft:MXec-dhDwv4:120:0",
+          "fingerprint": "5a3d83ea87fcf53b"
+        },
+        {
+          "id": "draft:MXec-dhDwv4:120:1",
+          "fingerprint": "87deec82da9d866e"
+        },
+        {
+          "id": "draft:MXec-dhDwv4:120:4",
+          "fingerprint": "768dc85c627a55bf"
+        },
+        {
+          "id": "draft:MXec-dhDwv4:120:5",
+          "fingerprint": "6f197af25b2ed557"
+        },
+        {
+          "id": "draft:MXec-dhDwv4:120:6",
+          "fingerprint": "99193705cd549667"
+        },
+        {
+          "id": "draft:MXec-dhDwv4:180:0",
+          "fingerprint": "6e8fbc2806d38d9d"
+        },
+        {
+          "id": "draft:MXec-dhDwv4:180:1",
+          "fingerprint": "614ad49afa3a877f"
+        },
+        {
+          "id": "draft:MXec-dhDwv4:180:2",
+          "fingerprint": "b8012b30240f900c"
+        },
+        {
+          "id": "draft:MXec-dhDwv4:180:3",
+          "fingerprint": "72d7913287275194"
+        },
+        {
+          "id": "draft:MXec-dhDwv4:180:4",
+          "fingerprint": "e5a3cb51adbeb486"
+        },
+        {
+          "id": "draft:MXec-dhDwv4:180:5",
+          "fingerprint": "8eecb893c09f70e4"
+        },
+        {
+          "id": "draft:MXec-dhDwv4:180:6",
+          "fingerprint": "71d3d81f0be3b834"
+        },
+        {
+          "id": "draft:MXec-dhDwv4:180:7",
+          "fingerprint": "730cb077b0bdfed6"
+        },
+        {
+          "id": "draft:MXec-dhDwv4:180:8",
+          "fingerprint": "d7a26dc490c0e62f"
+        },
+        {
+          "id": "draft:MXec-dhDwv4:180:9",
+          "fingerprint": "44a7dd28005c4fc4"
+        },
+        {
+          "id": "draft:MXec-dhDwv4:180:10",
+          "fingerprint": "da0ca2c6cf5964dc"
+        },
+        {
+          "id": "draft:MXec-dhDwv4:300:0",
+          "fingerprint": "20e4f592d035c898"
+        },
+        {
+          "id": "draft:MXec-dhDwv4:300:1",
+          "fingerprint": "16f12dce61376c7b"
+        },
+        {
+          "id": "draft:MXec-dhDwv4:300:2",
+          "fingerprint": "8da7b450304ad526"
+        },
+        {
+          "id": "draft:MXec-dhDwv4:300:3",
+          "fingerprint": "1ff6bc79774735fe"
+        },
+        {
+          "id": "draft:MXec-dhDwv4:300:4",
+          "fingerprint": "133305706bfd13a5"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "hiro-food:hiro",
+      "sourceNoteId": "hiro-food",
+      "subjectId": "hiro",
+      "section": "daily",
+      "title": "激辛カレーと食事の効率への関心",
+      "body": "激辛カレーは月に二度ほど食べたくなるという。咲季のペーストについては、少し口を動かすだけで栄養を取れる点を魅力に感じており、改良を無条件には歓迎していない。辛さそのものを楽しむ食事と、効率を求める食事の両方がある。",
+      "relatedIds": [
+        "saki"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:Njll8iIevgM:60:1",
+          "fingerprint": "c753cebf1eec0d0f"
+        },
+        {
+          "id": "draft:Njll8iIevgM:60:5",
+          "fingerprint": "a3e1da60d8c96eb1"
+        },
+        {
+          "id": "draft:Njll8iIevgM:60:7",
+          "fingerprint": "dbff7fb276370015"
+        },
+        {
+          "id": "draft:Njll8iIevgM:120:0",
+          "fingerprint": "8bfefdcbc06a7052"
+        },
+        {
+          "id": "draft:Njll8iIevgM:120:1",
+          "fingerprint": "98b47c66bb4741a0"
+        },
+        {
+          "id": "draft:Njll8iIevgM:120:2",
+          "fingerprint": "ac7008f6a4a8f501"
+        },
+        {
+          "id": "draft:Njll8iIevgM:120:3",
+          "fingerprint": "7deca1f8fefad0a0"
+        },
+        {
+          "id": "draft:Njll8iIevgM:120:4",
+          "fingerprint": "bab93e5f48225e48"
+        },
+        {
+          "id": "draft:Njll8iIevgM:120:5",
+          "fingerprint": "8ab698c9f51eabae"
+        },
+        {
+          "id": "draft:Njll8iIevgM:120:6",
+          "fingerprint": "acec0c89cd2f9e65"
+        },
+        {
+          "id": "draft:Njll8iIevgM:120:7",
+          "fingerprint": "e6993021c5939bdf"
+        },
+        {
+          "id": "draft:Njll8iIevgM:120:8",
+          "fingerprint": "12142ad55a25cb05"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "lilja-costume:lilja",
+      "sourceNoteId": "lilja-costume",
+      "subjectId": "lilja",
+      "section": "daily",
+      "title": "コスプレ衣装は自作し、メイクは清夏に頼る",
+      "body": "スウェーデンにいた頃から憧れていたコスプレを、来日後に趣味として始めた。衣装は自分で作る一方、メイクには苦手意識があり清夏の助けを借りている。清夏はそのメイクも少しずつ上達していると見ており、撮影まで引き受けている。",
+      "relatedIds": [
+        "sumika"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:RATEQ3G72JU:0:9",
+          "fingerprint": "baf44ea1b026e0ef"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:0:11",
+          "fingerprint": "bdebb8de9bd68dc4"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:0:12",
+          "fingerprint": "72d0fa4df3b799be"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:60:7",
+          "fingerprint": "c6713bcf02cdcbb0"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:60:8",
+          "fingerprint": "c05676a47d86fea8"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:60:9",
+          "fingerprint": "d04364147aa538cd"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:60:10",
+          "fingerprint": "ad330ee98520cedd"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:60:11",
+          "fingerprint": "a7e880dfabf5f3f7"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:60:12",
+          "fingerprint": "8dda864b172ec3f8"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:120:2",
+          "fingerprint": "f7800cc442c1e2f7"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:120:3",
+          "fingerprint": "bea955a450fd5bea"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:120:4",
+          "fingerprint": "5d869143f3e8a0a4"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:120:5",
+          "fingerprint": "991afb0d42c78b1b"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:120:6",
+          "fingerprint": "dbd6f18264a7fd3b"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:240:3",
+          "fingerprint": "b2be33ea812d296b"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:240:4",
+          "fingerprint": "d25259a7ff27285c"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:240:5",
+          "fingerprint": "c46061f56b456899"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "mao-lilja-prince:mao",
+      "sourceNoteId": "mao-lilja-prince",
+      "subjectId": "mao",
+      "section": "relationships",
+      "title": "リーリヤのまなざしが王子役を演じる支えになる",
+      "body": "リーリヤとなら自然に演じられると感じており、自分を王子として見てくれることが理由かもしれないと考えている。舞台の再現に感激して本物の王子だと評するリーリヤは、麻央にとって演じる姿を肯定してくれる相手である。",
+      "relatedIds": [
+        "lilja"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:biRJNdLAt5k:60:13",
+          "fingerprint": "5c0e90919c30bd5d"
+        },
+        {
+          "id": "draft:biRJNdLAt5k:120:0",
+          "fingerprint": "d80dc5395c9e616c"
+        },
+        {
+          "id": "draft:biRJNdLAt5k:120:1",
+          "fingerprint": "69b9fdce2eb2f2cc"
+        },
+        {
+          "id": "draft:biRJNdLAt5k:120:2",
+          "fingerprint": "e53d0acaa580c8b6"
+        },
+        {
+          "id": "draft:biRJNdLAt5k:120:3",
+          "fingerprint": "1f4da9a9290009e3"
+        },
+        {
+          "id": "draft:biRJNdLAt5k:120:4",
+          "fingerprint": "7a470e3c4f580fc1"
+        },
+        {
+          "id": "draft:biRJNdLAt5k:120:5",
+          "fingerprint": "fe2a6f3e1b5008b8"
+        },
+        {
+          "id": "draft:biRJNdLAt5k:120:6",
+          "fingerprint": "358af22472044e3b"
+        },
+        {
+          "id": "draft:biRJNdLAt5k:120:7",
+          "fingerprint": "f71d8ec7988b8543"
+        },
+        {
+          "id": "draft:biRJNdLAt5k:120:8",
+          "fingerprint": "af2736ea653a9886"
+        },
+        {
+          "id": "draft:biRJNdLAt5k:120:9",
+          "fingerprint": "e6f38395b7261336"
+        },
+        {
+          "id": "draft:biRJNdLAt5k:120:10",
+          "fingerprint": "9ae0baba07e5a755"
+        },
+        {
+          "id": "draft:biRJNdLAt5k:120:11",
+          "fingerprint": "6ed05c8492388dd6"
+        },
+        {
+          "id": "draft:biRJNdLAt5k:120:12",
+          "fingerprint": "c50ffdb8d864ffb3"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "saki-ume-halloween:saki",
+      "sourceNoteId": "saki-ume-halloween",
+      "subjectId": "saki",
+      "section": "basic",
+      "title": "祖父母が残してきた姉妹の成長の記録",
+      "body": "幼い頃のハロウィンには祖父母が姉妹の衣装を用意し、何枚も写真を撮ってくれた思い出がある。花海家には写真だけでなく身体のデータも蓄積されていると咲季自身が説明している。",
+      "relatedIds": [
+        "ume"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:de7U-TiKmKY:60:4",
+          "fingerprint": "0ff33fb366c0776d"
+        },
+        {
+          "id": "draft:de7U-TiKmKY:60:5",
+          "fingerprint": "dfcec2d42c23fcc9"
+        },
+        {
+          "id": "draft:de7U-TiKmKY:60:6",
+          "fingerprint": "84284144bba9e3a4"
+        },
+        {
+          "id": "draft:de7U-TiKmKY:60:7",
+          "fingerprint": "2b940a2eca681674"
+        },
+        {
+          "id": "draft:de7U-TiKmKY:60:8",
+          "fingerprint": "8c6daf06612ca091"
+        },
+        {
+          "id": "draft:de7U-TiKmKY:60:9",
+          "fingerprint": "b9dcf3f6af72c053"
+        },
+        {
+          "id": "draft:de7U-TiKmKY:60:10",
+          "fingerprint": "cd2a128eea75d014"
+        },
+        {
+          "id": "draft:de7U-TiKmKY:60:11",
+          "fingerprint": "29b40a24a34448e8"
+        },
+        {
+          "id": "draft:de7U-TiKmKY:120:1",
+          "fingerprint": "f312b7f325726c8f"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "temari-misuzu-halloween:temari",
+      "sourceNoteId": "temari-misuzu-halloween",
+      "subjectId": "temari",
+      "section": "relationships",
+      "title": "美鈴とは家族ぐるみで過ごしてきた",
+      "body": "美鈴の家とは一緒に過ごすことが多く、ハロウィンには仮装の出来を競った年もあると振り返る。姫役をしたのは父の希望だったと説明しているため、手毬自身の衣装の好みとは区別する必要がある。",
+      "relatedIds": [
+        "misuzu"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:de7U-TiKmKY:180:5",
+          "fingerprint": "dfd30d1f0ec74565"
+        },
+        {
+          "id": "draft:de7U-TiKmKY:180:6",
+          "fingerprint": "79cf98d27db9ac13"
+        },
+        {
+          "id": "draft:de7U-TiKmKY:180:7",
+          "fingerprint": "61cc342046fea7c5"
+        },
+        {
+          "id": "draft:de7U-TiKmKY:180:8",
+          "fingerprint": "2622154ce7ad9ba2"
+        },
+        {
+          "id": "draft:de7U-TiKmKY:180:9",
+          "fingerprint": "2b60de9ea972855e"
+        },
+        {
+          "id": "draft:de7U-TiKmKY:180:10",
+          "fingerprint": "2a88f09df1042b32"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "hif-saki-sena-mirror:saki",
+      "sourceNoteId": "hif-saki-sena-mirror",
+      "subjectId": "saki",
+      "section": "relationships",
+      "title": "星南と共有する諦めの悪さと強がり",
+      "body": "星南に諦めが悪いと評された際、咲季も相手に同じところがあると言い返している。他の人の前なら勝算について強がると明かし、妹や後輩に弱いところを見せたくない立場にも共通点を見いだしている。反発しながらも互いの気持ちを理解できる部分がある。",
+      "relatedIds": [
+        "sena"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:wS0nQ3LRFLM:0:5",
+          "fingerprint": "9dd4ad82418e03ab"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:120:2",
+          "fingerprint": "230ea0344e5f44cc"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:120:4",
+          "fingerprint": "eaff361ed15c1f42"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:120:5",
+          "fingerprint": "9ce00e0a41d5d6b1"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:120:6",
+          "fingerprint": "5cfb230dd2b7d9f1"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:120:7",
+          "fingerprint": "00f9414c73d97a21"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:120:8",
+          "fingerprint": "bc9b6a4fa73c523c"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:120:9",
+          "fingerprint": "b5a80c5b5d4d9a1a"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:120:10",
+          "fingerprint": "6160382722f2edfa"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:180:0",
+          "fingerprint": "11e59da1bf174c27"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:180:1",
+          "fingerprint": "331c94fc6c19fb57"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:180:2",
+          "fingerprint": "cd6da0d366b515bb"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:180:3",
+          "fingerprint": "ae2fcc38a9e8c4b9"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:180:4",
+          "fingerprint": "f7c3b4e89e1f2371"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:180:5",
+          "fingerprint": "43a7b7748a1c87a7"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:240:0",
+          "fingerprint": "191206c796be60d3"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:240:1",
+          "fingerprint": "e318a66c7714d4ea"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:240:2",
+          "fingerprint": "761b8a9e52beae1a"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:240:3",
+          "fingerprint": "039792900bdba1a8"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:240:4",
+          "fingerprint": "3ebd6002febdb1eb"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:240:5",
+          "fingerprint": "c51a7dd99ec6d736"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:240:6",
+          "fingerprint": "b74930e56095b7c2"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:240:7",
+          "fingerprint": "bafe0fe722030e4b"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "hif-saki-sena-mirror:sena",
+      "sourceNoteId": "hif-saki-sena-mirror",
+      "subjectId": "sena",
+      "section": "relationships",
+      "title": "咲季に自分と似た諦めの悪さを見る",
+      "body": "咲季を嫌いだとまで言いながら、同時に自分を映す鏡のような相手とも捉えている。相手が強がる理由を理解できるのは、星南自身にも先輩として弱みを見せにくい面があるためだと読める。",
+      "relatedIds": [
+        "saki"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:wS0nQ3LRFLM:0:5",
+          "fingerprint": "9dd4ad82418e03ab"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:120:2",
+          "fingerprint": "230ea0344e5f44cc"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:120:4",
+          "fingerprint": "eaff361ed15c1f42"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:120:5",
+          "fingerprint": "9ce00e0a41d5d6b1"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:120:6",
+          "fingerprint": "5cfb230dd2b7d9f1"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:120:7",
+          "fingerprint": "00f9414c73d97a21"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:120:8",
+          "fingerprint": "bc9b6a4fa73c523c"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:120:9",
+          "fingerprint": "b5a80c5b5d4d9a1a"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:120:10",
+          "fingerprint": "6160382722f2edfa"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:180:0",
+          "fingerprint": "11e59da1bf174c27"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:180:1",
+          "fingerprint": "331c94fc6c19fb57"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:180:2",
+          "fingerprint": "cd6da0d366b515bb"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:180:3",
+          "fingerprint": "ae2fcc38a9e8c4b9"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:180:4",
+          "fingerprint": "f7c3b4e89e1f2371"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:180:5",
+          "fingerprint": "43a7b7748a1c87a7"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:240:0",
+          "fingerprint": "191206c796be60d3"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:240:1",
+          "fingerprint": "e318a66c7714d4ea"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:240:2",
+          "fingerprint": "761b8a9e52beae1a"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:240:3",
+          "fingerprint": "039792900bdba1a8"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:240:4",
+          "fingerprint": "3ebd6002febdb1eb"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:240:5",
+          "fingerprint": "c51a7dd99ec6d736"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:240:6",
+          "fingerprint": "b74930e56095b7c2"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:240:7",
+          "fingerprint": "bafe0fe722030e4b"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "misuzu-kotone-friends:misuzu",
+      "sourceNoteId": "misuzu-kotone-friends",
+      "subjectId": "misuzu",
+      "section": "relationships",
+      "title": "ことねへの誤解を認めても勝負は譲らない",
+      "body": "事情を知ったように口を出されることには反発するが、ことねの経験に基づく反論を聞いて自分がことねを誤解していたことは認めている。相手への見方を改めることと、勝負で譲らないことは両立しており、これだけで和解したとは言えない。",
+      "relatedIds": [
+        "kotone"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:wS0nQ3LRFLM:360:6",
+          "fingerprint": "6fbc70bf9e7b0000"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:360:7",
+          "fingerprint": "31408d3ae7d1f5e8"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:360:8",
+          "fingerprint": "fe08afc5f96327f4"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:360:9",
+          "fingerprint": "af2f2434e003725b"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:360:10",
+          "fingerprint": "3f86453052bd03a9"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:360:11",
+          "fingerprint": "f00d6bab0170c2f1"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:420:0",
+          "fingerprint": "493a52d936e6fecd"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:420:2",
+          "fingerprint": "423d57602b8345cc"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:420:3",
+          "fingerprint": "1fc0cdb2ec6d5e87"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:420:4",
+          "fingerprint": "59ea8461fa23c829"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:420:5",
+          "fingerprint": "1239b847a9da57fc"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:420:6",
+          "fingerprint": "72a5943393041026"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:420:8",
+          "fingerprint": "7eb079fdb13cf9ca"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:420:9",
+          "fingerprint": "f42cda7df61a5338"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:480:0",
+          "fingerprint": "d289c68fab834ae9"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:480:1",
+          "fingerprint": "0d33e02aa72b31a9"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:480:2",
+          "fingerprint": "c4e77a98233c8739"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:480:3",
+          "fingerprint": "6a3adfb0371de260"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:480:4",
+          "fingerprint": "4f0cdf38efeedb84"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:480:5",
+          "fingerprint": "857f4cad89b096bd"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "misuzu-kotone-friends:kotone",
+      "sourceNoteId": "misuzu-kotone-friends",
+      "subjectId": "kotone",
+      "section": "relationships",
+      "title": "同じユニットでも仲が良くなるとは限らないと考える",
+      "body": "友達同士でも争うことがあり、反対に同じユニットに入れば仲良くなれるとは限らないと、自分の経験を踏まえて話している。美鈴にも仲直りを勧めながら、関係の形だけで相手との親しさが決まるとは考えていない。",
+      "relatedIds": [
+        "misuzu"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:wS0nQ3LRFLM:360:6",
+          "fingerprint": "6fbc70bf9e7b0000"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:360:7",
+          "fingerprint": "31408d3ae7d1f5e8"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:360:8",
+          "fingerprint": "fe08afc5f96327f4"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:360:9",
+          "fingerprint": "af2f2434e003725b"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:360:10",
+          "fingerprint": "3f86453052bd03a9"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:360:11",
+          "fingerprint": "f00d6bab0170c2f1"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:420:0",
+          "fingerprint": "493a52d936e6fecd"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:420:2",
+          "fingerprint": "423d57602b8345cc"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:420:3",
+          "fingerprint": "1fc0cdb2ec6d5e87"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:420:4",
+          "fingerprint": "59ea8461fa23c829"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:420:5",
+          "fingerprint": "1239b847a9da57fc"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:420:6",
+          "fingerprint": "72a5943393041026"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:420:8",
+          "fingerprint": "7eb079fdb13cf9ca"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:420:9",
+          "fingerprint": "f42cda7df61a5338"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:480:0",
+          "fingerprint": "d289c68fab834ae9"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:480:1",
+          "fingerprint": "0d33e02aa72b31a9"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:480:2",
+          "fingerprint": "c4e77a98233c8739"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:480:3",
+          "fingerprint": "6a3adfb0371de260"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:480:4",
+          "fingerprint": "4f0cdf38efeedb84"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:480:5",
+          "fingerprint": "857f4cad89b096bd"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "sena-temari-growth:sena",
+      "sourceNoteId": "sena-temari-growth",
+      "subjectId": "sena",
+      "section": "relationships",
+      "title": "手毬の成長を見誤ったことを認める",
+      "body": "手毬の素質は知っていたものの、当時の評判をそのまま受け入れ、これほど伸びるとは思っていなかったと振り返る。手毬本人に見誤りを認めて謝っており、過去の評価に固執せず現在の実力を見直す姿勢がある。",
+      "relatedIds": [
+        "temari"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:wS0nQ3LRFLM:540:3",
+          "fingerprint": "5da7d699306e9f6f"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:540:4",
+          "fingerprint": "69a9ab779a5ce173"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:540:5",
+          "fingerprint": "2cd68726f68419a0"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:540:6",
+          "fingerprint": "cf1a2777a7725dc2"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:540:7",
+          "fingerprint": "47a530abe68b8ddf"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:540:8",
+          "fingerprint": "4da9665b5c086d47"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:600:0",
+          "fingerprint": "b97970dadc8b9c97"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:600:1",
+          "fingerprint": "c12cd47bc520e99b"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:600:2",
+          "fingerprint": "69407a9cc773c96f"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:600:3",
+          "fingerprint": "29ed2f39bd40b134"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:600:4",
+          "fingerprint": "cd6e4ff6eee8304b"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:600:5",
+          "fingerprint": "24f35fca2d9528be"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:600:6",
+          "fingerprint": "33ae360d9b0d0483"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "sena-temari-growth:temari",
+      "sourceNoteId": "sena-temari-growth",
+      "subjectId": "temari",
+      "section": "relationships",
+      "title": "自分の難しさを支えてくれる仲間への認識",
+      "body": "星南から過去の評価について謝られても、当時の評判が悪かったことを認めている。現在の成長についても、自分の難しいところがなくなったのではなく、それをものともしない咲季たちがいると説明する。仲間の力を自覚している一面である。",
+      "relatedIds": [
+        "saki",
+        "sena"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:wS0nQ3LRFLM:540:3",
+          "fingerprint": "5da7d699306e9f6f"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:540:4",
+          "fingerprint": "69a9ab779a5ce173"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:540:5",
+          "fingerprint": "2cd68726f68419a0"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:540:6",
+          "fingerprint": "cf1a2777a7725dc2"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:540:7",
+          "fingerprint": "47a530abe68b8ddf"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:540:8",
+          "fingerprint": "4da9665b5c086d47"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:600:0",
+          "fingerprint": "b97970dadc8b9c97"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:600:1",
+          "fingerprint": "c12cd47bc520e99b"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:600:2",
+          "fingerprint": "69407a9cc773c96f"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:600:3",
+          "fingerprint": "29ed2f39bd40b134"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:600:4",
+          "fingerprint": "cd6e4ff6eee8304b"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:600:5",
+          "fingerprint": "24f35fca2d9528be"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:600:6",
+          "fingerprint": "33ae360d9b0d0483"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "temari-misuzu-pace:misuzu",
+      "sourceNoteId": "temari-misuzu-pace",
+      "subjectId": "misuzu",
+      "section": "traits",
+      "title": "負けず嫌いでも、手毬と同じ走り方は選ばない",
+      "body": "全力を出して負けた悔しさから涙が止まらなくなっても、手毬と同じように走り続ける道は選ばない。負けたままでよいわけではなく、自分の歩調で次は勝つと伝えている。穏やかな態度と勝利への執着は矛盾しない。",
+      "relatedIds": [
+        "temari"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:T5i_EWtQZjM:480:0",
+          "fingerprint": "9ed8908acd9ed88e"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:480:1",
+          "fingerprint": "68b048005166a548"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:480:2",
+          "fingerprint": "aef90b8b83c04f12"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:480:3",
+          "fingerprint": "b7f20ae62702d0de"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:540:1",
+          "fingerprint": "88cf4af7b3b9a782"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:540:2",
+          "fingerprint": "1a09a22cae332320"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:540:3",
+          "fingerprint": "5e5fbc2f49bd50cf"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:540:4",
+          "fingerprint": "fc7bda824e289f98"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:540:5",
+          "fingerprint": "b51ab80744a97fd2"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:540:6",
+          "fingerprint": "8cc0e0b66ed77c2b"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:540:7",
+          "fingerprint": "e3cda4c91841fc3c"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:600:0",
+          "fingerprint": "0def6692abad90bd"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:600:1",
+          "fingerprint": "ed6d0d33f9c0143a"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:600:2",
+          "fingerprint": "d3d5918cba97a488"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:600:3",
+          "fingerprint": "671eba96ac73c477"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:600:4",
+          "fingerprint": "533333be6addd6b0"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:600:5",
+          "fingerprint": "768a8a435a382332"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:600:6",
+          "fingerprint": "1f009b356e8c7fa9"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:600:7",
+          "fingerprint": "2f481db8766629a7"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:600:8",
+          "fingerprint": "0537d37eb3da1ad1"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:600:9",
+          "fingerprint": "edee04f975432081"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:600:10",
+          "fingerprint": "8fb09b0f78010e85"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:660:1",
+          "fingerprint": "4bc68019d25a1015"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:660:2",
+          "fingerprint": "7e06b4d00f4b1ef4"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:660:3",
+          "fingerprint": "70eb0fb03f8c8383"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:660:4",
+          "fingerprint": "022a8c65584b02c6"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:660:5",
+          "fingerprint": "9d5b6a0b6f4bbfba"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:660:6",
+          "fingerprint": "66056b1ac190474d"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:660:7",
+          "fingerprint": "e838a5a01e559227"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:660:8",
+          "fingerprint": "1530ca5ea8a30ade"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "temari-misuzu-pace:temari",
+      "sourceNoteId": "temari-misuzu-pace",
+      "subjectId": "temari",
+      "section": "traits",
+      "title": "負けた悔しさを再び走る力にする",
+      "body": "全力で挑んでも届かない苦しさと、それでも走らずにはいられない気持ちを美鈴と共有できたと思っていた。美鈴が同じ走り方を選ばないと知ると、負けたままでよいのかと問う。手毬にとって敗北の悔しさは、次に向かう理由になっている。",
+      "relatedIds": [
+        "misuzu"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:T5i_EWtQZjM:480:0",
+          "fingerprint": "9ed8908acd9ed88e"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:480:1",
+          "fingerprint": "68b048005166a548"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:480:2",
+          "fingerprint": "aef90b8b83c04f12"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:480:3",
+          "fingerprint": "b7f20ae62702d0de"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:540:1",
+          "fingerprint": "88cf4af7b3b9a782"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:540:2",
+          "fingerprint": "1a09a22cae332320"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:540:3",
+          "fingerprint": "5e5fbc2f49bd50cf"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:540:4",
+          "fingerprint": "fc7bda824e289f98"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:540:5",
+          "fingerprint": "b51ab80744a97fd2"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:540:6",
+          "fingerprint": "8cc0e0b66ed77c2b"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:540:7",
+          "fingerprint": "e3cda4c91841fc3c"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:600:0",
+          "fingerprint": "0def6692abad90bd"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:600:1",
+          "fingerprint": "ed6d0d33f9c0143a"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:600:2",
+          "fingerprint": "d3d5918cba97a488"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:600:3",
+          "fingerprint": "671eba96ac73c477"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:600:4",
+          "fingerprint": "533333be6addd6b0"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:600:5",
+          "fingerprint": "768a8a435a382332"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:600:6",
+          "fingerprint": "1f009b356e8c7fa9"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:600:7",
+          "fingerprint": "2f481db8766629a7"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:600:8",
+          "fingerprint": "0537d37eb3da1ad1"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:600:9",
+          "fingerprint": "edee04f975432081"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:600:10",
+          "fingerprint": "8fb09b0f78010e85"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:660:1",
+          "fingerprint": "4bc68019d25a1015"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:660:2",
+          "fingerprint": "7e06b4d00f4b1ef4"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:660:3",
+          "fingerprint": "70eb0fb03f8c8383"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:660:4",
+          "fingerprint": "022a8c65584b02c6"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:660:5",
+          "fingerprint": "9d5b6a0b6f4bbfba"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:660:6",
+          "fingerprint": "66056b1ac190474d"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:660:7",
+          "fingerprint": "e838a5a01e559227"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:660:8",
+          "fingerprint": "1530ca5ea8a30ade"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "lilja-costume:sumika:RATEQ3G72JU",
+      "sourceNoteId": "lilja-costume",
+      "subjectId": "sumika",
+      "section": "relationships",
+      "title": "リーリヤのコスプレを支える",
+      "body": "コスプレを隠す必要はないと考え、メイクが苦手なリーリヤを手伝ってきた。少しずつ上達していることにも気づいており、スタジオでは撮影まで引き受けている。リーリヤの趣味を肯定し、その楽しみを支えている。",
+      "relatedIds": [
+        "lilja"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:RATEQ3G72JU:0:9",
+          "fingerprint": "baf44ea1b026e0ef"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:0:11",
+          "fingerprint": "bdebb8de9bd68dc4"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:0:12",
+          "fingerprint": "72d0fa4df3b799be"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:60:7",
+          "fingerprint": "c6713bcf02cdcbb0"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:60:8",
+          "fingerprint": "c05676a47d86fea8"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:60:9",
+          "fingerprint": "d04364147aa538cd"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:60:10",
+          "fingerprint": "ad330ee98520cedd"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:60:11",
+          "fingerprint": "a7e880dfabf5f3f7"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:60:12",
+          "fingerprint": "8dda864b172ec3f8"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:120:2",
+          "fingerprint": "f7800cc442c1e2f7"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:120:3",
+          "fingerprint": "bea955a450fd5bea"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:120:4",
+          "fingerprint": "5d869143f3e8a0a4"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:120:5",
+          "fingerprint": "991afb0d42c78b1b"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:120:6",
+          "fingerprint": "dbd6f18264a7fd3b"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:240:3",
+          "fingerprint": "b2be33ea812d296b"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:240:4",
+          "fingerprint": "d25259a7ff27285c"
+        },
+        {
+          "id": "draft:RATEQ3G72JU:240:5",
+          "fingerprint": "c46061f56b456899"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "saki-ume-sister-hif:saki:wS0nQ3LRFLM",
+      "sourceNoteId": "saki-ume-sister-hif",
+      "subjectId": "saki",
+      "section": "relationships",
+      "title": "佑芽に失望されたくなかった姉としての見栄",
+      "body": "妹を失望させたくないという気持ちから弱いところを隠してきたと明かしている。しかし、勝負には裏表なく臨みたいと思い、佑芽に本音を打ち明ける。姉としての自負と、妹に対して真剣でありたい気持ちの両方がある。",
+      "relatedIds": [
+        "ume"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:wS0nQ3LRFLM:780:0",
+          "fingerprint": "be20e7fe20596d1d"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:780:1",
+          "fingerprint": "89433d117eb2690e"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:780:2",
+          "fingerprint": "0a796a914583f076"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:780:3",
+          "fingerprint": "159f6c0712c8ce14"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:780:4",
+          "fingerprint": "5da9db2474d25758"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:780:5",
+          "fingerprint": "4d6792241dc973b5"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:780:6",
+          "fingerprint": "d3d9c7ea7c7f9992"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:780:7",
+          "fingerprint": "674e8ed4fe24d3ae"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:840:0",
+          "fingerprint": "178f3b75c9bc56a4"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:840:1",
+          "fingerprint": "c7521c6cb36e7226"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:840:2",
+          "fingerprint": "fd0a9219b78961ef"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:840:3",
+          "fingerprint": "9afa71c1b81b9415"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:840:4",
+          "fingerprint": "ce0b80cf54f10a38"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:840:5",
+          "fingerprint": "1d904a42dd910f3b"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:840:6",
+          "fingerprint": "c724ff8874283c1e"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:840:7",
+          "fingerprint": "1b31cce54f9ce776"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:840:8",
+          "fingerprint": "eb990fb1ca96ae8b"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:840:9",
+          "fingerprint": "e965b0c67cb32632"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:840:10",
+          "fingerprint": "7d45618721558eaf"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:840:11",
+          "fingerprint": "d7751e3cb05032df"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:840:12",
+          "fingerprint": "f7b697f9783b0c63"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:900:1",
+          "fingerprint": "b6af57f59b3c43f6"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:900:2",
+          "fingerprint": "d53390c722983afb"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:900:3",
+          "fingerprint": "24e8d0b8702e538c"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:900:4",
+          "fingerprint": "ea0d543f71311c96"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:900:5",
+          "fingerprint": "b422f67d1f323165"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:1320:0",
+          "fingerprint": "8bd41ec90b76f353"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "saki-ume-sister-hif:ume:wS0nQ3LRFLM",
+      "sourceNoteId": "saki-ume-sister-hif",
+      "subjectId": "ume",
+      "section": "relationships",
+      "title": "咲季の見栄も含めて姉が好き",
+      "body": "咲季が弱いところを隠していたことには以前から気づいていた。姉から本音を打ち明けられても失望することなく、競争心や見栄も含めて好きだと伝え、勝負に応じている。佑芽にとって姉への好意と本気で競うことは両立する。",
+      "relatedIds": [
+        "saki"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:wS0nQ3LRFLM:780:0",
+          "fingerprint": "be20e7fe20596d1d"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:780:1",
+          "fingerprint": "89433d117eb2690e"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:780:2",
+          "fingerprint": "0a796a914583f076"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:780:3",
+          "fingerprint": "159f6c0712c8ce14"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:780:4",
+          "fingerprint": "5da9db2474d25758"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:780:5",
+          "fingerprint": "4d6792241dc973b5"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:780:6",
+          "fingerprint": "d3d9c7ea7c7f9992"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:780:7",
+          "fingerprint": "674e8ed4fe24d3ae"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:840:0",
+          "fingerprint": "178f3b75c9bc56a4"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:840:1",
+          "fingerprint": "c7521c6cb36e7226"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:840:2",
+          "fingerprint": "fd0a9219b78961ef"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:840:3",
+          "fingerprint": "9afa71c1b81b9415"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:840:4",
+          "fingerprint": "ce0b80cf54f10a38"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:840:5",
+          "fingerprint": "1d904a42dd910f3b"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:840:6",
+          "fingerprint": "c724ff8874283c1e"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:840:7",
+          "fingerprint": "1b31cce54f9ce776"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:840:8",
+          "fingerprint": "eb990fb1ca96ae8b"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:840:9",
+          "fingerprint": "e965b0c67cb32632"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:840:10",
+          "fingerprint": "7d45618721558eaf"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:840:11",
+          "fingerprint": "d7751e3cb05032df"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:840:12",
+          "fingerprint": "f7b697f9783b0c63"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:900:1",
+          "fingerprint": "b6af57f59b3c43f6"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:900:2",
+          "fingerprint": "d53390c722983afb"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:900:3",
+          "fingerprint": "24e8d0b8702e538c"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:900:4",
+          "fingerprint": "ea0d543f71311c96"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:900:5",
+          "fingerprint": "b422f67d1f323165"
+        },
+        {
+          "id": "draft:wS0nQ3LRFLM:1320:0",
+          "fingerprint": "8bd41ec90b76f353"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "kotone-sena-offer:kotone:YN9CA0t0X4g",
+      "sourceNoteId": "kotone-sena-offer",
+      "subjectId": "kotone",
+      "section": "idol",
+      "title": "憧れの星南を頼る嬉しさと自力で立ちたい気持ち",
+      "body": "星南への憧れが入学のきっかけだった。支えてもらえること自体は嬉しくても、大事な時期の星南に負担をかけず、自分の力でH.I.F.に出られるだけの実力を身につけたいと考えている。憧れの相手だからこそ、甘えるだけではいたくないことがうかがえる。",
+      "relatedIds": [
+        "sena"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:YN9CA0t0X4g:660:5",
+          "fingerprint": "c07151d9fb7e68ed"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:660:6",
+          "fingerprint": "4d37a6982737799f"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:660:7",
+          "fingerprint": "ef5d782119f193e3"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:660:8",
+          "fingerprint": "87914f90d2578ff9"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:660:9",
+          "fingerprint": "5d9facdd74a855d4"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:720:0",
+          "fingerprint": "1e43d0bcfd29136d"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:720:1",
+          "fingerprint": "e6e5f2294108d753"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:720:2",
+          "fingerprint": "ccbd9e7e1849a282"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:720:3",
+          "fingerprint": "cb7880d62fa9df7e"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:720:4",
+          "fingerprint": "59e28d0e19b23be2"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:720:5",
+          "fingerprint": "db9036e205134b3a"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:780:0",
+          "fingerprint": "fbb1e9746e78327d"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:780:1",
+          "fingerprint": "0698da3baed49e30"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:780:2",
+          "fingerprint": "984a5cad5c8f2469"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:780:3",
+          "fingerprint": "1e0df2be5916225f"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:780:4",
+          "fingerprint": "4ee5fa821e05f120"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:780:5",
+          "fingerprint": "26cbb58d4549893e"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:0",
+          "fingerprint": "d5900e33568773d0"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:1",
+          "fingerprint": "3ee830ad420e6617"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:2",
+          "fingerprint": "bef40cae74f938b5"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:3",
+          "fingerprint": "b63b2ad24b359c47"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:4",
+          "fingerprint": "2c44048333012352"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:5",
+          "fingerprint": "f162a989e64f32a8"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:6",
+          "fingerprint": "85b3804bf6f65bd5"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:7",
+          "fingerprint": "4d5d2188365637fb"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:8",
+          "fingerprint": "51a5197ad757f31d"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:900:0",
+          "fingerprint": "051fc1034c24b0cc"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:900:1",
+          "fingerprint": "986bcec0291eabcb"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:900:2",
+          "fingerprint": "e08cf3af981d1f9a"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:900:3",
+          "fingerprint": "d1d699406df6b7de"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "kotone-sena-offer:sena:YN9CA0t0X4g",
+      "sourceNoteId": "kotone-sena-offer",
+      "subjectId": "sena",
+      "section": "relationships",
+      "title": "ことねの才能に期待し、自ら支援を申し出る",
+      "body": "ことねの潜在能力を高く評価し、優先して時間を割く意思を伝えている。自分への負担を心配することねに対しては、その思い込みを否定して支援を申し出ている。ことねが自分で考えている以上に期待をかけていることが分かる。",
+      "relatedIds": [
+        "kotone"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:YN9CA0t0X4g:660:5",
+          "fingerprint": "c07151d9fb7e68ed"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:660:6",
+          "fingerprint": "4d37a6982737799f"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:660:7",
+          "fingerprint": "ef5d782119f193e3"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:660:8",
+          "fingerprint": "87914f90d2578ff9"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:660:9",
+          "fingerprint": "5d9facdd74a855d4"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:720:0",
+          "fingerprint": "1e43d0bcfd29136d"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:720:1",
+          "fingerprint": "e6e5f2294108d753"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:720:2",
+          "fingerprint": "ccbd9e7e1849a282"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:720:3",
+          "fingerprint": "cb7880d62fa9df7e"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:720:4",
+          "fingerprint": "59e28d0e19b23be2"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:720:5",
+          "fingerprint": "db9036e205134b3a"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:780:0",
+          "fingerprint": "fbb1e9746e78327d"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:780:1",
+          "fingerprint": "0698da3baed49e30"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:780:2",
+          "fingerprint": "984a5cad5c8f2469"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:780:3",
+          "fingerprint": "1e0df2be5916225f"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:780:4",
+          "fingerprint": "4ee5fa821e05f120"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:780:5",
+          "fingerprint": "26cbb58d4549893e"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:0",
+          "fingerprint": "d5900e33568773d0"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:1",
+          "fingerprint": "3ee830ad420e6617"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:2",
+          "fingerprint": "bef40cae74f938b5"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:3",
+          "fingerprint": "b63b2ad24b359c47"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:4",
+          "fingerprint": "2c44048333012352"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:5",
+          "fingerprint": "f162a989e64f32a8"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:6",
+          "fingerprint": "85b3804bf6f65bd5"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:7",
+          "fingerprint": "4d5d2188365637fb"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:840:8",
+          "fingerprint": "51a5197ad757f31d"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:900:0",
+          "fingerprint": "051fc1034c24b0cc"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:900:1",
+          "fingerprint": "986bcec0291eabcb"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:900:2",
+          "fingerprint": "e08cf3af981d1f9a"
+        },
+        {
+          "id": "draft:YN9CA0t0X4g:900:3",
+          "fingerprint": "d1d699406df6b7de"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "ume-rivalry:ume:T5i_EWtQZjM",
+      "sourceNoteId": "ume-rivalry",
+      "subjectId": "ume",
+      "section": "idol",
+      "title": "姉を追う夢から自分で選んだ夢へ",
+      "body": "当初は咲季を追うことが中心だったが、トップアイドルを自分自身の目標にした先にも姉がいたと語る。自分で選んだ道で同じ相手と競える今の方が楽しいと感じており、咲季は目標であり続けながらも、夢そのものは佑芽自身のものになっている。",
+      "relatedIds": [
+        "saki"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:T5i_EWtQZjM:60:7",
+          "fingerprint": "3a08d7c2f88f17d0"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:60:8",
+          "fingerprint": "aa0327d9eed4b38a"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:60:9",
+          "fingerprint": "2c19f2991c6d7d44"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:60:10",
+          "fingerprint": "8118985175392ca4"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:60:11",
+          "fingerprint": "e1910c30daf06dee"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:180:0",
+          "fingerprint": "6a3c33da8c1776c2"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:180:1",
+          "fingerprint": "d38d304212dde2ab"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:180:2",
+          "fingerprint": "1a2047f3db900f12"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:180:3",
+          "fingerprint": "7ccf3b766e3323f2"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:180:4",
+          "fingerprint": "38fbf8a30eac26fc"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:180:5",
+          "fingerprint": "2bc18e37120b7607"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:240:0",
+          "fingerprint": "ad01ce14de1f1b1a"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:240:1",
+          "fingerprint": "2ba4ae1a36cf5375"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:240:2",
+          "fingerprint": "717a1157e593569e"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:240:3",
+          "fingerprint": "2668ba352ed921f9"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:240:4",
+          "fingerprint": "2b09d1f3a9437d8e"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:240:5",
+          "fingerprint": "a61485d1d46e49f4"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:240:7",
+          "fingerprint": "4cffec0d5b346946"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:240:8",
+          "fingerprint": "017cae5bb0d9c322"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "ume-rivalry:saki:T5i_EWtQZjM",
+      "sourceNoteId": "ume-rivalry",
+      "subjectId": "saki",
+      "section": "traits",
+      "title": "妹に追い越されても姉としての意地でついていく",
+      "body": "身体能力では佑芽に追い越されていると認めている。それでも姉としての見栄や意地で歩調を合わせてきたと振り返っており、競争心の強さだけでなく姉であることへの自負が、咲季を支えてきた面がある。",
+      "relatedIds": [
+        "ume"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:T5i_EWtQZjM:60:7",
+          "fingerprint": "3a08d7c2f88f17d0"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:60:8",
+          "fingerprint": "aa0327d9eed4b38a"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:60:9",
+          "fingerprint": "2c19f2991c6d7d44"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:60:10",
+          "fingerprint": "8118985175392ca4"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:60:11",
+          "fingerprint": "e1910c30daf06dee"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:180:0",
+          "fingerprint": "6a3c33da8c1776c2"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:180:1",
+          "fingerprint": "d38d304212dde2ab"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:180:2",
+          "fingerprint": "1a2047f3db900f12"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:180:3",
+          "fingerprint": "7ccf3b766e3323f2"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:180:4",
+          "fingerprint": "38fbf8a30eac26fc"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:180:5",
+          "fingerprint": "2bc18e37120b7607"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:240:0",
+          "fingerprint": "ad01ce14de1f1b1a"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:240:1",
+          "fingerprint": "2ba4ae1a36cf5375"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:240:2",
+          "fingerprint": "717a1157e593569e"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:240:3",
+          "fingerprint": "2668ba352ed921f9"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:240:4",
+          "fingerprint": "2b09d1f3a9437d8e"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:240:5",
+          "fingerprint": "a61485d1d46e49f4"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:240:7",
+          "fingerprint": "4cffec0d5b346946"
+        },
+        {
+          "id": "draft:T5i_EWtQZjM:240:8",
+          "fingerprint": "017cae5bb0d9c322"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "kanae-china-childhood:china:V7axsa6t9rU",
+      "sourceNoteId": "kanae-china-childhood",
+      "subjectId": "china",
+      "section": "relationships",
+      "title": "香名江は家族同然の安心できる存在",
+      "body": "撮影の緊張が和らぐ理由として香名江がそばにいることを挙げ、プロデューサーにも家族同然の存在だと紹介する。物心ついた頃から一緒だったと話しており、仕事上の関係にとどまらず、幼少期から続く安心できる相手として捉えている。",
+      "relatedIds": [
+        "kanae"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:V7axsa6t9rU:120:11",
+          "fingerprint": "35f42123e7494690"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:180:1",
+          "fingerprint": "09e7692e0c677111"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:180:2",
+          "fingerprint": "d59a0a597315853b"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:180:3",
+          "fingerprint": "ab1f0c1fd37a9b3f"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:180:4",
+          "fingerprint": "559b69182cc3965f"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:180:5",
+          "fingerprint": "38200e0b13d2511f"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:180:6",
+          "fingerprint": "10c515b126a62131"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:180:7",
+          "fingerprint": "f83bdcaacb968c2b"
+        },
+        {
+          "id": "draft:V7axsa6t9rU:240:0",
+          "fingerprint": "894670c5bc290124"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "china-kanae-own-wish:china:mi8mQI31Xi0",
+      "sourceNoteId": "china-kanae-own-wish",
+      "subjectId": "china",
+      "section": "relationships",
+      "title": "香名江には自分の意思で夢を選んでほしい",
+      "body": "ダンスの上達や衣装を見たときの様子から、香名江自身にもアイドルへの興味があるのではないかと考える。自分が命じれば従ってくれるからこそ、本人の夢が仕事の一つになってしまうのは避けたいと考え、プロデューサーにきっかけ作りを頼んでいる。",
+      "relatedIds": [
+        "kanae"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:mi8mQI31Xi0:60:0",
+          "fingerprint": "90314caf8f4c3956"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:60:1",
+          "fingerprint": "a3279c0e5727130e"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:60:2",
+          "fingerprint": "2c0eeb6f36ef5dac"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:60:3",
+          "fingerprint": "d7db6e9d45cbf2e2"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:60:4",
+          "fingerprint": "e751f3a603355fad"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:60:5",
+          "fingerprint": "70b1da43699d8550"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:120:0",
+          "fingerprint": "c40d176ecad43fac"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:120:1",
+          "fingerprint": "904411b31683d00e"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:120:4",
+          "fingerprint": "15b8a1a68894c0e9"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:120:5",
+          "fingerprint": "2971dd53c85afe2f"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:0",
+          "fingerprint": "5471149915ad3aab"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:1",
+          "fingerprint": "0dfa01df8b0fdabf"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:2",
+          "fingerprint": "4d6e91fe081333c1"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:3",
+          "fingerprint": "efaa2af03682274e"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:4",
+          "fingerprint": "540a63d1603692cc"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:5",
+          "fingerprint": "1d4fdfcf68763faa"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:6",
+          "fingerprint": "ac08badf8c045398"
+        },
+        {
+          "id": "draft:mi8mQI31Xi0:180:7",
+          "fingerprint": "0a02651fc1b06a80"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "saki-temari-standard:temari:j1BPuDIPDgE",
+      "sourceNoteId": "saki-temari-standard",
+      "subjectId": "temari",
+      "section": "relationships",
+      "title": "咲季の成長を佑芽との比較だけで測らない",
+      "body": "佑芽と比べて成長が止まったと落ち込む咲季に対し、佑芽を基準にすれば誰でも止まって見えると指摘する。咲季が少しずつ成長していることも認めており、相手の実力を比較対象だけで判断しない一面が見える。",
+      "relatedIds": [
+        "saki"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:j1BPuDIPDgE:180:10",
+          "fingerprint": "f4edcd5fdcdd665f"
+        },
+        {
+          "id": "draft:j1BPuDIPDgE:180:11",
+          "fingerprint": "0225258330263790"
+        },
+        {
+          "id": "draft:j1BPuDIPDgE:180:12",
+          "fingerprint": "765b13b0931f4e42"
+        },
+        {
+          "id": "draft:j1BPuDIPDgE:180:13",
+          "fingerprint": "2ec9610f4e332d8a"
+        },
+        {
+          "id": "draft:j1BPuDIPDgE:180:14",
+          "fingerprint": "4cf48e14de844e70"
+        },
+        {
+          "id": "draft:j1BPuDIPDgE:240:2",
+          "fingerprint": "20520c95f858ba3b"
+        },
+        {
+          "id": "draft:j1BPuDIPDgE:240:3",
+          "fingerprint": "6526ba274a6038b2"
+        },
+        {
+          "id": "draft:j1BPuDIPDgE:240:4",
+          "fingerprint": "f138db162b77f0d2"
+        },
+        {
+          "id": "draft:j1BPuDIPDgE:240:5",
+          "fingerprint": "a0687dcc8771a31a"
+        },
+        {
+          "id": "draft:j1BPuDIPDgE:240:6",
+          "fingerprint": "750814ab701c59e1"
+        },
+        {
+          "id": "draft:j1BPuDIPDgE:240:7",
+          "fingerprint": "0c9940d79d1419f7"
+        },
+        {
+          "id": "draft:j1BPuDIPDgE:240:8",
+          "fingerprint": "4ead37c6387ed2b2"
+        },
+        {
+          "id": "draft:j1BPuDIPDgE:240:9",
+          "fingerprint": "784adb5fd754cd35"
+        },
+        {
+          "id": "draft:j1BPuDIPDgE:240:10",
+          "fingerprint": "c6d674f98c81476b"
+        },
+        {
+          "id": "draft:j1BPuDIPDgE:240:11",
+          "fingerprint": "441aedc387279b2d"
+        },
+        {
+          "id": "draft:j1BPuDIPDgE:240:12",
+          "fingerprint": "00515c1eca109854"
+        },
+        {
+          "id": "draft:j1BPuDIPDgE:240:13",
+          "fingerprint": "a6f6016a0325dfdf"
+        },
+        {
+          "id": "draft:j1BPuDIPDgE:240:14",
+          "fingerprint": "914a77d4a599eb79"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "mao-tsubame-dream:mao:dWSYuaOiKxk",
+      "sourceNoteId": "mao-tsubame-dream",
+      "subjectId": "mao",
+      "section": "relationships",
+      "title": "燕の目指すアイドル像を知り、尊重したい",
+      "body": "ユニットの相手をもっと知りたいという思いから、燕にどのようなアイドルになりたいのかを尋ねている。昔憧れたヒーローの話を打ち明けられても笑わず、アイドルとして人の夢を尊重する考えを伝えた。",
+      "relatedIds": [
+        "tsubame"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:dWSYuaOiKxk:600:0",
+          "fingerprint": "cac81dc97c0b366e"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:3",
+          "fingerprint": "9356cabeeb519974"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:5",
+          "fingerprint": "c4fe92665044ca31"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:8",
+          "fingerprint": "6c72bfc311555add"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:10",
+          "fingerprint": "b28f05813ee4dd03"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:8",
+          "fingerprint": "ac5b34fd78d65bd4"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:1",
+          "fingerprint": "06e18fcae667cdee"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:4",
+          "fingerprint": "da44eacd84be511a"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:6",
+          "fingerprint": "109cf896e8c71262"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:7",
+          "fingerprint": "9b71b398fbf5f73d"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "mao-tsubame-dream:tsubame:dWSYuaOiKxk",
+      "sourceNoteId": "mao-tsubame-dream",
+      "subjectId": "tsubame",
+      "section": "idol",
+      "title": "かつて正義のヒーローに憧れていた",
+      "body": "麻央から目指すアイドル像を尋ねられ、急な質問に戸惑いつつも、昔は正義のヒーローに憧れていたと打ち明けている。普段は語りにくい夢を、共同生活を通じて麻央には語っている。",
+      "relatedIds": [
+        "mao"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:dWSYuaOiKxk:600:0",
+          "fingerprint": "cac81dc97c0b366e"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:3",
+          "fingerprint": "9356cabeeb519974"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:5",
+          "fingerprint": "c4fe92665044ca31"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:8",
+          "fingerprint": "6c72bfc311555add"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:10",
+          "fingerprint": "b28f05813ee4dd03"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:540:8",
+          "fingerprint": "ac5b34fd78d65bd4"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:1",
+          "fingerprint": "06e18fcae667cdee"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:4",
+          "fingerprint": "da44eacd84be511a"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:6",
+          "fingerprint": "109cf896e8c71262"
+        },
+        {
+          "id": "draft:dWSYuaOiKxk:600:7",
+          "fingerprint": "9b71b398fbf5f73d"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "tsubame-mao-cooperation-tension:tsubame:9QlWh1X9F0U",
+      "sourceNoteId": "tsubame-mao-cooperation-tension",
+      "subjectId": "tsubame",
+      "section": "relationships",
+      "title": "麻央の実力は信頼していても協働には不安がある",
+      "body": "麻央の実力は認めているが、普段から口論が絶えないため、一緒に舞台に立つことには不安を抱く。相手の能力に対する評価と、日常の相性や連携への評価は別にしている。",
+      "relatedIds": [
+        "mao"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:9QlWh1X9F0U:120:1",
+          "fingerprint": "52dd26243fc67ed2"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:2",
+          "fingerprint": "bc892dec217e8c3b"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:3",
+          "fingerprint": "9ccd7cf79455530a"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:4",
+          "fingerprint": "f4bd960f1ab8d937"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:5",
+          "fingerprint": "58f4b30a390e4522"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:6",
+          "fingerprint": "ce79ad556d2af838"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:7",
+          "fingerprint": "6e820d0cc7ce5218"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:8",
+          "fingerprint": "f097db666611d9d0"
+        },
+        {
+          "id": "draft:9QlWh1X9F0U:120:9",
+          "fingerprint": "9b1af1744e538e88"
+        }
+      ],
+      "basis": "interpretation"
+    }
   ]
 }

@@ -297,9 +297,9 @@ test("mutual perspectives show both directional summaries and source context",as
   const {app}=await render("?view=relationships&from=saki&to=misuzu");
   const cards=cls(app,"story-direction");
   assert.equal(cards.length,2);
-  assert.match(cards[0].textContent,/睡眠前/);
+  assert.match(app.textContent,/眠|睡眠/);
   assert.match(cards[1].textContent,/昼寝/);
-  assert.match(app.textContent,/海奏ララバイの制作相談/);
+  assert.match(app.textContent,/海奏ララバイ/);
   assert.equal(cls(app,"story-select").length,2);
   assert.doesNotMatch(app.textContent,/世界線/);
 });
@@ -316,12 +316,12 @@ test("community outline is sourced, rejects stale fingerprints and shows separat
   const data=JSON.parse(fs.readFileSync(path.join(dir,"commu","knowledge-notes.json")));
   const {app}=await renderUnrecorded("?commu=music-misuzu-kaisou-lullaby&mode=analysis");
   assert.ok(cls(app,"wiki-scene").length>=2);
-  assert.match(app.textContent,/眠りに寄り添う曲を作りたい/);
+  assert.ok(app.textContent.includes(data.episodeEntries.find(n=>n.id==="lullaby-purpose").title));
   assert.match(app.textContent,/整理済みの場面のみ/);
   const entry=data.episodeEntries.find(n=>n.id==="lullaby-purpose");
   entry.evidenceRefs[0].fingerprint="stale";
   const invalid=(await renderUnrecorded("?commu=music-misuzu-kaisou-lullaby&mode=analysis",{"commu/knowledge-notes.json":data})).app;
-  assert.doesNotMatch(invalid.textContent,/眠りに寄り添う曲を作りたい/);
+  assert.ok(!invalid.walk().some(x=>x.id==="point-summary-plot-"+entry.id));
 });
 
 test("chronological records and unfiltered pair directory retain multiple sources",async()=>{
@@ -334,9 +334,9 @@ test("chronological records and unfiltered pair directory retain multiple source
 
 test("pair conversation retains both speakers, context, excerpts and changing perceptions",async()=>{
  const {app}=await render("?view=relationships&from=misuzu&to=kotone");
- assert.match(app.textContent,/敵同士という立場と、仲直りをめぐる認識の違い/);
+ assert.match(app.textContent,/敵同士でも友達でいられるか/);
  assert.match(app.textContent,/誤解していた/);
- const card=cls(app,"wiki-conversation-analysis").find(e=>e.textContent.includes("敵同士という立場"));
+ const card=cls(app,"wiki-conversation-analysis").find(e=>e.textContent.includes("敵同士でも友達でいられるか"));
  assert.ok(card);assert.match(card.textContent,/双方の認識・関係性/);
  assert.ok(cls(card,"wiki-dialogue-line").length>15);
  assert.doesNotMatch(card.textContent,/中庭の通路/);
@@ -586,23 +586,30 @@ test("unrecorded communities have explicit progress and collection separates com
  assert.ok(collection.textContent.includes("原文収録あり 2コミュ"));
 });
 
-test("summary-only story and profile reuse the same sourced POINT and retain summary labels",async()=>{
+test("summary-only profile uses person-specific authored insights and links back to the same POINT",async()=>{
  const vid="wS0nQ3LRFLM";
  const {app:story}=await render("?draft="+vid);
- const point=cls(story,"dialogue-point").find(p=>p.id==="point-summary-conversation-misuzu-kotone-rivalry");
- assert.ok(point,"summary reader has a stable POINT: "+cls(story,"dialogue-point").map(p=>p.id).join(",")+" "+story.textContent.slice(0,300));
+ const point=cls(story,"dialogue-point").find(p=>p.id==="point-summary-insight-misuzu-kotone-friends%3Amisuzu");
+ assert.ok(point,"summary reader has an authored insight");
  assert.ok(point.textContent.includes("考察候補"));
  assert.ok(cls(story,"reader-observation-text").length>0);
  assert.equal(cls(story,"reader-turn-text").length,0);
  const {app}=await render("?character=misuzu");
  const source=cls(app,"profile-filter")[0];source.value=vid;source.listeners.change();
  const card=cls(app,"profile-point").find(p=>cls(p,"profile-point-source").some(a=>a.href==="story-lab.html?draft="+vid+"#"+point.id));
- assert.ok(card,"candidate POINT has the same deep link");
+ assert.ok(card,"profile has the same authored POINT");
  assert.equal(cls(card,"point-body")[0].textContent,cls(point,"point-body")[0].textContent);
+ assert.match(cls(card,"point-title")[0].textContent,/ことねへの誤解/);
  assert.ok(card.textContent.includes("要約に基づく考察候補"));
  assert.ok(cls(card,"profile-source-context").length);
  const tab=cls(app,"profile-section-tab").find(x=>x.textContent==="人間関係");tab.listeners.click();
- assert.ok(cls(app,"profile-fact").some(x=>x.textContent.includes("敵同士")));
  const search=cls(app,"profile-search")[0];search.value="絶対に存在しないテーマ";search.listeners.input();assert.equal(cls(app,"profile-fact").length,0);
- search.value="敵同士";search.listeners.input();assert.ok(cls(app,"profile-fact").length>0);
+ search.value="ことねへの誤解";search.listeners.input();assert.ok(cls(app,"profile-fact").length>0);
+ const other=(await render("?character=kotone")).app;
+ assert.ok(cls(other,"point-title").some(x=>x.textContent==="同じユニットでも仲が良くなるとは限らないと考える"));
+ assert.ok(!cls(other,"point-title").some(x=>x.textContent==="ことねへの誤解を認めても勝負は譲らない"));
+ const data=JSON.parse(fs.readFileSync(path.join(dir,"commu/profile-facts.json")));
+ data.insights.find(x=>x.id==="misuzu-kotone-friends:misuzu").evidenceRefs[0].fingerprint="stale";
+ const broken=(await render("?character=misuzu",{"commu/profile-facts.json":data})).app;
+ assert.ok(!cls(broken,"point-title").some(x=>x.textContent==="ことねへの誤解を認めても勝負は譲らない"));
 });

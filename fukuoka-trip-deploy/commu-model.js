@@ -528,7 +528,7 @@
   }
   // Canonical provisional POINTs: use existing source-bound analysis; never
   // promote a speech summary to original dialogue or a participant to a subject.
-  function candidatePoints(book,ep,people){
+  function candidatePoints(book,ep,people,profileData){
     if(!book)return [];
     const known=byId(people.characters),vid=book.sourceVideoId,items=[],seen=new Set();
     const append=(n,kind,facets=[],claim=null)=>{
@@ -538,22 +538,39 @@
       const key=normalize(n.title)+"|"+normalize(n.summary);
       if(seen.has(key)&&!claim)return;seen.add(key);
       items.push({id:kind+":"+n.id,anchor:"point-summary-"+kind+"-"+encodeURIComponent(n.id),kind,
-        title:n.title,summary:n.summary,body:n.summary,refs,refIds:refs.map(r=>r.id),facets,
+        title:n.title,summary:n.summary,body:kind==="insight"||!facets.length?n.summary:facets.map(f=>known.get(f.characterId)?.name+"： "+f.statement).join("\n"),refs,refIds:refs.map(r=>r.id),facets,
         basis:"candidate",context:n.context,source:n,claim,episode:ep});
     };
+    // Editorial profile insights are rooted in the same exact source rows.
+    // They are not scene summaries, and are valid even if the source is still provisional.
+    const curatedNotes=new Set();
+    for(const n of profileData?.insights||[]){
+      if(!known.has(n.subjectId)||!profileSections.some(s=>s.id===n.section)||
+        !nonempty(n.title)||!nonempty(n.body)||!n.evidenceRefs?.length||
+        !Array.isArray(n.relatedIds)||n.relatedIds.some(x=>!known.has(x)||x===n.subjectId))continue;
+      const refs=n.evidenceRefs.map(ref=>book.rows.find(r=>r.id===ref.id&&r.fingerprint===ref.fingerprint&&reliable(r)));
+      if(!refs.every(Boolean)||!refs.some(r=>rowPeople(r).includes(n.subjectId)))continue;
+      curatedNotes.add(n.sourceNoteId);
+      append({id:n.id,title:n.title,summary:n.body,refs},"insight",[{characterId:n.subjectId,section:n.section,
+        label:n.title,statement:n.body,relatedIds:n.relatedIds,title:n.title,refs}],null);
+    }
     for(const [list,kind] of [[book.conversations||[],"conversation"],[book.notes||[],"character"],[book.article||[],"plot"]]){
       for(const n of list){
         if(n.reviewStatus==="disputed")continue;
         const facets=[];
         const section=kind==="conversation"?"relationships":profileSectionFor(n.topic);
         for(const d of n.directions||[]){
-          if(!known.has(d.subjectId)||!known.has(d.objectId)||!nonempty(d.summary)||!scopedRefs(n,d.evidenceRefs,d.subjectId).length)continue;
-          facets.push({characterId:d.subjectId,section,label:kind==="conversation"?"関係性":profileTopicLabel(n.topic),relatedId:d.objectId,statement:d.summary});
+          const refs=scopedRefs(n,d.evidenceRefs,d.subjectId);
+          if(!known.has(d.subjectId)||!known.has(d.objectId)||!nonempty(d.summary)||!refs.length)continue;
+          facets.push({characterId:d.subjectId,section,label:kind==="conversation"?"関係性":profileTopicLabel(n.topic),relatedId:d.objectId,statement:d.summary,refs});
         }
         const subject=n.subjectId||(n.characterIds?.length===1?n.characterIds[0]:null);
         if(kind!=="plot"&&!facets.length&&known.has(subject)&&n.refs.some(r=>reliable(r)&&rowPeople(r).includes(subject)))
           facets.push({characterId:subject,section,label:profileTopicLabel(n.topic),statement:n.summary});
-        append(n,kind==="character"&&n.topic==="relationship"?"relationship":kind,facets);
+        // Keep the source note for context, but do not duplicate the same subject
+        // after an authored insight has been added.
+        const remaining=curatedNotes.has(n.id)?facets.filter(f=>!items.some(p=>p.kind==="insight"&&p.facets.some(x=>x.characterId===f.characterId)&&p.refs.some(r=>n.refs.some(x=>x.id===r.id)))):facets;
+        append(n,kind==="character"&&n.topic==="relationship"?"relationship":kind,remaining);
       }
     }
     if(ep)for(const c of ep.claims||[]){
@@ -599,20 +616,35 @@
     for(const [vid,book] of lib.books){
       if(recordedVideos.has(vid))continue;
       const ep=episodes.find(e=>e.source.videoId===vid);
-      for(const point of candidatePoints(book,ep,people)){
+      for(const point of candidatePoints(book,ep,people,profileData)){
         const facets=point.facets.filter(f=>f.characterId===id);
         if(!facets.length||!point.refs.every(reliable))continue;
-        const key=normalize(point.title)+"|"+normalize(point.body);
+        // The profile is about this person, never the full multi-person plot.
+        // Use the directly attributed facet(s), then the original POINT as citation.
+        const unique=[...new Map(facets.filter(f=>nonempty(f.statement)).map(f=>[normalize(f.statement),f])).values()];
+        if(!unique.length)continue;
+        const relatedIds=[...new Set(unique.flatMap(f=>f.relatedIds||[f.relatedId]).filter(x=>x&&x!==id))];
+        const refs=[...new Map(unique.flatMap(f=>f.refs||point.refs).map(r=>[r.id,r])).values()];
+        const paragraphs=unique.map(f=>f.statement);
+        const key=paragraphs.map(normalize).join("|");
         const source={episodeId:ep?.id,anchor:point.anchor,title:book.title,videoId:vid,category:book.category,candidate:true};
         const existing=seenPoints.get(key);
         if(existing){
-          if(!existing.pointSources.some(x=>x.videoId===vid&&x.anchor===source.anchor))existing.pointSources.push(source);
+          if(!existing.pointSources.some(x=>x.videoId===vid))existing.pointSources.push(source);
+          for(const ref of refs)if(!existing.refs.some(r=>r.id===ref.id))existing.refs.push(ref);
           continue;
         }
-        const sections=[...new Set(facets.map(f=>f.section))];
-        const article={id:"candidate:"+vid+":"+point.id,kind:"candidate",section:sections[0],sections,title:point.title,
-          paragraphs:[point.body],basis:"candidate",facets,refs:[...point.refs],pointSources:[source],
-          relatedIds:[...new Set(facets.map(f=>f.relatedId).filter(x=>x&&x!==id))]};
+        const sections=[...new Set(unique.map(f=>f.section))];
+        const roster=byId(people.characters);
+        const related=relatedIds.map(x=>roster.get(x)?.name).filter(Boolean);
+        const labels=[...new Set(unique.map(f=>f.label))];
+        const title=point.kind==="insight"?point.title:(related.length&&sections.includes("relationships")?related.join("・")+"との関わり":labels.join("・"));
+        const article={id:"candidate:"+vid+":"+point.id,kind:"candidate",authored:point.kind==="insight",section:sections[0],sections,title,
+          paragraphs,basis:"candidate",facets:unique,refs,pointSources:[source],relatedIds};
+        // A sourced editorial article replaces the redundant short observations,
+        // only when the same person and source evidence are covered.
+        const authored=articles.find(a=>a.authored&&refs.every(r=>a.refs.some(x=>x.id===r.id)));
+        if(authored&&!article.authored)continue;
         seenPoints.set(key,article);articles.push(article);
       }
     }
@@ -628,7 +660,7 @@
       if(videoIds.length&&videoIds.every(v=>covered.has(v))){reference.push(fact);continue;}
       const remaining=fact.refs.filter(r=>!covered.has(r.videoId));
       const sources=[...new Set(remaining.map(r=>r.videoId).filter(Boolean))].sort();
-      const key=fact.section+"|"+sources.join(",")+"|"+(fact.manualSource||"");
+      const key=fact.section+"|"+sources.join(",")+"|"+(fact.manualSource||"")+"|"+fact.label+"|"+[...fact.relatedIds].sort().join(",");
       let group=groups.get(key);
       if(!group){
         const title=sources.map(v=>lib.books.get(v)?.title||remaining.find(r=>r.videoId===v)?.title||"コミュ").join(" / ")||fact.manualSource||"関連記録";

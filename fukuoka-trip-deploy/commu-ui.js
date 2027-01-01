@@ -28,7 +28,7 @@
   }
   const eligible=v=>v.commuEligible===true||(v.commuEligible==null&&catalog?.categories.some(c=>c.id===v.category)&&!v.possibleClip&&!/切り抜き|shorts|ショート|パロディ|名場面|反応集|ホーム会話/i.test(v.title??"")&&(v.durationSeconds==null||v.durationSeconds>=90)&&v.availability==="public");
   const link=(label,url,css="commu-link",external=false)=>{const a=$("a",css,label);a.href=url;if(external){a.target="_blank";a.rel="noopener noreferrer";}return a;};
-  const fetchJSON=async path=>{const r=await fetch(path+"?v=39",{cache:"no-cache"});if(!r.ok)throw Error("HTTP "+r.status+" – "+path);return r.json();};
+  const fetchJSON=async path=>{const r=await fetch(path+"?v=40",{cache:"no-cache"});if(!r.ok)throw Error("HTTP "+r.status+" – "+path);return r.json();};
   const para=(text,cls="")=>$("p",cls,text);
   const tags=items=>add($("div","commu-tags"),...items.map(t=>$("span","commu-tag",t)));
   const note=text=>para(text,"commu-note");
@@ -247,7 +247,7 @@
   }
   // Common scene-first reader for manually organized and automatic sources.
   function readerAnnotations(book,ep){
-    return M.candidatePoints(book,ep,people);
+    return M.candidatePoints(book,ep,people,profileData);
   }
   function readerPeople(ids,relationship){
     const known=[...new Set(ids.filter(id=>personMap.has(id)))];
@@ -261,10 +261,10 @@
     const range=M.time(refs[0].startSec)+" – "+M.time(refs.at(-1).endSec);
     const chips=n.facets.map(f=>add(tint(link("",M.characterUrl(f.characterId),"point-facet"),f.characterId),$("strong","",name(f.characterId)),
       $("span","",M.profileSections.find(s=>s.id===f.section)?.label+" / "+f.label)));
-    const labels={plot:"場面整理・要約",conversation:"考察候補",relationship:"関係性・考察候補",character:"人物考察候補",claim:"考察候補"};
+    const labels={insight:"人物考察候補",plot:"場面整理・要約",conversation:"考察候補",relationship:"関係性・考察候補",character:"人物考察候補",claim:"考察候補"};
     const box=Object.assign($("article","dialogue-point reader-analysis reader-"+n.kind+(n.kind==="plot"?" wiki-scene":"")+(n.claim?" commu-claim"+(n.claim.kind==="inference"?" inference":""):"")),{id:n.anchor});
-    return add(box,add($("div","point-heading"),$("span","point-label","POINT"),$("span","point-basis",labels[n.kind]||"考察候補")),
-      $("h3","point-title",n.title),chips.length?add($("div","point-facets"),...chips):null,para(n.body,"point-body"),
+    return add(box,add($("div","point-heading"),$("span","point-label",n.facets.length?"POINT":"場面メモ"),$("span","point-basis",n.facets.length?(labels[n.kind]||"考察候補"):"場面整理・要約")),
+      $("h3","point-title",n.title),chips.length?add($("div","point-facets"),...chips):null,...n.body.split("\n").map(t=>para(t,"point-body")),
       add($("div","point-sources"),$("span","point-source-label","根拠（要約）"),
         link(range,available.length?"#"+own.get(available[0].id).anchor:rowUrl(refs[0]),"point-range"),$("span","point-source-count",refs.length+"件")),
       add($("details","point-detail"),$("summary","","根拠へ移動"),add($("div","reader-ref-list"),...refs.map(r=>link(M.time(r.startSec),own.has(r.id)?"#"+own.get(r.id).anchor:rowUrl(r),"reader-ref")))),
@@ -742,16 +742,16 @@
   }
   function profileArticleCard(f,id){
     const point=f.kind!=="reference",candidate=f.kind!=="point",related=f.relatedIds.filter(x=>personMap.has(x));
-    const tags=f.facets.map(x=>add($("span","point-facet"),$("strong","",M.profileSections.find(s=>s.id===x.section)?.label||""),$("span","",x.label)));
+    const tags=f.facets.map(x=>add($("span","point-facet"),$("strong","",M.profileSections.find(s=>s.id===x.section)?.label||""),$("span","",x.label===f.title?"":x.label)));
     const sourceLinks=point?f.pointSources.map(p=>link(p.title+" · 根拠POINTへ ›",(p.episodeId?M.detailUrl(p.episodeId):draftUrl(p.videoId))+"#"+p.anchor,"profile-point-source profile-source")):[profileSourceLinks(f)];
     const sourceTitles=[...new Set(f.refs.map(r=>library.books.get(r.videoId)?.title||r.title).filter(Boolean))];
     const sourceCategories=[...new Set(f.refs.map(r=>library.books.get(r.videoId)?.category).filter(Boolean))];
     const sourceContext=sourceTitles.length?add($("div","profile-source-context"),...sourceCategories.map(c=>$("span","profile-source-kind",categoryName(c))),$("span","profile-source-title",sourceTitles.join(" / "))):null;
     return add(tint($("article","profile-fact profile-article"+(point?" profile-point":" profile-reference")),id),
-      sourceContext,add($("div","point-heading"),$("span","point-label","POINT"),$("span","point-basis",candidate?"要約に基づく考察候補":(f.basis==="interpretation"?"考察":f.basis==="observed"?"描写から分かること":"発言から分かること"))),
+      add($("div","point-heading"),$("span","point-label","POINT"),$("span","point-basis",candidate?"要約に基づく考察候補":(f.basis==="interpretation"?"考察":f.basis==="observed"?"描写から分かること":"発言から分かること"))),
       $("h3","point-title",f.title),add($("div","point-facets"),...tags),
       add($("div","profile-fact-main"),...f.paragraphs.map(t=>para(t,"point-body"))),
-      add($("div","point-sources profile-article-sources"),$("span","point-source-label","出典"),...sourceLinks),
+      sourceContext,add($("div","point-sources profile-article-sources"),$("span","point-source-label","出典"),...sourceLinks),
       related.length?add($("div","profile-related"),...related.map(other=>personChip(other)),f.sections.includes("relationships")&&related.length===1?
           link("関係性を見る",viewUrl("relationships")+"&from="+id+"&to="+related[0],"profile-pair-link"):null):null);
   }
@@ -1069,7 +1069,7 @@
     personMap=M.byId(people.characters);episodeMap=M.byId(episodes);catalogMap=M.byId(catalog.episodes);
 
     const [index,analysis,corrections,releases,profiles]=await Promise.all([optionalJSON("commu/knowledge-index.json"),optionalJSON("commu/knowledge-notes.json"),optionalJSON("commu/identity-corrections.json"),optionalJSON("commu/release-dates.json"),optionalJSON("commu/profile-facts.json")]);
-    profileData={entries:[...(profiles?.entries||[]),...(analysis?.profileEntries||[]).filter(e=>e.basis!=="user_reported")]};
+    profileData={entries:[...(profiles?.entries||[]),...(analysis?.profileEntries||[]).filter(e=>e.basis!=="user_reported")],insights:[...(profiles?.insights||[]),...(analysis?.profileInsights||[])]};
     identityRules=[...(corrections?.rules||[]),...(corrections?.holds||[]).map(r=>({...r,hold:true}))];
     library=M.organize(catalog,people,index,analysis,draftRows(),new Set(inventoryRows().map(v=>v.videoId)),identityRules,releases?.videos||{},episodes);
     await route();
