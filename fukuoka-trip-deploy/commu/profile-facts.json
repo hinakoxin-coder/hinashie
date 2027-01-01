@@ -5260,6 +5260,52 @@
         }
       ],
       "basis": "interpretation"
+    },
+    {
+      "id": "hiro-hyper-slash:hiro",
+      "sourceNoteId": "hiro-manga",
+      "subjectId": "hiro",
+      "section": "traits",
+      "title": "「ハイパー広スラッシュ」――少年漫画から生まれた必殺技",
+      "body": "リーリヤに借りた少年漫画を初めて読み、主人公がピンチに陥る展開を楽しそうだと感じている。広は自分もオリジナルの必殺技で困難を乗り越えてみたいと考え、実際に技の名前を叫んで練習する。その名前が「ハイパー広スラッシュ」。困難そのものへの興味を、漫画の主人公になぞらえた遊び心のある行動に結び付けている一面がうかがえる。",
+      "relatedIds": [
+        "lilja",
+        "china"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "draft:VtWUgrCPi68:60:9",
+          "fingerprint": "7b32822319e4bd55"
+        },
+        {
+          "id": "draft:VtWUgrCPi68:120:4",
+          "fingerprint": "76f710b9740b643b"
+        },
+        {
+          "id": "draft:VtWUgrCPi68:120:6",
+          "fingerprint": "58564773aade90de"
+        },
+        {
+          "id": "draft:VtWUgrCPi68:120:8",
+          "fingerprint": "faa7a3e45d234166"
+        },
+        {
+          "id": "draft:VtWUgrCPi68:120:9",
+          "fingerprint": "ff531cfea1b4e7d3"
+        }
+      ],
+      "basis": "interpretation",
+      "notableTerms": [
+        {
+          "text": "ハイパー広スラッシュ",
+          "kind": "独自の必殺技名",
+          "basis": "user_reported",
+          "evidenceRef": {
+            "id": "draft:VtWUgrCPi68:60:9",
+            "fingerprint": "7b32822319e4bd55"
+          }
+        }
+      ]
     }
   ]
 }

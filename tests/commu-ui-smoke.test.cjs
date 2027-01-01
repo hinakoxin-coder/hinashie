@@ -702,3 +702,16 @@ test("opening an older private link does not overwrite newer access to all recor
  const plain=(await render(q,fixture,{storage})).app;
  assert.equal(cls(plain,"reader-turn-text").length,113);
 });
+
+test("memorable user-supplied technique name is searchable in Hiro profile and linked to its original scene",async()=>{
+ const {app}=await render("?character=hiro");
+ const search=cls(app,"profile-search")[0];search.value="ハイパー広スラッシュ";search.listeners.input();
+ const matching=cls(app,"profile-point").filter(p=>p.textContent.includes("ハイパー広スラッシュ"));
+ assert.equal(matching.length,1);
+ assert.match(matching[0].textContent,/少年漫画/);
+ assert.match(matching[0].textContent,/利用者提供・要旨にも記録/);
+ assert.ok(cls(matching[0],"profile-source").some(a=>a.href==="story-lab.html?draft=VtWUgrCPi68#line-110"));
+ assert.ok(cls(matching[0],"profile-point-source").some(a=>a.href.includes("point-summary-insight-hiro-hyper-slash")));
+ const evidence=(await render("?view=knowledge&q="+encodeURIComponent("ハイパー広スラッシュ"))).app;
+ assert.ok(evidence.textContent.includes("みんなも読んでみてっ"));
+});

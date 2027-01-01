@@ -156,3 +156,13 @@ test("input queue distinguishes whole recorded source from accuracy confirmation
  assert.equal(M.inputState(entry({complete:false,total:null,available:1,sealed:1})),"partial");
  assert.equal(M.inputState(entry({complete:false,total:null,available:0,sealed:0})),"summary");
 });
+
+test("notable terms must match the actual source reference and speaker, never invent a quote",()=>{
+ const ref={id:"draft:VtWUgrCPi68:60:9",fingerprint:"7b32822319e4bd55",speakerId:"hiro",speakerBasis:"screen_label",wordingBasis:"screen_audio_agree",ambiguity:"low",verification:"candidate",text:"ハイパー広スラッシュという必殺技名を告げる",phrase:""};
+ const term={text:"ハイパー広スラッシュ",kind:"必殺技名",basis:"user_reported",evidenceRef:{id:ref.id,fingerprint:ref.fingerprint}};
+ assert.equal(M.notableTerms([term],[ref],"hiro").length,1);
+ assert.equal(M.notableTerms([term],[ref],"china").length,0);
+ assert.equal(M.notableTerms([{...term,basis:"screen_candidate"}],[ref],"hiro").length,0);
+ assert.equal(M.notableTerms([{...term,text:"存在しない技"}],[ref],"hiro").length,0);
+ assert.equal(M.notableTerms([{...term,evidenceRef:{id:ref.id,fingerprint:"old"}}],[ref],"hiro").length,0);
+});

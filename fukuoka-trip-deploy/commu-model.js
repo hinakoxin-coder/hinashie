@@ -573,6 +573,21 @@
     }
     return out;
   }
+  // A memorable expression is a source-bound search term, not a new quote.
+  // In particular, a user-supplied word in a summary is not verified dialogue.
+  function notableTerms(items,refs,subjectId){
+    const seen=new Set();
+    return (Array.isArray(items)?items:[]).flatMap(t=>{
+      if(!nonempty(t?.text)||Array.from(t.text).length>64||!nonempty(t.kind)||!["screen_candidate","summary_term","user_reported"].includes(t.basis))return [];
+      const r=refs.find(r=>r.id===t.evidenceRef?.id&&r.fingerprint===t.evidenceRef?.fingerprint&&reliable(r)&&(!subjectId||r.speakerId===subjectId));
+      if(!r||!r.speakerId)return [];
+      if(t.basis==="screen_candidate"){
+        if(r.speakerBasis!=="screen_label"||!["screen_only","screen_audio_agree"].includes(r.wordingBasis)||!r.phrase||!normalize(r.phrase).includes(normalize(t.text)))return [];
+      }else if(!normalize(r.text).includes(normalize(t.text)))return [];
+      const key=normalize(t.text)+"|"+r.id;if(seen.has(key))return [];seen.add(key);
+      return [{...t,ref:r,subjectId:r.speakerId}];
+    });
+  }
   // Canonical provisional POINTs: use existing source-bound analysis; never
   // promote a speech summary to original dialogue or a participant to a subject.
   function candidatePoints(book,ep,people,profileData){
@@ -586,7 +601,7 @@
       if(seen.has(key)&&!claim)return;seen.add(key);
       items.push({id:kind+":"+n.id,anchor:"point-summary-"+kind+"-"+encodeURIComponent(n.id),kind,
         title:n.title,summary:n.summary,body:kind==="insight"||!facets.length?n.summary:facets.map(f=>known.get(f.characterId)?.name+"： "+f.statement).join("\n"),refs,refIds:refs.map(r=>r.id),facets,
-        basis:"candidate",context:n.context,source:n,claim,episode:ep});
+        basis:"candidate",context:n.context,source:n,claim,episode:ep,notableTerms:n.notableTerms||[]});
     };
     // Editorial profile insights are rooted in the same exact source rows.
     // They are not scene summaries, and are valid even if the source is still provisional.
@@ -596,7 +611,7 @@
         !Array.isArray(n.relatedIds)||n.relatedIds.some(x=>!known.has(x)||x===n.subjectId))continue;
       const refs=n.evidenceRefs.map(ref=>book.rows.find(r=>r.id===ref.id&&r.fingerprint===ref.fingerprint&&reliable(r)));
       if(!refs.every(Boolean)||!refs.some(r=>rowPeople(r).includes(n.subjectId)))continue;
-      append({id:n.id,title:n.title,summary:n.body,refs,sourceNoteId:n.sourceNoteId},"insight",[{characterId:n.subjectId,section:n.section,
+      append({id:n.id,title:n.title,summary:n.body,refs,sourceNoteId:n.sourceNoteId,notableTerms:notableTerms(n.notableTerms,refs,n.subjectId)},"insight",[{characterId:n.subjectId,section:n.section,
         label:n.title,statement:n.body,relatedIds:n.relatedIds,title:n.title,refs}],null);
     }
     for(const [list,kind] of [[book.conversations||[],"conversation"],[book.notes||[],"character"],[book.article||[],"plot"]]){
@@ -700,7 +715,7 @@
         const sections=[...new Set(facets.map(f=>f.section))];
         const article={id:"article:"+ep.id+":"+rec.id+":"+point.id,kind:"point",section:sections[0],sections,
           title:point.title,paragraphs:[point.body],basis:point.basis,facets:[...facets],refs:[...point.refs],pointSources:[source],
-          relatedIds:[...new Set(point.facets.map(f=>f.characterId).filter(x=>x!==id))]};
+          relatedIds:[...new Set(point.facets.map(f=>f.characterId).filter(x=>x!==id))],notableTerms:notableTerms(point.notableTerms,point.refs,id)};
         seenPoints.set(key,article);articles.push(article);
       }
     }
@@ -724,12 +739,13 @@
         if(existing){
           if(!existing.pointSources.some(x=>x.videoId===vid))existing.pointSources.push(source);
           for(const ref of refs)if(!existing.refs.some(r=>r.id===ref.id))existing.refs.push(ref);
+          for(const t of point.notableTerms||[])if(t.subjectId===id&&!(existing.notableTerms||[]).some(x=>x.text===t.text&&x.ref.id===t.ref.id))(existing.notableTerms??=[]).push(t);
           continue;
         }
         const sections=[...new Set(unique.map(f=>f.section))];
         const title=profileHeading([...unique.map(f=>f.title),point.title],paragraphs);
         const article={id:"candidate:"+vid+":"+point.id,kind:"candidate",authored:point.kind==="insight",section:sections[0],sections,title,
-          paragraphs,basis:"candidate",facets:unique,refs,pointSources:[source],relatedIds};
+          paragraphs,basis:"candidate",facets:unique,refs,pointSources:[source],relatedIds,notableTerms:(point.notableTerms||[]).filter(t=>t.subjectId===id)};
         // A sourced editorial article replaces the redundant short observations,
         // only when the same person and source evidence are covered.
         const authored=articles.find(a=>a.authored&&refs.every(r=>a.refs.some(x=>x.id===r.id)));
@@ -845,5 +861,5 @@
     }
     return [...forms.values()].sort((a,b)=>a.from.localeCompare(b.from)||a.to.localeCompare(b.to)||a.form.localeCompare(b.form));
   }
-  return Object.freeze({sourceParts,sourcePartLabel,recordingPartOptions,recordingList,partProgress,recordingRows,recordingPoints,commuOwner,commuBrowseEntries,affectionStep,affectionSlots,inputState,profileSections,profileFacts,profileArticles,candidatePoints,chronology,chronological,conversationRows,readerSections,correctObservation,pairDirectory,pairPerspective,addressEntries,world,worldLabel,chapterOrder,isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
+  return Object.freeze({sourceParts,sourcePartLabel,recordingPartOptions,recordingList,partProgress,recordingRows,recordingPoints,commuOwner,commuBrowseEntries,affectionStep,affectionSlots,inputState,profileSections,profileFacts,profileArticles,candidatePoints,notableTerms,chronology,chronological,conversationRows,readerSections,correctObservation,pairDirectory,pairPerspective,addressEntries,world,worldLabel,chapterOrder,isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
 });
