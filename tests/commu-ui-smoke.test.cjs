@@ -666,3 +666,19 @@ test("summary chapters filter only confirmed ranges and keep the unknown compila
  cls(app,"reader-part-tab").find(x=>x.textContent==="全話").listeners.click();
  assert.equal(cls(app,"reader-turn").length,total);
 });
+
+test("affection shows all four shared step slots and separates absent videos from release status",async()=>{
+ const {app}=await render("?view=episodes&category=idol&owner=kanae&kind=affection");
+ assert.equal(cls(app,"browse-step").filter(x=>x.id?.startsWith("affection-step-")).length,4);
+ assert.ok(app.textContent.includes("動画未登録（公開状況は未判定）"));
+ const step1=cls(app,"browse-step").find(x=>x.id==="affection-step-1");
+ assert.ok(step1.textContent.includes("1～10話まとめ"));
+});
+test("next Drive candidates omit all recorded Lullaby and retain separate video-processing rates",async()=>{
+ const {app}=await render("?view=collection");
+ assert.ok(app.textContent.includes("親愛度コミュのSTEP別進捗"));
+ assert.ok(cls(app,"affection-matrix-row").length>=15);
+ assert.ok(cls(app,"input-task").length>0);
+ assert.ok(!cls(app,"input-task").some(x=>x.walk().some(a=>a.href?.includes("-RXnJy-lTLQ"))));
+ assert.ok(cls(app,"source-analysis-progress").length>0);
+});

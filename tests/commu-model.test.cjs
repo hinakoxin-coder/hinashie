@@ -136,3 +136,23 @@ test("candidate POINT consolidation preserves a new claim sharing the same sourc
  assert.ok(results[0].aliases.includes("point-summary-conversation-duplicate"));
  assert.ok(results.some(p=>p.title==="distinct"));
 });
+
+test("standard affection steps recognise exact and contained chapter ranges without guessing prologue",()=>{
+ const step=title=>M.affectionStep({category:"affection",title});
+ assert.equal(step("氷渡香名江 親愛度コミュ 1～10話まとめ"),1);
+ assert.equal(step("秦谷美鈴 親愛度コミュ11～20話まとめ"),2);
+ assert.equal(step("紫雲清夏 親愛度コミュ21～27話まとめ"),3);
+ assert.equal(step("親愛度コミュ28～37話まとめ【STEP4】"),4);
+ assert.equal(step("親愛度コミュ16～20話まとめ"),2);
+ assert.equal(step("エピソード０ １～５話まとめ"),null);
+ assert.equal(step("親愛度コミュ 1～37話まとめ"),null);
+ assert.equal(M.affectionSlots([],"rinwa").length,4);
+ assert.ok(M.affectionSlots([],"rinwa").every(s=>s.state==="unregistered"));
+});
+test("input queue distinguishes whole recorded source from accuracy confirmation",()=>{
+ const entry=progress=>({progress,processed:true,readable:true});
+ assert.equal(M.inputState(entry({complete:false,total:3,available:3,sealed:3})),"recorded");
+ assert.equal(M.inputState(entry({complete:false,total:3,available:1,sealed:1})),"partial");
+ assert.equal(M.inputState(entry({complete:false,total:null,available:1,sealed:1})),"partial");
+ assert.equal(M.inputState(entry({complete:false,total:null,available:0,sealed:0})),"summary");
+});

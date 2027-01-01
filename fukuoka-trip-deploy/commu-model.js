@@ -453,14 +453,41 @@
     }
     return title.replace(/【学マス】|【アイドルマスター】|【初星コミュ】/g,"").replace(ownerName||"\u0000","").trim()||title;
   }
+  const affectionSteps=[{step:1,first:1,last:10},{step:2,first:11,last:20},{step:3,first:21,last:27},{step:4,first:28,last:37}];
+  function affectionStep(v){
+    if(v.category!=="affection"||/エピソード\s*0/.test(String(v.title||"").normalize("NFKC")))return null;
+    const raw=String(v.title||"").normalize("NFKC");
+    const explicit=Number(raw.match(/STEP\s*([1-4])\b/i)?.[1]||v.book?.chronology?.step||0);
+    if(affectionSteps.some(s=>s.step===explicit))return explicit;
+    const m=raw.match(/(?:第\s*)?(\d+)\s*[〜～~–-]\s*(?:第\s*)?(\d+)\s*話/);
+    const one=raw.match(/第\s*(\d+)\s*話/);
+    const lo=Number(m?.[1]||one?.[1]),hi=Number(m?.[2]||one?.[1]);
+    return affectionSteps.find(s=>lo<=hi&&lo>=s.first&&hi<=s.last)?.step||null;
+  }
+  function inputState(v){
+    const p=v.progress;
+    if(p.complete)return "complete";
+    if(p.total!==null&&p.available===p.total&&p.sealed===p.total)return "recorded";
+    if(p.available||p.sealed)return "partial";
+    return v.processed||v.readable?"summary":"missing";
+  }
+  function affectionSlots(records,owner){
+    return affectionSteps.map(({step,first,last})=>{
+      const items=records.filter(v=>v.category==="affection"&&v.ownerId===owner&&!v.prologue&&v.step===step);
+      const states=items.map(inputState);
+      const state=!items.length?"unregistered":states.every(x=>["complete","recorded"].includes(x))?"recorded":states.some(x=>["complete","recorded","partial"].includes(x))?"partial":states.some(x=>x==="summary")?"summary":"missing";
+      return {step,first,last,items,state};
+    });
+  }
   function commuBrowseEntries(lib,people,inventory,drafts=[]){
     const map=new Map(),draftMap=new Map(drafts.map(d=>[d.videoId,d])),all=byId(people.characters);
     for(const v of inventory||[])if(categories.has(v.category)&&v.videoId)map.set(v.videoId,{...v});
     for(const b of lib.books.values())if(!map.has(b.sourceVideoId))map.set(b.sourceVideoId,{videoId:b.sourceVideoId,title:draftMap.get(b.sourceVideoId)?.title||b.title,category:b.category,durationSeconds:b.durationSeconds,ownerId:b.ownerId});
     return [...map.values()].map(v=>{
       const book=lib.books.get(v.videoId),draft=draftMap.get(v.videoId),source={...v,ownerId:v.ownerId||book?.ownerId,title:v.title||draft?.title||book?.title};
-      const ownerId=commuOwner(source,people),raw=String(source.title||"").normalize("NFKC"),step=source.category==="affection"?Number(raw.match(/STEP\s*([1-4])\b/i)?.[1]||book?.chronology?.step||0):0;
-      return {...source,ownerId,book,step:step||null,prologue:source.category==="affection"&&/エピソード\s*0/.test(raw),
+      const ownerId=commuOwner(source,people),raw=String(source.title||"").normalize("NFKC"),step=affectionStep({...source,book});
+      const duration=source.durationSeconds||draft?.durationSeconds||book?.durationSeconds||0,processedSeconds=Math.min(duration,Math.max(0,draft?.processedSeconds||0));
+      return {...source,sourceTitle:source.title,ownerId,book,step:step||null,analysis:{duration,processedSeconds,percent:duration?Math.floor(processedSeconds*100/duration):null,gapCount:draft?.gapCount||0},prologue:source.category==="affection"&&/エピソード\s*0/.test(raw),
         progress:book?.partProgress||partProgress(source,null),title:browseTitle(source,all.get(ownerId)?.name),cast:book?.cast||[],readable:!!(book?.rows.length||book?.manual),processed:!!(book?.rows.length||draft?.processedSeconds)};
     });
   }
@@ -818,5 +845,5 @@
     }
     return [...forms.values()].sort((a,b)=>a.from.localeCompare(b.from)||a.to.localeCompare(b.to)||a.form.localeCompare(b.form));
   }
-  return Object.freeze({sourceParts,sourcePartLabel,recordingPartOptions,recordingList,partProgress,recordingRows,recordingPoints,commuOwner,commuBrowseEntries,profileSections,profileFacts,profileArticles,candidatePoints,chronology,chronological,conversationRows,readerSections,correctObservation,pairDirectory,pairPerspective,addressEntries,world,worldLabel,chapterOrder,isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
+  return Object.freeze({sourceParts,sourcePartLabel,recordingPartOptions,recordingList,partProgress,recordingRows,recordingPoints,commuOwner,commuBrowseEntries,affectionStep,affectionSlots,inputState,profileSections,profileFacts,profileArticles,candidatePoints,chronology,chronological,conversationRows,readerSections,correctObservation,pairDirectory,pairPerspective,addressEntries,world,worldLabel,chapterOrder,isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
 });

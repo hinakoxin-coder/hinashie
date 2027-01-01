@@ -672,13 +672,64 @@
     return link("‹ "+(personal&&v?.ownerId?name(v.ownerId)+"の"+categoryName(category):personal?"アイドルコミュ":categoryName(category)),
       personal?browseUrl("idol",v?.ownerId,category):browseUrl(category),"profile-back");
   }
+  const inputLabels={complete:"完成",recorded:"全話セリフ収録・精度確認待ち",partial:"セリフ収録途中",summary:"要約あり・原文なし",missing:"未解析",unregistered:"動画未登録"};
+  function inputBadge(state){return badge(inputLabels[state]||"未登録",["complete","recorded"].includes(state)?"":"partial");}
+  function analysisProgress(v){
+    const a=v.analysis;if(!a||a.percent===null)return note("動画処理率：不明");
+    return add($("div","source-analysis-progress"),meta($("span","","AI要約用の動画処理"),$("strong","",a.percent+"%")),
+      Object.assign($("progress"),{max:100,value:a.percent}),note(M.time(a.processedSeconds)+" / "+M.time(a.duration)+(a.gapCount?" · 要確認 "+a.gapCount+"区間":"")));
+  }
+  function slotRow(slot,owner){
+    const label=slot.state==="recorded"?"登録動画の原文収録済":inputLabels[slot.state];
+    const a=link("",browseUrl("idol",owner,"affection")+"#affection-step-"+slot.step,"step-status "+slot.state);
+    return add(a,$("strong","","STEP "+slot.step),$("small","","第"+slot.first+"〜"+slot.last+"話"),$("span","step-status-label",label),$("small","",slot.items.length?slot.items.length+"本登録":"公開状況は未判定"));
+  }
+  function stepStrip(records,owner){
+    return add($("div","affection-step-strip"),...M.affectionSlots(records,owner).map(s=>slotRow(s,owner)));
+  }
+  function inputDashboard(records){
+    const states=records.map(v=>M.inputState(v));
+    const count=(...wanted)=>states.filter(x=>wanted.includes(x)).length;
+    const missing=records.filter(v=>["partial","summary","missing"].includes(M.inputState(v)));
+    const rank=v=>M.inputState(v)==="partial"?(v.progress.total!==null?0:3):M.inputState(v)==="summary"?1:2;
+    missing.sort((a,b)=>rank(a)-rank(b)||(a.ownerId||"").localeCompare(b.ownerId||"")||(a.step||99)-(b.step||99)||String(a.title).localeCompare(String(b.title),"ja"));
+    const panel=$("div","commu-panel input-dashboard"),list=$("div","input-task-list"),counter=$("div","commu-result-bar");
+    const search=$("input","commu-search");search.type="search";search.placeholder="コミュ名・アイドル名で検索";search.setAttribute("aria-label","次の動画を検索");
+    const select=$("select","input-dashboard-select");select.setAttribute("aria-label","コミュの種類");
+    add(select,Object.assign($("option","","すべての種類"),{value:""}),...catalog.categories.map(c=>Object.assign($("option","",c.label),{value:c.id})));
+    const more=$("button","commu-source-link commu-more","さらに表示");more.type="button";let limit=15;
+    const paint=()=>{
+      const q=M.normalize(search.value),hits=missing.filter(v=>(!select.value||v.category===select.value)&&(!q||[v.sourceTitle,v.title,v.ownerId?name(v.ownerId):""].some(x=>M.normalize(x).includes(q))));
+      counter.textContent=hits.length+"本の候補";
+      list.replaceChildren(...hits.slice(0,limit).map(v=>{
+        const state=M.inputState(v),p=v.progress;
+        const remaining=p.total!==null?p.parts.filter(x=>!x.available).map(x=>x.label).join("・"):"";
+        const action=state==="partial"?remaining?"次に必要："+remaining:"収録済み以外の話数を確認（再投入不要）":"次に必要：原文用の動画";
+        const item=recordedItem(v.videoId),href=item?M.detailUrl(item.id):draftUrl(v.videoId);
+        return add($("article","input-task"),add($("div","input-task-content"),meta(badge(categoryName(v.category)),inputBadge(state),v.step?badge("STEP "+v.step):null),
+          $("h3","",v.sourceTitle||v.title),$("strong","input-next",action),episodeProgress(p,v.book?.id,null,true),analysisProgress(v)),
+          add($("div","input-task-actions"),/^[A-Za-z0-9_-]{11}$/.test(v.videoId)?link("元動画を開く ↗",M.videoUrl(v.videoId),"commu-source-link",true):null,link("コミュを見る",href,"commu-source-link")));
+      }),...(!hits.length?[empty("該当する未収録動画はありません。")]:[]));more.hidden=hits.length<=limit;
+    };
+    for(const [el,event] of [[search,"input"],[select,"change"]])el.addEventListener(event,()=>{limit=15;paint();});
+    more.addEventListener("click",()=>{limit+=15;paint();});
+    const stats=add($("div","input-status-grid"),...[
+      ["complete","完成",count("complete")],["recorded","全話原文収録",count("recorded")],["partial","原文収録途中",count("partial")],["summary","要約のみ",count("summary")],["missing","未解析",count("missing")]
+    ].map(([id,label,n])=>add($("div","input-stat "+id),$("strong","",String(n)),$("span","",label))));
+    add(panel,stats,note("登録済み元動画単位。全話原文収録済みは再投入候補から除外します。収録率と動画処理率は別指標です。"),
+      $("h3","","次にDriveへ入れる動画候補"),note("サイトの収録状況から算出。Driveに既にあるかどうかはこの一覧では判定しません。"),
+      add($("div","input-dashboard-controls"),search,select),counter,list,more);paint();
+    const idols=people.characters.filter(p=>!["producer","shuka","yu"].includes(p.id)||records.some(v=>v.ownerId===p.id&&v.category==="affection"));
+    const matrix=add($("div","commu-panel affection-matrix"),note("STEP1〜4の共通枠。動画未登録は未実装・未公開と同義ではありません。"),
+      ...idols.map(p=>add(tint($("article","affection-matrix-row"),p.id),add(link("",browseUrl("idol",p.id,"affection"),"affection-matrix-person"),charIcon(p.id),$("strong","",p.name)),stepStrip(records,p.id))));
+    return [add($("nav","input-dashboard-nav"),link("次の動画候補","#input-progress","profile-external"),link("アイドル別STEP進捗","#affection-progress","profile-external"),link("全動画の状態","#inventory","profile-external")),Object.assign(section("原文収録・解析の進捗",panel),{id:"input-progress"}),Object.assign(section("親愛度コミュのSTEP別進捗",matrix),{id:"affection-progress"})];
+  }
   function browseCard(v){
     const b=v.book,recorded=recordedItem(v.videoId),href=recorded?M.detailUrl(recorded.id):b?.manual&&!b.processedSeconds?bookUrl(b):draftUrl(v.videoId);
-    const status=recorded?"セリフ収録":v.readable?"要旨のみ":v.processed?"解析候補":"未解析";
     const cast=v.cast.filter(id=>personMap.has(id)&&id!=="producer").slice(0,4);
     const art=v.category==="music"?cover(v.title,"record-art"):null;
-    return add(link("",href,"commu-card browse-record"+(art?" with-cover":"")),art,add($("div","browse-record-top"),$("span","browse-record-type",categoryName(v.category)),badge(status,v.readable?"":"partial")),
-      $("h3","",v.title),episodeProgress(v.progress,b?.id,null,true),add($("div","browse-record-bottom"),add($("div","browse-cast"),...cast.map(id=>{const icon=charIcon(id);icon.title=name(id);return icon;})),$("span","browse-arrow","›")));
+    return add(link("",href,"commu-card browse-record"+(art?" with-cover":"")),art,add($("div","browse-record-top"),$("span","browse-record-type",categoryName(v.category)),inputBadge(M.inputState(v))),
+      $("h3","",v.title),episodeProgress(v.progress,b?.id,null,true),analysisProgress(v),add($("div","browse-record-bottom"),add($("div","browse-cast"),...cast.map(id=>{const icon=charIcon(id);icon.title=name(id);return icon;})),$("span","browse-arrow","›")));
   }
   function browseMenu(mode){
     return add($("nav",mode?"browse-mode-tabs":"browse-mode-grid"),...browseModes.map(([id,label,desc,style,art])=>{
@@ -695,7 +746,7 @@
     dashboard("episodes",mode==="idol"?owner?"アイドルコミュ":"アイドルを選ぶ":mode?browseModes.find(x=>x[0]===mode)[1]:"コミュを探す","");
     app.className="commu-shell "+(!mode?"archive-home":mode==="idol"&&!owner?"archive-portraits":"archive-list");
     if(owner)tint(app,owner);
-    add(app,browseMenu(mode));
+    add(app,browseMenu(mode),link("収録進捗・次の動画候補",viewUrl("collection"),"profile-external"));
     const search=$("input","commu-search browse-search");search.type="search";search.setAttribute("aria-label","コミュ検索");search.placeholder="コミュ名・人物・内容を検索";
     const result=$("div","browse-results"),bar=$("div","commu-result-bar");
     const hasQuery=(v,q)=>!q||[v.title,v.book?.title,...v.cast.map(name),v.ownerId?name(v.ownerId):"",...(v.book?.rows||[]).flatMap(r=>[r.text,r.phrase,r.tone]),...(v.book?.notes||[]).map(n=>n.title)].some(x=>M.normalize(x).includes(q));
@@ -717,7 +768,13 @@
       const subset=hits.slice(0,limit);
       if(groupSteps){
         const groups=groupBy(subset,v=>v.prologue?"エピソード0":v.step?"STEP "+v.step:"話数・STEP未分類");
-        result.replaceChildren(...[...groups].map(([label,items])=>add($("section","browse-step"),$("h2","",label),add($("div","browse-record-grid"),...items.map(browseCard)))),...(!hits.length?[empty("該当するコミュはまだ登録されていません。")]:[]));
+        const filtered=!!q||ready.checked||!!person;
+        const group=(label,items,slot)=>{const el=add($("section","browse-step"),$("h2","",label),slot?note("第"+slot.first+"〜"+slot.last+"話"):null,items.length?add($("div","browse-record-grid"),...items.map(browseCard)):empty(slot?.items.length?"表示条件に一致する動画なし":"動画未登録（公開状況は未判定）"));if(slot)el.id="affection-step-"+slot.step;return el;};
+        const slots=M.affectionSlots(base,owner);
+        result.replaceChildren(...(groups.has("エピソード0")?[group("エピソード0",groups.get("エピソード0"))]:[]),
+          ...slots.filter(slot=>!filtered||groups.has("STEP "+slot.step)).map(slot=>group("STEP "+slot.step,groups.get("STEP "+slot.step)||[],slot)),
+          ...(groups.has("話数・STEP未分類")?[group("話数・STEP未分類",groups.get("話数・STEP未分類"))]:[]),
+          ...(!hits.length&&filtered?[empty("該当するコミュはまだ登録されていません。")]:[]));
       }else result.replaceChildren(add($("div","browse-record-grid"),...subset.map(browseCard)),...(!hits.length?[empty("該当するコミュはまだ登録されていません。")]:[]));
       more.hidden=hits.length<=limit;
     };
@@ -751,7 +808,7 @@
         add($("nav","browse-kind-tabs"),...["affection","music"].map(k=>{
           const a=link(k==="affection"?"親愛度コミュ":"楽曲コミュ",browseUrl("idol",owner,k),"browse-kind");
           if(k===kind){a.className+=" active";a.setAttribute("aria-current","page");}return a;
-        })),controls,bar,result,more);
+        })),kind==="affection"?stepStrip(records,owner):null,controls,bar,result,more);
       paint=()=>searchResults(base,kind==="affection");
     }else{
       const base=records.filter(v=>v.category===mode),strip=$("div","browse-people-strip");
@@ -991,7 +1048,7 @@
     const progressRecords=M.commuBrowseEntries(library,people,inventoryRows(),draftRows()),finished=progressRecords.filter(v=>v.progress.complete).length,started=progressRecords.filter(v=>v.progress.sealed>0).length;
     const rows=inventoryRows(),drafts=draftRows(),seconds=drafts.reduce((n,d)=>n+(d.processedSeconds??0),0);
     const diagnosticLabel=v=>({passed:"成功",failed:"失敗",started:"実行中",response_unverified:"応答のみ確認",response_accepted:"入力応答あり"}[v]??"未実行");
-    add(app,section("コミュ完成進捗",add($("div","commu-panel"),
+    add(app,...inputDashboard(progressRecords),section("コミュ完成進捗",add($("div","commu-panel"),
       add($("div","episode-progress"),meta($("strong","","完成 "+finished+" / "+progressRecords.length+"コミュ"),$("span","",(progressRecords.length?Math.floor(finished*100/progressRecords.length):0)+"%")),
         Object.assign($("progress"),{max:Math.max(1,progressRecords.length),value:finished}),
         note("原文 "+progressRecords.reduce((n,v)=>n+v.progress.turnCount,0)+"件 ・ POINT "+progressRecords.reduce((n,v)=>n+v.progress.pointCount,0)+"件")),
@@ -1018,7 +1075,7 @@
   function renderQueue(initialCategory=null){
     const area=$("div","commu-panel commu-queue");
     if(!inventory){add(area,note("動画一覧の取得結果がありません。"));return section("動画候補",area);}
-    const rows=inventoryRows(),draftMap=new Map(draftRows().map(d=>[d.videoId,d])),curated=new Map(catalog.episodes.map(e=>[e.sourceVideoId,e]));
+    const rows=inventoryRows(),draftMap=new Map(draftRows().map(d=>[d.videoId,d])),curated=new Map(catalog.episodes.map(e=>[e.sourceVideoId,e])),progressMap=new Map(M.commuBrowseEntries(library,people,rows,draftRows()).map(v=>[v.videoId,v]));
     add(area,note("コミュ候補 "+fmt(rows.length)+"本（切り抜き・未分類は対象外）"));
     const search=$("input","commu-search");search.type="search";search.placeholder="動画名・タイトルで検索";search.setAttribute("aria-label","収集動画名で検索");
     const list=$("div","commu-list"),count=$("div","commu-result-bar");let limit=20;
@@ -1026,20 +1083,21 @@
     const more=$("button","commu-source-link commu-more","さらに表示");more.type="button";
     const choices=(title,opts,set)=>add($("fieldset"),$("legend","",title),add($("div","commu-filter-row"),...opts.map(([id,label])=>choice(id,label,set,()=>{limit=20;paint();}))));
     const categoryFilter=choices("動画の分類",catalog.categories.map(c=>[c.id,c.label+" "+fmt(rows.filter(v=>v.category===c.id).length)]),cats);
-    const statusFilter=choices("解析状態",[["not_started","未試行"],["attempted","解析試行あり"],["processed","一部以上解析済み"],["needs_recheck","要再確認"]],states);
+    const statusFilter=choices("解析状態",[["not_started","未試行"],["attempted","解析試行あり"],["processed","一部以上解析済み"],["needs_recheck","要再確認"],["recorded","全話セリフ収録"],["partial","原文収録途中"],["summary","要約のみ"],["missing","未解析"]],states);
     const paint=()=>{const q=M.normalize(search.value);const matches=rows.filter(v=>{
       if(q&&!M.normalize(v.title).includes(q))return false;
       if(cats.size&&!cats.has(v.category))return false;
       const d=draftMap.get(v.videoId),vs=[d?"attempted":"not_started"];
       if(d?.processedSeconds>0)vs.push("processed");
       if(d?.gapCount>0)vs.push("needs_recheck");
+      if(progressMap.has(v.videoId))vs.push(M.inputState(progressMap.get(v.videoId)));
       return !states.size||vs.some(s=>states.has(s));
     });
     count.textContent=fmt(matches.length)+"本 / "+fmt(rows.length)+"本";
     list.replaceChildren(...(matches.length?matches.slice(0,limit).map(v=>{
       const d=draftMap.get(v.videoId),saved=curated.get(v.videoId),status=saved?"部分整理あり":!d?"未試行":d.processedSeconds>0?"AI解析候補":"解析未成功";
       const titleLink=link(v.title,saved?M.detailUrl(saved.id):draftUrl(v.videoId),"commu-queue-title");
-      return add($("article","commu-queue-item"),add($("div","commu-queue-body"),meta(badge(categoryName(v.category)),badge(status,d&&d.processedSeconds===0?"partial":""),$("span","",M.time(v.durationSeconds))),add($("h3",""),titleLink),episodeProgress(library.books.get(v.videoId)?.partProgress||M.partProgress(v,null),null,null,true),
+      return add($("article","commu-queue-item"),add($("div","commu-queue-body"),meta(badge(categoryName(v.category)),inputBadge(M.inputState(progressMap.get(v.videoId))),$("span","",M.time(v.durationSeconds))),add($("h3",""),titleLink),episodeProgress(library.books.get(v.videoId)?.partProgress||M.partProgress(v,null),null,null,true),analysisProgress(progressMap.get(v.videoId)),
         note((v.publishedAt?.slice(0,10)??"公開日不明")+(d?" ／ 処理合計 "+M.time(d.processedSeconds??0)+" ／ 要確認 "+d.gapCount+"区間":""))),
         add($("div","commu-queue-actions"),link("原動画 ↗",M.videoUrl(v.videoId),"commu-source-link",true),link(saved?"コミュを読む":"記録を見る",saved?M.detailUrl(saved.id):draftUrl(v.videoId),"commu-source-link")));}):[empty("該当する動画候補がありません。")]));
     more.hidden=matches.length<=limit;};search.addEventListener("input",()=>{limit=20;paint();});more.addEventListener("click",()=>{limit+=20;paint();});paint();
