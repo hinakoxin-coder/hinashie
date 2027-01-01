@@ -1284,12 +1284,14 @@
           {
             "characterId": "misuzu",
             "section": "idol",
-            "label": "楽曲制作への姿勢"
+            "label": "楽曲制作への姿勢",
+            "statement": "次の楽曲について自ら希望を伝え、歌いたいものの選択に積極的に関わろうとしている。"
           },
           {
             "characterId": "misuzu",
             "section": "traits",
-            "label": "主体性"
+            "label": "主体性",
+            "statement": "準備を手間に感じても、自分が望むことには主体的に動く一面がある。"
           }
         ],
         "evidenceRefs": [
@@ -1320,7 +1322,8 @@
           {
             "characterId": "misuzu",
             "section": "relationships",
-            "label": "プロデューサーへの信頼"
+            "label": "プロデューサーへの信頼",
+            "statement": "日常の交友関係まで把握しているプロデューサーに感心している。"
           }
         ],
         "evidenceRefs": [
@@ -1347,17 +1350,20 @@
           {
             "characterId": "saki",
             "section": "relationships",
-            "label": "美鈴との交友関係"
+            "label": "美鈴との交友関係",
+            "statement": "美鈴とはお昼寝友達で、昼寝場所や寝具の情報を交換している。"
           },
           {
             "characterId": "misuzu",
             "section": "relationships",
-            "label": "咲季との相性"
+            "label": "咲季との相性",
+            "statement": "普段の咲季とは相性がよくないと感じつつ、休日は気が合うと考えている。"
           },
           {
             "characterId": "misuzu",
             "section": "daily",
-            "label": "理想の休み方"
+            "label": "理想の休み方",
+            "statement": "休むときにも全力を尽くす咲季の姿勢を理想的に捉えている。"
           }
         ],
         "evidenceRefs": [
@@ -1400,17 +1406,20 @@
           {
             "characterId": "saki",
             "section": "daily",
-            "label": "睡眠前の習慣"
+            "label": "睡眠前の習慣",
+            "statement": "寝る前に美鈴の歌を聴き、休息に入る助けにしている。"
           },
           {
             "characterId": "saki",
             "section": "traits",
-            "label": "悩みとの向き合い方"
+            "label": "悩みとの向き合い方",
+            "statement": "悩みを忘れるべきではないと考えながらも、休む間は一時的に考えることをやめる姿勢がある。"
           },
           {
             "characterId": "misuzu",
             "section": "idol",
-            "label": "歌の受け取られ方"
+            "label": "歌の受け取られ方",
+            "statement": "自分の歌が睡眠前に聴かれていることを喜びつつ、その選曲に戸惑う一面がある。"
           }
         ],
         "evidenceRefs": [
@@ -1469,12 +1478,14 @@
           {
             "characterId": "misuzu",
             "section": "idol",
-            "label": "楽曲の制作動機"
+            "label": "楽曲の制作動機",
+            "statement": "就寝前に自分の歌を聴く人のため、眠りへ導く楽曲を作りたいと考えている。"
           },
           {
             "characterId": "misuzu",
             "section": "idol",
-            "label": "歌への価値観"
+            "label": "歌への価値観",
+            "statement": "自分が意図する歌の表現と聴き手の求めるものを結びつけようとしている。"
           }
         ],
         "evidenceRefs": [

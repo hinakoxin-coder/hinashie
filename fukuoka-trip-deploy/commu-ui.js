@@ -112,12 +112,15 @@
   }
   function episodeProgress(progress,episodeId,selected,compact=false){
     if(!progress)return null;
-    const {available,total,percent,parts}=progress;
+    const {available,total,percent,parts,sealed,turnCount,pointCount,complete}=progress;
+    if(total===null)return add($("div","episode-progress"+(compact?" episode-progress-compact":"")),
+      meta($("strong","",available?"収録 "+available+"話":"未収録"),badge("全話数未確定","partial")),note("原文 "+(turnCount||0)+"件 ・ POINT "+(pointCount||0)+"件"));
     const bar=add($("div","episode-progress-track"),...parts.map(p=>{
       const node=$("span",p.available?"has-recording":"");node.title=p.label+"："+(p.available?"収録あり":"未収録");return node;
     }));
     bar.setAttribute("role","progressbar");bar.setAttribute("aria-label","収録話数");bar.setAttribute("aria-valuemin","0");bar.setAttribute("aria-valuemax",String(total));bar.setAttribute("aria-valuenow",String(available));
-    const panel=add($("div","episode-progress"+(compact?" episode-progress-compact":"")),meta($("strong","","収録 "+available+" / "+total+"話"),$("span","",percent+"%"),available<total?badge("未完了","partial"):badge("全話収録・精度別途確認","partial")),bar);
+    const panel=add($("div","episode-progress"+(compact?" episode-progress-compact":"")),meta($("strong","","収録 "+available+" / "+total+"話"),$("span","",percent+"%"),complete?badge("完成"):available<total?badge("未完了","partial"):badge("全話収録・精度別途確認","partial")),bar);
+    panel.append(note("原文 "+(turnCount||0)+"件 ・ POINT "+(pointCount||0)+"件"));
     if(!compact)panel.append(note("収録話数の進捗。セリフの完全一致率ではありません。"));
     return panel;
   }
@@ -636,7 +639,7 @@
     const cast=v.cast.filter(id=>personMap.has(id)&&id!=="producer").slice(0,4);
     const art=v.category==="music"?cover(v.title,"record-art"):null;
     return add(link("",href,"commu-card browse-record"+(art?" with-cover":"")),art,add($("div","browse-record-top"),$("span","browse-record-type",categoryName(v.category)),badge(status,v.readable?"":"partial")),
-      $("h3","",v.title),episodeProgress(b?.partProgress,b?.id,null,true),add($("div","browse-record-bottom"),add($("div","browse-cast"),...cast.map(id=>{const icon=charIcon(id);icon.title=name(id);return icon;})),$("span","browse-arrow","›")));
+      $("h3","",v.title),episodeProgress(v.progress,b?.id,null,true),add($("div","browse-record-bottom"),add($("div","browse-cast"),...cast.map(id=>{const icon=charIcon(id);icon.title=name(id);return icon;})),$("span","browse-arrow","›")));
   }
   function browseMenu(mode){
     return add($("nav",mode?"browse-mode-tabs":"browse-mode-grid"),...browseModes.map(([id,label,desc,style,art])=>{
@@ -743,7 +746,7 @@
   }
   function profileSourceLinks(f){
     const groups=groupBy(f.refs,r=>r.videoId);
-    return add($("div","profile-sources"),...Array.from(groups,([video,refs])=>{
+    return add($("div","profile-sources"),...(f.pointSources||[]).map(p=>link("POINT · "+p.title,M.detailUrl(p.episodeId)+"#"+p.anchor,"profile-point-source profile-source")),...Array.from(groups,([video,refs])=>{
       const first=[...refs].sort((a,b)=>a.startSec-b.startSec)[0],book=library.books.get(video),title=book?.title||first.title||"コミュ";
       const recorded=recordedItem(video,first.episodeId)||recordedItem(video);
       const legacy=recorded&&!first.sourceTimeline;
@@ -921,9 +924,14 @@
   }
   function renderCollection(){
     dashboard("collection","収集・解析状況","動画の収集、映像解析、再確認の進捗を管理する。");
+    const progressRecords=M.commuBrowseEntries(library,people,inventoryRows(),draftRows()),finished=progressRecords.filter(v=>v.progress.complete).length,started=progressRecords.filter(v=>v.progress.sealed>0).length;
     const rows=inventoryRows(),drafts=draftRows(),seconds=drafts.reduce((n,d)=>n+(d.processedSeconds??0),0);
     const diagnosticLabel=v=>({passed:"成功",failed:"失敗",started:"実行中",response_unverified:"応答のみ確認",response_accepted:"入力応答あり"}[v]??"未実行");
-    add(app,add($("div","commu-stats"),stat(rows.length,"コミュ候補","本編のみ"),stat(drafts.length,"解析試行","失敗を含む"),stat(drafts.filter(d=>d.processedSeconds>0).length,"解析済み動画","部分解析を含む"),stat(M.time(seconds),"処理時間の合計","未確認箇所を含む")),
+    add(app,section("コミュ完成進捗",add($("div","commu-panel"),
+      add($("div","episode-progress"),meta($("strong","","完成 "+finished+" / "+progressRecords.length+"コミュ"),$("span","",(progressRecords.length?Math.floor(finished*100/progressRecords.length):0)+"%")),
+        Object.assign($("progress"),{max:Math.max(1,progressRecords.length),value:finished}),
+        note("原文 "+progressRecords.reduce((n,v)=>n+v.progress.turnCount,0)+"件 ・ POINT "+progressRecords.reduce((n,v)=>n+v.progress.pointCount,0)+"件")),
+      note("完成 "+finished+" / "+progressRecords.length+"コミュ ・ 原文収録あり "+started+"コミュ。全話数・原文照合が未確定のものは完成に含めません。"))),add($("div","commu-stats"),stat(rows.length,"コミュ候補","本編のみ"),stat(drafts.length,"解析試行","失敗を含む"),stat(drafts.filter(d=>d.processedSeconds>0).length,"解析済み動画","部分解析を含む"),stat(M.time(seconds),"処理時間の合計","未確認箇所を含む")),
       section("実行状況",add($("div","commu-panel commu-run-status"),
         meta(badge(inventory?.scan?.status==="complete"?"動画一覧を取得":"取得状態未確認"),badge(runReport?.analysisStatus==="stopped_on_error"?"映像解析：再試行待ち":"映像解析：実行状況",runReport?.analysisStatus==="stopped_on_error"?"partial":"")),
         para("最終収集・解析実行 "+jst(runReport?.finishedAt)+" JST"),
@@ -967,7 +975,7 @@
     list.replaceChildren(...(matches.length?matches.slice(0,limit).map(v=>{
       const d=draftMap.get(v.videoId),saved=curated.get(v.videoId),status=saved?"部分整理あり":!d?"未試行":d.processedSeconds>0?"AI解析候補":"解析未成功";
       const titleLink=link(v.title,saved?M.detailUrl(saved.id):draftUrl(v.videoId),"commu-queue-title");
-      return add($("article","commu-queue-item"),add($("div","commu-queue-body"),meta(badge(categoryName(v.category)),badge(status,d&&d.processedSeconds===0?"partial":""),$("span","",M.time(v.durationSeconds))),add($("h3",""),titleLink),
+      return add($("article","commu-queue-item"),add($("div","commu-queue-body"),meta(badge(categoryName(v.category)),badge(status,d&&d.processedSeconds===0?"partial":""),$("span","",M.time(v.durationSeconds))),add($("h3",""),titleLink),episodeProgress(library.books.get(v.videoId)?.partProgress||M.partProgress(v,null),null,null,true),
         note((v.publishedAt?.slice(0,10)??"公開日不明")+(d?" ／ 処理合計 "+M.time(d.processedSeconds??0)+" ／ 要確認 "+d.gapCount+"区間":""))),
         add($("div","commu-queue-actions"),link("原動画 ↗",M.videoUrl(v.videoId),"commu-source-link",true),link(saved?"コミュを読む":"記録を見る",saved?M.detailUrl(saved.id):draftUrl(v.videoId),"commu-source-link")));}):[empty("該当する動画候補がありません。")]));
     more.hidden=matches.length<=limit;};search.addEventListener("input",()=>{limit=20;paint();});more.addEventListener("click",()=>{limit+=20;paint();});paint();
@@ -1017,7 +1025,7 @@
     const v=inventoryRows().find(v=>v.videoId===id);
     if(!d){
       dashboard("episodes",v?.title??"自動解析記録","動画メタデータ");
-      add(app,commuBack(id,v?.category),add($("div","commu-panel"),meta(badge(categoryName(v?.category)),badge("未解析","partial")),para("この動画の発言・描写・関係性はまだ解析されていません。"),v?note("公開 "+(v.publishedAt?.slice(0,10)??"不明")+" ／ "+M.time(v.durationSeconds)):null,link("原動画を見る ↗",M.videoUrl(id),"commu-source-link",true)),section("発言・映像の観察候補",empty("解析が進むとここに出典付き情報が表示されます。")));return;
+      add(app,commuBack(id,v?.category),add($("div","commu-panel"),meta(badge(categoryName(v?.category)),badge("未解析","partial")),episodeProgress(M.partProgress(v,null),null,null,true),para("この動画の発言・描写・関係性はまだ解析されていません。"),v?note("公開 "+(v.publishedAt?.slice(0,10)??"不明")+" ／ "+M.time(v.durationSeconds)):null,link("原動画を見る ↗",M.videoUrl(id),"commu-source-link",true)),section("発言・映像の観察候補",empty("解析が進むとここに出典付き情報が表示されます。")));return;
     }
     document.title=(d.title||v?.title||"コミュ")+"｜ストーリー研究室";
     const held=Object.values(d.windows||{}).flatMap(w=>(w.evidence||[]).map(e=>M.correctObservation(e,d.videoId,identityRules)).filter(e=>e.reviewHold));
@@ -1039,7 +1047,7 @@
     }
     rows.sort((a,b)=>a.startSec-b.startSec);
     renderReader({title:book?.title||d.title||v?.title||"コミュ",summary:book?.summary,videoId:id,category:d.category??v?.category,
-      rows,notes:readerAnnotations(book,null),mode:"draft",cast:book?.cast||[],sourceBadge:badge("AI候補","partial"),duration:d.durationSeconds,
+      rows,notes:readerAnnotations(book,null),partPanel:episodeProgress(book?.partProgress||M.partProgress(v,null),null,null,true),mode:"draft",cast:book?.cast||[],sourceBadge:badge("AI候補","partial"),duration:d.durationSeconds,
       alternate:ep?link("整理済みの根拠を見る →",M.detailUrl(ep.id),"reader-switch"):null,
       supplements:add($("details","reader-disclosure"),$("summary","","解析状況・再確認箇所"),coveragePanel(d,id,observationsList),captionLinks(id,observationsList))});
 

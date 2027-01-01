@@ -101,14 +101,17 @@
     return [ep.recording,...(ep.additionalRecordings||[])].filter(Boolean);
   }
   function partProgress(meta,ep){
-    if(!integer(meta.partCount)||meta.partCount<1)return null;
-    const recordings=recordingList(ep);
+    const recordings=ep?recordingList(ep):[];
+    const sealed=recordings.filter(r=>r.turns?.length&&r.privateDialogue).length;
+    const pointCount=recordings.reduce((n,r)=>n+(r.commentaryPoints?.length||0),0);
+    const turnCount=recordings.filter(r=>r.privateDialogue).reduce((n,r)=>n+r.turns.length,0);
+    if(!integer(meta?.partCount)||meta.partCount<1)return {parts:[],available:recordings.filter(r=>r.turns?.length).length,total:null,percent:null,sealed,pointCount,turnCount,complete:false};
     const parts=Array.from({length:meta.partCount},(_,i)=>{
       const id="episode-"+(i+1),r=recordings.find(r=>r.id===id&&r.turns?.length>0);
       return {id,label:"第"+(i+1)+"話",available:!!r,turnCount:r?.turns.length||0};
     });
     const available=parts.filter(p=>p.available).length;
-    return {parts,available,total:parts.length,percent:Math.floor(available*100/parts.length)};
+    return {parts,available,total:parts.length,percent:Math.floor(available*100/parts.length),sealed,pointCount,turnCount,complete:ep?.reviewStatus==="verified"&&sealed===parts.length&&available===parts.length&&recordings.every(r=>r.commentaryPoints?.length)};
   }
   function recordingRows(ep,meta,people,recordingId){
     const r=recordingId?recordingList(ep).find(r=>r.id===recordingId):recordingList(ep)[0];if(!r)return [];
@@ -438,7 +441,7 @@
       const book=lib.books.get(v.videoId),draft=draftMap.get(v.videoId),source={...v,ownerId:v.ownerId||book?.ownerId,title:v.title||draft?.title||book?.title};
       const ownerId=commuOwner(source,people),raw=String(source.title||"").normalize("NFKC"),step=source.category==="affection"?Number(raw.match(/STEP\s*([1-4])\b/i)?.[1]||book?.chronology?.step||0):0;
       return {...source,ownerId,book,step:step||null,prologue:source.category==="affection"&&/エピソード\s*0/.test(raw),
-        title:browseTitle(source,all.get(ownerId)?.name),cast:book?.cast||[],readable:!!(book?.rows.length||book?.manual),processed:!!(book?.rows.length||draft?.processedSeconds)};
+        progress:book?.partProgress||partProgress(source,null),title:browseTitle(source,all.get(ownerId)?.name),cast:book?.cast||[],readable:!!(book?.rows.length||book?.manual),processed:!!(book?.rows.length||draft?.processedSeconds)};
     });
   }
   const profileSections=[
@@ -493,6 +496,33 @@
     for(const n of lib.manualConversations||[])for(const d of n.directions||[]){
       if(d.subjectId!==id)continue;
       push({id:"manual:"+n.id+":"+id,section:"relationships",label:"関わり方",statement:d.summary,basis:"interpretation",relatedIds:[d.objectId],refs:[],manualSource:n.source.label});
+    }
+    // POINT facets are the source of the profile, not a separate manually maintained article.
+    // Reuse existing atomic facts when the cited rows are a subset of the same POINT.
+    for(const ep of episodes){
+      const meta=lib.books.get(ep.source.videoId);if(!meta)continue;
+      for(const rec of recordingList(ep))for(const point of recordingPoints(ep,meta,people,rec.id)){
+        const refs=point.refs.filter(reliable);
+        if(refs.length!==point.refs.length||!refs.some(r=>rowPeople(r).includes(id)))continue;
+        const ids=new Set(refs.map(r=>r.id));
+        const pointSource={episodeId:ep.id,anchor:point.anchor,title:point.title,videoId:ep.source.videoId};
+        const facets=point.facets.filter(f=>f.characterId===id);
+        for(const section of new Set(facets.map(f=>f.section))){
+          const group=facets.filter(f=>f.section===section);
+          const matching=out.filter(f=>f.section===section&&f.refs.length&&f.refs.every(r=>ids.has(r.id)));
+          if(matching.length){
+            for(const f of matching){
+              f.pointSources??=[];
+              if(!f.pointSources.some(p=>p.anchor===point.anchor&&p.episodeId===ep.id))f.pointSources.push(pointSource);
+            }
+          }else{
+            const statement=group.map(f=>f.statement).filter(nonempty).join(" ")||point.body;
+            push({id:"point:"+ep.id+":"+rec.id+":"+point.id+":"+id+":"+section,section,
+              label:group.map(f=>f.label).join(" / "),statement,basis:point.basis,relatedIds:[],
+              refs,pointSources:[pointSource]});
+          }
+        }
+      }
     }
     return out;
   }

@@ -383,10 +383,12 @@ test("Lullaby profile data are atomic, sourced, filterable; no stale seed or gue
  const {app}=await render("?character=saki");
  const filter=cls(app,"profile-filter")[0];filter.value="-RXnJy-lTLQ";filter.listeners.change();
  const facts=cls(app,"profile-fact");
- assert.equal(facts.length,4);
+ assert.equal(facts.length,5);
+ assert.ok(facts.some(f=>cls(f,"profile-point-source").some(e=>e.href.includes("#point-episode-1-"))));
+ assert.ok(facts.some(f=>f.textContent.includes("一時的に考えることをやめる")));
  assert.ok(facts.some(f=>f.textContent.includes("VEIL")&&f.walk().some(e=>e.href==="story-lab.html?commu=music-misuzu-kaisou-lullaby&recording=episode-1#recording-turn-000035")));
  assert.ok(facts.some(f=>f.textContent.includes("お昼寝友達")));
- assert.equal(facts.filter(f=>f.textContent.includes("VEIL")).length,1);
+ assert.equal(facts.filter(f=>f.walk().some(e=>e.tagName==="p"&&e.textContent.includes("VEIL"))).length,1);
  const misuzu=(await render("?character=misuzu")).app;
  const mf=cls(misuzu,"profile-filter")[0];mf.value="-RXnJy-lTLQ";mf.listeners.change();
  const m=cls(misuzu,"profile-fact");
@@ -563,4 +565,14 @@ test("private reader recovery envelope retains old envelope and opens all rows i
  const {app}=await render("?commu="+ep.id,{[k]:ep},{hash:"#read="+testKey.toString("base64url"),storage:new Map()});
  assert.deepEqual(cls(app,"reader-turn-text").map(x=>x.textContent),texts);
  assert.deepEqual(rec.privateDialogue,original);
+});
+
+test("unrecorded communities have explicit progress and collection separates completion",async()=>{
+ const {app}=await render("?view=episodes&category=idol&owner=misuzu&kind=music");
+ const cards=cls(app,"browse-record");
+ assert.ok(cards.some(c=>c.textContent.includes("海奏ララバイ")&&c.textContent.includes("原文 48件")));
+ assert.ok(cards.some(c=>c.textContent.includes("未収録")&&c.textContent.includes("全話数未確定")));
+ const collection=(await render("?view=collection")).app;
+ assert.ok(collection.textContent.includes("コミュ完成進捗"));
+ assert.ok(collection.textContent.includes("原文収録あり 2コミュ"));
 });
