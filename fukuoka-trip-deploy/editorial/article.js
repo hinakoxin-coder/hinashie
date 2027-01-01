@@ -143,20 +143,20 @@ function renderActivityArchive(host,a){
  const hero=n('header','ed-activity-hero'),copy=n('div','ed-activity-copy'),en=n('p','ed-activity-en',(a.profile||[]).find(x=>x.label==='英字表記')?.value||'Activity archive');
  copy.append(en,n('h1','',a.title),n('p','ed-activity-lead',a.body));
  const share=n('a','ed-activity-share','Xでシェア');share.href='https://twitter.com/intent/tweet?'+new URLSearchParams({text:a.title,url:location.href.split('#')[0]});share.target='_blank';share.rel='noopener noreferrer';copy.append(share);
- const portrait=figure({...a.thumbnail,caption:a.thumbnail.credit},'ed-activity-hero-photo');portrait.firstChild.loading='eager';portrait.firstChild.fetchPriority='high';hero.append(copy,portrait);host.append(hero);
+ const portrait=figure(a.hero||{...a.thumbnail,caption:a.thumbnail.credit},'ed-activity-hero-photo');portrait.firstChild.loading='eager';portrait.firstChild.fetchPriority='high';hero.append(copy,portrait);host.append(hero);
  const nav=n('nav','ed-activity-nav');nav.setAttribute('aria-label','記事内の目次');
  const section=(id,title,en)=>{const s=n('section','ed-activity-section');s.id=id;const h=n('div','ed-activity-heading');h.append(n('span','',en),n('h2','',title));s.append(h);host.append(s);const l=n('a','',title);l.href=location.href.split('#')[0]+'#'+id;nav.append(l);return s};host.append(nav);
  const profile=section('profile','プロフィール','PROFILE'),dl=n('dl','ed-activity-facts');
- for(const p of a.profile||[]){if(p.label==='英字表記')continue;const row=n('div');row.append(n('dt','',p.label),n('dd','',p.value));dl.append(row)}profile.append(dl,n('p','ed-activity-note',a.profileNote));
+ for(const p of a.profile||[]){if(p.label==='英字表記')continue;const row=n('div');row.append(n('dt','',p.label),n('dd','',p.value));dl.append(row)}profile.append(dl);
  const history=section('history','活動年表','HISTORY'),timeline=n('ol','ed-activity-timeline');
  for(const t of a.timeline||[]){const li=n('li'),d=n('time','',t.date),body=n('div');body.append(n('h3','',t.title),n('p','',t.text));if(t.url)addLink(body,t.url,'出典を読む');li.append(d,body);timeline.append(li)}history.append(timeline);
  const stories=section('interviews','インタビューから','INTERVIEW');for(const c of a.chapters||[]){const item=n('article','ed-activity-story'),body=n('div');body.append(n('p','ed-activity-date',c.date),n('h3','',c.title));for(const p of c.paragraphs||[])body.append(n('p','',p));const links=n('div','ed-activity-links');for(const l of c.links||[])addLink(links,l.url,l.label);body.append(links);item.append(body);if(c.image)item.append(figure(c.image));stories.append(item)}
- const topics=section('topics','好きなもの・エピソード','ABOUT'),tg=n('div','ed-activity-grid');for(const p of a.topics||[]){const card=n('article','ed-activity-card');card.append(n('h3','',p.title),n('p','',p.text));if(p.url)addLink(card,p.url,'本人のインタビュー');if(p.evidence)card.append(n('p','ed-activity-note',p.evidence));tg.append(card)}topics.append(tg);
+ const topics=section('topics','好きなもの・エピソード','ABOUT'),tg=n('div','ed-activity-grid');for(const p of a.topics||[]){const card=n('article','ed-activity-card');card.append(n('h3','',p.title),n('p','',p.text));tg.append(card)}topics.append(tg);
  if(a.movie){const s=section('movie','出演映像','MOVIE'),m=a.movie,card=n('article','ed-activity-movie'),f=figure({src:m.poster,alt:m.title},'ed-activity-movie-poster'),body=n('div');body.append(n('p','ed-activity-date',m.date),n('h3','',m.title),n('p','',m.description));addLink(body,m.url,'YouTube公式動画を見る','ed-activity-share');card.append(f,body);s.append(card)}
- const show=section('showroom','SHOWROOM配信記録','SHOWROOM');show.append(n('p','ed-activity-note',a.broadcastNote));const grid=n('div','ed-activity-grid');for(const b of a.broadcasts||[]){const c=n('article','ed-activity-card');c.append(n('h3','',b.time+' START'),n('p','ed-activity-date',['2020.07.21',b.duration].filter(Boolean).join(' ／ ')),n('p','',b.status));grid.append(c)}show.append(grid);
+ const show=section('showroom','SHOWROOM配信記録','SHOWROOM');show.append(n('p','ed-activity-note',a.broadcastNote));const grid=n('div','ed-activity-broadcasts');for(const b of a.broadcasts||[]){const c=n('article','ed-activity-card');c.append(n('h3','',b.time),n('p','ed-activity-date',b.duration));grid.append(c)}show.append(grid);
  const gall=section('gallery','公式写真・資料','GALLERY'),gg=n('div','ed-activity-gallery');for(const p of a.gallery||[]){const f=figure(p);const img=f.firstChild;const b=n('button','ed-activity-zoom');b.type='button';b.setAttribute('aria-label',p.alt+'を拡大');img.replaceWith(b);b.append(img);b.addEventListener('click',()=>{large.src=p.src;large.alt=p.alt;caption.textContent=p.caption;dialog.showModal()});gg.append(f)}gall.append(gg);
  const dialog=n('dialog','ed-activity-dialog'),close=n('button','','閉じる'),large=n('img'),caption=n('p');close.type='button';close.addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});dialog.append(close,large,caption);gall.append(dialog);
- const cov=section('coverage','調査範囲','SOURCES');cov.append(n('p','ed-activity-note',a.coverageNote));host.append(n('p','ed-activity-note','非公式ファンアーカイブ。画像・映像の権利は各権利者に帰属します。'));
+ const cov=n('details','ed-activity-references');cov.append(n('summary','','配信の出典・時刻'),n('p','ed-activity-note',a.coverageNote));const ul=n('ul');for(const p of a.topics||[]){if(p.evidence||p.url){const li=n('li');li.append(n('strong','',p.title+'：'));if(p.evidence)li.append(n('span','',p.evidence.replace(/｜自動文字起こし2モデルで照合・聞き取り未確認/g,'')));if(p.url)addLink(li,p.url,'インタビュー');ul.append(li)}}cov.append(ul);host.append(cov);
 }
 
 const getJson=async path=>{const response=await fetch(path,{cache:'no-cache'});if(!response.ok)throw Error('HTTP '+response.status);return response.json();};
@@ -213,7 +213,7 @@ Promise.all([getJson('editorial/articles.json?v=20261231-4'),getJson('content-ta
     ul.append(li);
    }catch(_){}
   }
-  section.append(ul);root.append(section);
+  section.append(ul);if(a.format==='activity-archive'){const details=document.createElement('details');details.className='ed-activity-references';const summary=document.createElement('summary');summary.textContent='記事の参考資料（'+a.sources.length+'件）';details.append(summary,section);root.append(details);}else root.append(section);
 
  }
 }).catch(()=>{status.textContent='記事を読み込めませんでした。';});
