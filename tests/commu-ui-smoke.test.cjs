@@ -20,12 +20,9 @@ class Element {
 }
 const {randomBytes,createCipheriv,webcrypto}=require("node:crypto");
 const testKey=randomBytes(32);
-function sealFixture(ep,rec,texts,key=testKey){
- const payload={schemaVersion:1,episodeId:ep.id,recordingId:rec.id,turns:rec.turns.map((t,i)=>({id:t.id,speakerId:t.speakerId,fingerprint:t.fingerprint,text:texts[i]}))};
- const iv=randomBytes(12),cipher=createCipheriv("aes-256-gcm",key,iv);
- cipher.setAAD(Buffer.from(ep.id+"/"+rec.id));
- const encrypted=Buffer.concat([cipher.update(JSON.stringify(payload)),cipher.final(),cipher.getAuthTag()]);
- rec.privateDialogue={iv:iv.toString("base64url"),data:encrypted.toString("base64url")};
+function sealFixture(ep,rec,texts){
+ rec.turns.forEach((t,i)=>{t.text=texts[i]});
+ delete rec.privateDialogue;delete rec.privateDialogueAlternates;
 }
 async function render(query="",fixtures={},options={}){
   const app=new Element("main");app.id="commu-app";
@@ -425,7 +422,7 @@ test("idol navigation distinguishes owners from participants and other categorie
   assert.equal(button["aria-pressed"],"true");
 });
 
-test("unlocked reader shows only exact dialogue, separate analysis and persistent access",async()=>{
+test("ordinary reader shows exact dialogue and separate analysis",async()=>{
  const keyPath="commu/episodes/music-misuzu-kaisou-lullaby.json";
  const ep=JSON.parse(fs.readFileSync(path.join(dir,keyPath)));
  delete ep.additionalRecordings;
@@ -509,23 +506,20 @@ test("conflicting identities retain their place without attributing dialogue",as
  }
 });
 
-test("public browse and locked reader never expose an upload control or summary as dialogue",async()=>{
+test("public browse and reader display originals without upload or summary substitution",async()=>{
  const {app:browse}=await render("?view=episodes");
  assert.ok(!browse.walk().some(e=>e.type==="file"));
  const {app}=await render("?commu=music-misuzu-kaisou-lullaby");
  const ep=JSON.parse(fs.readFileSync(path.join(dir,"commu/episodes/music-misuzu-kaisou-lullaby.json")));
- assert.equal(cls(app,"reader-turn-text").length,0);
- assert.equal(cls(app,"dialogue-point").length,0);
- assert.ok(!cls(app,"reader-turn-text").some(e=>e.textContent.includes("ぼんやりしている咲季との雑談")));
- assert.ok(app.textContent.includes("収録済み "+M.recordingList(ep).reduce((n,r)=>n+r.turns.length,0)+"件・現在表示 0件"));
- assert.ok(app.textContent.includes("セリフをすべて表示"));
+ assert.deepEqual(cls(app,"reader-turn-text").map(e=>e.textContent),M.recordingList(ep).flatMap(r=>r.turns.map(t=>t.text)));
+ assert.ok(!app.textContent.includes("専用閲覧リンク"));
  assert.ok(!app.walk().some(e=>e.type==="file"));
 });
 test("recording-only source opens without a fictitious YouTube URL",async()=>{
  const catalog=JSON.parse(fs.readFileSync(path.join(dir,"commu/catalog.json"),"utf8"));
  const template=JSON.parse(fs.readFileSync(path.join(dir,"commu",catalog.episodes[0].file),"utf8"));
  const rec=structuredClone(template.recording);
- delete rec.privateDialogue;delete rec.excerpts;delete rec.readingNotes;delete rec.highlights;
+ delete rec.privateDialogue;rec.turns.forEach(t=>delete t.text);delete rec.excerpts;delete rec.readingNotes;delete rec.highlights;
  const id="local-test-source",vid="recording-test-story",dur=rec.durationSeconds;
  const meta={...catalog.episodes[0],id,sourceKind:"recording",sourceVideoId:vid,file:"episodes/"+id+".json",durationSeconds:dur,title:"録画のみのコミュ"};
  catalog.episodes.push(meta);
@@ -568,21 +562,15 @@ test("recorded stories have one reader even through legacy analysis routes",asyn
  assert.equal(cards.length,1);assert.equal(cards[0].href,"story-lab.html?commu="+ep.id);
  assert.ok(cards[0].textContent.includes("セリフ収録"));
  const publicReader=await render("?draft=-RXnJy-lTLQ",fixtures);
- assert.equal(cls(publicReader.app,"reader-turn-text").length,0);
- assert.ok(publicReader.app.textContent.includes("収録済み 48件・現在表示 0件"));
+ assert.deepEqual(cls(publicReader.app,"reader-turn-text").map(e=>e.textContent),texts);
 });
 
-test("private reader recovery envelope retains old envelope and opens all rows in a new browser",async()=>{
+test("new browser with no storage opens all original rows",async()=>{
  const k="commu/episodes/music-misuzu-kaisou-lullaby.json",ep=JSON.parse(fs.readFileSync(path.join(dir,k)));
- delete ep.additionalRecordings;
- const rec=ep.recording,original=structuredClone(rec.privateDialogue);
- const texts=rec.turns.map((r,i)=>"復旧テスト "+i);
- sealFixture(ep,rec,texts);rec.privateDialogueAlternates=[rec.privateDialogue];rec.privateDialogue=original;
- const {app}=await render("?commu="+ep.id,{[k]:ep},{hash:"#read="+testKey.toString("base64url"),storage:new Map()});
- assert.deepEqual(cls(app,"reader-turn-text").map(x=>x.textContent),texts);
- assert.deepEqual(rec.privateDialogue,original);
+ const texts=M.recordingList(ep).flatMap(r=>r.turns.map(t=>t.text));
+ const {app}=await render("?commu="+ep.id,{[k]:ep},{storage:new Map()});
+ assert.deepEqual(cls(app,"reader-turn-text").map(e=>e.textContent),texts);
 });
-
 test("unrecorded communities have explicit progress and collection separates completion",async()=>{
  const {app}=await render("?view=episodes&category=idol&owner=misuzu&kind=music");
  const cards=cls(app,"browse-record");
@@ -683,26 +671,16 @@ test("next Drive candidates omit all recorded Lullaby and retain separate video-
  assert.ok(cls(app,"source-analysis-progress").length>0);
 });
 
-test("opening an older private link does not overwrite newer access to all recordings",async()=>{
+test("ordinary and old bookmarked URLs show identical original rows without storage",async()=>{
  const k="commu/episodes/music-misuzu-kaisou-lullaby.json",ep=JSON.parse(fs.readFileSync(path.join(dir,k)));
- const old=randomBytes(32),fresh=randomBytes(32),storage=new Map(),records=[ep.recording,...ep.additionalRecordings];
- for(const r of records){delete r.privateDialogueAlternates;sealFixture(ep,r,r.turns.map((t,i)=>"test "+r.id+" "+i),fresh);}
- const freshEnvelope=ep.recording.privateDialogue;
- sealFixture(ep,ep.recording,ep.recording.turns.map((t,i)=>"test "+ep.recording.id+" "+i),old);
- ep.recording.privateDialogueAlternates=[freshEnvelope];
- const q="?commu="+ep.id,fixture={[k]:ep};
- const locked=(await render(q,fixture,{storage,hash:"#read="+old.toString("base64url")})).app;
- assert.equal(cls(locked,"reader-turn-text").length,48);
- cls(locked,"reader-part-tab").find(x=>x.textContent==="第2話").listeners.click();
- assert.match(locked.textContent,/この話の原文は収録済み/);
- const all=(await render(q,fixture,{storage,hash:"#read="+fresh.toString("base64url")})).app;
- assert.equal(cls(all,"reader-turn-text").length,113);
- const reopened=(await render(q,fixture,{storage,hash:"#read="+old.toString("base64url")})).app;
- assert.equal(cls(reopened,"reader-turn-text").length,113);
- const plain=(await render(q,fixture,{storage})).app;
- assert.equal(cls(plain,"reader-turn-text").length,113);
+ const q="?commu="+ep.id,fixture={[k]:ep},texts=M.recordingList(ep).flatMap(r=>r.turns.map(t=>t.text));
+ for(const hash of ["","#read="+testKey.toString("base64url")]){
+   const {app}=await render(q,fixture,{storage:new Map(),hash});
+   assert.deepEqual(cls(app,"reader-turn-text").map(e=>e.textContent),texts);
+   cls(app,"reader-part-tab").find(x=>x.textContent==="第2話").listeners.click();
+   assert.equal(cls(app,"reader-turn-text").length,42);
+ }
 });
-
 test("memorable user-supplied technique name is searchable in Hiro profile and linked to its original scene",async()=>{
  const {app}=await render("?character=hiro");
  const search=cls(app,"profile-search")[0];search.value="ハイパー広スラッシュ";search.listeners.input();

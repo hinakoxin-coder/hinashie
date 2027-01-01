@@ -102,14 +102,14 @@
   }
   function partProgress(meta,ep){
     const recordings=ep?recordingList(ep):[];
-    const sealed=recordings.filter(r=>r.turns?.length&&r.privateDialogue).length;
+    const sealed=recordings.filter(r=>r.turns?.length&&r.turns.every(t=>nonempty(t.text))).length;
     const provisional=recordings.filter(r=>r.coverageStatus==="ocr_first_pass").length;
     const pointCount=recordings.reduce((n,r)=>n+(r.commentaryPoints?.length||0),0);
-    const turnCount=recordings.filter(r=>r.privateDialogue).reduce((n,r)=>n+r.turns.length,0);
+    const turnCount=recordings.reduce((n,r)=>n+(r.turns||[]).filter(t=>nonempty(t.text)).length,0);
     if(!integer(meta?.partCount)||meta.partCount<1)return {parts:[],available:recordings.filter(r=>r.turns?.length).length,total:null,percent:null,sealed,pointCount,turnCount,provisional,complete:false};
     const parts=Array.from({length:meta.partCount},(_,i)=>{
       const id="episode-"+(i+1),r=recordings.find(r=>r.id===id&&r.turns?.length>0);
-      return {id,label:"第"+(i+1)+"話",available:!!r,provisional:r?.coverageStatus==="ocr_first_pass",turnCount:r?.turns.length||0};
+      return {id,label:"第"+(i+1)+"話",available:!!r,provisional:r?.coverageStatus==="ocr_first_pass",turnCount:r?.turns.filter(t=>nonempty(t.text)).length||0};
     });
     const available=parts.filter(p=>p.available).length;
     return {parts,available,total:parts.length,percent:Math.floor(available*100/parts.length),sealed,pointCount,turnCount,provisional,complete:!provisional&&ep?.reviewStatus==="verified"&&sealed===parts.length&&available===parts.length&&recordings.every(r=>r.commentaryPoints?.length)};

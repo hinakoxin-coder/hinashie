@@ -1,8 +1,8 @@
-"""Import a saved first-pass OCR checkpoint into the private dialogue reader.
+"""Import a saved first-pass OCR checkpoint into the ordinary dialogue reader.
 
 No inferred text, speaker assignment, or verification. Keep the source checkpoint
 as the audit material; reject non-Japanese UI noise and adjacent exact repeats
-only, and mark all results provisional. Use an existing reader key.
+only, and mark all results provisional. No reader key is required.
 """
 import argparse, hashlib, json, math, re, sys, unicodedata
 from pathlib import Path
@@ -11,7 +11,7 @@ from commu_seal import attach_dialogue
 def norm(s):
     return re.sub(r"\s+", "", unicodedata.normalize("NFKC", s or ""))
 
-def import_ocr(episode, parts, candidates, known, token):
+def import_ocr(episode, parts, candidates, known, token=None):
     if episode.get("recording") or episode.get("additionalRecordings"):
         raise ValueError("Refusing to overwrite a recording")
     candidates = sorted(candidates, key=lambda c: (c["startSec"], c["sampleSec"]))
@@ -57,12 +57,12 @@ def import_ocr(episode, parts, candidates, known, token):
         audit.append(dict(number=number,**recs[-1]["ocrAudit"]))
     episode["recording"], episode["additionalRecordings"] = recs[0], recs[1:]
     for payload in payloads:
-        attach_dialogue(episode,payload,token)
+        attach_dialogue(episode,payload)
     return audit
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("--checkpoint",type=Path,required=True);p.add_argument("--key",type=Path,required=True)
+    p.add_argument("--checkpoint",type=Path,required=True);p.add_argument("--key",type=Path,help="Deprecated; no key needed")
     p.add_argument("--characters",type=Path,required=True);p.add_argument("--output",type=Path,required=True)
     args=p.parse_args()
     load=lambda p:json.loads(p.read_text(encoding="utf-8"))
@@ -74,13 +74,13 @@ def main():
         offset=int(re.match(r"misuzu_(\d+)_",f.name).group(1))*900
         for c in load(f)["candidates"]:
             candidates.append({**c,"startSec":c["startSec"]+offset,"sampleSec":c["sampleSec"]+offset})
-    audit=import_ocr(ep,meta["sourceParts"],candidates,{x["id"] for x in load(args.characters)["characters"]},args.key.read_text().strip())
-    ep["analysis"]["note"] += " OCR一次候補を暗号化して話ごとに登録。未照合の原文候補であり、確定原文ではない。既存の要旨・考察と分離。"
-    # One JSON line per turn avoids connector line-length truncation. No plaintext leaves the local source.
+    audit=import_ocr(ep,meta["sourceParts"],candidates,{x["id"] for x in load(args.characters)["characters"]})
+    ep["analysis"]["note"] += " OCR一次候補を話ごとに登録。未照合の原文候補であり、確定原文ではない。既存の要旨・考察と分離。"
+    # One JSON line per turn avoids connector line-length truncation. Store original text in the turn itself.
     compact=lambda x:json.dumps(x,ensure_ascii=False,separators=(",",":"))
     def rec_lines(r):
-        prefix={k:v for k,v in r.items() if k not in ("turns","privateDialogue")}
-        return compact(prefix)[:-1]+',"turns":[\n'+",\n".join(map(compact,r["turns"]))+'\n],"privateDialogue":'+compact(r["privateDialogue"])+'}'
+        prefix={k:v for k,v in r.items() if k!="turns"}
+        return compact(prefix)[:-1]+',"turns":[\n'+",\n".join(map(compact,r["turns"]))+'\n]}'
     base={k:v for k,v in ep.items() if k not in ("recording","additionalRecordings")}
     out="{"+",\n".join(compact(k)+":"+("[\n"+",\n".join(map(compact,v))+"\n]" if k in ("evidence","claims") else compact(v)) for k,v in base.items())+',"recording":'+rec_lines(ep["recording"])+',"additionalRecordings":[\n'+",\n".join(rec_lines(r) for r in ep["additionalRecordings"])+'\n]}\n'
     args.output.write_text(out,encoding="utf-8")
