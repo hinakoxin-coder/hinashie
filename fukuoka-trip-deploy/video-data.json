@@ -671,7 +671,9 @@
       "firstSeenAt": "2027-01-02",
       "registeredDate": "2027-01-02",
       "thumbnailUrl": "https://i.ytimg.com/vi/t2zjCm8JilQ/hqdefault.jpg",
-      "publishedDateSource": "unverified"
+      "publishedDateSource": "unverified",
+      "eventDate": "2022-04-02",
+      "eventDateSource": "editorial/articles.json:rokujo-cafe-archive; official X 1510248246735560710"
     },
     {
       "id": "5a9HkSuPVkg",
@@ -689,7 +691,9 @@
       "firstSeenAt": "2027-01-02",
       "registeredDate": "2027-01-02",
       "thumbnailUrl": "https://i.ytimg.com/vi/5a9HkSuPVkg/hqdefault.jpg",
-      "publishedDateSource": "unverified"
+      "publishedDateSource": "unverified",
+      "eventDate": "2020-08-23",
+      "eventDateSource": "editorial/articles.json:rokujo-cafe-archive; official X 1297362932247023617 (broadcast announcement)"
     },
     {
       "id": "Zh68b1Tg1Pk",
