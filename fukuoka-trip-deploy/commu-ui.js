@@ -85,15 +85,15 @@
   }
   function episodeProgress(progress,episodeId,selected,compact=false){
     if(!progress)return null;
-    const {available,total,percent,parts,sealed,turnCount,pointCount,complete,provisional}=progress;
+    const {available,total,percent,parts,turnCount,pointCount,complete,provisional,hasOcrReview,reviewResolved,heldCount,pointedParts}=progress;
     if(total===null)return add($("div","episode-progress"+(compact?" episode-progress-compact":"")),
       meta($("strong","",available?"収録 "+available+"話":"未収録"),badge("全話数未確定","partial")),note("原文 "+(turnCount||0)+"件 ・ POINT "+(pointCount||0)+"件"));
     const bar=add($("div","episode-progress-track"),...parts.map(p=>{
-      const node=$("span",p.available?"has-recording":"");node.title=p.label+"："+(p.available?"収録あり":"未収録");return node;
+      const node=$("span",p.available?"has-recording":"");node.title=p.label+"："+(p.available?(p.reviewResolved?"収録・要照合解消":p.heldCount?"収録・要照合 "+p.heldCount+"件":"収録あり"):"未収録");return node;
     }));
     bar.setAttribute("role","progressbar");bar.setAttribute("aria-label","収録話数");bar.setAttribute("aria-valuemin","0");bar.setAttribute("aria-valuemax",String(total));bar.setAttribute("aria-valuenow",String(available));
-    const panel=add($("div","episode-progress"+(compact?" episode-progress-compact":"")),meta($("strong","",(provisional?"OCR一次取得 ":"収録 ")+available+" / "+total+"話"),$("span","",percent+"%"),provisional?badge("画面・原音照合待ち","partial"):complete?badge("完成"):available<total?badge("未完了","partial"):badge("全話収録・精度別途確認","partial")),bar);
-    panel.append(note((provisional?"原文候補 ":"原文 ")+(turnCount||0)+"件 ・ "+(provisional?"候補画面確認済み "+(available-provisional)+"/"+total+"話 ・ 原文根拠POINT "+(pointCount||0)+"件":"POINT "+(pointCount||0)+"件")));
+    const panel=add($("div","episode-progress"+(compact?" episode-progress-compact":"")),meta($("strong","",(provisional?"OCR一次取得 ":"収録 ")+available+" / "+total+"話"),$("span","",percent+"%"),provisional?badge(hasOcrReview?(heldCount?"要照合 "+heldCount+"件":"指摘候補照合済"):"画面・原音照合待ち","partial"):complete?badge("完成"):available<total?badge("未完了","partial"):badge("全話収録・精度別途確認","partial")),bar);
+    panel.append(note((provisional?"原文候補 ":"原文 ")+(turnCount||0)+"件 ・ "+(provisional?(hasOcrReview?"指摘候補照合 "+reviewResolved+"/"+total+"話 ・ POINT収録 "+pointedParts+"/"+total+"話":"候補画面確認済み "+(available-provisional)+"/"+total+"話")+" ・ 原文根拠POINT "+(pointCount||0)+"件":"POINT "+(pointCount||0)+"件")));
     if(!compact)panel.append(note("収録話数の進捗。セリフの完全一致率ではありません。"));
     return panel;
   }
@@ -177,7 +177,8 @@
     const provisional=!!progress.provisional;
     const stepChoices=item.category==="affection"&&progress.total===37?M.affectionSteps.map(step=>({...step,id:"step-"+step.step,label:"STEP "+step.step+"（第"+step.first+"〜"+step.last+"話）"})):[];
     const chapters=M.sourceParts(item,ep.source.durationSeconds);
-    const summaryPoints=provisional?readerAnnotations(library.books.get(item.sourceVideoId),ep).filter(p=>p.facets.length):[];
+    const directOnly=ep.analysis?.pointPolicy==="direct_recording_only";
+    const summaryPoints=provisional&&!directOnly?readerAnnotations(library.books.get(item.sourceVideoId),ep).filter(p=>p.facets.length):[];
     const chapterAt=t=>chapters.find(p=>p.startSec<=t&&t<p.endSec)?.id;
     const summaryPart=p=>chapterAt(p.refs.at(-1).startSec);
     const incomingStep="step-"+new URLSearchParams(location.search).get("step");
@@ -237,7 +238,7 @@
       if(step){
         readerTitle.textContent=(name(item.ownerId||item.characterIds[0])||"")+" 親愛度 STEP "+step.step;
         const parts=progress.parts.filter(p=>M.affectionStepForPart(p.id)?.step===step.step),available=parts.filter(p=>p.available).length;
-        progressBox.replaceChildren(episodeProgress({...progress,parts,available,total:parts.length,percent:Math.floor(100*available/parts.length),provisional:parts.filter(p=>p.provisional).length,turnCount:parts.reduce((n,p)=>n+p.turnCount,0),pointCount:points.filter(p=>M.affectionStepForPart(p.refs[0].sourceTimeline)?.step===step.step).length,complete:progress.complete&&available===parts.length},ep.id,null,true));
+        progressBox.replaceChildren(episodeProgress({...progress,parts,available,total:parts.length,percent:Math.floor(100*available/parts.length),provisional:parts.filter(p=>p.provisional).length,reviewResolved:parts.filter(p=>p.reviewResolved).length,heldCount:parts.reduce((n,p)=>n+p.heldCount,0),pointedParts:parts.filter(p=>p.pointed).length,turnCount:parts.reduce((n,p)=>n+p.turnCount,0),pointCount:points.filter(p=>M.affectionStepForPart(p.refs[0].sourceTimeline)?.step===step.step).length,complete:progress.complete&&available===parts.length},ep.id,null,true));
       }else progressBox.replaceChildren(episodeProgress(progress,ep.id,null,true));
       const q=M.normalize(search.value);
       const scoped=dialogue.filter(r=>inScope(r.sourceTimeline));
@@ -301,7 +302,7 @@
     };
     search.placeholder="セリフ・人物・考察テーマを検索";search.setAttribute("aria-label","セリフ・考察検索");
     search.addEventListener("input",paint);paint();
-    const notice=full?note(provisional?"提供動画のOCR一次原文候補。要照合の行を明示し、考察POINTと分離しています。画面・原音との一致、抜け漏れは未確定。":"画面セリフと考察を区別して表示。※は判読保留。音声との一致・抜け漏れは未確定。"):dialogue.length?note("原文 "+dialogue.length+" / "+allRows.length+"件・未登録の行があります。"):note("セリフ原文はまだ登録されていません。");
+    const notice=full?note(provisional?(progress.hasOcrReview?"提供動画から取得した画面文字。指摘候補の照合状況を表示し、原文と考察は分離しています。全発言の完全一致・欠落の独立確認は未実施。":"提供動画のOCR一次原文候補。要照合の行を明示し、考察POINTと分離しています。画面・原音との一致、抜け漏れは未確定。"):"画面セリフと考察を区別して表示。※は判読保留。音声との一致・抜け漏れは未確定。"):dialogue.length?note("原文 "+dialogue.length+" / "+allRows.length+"件・未登録の行があります。"):note("セリフ原文はまだ登録されていません。");
     const partPicker=stepChoices.length?affectionPicker(stepChoices,partChoices,selectedPart,id=>{selectedPart=id;paint();}):readerPartPicker(partChoices,selectedPart,id=>{selectedPart=id;paint();});
     const body=add(Object.assign($("section","dialogue-section"),{id:"dialogue-list"}),$("h2","","セリフ・考察ポイント"),notice,partPicker,reextractNotice,
       dialogue.length?add($("div","reader-toolbar"),search,count):null,dialogue.length||summaryPoints.length?list:null,dialogue.length&&!points.length&&!summaryPoints.length?note("考察ポイントは整理中です。"):null);

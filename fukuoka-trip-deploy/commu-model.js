@@ -105,14 +105,18 @@
     const sealed=recordings.filter(r=>r.turns?.length&&r.turns.every(t=>nonempty(t.text))).length;
     const provisional=recordings.filter(r=>r.coverageStatus==="ocr_first_pass").length;
     const pointCount=recordings.reduce((n,r)=>n+(r.commentaryPoints?.length||0),0);
+    const hasOcrReview=recordings.some(r=>r.ocrAudit?.bodyReviewScope==="previously_flagged_rows");
+    const reviewResolved=recordings.filter(r=>r.coverageStatus==="screen_rows_reviewed"||r.ocrAudit?.bodyReviewComplete===true).length;
+    const heldCount=recordings.reduce((n,r)=>n+(r.turns||[]).filter(t=>t.ocrReview).length+(r.ocrAudit?.reextract?.length||0),0);
+    const pointedParts=recordings.filter(r=>r.commentaryPoints?.length).length;
     const turnCount=recordings.reduce((n,r)=>n+(r.turns||[]).filter(t=>nonempty(t.text)).length,0);
-    if(!integer(meta?.partCount)||meta.partCount<1)return {parts:[],available:recordings.filter(r=>r.turns?.some(t=>nonempty(t.text))).length,total:null,percent:null,sealed,pointCount,turnCount,provisional,complete:false};
+    if(!integer(meta?.partCount)||meta.partCount<1)return {parts:[],available:recordings.filter(r=>r.turns?.some(t=>nonempty(t.text))).length,total:null,percent:null,sealed,pointCount,turnCount,provisional,hasOcrReview,reviewResolved,heldCount,pointedParts,complete:false};
     const parts=Array.from({length:meta.partCount},(_,i)=>{
       const id="episode-"+(i+1),r=recordings.find(r=>r.id===id&&r.turns?.some(t=>nonempty(t.text)));
-      return {id,label:"第"+(i+1)+"話",available:!!r,provisional:r?.coverageStatus==="ocr_first_pass",turnCount:r?.turns.filter(t=>nonempty(t.text)).length||0};
+      return {id,label:"第"+(i+1)+"話",available:!!r,provisional:r?.coverageStatus==="ocr_first_pass",reviewResolved:!!r&&(r.coverageStatus==="screen_rows_reviewed"||r.ocrAudit?.bodyReviewComplete===true),heldCount:r?(r.turns||[]).filter(t=>t.ocrReview).length+(r.ocrAudit?.reextract?.length||0):0,pointed:!!r?.commentaryPoints?.length,turnCount:r?.turns.filter(t=>nonempty(t.text)).length||0};
     });
     const available=parts.filter(p=>p.available).length;
-    return {parts,available,total:parts.length,percent:Math.floor(available*100/parts.length),sealed,pointCount,turnCount,provisional,complete:!provisional&&ep?.reviewStatus==="verified"&&sealed===parts.length&&available===parts.length&&recordings.every(r=>r.commentaryPoints?.length)};
+    return {parts,available,total:parts.length,percent:Math.floor(available*100/parts.length),sealed,pointCount,turnCount,provisional,hasOcrReview,reviewResolved,heldCount,pointedParts,complete:!provisional&&ep?.reviewStatus==="verified"&&sealed===parts.length&&available===parts.length&&recordings.every(r=>r.commentaryPoints?.length)};
   }
   function sourceParts(meta,duration){
     const supplied=Array.isArray(meta?.sourceParts)?meta.sourceParts:[];
@@ -143,12 +147,14 @@
          (t.speakerId!==null&&!known.has(t.speakerId))||!nonempty(t.summary)||!nonempty(t.scene)||!Array.isArray(t.targetIds)||!Array.isArray(t.mentionedIds)||
          [...t.targetIds,...t.mentionedIds].some(x=>!known.has(x))||!/^[a-f0-9]{16}$/.test(t.fingerprint))throw Error("Invalid recording turn "+t.id);
       ids.add(t.id);last=t.startSec;
+      const collective=t.speakerId===null&&t.speakerLabel==="一同"&&!!t.speakerReview;
+      const identified=!!t.speakerId||collective;
       return {id:"recording:"+ep.id+":"+r.id+":"+t.id,anchor:"recording-"+(r.id==="episode-1"?"":r.id+"-")+t.id,episodeId:ep.id,videoId:ep.source.videoId,
         sourceTimeline:r.id,sourceLabel:r.label,title:meta.title,category:meta.category,startSec:t.startSec,endSec:t.endSec,speakerId:t.speakerId,
         speakerName:t.speakerId?known.get(t.speakerId).name:t.speakerLabel||"話者不明",targetIds:t.targetIds,mentionedIds:t.mentionedIds,
-        text:nonempty(t.text)?t.text:"",originalText:nonempty(t.text)?t.text:null,scene:t.scene,verification:"candidate",ambiguity:t.speakerId?"medium":"high",fingerprint:t.fingerprint,
-        ocrFirstPass:r.coverageStatus==="ocr_first_pass",screenRowsReviewed:r.coverageStatus==="screen_rows_reviewed",ocrReview:!!t.ocrReview,screenKind:t.screenKind,
-        wordingBasis:"screen_only",speakerBasis:t.speakerId?"screen_label":"unclear",tags:[],topics:[],kind:"speech",level:t.speakerId?"medium":"high",
+        text:nonempty(t.text)?t.text:"",originalText:nonempty(t.text)?t.text:null,phrase:!t.ocrReview&&nonempty(t.text)?t.text:null,scene:t.scene,verification:"candidate",ambiguity:identified?"medium":"high",fingerprint:t.fingerprint,
+        ocrFirstPass:r.coverageStatus==="ocr_first_pass",screenRowsReviewed:!t.ocrReview&&(r.coverageStatus==="screen_rows_reviewed"||t.bodyReview?.method==="manual_screen_review"),ocrReview:!!t.ocrReview,screenKind:t.screenKind,
+        wordingBasis:"screen_only",speakerBasis:identified?"screen_label":"unclear",tags:[],topics:[],kind:"speech",level:identified?"medium":"high",
         raw:{verification:"candidate",sourceSignals:{wording:"screen_only"}},curated:true};
     });
   }
@@ -611,6 +617,8 @@
   // promote a speech summary to original dialogue or a participant to a subject.
   function candidatePoints(book,ep,people,profileData){
     if(!book)return [];
+    // A fully authored recording keeps legacy summaries as archival data only.
+    if(ep?.analysis?.pointPolicy==="direct_recording_only")return [];
     const known=byId(people.characters),vid=book.sourceVideoId,items=[],seen=new Set();
     const append=(n,kind,facets=[],claim=null)=>{
       if(!nonempty(n.title)||!nonempty(n.summary)||!n.refs?.length)return;
@@ -735,7 +743,7 @@
         const sections=[...new Set(facets.map(f=>f.section))];
         const article={id:"article:"+ep.id+":"+rec.id+":"+point.id,kind:"point",section:sections[0],sections,
           title:point.title,paragraphs:[point.body],basis:point.basis,facets:[...facets],refs:[...point.refs],pointSources:[source],
-          relatedIds:[...new Set(point.facets.map(f=>f.characterId).filter(x=>x!==id))],notableTerms:notableTerms(point.notableTerms,point.refs,id)};
+          relatedIds:[...new Set([...point.facets.map(f=>f.characterId),...facets.flatMap(f=>f.relatedIds||[])].filter(x=>x!==id&&people.characters.some(p=>p.id===x)))],notableTerms:notableTerms(point.notableTerms,point.refs,id)};
         seenPoints.set(key,article);articles.push(article);
       }
     }
