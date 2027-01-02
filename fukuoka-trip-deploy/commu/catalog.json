@@ -80,7 +80,11 @@
         "temari",
         "sena",
         "asari",
-        "rinwa"
+        "rinwa",
+        "lilja",
+        "sumika",
+        "kotone",
+        "saki"
       ],
       "mentionedIds": [
         "china",
@@ -93,7 +97,7 @@
       "publishedDate": null,
       "reviewStatus": "partial",
       "file": "episodes/affection-misuzu-01-37.json",
-      "summary": "親愛度全37話のOCR一次走査完了。全話から代表場面の独自要旨を登録。話数境界は画面表示の最初の確認点（概算）。原音・全発言の完全照合は未完了。",
+      "summary": "親愛度全37話の画面OCR一次走査済み。話者名の画像再照合を実施中。原文の完全照合は未完了。",
       "partCount": 37,
       "sourceParts": [
         {

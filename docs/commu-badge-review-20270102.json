@@ -1,0 +1,4036 @@
+{
+  "date": "2027-01-02",
+  "episode": "affection-misuzu-01-37",
+  "source": "user-provided Drive split videos",
+  "validation": {
+    "correct": 76,
+    "abstained": 1
+  },
+  "holdoutErrors": [],
+  "before": {
+    "total": 2551,
+    "unknown": 508,
+    "held": 1134
+  },
+  "after": {
+    "total": 2514,
+    "unknown": 81,
+    "held": 872,
+    "pending": 1
+  },
+  "updated": 386,
+  "cleared": 222,
+  "removed": 41,
+  "restored": 4,
+  "repeats": 3,
+  "decisions": [
+    {
+      "recording": "episode-4",
+      "id": "t0062",
+      "startSec": 997,
+      "role": "misuzu",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-7",
+      "id": "t0006",
+      "startSec": 1571,
+      "role": "temari",
+      "method": "screen_anchor",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-7",
+      "id": "t0008",
+      "startSec": 1577,
+      "role": "temari",
+      "method": "screen_anchor",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-7",
+      "id": "t0010",
+      "startSec": 1584,
+      "role": "temari",
+      "method": "screen_anchor",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-7",
+      "id": "t0016",
+      "startSec": 1609,
+      "role": "temari",
+      "method": "screen_anchor",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-7",
+      "id": "t0017",
+      "startSec": 1614,
+      "role": "temari",
+      "method": "screen_anchor",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-7",
+      "id": "t0018",
+      "startSec": 1617,
+      "role": "temari",
+      "method": "screen_anchor",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-7",
+      "id": "t0019",
+      "startSec": 1619,
+      "role": "temari",
+      "method": "screen_anchor",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-7",
+      "id": "t0021",
+      "startSec": 1626,
+      "role": "temari",
+      "method": "screen_anchor",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-7",
+      "id": "t0022",
+      "startSec": 1631,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-7",
+      "id": "t0023",
+      "startSec": 1634,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-7",
+      "id": "t0024",
+      "startSec": 1639,
+      "role": "lilja",
+      "method": "screen_anchor",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-7",
+      "id": "t0025",
+      "startSec": 1644,
+      "role": "sumika",
+      "method": "screen_anchor",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-7",
+      "id": "t0026",
+      "startSec": 1648,
+      "role": "kotone",
+      "method": "screen_anchor",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-7",
+      "id": "t0027",
+      "startSec": 1653,
+      "role": "saki",
+      "method": "screen_anchor",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-7",
+      "id": "t0030",
+      "startSec": 1665,
+      "role": "kotone",
+      "method": "screen_anchor",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-7",
+      "id": "t0031",
+      "startSec": 1668,
+      "role": "lilja",
+      "method": "screen_anchor",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-7",
+      "id": "t0032",
+      "startSec": 1671,
+      "role": "sumika",
+      "method": "screen_anchor",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-7",
+      "id": "t0033",
+      "startSec": 1676,
+      "role": "saki",
+      "method": "screen_anchor",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-7",
+      "id": "t0034",
+      "startSec": 1680,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-7",
+      "id": "t0039",
+      "startSec": 1699,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-7",
+      "id": "t0042",
+      "startSec": 1709,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-7",
+      "id": "t0046",
+      "startSec": 1725,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-7",
+      "id": "t0048",
+      "startSec": 1733,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-7",
+      "id": "t0049",
+      "startSec": 1737,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-7",
+      "id": "t0056",
+      "startSec": 1770,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-7",
+      "id": "t0057",
+      "startSec": 1772,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-9",
+      "id": "t0033",
+      "startSec": 2268,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-9",
+      "id": "t0035",
+      "startSec": 2271,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-9",
+      "id": "t0037",
+      "startSec": 2276,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-9",
+      "id": "t0038",
+      "startSec": 2279,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-9",
+      "id": "t0043",
+      "startSec": 2293,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-9",
+      "id": "t0044",
+      "startSec": 2297,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-9",
+      "id": "t0045",
+      "startSec": 2304,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-9",
+      "id": "t0048",
+      "startSec": 2317,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-9",
+      "id": "t0051",
+      "startSec": 2328,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-9",
+      "id": "t0052",
+      "startSec": 2331,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-9",
+      "id": "t0054",
+      "startSec": 2337,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-9",
+      "id": "t0059",
+      "startSec": 2352,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-10",
+      "id": "t0001",
+      "startSec": 2401,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-10",
+      "id": "t0004",
+      "startSec": 2414,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-10",
+      "id": "t0007",
+      "startSec": 2422,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-10",
+      "id": "t0008",
+      "startSec": 2426,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-10",
+      "id": "t0011",
+      "startSec": 2442,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-10",
+      "id": "t0025",
+      "startSec": 2511,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-12",
+      "id": "t0001",
+      "startSec": 3163,
+      "role": "rinwa",
+      "method": "screen_anchor",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-12",
+      "id": "t0003",
+      "startSec": 3169,
+      "role": "rinwa",
+      "method": "screen_anchor",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-12",
+      "id": "t0004",
+      "startSec": 3174,
+      "role": "rinwa",
+      "method": "screen_anchor",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-12",
+      "id": "t0007",
+      "startSec": 3194,
+      "role": "rinwa",
+      "method": "screen_anchor",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-12",
+      "id": "t0009",
+      "startSec": 3204,
+      "role": "rinwa",
+      "method": "screen_anchor",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-12",
+      "id": "t0011",
+      "startSec": 3216,
+      "role": "rinwa",
+      "method": "screen_anchor",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-12",
+      "id": "t0014",
+      "startSec": 3225,
+      "role": "rinwa",
+      "method": "screen_anchor",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-12",
+      "id": "t0015",
+      "startSec": 3232,
+      "role": "rinwa",
+      "method": "screen_anchor",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-12",
+      "id": "t0018",
+      "startSec": 3249,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-12",
+      "id": "t0021",
+      "startSec": 3266,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-12",
+      "id": "t0023",
+      "startSec": 3280,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-12",
+      "id": "t0024",
+      "startSec": 3283,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-12",
+      "id": "t0025",
+      "startSec": 3288,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-12",
+      "id": "t0029",
+      "startSec": 3309,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-12",
+      "id": "t0030",
+      "startSec": 3312,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-12",
+      "id": "t0045",
+      "startSec": 3376,
+      "role": "label:撫子",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-12",
+      "id": "t0047",
+      "startSec": 3383,
+      "role": "label:撫子",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-12",
+      "id": "t0050",
+      "startSec": 3394,
+      "role": "label:撫子",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-12",
+      "id": "t0051",
+      "startSec": 3399,
+      "role": "label:撫子",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-12",
+      "id": "t0052",
+      "startSec": 3404,
+      "role": "label:撫子",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-12",
+      "id": "t0053",
+      "startSec": 3408,
+      "role": "label:撫子",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-12",
+      "id": "t0054",
+      "startSec": 3410,
+      "role": "label:撫子",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-12",
+      "id": "t0055",
+      "startSec": 3415,
+      "role": "label:撫子",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-12",
+      "id": "t0060",
+      "startSec": 3446,
+      "role": "label:撫子",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-13",
+      "id": "t0006",
+      "startSec": 3484,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-13",
+      "id": "t0008",
+      "startSec": 3494,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-13",
+      "id": "t0009",
+      "startSec": 3497,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-13",
+      "id": "t0018",
+      "startSec": 3533,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-13",
+      "id": "t0023",
+      "startSec": 3557,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-13",
+      "id": "t0024",
+      "startSec": 3559,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-13",
+      "id": "t0026",
+      "startSec": 3569,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-13",
+      "id": "t0032",
+      "startSec": 3595,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-13",
+      "id": "t0033",
+      "startSec": 3597,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-13",
+      "id": "t0037",
+      "startSec": 3610,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-13",
+      "id": "t0043",
+      "startSec": 3634,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-13",
+      "id": "t0046",
+      "startSec": 3645,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-13",
+      "id": "t0048",
+      "startSec": 3652,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-14",
+      "id": "t0008",
+      "startSec": 3692,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-14",
+      "id": "t0023",
+      "startSec": 3753,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-14",
+      "id": "t0024",
+      "startSec": 3758,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-14",
+      "id": "t0026",
+      "startSec": 3766,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-14",
+      "id": "t0029",
+      "startSec": 3776,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-14",
+      "id": "t0032",
+      "startSec": 3791,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-14",
+      "id": "t0035",
+      "startSec": 3801,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-14",
+      "id": "t0040",
+      "startSec": 3824,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-14",
+      "id": "t0041",
+      "startSec": 3830,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-14",
+      "id": "t0048",
+      "startSec": 3865,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-14",
+      "id": "t0051",
+      "startSec": 3875,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-14",
+      "id": "t0053",
+      "startSec": 3882,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-14",
+      "id": "t0057",
+      "startSec": 3896,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-16",
+      "id": "t0007",
+      "startSec": 4170,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-16",
+      "id": "t0008",
+      "startSec": 4174,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-16",
+      "id": "t0009",
+      "startSec": 4180,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-16",
+      "id": "t0010",
+      "startSec": 4184,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-16",
+      "id": "t0011",
+      "startSec": 4189,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-16",
+      "id": "t0012",
+      "startSec": 4193,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-16",
+      "id": "t0014",
+      "startSec": 4201,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-16",
+      "id": "t0018",
+      "startSec": 4218,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-16",
+      "id": "t0019",
+      "startSec": 4225,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-16",
+      "id": "t0021",
+      "startSec": 4236,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-16",
+      "id": "t0023",
+      "startSec": 4245,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-16",
+      "id": "t0032",
+      "startSec": 4294,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-16",
+      "id": "t0038",
+      "startSec": 4327,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-16",
+      "id": "t0044",
+      "startSec": 4351,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-16",
+      "id": "t0045",
+      "startSec": 4355,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-16",
+      "id": "t0046",
+      "startSec": 4357,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-16",
+      "id": "t0049",
+      "startSec": 4373,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-16",
+      "id": "t0054",
+      "startSec": 4404,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-16",
+      "id": "t0055",
+      "startSec": 4411,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-16",
+      "id": "t0061",
+      "startSec": 4445,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-16",
+      "id": "t0069",
+      "startSec": 4496,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-16",
+      "id": "t0073",
+      "startSec": 4510,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-16",
+      "id": "t0076",
+      "startSec": 4522,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-16",
+      "id": "t0080",
+      "startSec": 4547,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-16",
+      "id": "t0081",
+      "startSec": 4550,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-17",
+      "id": "t0005",
+      "startSec": 4574,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-17",
+      "id": "t0006",
+      "startSec": 4577,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-17",
+      "id": "t0007",
+      "startSec": 4582,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-17",
+      "id": "t0011",
+      "startSec": 4605,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-17",
+      "id": "t0012",
+      "startSec": 4608,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-17",
+      "id": "t0015",
+      "startSec": 4627,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-17",
+      "id": "t0016",
+      "startSec": 4634,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-17",
+      "id": "t0022",
+      "startSec": 4661,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-17",
+      "id": "t0023",
+      "startSec": 4668,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-17",
+      "id": "t0041",
+      "startSec": 4746,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-17",
+      "id": "t0055",
+      "startSec": 4808,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-17",
+      "id": "t0058",
+      "startSec": 4824,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-17",
+      "id": "t0059",
+      "startSec": 4826,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-17",
+      "id": "t0061",
+      "startSec": 4833,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-17",
+      "id": "t0076",
+      "startSec": 4898,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-18",
+      "id": "t0002",
+      "startSec": 4917,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-18",
+      "id": "t0003",
+      "startSec": 4921,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-18",
+      "id": "t0007",
+      "startSec": 4938,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-18",
+      "id": "t0011",
+      "startSec": 4953,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-18",
+      "id": "t0030",
+      "startSec": 5033,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-19",
+      "id": "t0017",
+      "startSec": 5193,
+      "role": "label:やさしい声",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-19",
+      "id": "t0023",
+      "startSec": 5212,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-19",
+      "id": "t0030",
+      "startSec": 5242,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-19",
+      "id": "t0031",
+      "startSec": 5244,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-19",
+      "id": "t0039",
+      "startSec": 5288,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-19",
+      "id": "t0041",
+      "startSec": 5296,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0011",
+      "startSec": 5393,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0014",
+      "startSec": 5401,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0015",
+      "startSec": 5403,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0016",
+      "startSec": 5405,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0019",
+      "startSec": 5418,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0020",
+      "startSec": 5424,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0022",
+      "startSec": 5435,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0023",
+      "startSec": 5437,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0032",
+      "startSec": 5480,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0033",
+      "startSec": 5486,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0034",
+      "startSec": 5493,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0035",
+      "startSec": 5500,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0037",
+      "startSec": 5509,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0038",
+      "startSec": 5514,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0039",
+      "startSec": 5518,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0040",
+      "startSec": 5519,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0042",
+      "startSec": 5527,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0044",
+      "startSec": 5542,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0045",
+      "startSec": 5548,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0046",
+      "startSec": 5552,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-21",
+      "id": "t0015",
+      "startSec": 6006,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-21",
+      "id": "t0016",
+      "startSec": 6007,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-21",
+      "id": "t0017",
+      "startSec": 6013,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-21",
+      "id": "t0023",
+      "startSec": 6043,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-21",
+      "id": "t0027",
+      "startSec": 6058,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-21",
+      "id": "t0028",
+      "startSec": 6065,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-21",
+      "id": "t0032",
+      "startSec": 6083,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-21",
+      "id": "t0033",
+      "startSec": 6085,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-21",
+      "id": "t0045",
+      "startSec": 6137,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-21",
+      "id": "t0046",
+      "startSec": 6141,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-21",
+      "id": "t0047",
+      "startSec": 6144,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-21",
+      "id": "t0048",
+      "startSec": 6147,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-21",
+      "id": "t0051",
+      "startSec": 6163,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-21",
+      "id": "t0052",
+      "startSec": 6167,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-21",
+      "id": "t0055",
+      "startSec": 6179,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-21",
+      "id": "t0058",
+      "startSec": 6198,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-21",
+      "id": "t0061",
+      "startSec": 6215,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-22",
+      "id": "t0001",
+      "startSec": 6225,
+      "role": "label:学園長",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-22",
+      "id": "t0002",
+      "startSec": 6231,
+      "role": "label:学園長",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-22",
+      "id": "t0064",
+      "startSec": 6547,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-23",
+      "id": "t0003",
+      "startSec": 6558,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-23",
+      "id": "t0004",
+      "startSec": 6561,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-23",
+      "id": "t0005",
+      "startSec": 6567,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-23",
+      "id": "t0006",
+      "startSec": 6568,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-23",
+      "id": "t0008",
+      "startSec": 6580,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-23",
+      "id": "t0011",
+      "startSec": 6595,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-23",
+      "id": "t0012",
+      "startSec": 6601,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-23",
+      "id": "t0013",
+      "startSec": 6604,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-23",
+      "id": "t0014",
+      "startSec": 6610,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-23",
+      "id": "t0015",
+      "startSec": 6611,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-23",
+      "id": "t0016",
+      "startSec": 6613,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-23",
+      "id": "t0017",
+      "startSec": 6621,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-23",
+      "id": "t0021",
+      "startSec": 6637,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-23",
+      "id": "t0023",
+      "startSec": 6648,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-23",
+      "id": "t0035",
+      "startSec": 6715,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-23",
+      "id": "t0038",
+      "startSec": 6728,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-23",
+      "id": "t0046",
+      "startSec": 6770,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-23",
+      "id": "t0048",
+      "startSec": 6788,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-23",
+      "id": "t0056",
+      "startSec": 6835,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-23",
+      "id": "t0058",
+      "startSec": 6844,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-23",
+      "id": "t0059",
+      "startSec": 6847,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-24",
+      "id": "t0002",
+      "startSec": 6875,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-24",
+      "id": "t0004",
+      "startSec": 6883,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-24",
+      "id": "t0005",
+      "startSec": 6887,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-24",
+      "id": "t0009",
+      "startSec": 6905,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-24",
+      "id": "t0010",
+      "startSec": 6912,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-24",
+      "id": "t0012",
+      "startSec": 6920,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-24",
+      "id": "t0015",
+      "startSec": 6933,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-24",
+      "id": "t0021",
+      "startSec": 6957,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-24",
+      "id": "t0022",
+      "startSec": 6964,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-24",
+      "id": "t0023",
+      "startSec": 6971,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-24",
+      "id": "t0024",
+      "startSec": 6977,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-24",
+      "id": "t0026",
+      "startSec": 6985,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-24",
+      "id": "t0047",
+      "startSec": 7075,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-24",
+      "id": "t0048",
+      "startSec": 7079,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-24",
+      "id": "t0051",
+      "startSec": 7094,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-24",
+      "id": "t0053",
+      "startSec": 7107,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-24",
+      "id": "t0059",
+      "startSec": 7132,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-24",
+      "id": "t0061",
+      "startSec": 7139,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-24",
+      "id": "t0062",
+      "startSec": 7146,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-24",
+      "id": "t0066",
+      "startSec": 7167,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-24",
+      "id": "t0067",
+      "startSec": 7178,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-24",
+      "id": "t0068",
+      "startSec": 7181,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-24",
+      "id": "t0071",
+      "startSec": 7197,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-24",
+      "id": "t0075",
+      "startSec": 7211,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-24",
+      "id": "t0078",
+      "startSec": 7225,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-24",
+      "id": "t0079",
+      "startSec": 7230,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-24",
+      "id": "t0087",
+      "startSec": 7288,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-25",
+      "id": "t0059",
+      "startSec": 7561,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-28",
+      "id": "t0005",
+      "startSec": 8782,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-28",
+      "id": "t0007",
+      "startSec": 8789,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-28",
+      "id": "t0010",
+      "startSec": 8797,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-28",
+      "id": "t0016",
+      "startSec": 8826,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-28",
+      "id": "t0017",
+      "startSec": 8832,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-28",
+      "id": "t0018",
+      "startSec": 8838,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-28",
+      "id": "t0024",
+      "startSec": 8866,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-28",
+      "id": "t0043",
+      "startSec": 8943,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-28",
+      "id": "t0046",
+      "startSec": 8959,
+      "role": "label:一同",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-28",
+      "id": "t0071",
+      "startSec": 9065,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-29",
+      "id": "t0039",
+      "startSec": 9250,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-29",
+      "id": "t0044",
+      "startSec": 9270,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-29",
+      "id": "t0053",
+      "startSec": 9313,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-29",
+      "id": "t0057",
+      "startSec": 9334,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-29",
+      "id": "t0062",
+      "startSec": 9353,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-29",
+      "id": "t0076",
+      "startSec": 9419,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-29",
+      "id": "t0081",
+      "startSec": 9436,
+      "role": "label:十王社長",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-29",
+      "id": "t0086",
+      "startSec": 9462,
+      "role": "label:十王社長",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-29",
+      "id": "t0087",
+      "startSec": 9470,
+      "role": "label:十王社長",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-29",
+      "id": "t0088",
+      "startSec": 9475,
+      "role": "label:十王社長",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-29",
+      "id": "t0089",
+      "startSec": 9477,
+      "role": "label:十王社長",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-30",
+      "id": "t0009",
+      "startSec": 9508,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-30",
+      "id": "t0014",
+      "startSec": 9529,
+      "role": "label:一同",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-30",
+      "id": "t0036",
+      "startSec": 9588,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-30",
+      "id": "t0060",
+      "startSec": 9686,
+      "role": "sena",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-31",
+      "id": "t0014",
+      "startSec": 9854,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-31",
+      "id": "t0016",
+      "startSec": 9868,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-31",
+      "id": "t0041",
+      "startSec": 9961,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-31",
+      "id": "t0044",
+      "startSec": 9974,
+      "role": "label:十王社長",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-31",
+      "id": "t0063",
+      "startSec": 10083,
+      "role": "label:十王社長",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-31",
+      "id": "t0065",
+      "startSec": 10091,
+      "role": "label:十王社長",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-31",
+      "id": "t0066",
+      "startSec": 10095,
+      "role": "label:十王社長",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-31",
+      "id": "t0067",
+      "startSec": 10100,
+      "role": "label:十王社長",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-31",
+      "id": "t0076",
+      "startSec": 10137,
+      "role": "label:十王社長",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-31",
+      "id": "t0080",
+      "startSec": 10152,
+      "role": "label:十王社長",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-31",
+      "id": "t0081",
+      "startSec": 10157,
+      "role": "label:十王社長",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-31",
+      "id": "t0082",
+      "startSec": 10161,
+      "role": "label:十王社長",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-31",
+      "id": "t0085",
+      "startSec": 10172,
+      "role": "label:十王社長",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-31",
+      "id": "t0086",
+      "startSec": 10174,
+      "role": "label:十王社長",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-31",
+      "id": "t0087",
+      "startSec": 10181,
+      "role": "label:十王社長",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-31",
+      "id": "t0088",
+      "startSec": 10184,
+      "role": "label:十王社長",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-31",
+      "id": "t0089",
+      "startSec": 10191,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-31",
+      "id": "t0096",
+      "startSec": 10216,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-32",
+      "id": "t0002",
+      "startSec": 10229,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-32",
+      "id": "t0003",
+      "startSec": 10237,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-32",
+      "id": "t0005",
+      "startSec": 10247,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-32",
+      "id": "t0009",
+      "startSec": 10269,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-32",
+      "id": "t0014",
+      "startSec": 10304,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-32",
+      "id": "t0016",
+      "startSec": 10316,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-32",
+      "id": "t0020",
+      "startSec": 10343,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-32",
+      "id": "t0021",
+      "startSec": 10349,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-32",
+      "id": "t0023",
+      "startSec": 10361,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-32",
+      "id": "t0025",
+      "startSec": 10365,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-32",
+      "id": "t0026",
+      "startSec": 10370,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-32",
+      "id": "t0027",
+      "startSec": 10378,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-32",
+      "id": "t0029",
+      "startSec": 10390,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-32",
+      "id": "t0033",
+      "startSec": 10409,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-32",
+      "id": "t0035",
+      "startSec": 10417,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-32",
+      "id": "t0036",
+      "startSec": 10428,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-32",
+      "id": "t0042",
+      "startSec": 10459,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-32",
+      "id": "t0044",
+      "startSec": 10469,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-32",
+      "id": "t0045",
+      "startSec": 10476,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-32",
+      "id": "t0046",
+      "startSec": 10485,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-32",
+      "id": "t0049",
+      "startSec": 10495,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-32",
+      "id": "t0050",
+      "startSec": 10500,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-32",
+      "id": "t0054",
+      "startSec": 10515,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-32",
+      "id": "t0055",
+      "startSec": 10517,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-32",
+      "id": "t0056",
+      "startSec": 10524,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-32",
+      "id": "t0057",
+      "startSec": 10529,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-32",
+      "id": "t0058",
+      "startSec": 10534,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-33",
+      "id": "t0068",
+      "startSec": 10917,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-34",
+      "id": "t0001",
+      "startSec": 10923,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-34",
+      "id": "t0006",
+      "startSec": 10946,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-34",
+      "id": "t0007",
+      "startSec": 10951,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-34",
+      "id": "t0015",
+      "startSec": 11003,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-34",
+      "id": "t0017",
+      "startSec": 11007,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-34",
+      "id": "t0018",
+      "startSec": 11020,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-34",
+      "id": "t0019",
+      "startSec": 11022,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-34",
+      "id": "t0025",
+      "startSec": 11044,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-34",
+      "id": "t0031",
+      "startSec": 11061,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-34",
+      "id": "t0032",
+      "startSec": 11068,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-34",
+      "id": "t0034",
+      "startSec": 11074,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-34",
+      "id": "t0035",
+      "startSec": 11080,
+      "role": "rinwa",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-34",
+      "id": "t0036",
+      "startSec": 11090,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-34",
+      "id": "t0043",
+      "startSec": 11137,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-34",
+      "id": "t0050",
+      "startSec": 11182,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-34",
+      "id": "t0053",
+      "startSec": 11198,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-34",
+      "id": "t0054",
+      "startSec": 11200,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-34",
+      "id": "t0056",
+      "startSec": 11209,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-34",
+      "id": "t0057",
+      "startSec": 11217,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-34",
+      "id": "t0059",
+      "startSec": 11230,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-34",
+      "id": "t0066",
+      "startSec": 11271,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0001",
+      "startSec": 11508,
+      "role": "label:学園長",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0002",
+      "startSec": 11516,
+      "role": "label:学園長",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0003",
+      "startSec": 11525,
+      "role": "label:学園長",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0004",
+      "startSec": 11532,
+      "role": "label:学園長",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0005",
+      "startSec": 11540,
+      "role": "label:学園長",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0006",
+      "startSec": 11546,
+      "role": "label:学園長",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0007",
+      "startSec": 11556,
+      "role": "label:学園長",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0011",
+      "startSec": 11571,
+      "role": "label:学園長",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0071",
+      "startSec": 11983,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0078",
+      "startSec": 12012,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0081",
+      "startSec": 12027,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0082",
+      "startSec": 12035,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0083",
+      "startSec": 12037,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0086",
+      "startSec": 12057,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0088",
+      "startSec": 12064,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0089",
+      "startSec": 12068,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0090",
+      "startSec": 12072,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0093",
+      "startSec": 12088,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0094",
+      "startSec": 12090,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0096",
+      "startSec": 12100,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0097",
+      "startSec": 12103,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0098",
+      "startSec": 12109,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0101",
+      "startSec": 12125,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0102",
+      "startSec": 12128,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0103",
+      "startSec": 12131,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0106",
+      "startSec": 12142,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0108",
+      "startSec": 12156,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0109",
+      "startSec": 12162,
+      "role": "temari",
+      "method": "nameplate_match",
+      "bodyAgreement": true
+    },
+    {
+      "recording": "episode-6",
+      "id": "t0065",
+      "startSec": 1547,
+      "role": "producer",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-8",
+      "id": "t0001",
+      "startSec": 1790,
+      "role": "label:ボーカルトレーナー",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-8",
+      "id": "t0002",
+      "startSec": 1795,
+      "role": "label:ビジュアルトレーナー",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-8",
+      "id": "t0003",
+      "startSec": 1800,
+      "role": "label:ビジュアルトレーナー",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-8",
+      "id": "t0005",
+      "startSec": 1805,
+      "role": "label:ダンストレーナー",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-8",
+      "id": "t0006",
+      "startSec": 1809,
+      "role": "label:ボーカルトレーナー",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-8",
+      "id": "t0008",
+      "startSec": 1817,
+      "role": "label:ボーカルトレーナー",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-8",
+      "id": "t0009",
+      "startSec": 1821,
+      "role": "label:ビジュアルトレーナー",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-8",
+      "id": "t0010",
+      "startSec": 1826,
+      "role": "label:ボーカルトレーナー",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-8",
+      "id": "t0012",
+      "startSec": 1836,
+      "role": "label:ダンストレーナー",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-8",
+      "id": "t0014",
+      "startSec": 1844,
+      "role": "label:ダンストレーナー",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-8",
+      "id": "t0015",
+      "startSec": 1850,
+      "role": "label:ビジュアルトレーナー",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-8",
+      "id": "t0016",
+      "startSec": 1857,
+      "role": "label:ボーカルトレーナー",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-8",
+      "id": "t0017",
+      "startSec": 1863,
+      "role": "label:ダンストレーナー",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-8",
+      "id": "t0020",
+      "startSec": 1875,
+      "role": "label:ダンストレーナー",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-8",
+      "id": "t0022",
+      "startSec": 1883,
+      "role": "label:ボーカルトレーナー",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-8",
+      "id": "t0024",
+      "startSec": 1891,
+      "role": "label:ビジュアルトレーナー",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-8",
+      "id": "t0025",
+      "startSec": 1895,
+      "role": "label:ダンストレーナー",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-8",
+      "id": "t0026",
+      "startSec": 1899,
+      "role": "label:ダンストレーナー",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-9",
+      "id": "t0072",
+      "startSec": 2397,
+      "role": "producer",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-12",
+      "id": "t0036",
+      "startSec": 3346,
+      "role": "label:極月学園の生徒",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-12",
+      "id": "t0040",
+      "startSec": 3356,
+      "role": "label:極月学園の生徒",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-12",
+      "id": "t0041",
+      "startSec": 3361,
+      "role": "label:極月学園の生徒",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-12",
+      "id": "t0042",
+      "startSec": 3367,
+      "role": "label:極月学園の生徒",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-12",
+      "id": "t0043",
+      "startSec": 3372,
+      "role": "label:極月学園の生徒",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-14",
+      "id": "t0019",
+      "startSec": 3738,
+      "role": "label:佑芽と佑芽？",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-14",
+      "id": "t0020",
+      "startSec": 3743,
+      "role": "label:佑芽と佑芽？",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-19",
+      "id": "t0019",
+      "startSec": 5198,
+      "role": "label:やさしい声",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-19",
+      "id": "t0020",
+      "startSec": 5201,
+      "role": "label:やさしい声",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-19",
+      "id": "t0052",
+      "startSec": 5350,
+      "role": "label:画面内の描写",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0001",
+      "startSec": 5355,
+      "role": "label:画面内の描写",
+      "method": "manual_screen_review",
+      "bodyAgreement": false
+    },
+    {
+      "recording": "episode-3",
+      "id": "t0066",
+      "startSec": 738,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-4",
+      "id": "t0016",
+      "startSec": 799,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-6",
+      "id": "t0061",
+      "startSec": 1540,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-8",
+      "id": "t0027",
+      "startSec": 1903,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-8",
+      "id": "t0030",
+      "startSec": 1912,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-9",
+      "id": "t0015",
+      "startSec": 2193,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-9",
+      "id": "t0069",
+      "startSec": 2388,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-10",
+      "id": "t0081",
+      "startSec": 2837,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-10",
+      "id": "t0082",
+      "startSec": 2862,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-10",
+      "id": "t0083",
+      "startSec": 2868,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-10",
+      "id": "t0084",
+      "startSec": 2871,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-10",
+      "id": "t0085",
+      "startSec": 2872,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-10",
+      "id": "t0086",
+      "startSec": 2874,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-10",
+      "id": "t0087",
+      "startSec": 2875,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-10",
+      "id": "t0088",
+      "startSec": 2876,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-10",
+      "id": "t0089",
+      "startSec": 2880,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-10",
+      "id": "t0090",
+      "startSec": 2886,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-10",
+      "id": "t0091",
+      "startSec": 2903,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-10",
+      "id": "t0092",
+      "startSec": 2905,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-14",
+      "id": "t0004",
+      "startSec": 3672,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-14",
+      "id": "t0010",
+      "startSec": 3702,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-14",
+      "id": "t0011",
+      "startSec": 3702,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-14",
+      "id": "t0017",
+      "startSec": 3726,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-14",
+      "id": "t0021",
+      "startSec": 3750,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-18",
+      "id": "t0043",
+      "startSec": 5098,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0047",
+      "startSec": 5559,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0081",
+      "startSec": 5758,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0082",
+      "startSec": 5761,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0083",
+      "startSec": 5763,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0084",
+      "startSec": 5763,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0085",
+      "startSec": 5765,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0086",
+      "startSec": 5765,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0087",
+      "startSec": 5766,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0088",
+      "startSec": 5768,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0089",
+      "startSec": 5769,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0090",
+      "startSec": 5773,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0091",
+      "startSec": 5775,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0092",
+      "startSec": 5776,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0093",
+      "startSec": 5777,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0094",
+      "startSec": 5782,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0095",
+      "startSec": 5784,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-10",
+      "id": "t0076",
+      "startSec": 2775,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-10",
+      "id": "t0077",
+      "startSec": 2775,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-10",
+      "id": "t0078",
+      "startSec": 2776,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-10",
+      "id": "t0079",
+      "startSec": 2777,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-10",
+      "id": "t0080",
+      "startSec": 2780,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-16",
+      "id": "t0082",
+      "startSec": 4555,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-29",
+      "id": "t0003",
+      "startSec": 9092,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0038",
+      "startSec": 11742,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-8",
+      "id": "t0042",
+      "startSec": 1953,
+      "reason": "screen_review_repeat_of_previous",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-10",
+      "id": "t0075",
+      "startSec": 2751,
+      "reason": "screen_review_repeat_of_previous",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-29",
+      "id": "t0002",
+      "startSec": 9088,
+      "reason": "screen_review_repeat_of_previous",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-5",
+      "id": "t0035",
+      "startSec": 1149,
+      "reason": "screen_review_restored",
+      "role": "misuzu"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0026",
+      "startSec": 5453,
+      "reason": "screen_review_restored",
+      "role": "rinwa"
+    },
+    {
+      "recording": "episode-34",
+      "id": "t0002",
+      "startSec": 10925,
+      "reason": "screen_review_restored",
+      "role": "misuzu"
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0028",
+      "startSec": 11709,
+      "reason": "screen_review_restored",
+      "role": "misuzu"
+    }
+  ],
+  "remaining": [
+    {
+      "key": "misuzu_006_full:103",
+      "recording": "episode-20",
+      "id": "t0096",
+      "startSec": 5785,
+      "oldLabel": "1"
+    },
+    {
+      "key": "misuzu_006_full:107",
+      "recording": "episode-20",
+      "id": "t0097",
+      "startSec": 5790,
+      "oldLabel": "一"
+    },
+    {
+      "key": "misuzu_006_full:108",
+      "recording": "episode-20",
+      "id": "t0098",
+      "startSec": 5790,
+      "oldLabel": "V"
+    },
+    {
+      "key": "misuzu_006_full:112",
+      "recording": "episode-20",
+      "id": "t0100",
+      "startSec": 5794,
+      "oldLabel": "1171"
+    },
+    {
+      "key": "misuzu_006_full:114",
+      "recording": "episode-20",
+      "id": "t0101",
+      "startSec": 5795,
+      "oldLabel": "11"
+    },
+    {
+      "key": "misuzu_006_full:115",
+      "recording": "episode-20",
+      "id": "t0102",
+      "startSec": 5796,
+      "oldLabel": "\\"
+    },
+    {
+      "key": "misuzu_006_full:118",
+      "recording": "episode-20",
+      "id": "t0103",
+      "startSec": 5799,
+      "oldLabel": "í"
+    },
+    {
+      "key": "misuzu_006_full:119",
+      "recording": "episode-20",
+      "id": "t0104",
+      "startSec": 5800,
+      "oldLabel": "i"
+    },
+    {
+      "key": "misuzu_006_full:120",
+      "recording": "episode-20",
+      "id": "t0105",
+      "startSec": 5801,
+      "oldLabel": "i"
+    },
+    {
+      "key": "misuzu_006_full:122",
+      "recording": "episode-20",
+      "id": "t0106",
+      "startSec": 5804,
+      "oldLabel": "1:"
+    },
+    {
+      "key": "misuzu_006_full:123",
+      "recording": "episode-20",
+      "id": "t0107",
+      "startSec": 5804,
+      "oldLabel": ""
+    },
+    {
+      "key": "misuzu_006_full:124",
+      "recording": "episode-20",
+      "id": "t0108",
+      "startSec": 5806,
+      "oldLabel": "{"
+    },
+    {
+      "key": "misuzu_006_full:125",
+      "recording": "episode-20",
+      "id": "t0109",
+      "startSec": 5807,
+      "oldLabel": ""
+    },
+    {
+      "key": "misuzu_006_full:130",
+      "recording": "episode-20",
+      "id": "t0110",
+      "startSec": 5815,
+      "oldLabel": "1"
+    },
+    {
+      "key": "misuzu_006_full:131",
+      "recording": "episode-20",
+      "id": "t0111",
+      "startSec": 5817,
+      "oldLabel": "1"
+    },
+    {
+      "key": "misuzu_006_full:133",
+      "recording": "episode-20",
+      "id": "t0112",
+      "startSec": 5820,
+      "oldLabel": "、1"
+    },
+    {
+      "key": "misuzu_006_full:134",
+      "recording": "episode-20",
+      "id": "t0113",
+      "startSec": 5821,
+      "oldLabel": ".1{"
+    },
+    {
+      "key": "misuzu_006_full:135",
+      "recording": "episode-20",
+      "id": "t0114",
+      "startSec": 5822,
+      "oldLabel": ""
+    },
+    {
+      "key": "misuzu_006_full:136",
+      "recording": "episode-20",
+      "id": "t0115",
+      "startSec": 5824,
+      "oldLabel": "11"
+    },
+    {
+      "key": "misuzu_006_full:137",
+      "recording": "episode-20",
+      "id": "t0116",
+      "startSec": 5825,
+      "oldLabel": "1"
+    },
+    {
+      "key": "misuzu_006_full:143",
+      "recording": "episode-20",
+      "id": "t0118",
+      "startSec": 5834,
+      "oldLabel": ""
+    },
+    {
+      "key": "misuzu_006_full:144",
+      "recording": "episode-20",
+      "id": "t0119",
+      "startSec": 5837,
+      "oldLabel": "11"
+    },
+    {
+      "key": "misuzu_006_full:148",
+      "recording": "episode-20",
+      "id": "t0120",
+      "startSec": 5845,
+      "oldLabel": ""
+    },
+    {
+      "key": "misuzu_006_full:160",
+      "recording": "episode-20",
+      "id": "t0121",
+      "startSec": 5890,
+      "oldLabel": ""
+    },
+    {
+      "key": "misuzu_006_full:161",
+      "recording": "episode-20",
+      "id": "t0122",
+      "startSec": 5894,
+      "oldLabel": "h音"
+    },
+    {
+      "key": "misuzu_006_full:162",
+      "recording": "episode-20",
+      "id": "t0123",
+      "startSec": 5897,
+      "oldLabel": "#t-r"
+    },
+    {
+      "key": "misuzu_006_full:163",
+      "recording": "episode-20",
+      "id": "t0124",
+      "startSec": 5901,
+      "oldLabel": "74+"
+    },
+    {
+      "key": "misuzu_006_full:164",
+      "recording": "episode-20",
+      "id": "t0125",
+      "startSec": 5905,
+      "oldLabel": "上兴布和"
+    },
+    {
+      "key": "misuzu_007_full:95",
+      "recording": "episode-23",
+      "id": "t0028",
+      "startSec": 6684,
+      "oldLabel": "f"
+    },
+    {
+      "key": "misuzu_007_full:131",
+      "recording": "episode-23",
+      "id": "t0061",
+      "startSec": 6858,
+      "oldLabel": "1.1"
+    },
+    {
+      "key": "misuzu_008_full:18",
+      "recording": "episode-24",
+      "id": "t0090",
+      "startSec": 7307,
+      "oldLabel": ""
+    },
+    {
+      "key": "misuzu_008_full:77",
+      "recording": "episode-25",
+      "id": "t0052",
+      "startSec": 7530,
+      "oldLabel": ""
+    },
+    {
+      "key": "misuzu_008_full:98",
+      "recording": "episode-25",
+      "id": "t0069",
+      "startSec": 7610,
+      "oldLabel": "出会った頃の"
+    },
+    {
+      "key": "misuzu_008_full:204",
+      "recording": "episode-26",
+      "id": "t0070",
+      "startSec": 8050,
+      "oldLabel": "美\\"
+    },
+    {
+      "key": "misuzu_009_full:115",
+      "recording": "episode-27",
+      "id": "t0094",
+      "startSec": 8593,
+      "oldLabel": "1"
+    },
+    {
+      "key": "misuzu_009_full:130",
+      "recording": "episode-27",
+      "id": "t0095",
+      "startSec": 8621,
+      "oldLabel": "Y"
+    },
+    {
+      "key": "misuzu_009_full:190",
+      "recording": "episode-28",
+      "id": "t0045",
+      "startSec": 8954,
+      "oldLabel": "一同"
+    },
+    {
+      "key": "misuzu_010_full:22",
+      "recording": "episode-28",
+      "id": "t0075",
+      "startSec": 9084,
+      "oldLabel": "eA"
+    },
+    {
+      "key": "misuzu_010_full:29",
+      "recording": "episode-29",
+      "id": "t0005",
+      "startSec": 9096,
+      "oldLabel": "問き覚えのある"
+    },
+    {
+      "key": "misuzu_010_full:30",
+      "recording": "episode-29",
+      "id": "t0006",
+      "startSec": 9099,
+      "oldLabel": "問き覚えのある"
+    },
+    {
+      "key": "misuzu_010_full:33",
+      "recording": "episode-29",
+      "id": "t0009",
+      "startSec": 9108,
+      "oldLabel": "聞き覚えのある"
+    },
+    {
+      "key": "misuzu_010_full:97",
+      "recording": "episode-29",
+      "id": "t0060",
+      "startSec": 9344,
+      "oldLabel": "特別講師"
+    },
+    {
+      "key": "misuzu_010_full:98",
+      "recording": "episode-29",
+      "id": "t0061",
+      "startSec": 9349,
+      "oldLabel": "特別講師"
+    },
+    {
+      "key": "misuzu_010_full:122",
+      "recording": "episode-29",
+      "id": "t0080",
+      "startSec": 9436,
+      "oldLabel": "i"
+    },
+    {
+      "key": "misuzu_010_full:151",
+      "recording": "episode-30",
+      "id": "t0013",
+      "startSec": 9527,
+      "oldLabel": "100プロの先輩"
+    },
+    {
+      "key": "misuzu_010_full:153",
+      "recording": "episode-30",
+      "id": "t0015",
+      "startSec": 9532,
+      "oldLabel": "owl"
+    },
+    {
+      "key": "misuzu_010_full:155",
+      "recording": "episode-30",
+      "id": "t0017",
+      "startSec": 9538,
+      "oldLabel": "owl"
+    },
+    {
+      "key": "misuzu_010_full:158",
+      "recording": "episode-30",
+      "id": "t0018",
+      "startSec": 9541,
+      "oldLabel": "1"
+    },
+    {
+      "key": "misuzu_010_full:159",
+      "recording": "episode-30",
+      "id": "t0019",
+      "startSec": 9543,
+      "oldLabel": "owl"
+    },
+    {
+      "key": "misuzu_010_full:160",
+      "recording": "episode-30",
+      "id": "t0020",
+      "startSec": 9546,
+      "oldLabel": "???"
+    },
+    {
+      "key": "misuzu_010_full:161",
+      "recording": "episode-30",
+      "id": "t0021",
+      "startSec": 9547,
+      "oldLabel": "???"
+    },
+    {
+      "key": "misuzu_010_full:163",
+      "recording": "episode-30",
+      "id": "t0023",
+      "startSec": 9552,
+      "oldLabel": "???"
+    },
+    {
+      "key": "misuzu_010_full:164",
+      "recording": "episode-30",
+      "id": "t0024",
+      "startSec": 9554,
+      "oldLabel": "???"
+    },
+    {
+      "key": "misuzu_010_full:165",
+      "recording": "episode-30",
+      "id": "t0025",
+      "startSec": 9556,
+      "oldLabel": "???"
+    },
+    {
+      "key": "misuzu_010_full:166",
+      "recording": "episode-30",
+      "id": "t0026",
+      "startSec": 9559,
+      "oldLabel": "???"
+    },
+    {
+      "key": "misuzu_010_full:168",
+      "recording": "episode-30",
+      "id": "t0028",
+      "startSec": 9563,
+      "oldLabel": "???"
+    },
+    {
+      "key": "misuzu_010_full:171",
+      "recording": "episode-30",
+      "id": "t0031",
+      "startSec": 9571,
+      "oldLabel": "???"
+    },
+    {
+      "key": "misuzu_010_full:172",
+      "recording": "episode-30",
+      "id": "t0032",
+      "startSec": 9574,
+      "oldLabel": "???"
+    },
+    {
+      "key": "misuzu_010_full:173",
+      "recording": "episode-30",
+      "id": "t0033",
+      "startSec": 9577,
+      "oldLabel": "???"
+    },
+    {
+      "key": "misuzu_010_full:174",
+      "recording": "episode-30",
+      "id": "t0034",
+      "startSec": 9581,
+      "oldLabel": "???"
+    },
+    {
+      "key": "misuzu_010_full:181",
+      "recording": "episode-30",
+      "id": "t0039",
+      "startSec": 9603,
+      "oldLabel": "owt"
+    },
+    {
+      "key": "misuzu_010_full:201",
+      "recording": "episode-30",
+      "id": "t0055",
+      "startSec": 9662,
+      "oldLabel": "e"
+    },
+    {
+      "key": "misuzu_011_full:16",
+      "recording": "episode-31",
+      "id": "t0033",
+      "startSec": 9946,
+      "oldLabel": "C2VT"
+    },
+    {
+      "key": "misuzu_012_full:41",
+      "recording": "episode-34",
+      "id": "t0013",
+      "startSec": 10979,
+      "oldLabel": "1"
+    },
+    {
+      "key": "misuzu_012_full:81",
+      "recording": "episode-34",
+      "id": "t0030",
+      "startSec": 11060,
+      "oldLabel": "421"
+    },
+    {
+      "key": "misuzu_012_full:193",
+      "recording": "episode-36",
+      "id": "t0009",
+      "startSec": 11565,
+      "oldLabel": ""
+    },
+    {
+      "key": "misuzu_012_full:197",
+      "recording": "episode-36",
+      "id": "t0010",
+      "startSec": 11568,
+      "oldLabel": "r"
+    },
+    {
+      "key": "misuzu_013_full:15",
+      "recording": "episode-36",
+      "id": "t0034",
+      "startSec": 11739,
+      "oldLabel": "/A11"
+    },
+    {
+      "key": "misuzu_013_full:16",
+      "recording": "episode-36",
+      "id": "t0035",
+      "startSec": 11740,
+      "oldLabel": "01"
+    },
+    {
+      "key": "misuzu_013_full:17",
+      "recording": "episode-36",
+      "id": "t0036",
+      "startSec": 11740,
+      "oldLabel": "/1:\\"
+    },
+    {
+      "key": "misuzu_013_full:18",
+      "recording": "episode-36",
+      "id": "t0037",
+      "startSec": 11741,
+      "oldLabel": "/1·1"
+    },
+    {
+      "key": "misuzu_013_full:40",
+      "recording": "episode-36",
+      "id": "t0047",
+      "startSec": 11800,
+      "oldLabel": ""
+    },
+    {
+      "key": "misuzu_013_full:41",
+      "recording": "episode-36",
+      "id": "t0048",
+      "startSec": 11800,
+      "oldLabel": ""
+    },
+    {
+      "key": "misuzu_013_full:65",
+      "recording": "episode-36",
+      "id": "t0049",
+      "startSec": 11823,
+      "oldLabel": "41"
+    },
+    {
+      "key": "misuzu_013_full:219",
+      "recording": "episode-37",
+      "id": "t0069",
+      "startSec": 12567,
+      "oldLabel": "ふたり"
+    }
+  ],
+  "limitations": "Nameplate matching validates names only. Text OCR remains independent; no full-episode verification is claimed. Six unknown rows did not uniquely match checkpoint candidates."
+}
