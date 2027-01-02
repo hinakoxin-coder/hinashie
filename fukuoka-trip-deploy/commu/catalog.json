@@ -323,6 +323,257 @@
           "basis": "screen_title"
         }
       ]
+    },
+    {
+      "id": "affection-temari-01-37",
+      "category": "affection",
+      "title": "月村手毬 親愛度 第1～37話",
+      "characterIds": [
+        "temari",
+        "producer",
+        "misuzu",
+        "rinwa",
+        "saki",
+        "china",
+        "sena",
+        "asari",
+        "hiro",
+        "kotone",
+        "sumika",
+        "lilja"
+      ],
+      "mentionedIds": [],
+      "sourceVideoId": "YsjZmlbS7n4",
+      "durationSeconds": 12705,
+      "publishedDate": null,
+      "reviewStatus": "partial",
+      "file": "episodes/affection-temari-01-37.json",
+      "summary": "提供録画の全37話をOCR一次走査・話数割当済み。画面原文の照合は継続中。SyngUp!の主要場面から考察を収録。",
+      "partCount": 37,
+      "sourceParts": [
+        {
+          "number": 1,
+          "startSec": 0,
+          "endSec": 155,
+          "basis": "screen_title"
+        },
+        {
+          "number": 2,
+          "startSec": 155,
+          "endSec": 365,
+          "basis": "screen_title"
+        },
+        {
+          "number": 3,
+          "startSec": 365,
+          "endSec": 635,
+          "basis": "screen_title"
+        },
+        {
+          "number": 4,
+          "startSec": 635,
+          "endSec": 950,
+          "basis": "screen_title"
+        },
+        {
+          "number": 5,
+          "startSec": 950,
+          "endSec": 1220,
+          "basis": "screen_title"
+        },
+        {
+          "number": 6,
+          "startSec": 1220,
+          "endSec": 1510,
+          "basis": "screen_title"
+        },
+        {
+          "number": 7,
+          "startSec": 1510,
+          "endSec": 1750,
+          "basis": "screen_title"
+        },
+        {
+          "number": 8,
+          "startSec": 1750,
+          "endSec": 2045,
+          "basis": "screen_title"
+        },
+        {
+          "number": 9,
+          "startSec": 2045,
+          "endSec": 2410,
+          "basis": "screen_title"
+        },
+        {
+          "number": 10,
+          "startSec": 2410,
+          "endSec": 3090,
+          "basis": "screen_title"
+        },
+        {
+          "number": 11,
+          "startSec": 3090,
+          "endSec": 3350,
+          "basis": "screen_title"
+        },
+        {
+          "number": 12,
+          "startSec": 3350,
+          "endSec": 3605,
+          "basis": "screen_title"
+        },
+        {
+          "number": 13,
+          "startSec": 3605,
+          "endSec": 4320,
+          "basis": "screen_title"
+        },
+        {
+          "number": 14,
+          "startSec": 4320,
+          "endSec": 4675,
+          "basis": "screen_title"
+        },
+        {
+          "number": 15,
+          "startSec": 4675,
+          "endSec": 4940,
+          "basis": "screen_title"
+        },
+        {
+          "number": 16,
+          "startSec": 4940,
+          "endSec": 5315,
+          "basis": "screen_title"
+        },
+        {
+          "number": 17,
+          "startSec": 5315,
+          "endSec": 5670,
+          "basis": "screen_title"
+        },
+        {
+          "number": 18,
+          "startSec": 5670,
+          "endSec": 5915,
+          "basis": "screen_title"
+        },
+        {
+          "number": 19,
+          "startSec": 5915,
+          "endSec": 6150,
+          "basis": "screen_title"
+        },
+        {
+          "number": 20,
+          "startSec": 6150,
+          "endSec": 6630,
+          "basis": "screen_title"
+        },
+        {
+          "number": 21,
+          "startSec": 6630,
+          "endSec": 6855,
+          "basis": "screen_title"
+        },
+        {
+          "number": 22,
+          "startSec": 6855,
+          "endSec": 7115,
+          "basis": "screen_title"
+        },
+        {
+          "number": 23,
+          "startSec": 7115,
+          "endSec": 7575,
+          "basis": "screen_title"
+        },
+        {
+          "number": 24,
+          "startSec": 7575,
+          "endSec": 7980,
+          "basis": "screen_title"
+        },
+        {
+          "number": 25,
+          "startSec": 7980,
+          "endSec": 8335,
+          "basis": "screen_title"
+        },
+        {
+          "number": 26,
+          "startSec": 8335,
+          "endSec": 8835,
+          "basis": "screen_title"
+        },
+        {
+          "number": 27,
+          "startSec": 8835,
+          "endSec": 9385,
+          "basis": "screen_title"
+        },
+        {
+          "number": 28,
+          "startSec": 9385,
+          "endSec": 9615,
+          "basis": "screen_title"
+        },
+        {
+          "number": 29,
+          "startSec": 9615,
+          "endSec": 9945,
+          "basis": "screen_title"
+        },
+        {
+          "number": 30,
+          "startSec": 9945,
+          "endSec": 10245,
+          "basis": "screen_title"
+        },
+        {
+          "number": 31,
+          "startSec": 10245,
+          "endSec": 10520,
+          "basis": "screen_title"
+        },
+        {
+          "number": 32,
+          "startSec": 10520,
+          "endSec": 10910,
+          "basis": "screen_title"
+        },
+        {
+          "number": 33,
+          "startSec": 10910,
+          "endSec": 11225,
+          "basis": "screen_title"
+        },
+        {
+          "number": 34,
+          "startSec": 11225,
+          "endSec": 11485,
+          "basis": "screen_title"
+        },
+        {
+          "number": 35,
+          "startSec": 11485,
+          "endSec": 11805,
+          "basis": "screen_title"
+        },
+        {
+          "number": 36,
+          "startSec": 11805,
+          "endSec": 12115,
+          "basis": "screen_title"
+        },
+        {
+          "number": 37,
+          "startSec": 12115,
+          "endSec": 12705,
+          "basis": "screen_title"
+        }
+      ]
     }
   ]
 }
