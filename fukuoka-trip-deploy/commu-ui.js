@@ -28,12 +28,12 @@
   }
   const eligible=v=>v.commuEligible===true||(v.commuEligible==null&&catalog?.categories.some(c=>c.id===v.category)&&!v.possibleClip&&!/切り抜き|shorts|ショート|パロディ|名場面|反応集|ホーム会話/i.test(v.title??"")&&(v.durationSeconds==null||v.durationSeconds>=90)&&v.availability==="public");
   const link=(label,url,css="commu-link",external=false)=>{const a=$("a",css,label);a.href=url;if(external){a.target="_blank";a.rel="noopener noreferrer";}return a;};
-  // The episode files contain the original text directly. Never mix an older
-  // cached encrypted episode with the current reader, including in iOS webviews.
-  const episodeLoadRevision=Date.now().toString(36);
+  // Catalog, character registry and recordings form one validated snapshot.
+  // Never combine a fresh recording with a cached character registry (e.g. a new speaker).
+  let episodeLoadRevision=Date.now().toString(36);
   const fetchJSON=async path=>{
-    const episodeFile=path.startsWith("commu/episodes/");
-    const r=await fetch(path+(episodeFile?"?v=original-v2-"+episodeLoadRevision:"?v=41"),{cache:episodeFile?"no-store":"no-cache"});
+    const coreFile=path==="commu/catalog.json"||path==="commu/characters.json"||path.startsWith("commu/episodes/");
+    const r=await fetch(path+(coreFile?"?v=core-v3-"+episodeLoadRevision:"?v=41"),{cache:coreFile?"no-store":"no-cache"});
     if(!r.ok)throw Error("HTTP "+r.status+" – "+path);
     return r.json();
   };
@@ -1259,14 +1259,23 @@
       rows:[],notes:readerAnnotations(book,null),partMetadata:{...v,...d,sourceParts:d.sourceParts||v?.sourceParts},
       partPanel:episodeProgress(book?.partProgress||M.partProgress(v,null),null,null,true),cast:book?.cast||[],duration:d.durationSeconds});
   }
+  async function loadCore(){
+    // Deployment can briefly expose different generations. Retry the whole
+    // validated snapshot once, never remove or silently skip any dialogue.
+    for(let attempt=0;attempt<2;attempt++){
+      if(attempt)episodeLoadRevision=Date.now().toString(36)+"-retry";
+      [catalog,people]=await Promise.all([fetchJSON("commu/catalog.json"),fetchJSON("commu/characters.json")]);
+      episodes=await Promise.all(catalog.episodes.map(e=>{
+        if(!/^[a-z0-9][a-z0-9_-]*$/.test(e.id)||e.file!=="episodes/"+e.id+".json")throw Error("Invalid episode path");
+        return fetchJSON("commu/"+e.file);
+      }));
+      const errors=M.validate(catalog,people,episodes);
+      if(!errors.length)return;
+      if(attempt)throw Error("データ検証失敗: "+errors.join(" / "));
+    }
+  }
   async function main(){
-    [catalog,people,inventory,runReport,diagnostic,mediaDiagnostic]=await Promise.all([fetchJSON("commu/catalog.json"),fetchJSON("commu/characters.json"),optionalJSON("commu/inventory.json"),optionalJSON("commu/run-latest.json"),optionalJSON("commu/diagnostic.json"),optionalJSON("commu/media-diagnostic.json")]);
-    // MVP: one episode; after inventory expansion replace bulk fetch with a generated search index.
-    episodes=await Promise.all(catalog.episodes.map(e=>{
-      if(!/^[a-z0-9][a-z0-9_-]*$/.test(e.id)||e.file!=="episodes/"+e.id+".json")throw Error("Invalid episode path");
-      return fetchJSON("commu/"+e.file);
-    }));
-    const errors=M.validate(catalog,people,episodes);if(errors.length)throw Error("データ検証失敗: "+errors.join(" / "));
+    await Promise.all([loadCore(),Promise.all([optionalJSON("commu/inventory.json"),optionalJSON("commu/run-latest.json"),optionalJSON("commu/diagnostic.json"),optionalJSON("commu/media-diagnostic.json")]).then(values=>{[inventory,runReport,diagnostic,mediaDiagnostic]=values;})]);
     personMap=M.byId(people.characters);episodeMap=M.byId(episodes);catalogMap=M.byId(catalog.episodes);
 
     const [index,analysis,corrections,releases,profiles,context]=await Promise.all([optionalJSON("commu/knowledge-index.json"),optionalJSON("commu/knowledge-notes.json"),optionalJSON("commu/identity-corrections.json"),optionalJSON("commu/release-dates.json"),optionalJSON("commu/profile-facts.json"),optionalJSON("commu/story-context.json")]);
