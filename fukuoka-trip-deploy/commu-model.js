@@ -11,6 +11,8 @@
   const validId = s => typeof s === "string" && /^[a-z0-9][a-z0-9_-]*$/.test(s);
   const nonempty = s => typeof s === "string" && !!s.trim();
   const integer = n => Number.isInteger(n);
+  // Replace player-specific producer names in the view only; source fingerprints remain intact.
+  function publicText(s){return typeof s==="string"?s.replace(/スコイド\s*[PＰ]/gu,"プロデューサー"):s;}
   function normalize(s){ return String(s ?? "").normalize("NFKC").replace(/\s+/g,"").toLowerCase(); }
   function time(seconds){
     if (!integer(seconds) || seconds < 0) return "不明";
@@ -151,8 +153,8 @@
       const identified=!!t.speakerId||collective;
       return {id:"recording:"+ep.id+":"+r.id+":"+t.id,anchor:"recording-"+(r.id==="episode-1"?"":r.id+"-")+t.id,episodeId:ep.id,videoId:ep.source.videoId,
         sourceTimeline:r.id,sourceLabel:r.label,title:meta.title,category:meta.category,startSec:t.startSec,endSec:t.endSec,speakerId:t.speakerId,
-        speakerName:t.speakerId?known.get(t.speakerId).name:t.speakerLabel||"話者不明",targetIds:t.targetIds,mentionedIds:t.mentionedIds,
-        text:nonempty(t.text)?t.text:"",originalText:nonempty(t.text)?t.text:null,phrase:!t.ocrReview&&nonempty(t.text)?t.text:null,scene:t.scene,verification:"candidate",ambiguity:identified?"medium":"high",fingerprint:t.fingerprint,
+        speakerName:t.speakerId?known.get(t.speakerId).name:publicText(t.speakerLabel)||"話者不明",targetIds:t.targetIds,mentionedIds:t.mentionedIds,
+        text:nonempty(t.text)?publicText(t.text):"",originalText:nonempty(t.text)?publicText(t.text):null,phrase:!t.ocrReview&&nonempty(t.text)?publicText(t.text):null,scene:t.scene,verification:"candidate",ambiguity:identified?"medium":"high",fingerprint:t.fingerprint,
         ocrFirstPass:r.coverageStatus==="ocr_first_pass",screenRowsReviewed:!t.ocrReview&&(r.coverageStatus==="screen_rows_reviewed"||t.bodyReview?.method==="manual_screen_review"),ocrReview:!!t.ocrReview,screenKind:t.screenKind,
         wordingBasis:"screen_only",speakerBasis:identified?"screen_label":"unclear",tags:[],topics:[],kind:"speech",level:identified?"medium":"high",
         raw:{verification:"candidate",sourceSignals:{wording:"screen_only"}},curated:true};
@@ -485,6 +487,33 @@
     const lo=Number(m?.[1]||one?.[1]),hi=Number(m?.[2]||one?.[1]);
     return affectionSteps.find(s=>lo<=hi&&lo>=s.first&&hi<=s.last)?.step||null;
   }
+  const phaseLabels={childhood:"幼少期",middle:"中等部",step1:"STEP 1・初公演",step2:"STEP 2・N.I.A",step3:"STEP 3・夏のH.I.F",step4:"STEP 4・冬のH.I.Fへ","after-step4":"STEP 4以降",unknown:"作中時期未確定"};
+  const phaseOrder=["childhood","middle","step1","step2","step3","step4","after-step4","unknown"];
+  function storyPhase(ref,book={},config={}){
+    const category=book.category||ref?.category,title=book.title||ref?.title||"";
+    let phase="unknown",basis="unknown";
+    if(category==="affection"){
+      const step=book.partCount===37&&ref?.sourceTimeline?affectionStepForPart(ref.sourceTimeline)?.step:affectionStep({...book,title,category});
+      if(step){phase="step"+step;basis="affection";}
+    }
+    if(phase==="unknown")for(const rule of config.storyRules||[]){
+      if(rule.category!==category)continue;
+      if(rule.titleContains?normalize(title).includes(normalize(rule.titleContains)):rule.titlePattern&&new RegExp(rule.titlePattern,"u").test(title)){
+        if(phaseOrder.includes(rule.phase)){phase=rule.phase;basis=rule.basis||"user_context";break;}
+      }
+    }
+    return {id:phase,label:phaseLabels[phase],basis,order:phaseOrder.indexOf(phase)};
+  }
+  function articleStoryContexts(article,lib,config={}){
+    const map=new Map();
+    for(const r of article.refs||[]){
+      const book=lib.books.get(r.videoId)||{},p=storyPhase(r,book,config),key=[p.id,p.basis,r.videoId,r.sourceTimeline||""].join("|");
+      if(!map.has(key))map.set(key,{...p,videoId:r.videoId,sourceTimeline:r.sourceTimeline,title:book.title||r.title,refs:[]});
+      map.get(key).refs.push(r);
+    }
+    return [...map.values()].sort((a,b)=>a.order-b.order||a.refs[0].startSec-b.refs[0].startSec);
+  }
+  function unitMembers(config,id){return (config.units||[]).find(u=>u.id===id)?.members||[];}
   function inputState(v){
     const p=v.progress;
     if(p.complete)return "complete";
@@ -859,10 +888,11 @@
     }).filter(x=>x.book).sort((a,b)=>chronological(a.book,b.book));
     return {directions,sources,manual,notes:notes.filter(n=>selected==="all"||n.world===selected)};
   }
-  function addressEntries(lib,people,selected="all"){
+  function addressEntries(lib,people,selected="all",config={}){
     const all=byId(people.characters), forms=new Map();
     const add=(from,to,form,basis,refs)=>{
-      if(!all.has(from)||!all.has(to)||from===to||!nonempty(form)||form.length>16||!refs.length)return;
+      form=publicText(form);
+      if(!all.has(from)||!all.has(to)||from===to||!nonempty(form)||form.length>20||!refs.length)return;
       for(const r of refs){
         if(selected!=="all"&&world(r.category)!==selected)continue;
         const key=[from,to,form].join("|");
@@ -887,8 +917,20 @@
       const names=[p.name,...(p.aliases||[])].filter(x=>x.length>=2);
       if(names.some(x=>["","ちゃん","さん","くん","先輩","様","さま"].some(s=>form===x+s)))add(r.speakerId,to,form,"screen",[r]);
     }
+    // Recorded rows are not in the old summary index. Only direct vocative
+    // prefixes with a delimiter are address candidates; ordinary mentions are excluded.
+    const aliases=[...all.values()].flatMap(p=>{
+      const names=[p.name,...(p.aliases||[])].filter(n=>n.length>=2);
+      return [...new Set([...names.flatMap(n=>[n,n+"さん",n+"ちゃん",n+"くん",n+"先輩",n+"様"]),...(config.addressAliases?.[p.id]||[])])].map(form=>({id:p.id,form}));
+    }).sort((a,b)=>b.form.length-a.form.length);
+    for(const {rows} of lib.recordings||[])for(const r of rows){
+      if(!r.speakerId||r.ocrReview||r.screenKind==="screen_description"||!r.originalText||r.speakerBasis!=="screen_label")continue;
+      const s=publicText(r.originalText).trim().replace(/^[「『（]+/u,"");
+      const hit=aliases.find(a=>a.id!==r.speakerId&&s.startsWith(a.form)&&/^[、。！？!?…・\s」』）]/u.test(s.slice(a.form.length)));
+      if(hit)add(r.speakerId,hit.id,hit.form,"screen",[r]);
+    }
     return [...forms.values()].sort((a,b)=>a.from.localeCompare(b.from)||a.to.localeCompare(b.to)||a.form.localeCompare(b.form));
   }
-  return Object.freeze({sourceParts,sourcePartLabel,recordingPartOptions,recordingList,partProgress,recordingRows,recordingPoints,commuOwner,commuBrowseEntries,affectionStep,affectionStepForPart,affectionSteps,chapterCitation,affectionSlots,inputState,profileSections,profileFacts,profileArticles,candidatePoints,notableTerms,chronology,chronological,conversationRows,readerSections,correctObservation,pairDirectory,pairPerspective,addressEntries,world,worldLabel,chapterOrder,isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
+  return Object.freeze({publicText,storyPhase,articleStoryContexts,unitMembers,sourceParts,sourcePartLabel,recordingPartOptions,recordingList,partProgress,recordingRows,recordingPoints,commuOwner,commuBrowseEntries,affectionStep,affectionStepForPart,affectionSteps,chapterCitation,affectionSlots,inputState,profileSections,profileFacts,profileArticles,candidatePoints,notableTerms,chronology,chronological,conversationRows,readerSections,correctObservation,pairDirectory,pairPerspective,addressEntries,world,worldLabel,chapterOrder,isSpeech,organize,moments,perspective,rowPeople,coverageRanges,voiceBasis,normalize,time,videoUrl,detailUrl,characterUrl,validate,filterEpisodes,characterClaims,byId});
 });
 

@@ -1,0 +1,402 @@
+{
+  "schemaVersion": 1,
+  "units": [
+    {
+      "id": "syngup",
+      "name": "SyngUp!",
+      "members": [
+        "temari",
+        "misuzu",
+        "rinwa"
+      ],
+      "color": "#9686c9"
+    },
+    {
+      "id": "reiris",
+      "name": "Re;IRIS",
+      "members": [
+        "saki",
+        "temari",
+        "kotone"
+      ],
+      "color": "#ef7b87"
+    },
+    {
+      "id": "begrazia",
+      "name": "Begrazia",
+      "members": [
+        "sena",
+        "ume",
+        "misuzu"
+      ],
+      "color": "#68b9ce"
+    },
+    {
+      "id": "yumepathy",
+      "name": "ゆめぱしー",
+      "members": [
+        "hiro",
+        "china"
+      ],
+      "color": "#e6a765"
+    },
+    {
+      "id": "ripplesign",
+      "name": "RippleSign",
+      "members": [
+        "mao",
+        "rinami"
+      ],
+      "color": "#d68eaf"
+    },
+    {
+      "id": "reversi",
+      "name": "REVERSI",
+      "members": [
+        "sumika",
+        "lilja"
+      ],
+      "color": "#79bca0"
+    },
+    {
+      "id": "kaigou",
+      "name": "乖轟",
+      "members": [
+        "mao",
+        "tsubame"
+      ],
+      "color": "#8e9bbf"
+    }
+  ],
+  "storyRules": [
+    {
+      "titleContains": "ガラクタロード",
+      "category": "music",
+      "phase": "step4",
+      "basis": "user_context"
+    },
+    {
+      "titleContains": "海奏ララバイ",
+      "category": "music",
+      "phase": "after-step4",
+      "basis": "user_context"
+    },
+    {
+      "titleContains": "Roar",
+      "category": "music",
+      "phase": "after-step4",
+      "basis": "user_context"
+    },
+    {
+      "titlePattern": "[『「【]め[』」】]",
+      "category": "music",
+      "phase": "after-step4",
+      "basis": "user_context"
+    }
+  ],
+  "unitTimelines": {
+    "syngup": [
+      {
+        "id": "childhood",
+        "period": "幼少期（中等部以前）",
+        "title": "手毬と美鈴は家族ぐるみの幼馴染み",
+        "body": "美鈴は、手毬と姉妹のように育ったこと、早熟だった自分の心を手毬が変えたことを、後にプロデューサーへ明かす。親密さと世話を焼く姿勢の原点にあたる。",
+        "sources": [
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-27",
+            "pointId": "profile-048"
+          },
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-10",
+            "pointId": "profile-017"
+          }
+        ]
+      },
+      {
+        "id": "middle",
+        "period": "中等部・SyngUp!時代",
+        "title": "三人がそれぞれ異なる役割で支え合う",
+        "body": "手毬を主軸に、美鈴と燐羽が支えるユニットだった。美鈴にとってはトラブルがあっても輝かしい日々であり、燐羽は最初に夢を叶えた太陽だった。一方、燐羽の悩みに踏み込まなかったことが後の後悔につながった。",
+        "sources": [
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-2",
+            "pointId": "profile-004"
+          },
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-5",
+            "pointId": "profile-009"
+          },
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-15",
+            "pointId": "profile-024"
+          },
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-16",
+            "pointId": "profile-025"
+          }
+        ]
+      },
+      {
+        "id": "step1",
+        "period": "STEP 1・初公演まで",
+        "title": "解散の未練と手毬への愛着",
+        "body": "解散後の美鈴は、手毬が無理を続けるのを止めたいと考える。叱る一方、ライブを熱心に応援するほど手毬の歌を愛している。やがて、違いを無理に解消しないまま一緒にいると決め、自分も手毬を超えるという目標を語る。",
+        "sources": [
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-2",
+            "pointId": "profile-005"
+          },
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-6",
+            "pointId": "profile-011"
+          },
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-7",
+            "pointId": "profile-013"
+          },
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-10",
+            "pointId": "profile-016"
+          },
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-10",
+            "pointId": "profile-017"
+          }
+        ]
+      },
+      {
+        "id": "step2",
+        "period": "STEP 2・N.I.A前後",
+        "title": "燐羽の移籍をきっかけに関係を結び直す",
+        "body": "燐羽が移籍したことで、絶交中の美鈴は対話の機会を作るためN.I.Aに出場する。燐羽に本音をぶつけ、失った憧れを取り戻すため自分が新しい目標になることを提案する。手毬とも歌で燐羽の夢を取り戻そうとする。",
+        "sources": [
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-11",
+            "pointId": "profile-019"
+          },
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-12",
+            "pointId": "profile-020"
+          },
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-14",
+            "pointId": "profile-023"
+          },
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-16",
+            "pointId": "profile-025"
+          },
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-17",
+            "pointId": "profile-028"
+          },
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-20",
+            "pointId": "profile-033"
+          }
+        ]
+      },
+      {
+        "id": "step3",
+        "period": "STEP 3・夏のH.I.F前後",
+        "title": "三人の競争は勝敗だけでは終わらない",
+        "body": "美鈴は手毬を唯一のライバルとし、燐羽の実力とアイドルへの覚悟を尊重する。苦しむ燐羽を急がせず、本人が納得するまで待つ一方、手毬への評価は揺らがない。敗北を経て自分の歩調も見つめ直す。",
+        "sources": [
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-21",
+            "pointId": "profile-036"
+          },
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-23",
+            "pointId": "profile-040"
+          },
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-24",
+            "pointId": "profile-042"
+          },
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-25",
+            "pointId": "profile-043"
+          },
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-26",
+            "pointId": "profile-044"
+          }
+        ]
+      },
+      {
+        "id": "step4",
+        "period": "STEP 4・冬のH.I.Fへ",
+        "title": "互いの愛着とライバル意識が言葉になる",
+        "body": "手毬も、かつて美鈴を燐羽と継に取られたように感じたと打ち明ける。美鈴は手毬の最初のファン、理解者、幼馴染み、宿命のライバルと自分を位置づけ、手毬もソロアイドルとしての美鈴を好きだと答える。勝負を通じても互いの存在を肯定する。",
+        "sources": [
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-32",
+            "pointId": "profile-058"
+          },
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-33",
+            "pointId": "profile-059"
+          },
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-34",
+            "pointId": "profile-061"
+          },
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-36",
+            "pointId": "profile-068"
+          }
+        ]
+      },
+      {
+        "id": "after-step4",
+        "period": "STEP 4以降の目安・海奏ララバイ",
+        "title": "ソロ活動後も三人で遊ぶことを自然に提案する",
+        "body": "美鈴が愁佳との遊びに手毬と燐羽も誘うことを提案すると、愁佳は三人が揃った時の圧について語る。解散後も三人の関係を持ち続けている美鈴の一面が見え、愁佳も個別の印象と三人が揃う時の印象を区別している。ユニット再結成を示す発言ではない。",
+        "sources": [
+          {
+            "episodeId": "music-misuzu-kaisou-lullaby",
+            "recordingId": "episode-2",
+            "pointId": "syngup-pressure"
+          }
+        ]
+      }
+    ]
+  },
+  "addressAliases": {
+    "temari": [
+      "まりちゃん",
+      "月村さん"
+    ],
+    "misuzu": [
+      "みすず",
+      "秦谷さん"
+    ],
+    "rinwa": [
+      "りんちゃん",
+      "賀陽さん"
+    ],
+    "producer": [
+      "プロデューサー",
+      "プロデューサーくん",
+      "プロデューサーさん",
+      "プロデューサーちゃん"
+    ]
+  },
+  "characterTopics": {
+    "misuzu": [
+      {
+        "title": "のんびりした生活と、頂点を目指す意志は両立する",
+        "section": "traits",
+        "body": "美鈴は晴れの日も雨の日も昼寝を大切にし、レッスンの日を生活のこだわりに合わせようとする。休息を自分の魅力の一部と捉えつつ、効率よく成長できる機会は逃さない。親愛度STEP3で焦りから自分の歩調を失ったと気づく一方、海奏ララバイでは制作に自分から関わる姿を見せる。怠惰という一言では捉えられない、無理なく望む結果を手に入れるための価値観である。",
+        "sources": [
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-2",
+            "pointId": "profile-003"
+          },
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-26",
+            "pointId": "profile-044"
+          },
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-32",
+            "pointId": "profile-057"
+          },
+          {
+            "episodeId": "music-misuzu-kaisou-lullaby",
+            "recordingId": "episode-2",
+            "pointId": "production-agency"
+          }
+        ]
+      },
+      {
+        "title": "休息を愛し、歌でも聴く人の心を動かしたい",
+        "section": "idol",
+        "body": "美鈴は初期から、聴く人が穏やかになる歌を意識して練習していた。ただ安らいでほしいだけではなく、その心を自分で満たしたいという願いもある。その後の海奏ララバイでは、咲季がVEILを睡眠前に聴いていると知り、聴き手が求める安らぎを歌として実現することに意欲を示す。愁佳への相談や自ら歌い方を変える試みは、その願いが具体的な楽曲制作に結びついた例である。",
+        "sources": [
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-3",
+            "pointId": "profile-006"
+          },
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-5",
+            "pointId": "profile-010"
+          },
+          {
+            "episodeId": "music-misuzu-kaisou-lullaby",
+            "recordingId": "episode-1",
+            "pointId": "lullaby-purpose"
+          },
+          {
+            "episodeId": "music-misuzu-kaisou-lullaby",
+            "recordingId": "episode-2",
+            "pointId": "sing-to-explain"
+          },
+          {
+            "episodeId": "music-misuzu-kaisou-lullaby",
+            "recordingId": "episode-3",
+            "pointId": "improvisation-result"
+          }
+        ]
+      },
+      {
+        "title": "人を甘やかしたい一方で、相手の選択も尊重する",
+        "section": "relationships",
+        "body": "美鈴は親しい人の世話をすること自体を楽しみ、手毬の無理な努力には怒るほど心配する。しかし手毬とは、合わない部分を変えず一緒にいることを選んだ。咲季とも普段の相性はよくないとしながら、休日の昼寝や寝具の話では意気投合している。相手に愛着を抱くことと、何もかも同じ価値観になることを求めることは別だと分かる。",
+        "sources": [
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-4",
+            "pointId": "profile-007"
+          },
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-7",
+            "pointId": "profile-013"
+          },
+          {
+            "episodeId": "affection-misuzu-01-37",
+            "recordingId": "episode-10",
+            "pointId": "profile-016"
+          },
+          {
+            "episodeId": "music-misuzu-kaisou-lullaby",
+            "recordingId": "episode-1",
+            "pointId": "nap-friends"
+          }
+        ]
+      }
+    ]
+  }
+}
