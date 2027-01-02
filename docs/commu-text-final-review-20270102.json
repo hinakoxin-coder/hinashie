@@ -1,0 +1,56 @@
+{
+  "beforeHeld": 329,
+  "reviewed": 329,
+  "changed": 106,
+  "restored": 1,
+  "duplicates": [
+    {
+      "recordingId": "episode-8",
+      "removed": "t0003",
+      "kept": "t0002"
+    },
+    {
+      "recordingId": "episode-13",
+      "removed": "t0034",
+      "kept": "t0033"
+    },
+    {
+      "recordingId": "episode-22",
+      "removed": "t0018",
+      "kept": "t0017"
+    },
+    {
+      "recordingId": "episode-27",
+      "removed": "t0080",
+      "kept": "t0079"
+    },
+    {
+      "recordingId": "episode-29",
+      "removed": "t0089",
+      "kept": "t0088"
+    },
+    {
+      "recordingId": "episode-33",
+      "removed": "t0052",
+      "kept": "t0051"
+    },
+    {
+      "recordingId": "episode-33",
+      "removed": "t0053",
+      "kept": "t0051"
+    }
+  ],
+  "unresolved": [
+    {
+      "recordingId": "episode-31",
+      "id": "t0039",
+      "startSec": 9956,
+      "reason": "source switches before final glyph is legible"
+    }
+  ],
+  "source": "provided_drive_split_frame",
+  "date": "2027-01-02",
+  "method": "manual comparisons of outstanding OCR flags; not an independent exhaustive transcript review",
+  "afterHeld": 1,
+  "rows": 2495
+}
