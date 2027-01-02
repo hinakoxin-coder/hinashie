@@ -13,14 +13,15 @@
     "held": 1134
   },
   "after": {
-    "total": 2514,
-    "unknown": 81,
-    "held": 872,
-    "pending": 1
+    "total": 2468,
+    "unknown": 0,
+    "held": 822,
+    "pending": 1,
+    "explicitUnknown": 11
   },
-  "updated": 386,
+  "updated": 421,
   "cleared": 222,
-  "removed": 41,
+  "removed": 87,
   "restored": 4,
   "repeats": 3,
   "decisions": [
@@ -3503,534 +3504,582 @@
       "startSec": 11709,
       "reason": "screen_review_restored",
       "role": "misuzu"
-    }
-  ],
-  "remaining": [
-    {
-      "key": "misuzu_006_full:103",
-      "recording": "episode-20",
-      "id": "t0096",
-      "startSec": 5785,
-      "oldLabel": "1"
     },
     {
-      "key": "misuzu_006_full:107",
-      "recording": "episode-20",
-      "id": "t0097",
-      "startSec": 5790,
-      "oldLabel": "一"
-    },
-    {
-      "key": "misuzu_006_full:108",
-      "recording": "episode-20",
-      "id": "t0098",
-      "startSec": 5790,
-      "oldLabel": "V"
-    },
-    {
-      "key": "misuzu_006_full:112",
-      "recording": "episode-20",
-      "id": "t0100",
-      "startSec": 5794,
-      "oldLabel": "1171"
-    },
-    {
-      "key": "misuzu_006_full:114",
-      "recording": "episode-20",
-      "id": "t0101",
-      "startSec": 5795,
-      "oldLabel": "11"
-    },
-    {
-      "key": "misuzu_006_full:115",
-      "recording": "episode-20",
-      "id": "t0102",
-      "startSec": 5796,
-      "oldLabel": "\\"
-    },
-    {
-      "key": "misuzu_006_full:118",
-      "recording": "episode-20",
-      "id": "t0103",
-      "startSec": 5799,
-      "oldLabel": "í"
-    },
-    {
-      "key": "misuzu_006_full:119",
-      "recording": "episode-20",
-      "id": "t0104",
-      "startSec": 5800,
-      "oldLabel": "i"
-    },
-    {
-      "key": "misuzu_006_full:120",
-      "recording": "episode-20",
-      "id": "t0105",
-      "startSec": 5801,
-      "oldLabel": "i"
-    },
-    {
-      "key": "misuzu_006_full:122",
-      "recording": "episode-20",
-      "id": "t0106",
-      "startSec": 5804,
-      "oldLabel": "1:"
-    },
-    {
-      "key": "misuzu_006_full:123",
-      "recording": "episode-20",
-      "id": "t0107",
-      "startSec": 5804,
-      "oldLabel": ""
-    },
-    {
-      "key": "misuzu_006_full:124",
-      "recording": "episode-20",
-      "id": "t0108",
-      "startSec": 5806,
-      "oldLabel": "{"
-    },
-    {
-      "key": "misuzu_006_full:125",
-      "recording": "episode-20",
-      "id": "t0109",
-      "startSec": 5807,
-      "oldLabel": ""
-    },
-    {
-      "key": "misuzu_006_full:130",
-      "recording": "episode-20",
-      "id": "t0110",
-      "startSec": 5815,
-      "oldLabel": "1"
-    },
-    {
-      "key": "misuzu_006_full:131",
-      "recording": "episode-20",
-      "id": "t0111",
-      "startSec": 5817,
-      "oldLabel": "1"
-    },
-    {
-      "key": "misuzu_006_full:133",
-      "recording": "episode-20",
-      "id": "t0112",
-      "startSec": 5820,
-      "oldLabel": "、1"
-    },
-    {
-      "key": "misuzu_006_full:134",
-      "recording": "episode-20",
-      "id": "t0113",
-      "startSec": 5821,
-      "oldLabel": ".1{"
-    },
-    {
-      "key": "misuzu_006_full:135",
-      "recording": "episode-20",
-      "id": "t0114",
-      "startSec": 5822,
-      "oldLabel": ""
-    },
-    {
-      "key": "misuzu_006_full:136",
-      "recording": "episode-20",
-      "id": "t0115",
-      "startSec": 5824,
-      "oldLabel": "11"
-    },
-    {
-      "key": "misuzu_006_full:137",
-      "recording": "episode-20",
-      "id": "t0116",
-      "startSec": 5825,
-      "oldLabel": "1"
-    },
-    {
-      "key": "misuzu_006_full:143",
-      "recording": "episode-20",
-      "id": "t0118",
-      "startSec": 5834,
-      "oldLabel": ""
-    },
-    {
-      "key": "misuzu_006_full:144",
-      "recording": "episode-20",
-      "id": "t0119",
-      "startSec": 5837,
-      "oldLabel": "11"
-    },
-    {
-      "key": "misuzu_006_full:148",
-      "recording": "episode-20",
-      "id": "t0120",
-      "startSec": 5845,
-      "oldLabel": ""
-    },
-    {
-      "key": "misuzu_006_full:160",
-      "recording": "episode-20",
-      "id": "t0121",
-      "startSec": 5890,
-      "oldLabel": ""
-    },
-    {
-      "key": "misuzu_006_full:161",
       "recording": "episode-20",
       "id": "t0122",
       "startSec": 5894,
-      "oldLabel": "h音"
+      "role": "画面内の描写",
+      "method": "manual_screen_review"
     },
     {
-      "key": "misuzu_006_full:162",
       "recording": "episode-20",
       "id": "t0123",
       "startSec": 5897,
-      "oldLabel": "#t-r"
+      "role": "画面内の描写",
+      "method": "manual_screen_review"
     },
     {
-      "key": "misuzu_006_full:163",
       "recording": "episode-20",
       "id": "t0124",
       "startSec": 5901,
-      "oldLabel": "74+"
+      "role": "画面内の描写",
+      "method": "manual_screen_review"
     },
     {
-      "key": "misuzu_006_full:164",
       "recording": "episode-20",
       "id": "t0125",
       "startSec": 5905,
-      "oldLabel": "上兴布和"
+      "role": "画面内の描写",
+      "method": "manual_screen_review"
     },
     {
-      "key": "misuzu_007_full:95",
-      "recording": "episode-23",
-      "id": "t0028",
-      "startSec": 6684,
-      "oldLabel": "f"
-    },
-    {
-      "key": "misuzu_007_full:131",
-      "recording": "episode-23",
-      "id": "t0061",
-      "startSec": 6858,
-      "oldLabel": "1.1"
-    },
-    {
-      "key": "misuzu_008_full:18",
       "recording": "episode-24",
       "id": "t0090",
       "startSec": 7307,
-      "oldLabel": ""
+      "role": "id:misuzu",
+      "method": "manual_screen_review"
     },
     {
-      "key": "misuzu_008_full:77",
       "recording": "episode-25",
       "id": "t0052",
       "startSec": 7530,
-      "oldLabel": ""
+      "role": "画面内の描写",
+      "method": "manual_screen_review"
     },
     {
-      "key": "misuzu_008_full:98",
       "recording": "episode-25",
       "id": "t0069",
       "startSec": 7610,
-      "oldLabel": "出会った頃の"
+      "role": "出会った頃の燐羽",
+      "method": "manual_screen_review"
     },
     {
-      "key": "misuzu_008_full:204",
       "recording": "episode-26",
       "id": "t0070",
       "startSec": 8050,
-      "oldLabel": "美\\"
+      "role": "id:misuzu",
+      "method": "manual_screen_review"
     },
     {
-      "key": "misuzu_009_full:115",
-      "recording": "episode-27",
-      "id": "t0094",
-      "startSec": 8593,
-      "oldLabel": "1"
-    },
-    {
-      "key": "misuzu_009_full:130",
-      "recording": "episode-27",
-      "id": "t0095",
-      "startSec": 8621,
-      "oldLabel": "Y"
-    },
-    {
-      "key": "misuzu_009_full:190",
       "recording": "episode-28",
       "id": "t0045",
       "startSec": 8954,
-      "oldLabel": "一同"
+      "role": "一同",
+      "method": "manual_screen_review"
     },
     {
-      "key": "misuzu_010_full:22",
-      "recording": "episode-28",
-      "id": "t0075",
-      "startSec": 9084,
-      "oldLabel": "eA"
-    },
-    {
-      "key": "misuzu_010_full:29",
       "recording": "episode-29",
       "id": "t0005",
       "startSec": 9096,
-      "oldLabel": "問き覚えのある"
+      "role": "聞き覚えのある声",
+      "method": "manual_screen_review"
     },
     {
-      "key": "misuzu_010_full:30",
       "recording": "episode-29",
       "id": "t0006",
       "startSec": 9099,
-      "oldLabel": "問き覚えのある"
+      "role": "聞き覚えのある声",
+      "method": "manual_screen_review"
     },
     {
-      "key": "misuzu_010_full:33",
       "recording": "episode-29",
       "id": "t0009",
       "startSec": 9108,
-      "oldLabel": "聞き覚えのある"
+      "role": "聞き覚えのある声",
+      "method": "manual_screen_review"
     },
     {
-      "key": "misuzu_010_full:97",
       "recording": "episode-29",
       "id": "t0060",
       "startSec": 9344,
-      "oldLabel": "特別講師"
+      "role": "特別講師",
+      "method": "manual_screen_review"
     },
     {
-      "key": "misuzu_010_full:98",
       "recording": "episode-29",
       "id": "t0061",
       "startSec": 9349,
-      "oldLabel": "特別講師"
+      "role": "特別講師",
+      "method": "manual_screen_review"
     },
     {
-      "key": "misuzu_010_full:122",
-      "recording": "episode-29",
-      "id": "t0080",
-      "startSec": 9436,
-      "oldLabel": "i"
-    },
-    {
-      "key": "misuzu_010_full:151",
       "recording": "episode-30",
       "id": "t0013",
       "startSec": 9527,
-      "oldLabel": "100プロの先輩"
+      "role": "100プロの先輩",
+      "method": "manual_screen_review"
     },
     {
-      "key": "misuzu_010_full:153",
       "recording": "episode-30",
       "id": "t0015",
       "startSec": 9532,
-      "oldLabel": "owl"
+      "role": "owl",
+      "method": "manual_screen_review"
     },
     {
-      "key": "misuzu_010_full:155",
       "recording": "episode-30",
       "id": "t0017",
       "startSec": 9538,
-      "oldLabel": "owl"
+      "role": "owl",
+      "method": "manual_screen_review"
     },
     {
-      "key": "misuzu_010_full:158",
-      "recording": "episode-30",
-      "id": "t0018",
-      "startSec": 9541,
-      "oldLabel": "1"
-    },
-    {
-      "key": "misuzu_010_full:159",
       "recording": "episode-30",
       "id": "t0019",
       "startSec": 9543,
-      "oldLabel": "owl"
+      "role": "owl",
+      "method": "manual_screen_review"
     },
     {
-      "key": "misuzu_010_full:160",
       "recording": "episode-30",
       "id": "t0020",
       "startSec": 9546,
-      "oldLabel": "???"
+      "role": "？？？",
+      "method": "manual_screen_review"
     },
     {
-      "key": "misuzu_010_full:161",
       "recording": "episode-30",
       "id": "t0021",
       "startSec": 9547,
-      "oldLabel": "???"
+      "role": "？？？",
+      "method": "manual_screen_review"
     },
     {
-      "key": "misuzu_010_full:163",
       "recording": "episode-30",
       "id": "t0023",
       "startSec": 9552,
-      "oldLabel": "???"
+      "role": "？？？",
+      "method": "manual_screen_review"
     },
     {
-      "key": "misuzu_010_full:164",
       "recording": "episode-30",
       "id": "t0024",
       "startSec": 9554,
-      "oldLabel": "???"
+      "role": "？？？",
+      "method": "manual_screen_review"
     },
     {
-      "key": "misuzu_010_full:165",
       "recording": "episode-30",
       "id": "t0025",
       "startSec": 9556,
-      "oldLabel": "???"
+      "role": "？？？",
+      "method": "manual_screen_review"
     },
     {
-      "key": "misuzu_010_full:166",
       "recording": "episode-30",
       "id": "t0026",
       "startSec": 9559,
-      "oldLabel": "???"
+      "role": "？？？",
+      "method": "manual_screen_review"
     },
     {
-      "key": "misuzu_010_full:168",
       "recording": "episode-30",
       "id": "t0028",
       "startSec": 9563,
-      "oldLabel": "???"
+      "role": "？？？",
+      "method": "manual_screen_review"
     },
     {
-      "key": "misuzu_010_full:171",
       "recording": "episode-30",
       "id": "t0031",
       "startSec": 9571,
-      "oldLabel": "???"
+      "role": "？？？",
+      "method": "manual_screen_review"
     },
     {
-      "key": "misuzu_010_full:172",
       "recording": "episode-30",
       "id": "t0032",
       "startSec": 9574,
-      "oldLabel": "???"
+      "role": "？？？",
+      "method": "manual_screen_review"
     },
     {
-      "key": "misuzu_010_full:173",
       "recording": "episode-30",
       "id": "t0033",
       "startSec": 9577,
-      "oldLabel": "???"
+      "role": "？？？",
+      "method": "manual_screen_review"
     },
     {
-      "key": "misuzu_010_full:174",
       "recording": "episode-30",
       "id": "t0034",
       "startSec": 9581,
-      "oldLabel": "???"
+      "role": "？？？",
+      "method": "manual_screen_review"
     },
     {
-      "key": "misuzu_010_full:181",
       "recording": "episode-30",
       "id": "t0039",
       "startSec": 9603,
-      "oldLabel": "owt"
+      "role": "owl",
+      "method": "manual_screen_review"
     },
     {
-      "key": "misuzu_010_full:201",
-      "recording": "episode-30",
-      "id": "t0055",
-      "startSec": 9662,
-      "oldLabel": "e"
-    },
-    {
-      "key": "misuzu_011_full:16",
-      "recording": "episode-31",
-      "id": "t0033",
-      "startSec": 9946,
-      "oldLabel": "C2VT"
-    },
-    {
-      "key": "misuzu_012_full:41",
-      "recording": "episode-34",
-      "id": "t0013",
-      "startSec": 10979,
-      "oldLabel": "1"
-    },
-    {
-      "key": "misuzu_012_full:81",
-      "recording": "episode-34",
-      "id": "t0030",
-      "startSec": 11060,
-      "oldLabel": "421"
-    },
-    {
-      "key": "misuzu_012_full:193",
-      "recording": "episode-36",
-      "id": "t0009",
-      "startSec": 11565,
-      "oldLabel": ""
-    },
-    {
-      "key": "misuzu_012_full:197",
-      "recording": "episode-36",
-      "id": "t0010",
-      "startSec": 11568,
-      "oldLabel": "r"
-    },
-    {
-      "key": "misuzu_013_full:15",
-      "recording": "episode-36",
-      "id": "t0034",
-      "startSec": 11739,
-      "oldLabel": "/A11"
-    },
-    {
-      "key": "misuzu_013_full:16",
-      "recording": "episode-36",
-      "id": "t0035",
-      "startSec": 11740,
-      "oldLabel": "01"
-    },
-    {
-      "key": "misuzu_013_full:17",
-      "recording": "episode-36",
-      "id": "t0036",
-      "startSec": 11740,
-      "oldLabel": "/1:\\"
-    },
-    {
-      "key": "misuzu_013_full:18",
-      "recording": "episode-36",
-      "id": "t0037",
-      "startSec": 11741,
-      "oldLabel": "/1·1"
-    },
-    {
-      "key": "misuzu_013_full:40",
-      "recording": "episode-36",
-      "id": "t0047",
-      "startSec": 11800,
-      "oldLabel": ""
-    },
-    {
-      "key": "misuzu_013_full:41",
-      "recording": "episode-36",
-      "id": "t0048",
-      "startSec": 11800,
-      "oldLabel": ""
-    },
-    {
-      "key": "misuzu_013_full:65",
-      "recording": "episode-36",
-      "id": "t0049",
-      "startSec": 11823,
-      "oldLabel": "41"
-    },
-    {
-      "key": "misuzu_013_full:219",
       "recording": "episode-37",
       "id": "t0069",
       "startSec": 12567,
-      "oldLabel": "ふたり"
+      "role": "ふたり",
+      "method": "manual_screen_review"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0096",
+      "startSec": 5785,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0097",
+      "startSec": 5790,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0098",
+      "startSec": 5790,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0100",
+      "startSec": 5794,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0101",
+      "startSec": 5795,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0102",
+      "startSec": 5796,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0103",
+      "startSec": 5799,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0104",
+      "startSec": 5800,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0105",
+      "startSec": 5801,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0106",
+      "startSec": 5804,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0107",
+      "startSec": 5804,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0108",
+      "startSec": 5806,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0109",
+      "startSec": 5807,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0110",
+      "startSec": 5815,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0111",
+      "startSec": 5817,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0112",
+      "startSec": 5820,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0113",
+      "startSec": 5821,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0114",
+      "startSec": 5822,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0115",
+      "startSec": 5824,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0116",
+      "startSec": 5825,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0118",
+      "startSec": 5834,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0119",
+      "startSec": 5837,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0120",
+      "startSec": 5845,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0121",
+      "startSec": 5890,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-23",
+      "id": "t0028",
+      "startSec": 6684,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-23",
+      "id": "t0061",
+      "startSec": 6858,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-27",
+      "id": "t0094",
+      "startSec": 8593,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-27",
+      "id": "t0095",
+      "startSec": 8621,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-28",
+      "id": "t0075",
+      "startSec": 9084,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-29",
+      "id": "t0080",
+      "startSec": 9436,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-30",
+      "id": "t0018",
+      "startSec": 9541,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-30",
+      "id": "t0055",
+      "startSec": 9662,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-31",
+      "id": "t0033",
+      "startSec": 9946,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-34",
+      "id": "t0013",
+      "startSec": 10979,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-34",
+      "id": "t0030",
+      "startSec": 11060,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0009",
+      "startSec": 11565,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0010",
+      "startSec": 11568,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0034",
+      "startSec": 11739,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0035",
+      "startSec": 11740,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0036",
+      "startSec": 11740,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0037",
+      "startSec": 11741,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0047",
+      "startSec": 11800,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0048",
+      "startSec": 11800,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-36",
+      "id": "t0049",
+      "startSec": 11823,
+      "reason": "screen_review_no_dialogue_box",
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-26",
+      "id": "t0009",
+      "startSec": 7728,
+      "role": "producer",
+      "method": "manual_screen_review",
+      "bodyVerified": true
+    },
+    {
+      "recording": "episode-27",
+      "id": "t0008",
+      "startSec": 8114,
+      "role": "misuzu",
+      "method": "manual_screen_review",
+      "bodyVerified": true
+    },
+    {
+      "recording": "episode-27",
+      "id": "t0083",
+      "startSec": 8506,
+      "role": "producer",
+      "method": "manual_screen_review",
+      "bodyVerified": true
+    },
+    {
+      "recording": "episode-31",
+      "id": "t0032",
+      "startSec": 9946,
+      "role": "misuzu",
+      "method": "manual_screen_review",
+      "bodyVerified": true
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0099",
+      "startSec": 5793,
+      "reason": "screen_review_no_dialogue_box",
+      "sampleSec": 5793,
+      "reviewBasis": "provided_drive_split_frame"
+    },
+    {
+      "recording": "episode-20",
+      "id": "t0117",
+      "startSec": 5826,
+      "reason": "screen_review_no_dialogue_box",
+      "sampleSec": 5826,
+      "reviewBasis": "provided_drive_split_frame"
     }
   ],
-  "limitations": "Nameplate matching validates names only. Text OCR remains independent; no full-episode verification is claimed. Six unknown rows did not uniquely match checkpoint candidates."
+  "remaining": [],
+  "limitations": "Nameplate matching validates names only. Text OCR remains independent; no full-episode verification is claimed. Six unmatched rows checked manually. Eleven screen labels are literally ？？？.",
+  "bodyFixed": 2
 }
