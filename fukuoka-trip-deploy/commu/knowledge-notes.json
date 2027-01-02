@@ -8043,6 +8043,756 @@
       ],
       "context": "姉妹の競争についての説明と、一番星に選ばれた直後の挨拶。",
       "directions": []
+    },
+    {
+      "id": "misuzu37-weather",
+      "title": "晴れの日も雨の日も昼寝したい美鈴が、レッスンを約束した天気",
+      "summary": "晴れれば外、雨なら室内で雨音を聞きながら眠りたい美鈴が、レッスンに充てると約束したのは曇りの日だった。自分のために働くプロデューサーにも、無理をしないようにと気を配る。",
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e007",
+          "fingerprint": "fd0fe73e4ad22931"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e008",
+          "fingerprint": "02710daa77e92011"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e018",
+          "fingerprint": "331977d0c7d46613"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e019",
+          "fingerprint": "d7de8ead95dda526"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e041",
+          "fingerprint": "fdbdaf3ca3a89d21"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e052",
+          "fingerprint": "9b757aa7f15e7bf0"
+        }
+      ],
+      "updatedAt": "2027-01-02",
+      "reviewStatus": "candidate",
+      "topic": "preferences",
+      "context": "第2・4・19・24話。天気に合わせた日程の相談と、疲労時の休み方。",
+      "characterIds": [
+        "misuzu",
+        "producer"
+      ],
+      "directions": [
+        {
+          "subjectId": "misuzu",
+          "objectId": "producer",
+          "summary": "自分のために働く相手にも余裕を持ってほしいと、片付けを引き受ける。",
+          "evidenceRefs": [
+            {
+              "id": "episode:affection-misuzu-01-37:e018",
+              "fingerprint": "331977d0c7d46613"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e019",
+              "fingerprint": "d7de8ead95dda526"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "misuzu37-moon",
+      "title": "手毬を止めたかった美鈴が、客席から見直した全力の意味",
+      "summary": "仲間が無理をしていると考えた美鈴は、自分の速度で追い越して手毬に別の進み方を示そうとした。ところが応援グッズをそろえてライブを観ると、全力こそ手毬に合った速度かもしれないと迷う。本人には自分の言葉で注意し、今度は自分のライブへ誘った。",
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e012",
+          "fingerprint": "82c2adc733104c19"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e013",
+          "fingerprint": "66fc55f49fbdf4a5"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e014",
+          "fingerprint": "a03a818a713ef79c"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e017",
+          "fingerprint": "305afdfaf322aef8"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e022",
+          "fingerprint": "f308004edd5e6c68"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e023",
+          "fingerprint": "674d86255ed07b2c"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e024",
+          "fingerprint": "97cf9ba6e6408fbc"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e026",
+          "fingerprint": "71169966f0a01cc5"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e032",
+          "fingerprint": "7ad9b2560c4e5862"
+        }
+      ],
+      "updatedAt": "2027-01-02",
+      "reviewStatus": "candidate",
+      "topic": "relationship",
+      "context": "第2・3・6・7・9・13話。手毬への心配、観客としての実感、本人への働きかけ。",
+      "characterIds": [
+        "misuzu",
+        "temari"
+      ],
+      "directions": [
+        {
+          "subjectId": "misuzu",
+          "objectId": "temari",
+          "summary": "支えが必要だという見方を持ちつつ、全力で歌う手毬を応援したい気持ちにも気づく。",
+          "evidenceRefs": [
+            {
+              "id": "episode:affection-misuzu-01-37:e012",
+              "fingerprint": "82c2adc733104c19"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e013",
+              "fingerprint": "66fc55f49fbdf4a5"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e014",
+              "fingerprint": "a03a818a713ef79c"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e022",
+              "fingerprint": "f308004edd5e6c68"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e023",
+              "fingerprint": "674d86255ed07b2c"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e024",
+              "fingerprint": "97cf9ba6e6408fbc"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e026",
+              "fingerprint": "71169966f0a01cc5"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e032",
+              "fingerprint": "7ad9b2560c4e5862"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "misuzu37-voice",
+      "title": "聴き手を落ち着かせる歌に、美鈴自身の気持ちをどう乗せるか",
+      "summary": "美鈴は聴く人が穏やかになるよう練習してきた。プロデューサーがソロの課題に挙げたのは、分担して歌っていた頃とは違い、自分の感情を歌に出すこと。美鈴は自分の存在で聴衆の心を満たしたいと目標を言葉にする。",
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e015",
+          "fingerprint": "bace7a3e34b67a70"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e016",
+          "fingerprint": "f7b4946cdc4400b7"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e020",
+          "fingerprint": "2b1c7e1087afade3"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e021",
+          "fingerprint": "9199bb4209b05575"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e023",
+          "fingerprint": "674d86255ed07b2c"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e025",
+          "fingerprint": "ffa8aeaf75a8550a"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e026",
+          "fingerprint": "71169966f0a01cc5"
+        }
+      ],
+      "updatedAt": "2027-01-02",
+      "reviewStatus": "candidate",
+      "topic": "values",
+      "context": "第3・5・6・8・9話。練習への評価と、ユニットからソロへの歌い方の転換。",
+      "characterIds": [
+        "misuzu",
+        "producer",
+        "temari"
+      ],
+      "directions": [
+        {
+          "subjectId": "misuzu",
+          "objectId": "temari",
+          "summary": "心配と応援の両方があるからこそ、自分の歌を手毬に聴いてもらう機会を大切にする。",
+          "evidenceRefs": [
+            {
+              "id": "episode:affection-misuzu-01-37:e023",
+              "fingerprint": "674d86255ed07b2c"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e026",
+              "fingerprint": "71169966f0a01cc5"
+            }
+          ]
+        },
+        {
+          "subjectId": "producer",
+          "objectId": "misuzu",
+          "summary": "自分のペースで続けている努力を評価し、ソロでは本人の感情を歌に出すよう促す。",
+          "evidenceRefs": [
+            {
+              "id": "episode:affection-misuzu-01-37:e016",
+              "fingerprint": "f7b4946cdc4400b7"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e020",
+              "fingerprint": "2b1c7e1087afade3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "misuzu37-rinwa",
+      "title": "燐羽の悩みに踏み込めなかった美鈴が、友人として喧嘩を望む理由",
+      "summary": "連絡が取れない燐羽と会うため、美鈴はN.I.Aへの参加を提案する。再会して実力を競うことに同意し、怒りも本人に伝えた。以前は三人で過ごす日々を壊したくなくて悩みに気づきながら踏み込めなかったと振り返り、今度は自分を憧れの相手にしてよいと申し出る。",
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e030",
+          "fingerprint": "cd658a3d5daa7491"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e031",
+          "fingerprint": "a87d29999dda9cac"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e032",
+          "fingerprint": "7ad9b2560c4e5862"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e034",
+          "fingerprint": "b9511cd4bf551fda"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e035",
+          "fingerprint": "90c234a0038ad1b0"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e036",
+          "fingerprint": "e8f954479c646d4a"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e037",
+          "fingerprint": "b6177e66d508dfed"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e039",
+          "fingerprint": "9f2b399c2d357d1b"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e044",
+          "fingerprint": "bc12f9acb0d49015"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e045",
+          "fingerprint": "fceee89538ce2524"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e053",
+          "fingerprint": "54380bcdbbd7c0af"
+        }
+      ],
+      "updatedAt": "2027-01-02",
+      "reviewStatus": "candidate",
+      "topic": "relationship",
+      "context": "第11〜17・20・24話。移籍後の再会と、ユニット時代の回想。",
+      "characterIds": [
+        "misuzu",
+        "rinwa",
+        "temari"
+      ],
+      "directions": [
+        {
+          "subjectId": "misuzu",
+          "objectId": "rinwa",
+          "summary": "自分が憧れた燐羽にもう一度高みを目指してほしいと、今度は自分が目標になると申し出る。",
+          "evidenceRefs": [
+            {
+              "id": "episode:affection-misuzu-01-37:e031",
+              "fingerprint": "a87d29999dda9cac"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e034",
+              "fingerprint": "b9511cd4bf551fda"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e035",
+              "fingerprint": "90c234a0038ad1b0"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e036",
+              "fingerprint": "e8f954479c646d4a"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e037",
+              "fingerprint": "b6177e66d508dfed"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e044",
+              "fingerprint": "bc12f9acb0d49015"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e045",
+              "fingerprint": "fceee89538ce2524"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "misuzu37-defeat",
+      "title": "負けた悔しさを力にする美鈴が、基礎能力を伸ばしても焦った理由",
+      "summary": "手毬を意識して歌うと約束した美鈴は、敗れた後、かつて燐羽たちに届かなかった頃の感情が目標を追う力になったと語る。ところが身体を鍛えて力が伸びても、自分の好きな姿とは離れていく。焦りを認めた美鈴はプロデューサーに優しい言葉を求め、二人の約束を確かめ直す。",
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e041",
+          "fingerprint": "fdbdaf3ca3a89d21"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e046",
+          "fingerprint": "3c226ec313c516b4"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e047",
+          "fingerprint": "ef3fc1eb5c26aa7e"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e048",
+          "fingerprint": "d22933c0f7cd7514"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e049",
+          "fingerprint": "1c3b1ae7d29bed7a"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e050",
+          "fingerprint": "a39be127efe1138e"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e051",
+          "fingerprint": "9020f33360a58c7f"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e052",
+          "fingerprint": "9b757aa7f15e7bf0"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e054",
+          "fingerprint": "bb6887ae85367d63"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e055",
+          "fingerprint": "ed07b64d3393ff26"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e056",
+          "fingerprint": "ea5ff8a47fa56c74"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e057",
+          "fingerprint": "988cf1ab442e014e"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e070",
+          "fingerprint": "9444f7eb0a7a684f"
+        }
+      ],
+      "updatedAt": "2027-01-02",
+      "reviewStatus": "candidate",
+      "topic": "values",
+      "context": "第19・21〜26・33話。夏のH.I.Fでの敗北と、後から明かした焦り。",
+      "characterIds": [
+        "misuzu",
+        "producer",
+        "rinwa",
+        "temari"
+      ],
+      "directions": [
+        {
+          "subjectId": "misuzu",
+          "objectId": "producer",
+          "summary": "敗戦直後には相手を気遣い、やがて自分の迷いも明かして、一緒にもう一度挑むことを望む。",
+          "evidenceRefs": [
+            {
+              "id": "episode:affection-misuzu-01-37:e048",
+              "fingerprint": "d22933c0f7cd7514"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e055",
+              "fingerprint": "ed07b64d3393ff26"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e056",
+              "fingerprint": "ea5ff8a47fa56c74"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e070",
+              "fingerprint": "9444f7eb0a7a684f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "misuzu37-childhood",
+      "title": "手毬に振り向いてほしかった美鈴と、美鈴を取られたと感じた手毬",
+      "summary": "美鈴はプロデューサーに、手毬がライブに見入る姿を見て自分に振り向いてほしかったと明かす。幼少期を語るときには、思いどおりにいかない経験をくれたのも手毬だったと振り返る。一方、手毬は美鈴を燐羽たちに取られたように感じていたと美鈴本人に打ち明けた。",
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e009",
+          "fingerprint": "7607b63eac0f0d94"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e011",
+          "fingerprint": "9cfe14531e4a5c90"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e027",
+          "fingerprint": "669b78ccafdeaeef"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e028",
+          "fingerprint": "092cd235291d5249"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e029",
+          "fingerprint": "ab65fb227cc3fb7a"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e059",
+          "fingerprint": "7d79976e76b72329"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e060",
+          "fingerprint": "98a5cf6807a46205"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e069",
+          "fingerprint": "3b628f6d5edced5f"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e072",
+          "fingerprint": "31a229720ad9bac8"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e073",
+          "fingerprint": "c303b0ac9d7584fd"
+        }
+      ],
+      "updatedAt": "2027-01-02",
+      "reviewStatus": "candidate",
+      "topic": "family",
+      "context": "第2・10・27・32・34話。別々に語られた幼少期の回想と解散後の受け止め。",
+      "characterIds": [
+        "misuzu",
+        "temari",
+        "rinwa"
+      ],
+      "directions": [
+        {
+          "subjectId": "misuzu",
+          "objectId": "temari",
+          "summary": "幼い頃から自分を見てほしかった相手のソロを、解散を経たからこそ観られたと喜ぶ。",
+          "evidenceRefs": [
+            {
+              "id": "episode:affection-misuzu-01-37:e011",
+              "fingerprint": "9cfe14531e4a5c90"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e028",
+              "fingerprint": "092cd235291d5249"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e059",
+              "fingerprint": "7d79976e76b72329"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e060",
+              "fingerprint": "98a5cf6807a46205"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e072",
+              "fingerprint": "31a229720ad9bac8"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e073",
+              "fingerprint": "c303b0ac9d7584fd"
+            }
+          ]
+        },
+        {
+          "subjectId": "temari",
+          "objectId": "misuzu",
+          "summary": "幼なじみを燐羽たちに取られたように感じていたことを、美鈴本人に打ち明ける。",
+          "evidenceRefs": [
+            {
+              "id": "episode:affection-misuzu-01-37:e069",
+              "fingerprint": "3b628f6d5edced5f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "misuzu37-partner",
+      "title": "手毬のためにも力を尽くしてほしい。それでも譲らない担当の特別さ",
+      "summary": "手毬が担当を希望したとき、美鈴は自分だけのプロデューサーだと主張した。その後、相手の夢も一緒に叶えたいと語った美鈴は、手毬のためにも全力を尽くしてほしいと求める。三人を一時的に任せることには、自分の立場が変わらないという条件を付けた。",
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e038",
+          "fingerprint": "68e234d0c6aba090"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e058",
+          "fingerprint": "276db673bf22d7b7"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e061",
+          "fingerprint": "98be6334edd11956"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e070",
+          "fingerprint": "9444f7eb0a7a684f"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e071",
+          "fingerprint": "f9ba9ae484145130"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e074",
+          "fingerprint": "56e4de628510c09a"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e075",
+          "fingerprint": "40e11921a846fdf0"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e080",
+          "fingerprint": "fb884f5a7a53aefd"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e081",
+          "fingerprint": "f066f1b5086d2ce2"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e082",
+          "fingerprint": "b45ae064b0aeefce"
+        }
+      ],
+      "updatedAt": "2027-01-02",
+      "reviewStatus": "candidate",
+      "topic": "relationship",
+      "context": "第17・27・33・35・37話。担当を巡る主張と、三人を一時的に任せる条件。",
+      "characterIds": [
+        "misuzu",
+        "producer",
+        "temari",
+        "rinwa"
+      ],
+      "directions": [
+        {
+          "subjectId": "misuzu",
+          "objectId": "producer",
+          "summary": "契約の範囲に収まっていた関係から、相手の夢も引き受けて勝利の先をともに歩みたいと望むようになる。",
+          "evidenceRefs": [
+            {
+              "id": "episode:affection-misuzu-01-37:e058",
+              "fingerprint": "276db673bf22d7b7"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e061",
+              "fingerprint": "98be6334edd11956"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e070",
+              "fingerprint": "9444f7eb0a7a684f"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e074",
+              "fingerprint": "56e4de628510c09a"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e075",
+              "fingerprint": "40e11921a846fdf0"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e080",
+              "fingerprint": "fb884f5a7a53aefd"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e081",
+              "fingerprint": "f066f1b5086d2ce2"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e082",
+              "fingerprint": "b45ae064b0aeefce"
+            }
+          ]
+        },
+        {
+          "subjectId": "misuzu",
+          "objectId": "temari",
+          "summary": "専属の立場は守りながらも、競い続けたい手毬のために担当者が尽力することを望む。",
+          "evidenceRefs": [
+            {
+              "id": "episode:affection-misuzu-01-37:e038",
+              "fingerprint": "68e234d0c6aba090"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e071",
+              "fingerprint": "f9ba9ae484145130"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e074",
+              "fingerprint": "56e4de628510c09a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "misuzu37-succession",
+      "title": "先にトップと認められる可能性と、美鈴が星南との直接対決に託した夢",
+      "summary": "星南は美鈴と手毬なら大会前にトップと認められる可能性にも言及する。美鈴が望んだのは、大きな功績を挙げて多くの人に認められること。愁佳との対バンで目標までの遠さを実感しても星南への挑戦を諦めず、冬の舞台で勝った後は学園を代表する立場を引き受けた。",
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e062",
+          "fingerprint": "3792f3c91d0f5c51"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e063",
+          "fingerprint": "e0dc61996368cfa4"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e064",
+          "fingerprint": "110ea10c7a0de7f3"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e065",
+          "fingerprint": "c54db80a4fe3f47e"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e066",
+          "fingerprint": "7d749e5366cd8687"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e067",
+          "fingerprint": "ac30f38b9bd6d946"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e068",
+          "fingerprint": "3c55fc848e0d4d06"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e070",
+          "fingerprint": "9444f7eb0a7a684f"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e071",
+          "fingerprint": "f9ba9ae484145130"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e075",
+          "fingerprint": "40e11921a846fdf0"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e076",
+          "fingerprint": "3547f96472019485"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e077",
+          "fingerprint": "a2fb8a31fd482efb"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e078",
+          "fingerprint": "c3fbb547a281d925"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e079",
+          "fingerprint": "d2c48f294f3375e7"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e081",
+          "fingerprint": "f066f1b5086d2ce2"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e082",
+          "fingerprint": "b45ae064b0aeefce"
+        }
+      ],
+      "updatedAt": "2027-01-02",
+      "reviewStatus": "candidate",
+      "topic": "relationship",
+      "context": "第28〜33・36・37話。冬のH.I.Fを選ぶ理由、対バンの経験、勝敗と引き継ぎ。",
+      "characterIds": [
+        "misuzu",
+        "sena",
+        "shuka",
+        "producer",
+        "temari"
+      ],
+      "directions": [
+        {
+          "subjectId": "misuzu",
+          "objectId": "sena",
+          "summary": "直接競って勝ちたいと願った星南から役割を受け継ぎ、自分のやり方でさらに先を目指す。",
+          "evidenceRefs": [
+            {
+              "id": "episode:affection-misuzu-01-37:e062",
+              "fingerprint": "3792f3c91d0f5c51"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e077",
+              "fingerprint": "a2fb8a31fd482efb"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e078",
+              "fingerprint": "c3fbb547a281d925"
+            }
+          ]
+        },
+        {
+          "subjectId": "sena",
+          "objectId": "misuzu",
+          "summary": "大会前から美鈴の可能性を認めていた星南は、敗れた後に自ら再挑戦を望む。",
+          "evidenceRefs": [
+            {
+              "id": "episode:affection-misuzu-01-37:e063",
+              "fingerprint": "e0dc61996368cfa4"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e076",
+              "fingerprint": "3547f96472019485"
+            }
+          ]
+        }
+      ]
     }
   ],
   "episodeEntries": [
@@ -15733,6 +16483,414 @@
       "updatedAt": "2026-12-31",
       "reviewStatus": "candidate",
       "videoId": "T5i_EWtQZjM"
+    },
+    {
+      "id": "misuzu37-weather",
+      "title": "晴れの日も雨の日も昼寝したい美鈴が、レッスンを約束した天気",
+      "summary": "晴れれば外、雨なら室内で雨音を聞きながら眠りたい美鈴が、レッスンに充てると約束したのは曇りの日だった。自分のために働くプロデューサーにも、無理をしないようにと気を配る。",
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e007",
+          "fingerprint": "fd0fe73e4ad22931"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e008",
+          "fingerprint": "02710daa77e92011"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e018",
+          "fingerprint": "331977d0c7d46613"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e019",
+          "fingerprint": "d7de8ead95dda526"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e041",
+          "fingerprint": "fdbdaf3ca3a89d21"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e052",
+          "fingerprint": "9b757aa7f15e7bf0"
+        }
+      ],
+      "updatedAt": "2027-01-02",
+      "reviewStatus": "candidate",
+      "videoId": "peajIE6JFug"
+    },
+    {
+      "id": "misuzu37-moon",
+      "title": "手毬を止めたかった美鈴が、客席から見直した全力の意味",
+      "summary": "仲間が無理をしていると考えた美鈴は、自分の速度で追い越して手毬に別の進み方を示そうとした。ところが応援グッズをそろえてライブを観ると、全力こそ手毬に合った速度かもしれないと迷う。本人には自分の言葉で注意し、今度は自分のライブへ誘った。",
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e012",
+          "fingerprint": "82c2adc733104c19"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e013",
+          "fingerprint": "66fc55f49fbdf4a5"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e014",
+          "fingerprint": "a03a818a713ef79c"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e017",
+          "fingerprint": "305afdfaf322aef8"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e022",
+          "fingerprint": "f308004edd5e6c68"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e023",
+          "fingerprint": "674d86255ed07b2c"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e024",
+          "fingerprint": "97cf9ba6e6408fbc"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e026",
+          "fingerprint": "71169966f0a01cc5"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e032",
+          "fingerprint": "7ad9b2560c4e5862"
+        }
+      ],
+      "updatedAt": "2027-01-02",
+      "reviewStatus": "candidate",
+      "videoId": "peajIE6JFug"
+    },
+    {
+      "id": "misuzu37-voice",
+      "title": "聴き手を落ち着かせる歌に、美鈴自身の気持ちをどう乗せるか",
+      "summary": "美鈴は聴く人が穏やかになるよう練習してきた。プロデューサーがソロの課題に挙げたのは、分担して歌っていた頃とは違い、自分の感情を歌に出すこと。美鈴は自分の存在で聴衆の心を満たしたいと目標を言葉にする。",
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e015",
+          "fingerprint": "bace7a3e34b67a70"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e016",
+          "fingerprint": "f7b4946cdc4400b7"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e020",
+          "fingerprint": "2b1c7e1087afade3"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e021",
+          "fingerprint": "9199bb4209b05575"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e023",
+          "fingerprint": "674d86255ed07b2c"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e025",
+          "fingerprint": "ffa8aeaf75a8550a"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e026",
+          "fingerprint": "71169966f0a01cc5"
+        }
+      ],
+      "updatedAt": "2027-01-02",
+      "reviewStatus": "candidate",
+      "videoId": "peajIE6JFug"
+    },
+    {
+      "id": "misuzu37-rinwa",
+      "title": "燐羽の悩みに踏み込めなかった美鈴が、友人として喧嘩を望む理由",
+      "summary": "連絡が取れない燐羽と会うため、美鈴はN.I.Aへの参加を提案する。再会して実力を競うことに同意し、怒りも本人に伝えた。以前は三人で過ごす日々を壊したくなくて悩みに気づきながら踏み込めなかったと振り返り、今度は自分を憧れの相手にしてよいと申し出る。",
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e030",
+          "fingerprint": "cd658a3d5daa7491"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e031",
+          "fingerprint": "a87d29999dda9cac"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e032",
+          "fingerprint": "7ad9b2560c4e5862"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e034",
+          "fingerprint": "b9511cd4bf551fda"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e035",
+          "fingerprint": "90c234a0038ad1b0"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e036",
+          "fingerprint": "e8f954479c646d4a"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e037",
+          "fingerprint": "b6177e66d508dfed"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e039",
+          "fingerprint": "9f2b399c2d357d1b"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e044",
+          "fingerprint": "bc12f9acb0d49015"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e045",
+          "fingerprint": "fceee89538ce2524"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e053",
+          "fingerprint": "54380bcdbbd7c0af"
+        }
+      ],
+      "updatedAt": "2027-01-02",
+      "reviewStatus": "candidate",
+      "videoId": "peajIE6JFug"
+    },
+    {
+      "id": "misuzu37-defeat",
+      "title": "負けた悔しさを力にする美鈴が、基礎能力を伸ばしても焦った理由",
+      "summary": "手毬を意識して歌うと約束した美鈴は、敗れた後、かつて燐羽たちに届かなかった頃の感情が目標を追う力になったと語る。ところが身体を鍛えて力が伸びても、自分の好きな姿とは離れていく。焦りを認めた美鈴はプロデューサーに優しい言葉を求め、二人の約束を確かめ直す。",
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e041",
+          "fingerprint": "fdbdaf3ca3a89d21"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e046",
+          "fingerprint": "3c226ec313c516b4"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e047",
+          "fingerprint": "ef3fc1eb5c26aa7e"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e048",
+          "fingerprint": "d22933c0f7cd7514"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e049",
+          "fingerprint": "1c3b1ae7d29bed7a"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e050",
+          "fingerprint": "a39be127efe1138e"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e051",
+          "fingerprint": "9020f33360a58c7f"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e052",
+          "fingerprint": "9b757aa7f15e7bf0"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e054",
+          "fingerprint": "bb6887ae85367d63"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e055",
+          "fingerprint": "ed07b64d3393ff26"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e056",
+          "fingerprint": "ea5ff8a47fa56c74"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e057",
+          "fingerprint": "988cf1ab442e014e"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e070",
+          "fingerprint": "9444f7eb0a7a684f"
+        }
+      ],
+      "updatedAt": "2027-01-02",
+      "reviewStatus": "candidate",
+      "videoId": "peajIE6JFug"
+    },
+    {
+      "id": "misuzu37-childhood",
+      "title": "手毬に振り向いてほしかった美鈴と、美鈴を取られたと感じた手毬",
+      "summary": "美鈴はプロデューサーに、手毬がライブに見入る姿を見て自分に振り向いてほしかったと明かす。幼少期を語るときには、思いどおりにいかない経験をくれたのも手毬だったと振り返る。一方、手毬は美鈴を燐羽たちに取られたように感じていたと美鈴本人に打ち明けた。",
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e009",
+          "fingerprint": "7607b63eac0f0d94"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e011",
+          "fingerprint": "9cfe14531e4a5c90"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e027",
+          "fingerprint": "669b78ccafdeaeef"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e028",
+          "fingerprint": "092cd235291d5249"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e029",
+          "fingerprint": "ab65fb227cc3fb7a"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e059",
+          "fingerprint": "7d79976e76b72329"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e060",
+          "fingerprint": "98a5cf6807a46205"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e069",
+          "fingerprint": "3b628f6d5edced5f"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e072",
+          "fingerprint": "31a229720ad9bac8"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e073",
+          "fingerprint": "c303b0ac9d7584fd"
+        }
+      ],
+      "updatedAt": "2027-01-02",
+      "reviewStatus": "candidate",
+      "videoId": "peajIE6JFug"
+    },
+    {
+      "id": "misuzu37-partner",
+      "title": "手毬のためにも力を尽くしてほしい。それでも譲らない担当の特別さ",
+      "summary": "手毬が担当を希望したとき、美鈴は自分だけのプロデューサーだと主張した。その後、相手の夢も一緒に叶えたいと語った美鈴は、手毬のためにも全力を尽くしてほしいと求める。三人を一時的に任せることには、自分の立場が変わらないという条件を付けた。",
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e038",
+          "fingerprint": "68e234d0c6aba090"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e058",
+          "fingerprint": "276db673bf22d7b7"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e061",
+          "fingerprint": "98be6334edd11956"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e070",
+          "fingerprint": "9444f7eb0a7a684f"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e071",
+          "fingerprint": "f9ba9ae484145130"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e074",
+          "fingerprint": "56e4de628510c09a"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e075",
+          "fingerprint": "40e11921a846fdf0"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e080",
+          "fingerprint": "fb884f5a7a53aefd"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e081",
+          "fingerprint": "f066f1b5086d2ce2"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e082",
+          "fingerprint": "b45ae064b0aeefce"
+        }
+      ],
+      "updatedAt": "2027-01-02",
+      "reviewStatus": "candidate",
+      "videoId": "peajIE6JFug"
+    },
+    {
+      "id": "misuzu37-succession",
+      "title": "先にトップと認められる可能性と、美鈴が星南との直接対決に託した夢",
+      "summary": "星南は美鈴と手毬なら大会前にトップと認められる可能性にも言及する。美鈴が望んだのは、大きな功績を挙げて多くの人に認められること。愁佳との対バンで目標までの遠さを実感しても星南への挑戦を諦めず、冬の舞台で勝った後は学園を代表する立場を引き受けた。",
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e062",
+          "fingerprint": "3792f3c91d0f5c51"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e063",
+          "fingerprint": "e0dc61996368cfa4"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e064",
+          "fingerprint": "110ea10c7a0de7f3"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e065",
+          "fingerprint": "c54db80a4fe3f47e"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e066",
+          "fingerprint": "7d749e5366cd8687"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e067",
+          "fingerprint": "ac30f38b9bd6d946"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e068",
+          "fingerprint": "3c55fc848e0d4d06"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e070",
+          "fingerprint": "9444f7eb0a7a684f"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e071",
+          "fingerprint": "f9ba9ae484145130"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e075",
+          "fingerprint": "40e11921a846fdf0"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e076",
+          "fingerprint": "3547f96472019485"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e077",
+          "fingerprint": "a2fb8a31fd482efb"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e078",
+          "fingerprint": "c3fbb547a281d925"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e079",
+          "fingerprint": "d2c48f294f3375e7"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e081",
+          "fingerprint": "f066f1b5086d2ce2"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e082",
+          "fingerprint": "b45ae064b0aeefce"
+        }
+      ],
+      "updatedAt": "2027-01-02",
+      "reviewStatus": "candidate",
+      "videoId": "peajIE6JFug"
     }
   ],
   "conversationEntries": [
@@ -28754,6 +29912,764 @@
       "directions": [],
       "relationshipChange": "ユニットの仲間から一人を選ぶ勝負を経て、咲季は一番星として次の挑戦を歓迎する。",
       "reviewNote": "妹という表現は舞台でのたとえ。個人への呼称に登録しない。"
+    },
+    {
+      "id": "misuzu37-weather",
+      "title": "晴れの日も雨の日も昼寝したい美鈴が、レッスンを約束した天気",
+      "summary": "晴れれば外、雨なら室内で雨音を聞きながら眠りたい美鈴が、レッスンに充てると約束したのは曇りの日だった。自分のために働くプロデューサーにも、無理をしないようにと気を配る。",
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e007",
+          "fingerprint": "fd0fe73e4ad22931"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e008",
+          "fingerprint": "02710daa77e92011"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e018",
+          "fingerprint": "331977d0c7d46613"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e019",
+          "fingerprint": "d7de8ead95dda526"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e041",
+          "fingerprint": "fdbdaf3ca3a89d21"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e052",
+          "fingerprint": "9b757aa7f15e7bf0"
+        }
+      ],
+      "updatedAt": "2027-01-02",
+      "reviewStatus": "candidate",
+      "videoId": "peajIE6JFug",
+      "characterIds": [
+        "misuzu",
+        "producer"
+      ],
+      "directions": [
+        {
+          "subjectId": "misuzu",
+          "objectId": "producer",
+          "summary": "自分のために働く相手にも余裕を持ってほしいと、片付けを引き受ける。",
+          "evidenceRefs": [
+            {
+              "id": "episode:affection-misuzu-01-37:e018",
+              "fingerprint": "331977d0c7d46613"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e019",
+              "fingerprint": "d7de8ead95dda526"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "自分の過ごし方を守るために日程を相談した美鈴が、今度は仕事を抱える相手の休み方にも目を向ける。",
+      "reviewNote": "曇りの日の約束を常時の練習規則とは扱わない。"
+    },
+    {
+      "id": "misuzu37-moon",
+      "title": "手毬を止めたかった美鈴が、客席から見直した全力の意味",
+      "summary": "仲間が無理をしていると考えた美鈴は、自分の速度で追い越して手毬に別の進み方を示そうとした。ところが応援グッズをそろえてライブを観ると、全力こそ手毬に合った速度かもしれないと迷う。本人には自分の言葉で注意し、今度は自分のライブへ誘った。",
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e012",
+          "fingerprint": "82c2adc733104c19"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e013",
+          "fingerprint": "66fc55f49fbdf4a5"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e014",
+          "fingerprint": "a03a818a713ef79c"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e017",
+          "fingerprint": "305afdfaf322aef8"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e022",
+          "fingerprint": "f308004edd5e6c68"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e023",
+          "fingerprint": "674d86255ed07b2c"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e024",
+          "fingerprint": "97cf9ba6e6408fbc"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e026",
+          "fingerprint": "71169966f0a01cc5"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e032",
+          "fingerprint": "7ad9b2560c4e5862"
+        }
+      ],
+      "updatedAt": "2027-01-02",
+      "reviewStatus": "candidate",
+      "videoId": "peajIE6JFug",
+      "characterIds": [
+        "misuzu",
+        "temari"
+      ],
+      "directions": [
+        {
+          "subjectId": "misuzu",
+          "objectId": "temari",
+          "summary": "支えが必要だという見方を持ちつつ、全力で歌う手毬を応援したい気持ちにも気づく。",
+          "evidenceRefs": [
+            {
+              "id": "episode:affection-misuzu-01-37:e012",
+              "fingerprint": "82c2adc733104c19"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e013",
+              "fingerprint": "66fc55f49fbdf4a5"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e014",
+              "fingerprint": "a03a818a713ef79c"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e022",
+              "fingerprint": "f308004edd5e6c68"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e023",
+              "fingerprint": "674d86255ed07b2c"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e024",
+              "fingerprint": "97cf9ba6e6408fbc"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e026",
+              "fingerprint": "71169966f0a01cc5"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e032",
+              "fingerprint": "7ad9b2560c4e5862"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "心配は消えていない。それでも手毬の成長を本人に伝え、見守るという選択が加わった。",
+      "reviewNote": "美鈴による月のたとえと、手毬本人の自己評価を区別。"
+    },
+    {
+      "id": "misuzu37-voice",
+      "title": "聴き手を落ち着かせる歌に、美鈴自身の気持ちをどう乗せるか",
+      "summary": "美鈴は聴く人が穏やかになるよう練習してきた。プロデューサーがソロの課題に挙げたのは、分担して歌っていた頃とは違い、自分の感情を歌に出すこと。美鈴は自分の存在で聴衆の心を満たしたいと目標を言葉にする。",
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e015",
+          "fingerprint": "bace7a3e34b67a70"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e016",
+          "fingerprint": "f7b4946cdc4400b7"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e020",
+          "fingerprint": "2b1c7e1087afade3"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e021",
+          "fingerprint": "9199bb4209b05575"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e023",
+          "fingerprint": "674d86255ed07b2c"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e025",
+          "fingerprint": "ffa8aeaf75a8550a"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e026",
+          "fingerprint": "71169966f0a01cc5"
+        }
+      ],
+      "updatedAt": "2027-01-02",
+      "reviewStatus": "candidate",
+      "videoId": "peajIE6JFug",
+      "characterIds": [
+        "misuzu",
+        "producer",
+        "temari"
+      ],
+      "directions": [
+        {
+          "subjectId": "misuzu",
+          "objectId": "temari",
+          "summary": "心配と応援の両方があるからこそ、自分の歌を手毬に聴いてもらう機会を大切にする。",
+          "evidenceRefs": [
+            {
+              "id": "episode:affection-misuzu-01-37:e023",
+              "fingerprint": "674d86255ed07b2c"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e026",
+              "fingerprint": "71169966f0a01cc5"
+            }
+          ]
+        },
+        {
+          "subjectId": "producer",
+          "objectId": "misuzu",
+          "summary": "自分のペースで続けている努力を評価し、ソロでは本人の感情を歌に出すよう促す。",
+          "evidenceRefs": [
+            {
+              "id": "episode:affection-misuzu-01-37:e016",
+              "fingerprint": "f7b4946cdc4400b7"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e020",
+              "fingerprint": "2b1c7e1087afade3"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "相手を落ち着かせる技術に、自分をどう感じてほしいかという問いが加わる。",
+      "reviewNote": "目指した効果と実際の観客の反応を区別。"
+    },
+    {
+      "id": "misuzu37-rinwa",
+      "title": "燐羽の悩みに踏み込めなかった美鈴が、友人として喧嘩を望む理由",
+      "summary": "連絡が取れない燐羽と会うため、美鈴はN.I.Aへの参加を提案する。再会して実力を競うことに同意し、怒りも本人に伝えた。以前は三人で過ごす日々を壊したくなくて悩みに気づきながら踏み込めなかったと振り返り、今度は自分を憧れの相手にしてよいと申し出る。",
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e030",
+          "fingerprint": "cd658a3d5daa7491"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e031",
+          "fingerprint": "a87d29999dda9cac"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e032",
+          "fingerprint": "7ad9b2560c4e5862"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e034",
+          "fingerprint": "b9511cd4bf551fda"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e035",
+          "fingerprint": "90c234a0038ad1b0"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e036",
+          "fingerprint": "e8f954479c646d4a"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e037",
+          "fingerprint": "b6177e66d508dfed"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e039",
+          "fingerprint": "9f2b399c2d357d1b"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e044",
+          "fingerprint": "bc12f9acb0d49015"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e045",
+          "fingerprint": "fceee89538ce2524"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e053",
+          "fingerprint": "54380bcdbbd7c0af"
+        }
+      ],
+      "updatedAt": "2027-01-02",
+      "reviewStatus": "candidate",
+      "videoId": "peajIE6JFug",
+      "characterIds": [
+        "misuzu",
+        "rinwa",
+        "temari"
+      ],
+      "directions": [
+        {
+          "subjectId": "misuzu",
+          "objectId": "rinwa",
+          "summary": "自分が憧れた燐羽にもう一度高みを目指してほしいと、今度は自分が目標になると申し出る。",
+          "evidenceRefs": [
+            {
+              "id": "episode:affection-misuzu-01-37:e031",
+              "fingerprint": "a87d29999dda9cac"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e034",
+              "fingerprint": "b9511cd4bf551fda"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e035",
+              "fingerprint": "90c234a0038ad1b0"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e036",
+              "fingerprint": "e8f954479c646d4a"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e037",
+              "fingerprint": "b6177e66d508dfed"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e044",
+              "fingerprint": "bc12f9acb0d49015"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e045",
+              "fingerprint": "fceee89538ce2524"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "楽しい日々を守ろうと黙っていた美鈴が、友人だからこそ衝突しても話すという態度に変わる。",
+      "reviewNote": "燐羽が提案を受け入れたか、どの時点で力を取り戻したかは断定しない。"
+    },
+    {
+      "id": "misuzu37-defeat",
+      "title": "負けた悔しさを力にする美鈴が、基礎能力を伸ばしても焦った理由",
+      "summary": "手毬を意識して歌うと約束した美鈴は、敗れた後、かつて燐羽たちに届かなかった頃の感情が目標を追う力になったと語る。ところが身体を鍛えて力が伸びても、自分の好きな姿とは離れていく。焦りを認めた美鈴はプロデューサーに優しい言葉を求め、二人の約束を確かめ直す。",
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e041",
+          "fingerprint": "fdbdaf3ca3a89d21"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e046",
+          "fingerprint": "3c226ec313c516b4"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e047",
+          "fingerprint": "ef3fc1eb5c26aa7e"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e048",
+          "fingerprint": "d22933c0f7cd7514"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e049",
+          "fingerprint": "1c3b1ae7d29bed7a"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e050",
+          "fingerprint": "a39be127efe1138e"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e051",
+          "fingerprint": "9020f33360a58c7f"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e052",
+          "fingerprint": "9b757aa7f15e7bf0"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e054",
+          "fingerprint": "bb6887ae85367d63"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e055",
+          "fingerprint": "ed07b64d3393ff26"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e056",
+          "fingerprint": "ea5ff8a47fa56c74"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e057",
+          "fingerprint": "988cf1ab442e014e"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e070",
+          "fingerprint": "9444f7eb0a7a684f"
+        }
+      ],
+      "updatedAt": "2027-01-02",
+      "reviewStatus": "candidate",
+      "videoId": "peajIE6JFug",
+      "characterIds": [
+        "misuzu",
+        "producer",
+        "rinwa",
+        "temari"
+      ],
+      "directions": [
+        {
+          "subjectId": "misuzu",
+          "objectId": "producer",
+          "summary": "敗戦直後には相手を気遣い、やがて自分の迷いも明かして、一緒にもう一度挑むことを望む。",
+          "evidenceRefs": [
+            {
+              "id": "episode:affection-misuzu-01-37:e048",
+              "fingerprint": "d22933c0f7cd7514"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e055",
+              "fingerprint": "ed07b64d3393ff26"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e056",
+              "fingerprint": "ea5ff8a47fa56c74"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e070",
+              "fingerprint": "9444f7eb0a7a684f"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "敗れた直後は担当者の傷心を気遣った美鈴が、自分も迷っていたことを同じ相手に打ち明ける。",
+      "reviewNote": "佑芽のようなダンスは求められた課題で、習得の記録ではない。"
+    },
+    {
+      "id": "misuzu37-childhood",
+      "title": "手毬に振り向いてほしかった美鈴と、美鈴を取られたと感じた手毬",
+      "summary": "美鈴はプロデューサーに、手毬がライブに見入る姿を見て自分に振り向いてほしかったと明かす。幼少期を語るときには、思いどおりにいかない経験をくれたのも手毬だったと振り返る。一方、手毬は美鈴を燐羽たちに取られたように感じていたと美鈴本人に打ち明けた。",
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e009",
+          "fingerprint": "7607b63eac0f0d94"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e011",
+          "fingerprint": "9cfe14531e4a5c90"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e027",
+          "fingerprint": "669b78ccafdeaeef"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e028",
+          "fingerprint": "092cd235291d5249"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e029",
+          "fingerprint": "ab65fb227cc3fb7a"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e059",
+          "fingerprint": "7d79976e76b72329"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e060",
+          "fingerprint": "98a5cf6807a46205"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e069",
+          "fingerprint": "3b628f6d5edced5f"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e072",
+          "fingerprint": "31a229720ad9bac8"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e073",
+          "fingerprint": "c303b0ac9d7584fd"
+        }
+      ],
+      "updatedAt": "2027-01-02",
+      "reviewStatus": "candidate",
+      "videoId": "peajIE6JFug",
+      "characterIds": [
+        "misuzu",
+        "temari",
+        "rinwa"
+      ],
+      "directions": [
+        {
+          "subjectId": "misuzu",
+          "objectId": "temari",
+          "summary": "幼い頃から自分を見てほしかった相手のソロを、解散を経たからこそ観られたと喜ぶ。",
+          "evidenceRefs": [
+            {
+              "id": "episode:affection-misuzu-01-37:e011",
+              "fingerprint": "9cfe14531e4a5c90"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e028",
+              "fingerprint": "092cd235291d5249"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e059",
+              "fingerprint": "7d79976e76b72329"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e060",
+              "fingerprint": "98a5cf6807a46205"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e072",
+              "fingerprint": "31a229720ad9bac8"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e073",
+              "fingerprint": "c303b0ac9d7584fd"
+            }
+          ]
+        },
+        {
+          "subjectId": "temari",
+          "objectId": "misuzu",
+          "summary": "幼なじみを燐羽たちに取られたように感じていたことを、美鈴本人に打ち明ける。",
+          "evidenceRefs": [
+            {
+              "id": "episode:affection-misuzu-01-37:e069",
+              "fingerprint": "3b628f6d5edced5f"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "手毬の視線を自分に向けたかった美鈴が、解散を経て、ソロで輝く手毬を観られる喜びも本人に伝えている。",
+      "reviewNote": "二人の回想は別の出来事。互いの動機を当時から知っていたとはみなさない。"
+    },
+    {
+      "id": "misuzu37-partner",
+      "title": "手毬のためにも力を尽くしてほしい。それでも譲らない担当の特別さ",
+      "summary": "手毬が担当を希望したとき、美鈴は自分だけのプロデューサーだと主張した。その後、相手の夢も一緒に叶えたいと語った美鈴は、手毬のためにも全力を尽くしてほしいと求める。三人を一時的に任せることには、自分の立場が変わらないという条件を付けた。",
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e038",
+          "fingerprint": "68e234d0c6aba090"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e058",
+          "fingerprint": "276db673bf22d7b7"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e061",
+          "fingerprint": "98be6334edd11956"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e070",
+          "fingerprint": "9444f7eb0a7a684f"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e071",
+          "fingerprint": "f9ba9ae484145130"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e074",
+          "fingerprint": "56e4de628510c09a"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e075",
+          "fingerprint": "40e11921a846fdf0"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e080",
+          "fingerprint": "fb884f5a7a53aefd"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e081",
+          "fingerprint": "f066f1b5086d2ce2"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e082",
+          "fingerprint": "b45ae064b0aeefce"
+        }
+      ],
+      "updatedAt": "2027-01-02",
+      "reviewStatus": "candidate",
+      "videoId": "peajIE6JFug",
+      "characterIds": [
+        "misuzu",
+        "producer",
+        "temari",
+        "rinwa"
+      ],
+      "directions": [
+        {
+          "subjectId": "misuzu",
+          "objectId": "producer",
+          "summary": "契約の範囲に収まっていた関係から、相手の夢も引き受けて勝利の先をともに歩みたいと望むようになる。",
+          "evidenceRefs": [
+            {
+              "id": "episode:affection-misuzu-01-37:e058",
+              "fingerprint": "276db673bf22d7b7"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e061",
+              "fingerprint": "98be6334edd11956"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e070",
+              "fingerprint": "9444f7eb0a7a684f"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e074",
+              "fingerprint": "56e4de628510c09a"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e075",
+              "fingerprint": "40e11921a846fdf0"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e080",
+              "fingerprint": "fb884f5a7a53aefd"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e081",
+              "fingerprint": "f066f1b5086d2ce2"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e082",
+              "fingerprint": "b45ae064b0aeefce"
+            }
+          ]
+        },
+        {
+          "subjectId": "misuzu",
+          "objectId": "temari",
+          "summary": "専属の立場は守りながらも、競い続けたい手毬のために担当者が尽力することを望む。",
+          "evidenceRefs": [
+            {
+              "id": "episode:affection-misuzu-01-37:e038",
+              "fingerprint": "68e234d0c6aba090"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e071",
+              "fingerprint": "f9ba9ae484145130"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e074",
+              "fingerprint": "56e4de628510c09a"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "手毬に力を貸すことは認めても、自分にとって特別な担当でいてほしいという希望は残る。",
+      "reviewNote": "一時的な提案を恒久的な担当変更と区別。"
+    },
+    {
+      "id": "misuzu37-succession",
+      "title": "先にトップと認められる可能性と、美鈴が星南との直接対決に託した夢",
+      "summary": "星南は美鈴と手毬なら大会前にトップと認められる可能性にも言及する。美鈴が望んだのは、大きな功績を挙げて多くの人に認められること。愁佳との対バンで目標までの遠さを実感しても星南への挑戦を諦めず、冬の舞台で勝った後は学園を代表する立場を引き受けた。",
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e062",
+          "fingerprint": "3792f3c91d0f5c51"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e063",
+          "fingerprint": "e0dc61996368cfa4"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e064",
+          "fingerprint": "110ea10c7a0de7f3"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e065",
+          "fingerprint": "c54db80a4fe3f47e"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e066",
+          "fingerprint": "7d749e5366cd8687"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e067",
+          "fingerprint": "ac30f38b9bd6d946"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e068",
+          "fingerprint": "3c55fc848e0d4d06"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e070",
+          "fingerprint": "9444f7eb0a7a684f"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e071",
+          "fingerprint": "f9ba9ae484145130"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e075",
+          "fingerprint": "40e11921a846fdf0"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e076",
+          "fingerprint": "3547f96472019485"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e077",
+          "fingerprint": "a2fb8a31fd482efb"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e078",
+          "fingerprint": "c3fbb547a281d925"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e079",
+          "fingerprint": "d2c48f294f3375e7"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e081",
+          "fingerprint": "f066f1b5086d2ce2"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e082",
+          "fingerprint": "b45ae064b0aeefce"
+        }
+      ],
+      "updatedAt": "2027-01-02",
+      "reviewStatus": "candidate",
+      "videoId": "peajIE6JFug",
+      "characterIds": [
+        "misuzu",
+        "sena",
+        "shuka",
+        "producer",
+        "temari"
+      ],
+      "directions": [
+        {
+          "subjectId": "misuzu",
+          "objectId": "sena",
+          "summary": "直接競って勝ちたいと願った星南から役割を受け継ぎ、自分のやり方でさらに先を目指す。",
+          "evidenceRefs": [
+            {
+              "id": "episode:affection-misuzu-01-37:e062",
+              "fingerprint": "3792f3c91d0f5c51"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e077",
+              "fingerprint": "a2fb8a31fd482efb"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e078",
+              "fingerprint": "c3fbb547a281d925"
+            }
+          ]
+        },
+        {
+          "subjectId": "sena",
+          "objectId": "misuzu",
+          "summary": "大会前から美鈴の可能性を認めていた星南は、敗れた後に自ら再挑戦を望む。",
+          "evidenceRefs": [
+            {
+              "id": "episode:affection-misuzu-01-37:e063",
+              "fingerprint": "e0dc61996368cfa4"
+            },
+            {
+              "id": "episode:affection-misuzu-01-37:e076",
+              "fingerprint": "3547f96472019485"
+            }
+          ]
+        }
+      ],
+      "relationshipChange": "敗北を認めた星南は再挑戦を表明し、美鈴は役割を受け継いでも自分のやり方で進むと宣言する。",
+      "reviewNote": "大会前の見通しと決着後の発言を区別。再戦の結果は含めない。"
     }
   ],
   "manualConversations": [
@@ -28865,7 +30781,8 @@
     "Jf60QjzKNMM": "65e51f0a234c976a810218d943ee12d1ac9377751ef002e0f4d1b12a66372710",
     "j1BPuDIPDgE": "944a014feb4c11f0c3a34a5f0af56af5937a1c8ad28ee7f952e6ef1590388ff6",
     "wS0nQ3LRFLM": "552da947e4c9c77a0fbe7d01dff3642def71e599b69f034b73189a28240dd3e8",
-    "T5i_EWtQZjM": "2718bf3bdebf37031a9472f5aaefbe08fba3e4b0c68b291c8a42e046f4a33147"
+    "T5i_EWtQZjM": "2718bf3bdebf37031a9472f5aaefbe08fba3e4b0c68b291c8a42e046f4a33147",
+    "peajIE6JFug": "45e6965677333c4b9bea6c949462423b264a3ca05c541e0896192d87f58ad84e"
   },
   "conversationProcessedSources": {
     "9QlWh1X9F0U": "1c6b9cc15786d5ea77464a5d8d1f4595852d1c35c4b749ca1bd67aed284beaac",
@@ -28906,6 +30823,581 @@
     "Jf60QjzKNMM": "65e51f0a234c976a810218d943ee12d1ac9377751ef002e0f4d1b12a66372710",
     "j1BPuDIPDgE": "944a014feb4c11f0c3a34a5f0af56af5937a1c8ad28ee7f952e6ef1590388ff6",
     "wS0nQ3LRFLM": "552da947e4c9c77a0fbe7d01dff3642def71e599b69f034b73189a28240dd3e8",
-    "T5i_EWtQZjM": "2718bf3bdebf37031a9472f5aaefbe08fba3e4b0c68b291c8a42e046f4a33147"
-  }
+    "T5i_EWtQZjM": "2718bf3bdebf37031a9472f5aaefbe08fba3e4b0c68b291c8a42e046f4a33147",
+    "peajIE6JFug": "45e6965677333c4b9bea6c949462423b264a3ca05c541e0896192d87f58ad84e"
+  },
+  "profileInsights": [
+    {
+      "id": "misuzu37-weather:misuzu",
+      "sourceNoteId": "misuzu37-weather",
+      "subjectId": "misuzu",
+      "section": "daily",
+      "title": "晴れたら外で、雨なら雨音を聞いて楽しむ昼寝",
+      "body": "美鈴には天気ごとに昼寝の楽しみがある。晴れた日は外へ出て、雨の日には部屋で雨音を聞く。練習日を曇りの日に落ち着けたほどのこだわりで、強度の高い身体づくりに戸惑ったときにも、休息用のお昼寝カプセルは気に入った。人の世話を焼くのも好きで、自分のために働くプロデューサーには資料整理を手伝いながら無理をしないよう頼んでいる。",
+      "relatedIds": [
+        "producer"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e007",
+          "fingerprint": "fd0fe73e4ad22931"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e008",
+          "fingerprint": "02710daa77e92011"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e018",
+          "fingerprint": "331977d0c7d46613"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e019",
+          "fingerprint": "d7de8ead95dda526"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e041",
+          "fingerprint": "fdbdaf3ca3a89d21"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e052",
+          "fingerprint": "9b757aa7f15e7bf0"
+        }
+      ],
+      "basis": "interpretation",
+      "notableTerms": [
+        {
+          "text": "お昼寝カプセル",
+          "kind": "設備名",
+          "basis": "summary_term",
+          "evidenceRef": {
+            "id": "episode:affection-misuzu-01-37:e052",
+            "fingerprint": "9b757aa7f15e7bf0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "misuzu37-moon:misuzu",
+      "sourceNoteId": "misuzu37-moon",
+      "subjectId": "misuzu",
+      "section": "relationships",
+      "title": "手毬を月にたとえる美鈴の、ファンと競争相手の両方の顔",
+      "body": "美鈴が手毬を月にたとえたのは、誰かに支えられてこそ強く輝くと考えたからだ。追い越してでも無理を止めたい一方で、偵察に応援グッズを持ち込むほど歌を楽しみにしている。その歌を客席で聴いたからこそ、あの全力が手毬には自然なのかもしれないと考え直した。本人に言いたいことを伝えたうえで自分のライブにも招き、手毬が観に来ると約束した日を特別に感じている。",
+      "relatedIds": [
+        "temari"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e012",
+          "fingerprint": "82c2adc733104c19"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e013",
+          "fingerprint": "66fc55f49fbdf4a5"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e014",
+          "fingerprint": "a03a818a713ef79c"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e017",
+          "fingerprint": "305afdfaf322aef8"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e022",
+          "fingerprint": "f308004edd5e6c68"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e023",
+          "fingerprint": "674d86255ed07b2c"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e024",
+          "fingerprint": "97cf9ba6e6408fbc"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e026",
+          "fingerprint": "71169966f0a01cc5"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e032",
+          "fingerprint": "7ad9b2560c4e5862"
+        }
+      ],
+      "basis": "interpretation",
+      "notableTerms": [
+        {
+          "text": "月",
+          "kind": "手毬を表すたとえ",
+          "basis": "summary_term",
+          "evidenceRef": {
+            "id": "episode:affection-misuzu-01-37:e014",
+            "fingerprint": "a03a818a713ef79c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "misuzu37-voice:misuzu",
+      "sourceNoteId": "misuzu37-voice",
+      "subjectId": "misuzu",
+      "section": "idol",
+      "title": "穏やかにする歌から、自分の存在を届けるソロへ",
+      "body": "美鈴が練習で磨いてきたのは、聴く人の気持ちを穏やかにする歌い方だった。ソロで自分の感情をどう表すかを問われて望んだのは、聴衆の心を自分の存在で満たすこと。手毬の歌を聴いて、心配と応援したい気持ちの間で揺れたときも、美鈴は自分らしい歌で伝えようと決めている。",
+      "relatedIds": [
+        "producer",
+        "temari"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e015",
+          "fingerprint": "bace7a3e34b67a70"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e020",
+          "fingerprint": "2b1c7e1087afade3"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e021",
+          "fingerprint": "9199bb4209b05575"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e023",
+          "fingerprint": "674d86255ed07b2c"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e025",
+          "fingerprint": "ffa8aeaf75a8550a"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e026",
+          "fingerprint": "71169966f0a01cc5"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "misuzu37-voice:producer",
+      "sourceNoteId": "misuzu37-voice",
+      "subjectId": "producer",
+      "section": "idol",
+      "title": "美鈴の積み重ねを認め、ソロでの感情表現を課題にする",
+      "body": "プロデューサーは美鈴の練習量が人より少ないことと、周囲が想像するより着実に取り組んでいることの両方を認めている。時間どおりに姿を見せない点には改善を求める一方、歌について指摘したのはユニットで身についた役割を分けて歌う習慣だった。ソロでは本人の感情をどう表現するかに目を向けている。",
+      "relatedIds": [
+        "misuzu"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e015",
+          "fingerprint": "bace7a3e34b67a70"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e016",
+          "fingerprint": "f7b4946cdc4400b7"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e020",
+          "fingerprint": "2b1c7e1087afade3"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e021",
+          "fingerprint": "9199bb4209b05575"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "misuzu37-rinwa:misuzu",
+      "sourceNoteId": "misuzu37-rinwa",
+      "subjectId": "misuzu",
+      "section": "relationships",
+      "title": "かつて憧れた燐羽に、今度は自分を目標にと申し出る",
+      "body": "美鈴にとって燐羽は、燐羽の姉の引退後に新たな憧れとなった仲間だ。SyngUp!で過ごす楽しい時間を失うのが怖くて、悩みに気づいても踏み込めなかった過去がある。移籍後には怒りを隠さず、友達だからこそ喧嘩したいと伝え、目標を失った燐羽に今度は自分を目指してもよいと申し出た。美鈴が本当に超えたいのは、かつて三人で見上げた高みに戻った燐羽だ。",
+      "relatedIds": [
+        "rinwa",
+        "temari"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e030",
+          "fingerprint": "cd658a3d5daa7491"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e031",
+          "fingerprint": "a87d29999dda9cac"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e032",
+          "fingerprint": "7ad9b2560c4e5862"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e034",
+          "fingerprint": "b9511cd4bf551fda"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e035",
+          "fingerprint": "90c234a0038ad1b0"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e036",
+          "fingerprint": "e8f954479c646d4a"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e037",
+          "fingerprint": "b6177e66d508dfed"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e039",
+          "fingerprint": "9f2b399c2d357d1b"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e044",
+          "fingerprint": "bc12f9acb0d49015"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e045",
+          "fingerprint": "fceee89538ce2524"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e053",
+          "fingerprint": "54380bcdbbd7c0af"
+        }
+      ],
+      "basis": "interpretation",
+      "notableTerms": [
+        {
+          "text": "SyngUp!",
+          "kind": "旧ユニット名",
+          "basis": "summary_term",
+          "evidenceRef": {
+            "id": "episode:affection-misuzu-01-37:e031",
+            "fingerprint": "a87d29999dda9cac"
+          }
+        },
+        {
+          "text": "N.I.A",
+          "kind": "再会を目指した大会",
+          "basis": "summary_term",
+          "evidenceRef": {
+            "id": "episode:affection-misuzu-01-37:e030",
+            "fingerprint": "cd658a3d5daa7491"
+          }
+        }
+      ]
+    },
+    {
+      "id": "misuzu37-defeat:misuzu",
+      "sourceNoteId": "misuzu37-defeat",
+      "subjectId": "misuzu",
+      "section": "traits",
+      "title": "悔しさは力になる。それでも焦ると見失う、自分の好きな美鈴",
+      "body": "美鈴は苦労そのものを好んでいるわけではない。燐羽やその姉に何度も届かなかった頃を振り返り、負けて湧く感情には先を目指す力があると捉えている。夏のH.I.Fで敗れた後に直面したのは、基礎能力が上がることと、自分の好きなアイドルになれることが一致しない難しさだった。焦っていたと認めて歩む速さを取り戻そうとした後も、再挑戦の望みは手放していない。",
+      "relatedIds": [
+        "producer",
+        "rinwa",
+        "temari"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e041",
+          "fingerprint": "fdbdaf3ca3a89d21"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e046",
+          "fingerprint": "3c226ec313c516b4"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e047",
+          "fingerprint": "ef3fc1eb5c26aa7e"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e048",
+          "fingerprint": "d22933c0f7cd7514"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e049",
+          "fingerprint": "1c3b1ae7d29bed7a"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e050",
+          "fingerprint": "a39be127efe1138e"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e051",
+          "fingerprint": "9020f33360a58c7f"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e052",
+          "fingerprint": "9b757aa7f15e7bf0"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e054",
+          "fingerprint": "bb6887ae85367d63"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e055",
+          "fingerprint": "ed07b64d3393ff26"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e056",
+          "fingerprint": "ea5ff8a47fa56c74"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e057",
+          "fingerprint": "988cf1ab442e014e"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e070",
+          "fingerprint": "9444f7eb0a7a684f"
+        }
+      ],
+      "basis": "interpretation",
+      "notableTerms": [
+        {
+          "text": "夏のH.I.F",
+          "kind": "大会",
+          "basis": "summary_term",
+          "evidenceRef": {
+            "id": "episode:affection-misuzu-01-37:e057",
+            "fingerprint": "988cf1ab442e014e"
+          }
+        }
+      ]
+    },
+    {
+      "id": "misuzu37-childhood:misuzu",
+      "sourceNoteId": "misuzu37-childhood",
+      "subjectId": "misuzu",
+      "section": "relationships",
+      "title": "手毬に見てほしかった美鈴が、客席で見つけた解散の意味",
+      "body": "家族ぐるみの付き合いで姉妹のように育った手毬は、幼い美鈴にとって、何でも思いどおりにはいかないと教えてくれた相手だった。二人で観たライブで手毬の視線を奪われた悔しさは、自分もアイドルを目指す動機になったという。そんな美鈴が、別れずに済む方法を考え続けたユニットの解散にも、ソロで輝く手毬を観られるという喜びを見いだす。手毬に自分を見てほしいという願いと、自分も手毬の晴れ姿を見たいという気持ちが、ここでは両立している。",
+      "relatedIds": [
+        "temari"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e009",
+          "fingerprint": "7607b63eac0f0d94"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e011",
+          "fingerprint": "9cfe14531e4a5c90"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e028",
+          "fingerprint": "092cd235291d5249"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e029",
+          "fingerprint": "ab65fb227cc3fb7a"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e059",
+          "fingerprint": "7d79976e76b72329"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e060",
+          "fingerprint": "98a5cf6807a46205"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e072",
+          "fingerprint": "31a229720ad9bac8"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e073",
+          "fingerprint": "c303b0ac9d7584fd"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "misuzu37-childhood:temari",
+      "sourceNoteId": "misuzu37-childhood",
+      "subjectId": "temari",
+      "section": "relationships",
+      "title": "燐羽たちに美鈴を取られたように感じていた頃",
+      "body": "手毬は、対バンを終えて美鈴と幼い頃の話をしたとき、燐羽たちに美鈴を取られたように感じていたと本人に打ち明けた。美鈴の記憶に残っていたのは、ライブに見入る手毬に自分の方を向いてほしいという悔しさだった。二人が別々の出来事を振り返って語ったのは、どちらも幼なじみの関心がほかに向いたときの気持ちだった。",
+      "relatedIds": [
+        "misuzu",
+        "rinwa"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e028",
+          "fingerprint": "092cd235291d5249"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e059",
+          "fingerprint": "7d79976e76b72329"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e069",
+          "fingerprint": "3b628f6d5edced5f"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "misuzu37-partner:misuzu",
+      "sourceNoteId": "misuzu37-partner",
+      "subjectId": "misuzu",
+      "section": "relationships",
+      "title": "三人のプロデュースを任せても譲りたくない、二人の夢",
+      "body": "美鈴が心地よく感じていたのは、契約で決まったほどよい距離だった。やがて相手自身のことをもっと知り、相手の野望まで自分の夢にしたいと望むようになる。手毬のためにも力を尽くしてほしいと頼みながら、三人を一時的に任せる条件に、自分だけの担当であることは変わらないという前提を置く。念願の勝利の夜にも、四年間の成果を捧げたい相手、次の舞台へ一緒に進みたい相手は同じプロデューサーだった。",
+      "relatedIds": [
+        "producer",
+        "temari",
+        "rinwa"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e038",
+          "fingerprint": "68e234d0c6aba090"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e058",
+          "fingerprint": "276db673bf22d7b7"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e061",
+          "fingerprint": "98be6334edd11956"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e070",
+          "fingerprint": "9444f7eb0a7a684f"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e071",
+          "fingerprint": "f9ba9ae484145130"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e074",
+          "fingerprint": "56e4de628510c09a"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e075",
+          "fingerprint": "40e11921a846fdf0"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e080",
+          "fingerprint": "fb884f5a7a53aefd"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e081",
+          "fingerprint": "f066f1b5086d2ce2"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e082",
+          "fingerprint": "b45ae064b0aeefce"
+        }
+      ],
+      "basis": "interpretation"
+    },
+    {
+      "id": "misuzu37-succession:misuzu",
+      "sourceNoteId": "misuzu37-succession",
+      "subjectId": "misuzu",
+      "section": "idol",
+      "title": "学園の顔になっても、誰かを急かしたり引き留めたりしない",
+      "body": "美鈴にとってトップアイドルとは、大きな功績を挙げ、多くの人からそう認められる存在だ。プロデューサーとの夢にふさわしい舞台として、冬のH.I.Fで星南と直接競うことを望んだ。愁佳との対バンで目標までの距離を思い知っても、その夢は変わらなかった。勝って学園を代表する立場に就いたとき、美鈴は周囲を急かすことも引き留めることもしないと宣言する。自分の歩調を大事にしてきた美鈴が、今度は周囲の歩調にも踏み込みすぎず、受け継いだものを高めようとしている。",
+      "relatedIds": [
+        "sena",
+        "shuka",
+        "producer"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e062",
+          "fingerprint": "3792f3c91d0f5c51"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e063",
+          "fingerprint": "e0dc61996368cfa4"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e064",
+          "fingerprint": "110ea10c7a0de7f3"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e065",
+          "fingerprint": "c54db80a4fe3f47e"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e067",
+          "fingerprint": "ac30f38b9bd6d946"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e068",
+          "fingerprint": "3c55fc848e0d4d06"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e070",
+          "fingerprint": "9444f7eb0a7a684f"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e075",
+          "fingerprint": "40e11921a846fdf0"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e076",
+          "fingerprint": "3547f96472019485"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e077",
+          "fingerprint": "a2fb8a31fd482efb"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e078",
+          "fingerprint": "c3fbb547a281d925"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e081",
+          "fingerprint": "f066f1b5086d2ce2"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e082",
+          "fingerprint": "b45ae064b0aeefce"
+        }
+      ],
+      "basis": "interpretation",
+      "notableTerms": [
+        {
+          "text": "H.I.F",
+          "kind": "直接対決を望んだ大会",
+          "basis": "summary_term",
+          "evidenceRef": {
+            "id": "episode:affection-misuzu-01-37:e062",
+            "fingerprint": "3792f3c91d0f5c51"
+          }
+        }
+      ]
+    },
+    {
+      "id": "misuzu37-succession:sena",
+      "sourceNoteId": "misuzu37-succession",
+      "subjectId": "sena",
+      "section": "idol",
+      "title": "美鈴の到達を見込んだ星南が、敗れた後に望んだ再挑戦",
+      "body": "星南はトップアイドルの意味は人によって異なると断ったうえで、美鈴と手毬の二人ならH.I.Fの前にそう認められる可能性があるとプロデューサーに話している。美鈴との勝負が決したときには、観客の前で負けを認め、次は自分が挑む意思を示した。美鈴に役割を渡す場面でも、次の勝負に意欲を見せている。",
+      "relatedIds": [
+        "misuzu",
+        "temari"
+      ],
+      "evidenceRefs": [
+        {
+          "id": "episode:affection-misuzu-01-37:e063",
+          "fingerprint": "e0dc61996368cfa4"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e076",
+          "fingerprint": "3547f96472019485"
+        },
+        {
+          "id": "episode:affection-misuzu-01-37:e077",
+          "fingerprint": "a2fb8a31fd482efb"
+        }
+      ],
+      "basis": "interpretation"
+    }
+  ]
 }
